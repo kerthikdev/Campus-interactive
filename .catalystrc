@@ -1,0 +1,30 @@
+{
+  "defaults": {
+    "project": 1,
+    "env": 1
+  },
+  "actives": {
+    "project": 1,
+    "env": 1
+  },
+  "projects": [
+    {
+      "idx": 1,
+      "id": "99585000000013056",
+      "name": "learnhub",
+      "domain": {
+        "id": "50047584779",
+        "name": "learnhub-60095702659.development"
+      },
+      "timezone": "Asia/Kolkata",
+      "env": [
+        {
+          "idx": 1,
+          "id": "60095702659",
+          "name": "Development",
+          "type": 3
+        }
+      ]
+    }
+  ]
+}
