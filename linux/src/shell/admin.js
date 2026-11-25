@@ -1,0 +1,392 @@
+import { installSystemCommands } from './system.js';
+import { installFileCommands } from './files.js';
+import { installMachineCommands } from './machine.js';
+
+const accountName = /^[a-zA-Z_][\w.-]*\$?$/;
+const userOptions = {
+  'create-home': 'm', 'no-create-home': 'M', 'home-dir': 'd', shell: 's', system: 'r',
+  'user-group': 'U', uid: 'u', gid: 'g', groups: 'G', comment: 'c', expiredate: 'e',
+  append: 'a', 'move-home': 'm', login: 'l', lock: 'L', unlock: 'U',
+};
+function parse(args, takesValue, longOptions = {}) {
+  const options = Object.create(null), operands = [];
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i];
+    if (arg === '--') { operands.push(...args.slice(i + 1)); break; }
+    if (arg.startsWith('--')) {
+      const [name, inline] = arg.slice(2).split(/=(.*)/s);
+      const flag = longOptions[name];
+      if (!flag) return [null, operands];
+      const value = takesValue.has(flag) ? inline ?? args[++i] : true;
+      if (value == null) return [null, operands];
+      options[flag] = value;
+      continue;
+    }
+    if (!/^-[a-zA-Z]/.test(arg)) { operands.push(arg); continue; }
+    for (let j = 1; j < arg.length; j++) {
+      const flag = arg[j];
+      if (takesValue.has(flag)) {
+        options[flag] = arg.slice(j + 1) || args[++i];
+        if (options[flag] == null) return [null, operands];
+        break;
+      }
+      options[flag] = true;
+    }
+  }
+  return [options, operands];
+}
+
+const toTable = (entries) => Object.assign(Object.create(null), entries);
+const pathBase = (name) => name.slice(name.lastIndexOf('/') + 1);
+
+export function installPracticeCommands(context) {
+  const { S, fixtures, commands, path, node, lookup, dir, file, ok, fail, applyMode, canWrite, inode, linkCount } = context;
+  S.user = fixtures.user ?? 'alex';
+  S.events = [];
+  S.guided = Object.create(null);
+  S.devices = Object.create(null);
+  S.umask = 0o022;
+  S.accounts = toTable({
+    root: { uid: 0, group: 'root', groups: [], home: '/root', shell: '/bin/bash' },
+    alex: { uid: 1000, group: 'alex', groups: ['sudo'], home: '/home/alex', shell: '/bin/bash', comment: 'Alex', password: true },
+    'www-data': { uid: 33, group: 'www-data', groups: [], home: '/var/www', shell: '/usr/sbin/nologin' },
+  });
+  S.groups = toTable({ root: 0, alex: 1000, sudo: 27, 'www-data': 33 });
+  const updateIdentity = (name) => {
+    S.user = name;
+    Object.assign(S.env, { USER: name, HOME: S.accounts[name].home, SHELL: S.accounts[name].shell });
+  };
+  const seed = (absolute, entry) => {
+    let current = S.fs;
+    const parts = absolute.split('/').filter(Boolean);
+    for (const part of parts.slice(0, -1)) {
+      if (!Object.hasOwn(current.children, part)) current.children[part] = dir({}, 'rwxr-xr-x', 'root');
+      current = current.children[part];
+    }
+    if (parts.length) current.children[parts.at(-1)] = entry;
+  };
+  for (const [name, data] of Object.entries(fixtures.accounts ?? {})) {
+    S.accounts[name] = { groups: [], ...data };
+    S.groups[data.group] ??= data.uid;
+    if (data.createHome) seed(data.home, dir({}, 'rwxr-x---', name));
+  }
+  Object.assign(S.groups, fixtures.groups);
+  seed('/root', dir({}, 'rwx------', 'root'));
+  seed('/srv', dir({}, 'rwxr-xr-x', 'root'));
+  for (const [name, entry] of Object.entries(fixtures.files ?? {})) {
+    const [content, owner = 'alex', mode, group = owner] = Array.isArray(entry) ? entry : [entry];
+    seed(name, { ...(content === null ? dir({}, mode, owner) : file(content, mode, owner)), group });
+  }
+  updateIdentity(S.user);
+  S.cwd = fixtures.cwd ?? S.env.HOME;
+
+  const passwdLine = (name, a) => [name, 'x', a.uid, S.groups[a.group], a.comment ?? '', a.home, a.shell].join(':');
+  const members = (group) => Object.keys(S.accounts).filter((name) => S.accounts[name].groups.includes(group));
+  const groupLine = (name, gid) => [name, 'x', gid, members(name).join(',')].join(':');
+  const passwordStatus = (a) => a.locked || !a.password ? 'L' : 'P';
+  const shadowLine = (name, a) => {
+    const password = a.password ? '$simulated$' : '';
+    return [name, a.locked || !password ? '!' + password : password, a.expired ? 0 : 20780, a.min ?? 0, a.max ?? 99999, a.warn ?? 7, a.inactive ?? '', a.expires ?? '', ''].join(':');
+  };
+  function sync() {
+    const sources = {
+      passwd: Object.entries(S.accounts).map(([name, a]) => passwdLine(name, a)),
+      shadow: Object.entries(S.accounts).map(([name, a]) => shadowLine(name, a)),
+      group: Object.entries(S.groups).map(([name, gid]) => groupLine(name, gid)),
+      gshadow: Object.keys(S.groups).map((name) => `${name}:!::${members(name).join(',')}`),
+    };
+    for (const [name, lines] of Object.entries(sources)) {
+      const hidden = name.endsWith('shadow');
+      seed('/etc/' + name, { ...file(lines.join('\n') + '\n', hidden ? 'rw-r-----' : 'rw-r--r--', 'root'), group: hidden ? 'shadow' : 'root' });
+    }
+  }
+  const nextId = (ids, system = false) => {
+    let id = system ? 999 : 1000;
+    const used = new Set(ids);
+    while (used.has(id)) id += system ? -1 : 1;
+    return id;
+  };
+  const missing = (cmd, name, type = 'user') => fail(`${cmd}: ${type} '${name}' does not exist`, 6);
+  const rootOnly = (cmd, callback) => (args, stdin) => {
+    if (S.user !== 'root') return fail(`${cmd}: Permission denied.`);
+    const result = callback(args, stdin);
+    if (result.code === 0) sync();
+    return result;
+  };
+  const temporaryUser = (name, callback) => {
+    const previous = S.user;
+    updateIdentity(name);
+    try { return callback(); } finally { updateIdentity(previous); }
+  };
+  const runAs = (name, argv, stdin) => {
+    if (!S.accounts[name]) return missing('sudo', name);
+    const [command, ...args] = argv;
+    if (!Object.hasOwn(commands, command)) return fail(`sudo: ${command}: command not found`, 127);
+    return temporaryUser(name, () => commands[command](args, stdin));
+  };
+  const changeOwner = (argv, groupOnly) => {
+    const cmd = groupOnly ? 'chgrp' : 'chown';
+    const recursive = argv.includes('-R');
+    const [spec, ...paths] = argv.filter((arg) => arg !== '-R');
+    if (!paths.length) return fail(`${cmd}: missing operand`);
+    const [name, group] = groupOnly ? ['', spec] : spec.split(':');
+    if (name && !S.accounts[name]) return fail(`${cmd}: invalid user: ‘${name}’`);
+    if (group && S.groups[group] == null) return fail(`${cmd}: invalid group: ‘${group}’`);
+    const change = (entry) => {
+      if (name) entry.owner = name;
+      if (group) entry.group = group;
+      if (recursive && entry.type === 'dir') Object.values(entry.children).forEach(change);
+    };
+    for (const target of paths) {
+      const entry = node(target);
+      if (!entry) return fail(`${cmd}: cannot access '${target}': No such file or directory`);
+      const own = S.accounts[S.user];
+      if (S.user !== 'root' && (entry.owner !== S.user || name || ![own.group, ...own.groups].includes(group))) {
+        return fail(`${cmd}: changing ownership of '${target}': Operation not permitted`);
+      }
+      change(entry);
+    }
+    return ok();
+  };
+
+  Object.assign(commands, {
+    help: () => ok('Linux practice shell. Try pwd, ls, mkdir, id or help.\nPipes and redirects operate on this lab only. Use ↑/↓ for history.'),
+    whoami: () => ok(S.user),
+    printenv: ([key]) => key ? Object.hasOwn(S.env, key) ? ok(S.env[key]) : fail('') : commands.env(),
+    true: () => ok(),
+    false: () => fail(''),
+    date: () => ok('Wed Nov 25 09:00:00 UTC 2026'),
+    id: (args) => {
+      const name = args.find((arg) => !arg.startsWith('-')) ?? S.user;
+      const a = S.accounts[name];
+      if (!a) return fail(`id: ‘${name}’: no such user`);
+      const gs = [a.group, ...a.groups];
+      if (args.includes('-un')) return ok(name);
+      if (args.includes('-gn')) return ok(a.group);
+      if (args.includes('-u')) return ok(String(a.uid));
+      if (args.includes('-g')) return ok(String(S.groups[a.group]));
+      if (args.includes('-Gn')) return ok(gs.join(' '));
+      return ok(`uid=${a.uid}(${name}) gid=${S.groups[a.group]}(${a.group}) groups=${gs.map((g) => `${S.groups[g]}(${g})`).join(',')}`);
+    },
+    groups: ([name]) => {
+      const a = S.accounts[name ?? S.user];
+      return a ? ok((name ? name + ' : ' : '') + [a.group, ...a.groups].join(' ')) : fail(`groups: ‘${name}’: no such user`);
+    },
+    getent: ([db, key]) => {
+      const table = db === 'passwd' ? S.accounts : db === 'group' ? S.groups : null;
+      if (!table) return fail(`Unknown database: ${db}`);
+      const format = db === 'passwd' ? passwdLine : groupLine;
+      if (key == null) return ok(Object.entries(table).map(([name, item]) => format(name, item)).join('\n'));
+      const found = Object.hasOwn(table, key) ? key : Object.keys(table).find((name) => String(table[name]?.uid ?? table[name]) === key);
+      return found ? ok(format(found, table[found])) : fail('', 2);
+    },
+    useradd: rootOnly('useradd', (args) => {
+      const [o, [name]] = parse(args, new Set(['u', 'g', 'G', 'd', 's', 'c', 'e']), userOptions);
+      if (!o || Object.keys(o).some((key) => !'ugGdscermMU'.includes(key))) return fail('useradd: invalid option or missing argument', 2);
+      if (!accountName.test(name ?? '')) return fail('useradd: invalid user name', 3);
+      if (S.accounts[name]) return fail(`useradd: user '${name}' already exists`, 9);
+      const uid = o.u == null ? nextId(Object.values(S.accounts).map((a) => a.uid), o.r) : Number(o.u);
+      if (!Number.isInteger(uid) || uid < 0) return fail(`useradd: invalid user ID '${o.u}'`, 3);
+      if (Object.values(S.accounts).some((a) => a.uid === uid)) return fail(`useradd: UID ${uid} is not unique`, 4);
+      const group = o.g ?? name, groups = o.G ? o.G.split(',') : [];
+      if (o.g && S.groups[o.g] == null) return missing('useradd', o.g, 'group');
+      for (const g of groups) if (S.groups[g] == null) return missing('useradd', g, 'group');
+      S.groups[group] ??= nextId(Object.values(S.groups), o.r);
+      const home = o.d ?? `/home/${name}`, shell = o.s ?? '/bin/sh';
+      S.accounts[name] = { uid, group, groups, home, shell, comment: o.c, expires: o.e };
+      if (o.m && !o.M && !lookup(S.fs, home)) seed(home, { ...dir({}, 'rwxr-x---', name), group });
+      return ok();
+    }),
+    usermod: rootOnly('usermod', (args) => {
+      const [o, [name]] = parse(args, new Set(['u', 'g', 'G', 'd', 's', 'c', 'e', 'l']), userOptions);
+      if (!o || Object.keys(o).some((key) => !'ugGdscelaLmU'.includes(key))) return fail('usermod: invalid option or missing argument', 2);
+      const a = S.accounts[name];
+      if (!a) return missing('usermod', name);
+      if (o.g && S.groups[o.g] == null) return missing('usermod', o.g, 'group');
+      const groups = o.G == null ? null : o.G ? o.G.split(',') : [];
+      for (const g of groups ?? []) if (S.groups[g] == null) return missing('usermod', g, 'group');
+      if (o.l && (!accountName.test(o.l) || S.accounts[o.l])) return fail(`usermod: user '${o.l}' already exists or is invalid`, 9);
+      if (o.u && Object.values(S.accounts).some((account) => account !== a && account.uid === Number(o.u))) return fail(`usermod: UID '${o.u}' already exists`, 4);
+      if (o.d) {
+        const previous = lookup(S.fs, a.home);
+        if (previous && o.m) {
+          if (lookup(S.fs, o.d)) return fail(`usermod: directory ${o.d} exists`, 12);
+          seed(o.d, previous);
+          delete lookup(S.fs, a.home.replace(/\/[^/]+$/, ''))?.children[pathBase(a.home)];
+        }
+        a.home = o.d;
+      }
+      if (o.g) a.group = o.g;
+      if (groups) a.groups = [...new Set(o.a ? [...a.groups, ...groups] : groups)];
+      if (o.s) a.shell = o.s;
+      if (o.c != null) a.comment = o.c;
+      if (o.e != null) a.expires = o.e;
+      if (o.u) a.uid = Number(o.u);
+      if (o.L) a.locked = true;
+      if (o.U) a.locked = false;
+      if (o.l) { S.accounts[o.l] = a; delete S.accounts[name]; }
+      return ok();
+    }),
+    userdel: rootOnly('userdel', (args) => {
+      const [o, [name]] = parse(args, new Set(), { remove: 'r' });
+      if (!o) return fail('userdel: invalid option', 2);
+      const a = S.accounts[name];
+      if (!a) return missing('userdel', name);
+      if (a.uid === 0 || name === 'alex') return fail(`userdel: user ${name} is currently used by the simulation`, 8);
+      if (o.r) delete lookup(S.fs, a.home.replace(/\/[^/]+$/, ''))?.children[pathBase(a.home)];
+      delete S.accounts[name];
+      if (a.group === name && !Object.values(S.accounts).some((entry) => entry.group === name)) delete S.groups[name];
+      return ok();
+    }),
+    groupadd: rootOnly('groupadd', (args) => {
+      const [o, [name]] = parse(args, new Set(['g']));
+      if (!o) return fail('groupadd: invalid option', 2);
+      if (!accountName.test(name ?? '')) return fail('groupadd: invalid group name', 3);
+      if (S.groups[name] != null) return fail(`groupadd: group '${name}' already exists`, 9);
+      const gid = o.g == null ? nextId(Object.values(S.groups), o.r) : Number(o.g);
+      if (!Number.isInteger(gid) || gid < 0) return fail(`groupadd: invalid group ID '${o.g}'`, 3);
+      if (!o.o && Object.values(S.groups).includes(gid)) return fail(`groupadd: GID '${gid}' already exists`, 4);
+      S.groups[name] = gid;
+      return ok();
+    }),
+    groupmod: rootOnly('groupmod', (args) => {
+      const [o, [name]] = parse(args, new Set(['n', 'g']));
+      if (!o) return fail('groupmod: invalid option', 2);
+      if (S.groups[name] == null) return missing('groupmod', name, 'group');
+      if (o.n && S.groups[o.n] != null) return fail(`groupmod: group '${o.n}' already exists`, 9);
+      if (o.g && !o.o && Object.values(S.groups).includes(Number(o.g))) return fail(`groupmod: GID '${o.g}' already exists`, 4);
+      if (o.g) S.groups[name] = Number(o.g);
+      if (o.n) {
+        S.groups[o.n] = S.groups[name];
+        delete S.groups[name];
+        for (const a of Object.values(S.accounts)) {
+          if (a.group === name) a.group = o.n;
+          a.groups = a.groups.map((g) => g === name ? o.n : g);
+        }
+      }
+      return ok();
+    }),
+    groupdel: rootOnly('groupdel', ([name]) => {
+      if (S.groups[name] == null) return missing('groupdel', name, 'group');
+      const primary = Object.keys(S.accounts).find((n) => S.accounts[n].group === name);
+      if (primary) return fail(`groupdel: cannot remove the primary group of user '${primary}'`, 8);
+      delete S.groups[name];
+      for (const a of Object.values(S.accounts)) a.groups = a.groups.filter((g) => g !== name);
+      return ok();
+    }),
+    gpasswd: rootOnly('gpasswd', ([action, name, group]) => {
+      if (!['-a', '-d'].includes(action)) return fail('Usage: gpasswd -a|-d USER GROUP', 2);
+      if (!S.accounts[name]) return missing('gpasswd', name);
+      if (S.groups[group] == null) return missing('gpasswd', group, 'group');
+      const a = S.accounts[name];
+      if (action === '-d' && !a.groups.includes(group)) return fail(`gpasswd: user '${name}' is not a member of '${group}'`);
+      a.groups = action === '-a' ? [...new Set([...a.groups, group])] : a.groups.filter((g) => g !== group);
+      return ok(action === '-a' ? `Adding user ${name} to group ${group}` : `Removing user ${name} from group ${group}`);
+    }),
+    passwd: (args) => {
+      const [o, [name = S.user]] = parse(args, new Set(), { lock: 'l', unlock: 'u', status: 'S', expire: 'e' });
+      if (!o) return fail('passwd: invalid option', 2);
+      const a = S.accounts[name];
+      if (!a) return missing('passwd', name);
+      if (name !== S.user && S.user !== 'root' || (o.l || o.u || o.e) && S.user !== 'root') return fail('passwd: Permission denied.');
+      if (o.S) return ok(`${name} ${passwordStatus(a)} ${a.expired ? '01/01/1970' : '11/22/2026'} ${a.min ?? 0} ${a.max ?? 99999} ${a.warn ?? 7} ${a.inactive ?? -1}`);
+      if (o.l) a.locked = true;
+      else if (o.u) {
+        if (!a.password) return fail('passwd: unlocking the password would result in a passwordless account.');
+        a.locked = false;
+      } else if (o.e) a.expired = true;
+      else { a.password = true; a.locked = false; a.expired = false; }
+      sync();
+      const action = o.l || o.u ? 'passwd: password changed.' : o.e ? 'passwd: password expiry information changed.' : 'passwd: password updated successfully\n[Simulated password set. No password was collected.]';
+      return ok(action);
+    },
+    chage: rootOnly('chage', (args) => {
+      const [o, [name]] = parse(args, new Set(['m', 'M', 'W', 'd', 'I', 'E']));
+      if (!o) return fail('chage: invalid option', 2);
+      const a = S.accounts[name];
+      if (!a) return missing('chage', name);
+      if (o.l) return ok(`Last password change\t\t: ${a.expired ? 'password must be changed' : 'Nov 22, 2026'}\nAccount expires\t\t\t: ${a.expires || 'never'}\nMinimum number of days between password change\t: ${a.min ?? 0}\nMaximum number of days between password change\t: ${a.max ?? 99999}`);
+      for (const [flag, key] of Object.entries({ m: 'min', M: 'max', W: 'warn', I: 'inactive', E: 'expires' })) if (o[flag] != null) a[key] = o[flag];
+      if (o.d != null) a.expired = o.d === '0';
+      return ok();
+    }),
+    sudo: (args, stdin) => {
+      if (S.user !== 'root' && !S.accounts[S.user].groups.includes('sudo')) return fail(`${S.user} is not in the sudoers file.`);
+      if (!args.length) return fail('usage: sudo [-u user] command', 1);
+      if (args[0] === '-u') return runAs(args[1], args.slice(2), stdin);
+      if (args[0] === '-l') return ok(`User ${S.user} may run the following commands on web01:\n    (ALL : ALL) ALL`);
+      return runAs('root', args, stdin);
+    },
+    su: (args) => {
+      const user = args.find((arg) => !arg.startsWith('-')) ?? 'root';
+      const target = S.accounts[user];
+      if (!target) return missing('su', user);
+      if (S.user !== 'root' && (!target.password || target.locked) && !S.accounts[S.user].groups.includes('sudo')) return fail('su: Authentication failure');
+      if (target.shell.endsWith('nologin')) return fail('This account is currently not available.');
+      const commandAt = args.indexOf('-c');
+      if (commandAt >= 0) return runAs(user, (args[commandAt + 1] ?? '').split(/\s+/));
+      S.previousUser = S.user;
+      updateIdentity(user);
+      if (args.includes('-') || args.includes('-l')) S.cwd = target.home;
+      return ok();
+    },
+    exit: () => {
+      if (!S.previousUser) return ok('exit');
+      updateIdentity(S.previousUser);
+      S.previousUser = undefined;
+      S.cwd = S.env.HOME;
+      return ok('logout');
+    },
+    chown: (args) => changeOwner(args, false),
+    chgrp: (args) => changeOwner(args, true),
+    umask: ([mask]) => {
+      if (!mask) return ok(S.umask.toString(8).padStart(4, '0'));
+      if (mask === '-S') {
+        const permissions = applyMode('---------', (0o777 & ~S.umask).toString(8).padStart(3, '0'));
+        return ok(['u', 'g', 'o'].map((key, index) => key + '=' + permissions.slice(index * 3, index * 3 + 3).replaceAll('-', '')).join(','));
+      }
+      if (!/^[0-7]{1,4}$/.test(mask)) return fail(`bash: umask: ${mask}: octal number out of range`, 2);
+      S.umask = parseInt(mask, 8);
+      return ok();
+    },
+    stat: (args) => {
+      const options = args[0] === '-c' ? args.slice(0, 2) : [];
+      const files = args.slice(options.length);
+      if (!files.length) return fail('stat: missing operand');
+      const lines = [];
+      for (const name of files) {
+        const entry = node(name);
+        if (!entry) return fail(`stat: cannot statx '${name}': No such file or directory`);
+        const group = entry.group ?? entry.owner;
+        const perms = [0, 3, 6].map((i) => (entry.mode[i] === 'r' ? 4 : 0) + (entry.mode[i + 1] === 'w' ? 2 : 0) + (/[xst]/.test(entry.mode[i + 2]) ? 1 : 0)).join('');
+        const special = (/[sS]/.test(entry.mode[2]) ? 4 : 0) + (/[sS]/.test(entry.mode[5]) ? 2 : 0) + (/[tT]/.test(entry.mode[8]) ? 1 : 0);
+        const symbolic = (entry.type === 'dir' ? 'd' : '-') + entry.mode;
+        if (options.length) {
+          const spec = { a: (special || '') + perms, A: symbolic, U: entry.owner, G: group, n: name, i: inode(entry), h: linkCount(entry), s: entry.type === 'dir' ? 4096 : entry.content.length };
+          lines.push(options[1].replace(/%([aAUGnihs])/g, (_, key) => spec[key]));
+        } else lines.push(`  File: ${name}\n  Size: ${entry.type === 'dir' ? 4096 : entry.content.length}\nAccess: (${special}${perms}/${symbolic})  Uid: (${S.accounts[entry.owner]?.uid ?? '?'}/${entry.owner})  Gid: (${S.groups[group] ?? '?'}/${group})`);
+      }
+      return ok(lines.join('\n'));
+    },
+    file: (args) => ok(args.map((name) => {
+      const entry = node(name);
+      return name + ': ' + (entry?.type === 'dir' ? 'directory' : entry ? entry.content ? 'ASCII text' : 'empty' : "cannot open (No such file or directory)");
+    }).join('\n')),
+    install: (args) => {
+      const [o, paths] = parse(args, new Set(['m', 'o', 'g']));
+      if (!o) return fail('install: invalid option', 2);
+      if (!o.d || !paths.length) return fail('install: this simulation supports install -d');
+      const result = commands.mkdir(['-p', ...paths]);
+      if (result.code) return result;
+      if (o.o || o.g) {
+        const changed = changeOwner([`${o.o ?? ''}:${o.g ?? ''}`, ...paths], false);
+        if (changed.code) return changed;
+      }
+      return o.m ? commands.chmod([o.m, ...paths]) : ok();
+    },
+  });
+  installFileCommands({ ...context, seed });
+  installSystemCommands({ ...context, seed });
+  installMachineCommands({ ...context, seed });
+  sync();
+}

@@ -1,41 +1,9 @@
-# Dependencies & virtualenvs
 node_modules/
-backend/venv/
-venv/
-__pycache__/
-*.py[cod]
-*$py.class
-
-# Build artifacts
-dist/
-build/
-
-# Catalyst AppSail bundled dependencies & built static output
-appsail/*
-!appsail/app-config.json
-!appsail/requirements.txt
-!appsail/main.py
-!appsail/auth.py
-!appsail/database.py
-!appsail/models.py
-!appsail/schemas.py
-!appsail/seed.py
-
-# Secrets, SSH keys, local configs & databases
-*.pem
-*.key
-ssh_config.json
+.npm/
+.DS_Store
+*.log
 .env
 .env.local
-.env.*.local
-*.db
-*.sqlite
-*.sqlite3
-backend/uploads/*
-appsail/uploads/*
-backend/sandbox_workspace/
-
-# OS & editor files
-.DS_Store
-Thumbs.db
-*.log
+site/
+dist/
+.vite/

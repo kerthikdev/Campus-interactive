@@ -1,0 +1,143 @@
+// Lesson: scale up vs scale out.
+export default {
+  subtitle: 'Two ways to handle more traffic — a bigger machine, or more machines — and what each costs you.',
+  minutes: 9,
+  level: 'Beginner',
+  metrics: [
+    { id: 'users', label: 'Users', icon: 'users' },
+    { id: 'rps', label: 'Requests / s', icon: 'activity' },
+    { id: 'latency', label: 'p95 latency', icon: 'timer' },
+    { id: 'cost', label: 'Cost / month', icon: 'coins' },
+  ],
+  legend: [
+    { kind: 'request', label: 'request' },
+    { kind: 'fail', label: 'failed request' },
+  ],
+  nodes: {
+    users: { kind: 'users', x: 0, y: 0, label: 'users' },
+    server: { kind: 'server', x: 1.5, y: -9, label: 'Server' },
+    big: { kind: 'server', x: 1.5, y: -9.5, s: 4.0, h: 2.4, label: 'Big server', sub: '64 cores' },
+    lb: { kind: 'lb', x: 1.5, y: -9, label: 'Load Balancer' },
+    a: { kind: 'server', x: -4.5, y: -16, label: 'Server A' },
+    b: { kind: 'server', x: 1.5, y: -16, label: 'Server B' },
+    c: { kind: 'server', x: 7.5, y: -16, label: 'Server C' },
+  },
+  learn: [
+    { text: 'Why one server eventually runs out of room', at: 1 },
+    { text: 'Scaling up: simple, but capped and fragile', at: 3 },
+    { text: 'Scaling out: many machines behind one front door', at: 5 },
+    { text: 'Autoscaling capacity to follow demand', at: 7 },
+  ],
+  steps: [
+    {
+      short: 'One server', tag: 'setup', title: 'It starts with one server',
+      body: [
+        'Every product starts here: one machine runs the app. It’s cheap, easy to deploy and easy to reason about.',
+        'A few hundred users a day barely make it sweat.',
+      ],
+      show: ['users', 'server'], edges: [['users', 'server']],
+      flows: [{ path: ['users', 'server'], kind: 'request', count: 1, period: 1800 }],
+      stats: { server: { cpu: 12 } }, crowds: { users: 3 },
+      metrics: { users: '500', rps: '5', latency: '80 ms', cost: '$40' },
+    },
+    {
+      short: 'Viral', tag: 'problem', title: 'Then you go viral',
+      body: [
+        'A post takes off and traffic jumps <b>100×</b> overnight. Requests queue up, the CPU pins at the top, and pages crawl.',
+        'Some requests time out entirely.',
+      ],
+      callout: { type: 'warn', text: 'Once a server is near 100% CPU, latency doesn’t grow gently — it explodes.' },
+      changes: [{ op: '~', text: 'Users 500 → 50,000' }, { op: '~', text: 'CPU 12% → 98%' }],
+      states: { server: 'hot' }, badges: { server: '180 queued' },
+      flows: [
+        { path: ['users', 'server'], kind: 'request', count: 6, period: 1400 },
+        { path: ['server', 'users'], kind: 'fail', count: 1, period: 1800, delay: 600 },
+      ],
+      stats: { server: { cpu: 98 } }, crowds: { users: 16 },
+      metrics: { users: '50,000', rps: '500', latency: { v: '2.4 s', tone: 'bad' } },
+    },
+    {
+      short: 'Scale up', tag: 'technique', title: 'Way 1 — scale up',
+      body: [
+        '<b>Vertical scaling</b>: swap the box for a bigger one — more cores, more RAM, faster disks. No code changes needed.',
+        'Latency drops right back down. Easy win.',
+      ],
+      changes: [{ op: '+', text: '64-core machine' }, { op: '~', text: 'Cost $40 → $900' }],
+      show: ['users', 'big'], states: {}, badges: {}, edges: [['users', 'big']],
+      flows: [{ path: ['users', 'big'], kind: 'request', count: 6, period: 1400 }],
+      stats: { big: { cpu: 35 } },
+      metrics: { latency: { v: '90 ms', tone: 'good' }, cost: '$900' },
+    },
+    {
+      short: 'Ceiling', tag: 'tradeoff', title: '…until you hit the ceiling',
+      body: [
+        'Growth continues. The next size up costs 4× more for 2× the power — and eventually there <b>is</b> no bigger machine to buy.',
+        'Vertical scaling has a hard limit, and the price curve gets steep long before it.',
+      ],
+      changes: [{ op: '~', text: 'Users 50k → 400k' }, { op: '~', text: 'CPU 35% → 96%' }],
+      states: { big: 'hot' }, badges: { big: 'largest size available' },
+      flows: [{ path: ['users', 'big'], kind: 'request', count: 10, period: 1300 }],
+      stats: { big: { cpu: 96 } }, crowds: { users: 24 },
+      metrics: { users: '400,000', rps: '4,000', latency: { v: '1.6 s', tone: 'bad' }, cost: { v: '$6,000', tone: 'warn' } },
+    },
+    {
+      short: 'SPOF', tag: 'problem', title: '…and it’s a single point of failure',
+      body: [
+        'Worse: it’s still <b>one</b> machine. A disk dies, a kernel panics, a deploy goes wrong — and the whole product is offline.',
+        'No matter how big it is, one box means one failure takes everything down.',
+      ],
+      callout: { type: 'warn', text: 'A single point of failure (SPOF) is any part whose failure takes the whole system down.' },
+      states: { big: 'down' }, badges: { big: 'offline' },
+      flows: [{ path: ['users', 'big'], kind: 'fail', count: 5, period: 1500 }],
+      stats: {},
+      metrics: { rps: { v: '0', tone: 'bad' }, latency: { v: 'timeout', tone: 'bad' } },
+    },
+    {
+      short: 'Scale out', tag: 'solution', title: 'Way 2 — scale out',
+      body: [
+        '<b>Horizontal scaling</b>: run many ordinary servers side by side, with a <b>load balancer</b> in front spreading requests between them.',
+        'Need more capacity? Add another box. One dies? The others keep serving.',
+      ],
+      callout: { type: 'key', text: 'Horizontal scaling only works if servers are interchangeable — keep state out of them (see Stateless Services).' },
+      changes: [{ op: '+', text: 'Load balancer' }, { op: '+', text: '3 servers' }],
+      show: ['users', 'lb', 'a', 'b', 'c'], states: {}, badges: {},
+      edges: [['users', 'lb'], ['lb', 'a'], ['lb', 'b'], ['lb', 'c']],
+      flows: [
+        { path: ['users', 'lb', 'a'], kind: 'request', period: 2100 },
+        { path: ['users', 'lb', 'b'], kind: 'request', period: 2100, delay: 700 },
+        { path: ['users', 'lb', 'c'], kind: 'request', period: 2100, delay: 1400 },
+      ],
+      stats: { a: { cpu: 45 }, b: { cpu: 48 }, c: { cpu: 44 } },
+      metrics: { rps: '4,000', latency: { v: '95 ms', tone: 'good' }, cost: '$1,500' },
+    },
+    {
+      short: 'Idle nights', tag: 'tradeoff', title: 'Peak capacity, idle all night',
+      body: [
+        'Traffic follows the sun. At 3 a.m. you’re paying for three servers doing almost nothing.',
+        'Sizing for the peak 24/7 wastes money most of the day.',
+      ],
+      changes: [{ op: '~', text: 'Night traffic −90%' }],
+      flows: [{ path: ['users', 'lb', 'b'], kind: 'request', period: 3000 }],
+      stats: { a: { cpu: 4 }, b: { cpu: 6 }, c: { cpu: 3 } }, crowds: { users: 4 },
+      states: { a: 'dim', c: 'dim' },
+      metrics: { users: '40,000', rps: '400', cost: { v: '$1,500', tone: 'warn' } },
+    },
+    {
+      short: 'Autoscale', tag: 'recap', title: 'Autoscaling: follow the demand',
+      body: [
+        'An <b>autoscaler</b> watches load and adds servers when CPU climbs, removes them when it falls. You pay for what you use.',
+        'Recap: scale <b>up</b> for simplicity early on; scale <b>out</b> for capacity and resilience; autoscale to keep the bill sane.',
+      ],
+      callout: { type: 'key', text: 'Next: how the load balancer decides who gets each request.' },
+      changes: [{ op: '-', text: 'Server C (scaled in)' }],
+      show: ['users', 'lb', 'a', 'b'], states: {},
+      edges: [['users', 'lb'], ['lb', 'a'], ['lb', 'b']],
+      flows: [
+        { path: ['users', 'lb', 'a'], kind: 'request', period: 2000 },
+        { path: ['users', 'lb', 'b'], kind: 'request', period: 2000, delay: 1000 },
+      ],
+      stats: { a: { cpu: 52 }, b: { cpu: 55 } }, crowds: { users: 12 },
+      metrics: { users: '120,000', rps: '1,200', latency: { v: '90 ms', tone: 'good' }, cost: { v: '$700', tone: 'good' } },
+    },
+  ],
+};

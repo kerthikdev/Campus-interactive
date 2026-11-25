@@ -1,0 +1,1069 @@
+{
+  "pages": {
+    "m05/overview/s1": {
+      "markdown": "# Linux Administration Masterclass — Module 5: Package Management\n\nBeginner → Intermediate → Advanced → Production DevOps / Cloud / SRE\n\nLinux Package Management is the process of **installing, updating, removing, verifying, and securing software** on Linux systems.\n\nAs a DevOps engineer, you must understand not only how to install software but also how package managers resolve dependencies, use repositories, verify packages, handle versions, and affect production system reliability.\n\nThis module covers:\n\n- **Debian/Ubuntu:** `apt`, `dpkg`\n- **RHEL/Amazon Linux/Fedora:** `dnf`, `yum`, `rpm`\n- **Language ecosystems:** Python `pip`, Node.js `npm`, Ruby `gem`\n- **Production engineering:** repositories, GPG signatures, version pinning, patching, automation, troubleshooting, and software supply-chain security.\n\n## Complete syllabus\n\n1. Package management fundamentals\n2. Packages, repositories, metadata, and dependencies\n3. Debian package management with apt\n4. Low-level Debian package management with dpkg\n5. RHEL-family package management with dnf and yum\n6. Low-level RPM package management with rpm\n7. apt vs dnf vs dpkg vs rpm\n8. Python package management with pip\n9. Node.js package management with npm\n10. Ruby package management with gem\n11. Package versions, pinning, and lockfiles\n12. Repository configuration and package trust\n13. Security updates and production patch management\n14. Package troubleshooting and recovery\n15. Automation using Ansible and Docker\n16. Hands-on labs and interview questions\n",
+      "html": "<h3 id=\"theory-linux-administration-masterclass-module-5-package-management\">Linux Administration Masterclass — Module 5: Package Management</h3><p>Beginner → Intermediate → Advanced → Production DevOps / Cloud / SRE</p>\n<p>Linux Package Management is the process of <strong>installing, updating, removing, verifying, and securing software</strong> on Linux systems.</p>\n<p>As a DevOps engineer, you must understand not only how to install software but also how package managers resolve dependencies, use repositories, verify packages, handle versions, and affect production system reliability.</p>\n<p>This module covers:</p>\n<ul>\n<li><strong>Debian/Ubuntu:</strong> <code>apt</code>, <code>dpkg</code></li>\n<li><strong>RHEL/Amazon Linux/Fedora:</strong> <code>dnf</code>, <code>yum</code>, <code>rpm</code></li>\n<li><strong>Language ecosystems:</strong> Python <code>pip</code>, Node.js <code>npm</code>, Ruby <code>gem</code></li>\n<li><strong>Production engineering:</strong> repositories, GPG signatures, version pinning, patching, automation, troubleshooting, and software supply-chain security.</li>\n</ul>\n<h4 id=\"theory-complete-syllabus\">Complete syllabus</h4><ol>\n<li>Package management fundamentals</li>\n<li>Packages, repositories, metadata, and dependencies</li>\n<li>Debian package management with apt</li>\n<li>Low-level Debian package management with dpkg</li>\n<li>RHEL-family package management with dnf and yum</li>\n<li>Low-level RPM package management with rpm</li>\n<li>apt vs dnf vs dpkg vs rpm</li>\n<li>Python package management with pip</li>\n<li>Node.js package management with npm</li>\n<li>Ruby package management with gem</li>\n<li>Package versions, pinning, and lockfiles</li>\n<li>Repository configuration and package trust</li>\n<li>Security updates and production patch management</li>\n<li>Package troubleshooting and recovery</li>\n<li>Automation using Ansible and Docker</li>\n<li>Hands-on labs and interview questions</li>\n</ol>\n",
+      "headings": [
+        {
+          "id": "theory-linux-administration-masterclass-module-5-package-management",
+          "label": "Linux Administration Masterclass — Module 5: Package Management",
+          "depth": 1
+        },
+        {
+          "id": "theory-complete-syllabus",
+          "label": "Complete syllabus",
+          "depth": 2
+        }
+      ]
+    },
+    "m05/p1/s1": {
+      "markdown": "## 1. Package management fundamentals\n\n### 1.1 What is a software package?\n\nA software package is a distributable unit containing software files and metadata needed to install or manage a program.\n\nA Linux package may include:\n\n- Executable files.\n- Shared libraries.\n- Configuration files.\n- Documentation.\n- Dependency declarations.\n- Version and architecture information.\n- Installation, upgrade, or removal scripts.\n\nExamples include `nginx`, `openssh-server`, `curl`, `python3`, and `git`.\n",
+      "html": "<h3 id=\"theory-1-package-management-fundamentals\">1. Package management fundamentals</h3><h4 id=\"theory-1-1-what-is-a-software-package\">1.1 What is a software package?</h4><p>A software package is a distributable unit containing software files and metadata needed to install or manage a program.</p>\n<p>A Linux package may include:</p>\n<ul>\n<li>Executable files.</li>\n<li>Shared libraries.</li>\n<li>Configuration files.</li>\n<li>Documentation.</li>\n<li>Dependency declarations.</li>\n<li>Version and architecture information.</li>\n<li>Installation, upgrade, or removal scripts.</li>\n</ul>\n<p>Examples include <code>nginx</code>, <code>openssh-server</code>, <code>curl</code>, <code>python3</code>, and <code>git</code>.</p>\n",
+      "headings": [
+        {
+          "id": "theory-1-package-management-fundamentals",
+          "label": "1. Package management fundamentals",
+          "depth": 2
+        },
+        {
+          "id": "theory-1-1-what-is-a-software-package",
+          "label": "1.1 What is a software package?",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p1/s2": {
+      "markdown": "### 1.2 What is a package manager?\n\nA package manager is software that manages the installation, upgrade, removal, and tracking of packages.\n\nIt can also handle dependency resolution and package verification, depending on the tool.\n\nFor example, installing Nginx may require additional libraries. A high-level package manager can determine and install the required dependencies.\n",
+      "html": "<h3 id=\"theory-1-2-what-is-a-package-manager\">1.2 What is a package manager?</h3><p>A package manager is software that manages the installation, upgrade, removal, and tracking of packages.</p>\n<p>It can also handle dependency resolution and package verification, depending on the tool.</p>\n<p>For example, installing Nginx may require additional libraries. A high-level package manager can determine and install the required dependencies.</p>\n",
+      "headings": [
+        {
+          "id": "theory-1-2-what-is-a-package-manager",
+          "label": "1.2 What is a package manager?",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p1/s3": {
+      "markdown": "### 1.3 How package installation works\n\n| Installation stage | What happens |\n| --- | --- |\n| Administrator request | For example, `sudo apt install nginx` |\n| Repository metadata | Consult available versions and dependencies |\n| Dependency resolution | Select compatible packages and versions |\n| Download and verification | Retrieve packages and verify trusted metadata or signatures |\n| Installation transaction | Unpack files, run permitted package scripts and update the package database |\n| Installed software | Executables, libraries, configuration and possibly systemd units |\n\nThis is a conceptual flow. APT typically authenticates signed repository metadata and package hashes, while RPM-based systems can verify RPM signatures according to repository configuration.\n",
+      "html": "<h3 id=\"theory-1-3-how-package-installation-works\">1.3 How package installation works</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Installation stage</th>\n<th>What happens</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Administrator request</td>\n<td>For example, <code>sudo apt install nginx</code></td>\n</tr>\n<tr>\n<td>Repository metadata</td>\n<td>Consult available versions and dependencies</td>\n</tr>\n<tr>\n<td>Dependency resolution</td>\n<td>Select compatible packages and versions</td>\n</tr>\n<tr>\n<td>Download and verification</td>\n<td>Retrieve packages and verify trusted metadata or signatures</td>\n</tr>\n<tr>\n<td>Installation transaction</td>\n<td>Unpack files, run permitted package scripts and update the package database</td>\n</tr>\n<tr>\n<td>Installed software</td>\n<td>Executables, libraries, configuration and possibly systemd units</td>\n</tr>\n</tbody></table>\n</div>\n<p>This is a conceptual flow. APT typically authenticates signed repository metadata and package hashes, while RPM-based systems can verify RPM signatures according to repository configuration.</p>\n",
+      "headings": [
+        {
+          "id": "theory-1-3-how-package-installation-works",
+          "label": "1.3 How package installation works",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p1/s4": {
+      "markdown": "### 1.4 Package managers by distribution\n\n| Linux distribution | High-level manager | Low-level package tool | Format |\n| ------------------ | ------------------ | ---------------------- | ------ |\n| Ubuntu             | `apt`              | `dpkg`                 | `.deb` |\n| Debian             | `apt`              | `dpkg`                 | `.deb` |\n| RHEL 9/10          | `dnf`              | `rpm`                  | `.rpm` |\n| Rocky Linux        | `dnf`              | `rpm`                  | `.rpm` |\n| AlmaLinux          | `dnf`              | `rpm`                  | `.rpm` |\n| Fedora             | `dnf`              | `rpm`                  | `.rpm` |\n| Amazon Linux 2023  | `dnf`              | `rpm`                  | `.rpm` |\n| Amazon Linux 2     | `yum`              | `rpm`                  | `.rpm` |\n\nOn some modern RHEL-family distributions, `yum` is a compatibility interface to DNF. It is not necessarily a separate package-management implementation.\n",
+      "html": "<h3 id=\"theory-1-4-package-managers-by-distribution\">1.4 Package managers by distribution</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Linux distribution</th>\n<th>High-level manager</th>\n<th>Low-level package tool</th>\n<th>Format</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Ubuntu</td>\n<td><code>apt</code></td>\n<td><code>dpkg</code></td>\n<td><code>.deb</code></td>\n</tr>\n<tr>\n<td>Debian</td>\n<td><code>apt</code></td>\n<td><code>dpkg</code></td>\n<td><code>.deb</code></td>\n</tr>\n<tr>\n<td>RHEL 9/10</td>\n<td><code>dnf</code></td>\n<td><code>rpm</code></td>\n<td><code>.rpm</code></td>\n</tr>\n<tr>\n<td>Rocky Linux</td>\n<td><code>dnf</code></td>\n<td><code>rpm</code></td>\n<td><code>.rpm</code></td>\n</tr>\n<tr>\n<td>AlmaLinux</td>\n<td><code>dnf</code></td>\n<td><code>rpm</code></td>\n<td><code>.rpm</code></td>\n</tr>\n<tr>\n<td>Fedora</td>\n<td><code>dnf</code></td>\n<td><code>rpm</code></td>\n<td><code>.rpm</code></td>\n</tr>\n<tr>\n<td>Amazon Linux 2023</td>\n<td><code>dnf</code></td>\n<td><code>rpm</code></td>\n<td><code>.rpm</code></td>\n</tr>\n<tr>\n<td>Amazon Linux 2</td>\n<td><code>yum</code></td>\n<td><code>rpm</code></td>\n<td><code>.rpm</code></td>\n</tr>\n</tbody></table>\n</div>\n<p>On some modern RHEL-family distributions, <code>yum</code> is a compatibility interface to DNF. It is not necessarily a separate package-management implementation.</p>\n",
+      "headings": [
+        {
+          "id": "theory-1-4-package-managers-by-distribution",
+          "label": "1.4 Package managers by distribution",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p1/s5": {
+      "markdown": "### 1.5 Identify your Linux distribution\n\nBefore using any package manager:\n\n```bash\ncat /etc/os-release\n```\n\nExample Ubuntu output:\n\n```text\nNAME=\"Ubuntu\"\nID=ubuntu\nID_LIKE=debian\n```\n\nExample Amazon Linux 2023 output:\n\n```text\nNAME=\"Amazon Linux\"\nID=\"amzn\"\nVERSION_ID=\"2023\"\nID_LIKE=\"fedora\"\n```\n\nDo not assume `apt` exists on Amazon Linux or `dnf` exists on Ubuntu.\n",
+      "html": "<h3 id=\"theory-1-5-identify-your-linux-distribution\">1.5 Identify your Linux distribution</h3><p>Before using any package manager:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /etc/os-release\n</code></pre></figure>\n<p>Example Ubuntu output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>NAME=&quot;Ubuntu&quot;\nID=ubuntu\nID_LIKE=debian\n</code></pre></figure>\n<p>Example Amazon Linux 2023 output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>NAME=&quot;Amazon Linux&quot;\nID=&quot;amzn&quot;\nVERSION_ID=&quot;2023&quot;\nID_LIKE=&quot;fedora&quot;\n</code></pre></figure>\n<p>Do not assume <code>apt</code> exists on Amazon Linux or <code>dnf</code> exists on Ubuntu.</p>\n",
+      "headings": [
+        {
+          "id": "theory-1-5-identify-your-linux-distribution",
+          "label": "1.5 Identify your Linux distribution",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p2/s1": {
+      "markdown": "## 2. Packages, dependencies, and repositories\n\n### 2.1 What is a dependency?\n\nA dependency is another software component required by a package or application.\n\nFor example:\n\n```text\nApplication\n    |\n    +-- Python runtime\n    |\n    +-- Shared library\n    |\n    +-- Other runtime dependencies\n```\n\nDependencies can be direct or transitive.\n\nA direct dependency is explicitly required by your application. A transitive dependency is required by another dependency.\n",
+      "html": "<h3 id=\"theory-2-packages-dependencies-and-repositories\">2. Packages, dependencies, and repositories</h3><h4 id=\"theory-2-1-what-is-a-dependency\">2.1 What is a dependency?</h4><p>A dependency is another software component required by a package or application.</p>\n<p>For example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Application\n    |\n    +-- Python runtime\n    |\n    +-- Shared library\n    |\n    +-- Other runtime dependencies\n</code></pre></figure>\n<p>Dependencies can be direct or transitive.</p>\n<p>A direct dependency is explicitly required by your application. A transitive dependency is required by another dependency.</p>\n",
+      "headings": [
+        {
+          "id": "theory-2-packages-dependencies-and-repositories",
+          "label": "2. Packages, dependencies, and repositories",
+          "depth": 2
+        },
+        {
+          "id": "theory-2-1-what-is-a-dependency",
+          "label": "2.1 What is a dependency?",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p2/s2": {
+      "markdown": "### 2.2 Dependency conflicts\n\nSuppose Application A requires Library X version 1, while Application B requires an incompatible version 2.\n\nInstalling both into a shared environment may cause conflicts.\n\nSystem package managers use dependency constraints and distribution policies to resolve compatible combinations, but not every combination is possible.\n\nLanguage-level virtual environments and containers help isolate application dependencies.\n",
+      "html": "<h3 id=\"theory-2-2-dependency-conflicts\">2.2 Dependency conflicts</h3><p>Suppose Application A requires Library X version 1, while Application B requires an incompatible version 2.</p>\n<p>Installing both into a shared environment may cause conflicts.</p>\n<p>System package managers use dependency constraints and distribution policies to resolve compatible combinations, but not every combination is possible.</p>\n<p>Language-level virtual environments and containers help isolate application dependencies.</p>\n",
+      "headings": [
+        {
+          "id": "theory-2-2-dependency-conflicts",
+          "label": "2.2 Dependency conflicts",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p2/s3": {
+      "markdown": "### 2.3 What is a repository?\n\nA repository is a source of package files and associated metadata.\n\nExamples:\n\n- Official Ubuntu repositories.\n- Official Debian repositories.\n- RHEL repositories.\n- Amazon Linux repositories.\n- Organization-controlled internal repositories.\n- Approved vendor repositories.\n\nA repository may expose different package versions, architectures, and update channels.\n\n**Security principle:** Only configure repositories you trust. Repository configuration can affect which code is installed and executed with elevated privileges.\n",
+      "html": "<h3 id=\"theory-2-3-what-is-a-repository\">2.3 What is a repository?</h3><p>A repository is a source of package files and associated metadata.</p>\n<p>Examples:</p>\n<ul>\n<li>Official Ubuntu repositories.</li>\n<li>Official Debian repositories.</li>\n<li>RHEL repositories.</li>\n<li>Amazon Linux repositories.</li>\n<li>Organization-controlled internal repositories.</li>\n<li>Approved vendor repositories.</li>\n</ul>\n<p>A repository may expose different package versions, architectures, and update channels.</p>\n<p><strong>Security principle:</strong> Only configure repositories you trust. Repository configuration can affect which code is installed and executed with elevated privileges.</p>\n",
+      "headings": [
+        {
+          "id": "theory-2-3-what-is-a-repository",
+          "label": "2.3 What is a repository?",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p3/s1": {
+      "markdown": "## 3. Debian-based package management — `apt`\n\n`apt` is a high-level package-management interface commonly used on Ubuntu and Debian.\n\nIt handles repository metadata, dependency resolution, installation, upgrades, and removals.\n\n### 3.1 Update package metadata\n\n```bash\nsudo apt update\n```\n\nThis refreshes local information about available packages.\n\nIt does **not** upgrade all installed software.\n",
+      "html": "<h3 id=\"theory-3-debian-based-package-management-apt\">3. Debian-based package management — <code>apt</code></h3><p><code>apt</code> is a high-level package-management interface commonly used on Ubuntu and Debian.</p>\n<p>It handles repository metadata, dependency resolution, installation, upgrades, and removals.</p>\n<h4 id=\"theory-3-1-update-package-metadata\">3.1 Update package metadata</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apt update\n</code></pre></figure>\n<p>This refreshes local information about available packages.</p>\n<p>It does <strong>not</strong> upgrade all installed software.</p>\n",
+      "headings": [
+        {
+          "id": "theory-3-debian-based-package-management-apt",
+          "label": "3. Debian-based package management — apt",
+          "depth": 2
+        },
+        {
+          "id": "theory-3-1-update-package-metadata",
+          "label": "3.1 Update package metadata",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p3/s2": {
+      "markdown": "### 3.2 Install packages\n\n```bash\nsudo apt install nginx\n```\n\nInstall multiple packages:\n\n```bash\nsudo apt install git curl wget\n```\n\nInstall without an interactive confirmation prompt:\n\n```bash\nsudo apt install -y nginx\n```\n\nIn automation, `-y` should be used only when the planned changes are understood.\n",
+      "html": "<h3 id=\"theory-3-2-install-packages\">3.2 Install packages</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apt install nginx\n</code></pre></figure>\n<p>Install multiple packages:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apt install git curl wget\n</code></pre></figure>\n<p>Install without an interactive confirmation prompt:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apt install -y nginx\n</code></pre></figure>\n<p>In automation, <code>-y</code> should be used only when the planned changes are understood.</p>\n",
+      "headings": [
+        {
+          "id": "theory-3-2-install-packages",
+          "label": "3.2 Install packages",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p3/s3": {
+      "markdown": "### 3.3 Search for packages\n\n```bash\napt search nginx\n```\n\nDisplay package details:\n\n```bash\napt show nginx\n```\n\nCheck installed package version:\n\n```bash\napt list --installed nginx\n```\n\nList all installed packages:\n\n```bash\napt list --installed\n```\n",
+      "html": "<h3 id=\"theory-3-3-search-for-packages\">3.3 Search for packages</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>apt search nginx\n</code></pre></figure>\n<p>Display package details:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>apt show nginx\n</code></pre></figure>\n<p>Check installed package version:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>apt list --installed nginx\n</code></pre></figure>\n<p>List all installed packages:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>apt list --installed\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-3-3-search-for-packages",
+          "label": "3.3 Search for packages",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p3/s4": {
+      "markdown": "### 3.4 Upgrade packages\n\n```bash\nsudo apt upgrade\n```\n\nThis upgrades installed packages where the requested changes can be performed without removing installed packages under APT's normal upgrade behavior.\n\nFor a more comprehensive dependency-changing upgrade:\n\n```bash\nsudo apt full-upgrade\n```\n\n`full-upgrade` may remove packages to resolve dependency changes.\n\n**Production warning:** Review the proposed transaction before approving removals or major changes.\n",
+      "html": "<h3 id=\"theory-3-4-upgrade-packages\">3.4 Upgrade packages</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apt upgrade\n</code></pre></figure>\n<p>This upgrades installed packages where the requested changes can be performed without removing installed packages under APT&#39;s normal upgrade behavior.</p>\n<p>For a more comprehensive dependency-changing upgrade:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apt full-upgrade\n</code></pre></figure>\n<p><code>full-upgrade</code> may remove packages to resolve dependency changes.</p>\n<p><strong>Production warning:</strong> Review the proposed transaction before approving removals or major changes.</p>\n",
+      "headings": [
+        {
+          "id": "theory-3-4-upgrade-packages",
+          "label": "3.4 Upgrade packages",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p3/s5": {
+      "markdown": "### 3.5 Remove packages\n\nRemove package while normally retaining its configuration files:\n\n```bash\nsudo apt remove nginx\n```\n\nRemove package and its package-managed configuration:\n\n```bash\nsudo apt purge nginx\n```\n\nRemove automatically installed dependencies no longer needed:\n\n```bash\nsudo apt autoremove\n```\n\nDo not assume `purge` removes every application file, user-generated file, log, or persistent dataset.\n",
+      "html": "<h3 id=\"theory-3-5-remove-packages\">3.5 Remove packages</h3><p>Remove package while normally retaining its configuration files:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apt remove nginx\n</code></pre></figure>\n<p>Remove package and its package-managed configuration:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apt purge nginx\n</code></pre></figure>\n<p>Remove automatically installed dependencies no longer needed:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apt autoremove\n</code></pre></figure>\n<p>Do not assume <code>purge</code> removes every application file, user-generated file, log, or persistent dataset.</p>\n",
+      "headings": [
+        {
+          "id": "theory-3-5-remove-packages",
+          "label": "3.5 Remove packages",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p3/s6": {
+      "markdown": "### 3.6 Clean package caches\n\n```bash\nsudo apt clean\n```\n\nThis clears downloaded package archives from the local cache.\n\n```bash\nsudo apt autoclean\n```\n\nThis removes cached package archives that can no longer be downloaded, according to APT's cache management behavior.\n",
+      "html": "<h3 id=\"theory-3-6-clean-package-caches\">3.6 Clean package caches</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apt clean\n</code></pre></figure>\n<p>This clears downloaded package archives from the local cache.</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apt autoclean\n</code></pre></figure>\n<p>This removes cached package archives that can no longer be downloaded, according to APT&#39;s cache management behavior.</p>\n",
+      "headings": [
+        {
+          "id": "theory-3-6-clean-package-caches",
+          "label": "3.6 Clean package caches",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p3/s7": {
+      "markdown": "### 3.7 Check available upgrades\n\n```bash\napt list --upgradable\n```\n\nInspect package policy:\n\n```bash\napt-cache policy nginx\n```\n\nThis helps determine the installed version, candidate version, and repository priorities.\n",
+      "html": "<h3 id=\"theory-3-7-check-available-upgrades\">3.7 Check available upgrades</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>apt list --upgradable\n</code></pre></figure>\n<p>Inspect package policy:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>apt-cache policy nginx\n</code></pre></figure>\n<p>This helps determine the installed version, candidate version, and repository priorities.</p>\n",
+      "headings": [
+        {
+          "id": "theory-3-7-check-available-upgrades",
+          "label": "3.7 Check available upgrades",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p3/s8": {
+      "markdown": "### 3.8 Hold package versions\n\n```bash\nsudo apt-mark hold nginx\n```\n\nInspect held packages:\n\n```bash\napt-mark showhold\n```\n\nRemove the hold:\n\n```bash\nsudo apt-mark unhold nginx\n```\n\nA hold is useful for temporarily preventing unintended package upgrades, but it also risks leaving security vulnerabilities unpatched.\n",
+      "html": "<h3 id=\"theory-3-8-hold-package-versions\">3.8 Hold package versions</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apt-mark hold nginx\n</code></pre></figure>\n<p>Inspect held packages:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>apt-mark showhold\n</code></pre></figure>\n<p>Remove the hold:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apt-mark unhold nginx\n</code></pre></figure>\n<p>A hold is useful for temporarily preventing unintended package upgrades, but it also risks leaving security vulnerabilities unpatched.</p>\n",
+      "headings": [
+        {
+          "id": "theory-3-8-hold-package-versions",
+          "label": "3.8 Hold package versions",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p3/s9": {
+      "markdown": "### 3.9 Important APT directories\n\n| Path                       | Purpose                              |\n| -------------------------- | ------------------------------------ |\n| `/etc/apt/sources.list`    | Traditional repository configuration |\n| `/etc/apt/sources.list.d/` | Additional repository definitions    |\n| `/etc/apt/preferences.d/`  | Package pinning rules                |\n| `/var/lib/apt/lists/`      | Downloaded repository metadata       |\n| `/var/cache/apt/archives/` | Cached package archives              |\n| `/var/log/apt/history.log` | APT transaction history              |\n| `/var/log/dpkg.log`        | Package installation state changes   |\n\nModern Ubuntu releases may use Deb822 `.sources` files, such as `ubuntu.sources`, rather than only traditional `.list` entries.\n",
+      "html": "<h3 id=\"theory-3-9-important-apt-directories\">3.9 Important APT directories</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Path</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>/etc/apt/sources.list</code></td>\n<td>Traditional repository configuration</td>\n</tr>\n<tr>\n<td><code>/etc/apt/sources.list.d/</code></td>\n<td>Additional repository definitions</td>\n</tr>\n<tr>\n<td><code>/etc/apt/preferences.d/</code></td>\n<td>Package pinning rules</td>\n</tr>\n<tr>\n<td><code>/var/lib/apt/lists/</code></td>\n<td>Downloaded repository metadata</td>\n</tr>\n<tr>\n<td><code>/var/cache/apt/archives/</code></td>\n<td>Cached package archives</td>\n</tr>\n<tr>\n<td><code>/var/log/apt/history.log</code></td>\n<td>APT transaction history</td>\n</tr>\n<tr>\n<td><code>/var/log/dpkg.log</code></td>\n<td>Package installation state changes</td>\n</tr>\n</tbody></table>\n</div>\n<p>Modern Ubuntu releases may use Deb822 <code>.sources</code> files, such as <code>ubuntu.sources</code>, rather than only traditional <code>.list</code> entries.</p>\n",
+      "headings": [
+        {
+          "id": "theory-3-9-important-apt-directories",
+          "label": "3.9 Important APT directories",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p4/s1": {
+      "markdown": "## 4. Low-level Debian package management — `dpkg`\n\n`dpkg` operates directly on Debian package files and the local package database.\n\nUnlike APT, `dpkg` does not perform full repository-based dependency resolution.\n\n### 4.1 Install a `.deb` package\n\n```bash\nsudo dpkg -i package.deb\n```\n\nIf dependencies are missing, the package may remain in an unconfigured or incomplete state.\n\nFor a local `.deb`, APT is often preferable:\n\n```bash\nsudo apt install ./package.deb\n```\n\nThis allows APT to resolve dependencies from configured repositories.\n",
+      "html": "<h3 id=\"theory-4-low-level-debian-package-management-dpkg\">4. Low-level Debian package management — <code>dpkg</code></h3><p><code>dpkg</code> operates directly on Debian package files and the local package database.</p>\n<p>Unlike APT, <code>dpkg</code> does not perform full repository-based dependency resolution.</p>\n<h4 id=\"theory-4-1-install-a-deb-package\">4.1 Install a <code>.deb</code> package</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dpkg -i package.deb\n</code></pre></figure>\n<p>If dependencies are missing, the package may remain in an unconfigured or incomplete state.</p>\n<p>For a local <code>.deb</code>, APT is often preferable:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apt install ./package.deb\n</code></pre></figure>\n<p>This allows APT to resolve dependencies from configured repositories.</p>\n",
+      "headings": [
+        {
+          "id": "theory-4-low-level-debian-package-management-dpkg",
+          "label": "4. Low-level Debian package management — dpkg",
+          "depth": 2
+        },
+        {
+          "id": "theory-4-1-install-a-deb-package",
+          "label": "4.1 Install a .deb package",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p4/s2": {
+      "markdown": "### 4.2 List installed packages\n\n```bash\ndpkg -l\n```\n\nInspect a specific package:\n\n```bash\ndpkg -s nginx\n```\n",
+      "html": "<h3 id=\"theory-4-2-list-installed-packages\">4.2 List installed packages</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>dpkg -l\n</code></pre></figure>\n<p>Inspect a specific package:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>dpkg -s nginx\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-4-2-list-installed-packages",
+          "label": "4.2 List installed packages",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p4/s3": {
+      "markdown": "### 4.3 Find which package owns a file\n\n```bash\ndpkg -S /usr/bin/curl\n```\n\nThis is useful when investigating unexpected binaries or identifying which package needs updating.\n",
+      "html": "<h3 id=\"theory-4-3-find-which-package-owns-a-file\">4.3 Find which package owns a file</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>dpkg -S /usr/bin/curl\n</code></pre></figure>\n<p>This is useful when investigating unexpected binaries or identifying which package needs updating.</p>\n",
+      "headings": [
+        {
+          "id": "theory-4-3-find-which-package-owns-a-file",
+          "label": "4.3 Find which package owns a file",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p4/s4": {
+      "markdown": "### 4.4 List files installed by a package\n\n```bash\ndpkg -L nginx\n```\n",
+      "html": "<h3 id=\"theory-4-4-list-files-installed-by-a-package\">4.4 List files installed by a package</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>dpkg -L nginx\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-4-4-list-files-installed-by-a-package",
+          "label": "4.4 List files installed by a package",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p4/s5": {
+      "markdown": "### 4.5 Inspect a `.deb` package\n\n```bash\ndpkg-deb -I package.deb\n```\n\nList its contents:\n\n```bash\ndpkg-deb -c package.deb\n```\n",
+      "html": "<h3 id=\"theory-4-5-inspect-a-deb-package\">4.5 Inspect a <code>.deb</code> package</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>dpkg-deb -I package.deb\n</code></pre></figure>\n<p>List its contents:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>dpkg-deb -c package.deb\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-4-5-inspect-a-deb-package",
+          "label": "4.5 Inspect a .deb package",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p4/s6": {
+      "markdown": "### 4.6 Repair incomplete package operations\n\nCheck package state:\n\n```bash\nsudo dpkg --audit\n```\n\nAttempt to configure unpacked packages:\n\n```bash\nsudo dpkg --configure -a\n```\n\nAsk APT to resolve broken dependencies:\n\n```bash\nsudo apt --fix-broken install\n```\n\nThese commands can modify the system. Review their proposed changes before running them on production servers.\n",
+      "html": "<h3 id=\"theory-4-6-repair-incomplete-package-operations\">4.6 Repair incomplete package operations</h3><p>Check package state:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dpkg --audit\n</code></pre></figure>\n<p>Attempt to configure unpacked packages:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dpkg --configure -a\n</code></pre></figure>\n<p>Ask APT to resolve broken dependencies:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apt --fix-broken install\n</code></pre></figure>\n<p>These commands can modify the system. Review their proposed changes before running them on production servers.</p>\n",
+      "headings": [
+        {
+          "id": "theory-4-6-repair-incomplete-package-operations",
+          "label": "4.6 Repair incomplete package operations",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p5/s1": {
+      "markdown": "## 5. Red Hat-family package management — `dnf` and `yum`\n\n`dnf` is the primary package manager on many modern RHEL-family distributions, including Amazon Linux 2023.\n\n### 5.1 Install packages\n\n```bash\nsudo dnf install nginx\n```\n\nMultiple packages:\n\n```bash\nsudo dnf install git curl wget\n```\n\nNon-interactive installation:\n\n```bash\nsudo dnf install -y nginx\n```\n",
+      "html": "<h3 id=\"theory-5-red-hat-family-package-management-dnf-and-yum\">5. Red Hat-family package management — <code>dnf</code> and <code>yum</code></h3><p><code>dnf</code> is the primary package manager on many modern RHEL-family distributions, including Amazon Linux 2023.</p>\n<h4 id=\"theory-5-1-install-packages\">5.1 Install packages</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dnf install nginx\n</code></pre></figure>\n<p>Multiple packages:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dnf install git curl wget\n</code></pre></figure>\n<p>Non-interactive installation:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dnf install -y nginx\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-5-red-hat-family-package-management-dnf-and-yum",
+          "label": "5. Red Hat-family package management — dnf and yum",
+          "depth": 2
+        },
+        {
+          "id": "theory-5-1-install-packages",
+          "label": "5.1 Install packages",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p5/s2": {
+      "markdown": "### 5.2 Search packages\n\n```bash\ndnf search nginx\n```\n\nShow package information:\n\n```bash\ndnf info nginx\n```\n\nList installed packages:\n\n```bash\ndnf list installed\n```\n\nCheck a specific package:\n\n```bash\ndnf list installed nginx\n```\n",
+      "html": "<h3 id=\"theory-5-2-search-packages\">5.2 Search packages</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>dnf search nginx\n</code></pre></figure>\n<p>Show package information:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>dnf info nginx\n</code></pre></figure>\n<p>List installed packages:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>dnf list installed\n</code></pre></figure>\n<p>Check a specific package:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>dnf list installed nginx\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-5-2-search-packages",
+          "label": "5.2 Search packages",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p5/s3": {
+      "markdown": "### 5.3 Update packages\n\nCheck updates:\n\n```bash\nsudo dnf check-update\n```\n\nApply available updates:\n\n```bash\nsudo dnf upgrade\n```\n\nOn many systems, `dnf update` is equivalent or closely related to `dnf upgrade`.\n\n**Amazon Linux 2023 note:** Amazon Linux uses versioned repositories and release locking behavior. The repository release version influences which updates are visible. Review the release policy and proposed transaction before upgrading production instances.\n",
+      "html": "<h3 id=\"theory-5-3-update-packages\">5.3 Update packages</h3><p>Check updates:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dnf check-update\n</code></pre></figure>\n<p>Apply available updates:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dnf upgrade\n</code></pre></figure>\n<p>On many systems, <code>dnf update</code> is equivalent or closely related to <code>dnf upgrade</code>.</p>\n<p><strong>Amazon Linux 2023 note:</strong> Amazon Linux uses versioned repositories and release locking behavior. The repository release version influences which updates are visible. Review the release policy and proposed transaction before upgrading production instances.</p>\n",
+      "headings": [
+        {
+          "id": "theory-5-3-update-packages",
+          "label": "5.3 Update packages",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p5/s4": {
+      "markdown": "### 5.4 Remove packages\n\n```bash\nsudo dnf remove nginx\n```\n\nRemove dependencies no longer required:\n\n```bash\nsudo dnf autoremove\n```\n\nAlways review the removal list.\n",
+      "html": "<h3 id=\"theory-5-4-remove-packages\">5.4 Remove packages</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dnf remove nginx\n</code></pre></figure>\n<p>Remove dependencies no longer required:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dnf autoremove\n</code></pre></figure>\n<p>Always review the removal list.</p>\n",
+      "headings": [
+        {
+          "id": "theory-5-4-remove-packages",
+          "label": "5.4 Remove packages",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p5/s5": {
+      "markdown": "### 5.5 Inspect repositories\n\n```bash\ndnf repolist\n```\n\nList all configured repositories:\n\n```bash\ndnf repolist --all\n```\n\nInspect repository configuration:\n\n```bash\nls /etc/yum.repos.d/\n```\n",
+      "html": "<h3 id=\"theory-5-5-inspect-repositories\">5.5 Inspect repositories</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>dnf repolist\n</code></pre></figure>\n<p>List all configured repositories:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>dnf repolist --all\n</code></pre></figure>\n<p>Inspect repository configuration:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ls /etc/yum.repos.d/\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-5-5-inspect-repositories",
+          "label": "5.5 Inspect repositories",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p5/s6": {
+      "markdown": "### 5.6 View package transaction history\n\n```bash\nsudo dnf history\n```\n\nInspect a transaction:\n\n```text\nsudo dnf history info TRANSACTION_ID\n```\n\nOn supported DNF versions, transaction history can help diagnose recent upgrades and removals.\n\nRollback and undo capabilities vary by DNF version and available package versions. Do not treat package-manager undo as a substitute for a tested system rollback strategy.\n",
+      "html": "<h3 id=\"theory-5-6-view-package-transaction-history\">5.6 View package transaction history</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dnf history\n</code></pre></figure>\n<p>Inspect a transaction:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dnf history info TRANSACTION_ID\n</code></pre></figure>\n<p>On supported DNF versions, transaction history can help diagnose recent upgrades and removals.</p>\n<p>Rollback and undo capabilities vary by DNF version and available package versions. Do not treat package-manager undo as a substitute for a tested system rollback strategy.</p>\n",
+      "headings": [
+        {
+          "id": "theory-5-6-view-package-transaction-history",
+          "label": "5.6 View package transaction history",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p5/s7": {
+      "markdown": "### 5.7 Clean metadata and caches\n\n```bash\nsudo dnf clean all\n```\n\nRefresh metadata:\n\n```bash\nsudo dnf makecache\n```\n",
+      "html": "<h3 id=\"theory-5-7-clean-metadata-and-caches\">5.7 Clean metadata and caches</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dnf clean all\n</code></pre></figure>\n<p>Refresh metadata:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dnf makecache\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-5-7-clean-metadata-and-caches",
+          "label": "5.7 Clean metadata and caches",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p5/s8": {
+      "markdown": "### 5.8 Understanding `yum`\n\nOn Amazon Linux 2 and older RHEL-family systems:\n\n```bash\nsudo yum install nginx\nsudo yum update\nsudo yum remove nginx\n```\n\nOn Amazon Linux 2023, use `dnf` as the primary documented interface.\n",
+      "html": "<h3 id=\"theory-5-8-understanding-yum\">5.8 Understanding <code>yum</code></h3><p>On Amazon Linux 2 and older RHEL-family systems:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo yum install nginx\nsudo yum update\nsudo yum remove nginx\n</code></pre></figure>\n<p>On Amazon Linux 2023, use <code>dnf</code> as the primary documented interface.</p>\n",
+      "headings": [
+        {
+          "id": "theory-5-8-understanding-yum",
+          "label": "5.8 Understanding yum",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p6/s1": {
+      "markdown": "## 6. Low-level RPM package management — `rpm`\n\nRPM stands for RPM Package Manager. It is both a package format and a low-level package management tool.\n\nRPM maintains the installed package database and can install, query, verify, and remove RPM packages.\n\nUnlike DNF, direct RPM installation does not automatically retrieve missing dependencies from repositories.\n\n### 6.1 Query installed packages\n\nList all installed RPM packages:\n\n```bash\nrpm -qa\n```\n\nCheck a specific package:\n\n```bash\nrpm -q nginx\n```\n\nDisplay package information:\n\n```bash\nrpm -qi nginx\n```\n\nList files installed by a package:\n\n```bash\nrpm -ql nginx\n```\n\nFind which package owns a file:\n\n```bash\nrpm -qf /usr/bin/curl\n```\n",
+      "html": "<h3 id=\"theory-6-low-level-rpm-package-management-rpm\">6. Low-level RPM package management — <code>rpm</code></h3><p>RPM stands for RPM Package Manager. It is both a package format and a low-level package management tool.</p>\n<p>RPM maintains the installed package database and can install, query, verify, and remove RPM packages.</p>\n<p>Unlike DNF, direct RPM installation does not automatically retrieve missing dependencies from repositories.</p>\n<h4 id=\"theory-6-1-query-installed-packages\">6.1 Query installed packages</h4><p>List all installed RPM packages:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>rpm -qa\n</code></pre></figure>\n<p>Check a specific package:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>rpm -q nginx\n</code></pre></figure>\n<p>Display package information:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>rpm -qi nginx\n</code></pre></figure>\n<p>List files installed by a package:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>rpm -ql nginx\n</code></pre></figure>\n<p>Find which package owns a file:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>rpm -qf /usr/bin/curl\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-6-low-level-rpm-package-management-rpm",
+          "label": "6. Low-level RPM package management — rpm",
+          "depth": 2
+        },
+        {
+          "id": "theory-6-1-query-installed-packages",
+          "label": "6.1 Query installed packages",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p6/s2": {
+      "markdown": "### 6.2 Inspect an RPM file before installation\n\n```bash\nrpm -qip package.rpm\n```\n\nList its contents:\n\n```bash\nrpm -qlp package.rpm\n```\n\nDisplay its declared requirements:\n\n```bash\nrpm -qpR package.rpm\n```\n\nThese commands inspect the package without installing it.\n",
+      "html": "<h3 id=\"theory-6-2-inspect-an-rpm-file-before-installation\">6.2 Inspect an RPM file before installation</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>rpm -qip package.rpm\n</code></pre></figure>\n<p>List its contents:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>rpm -qlp package.rpm\n</code></pre></figure>\n<p>Display its declared requirements:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>rpm -qpR package.rpm\n</code></pre></figure>\n<p>These commands inspect the package without installing it.</p>\n",
+      "headings": [
+        {
+          "id": "theory-6-2-inspect-an-rpm-file-before-installation",
+          "label": "6.2 Inspect an RPM file before installation",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p6/s3": {
+      "markdown": "### 6.3 Install RPM packages\n\nDirect installation:\n\n```bash\nsudo rpm -ivh package.rpm\n```\n\nUpgrade or install:\n\n```bash\nsudo rpm -Uvh package.rpm\n```\n\nHowever, for most installations, prefer:\n\n```bash\nsudo dnf install ./package.rpm\n```\n\nDNF can use configured repositories to resolve dependencies.\n",
+      "html": "<h3 id=\"theory-6-3-install-rpm-packages\">6.3 Install RPM packages</h3><p>Direct installation:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo rpm -ivh package.rpm\n</code></pre></figure>\n<p>Upgrade or install:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo rpm -Uvh package.rpm\n</code></pre></figure>\n<p>However, for most installations, prefer:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dnf install ./package.rpm\n</code></pre></figure>\n<p>DNF can use configured repositories to resolve dependencies.</p>\n",
+      "headings": [
+        {
+          "id": "theory-6-3-install-rpm-packages",
+          "label": "6.3 Install RPM packages",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p6/s4": {
+      "markdown": "### 6.4 Verify installed package files\n\n```bash\nrpm -V nginx\n```\n\nThis compares installed files against package database metadata, including selected attributes such as size, digest, mode, ownership, and timestamps.\n\nIt is useful when investigating unexpected modifications.\n\nA modified configuration file does not automatically mean the system has been compromised. Some configuration changes are intentional.\n",
+      "html": "<h3 id=\"theory-6-4-verify-installed-package-files\">6.4 Verify installed package files</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>rpm -V nginx\n</code></pre></figure>\n<p>This compares installed files against package database metadata, including selected attributes such as size, digest, mode, ownership, and timestamps.</p>\n<p>It is useful when investigating unexpected modifications.</p>\n<p>A modified configuration file does not automatically mean the system has been compromised. Some configuration changes are intentional.</p>\n",
+      "headings": [
+        {
+          "id": "theory-6-4-verify-installed-package-files",
+          "label": "6.4 Verify installed package files",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p6/s5": {
+      "markdown": "### 6.5 Verify package signatures\n\nFor a downloaded RPM file:\n\n```bash\nrpm -K package.rpm\n```\n\nSignature verification depends on trusted public keys being configured.\n\nA valid signature establishes a relationship to the signing key; it does not prove the software is free of vulnerabilities or malicious behavior.\n",
+      "html": "<h3 id=\"theory-6-5-verify-package-signatures\">6.5 Verify package signatures</h3><p>For a downloaded RPM file:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>rpm -K package.rpm\n</code></pre></figure>\n<p>Signature verification depends on trusted public keys being configured.</p>\n<p>A valid signature establishes a relationship to the signing key; it does not prove the software is free of vulnerabilities or malicious behavior.</p>\n",
+      "headings": [
+        {
+          "id": "theory-6-5-verify-package-signatures",
+          "label": "6.5 Verify package signatures",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p7/s1": {
+      "markdown": "## 7. `apt` vs `dpkg` vs `dnf` vs `rpm`\n\n| Operation                   | Ubuntu / Debian          | RHEL / Amazon Linux 2023 |\n| --------------------------- | ------------------------ | ------------------------ |\n| Install package             | `apt install nginx`      | `dnf install nginx`      |\n| Remove package              | `apt remove nginx`       | `dnf remove nginx`       |\n| Update metadata             | `apt update`             | `dnf makecache`          |\n| Upgrade packages            | `apt upgrade`            | `dnf upgrade`            |\n| Search packages             | `apt search nginx`       | `dnf search nginx`       |\n| Package details             | `apt show nginx`         | `dnf info nginx`         |\n| List installed              | `dpkg -l`                | `rpm -qa`                |\n| Package owner of file       | `dpkg -S /path`          | `rpm -qf /path`          |\n| List package files          | `dpkg -L nginx`          | `rpm -ql nginx`          |\n| Install local package       | `apt install ./file.deb` | `dnf install ./file.rpm` |\n| Package transaction history | APT/dpkg logs            | `dnf history`            |\n\n### How the tools relate\n\n| Distribution family | High-level manager | Low-level tool | Package format |\n| --- | --- | --- | --- |\n| Debian | APT: repositories and dependency resolution | dpkg: local package database and installation | `.deb` |\n| RHEL | DNF: repositories and dependency resolution | RPM: local package database and installation | `.rpm` |\n\n**Interview principle:** APT and DNF are high-level dependency-aware package managers. `dpkg` and `rpm` provide lower-level package operations.\n",
+      "html": "<h3 id=\"theory-7-apt-vs-dpkg-vs-dnf-vs-rpm\">7. <code>apt</code> vs <code>dpkg</code> vs <code>dnf</code> vs <code>rpm</code></h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Operation</th>\n<th>Ubuntu / Debian</th>\n<th>RHEL / Amazon Linux 2023</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Install package</td>\n<td><code>apt install nginx</code></td>\n<td><code>dnf install nginx</code></td>\n</tr>\n<tr>\n<td>Remove package</td>\n<td><code>apt remove nginx</code></td>\n<td><code>dnf remove nginx</code></td>\n</tr>\n<tr>\n<td>Update metadata</td>\n<td><code>apt update</code></td>\n<td><code>dnf makecache</code></td>\n</tr>\n<tr>\n<td>Upgrade packages</td>\n<td><code>apt upgrade</code></td>\n<td><code>dnf upgrade</code></td>\n</tr>\n<tr>\n<td>Search packages</td>\n<td><code>apt search nginx</code></td>\n<td><code>dnf search nginx</code></td>\n</tr>\n<tr>\n<td>Package details</td>\n<td><code>apt show nginx</code></td>\n<td><code>dnf info nginx</code></td>\n</tr>\n<tr>\n<td>List installed</td>\n<td><code>dpkg -l</code></td>\n<td><code>rpm -qa</code></td>\n</tr>\n<tr>\n<td>Package owner of file</td>\n<td><code>dpkg -S /path</code></td>\n<td><code>rpm -qf /path</code></td>\n</tr>\n<tr>\n<td>List package files</td>\n<td><code>dpkg -L nginx</code></td>\n<td><code>rpm -ql nginx</code></td>\n</tr>\n<tr>\n<td>Install local package</td>\n<td><code>apt install ./file.deb</code></td>\n<td><code>dnf install ./file.rpm</code></td>\n</tr>\n<tr>\n<td>Package transaction history</td>\n<td>APT/dpkg logs</td>\n<td><code>dnf history</code></td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-how-the-tools-relate\">How the tools relate</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Distribution family</th>\n<th>High-level manager</th>\n<th>Low-level tool</th>\n<th>Package format</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Debian</td>\n<td>APT: repositories and dependency resolution</td>\n<td>dpkg: local package database and installation</td>\n<td><code>.deb</code></td>\n</tr>\n<tr>\n<td>RHEL</td>\n<td>DNF: repositories and dependency resolution</td>\n<td>RPM: local package database and installation</td>\n<td><code>.rpm</code></td>\n</tr>\n</tbody></table>\n</div>\n<p><strong>Interview principle:</strong> APT and DNF are high-level dependency-aware package managers. <code>dpkg</code> and <code>rpm</code> provide lower-level package operations.</p>\n",
+      "headings": [
+        {
+          "id": "theory-7-apt-vs-dpkg-vs-dnf-vs-rpm",
+          "label": "7. apt vs dpkg vs dnf vs rpm",
+          "depth": 2
+        },
+        {
+          "id": "theory-how-the-tools-relate",
+          "label": "How the tools relate",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p8/s1": {
+      "markdown": "## 8. Python package management — `pip`\n\n`pip` manages Python packages.\n\nUnlike APT and DNF, which manage operating-system packages, pip primarily manages packages within a Python environment.\n\n### 8.1 Why Python needs separate package management\n\nA Python application may require:\n\n```text\nDjango\nrequests\ngunicorn\npsycopg\n```\n\nThese are application-level dependencies.\n\nInstalling every Python dependency globally can create version conflicts between applications and interfere with distribution-managed Python packages.\n",
+      "html": "<h3 id=\"theory-8-python-package-management-pip\">8. Python package management — <code>pip</code></h3><p><code>pip</code> manages Python packages.</p>\n<p>Unlike APT and DNF, which manage operating-system packages, pip primarily manages packages within a Python environment.</p>\n<h4 id=\"theory-8-1-why-python-needs-separate-package-management\">8.1 Why Python needs separate package management</h4><p>A Python application may require:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Django\nrequests\ngunicorn\npsycopg\n</code></pre></figure>\n<p>These are application-level dependencies.</p>\n<p>Installing every Python dependency globally can create version conflicts between applications and interfere with distribution-managed Python packages.</p>\n",
+      "headings": [
+        {
+          "id": "theory-8-python-package-management-pip",
+          "label": "8. Python package management — pip",
+          "depth": 2
+        },
+        {
+          "id": "theory-8-1-why-python-needs-separate-package-management",
+          "label": "8.1 Why Python needs separate package management",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p8/s2": {
+      "markdown": "### 8.2 Check Python and pip\n\n```bash\npython3 --version\npython3 -m pip --version\n```\n\nUsing `python3 -m pip` explicitly associates pip with the selected Python interpreter.\n",
+      "html": "<h3 id=\"theory-8-2-check-python-and-pip\">8.2 Check Python and pip</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>python3 --version\npython3 -m pip --version\n</code></pre></figure>\n<p>Using <code>python3 -m pip</code> explicitly associates pip with the selected Python interpreter.</p>\n",
+      "headings": [
+        {
+          "id": "theory-8-2-check-python-and-pip",
+          "label": "8.2 Check Python and pip",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p8/s3": {
+      "markdown": "### 8.3 Create a virtual environment\n\nOn Ubuntu, install the required Python virtual-environment support if necessary:\n\n```bash\nsudo apt install python3-venv\n```\n\nCreate a project:\n\n```bash\nmkdir -p ~/python-demo\ncd ~/python-demo\n```\n\nCreate the environment:\n\n```bash\npython3 -m venv .venv\n```\n\nActivate:\n\n```bash\nsource .venv/bin/activate\n```\n\nInstall a package:\n\n```bash\npython -m pip install requests\n```\n\nInspect:\n\n```bash\npython -m pip list\n```\n\nDeactivate:\n\n```bash\ndeactivate\n```\n",
+      "html": "<h3 id=\"theory-8-3-create-a-virtual-environment\">8.3 Create a virtual environment</h3><p>On Ubuntu, install the required Python virtual-environment support if necessary:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apt install python3-venv\n</code></pre></figure>\n<p>Create a project:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>mkdir -p ~/python-demo\ncd ~/python-demo\n</code></pre></figure>\n<p>Create the environment:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>python3 -m venv .venv\n</code></pre></figure>\n<p>Activate:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>source .venv/bin/activate\n</code></pre></figure>\n<p>Install a package:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>python -m pip install requests\n</code></pre></figure>\n<p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>python -m pip list\n</code></pre></figure>\n<p>Deactivate:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>deactivate\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-8-3-create-a-virtual-environment",
+          "label": "8.3 Create a virtual environment",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p8/s4": {
+      "markdown": "### How Python virtual environments work\n\n| Environment | What it contains |\n| --- | --- |\n| Operating-system Python | Interpreter and system-managed components |\n| App A: `.venv` | Its own installed packages |\n| App B: `.venv` | Different package versions |\n\nVirtual environments isolate Python package installations, but they do not provide full operating-system or kernel isolation.\n",
+      "html": "<h3 id=\"theory-how-python-virtual-environments-work\">How Python virtual environments work</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Environment</th>\n<th>What it contains</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Operating-system Python</td>\n<td>Interpreter and system-managed components</td>\n</tr>\n<tr>\n<td>App A: <code>.venv</code></td>\n<td>Its own installed packages</td>\n</tr>\n<tr>\n<td>App B: <code>.venv</code></td>\n<td>Different package versions</td>\n</tr>\n</tbody></table>\n</div>\n<p>Virtual environments isolate Python package installations, but they do not provide full operating-system or kernel isolation.</p>\n",
+      "headings": [
+        {
+          "id": "theory-how-python-virtual-environments-work",
+          "label": "How Python virtual environments work",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p8/s5": {
+      "markdown": "### 8.4 Requirements files\n\nA basic dependency file:\n\n```text\nrequests==2.32.3\n```\n\nSave it as `requirements.txt`, using a version verified as appropriate for your application.\n\nInstall:\n\n```bash\npython -m pip install -r requirements.txt\n```\n\nGenerate a list of installed packages:\n\n```bash\npython -m pip freeze > requirements.txt\n```\n\nBe aware that `pip freeze` records installed distributions, including transitive dependencies, and does not by itself establish a reviewed dependency policy.\n",
+      "html": "<h3 id=\"theory-8-4-requirements-files\">8.4 Requirements files</h3><p>A basic dependency file:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>requests==2.32.3\n</code></pre></figure>\n<p>Save it as <code>requirements.txt</code>, using a version verified as appropriate for your application.</p>\n<p>Install:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>python -m pip install -r requirements.txt\n</code></pre></figure>\n<p>Generate a list of installed packages:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>python -m pip freeze &gt; requirements.txt\n</code></pre></figure>\n<p>Be aware that <code>pip freeze</code> records installed distributions, including transitive dependencies, and does not by itself establish a reviewed dependency policy.</p>\n",
+      "headings": [
+        {
+          "id": "theory-8-4-requirements-files",
+          "label": "8.4 Requirements files",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p8/s6": {
+      "markdown": "### 8.5 Dependency inspection\n\n```bash\npython -m pip show requests\npython -m pip list\npython -m pip check\n```\n\n`pip check` verifies whether installed packages have compatible declared dependencies.\n",
+      "html": "<h3 id=\"theory-8-5-dependency-inspection\">8.5 Dependency inspection</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>python -m pip show requests\npython -m pip list\npython -m pip check\n</code></pre></figure>\n<p><code>pip check</code> verifies whether installed packages have compatible declared dependencies.</p>\n",
+      "headings": [
+        {
+          "id": "theory-8-5-dependency-inspection",
+          "label": "8.5 Dependency inspection",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p8/s7": {
+      "markdown": "### 8.6 Python package security\n\nAvoid routinely running:\n\n```bash\nsudo pip install package\n```\n\nagainst the operating system's Python installation.\n\nModern Debian-family distributions may protect externally managed Python environments through PEP 668.\n\nPrefer virtual environments, approved package tooling, or containerized builds.\n\nFor stronger reproducibility, use dependency lock mechanisms and hashes where supported, and scan dependencies for known vulnerabilities.\n",
+      "html": "<h3 id=\"theory-8-6-python-package-security\">8.6 Python package security</h3><p>Avoid routinely running:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo pip install package\n</code></pre></figure>\n<p>against the operating system&#39;s Python installation.</p>\n<p>Modern Debian-family distributions may protect externally managed Python environments through PEP 668.</p>\n<p>Prefer virtual environments, approved package tooling, or containerized builds.</p>\n<p>For stronger reproducibility, use dependency lock mechanisms and hashes where supported, and scan dependencies for known vulnerabilities.</p>\n",
+      "headings": [
+        {
+          "id": "theory-8-6-python-package-security",
+          "label": "8.6 Python package security",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p9/s1": {
+      "markdown": "## 9. Node.js package management — `npm`\n\n`npm` is a package manager for the Node.js ecosystem.\n\nIt is widely used in React, Vite, Next.js, Express, and other JavaScript projects.\n\n### 9.1 Check versions\n\n```bash\nnode --version\nnpm --version\n```\n",
+      "html": "<h3 id=\"theory-9-node-js-package-management-npm\">9. Node.js package management — <code>npm</code></h3><p><code>npm</code> is a package manager for the Node.js ecosystem.</p>\n<p>It is widely used in React, Vite, Next.js, Express, and other JavaScript projects.</p>\n<h4 id=\"theory-9-1-check-versions\">9.1 Check versions</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>node --version\nnpm --version\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-9-node-js-package-management-npm",
+          "label": "9. Node.js package management — npm",
+          "depth": 2
+        },
+        {
+          "id": "theory-9-1-check-versions",
+          "label": "9.1 Check versions",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p9/s2": {
+      "markdown": "### 9.2 Initialize a project\n\n```bash\nmkdir node-demo\ncd node-demo\nnpm init -y\n```\n\nThis creates:\n\n```text\npackage.json\n```\n",
+      "html": "<h3 id=\"theory-9-2-initialize-a-project\">9.2 Initialize a project</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>mkdir node-demo\ncd node-demo\nnpm init -y\n</code></pre></figure>\n<p>This creates:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>package.json\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-9-2-initialize-a-project",
+          "label": "9.2 Initialize a project",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p9/s3": {
+      "markdown": "### 9.3 Install dependencies\n\nInstall a runtime dependency:\n\n```bash\nnpm install express\n```\n\nInstall a development dependency:\n\n```bash\nnpm install --save-dev eslint\n```\n\nCommon outputs:\n\n```text\nnode_modules/\npackage.json\npackage-lock.json\n```\n",
+      "html": "<h3 id=\"theory-9-3-install-dependencies\">9.3 Install dependencies</h3><p>Install a runtime dependency:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>npm install express\n</code></pre></figure>\n<p>Install a development dependency:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>npm install --save-dev eslint\n</code></pre></figure>\n<p>Common outputs:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>node_modules/\npackage.json\npackage-lock.json\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-9-3-install-dependencies",
+          "label": "9.3 Install dependencies",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p9/s4": {
+      "markdown": "### 9.4 `package.json` vs `package-lock.json`\n\n| File                | Purpose                                                         |\n| ------------------- | --------------------------------------------------------------- |\n| `package.json`      | Declares project metadata, scripts, and dependency requirements |\n| `package-lock.json` | Records a resolved dependency tree and integrity metadata       |\n\nThe lockfile is essential for reproducible installations.\n",
+      "html": "<h3 id=\"theory-9-4-package-json-vs-package-lock-json\">9.4 <code>package.json</code> vs <code>package-lock.json</code></h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>File</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>package.json</code></td>\n<td>Declares project metadata, scripts, and dependency requirements</td>\n</tr>\n<tr>\n<td><code>package-lock.json</code></td>\n<td>Records a resolved dependency tree and integrity metadata</td>\n</tr>\n</tbody></table>\n</div>\n<p>The lockfile is essential for reproducible installations.</p>\n",
+      "headings": [
+        {
+          "id": "theory-9-4-package-json-vs-package-lock-json",
+          "label": "9.4 package.json vs package-lock.json",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p9/s5": {
+      "markdown": "### 9.5 `npm install` vs `npm ci`\n\n| `npm install`                        | `npm ci`                                            |\n| ------------------------------------ | --------------------------------------------------- |\n| General development installation     | Clean, lockfile-driven installation                 |\n| Can update the lockfile              | Requires compatible lockfile                        |\n| May preserve existing `node_modules` | Removes existing `node_modules` before installation |\n| Useful during development            | Preferred for CI/CD                                 |\n\nFor GitHub Actions:\n\n```bash\nnpm ci\nnpm run build\n```\n",
+      "html": "<h3 id=\"theory-9-5-npm-install-vs-npm-ci\">9.5 <code>npm install</code> vs <code>npm ci</code></h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th><code>npm install</code></th>\n<th><code>npm ci</code></th>\n</tr>\n</thead>\n<tbody><tr>\n<td>General development installation</td>\n<td>Clean, lockfile-driven installation</td>\n</tr>\n<tr>\n<td>Can update the lockfile</td>\n<td>Requires compatible lockfile</td>\n</tr>\n<tr>\n<td>May preserve existing <code>node_modules</code></td>\n<td>Removes existing <code>node_modules</code> before installation</td>\n</tr>\n<tr>\n<td>Useful during development</td>\n<td>Preferred for CI/CD</td>\n</tr>\n</tbody></table>\n</div>\n<p>For GitHub Actions:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>npm ci\nnpm run build\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-9-5-npm-install-vs-npm-ci",
+          "label": "9.5 npm install vs npm ci",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p9/s6": {
+      "markdown": "### 9.6 Dependency auditing\n\n```bash\nnpm audit\n```\n\nInspect outdated packages:\n\n```bash\nnpm outdated\n```\n\nAvoid blindly running `npm audit fix --force` in production pipelines. It can introduce breaking dependency changes.\n",
+      "html": "<h3 id=\"theory-9-6-dependency-auditing\">9.6 Dependency auditing</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>npm audit\n</code></pre></figure>\n<p>Inspect outdated packages:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>npm outdated\n</code></pre></figure>\n<p>Avoid blindly running <code>npm audit fix --force</code> in production pipelines. It can introduce breaking dependency changes.</p>\n",
+      "headings": [
+        {
+          "id": "theory-9-6-dependency-auditing",
+          "label": "9.6 Dependency auditing",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p9/s7": {
+      "markdown": "### 9.7 Global npm packages\n\n```bash\nnpm install -g typescript\n```\n\nGlobal packages may be useful for command-line tools, but application dependencies should generally remain project-scoped.\n",
+      "html": "<h3 id=\"theory-9-7-global-npm-packages\">9.7 Global npm packages</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>npm install -g typescript\n</code></pre></figure>\n<p>Global packages may be useful for command-line tools, but application dependencies should generally remain project-scoped.</p>\n",
+      "headings": [
+        {
+          "id": "theory-9-7-global-npm-packages",
+          "label": "9.7 Global npm packages",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p10/s1": {
+      "markdown": "## 10. Ruby package management — `gem`\n\nRubyGems is Ruby's package distribution and installation system.\n\nA Ruby package is called a *gem*.\n\n### 10.1 Basic commands\n\nCheck version:\n\n```bash\ngem --version\n```\n\nSearch for a package:\n\n```bash\ngem search rake\n```\n\nInstall:\n\n```bash\ngem install rake\n```\n\nList installed gems:\n\n```bash\ngem list\n```\n\nInspect a gem:\n\n```bash\ngem info rake\n```\n\nUninstall:\n\n```bash\ngem uninstall rake\n```\n",
+      "html": "<h3 id=\"theory-10-ruby-package-management-gem\">10. Ruby package management — <code>gem</code></h3><p>RubyGems is Ruby&#39;s package distribution and installation system.</p>\n<p>A Ruby package is called a <em>gem</em>.</p>\n<h4 id=\"theory-10-1-basic-commands\">10.1 Basic commands</h4><p>Check version:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>gem --version\n</code></pre></figure>\n<p>Search for a package:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>gem search rake\n</code></pre></figure>\n<p>Install:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>gem install rake\n</code></pre></figure>\n<p>List installed gems:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>gem list\n</code></pre></figure>\n<p>Inspect a gem:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>gem info rake\n</code></pre></figure>\n<p>Uninstall:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>gem uninstall rake\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-10-ruby-package-management-gem",
+          "label": "10. Ruby package management — gem",
+          "depth": 2
+        },
+        {
+          "id": "theory-10-1-basic-commands",
+          "label": "10.1 Basic commands",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p10/s2": {
+      "markdown": "### 10.2 Bundler\n\nRuby applications commonly use Bundler for dependency management.\n\nA project may contain:\n\n```text\nGemfile\nGemfile.lock\n```\n\nExample `Gemfile`:\n\n```ruby\nsource \"https://rubygems.org\"\n\ngem \"rake\"\n```\n\nInstall dependencies:\n\n```bash\nbundle install\n```\n\nRun a command within the resolved dependency environment:\n\n```bash\nbundle exec rake\n```\n\nFor CI/CD, use a committed lockfile and a deployment workflow that prevents unexpected dependency resolution changes.\n",
+      "html": "<h3 id=\"theory-10-2-bundler\">10.2 Bundler</h3><p>Ruby applications commonly use Bundler for dependency management.</p>\n<p>A project may contain:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Gemfile\nGemfile.lock\n</code></pre></figure>\n<p>Example <code>Gemfile</code>:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>ruby</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>source &quot;https://rubygems.org&quot;\n\ngem &quot;rake&quot;\n</code></pre></figure>\n<p>Install dependencies:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>bundle install\n</code></pre></figure>\n<p>Run a command within the resolved dependency environment:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>bundle exec rake\n</code></pre></figure>\n<p>For CI/CD, use a committed lockfile and a deployment workflow that prevents unexpected dependency resolution changes.</p>\n",
+      "headings": [
+        {
+          "id": "theory-10-2-bundler",
+          "label": "10.2 Bundler",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p11/s1": {
+      "markdown": "## 11. Version pinning and reproducible deployments\n\nConsider this scenario:\n\nA deployment works on Monday but fails on Tuesday, even though application code has not changed.\n\nOne possible cause is an unpinned dependency resolving to a newer incompatible version.\n\n### 11.1 Version selection strategies\n\n| Strategy           | Example                   | Trade-off                                     |\n| ------------------ | ------------------------- | --------------------------------------------- |\n| Unpinned           | `requests`                | Easy updates, less predictable                |\n| Exact version      | `requests==2.32.3`        | Predictable direct version, manual updates    |\n| Version range      | `requests>=2.32,<3`       | More flexibility, possible resolution changes |\n| Lockfile           | `package-lock.json`       | More reproducible resolved dependencies       |\n| Immutable artifact | Container image by digest | Strong deployment artifact consistency        |\n\nAn exact top-level package version alone does not guarantee the entire transitive dependency graph is reproducible.\n",
+      "html": "<h3 id=\"theory-11-version-pinning-and-reproducible-deployments\">11. Version pinning and reproducible deployments</h3><p>Consider this scenario:</p>\n<p>A deployment works on Monday but fails on Tuesday, even though application code has not changed.</p>\n<p>One possible cause is an unpinned dependency resolving to a newer incompatible version.</p>\n<h4 id=\"theory-11-1-version-selection-strategies\">11.1 Version selection strategies</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Strategy</th>\n<th>Example</th>\n<th>Trade-off</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Unpinned</td>\n<td><code>requests</code></td>\n<td>Easy updates, less predictable</td>\n</tr>\n<tr>\n<td>Exact version</td>\n<td><code>requests==2.32.3</code></td>\n<td>Predictable direct version, manual updates</td>\n</tr>\n<tr>\n<td>Version range</td>\n<td><code>requests&gt;=2.32,&lt;3</code></td>\n<td>More flexibility, possible resolution changes</td>\n</tr>\n<tr>\n<td>Lockfile</td>\n<td><code>package-lock.json</code></td>\n<td>More reproducible resolved dependencies</td>\n</tr>\n<tr>\n<td>Immutable artifact</td>\n<td>Container image by digest</td>\n<td>Strong deployment artifact consistency</td>\n</tr>\n</tbody></table>\n</div>\n<p>An exact top-level package version alone does not guarantee the entire transitive dependency graph is reproducible.</p>\n",
+      "headings": [
+        {
+          "id": "theory-11-version-pinning-and-reproducible-deployments",
+          "label": "11. Version pinning and reproducible deployments",
+          "depth": 2
+        },
+        {
+          "id": "theory-11-1-version-selection-strategies",
+          "label": "11.1 Version selection strategies",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p11/s2": {
+      "markdown": "### 11.2 Production deployment principle\n\nA strong deployment process separates:\n\n1. Dependency resolution.\n2. Build and testing.\n3. Artifact creation.\n4. Security scanning.\n5. Deployment of the tested artifact.\n\nFor example:\n\n```text\nGit commit\n   ↓\nCI dependency installation\n   ↓\nTests and security scans\n   ↓\nBuild container image\n   ↓\nPush immutable image\n   ↓\nDeploy tested image digest\n```\n\nRebuilding from unconstrained dependencies directly on a production server makes deployment behavior harder to predict.\n",
+      "html": "<h3 id=\"theory-11-2-production-deployment-principle\">11.2 Production deployment principle</h3><p>A strong deployment process separates:</p>\n<ol>\n<li>Dependency resolution.</li>\n<li>Build and testing.</li>\n<li>Artifact creation.</li>\n<li>Security scanning.</li>\n<li>Deployment of the tested artifact.</li>\n</ol>\n<p>For example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Git commit\n   ↓\nCI dependency installation\n   ↓\nTests and security scans\n   ↓\nBuild container image\n   ↓\nPush immutable image\n   ↓\nDeploy tested image digest\n</code></pre></figure>\n<p>Rebuilding from unconstrained dependencies directly on a production server makes deployment behavior harder to predict.</p>\n",
+      "headings": [
+        {
+          "id": "theory-11-2-production-deployment-principle",
+          "label": "11.2 Production deployment principle",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p12/s1": {
+      "markdown": "## 12. Repository configuration and package trust\n\nPackage repositories are part of your software supply chain. A compromised or untrusted repository can distribute malicious software.\n\n### 12.1 Ubuntu repository configuration\n\nInspect configured sources:\n\n```bash\ngrep -R '^deb ' /etc/apt/sources.list /etc/apt/sources.list.d/ 2>/dev/null\n```\n\nModern Deb822 repositories may not appear in this output. Also inspect:\n\n```bash\nls -l /etc/apt/sources.list.d/\n```\n\nA Deb822 source definition might look like:\n\n```text\nTypes: deb\nURIs: https://packages.example.org/ubuntu\nSuites: noble\nComponents: main\nSigned-By: /etc/apt/keyrings/example.gpg\n```\n\nThis is an illustrative configuration, not a real repository to add.\n\n`Signed-By` scopes which signing key is trusted for that repository.\n\n**Best practice:** Avoid importing third-party keys into a global trust store unnecessarily. Use approved repositories, repository-specific keyrings, and verified key fingerprints.\n",
+      "html": "<h3 id=\"theory-12-repository-configuration-and-package-trust\">12. Repository configuration and package trust</h3><p>Package repositories are part of your software supply chain. A compromised or untrusted repository can distribute malicious software.</p>\n<h4 id=\"theory-12-1-ubuntu-repository-configuration\">12.1 Ubuntu repository configuration</h4><p>Inspect configured sources:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>grep -R &#39;^deb &#39; /etc/apt/sources.list /etc/apt/sources.list.d/ 2&gt;/dev/null\n</code></pre></figure>\n<p>Modern Deb822 repositories may not appear in this output. Also inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ls -l /etc/apt/sources.list.d/\n</code></pre></figure>\n<p>A Deb822 source definition might look like:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Types: deb\nURIs: https://packages.example.org/ubuntu\nSuites: noble\nComponents: main\nSigned-By: /etc/apt/keyrings/example.gpg\n</code></pre></figure>\n<p>This is an illustrative configuration, not a real repository to add.</p>\n<p><code>Signed-By</code> scopes which signing key is trusted for that repository.</p>\n<p><strong>Best practice:</strong> Avoid importing third-party keys into a global trust store unnecessarily. Use approved repositories, repository-specific keyrings, and verified key fingerprints.</p>\n",
+      "headings": [
+        {
+          "id": "theory-12-repository-configuration-and-package-trust",
+          "label": "12. Repository configuration and package trust",
+          "depth": 2
+        },
+        {
+          "id": "theory-12-1-ubuntu-repository-configuration",
+          "label": "12.1 Ubuntu repository configuration",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p12/s2": {
+      "markdown": "### 12.2 RHEL-family repository configuration\n\nRepository definitions commonly live in:\n\n```text\n/etc/yum.repos.d/\n```\n\nExample:\n\n```ini\n[example-repo]\nname=Example Repository\nbaseurl=https://packages.example.org/rpm/\nenabled=1\ngpgcheck=1\ngpgkey=https://packages.example.org/keys/RPM-GPG-KEY-example\n```\n\nThis is an illustrative repository configuration.\n\nFor production, verify the signing key fingerprint through an independent trusted source before accepting it.\n",
+      "html": "<h3 id=\"theory-12-2-rhel-family-repository-configuration\">12.2 RHEL-family repository configuration</h3><p>Repository definitions commonly live in:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/etc/yum.repos.d/\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>ini</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>[example-repo]\nname=Example Repository\nbaseurl=https://packages.example.org/rpm/\nenabled=1\ngpgcheck=1\ngpgkey=https://packages.example.org/keys/RPM-GPG-KEY-example\n</code></pre></figure>\n<p>This is an illustrative repository configuration.</p>\n<p>For production, verify the signing key fingerprint through an independent trusted source before accepting it.</p>\n",
+      "headings": [
+        {
+          "id": "theory-12-2-rhel-family-repository-configuration",
+          "label": "12.2 RHEL-family repository configuration",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p12/s3": {
+      "markdown": "### 12.3 Software supply-chain risks\n\nImportant threats include dependency confusion, malicious package releases, compromised maintainers, tampered artifacts, and vulnerable transitive dependencies.\n\nControls include signed repository metadata, approved registries, dependency review, vulnerability scanning, immutable artifacts, software bills of materials (SBOMs), and least-privilege build environments.\n",
+      "html": "<h3 id=\"theory-12-3-software-supply-chain-risks\">12.3 Software supply-chain risks</h3><p>Important threats include dependency confusion, malicious package releases, compromised maintainers, tampered artifacts, and vulnerable transitive dependencies.</p>\n<p>Controls include signed repository metadata, approved registries, dependency review, vulnerability scanning, immutable artifacts, software bills of materials (SBOMs), and least-privilege build environments.</p>\n",
+      "headings": [
+        {
+          "id": "theory-12-3-software-supply-chain-risks",
+          "label": "12.3 Software supply-chain risks",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p13/s1": {
+      "markdown": "## 13. Production patch management\n\nPackage management is not just installation. One of its most important responsibilities is maintaining secure, supported software.\n\n### 13.1 Recommended patching lifecycle\n\n1. **Inventory:** Identify installed packages, versions, operating systems, and affected servers.\n2. **Assess:** Determine security impact, compatibility risks, and whether a reboot is required.\n3. **Test:** Apply patches in a development or staging environment.\n4. **Back up:** Ensure application data and recovery mechanisms are available.\n5. **Deploy:** Patch in controlled batches or replace instances using updated images.\n6. **Verify:** Check service health, package versions, logs, and application functionality.\n7. **Document:** Record changes, failures, and follow-up actions.\n",
+      "html": "<h3 id=\"theory-13-production-patch-management\">13. Production patch management</h3><p>Package management is not just installation. One of its most important responsibilities is maintaining secure, supported software.</p>\n<h4 id=\"theory-13-1-recommended-patching-lifecycle\">13.1 Recommended patching lifecycle</h4><ol>\n<li><strong>Inventory:</strong> Identify installed packages, versions, operating systems, and affected servers.</li>\n<li><strong>Assess:</strong> Determine security impact, compatibility risks, and whether a reboot is required.</li>\n<li><strong>Test:</strong> Apply patches in a development or staging environment.</li>\n<li><strong>Back up:</strong> Ensure application data and recovery mechanisms are available.</li>\n<li><strong>Deploy:</strong> Patch in controlled batches or replace instances using updated images.</li>\n<li><strong>Verify:</strong> Check service health, package versions, logs, and application functionality.</li>\n<li><strong>Document:</strong> Record changes, failures, and follow-up actions.</li>\n</ol>\n",
+      "headings": [
+        {
+          "id": "theory-13-production-patch-management",
+          "label": "13. Production patch management",
+          "depth": 2
+        },
+        {
+          "id": "theory-13-1-recommended-patching-lifecycle",
+          "label": "13.1 Recommended patching lifecycle",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p13/s2": {
+      "markdown": "### 13.2 Why updating production blindly is risky\n\nA package upgrade can change shared libraries, service behavior, configuration defaults, or application compatibility.\n\nIt may also require a service restart or system reboot.\n\nOn a single EC2 instance, an unexpected restart can cause downtime. In a multi-instance environment, a rolling replacement strategy can reduce availability risk.\n",
+      "html": "<h3 id=\"theory-13-2-why-updating-production-blindly-is-risky\">13.2 Why updating production blindly is risky</h3><p>A package upgrade can change shared libraries, service behavior, configuration defaults, or application compatibility.</p>\n<p>It may also require a service restart or system reboot.</p>\n<p>On a single EC2 instance, an unexpected restart can cause downtime. In a multi-instance environment, a rolling replacement strategy can reduce availability risk.</p>\n",
+      "headings": [
+        {
+          "id": "theory-13-2-why-updating-production-blindly-is-risky",
+          "label": "13.2 Why updating production blindly is risky",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p13/s3": {
+      "markdown": "### 13.3 Immutable infrastructure\n\nAn alternative to repeatedly patching long-lived servers is to build new machine images with updated packages.\n\nFor example:\n\n```text\nUpdated base AMI\n      ↓\nImage build and tests\n      ↓\nLaunch replacement EC2 instances\n      ↓\nApplication health checks\n      ↓\nShift traffic\n      ↓\nRetire old instances\n```\n\nThis approach improves consistency and rollback options, although it requires additional automation and infrastructure design.\n",
+      "html": "<h3 id=\"theory-13-3-immutable-infrastructure\">13.3 Immutable infrastructure</h3><p>An alternative to repeatedly patching long-lived servers is to build new machine images with updated packages.</p>\n<p>For example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Updated base AMI\n      ↓\nImage build and tests\n      ↓\nLaunch replacement EC2 instances\n      ↓\nApplication health checks\n      ↓\nShift traffic\n      ↓\nRetire old instances\n</code></pre></figure>\n<p>This approach improves consistency and rollback options, although it requires additional automation and infrastructure design.</p>\n",
+      "headings": [
+        {
+          "id": "theory-13-3-immutable-infrastructure",
+          "label": "13.3 Immutable infrastructure",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p14/s1": {
+      "markdown": "## 14. Troubleshooting package management failures\n\n### Scenario 1 — `apt: command not found`\n\nYou run:\n\n```bash\nsudo apt install docker\n```\n\nThe shell returns:\n\n```text\nsudo: apt: command not found\n```\n\n**Likely cause:** The server is not a Debian-based distribution.\n\nDiagnose:\n\n```bash\ncat /etc/os-release\ncommand -v apt\ncommand -v dnf\ncommand -v yum\n```\n\nOn Amazon Linux 2023, use:\n\n```bash\nsudo dnf install docker\n```\n\nVerify the package and service before enabling or starting it.\n",
+      "html": "<h3 id=\"theory-14-troubleshooting-package-management-failures\">14. Troubleshooting package management failures</h3><h4 id=\"theory-scenario-1-apt-command-not-found\">Scenario 1 — <code>apt: command not found</code></h4><p>You run:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apt install docker\n</code></pre></figure>\n<p>The shell returns:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo: apt: command not found\n</code></pre></figure>\n<p><strong>Likely cause:</strong> The server is not a Debian-based distribution.</p>\n<p>Diagnose:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /etc/os-release\ncommand -v apt\ncommand -v dnf\ncommand -v yum\n</code></pre></figure>\n<p>On Amazon Linux 2023, use:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dnf install docker\n</code></pre></figure>\n<p>Verify the package and service before enabling or starting it.</p>\n",
+      "headings": [
+        {
+          "id": "theory-14-troubleshooting-package-management-failures",
+          "label": "14. Troubleshooting package management failures",
+          "depth": 2
+        },
+        {
+          "id": "theory-scenario-1-apt-command-not-found",
+          "label": "Scenario 1 — apt: command not found",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p14/s2": {
+      "markdown": "### Scenario 2 — Package not found\n\nExample:\n\n```text\nUnable to locate package nginx\n```\n\nPossible causes include outdated repository metadata, incorrect package name, disabled repositories, or an unsupported OS release.\n\nOn Ubuntu:\n\n```bash\nsudo apt update\napt search nginx\napt-cache policy nginx\n```\n\nOn Amazon Linux:\n\n```bash\ndnf search nginx\ndnf repolist\n```\n\nDo not immediately add an untrusted third-party repository.\n",
+      "html": "<h3 id=\"theory-scenario-2-package-not-found\">Scenario 2 — Package not found</h3><p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Unable to locate package nginx\n</code></pre></figure>\n<p>Possible causes include outdated repository metadata, incorrect package name, disabled repositories, or an unsupported OS release.</p>\n<p>On Ubuntu:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apt update\napt search nginx\napt-cache policy nginx\n</code></pre></figure>\n<p>On Amazon Linux:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>dnf search nginx\ndnf repolist\n</code></pre></figure>\n<p>Do not immediately add an untrusted third-party repository.</p>\n",
+      "headings": [
+        {
+          "id": "theory-scenario-2-package-not-found",
+          "label": "Scenario 2 — Package not found",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p14/s3": {
+      "markdown": "### Scenario 3 — Broken dependencies\n\nExample:\n\n```text\nUnmet dependencies\n```\n\nOn Ubuntu:\n\n```bash\nsudo dpkg --audit\nsudo apt --fix-broken install\n```\n\nOn RHEL-family systems:\n\n```bash\nsudo dnf check\nsudo dnf history\n```\n\nReview the planned repair transaction before applying it.\n",
+      "html": "<h3 id=\"theory-scenario-3-broken-dependencies\">Scenario 3 — Broken dependencies</h3><p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Unmet dependencies\n</code></pre></figure>\n<p>On Ubuntu:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dpkg --audit\nsudo apt --fix-broken install\n</code></pre></figure>\n<p>On RHEL-family systems:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dnf check\nsudo dnf history\n</code></pre></figure>\n<p>Review the planned repair transaction before applying it.</p>\n",
+      "headings": [
+        {
+          "id": "theory-scenario-3-broken-dependencies",
+          "label": "Scenario 3 — Broken dependencies",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p14/s4": {
+      "markdown": "### Scenario 4 — Package manager is locked\n\nAPT may report that another process holds the package-management lock.\n\nInspect:\n\n```bash\nps -ef | grep -E '[a]pt|[d]pkg'\n```\n\nAlso check whether unattended package updates are running.\n\nDo not blindly delete package-manager lock files or terminate active package operations. Doing so can leave the package database inconsistent.\n",
+      "html": "<h3 id=\"theory-scenario-4-package-manager-is-locked\">Scenario 4 — Package manager is locked</h3><p>APT may report that another process holds the package-management lock.</p>\n<p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ps -ef | grep -E &#39;[a]pt|[d]pkg&#39;\n</code></pre></figure>\n<p>Also check whether unattended package updates are running.</p>\n<p>Do not blindly delete package-manager lock files or terminate active package operations. Doing so can leave the package database inconsistent.</p>\n",
+      "headings": [
+        {
+          "id": "theory-scenario-4-package-manager-is-locked",
+          "label": "Scenario 4 — Package manager is locked",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p14/s5": {
+      "markdown": "### Scenario 5 — Repository signature verification fails\n\nPossible causes include an expired signing key, changed repository configuration, incorrect system time, or compromised/misconfigured package sources.\n\nVerify repository URLs, key fingerprints, and system time.\n\n**Never disable signature verification merely to make an installation succeed.**\n",
+      "html": "<h3 id=\"theory-scenario-5-repository-signature-verification-fails\">Scenario 5 — Repository signature verification fails</h3><p>Possible causes include an expired signing key, changed repository configuration, incorrect system time, or compromised/misconfigured package sources.</p>\n<p>Verify repository URLs, key fingerprints, and system time.</p>\n<p><strong>Never disable signature verification merely to make an installation succeed.</strong></p>\n",
+      "headings": [
+        {
+          "id": "theory-scenario-5-repository-signature-verification-fails",
+          "label": "Scenario 5 — Repository signature verification fails",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p14/s6": {
+      "markdown": "### Scenario 6 — Python package installation fails\n\nCommon errors include:\n\n```text\nexternally-managed-environment\n```\n\nor:\n\n```text\nModuleNotFoundError\n```\n\nCheck:\n\n```bash\nwhich python3\npython3 -m pip --version\npython3 -m pip list\n```\n\nThen create and use a virtual environment if appropriate.\n",
+      "html": "<h3 id=\"theory-scenario-6-python-package-installation-fails\">Scenario 6 — Python package installation fails</h3><p>Common errors include:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>externally-managed-environment\n</code></pre></figure>\n<p>or:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ModuleNotFoundError\n</code></pre></figure>\n<p>Check:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>which python3\npython3 -m pip --version\npython3 -m pip list\n</code></pre></figure>\n<p>Then create and use a virtual environment if appropriate.</p>\n",
+      "headings": [
+        {
+          "id": "theory-scenario-6-python-package-installation-fails",
+          "label": "Scenario 6 — Python package installation fails",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p14/s7": {
+      "markdown": "### Scenario 7 — Application fails after a package upgrade\n\nInvestigate:\n\n```bash\nsystemctl status myapp\njournalctl -u myapp -n 100 --no-pager\n```\n\nOn Ubuntu:\n\n```bash\nsudo tail -n 100 /var/log/apt/history.log\n```\n\nOn Amazon Linux:\n\n```bash\nsudo dnf history\n```\n\nDetermine which package changed, whether the application is compatible, and whether a controlled rollback or replacement deployment is needed.\n",
+      "html": "<h3 id=\"theory-scenario-7-application-fails-after-a-package-upgrade\">Scenario 7 — Application fails after a package upgrade</h3><p>Investigate:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl status myapp\njournalctl -u myapp -n 100 --no-pager\n</code></pre></figure>\n<p>On Ubuntu:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo tail -n 100 /var/log/apt/history.log\n</code></pre></figure>\n<p>On Amazon Linux:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dnf history\n</code></pre></figure>\n<p>Determine which package changed, whether the application is compatible, and whether a controlled rollback or replacement deployment is needed.</p>\n",
+      "headings": [
+        {
+          "id": "theory-scenario-7-application-fails-after-a-package-upgrade",
+          "label": "Scenario 7 — Application fails after a package upgrade",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p15/s1": {
+      "markdown": "## 15. Automating package management with Ansible\n\nIn production, package installation should be repeatable and auditable.\n\nExample playbook:\n\n```yaml\n---\n- name: Install baseline packages\n  hosts: linux_servers\n  become: true\n\n  tasks:\n    - name: Install required packages\n      ansible.builtin.package:\n        name:\n          - git\n          - curl\n          - wget\n        state: present\n```\n\nThe `package` module selects an appropriate package-manager backend for supported target systems.\n\nFor Ubuntu-specific operations:\n\n```yaml\n- name: Refresh APT cache\n  ansible.builtin.apt:\n    update_cache: true\n    cache_valid_time: 3600\n```\n\nFor DNF-based systems:\n\n```yaml\n- name: Ensure Git is installed\n  ansible.builtin.dnf:\n    name: git\n    state: present\n```\n\nA production playbook should also handle package versions, repository trust, reboot requirements, deployment windows, and service health verification.\n",
+      "html": "<h3 id=\"theory-15-automating-package-management-with-ansible\">15. Automating package management with Ansible</h3><p>In production, package installation should be repeatable and auditable.</p>\n<p>Example playbook:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>yaml</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>---\n- name: Install baseline packages\n  hosts: linux_servers\n  become: true\n\n  tasks:\n    - name: Install required packages\n      ansible.builtin.package:\n        name:\n          - git\n          - curl\n          - wget\n        state: present\n</code></pre></figure>\n<p>The <code>package</code> module selects an appropriate package-manager backend for supported target systems.</p>\n<p>For Ubuntu-specific operations:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>yaml</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>- name: Refresh APT cache\n  ansible.builtin.apt:\n    update_cache: true\n    cache_valid_time: 3600\n</code></pre></figure>\n<p>For DNF-based systems:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>yaml</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>- name: Ensure Git is installed\n  ansible.builtin.dnf:\n    name: git\n    state: present\n</code></pre></figure>\n<p>A production playbook should also handle package versions, repository trust, reboot requirements, deployment windows, and service health verification.</p>\n",
+      "headings": [
+        {
+          "id": "theory-15-automating-package-management-with-ansible",
+          "label": "15. Automating package management with Ansible",
+          "depth": 2
+        }
+      ]
+    },
+    "m05/p16/s1": {
+      "markdown": "## 16. Package management in Docker builds\n\nA Dockerfile commonly installs OS packages and application dependencies.\n\nExample for a Python application:\n\n```dockerfile\nFROM python:3.13-slim\n\nWORKDIR /app\n\nCOPY requirements.txt .\n\nRUN python -m pip install \\\n    --no-cache-dir \\\n    -r requirements.txt\n\nCOPY . .\n\nCMD [\"python\", \"app.py\"]\n```\n\nFor stronger production reproducibility, pin the base image by digest, use a reviewed dependency lock or hash strategy, and avoid running the application as root.\n\nIf OS packages are needed in a Debian-based image:\n\n```dockerfile\nRUN apt-get update \\\n    && apt-get install -y --no-install-recommends \\\n       curl \\\n       ca-certificates \\\n    && rm -rf /var/lib/apt/lists/*\n```\n\nWhy combine `apt-get update` and installation in the same `RUN` instruction?\n\nIt reduces the risk of using stale repository metadata from a cached Docker build layer.\n\nWhy remove `/var/lib/apt/lists/*`?\n\nIt reduces image size by removing downloaded package index files after installation.\n\nIn automated scripts and Dockerfiles, `apt-get` is generally preferred over the interactive-oriented `apt` command.\n",
+      "html": "<h3 id=\"theory-16-package-management-in-docker-builds\">16. Package management in Docker builds</h3><p>A Dockerfile commonly installs OS packages and application dependencies.</p>\n<p>Example for a Python application:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>dockerfile</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>FROM python:3.13-slim\n\nWORKDIR /app\n\nCOPY requirements.txt .\n\nRUN python -m pip install \\\n    --no-cache-dir \\\n    -r requirements.txt\n\nCOPY . .\n\nCMD [&quot;python&quot;, &quot;app.py&quot;]\n</code></pre></figure>\n<p>For stronger production reproducibility, pin the base image by digest, use a reviewed dependency lock or hash strategy, and avoid running the application as root.</p>\n<p>If OS packages are needed in a Debian-based image:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>dockerfile</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>RUN apt-get update \\\n    &amp;&amp; apt-get install -y --no-install-recommends \\\n       curl \\\n       ca-certificates \\\n    &amp;&amp; rm -rf /var/lib/apt/lists/*\n</code></pre></figure>\n<p>Why combine <code>apt-get update</code> and installation in the same <code>RUN</code> instruction?</p>\n<p>It reduces the risk of using stale repository metadata from a cached Docker build layer.</p>\n<p>Why remove <code>/var/lib/apt/lists/*</code>?</p>\n<p>It reduces image size by removing downloaded package index files after installation.</p>\n<p>In automated scripts and Dockerfiles, <code>apt-get</code> is generally preferred over the interactive-oriented <code>apt</code> command.</p>\n",
+      "headings": [
+        {
+          "id": "theory-16-package-management-in-docker-builds",
+          "label": "16. Package management in Docker builds",
+          "depth": 2
+        }
+      ]
+    },
+    "m05/p17/s1": {
+      "markdown": "## 17. Hands-on practical labs\n\nUse a disposable Ubuntu or Amazon Linux VM. Do not run upgrade, removal, or repository modification exercises on an important production server.\n\n**Package management lab tracker**\n\nSeven practical labs, with 39 tasks in total.\n\n### Lab 1 · Identify package management tools\n\n- Inspect /etc/os-release\n\n- Identify the available package manager\n\n- Check its version\n\n- Inspect configured repositories\n\n- Identify installed packages\n",
+      "html": "<h3 id=\"theory-17-hands-on-practical-labs\">17. Hands-on practical labs</h3><p>Use a disposable Ubuntu or Amazon Linux VM. Do not run upgrade, removal, or repository modification exercises on an important production server.</p>\n<p><strong>Package management lab tracker</strong></p>\n<p>Seven practical labs, with 39 tasks in total.</p>\n<h4 id=\"theory-lab-1-identify-package-management-tools\">Lab 1 · Identify package management tools</h4><ul>\n<li><p>Inspect /etc/os-release</p>\n</li>\n<li><p>Identify the available package manager</p>\n</li>\n<li><p>Check its version</p>\n</li>\n<li><p>Inspect configured repositories</p>\n</li>\n<li><p>Identify installed packages</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-17-hands-on-practical-labs",
+          "label": "17. Hands-on practical labs",
+          "depth": 2
+        },
+        {
+          "id": "theory-lab-1-identify-package-management-tools",
+          "label": "Lab 1 · Identify package management tools",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p17/s2": {
+      "markdown": "### Lab 2 · Ubuntu APT and dpkg\n\n- Refresh APT metadata\n\n- Search for and inspect a package\n\n- Install a harmless test utility\n\n- Find the files owned by its package\n\n- Inspect APT transaction logs\n\n- Remove the test package\n",
+      "html": "<h3 id=\"theory-lab-2-ubuntu-apt-and-dpkg\">Lab 2 · Ubuntu APT and dpkg</h3><ul>\n<li><p>Refresh APT metadata</p>\n</li>\n<li><p>Search for and inspect a package</p>\n</li>\n<li><p>Install a harmless test utility</p>\n</li>\n<li><p>Find the files owned by its package</p>\n</li>\n<li><p>Inspect APT transaction logs</p>\n</li>\n<li><p>Remove the test package</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-lab-2-ubuntu-apt-and-dpkg",
+          "label": "Lab 2 · Ubuntu APT and dpkg",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p17/s3": {
+      "markdown": "### Lab 3 · Amazon Linux DNF and RPM\n\n- Inspect enabled DNF repositories\n\n- Search for a test package\n\n- Install and query the package\n\n- List installed package files\n\n- Inspect DNF transaction history\n\n- Remove the test package\n",
+      "html": "<h3 id=\"theory-lab-3-amazon-linux-dnf-and-rpm\">Lab 3 · Amazon Linux DNF and RPM</h3><ul>\n<li><p>Inspect enabled DNF repositories</p>\n</li>\n<li><p>Search for a test package</p>\n</li>\n<li><p>Install and query the package</p>\n</li>\n<li><p>List installed package files</p>\n</li>\n<li><p>Inspect DNF transaction history</p>\n</li>\n<li><p>Remove the test package</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-lab-3-amazon-linux-dnf-and-rpm",
+          "label": "Lab 3 · Amazon Linux DNF and RPM",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p17/s4": {
+      "markdown": "### Lab 4 · Python pip\n\n- Create a Python virtual environment\n\n- Install a package inside the environment\n\n- Inspect installed package versions\n\n- Generate a requirements file\n\n- Recreate the environment from requirements\n\n- Run pip check\n",
+      "html": "<h3 id=\"theory-lab-4-python-pip\">Lab 4 · Python pip</h3><ul>\n<li><p>Create a Python virtual environment</p>\n</li>\n<li><p>Install a package inside the environment</p>\n</li>\n<li><p>Inspect installed package versions</p>\n</li>\n<li><p>Generate a requirements file</p>\n</li>\n<li><p>Recreate the environment from requirements</p>\n</li>\n<li><p>Run pip check</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-lab-4-python-pip",
+          "label": "Lab 4 · Python pip",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p17/s5": {
+      "markdown": "### Lab 5 · Node.js npm\n\n- Initialize a Node.js project\n\n- Install a runtime dependency\n\n- Inspect package.json and package-lock.json\n\n- Remove node_modules\n\n- Reinstall dependencies using npm ci\n\n- Run npm audit and inspect results\n",
+      "html": "<h3 id=\"theory-lab-5-node-js-npm\">Lab 5 · Node.js npm</h3><ul>\n<li><p>Initialize a Node.js project</p>\n</li>\n<li><p>Install a runtime dependency</p>\n</li>\n<li><p>Inspect package.json and package-lock.json</p>\n</li>\n<li><p>Remove node_modules</p>\n</li>\n<li><p>Reinstall dependencies using npm ci</p>\n</li>\n<li><p>Run npm audit and inspect results</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-lab-5-node-js-npm",
+          "label": "Lab 5 · Node.js npm",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p17/s6": {
+      "markdown": "### Lab 6 · Security and version management\n\n- Inspect repository trust configuration\n\n- Compare installed and candidate package versions\n\n- Identify available security updates\n\n- Test a package hold or version constraint\n\n- Document upgrade and rollback procedures\n",
+      "html": "<h3 id=\"theory-lab-6-security-and-version-management\">Lab 6 · Security and version management</h3><ul>\n<li><p>Inspect repository trust configuration</p>\n</li>\n<li><p>Compare installed and candidate package versions</p>\n</li>\n<li><p>Identify available security updates</p>\n</li>\n<li><p>Test a package hold or version constraint</p>\n</li>\n<li><p>Document upgrade and rollback procedures</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-lab-6-security-and-version-management",
+          "label": "Lab 6 · Security and version management",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p17/s7": {
+      "markdown": "### Lab 7 · Automation and troubleshooting\n\n- Write an Ansible package installation playbook\n\n- Execute it against a test VM\n\n- Verify idempotent behavior\n\n- Diagnose a deliberately missing package\n\n- Create a package management runbook\n\n \n",
+      "html": "<h3 id=\"theory-lab-7-automation-and-troubleshooting\">Lab 7 · Automation and troubleshooting</h3><ul>\n<li><p>Write an Ansible package installation playbook</p>\n</li>\n<li><p>Execute it against a test VM</p>\n</li>\n<li><p>Verify idempotent behavior</p>\n</li>\n<li><p>Diagnose a deliberately missing package</p>\n</li>\n<li><p>Create a package management runbook</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-lab-7-automation-and-troubleshooting",
+          "label": "Lab 7 · Automation and troubleshooting",
+          "depth": 3
+        }
+      ]
+    },
+    "m05/p18/s1": {
+      "markdown": "## 18. Package management interview questions\n\nTry answering each question before checking the relevant section.\n\n- What is the difference between apt and dpkg?\n\n- What is the difference between dnf and rpm?\n\n- Does apt update upgrade installed software?\n\n- What is a dependency conflict?\n\n- Why should production dependencies be pinned?\n\n- What is the purpose of package-lock.json?\n\n- Why use npm ci in CI/CD?\n\n- Why use a Python virtual environment?\n\n- What is a GPG signature used for in package management?\n\n- What is the risk of using untrusted repositories?\n\n- What is immutable infrastructure?\n\n- Why is rollback after a package upgrade difficult?\n\n- How do you find which package installed a binary?\n\n- How do you investigate a service failure after patching?\n",
+      "html": "<h3 id=\"theory-18-package-management-interview-questions\">18. Package management interview questions</h3><p>Try answering each question before checking the relevant section.</p>\n<ul>\n<li><p>What is the difference between apt and dpkg?</p>\n</li>\n<li><p>What is the difference between dnf and rpm?</p>\n</li>\n<li><p>Does apt update upgrade installed software?</p>\n</li>\n<li><p>What is a dependency conflict?</p>\n</li>\n<li><p>Why should production dependencies be pinned?</p>\n</li>\n<li><p>What is the purpose of package-lock.json?</p>\n</li>\n<li><p>Why use npm ci in CI/CD?</p>\n</li>\n<li><p>Why use a Python virtual environment?</p>\n</li>\n<li><p>What is a GPG signature used for in package management?</p>\n</li>\n<li><p>What is the risk of using untrusted repositories?</p>\n</li>\n<li><p>What is immutable infrastructure?</p>\n</li>\n<li><p>Why is rollback after a package upgrade difficult?</p>\n</li>\n<li><p>How do you find which package installed a binary?</p>\n</li>\n<li><p>How do you investigate a service failure after patching?</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-18-package-management-interview-questions",
+          "label": "18. Package management interview questions",
+          "depth": 2
+        }
+      ]
+    },
+    "m05/p19/s1": {
+      "markdown": "## 19. Essential command reference\n\n| Tool       | Essential commands                                                                    |\n| ---------- | ------------------------------------------------------------------------------------- |\n| APT        | `apt update`, `install`, `upgrade`, `remove`, `purge`, `autoremove`, `search`, `show` |\n| APT policy | `apt-cache policy`, `apt-mark hold`, `apt-mark unhold`                                |\n| dpkg       | `dpkg -i`, `-l`, `-s`, `-L`, `-S`, `--audit`                                          |\n| DNF        | `dnf install`, `upgrade`, `remove`, `search`, `info`, `repolist`, `history`           |\n| YUM        | `yum install`, `update`, `remove`, `search`                                           |\n| RPM        | `rpm -qa`, `-qi`, `-ql`, `-qf`, `-V`, `-K`                                            |\n| pip        | `python -m pip install`, `list`, `show`, `freeze`, `check`                            |\n| npm        | `npm install`, `ci`, `audit`, `outdated`, `run`                                       |\n| RubyGems   | `gem install`, `list`, `info`, `uninstall`                                            |\n| Bundler    | `bundle install`, `bundle exec`                                                       |\n",
+      "html": "<h3 id=\"theory-19-essential-command-reference\">19. Essential command reference</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Tool</th>\n<th>Essential commands</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>APT</td>\n<td><code>apt update</code>, <code>install</code>, <code>upgrade</code>, <code>remove</code>, <code>purge</code>, <code>autoremove</code>, <code>search</code>, <code>show</code></td>\n</tr>\n<tr>\n<td>APT policy</td>\n<td><code>apt-cache policy</code>, <code>apt-mark hold</code>, <code>apt-mark unhold</code></td>\n</tr>\n<tr>\n<td>dpkg</td>\n<td><code>dpkg -i</code>, <code>-l</code>, <code>-s</code>, <code>-L</code>, <code>-S</code>, <code>--audit</code></td>\n</tr>\n<tr>\n<td>DNF</td>\n<td><code>dnf install</code>, <code>upgrade</code>, <code>remove</code>, <code>search</code>, <code>info</code>, <code>repolist</code>, <code>history</code></td>\n</tr>\n<tr>\n<td>YUM</td>\n<td><code>yum install</code>, <code>update</code>, <code>remove</code>, <code>search</code></td>\n</tr>\n<tr>\n<td>RPM</td>\n<td><code>rpm -qa</code>, <code>-qi</code>, <code>-ql</code>, <code>-qf</code>, <code>-V</code>, <code>-K</code></td>\n</tr>\n<tr>\n<td>pip</td>\n<td><code>python -m pip install</code>, <code>list</code>, <code>show</code>, <code>freeze</code>, <code>check</code></td>\n</tr>\n<tr>\n<td>npm</td>\n<td><code>npm install</code>, <code>ci</code>, <code>audit</code>, <code>outdated</code>, <code>run</code></td>\n</tr>\n<tr>\n<td>RubyGems</td>\n<td><code>gem install</code>, <code>list</code>, <code>info</code>, <code>uninstall</code></td>\n</tr>\n<tr>\n<td>Bundler</td>\n<td><code>bundle install</code>, <code>bundle exec</code></td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-19-essential-command-reference",
+          "label": "19. Essential command reference",
+          "depth": 2
+        }
+      ]
+    },
+    "m05/p20/s1": {
+      "markdown": "## 20. Final capstone — Production package management pipeline\n\nBuild a small Python or Node.js application and deploy it using the following architecture.\n\n| Pipeline stage | Purpose |\n| --- | --- |\n| GitHub repository | Application code and dependency lockfile |\n| GitHub Actions | Install dependencies, run tests and perform security checks |\n| Docker build | Build from an approved, version-controlled base image |\n| Amazon ECR | Store versioned container images |\n| AWS EC2 | Run the tested application artifact |\n| Monitoring and patching | Track vulnerabilities, service health and image replacement |\n\nYour project should demonstrate dependency reproducibility, controlled package installation, automated tests, artifact versioning, security checks, and a documented rollback procedure.\n\n### Production readiness checklist\n\nBy the end of this module, you should be able to install and manage packages on Ubuntu and Amazon Linux, explain how APT/DNF differ from dpkg/RPM, use Python and Node.js dependency isolation, configure trusted repositories, troubleshoot broken package operations, and design a safe patching process.\n\n**Key engineering principle:** Installing software is easy. Ensuring that the same software version can be installed securely, reproducibly, and safely across hundreds of servers is the real DevOps challenge.\n\n**Next module: Linux Disk & Storage Management** — partitions (`fdisk`, `parted`), filesystems (`ext4`, `xfs`), mounting, `/etc/fstab`, LVM, RAID, disk usage, inode exhaustion, AWS EBS volumes, and production storage troubleshooting.\n",
+      "html": "<h3 id=\"theory-20-final-capstone-production-package-management-pipeline\">20. Final capstone — Production package management pipeline</h3><p>Build a small Python or Node.js application and deploy it using the following architecture.</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Pipeline stage</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>GitHub repository</td>\n<td>Application code and dependency lockfile</td>\n</tr>\n<tr>\n<td>GitHub Actions</td>\n<td>Install dependencies, run tests and perform security checks</td>\n</tr>\n<tr>\n<td>Docker build</td>\n<td>Build from an approved, version-controlled base image</td>\n</tr>\n<tr>\n<td>Amazon ECR</td>\n<td>Store versioned container images</td>\n</tr>\n<tr>\n<td>AWS EC2</td>\n<td>Run the tested application artifact</td>\n</tr>\n<tr>\n<td>Monitoring and patching</td>\n<td>Track vulnerabilities, service health and image replacement</td>\n</tr>\n</tbody></table>\n</div>\n<p>Your project should demonstrate dependency reproducibility, controlled package installation, automated tests, artifact versioning, security checks, and a documented rollback procedure.</p>\n<h4 id=\"theory-production-readiness-checklist\">Production readiness checklist</h4><p>By the end of this module, you should be able to install and manage packages on Ubuntu and Amazon Linux, explain how APT/DNF differ from dpkg/RPM, use Python and Node.js dependency isolation, configure trusted repositories, troubleshoot broken package operations, and design a safe patching process.</p>\n<p><strong>Key engineering principle:</strong> Installing software is easy. Ensuring that the same software version can be installed securely, reproducibly, and safely across hundreds of servers is the real DevOps challenge.</p>\n<p><strong>Next module: Linux Disk &amp; Storage Management</strong> — partitions (<code>fdisk</code>, <code>parted</code>), filesystems (<code>ext4</code>, <code>xfs</code>), mounting, <code>/etc/fstab</code>, LVM, RAID, disk usage, inode exhaustion, AWS EBS volumes, and production storage troubleshooting.</p>\n",
+      "headings": [
+        {
+          "id": "theory-20-final-capstone-production-package-management-pipeline",
+          "label": "20. Final capstone — Production package management pipeline",
+          "depth": 2
+        },
+        {
+          "id": "theory-production-readiness-checklist",
+          "label": "Production readiness checklist",
+          "depth": 3
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "l_5_guide",
+      "routes": [
+        "m05/overview/s1",
+        "m05/p1/s1",
+        "m05/p1/s2",
+        "m05/p1/s3",
+        "m05/p1/s4",
+        "m05/p1/s5",
+        "m05/p2/s1",
+        "m05/p2/s2",
+        "m05/p2/s3",
+        "m05/p3/s1",
+        "m05/p3/s2",
+        "m05/p3/s3",
+        "m05/p3/s4",
+        "m05/p3/s5",
+        "m05/p3/s6",
+        "m05/p3/s7",
+        "m05/p3/s8",
+        "m05/p3/s9",
+        "m05/p4/s1",
+        "m05/p4/s2",
+        "m05/p4/s3",
+        "m05/p4/s4",
+        "m05/p4/s5",
+        "m05/p4/s6",
+        "m05/p5/s1",
+        "m05/p5/s2",
+        "m05/p5/s3",
+        "m05/p5/s4",
+        "m05/p5/s5",
+        "m05/p5/s6",
+        "m05/p5/s7",
+        "m05/p5/s8",
+        "m05/p6/s1",
+        "m05/p6/s2",
+        "m05/p6/s3",
+        "m05/p6/s4",
+        "m05/p6/s5",
+        "m05/p7/s1",
+        "m05/p8/s1",
+        "m05/p8/s2",
+        "m05/p8/s3",
+        "m05/p8/s4",
+        "m05/p8/s5",
+        "m05/p8/s6",
+        "m05/p8/s7",
+        "m05/p9/s1",
+        "m05/p9/s2",
+        "m05/p9/s3",
+        "m05/p9/s4",
+        "m05/p9/s5",
+        "m05/p9/s6",
+        "m05/p9/s7",
+        "m05/p10/s1",
+        "m05/p10/s2",
+        "m05/p11/s1",
+        "m05/p11/s2",
+        "m05/p12/s1",
+        "m05/p12/s2",
+        "m05/p12/s3",
+        "m05/p13/s1",
+        "m05/p13/s2",
+        "m05/p13/s3",
+        "m05/p14/s1",
+        "m05/p14/s2",
+        "m05/p14/s3",
+        "m05/p14/s4",
+        "m05/p14/s5",
+        "m05/p14/s6",
+        "m05/p14/s7",
+        "m05/p15/s1",
+        "m05/p16/s1",
+        "m05/p17/s1",
+        "m05/p17/s2",
+        "m05/p17/s3",
+        "m05/p17/s4",
+        "m05/p17/s5",
+        "m05/p17/s6",
+        "m05/p17/s7",
+        "m05/p18/s1",
+        "m05/p19/s1",
+        "m05/p20/s1"
+      ],
+      "characters": 37824
+    }
+  ]
+}

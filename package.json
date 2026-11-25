@@ -1,33 +1,43 @@
 {
-  "name": "learnhub",
+  "name": "oriviancampus",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
+  "description": "Orivian Campus V2 - Interactive DevOps Engineering Courses & Hands-On Labs",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
-    "preview": "vite preview"
+    "dev": "npm --prefix dashboard run dev",
+    "build": "node build.mjs",
+    "preview": "npm --prefix dashboard run preview"
   },
-  "dependencies": {
-    "@xterm/addon-fit": "^0.11.0",
-    "@xterm/xterm": "^6.0.0",
-    "clsx": "^2.1.1",
-    "lucide-react": "^0.468.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-router-dom": "^6.28.0",
-    "recharts": "^2.13.3",
-    "tailwind-merge": "^2.5.4"
-  },
+  "workspaces": [
+    "dashboard",
+    "linux",
+    "networking",
+    "system-design",
+    "ai",
+    "ansible",
+    "aws",
+    "cicd",
+    "cloud",
+    "docker",
+    "docker-compose",
+    "git",
+    "gitops",
+    "helm",
+    "kubernetes",
+    "logging-tracing",
+    "monitoring",
+    "performance-testing",
+    "python",
+    "security-secrets",
+    "service-mesh",
+    "shell-scripting",
+    "sre",
+    "sre-concepts",
+    "terraform"
+  ],
   "devDependencies": {
-    "@types/node": "^22.10.1",
-    "@types/react": "^18.3.12",
-    "@types/react-dom": "^18.3.1",
-    "@vitejs/plugin-react": "^4.3.4",
-    "autoprefixer": "^10.4.20",
-    "postcss": "^8.4.49",
-    "tailwindcss": "^3.4.17",
-    "typescript": "^5.6.3",
-    "vite": "^6.0.3"
+    "sirv": "^3.0.2",
+    "vite": "^5.4.21"
   }
 }

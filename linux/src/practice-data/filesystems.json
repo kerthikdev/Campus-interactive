@@ -1,0 +1,913 @@
+[
+  {
+    "id": "l_6_guide-3168ef967410",
+    "section": "filesystems",
+    "title": "Create a mount point",
+    "level": "Beginner",
+    "scenario": "Use the mkdir example from Create a mount point to inspect or change the lab sandbox.",
+    "goals": [
+      "Create a directory with mkdir."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Start with the parent directory. For a nested path, one flag can create the missing parents.",
+        "sudo mkdir -p …",
+        "sudo mkdir -p /data"
+      ]
+    ],
+    "expectedOutput": "The command completes without printing output.",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/filesystems/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo mkdir -p /data",
+                "code": 0
+              }
+            ]
+          },
+          {
+            "kind": "file",
+            "path": "/data",
+            "fields": {
+              "type": "dir",
+              "mode": "rwxr-xr-x",
+              "owner": "root",
+              "group": "root"
+            }
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo mkdir -p /data"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 6,
+      "lesson": "l_6_guide",
+      "markdownLine": 365
+    },
+    "manual": []
+  },
+  {
+    "id": "l_6_guide-c9ec00d09168",
+    "section": "filesystems",
+    "title": "Mount a filesystem",
+    "level": "Beginner",
+    "scenario": "Use the findmnt example from Mount a filesystem to inspect or change the lab sandbox.",
+    "goals": [
+      "Run the example with findmnt."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "TARGET SOURCE    FSTYPE OPTIONS\n/      /dev/sda1 ext4   rw,relatime"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the findmnt operation and inspect its exit status.",
+        "findmnt …",
+        "findmnt /data"
+      ]
+    ],
+    "expectedOutput": "TARGET SOURCE    FSTYPE OPTIONS\n/      /dev/sda1 ext4   rw,relatime",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/filesystems/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "findmnt /data",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "findmnt /data"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 6,
+      "lesson": "l_6_guide",
+      "markdownLine": 379
+    },
+    "manual": []
+  },
+  {
+    "id": "l_6_guide-da00bc63c299",
+    "section": "filesystems",
+    "title": "df",
+    "level": "Beginner",
+    "scenario": "Use the df example from df to inspect or change the lab sandbox.",
+    "goals": [
+      "Run the example with df."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1        40G   18G   20G  48% /\ntmpfs           3.9G     0  3.9G   0% /dev/shm\n/dev/sdb1       100G   61G   39G  62% /data"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the df operation and inspect its exit status.",
+        "df -h …",
+        "df -h"
+      ]
+    ],
+    "expectedOutput": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1        40G   18G   20G  48% /\ntmpfs           3.9G     0  3.9G   0% /dev/shm\n/dev/sdb1       100G   61G   39G  62% /data",
+    "verify": [
+      "df -h"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/filesystems/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "df -h",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "df -h"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 6,
+      "lesson": "l_6_guide",
+      "markdownLine": 840
+    },
+    "manual": []
+  },
+  {
+    "id": "l_6_guide-21564350eb2d",
+    "section": "filesystems",
+    "title": "df",
+    "level": "Beginner",
+    "scenario": "Use the df example from df to inspect or change the lab sandbox.",
+    "goals": [
+      "Run the example with df."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Filesystem      Inodes  IUsed   IFree IUse% Mounted on\n/dev/sda1      2621440 184320 2437120    8% /"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the df operation and inspect its exit status.",
+        "df -i …",
+        "df -i"
+      ]
+    ],
+    "expectedOutput": "Filesystem      Inodes  IUsed   IFree IUse% Mounted on\n/dev/sda1      2621440 184320 2437120    8% /",
+    "verify": [
+      "df -i"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/filesystems/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "df -i",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "df -i"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 6,
+      "lesson": "l_6_guide",
+      "markdownLine": 860
+    },
+    "manual": []
+  },
+  {
+    "id": "l_6_guide-302b8ac02aed",
+    "section": "filesystems",
+    "title": "du",
+    "level": "Beginner",
+    "scenario": "Use the du example from du to inspect or change the lab sandbox.",
+    "goals": [
+      "Run the example with du."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "8K\t/var/log"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the du operation and inspect its exit status.",
+        "sudo du -sh …",
+        "sudo du -sh /var/log"
+      ]
+    ],
+    "expectedOutput": "8K\t/var/log",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/filesystems/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo du -sh /var/log",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo du -sh /var/log"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 6,
+      "lesson": "l_6_guide",
+      "markdownLine": 868
+    },
+    "manual": []
+  },
+  {
+    "id": "l_6_guide-47cdd577820c",
+    "section": "filesystems",
+    "title": "du",
+    "level": "Beginner",
+    "scenario": "Use the du example from du to inspect or change the lab sandbox.",
+    "goals": [
+      "Run the example with du."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "8K\t/var/log"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the du operation and inspect its exit status.",
+        "sudo du -h …",
+        "sudo du -h --max-depth=1 /var/log"
+      ]
+    ],
+    "expectedOutput": "8K\t/var/log",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/filesystems/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo du -h --max-depth=1 /var/log",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo du -h --max-depth=1 /var/log"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 6,
+      "lesson": "l_6_guide",
+      "markdownLine": 874
+    },
+    "manual": []
+  },
+  {
+    "id": "l_6_guide-3411bbfcbf90",
+    "section": "filesystems",
+    "title": "du",
+    "level": "Beginner",
+    "scenario": "Use the du example from du to inspect or change the lab sandbox.",
+    "goals": [
+      "Run the example with du."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "12K\t/var\n8K\t/var/log"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the du operation and inspect its exit status.",
+        "sudo du -x -h -h …",
+        "sudo du -x -h --max-depth=1 /var | sort -h"
+      ]
+    ],
+    "expectedOutput": "12K\t/var\n8K\t/var/log",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/filesystems/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo du -x -h --max-depth=1 /var | sort -h",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo du -x -h --max-depth=1 /var | sort -h"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 6,
+      "lesson": "l_6_guide",
+      "markdownLine": 880
+    },
+    "manual": []
+  },
+  {
+    "id": "l_6_guide-632d4df34096",
+    "section": "filesystems",
+    "title": "Scenario 1 — No space left on device",
+    "level": "Beginner",
+    "scenario": "Use the df example from Scenario 1 — No space left on device to inspect or change the lab sandbox.",
+    "goals": [
+      "Run the example with df · df -h",
+      "Run the example with df · df -i",
+      "Run the example with lsblk · lsblk -f"
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1        40G   18G   20G  48% /\ntmpfs           3.9G     0  3.9G   0% /dev/shm\n/dev/sdb1       100G   61G   39G  62% /data"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "Filesystem      Inodes  IUsed   IFree IUse% Mounted on\n/dev/sda1      2621440 184320 2437120    8% /"
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": "NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS\nsda      8:0    0   40G  0 disk\n└─sda1   8:1    0   40G  0 part /\nsdb      8:16   0  100G  0 disk"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the df operation and inspect its exit status.",
+        "df -h …",
+        "df -h"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the df operation and inspect its exit status.",
+        "df -i …",
+        "df -i"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the lsblk operation and inspect its exit status.",
+        "lsblk -f …",
+        "lsblk -f"
+      ]
+    ],
+    "expectedOutput": "NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS\nsda      8:0    0   40G  0 disk\n└─sda1   8:1    0   40G  0 part /\nsdb      8:16   0  100G  0 disk",
+    "verify": [
+      "df -h",
+      "df -i"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/filesystems/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "df -h",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "df -i",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "lsblk -f",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "df -h",
+      "df -i",
+      "lsblk -f"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 6,
+      "lesson": "l_6_guide",
+      "markdownLine": 1165
+    },
+    "manual": []
+  },
+  {
+    "id": "l_6_guide-a9ffaa54b870",
+    "section": "filesystems",
+    "title": "Scenario 2 — Filesystem becomes read-only",
+    "level": "Beginner",
+    "scenario": "Use the findmnt example from Scenario 2 — Filesystem becomes read-only to inspect or change the lab sandbox.",
+    "goals": [
+      "Run the example with findmnt."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "TARGET SOURCE    FSTYPE OPTIONS\n/      /dev/sda1 ext4   rw,relatime"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the findmnt operation and inspect its exit status.",
+        "findmnt -T -o …",
+        "findmnt -T /data -o TARGET,SOURCE,FSTYPE,OPTIONS"
+      ]
+    ],
+    "expectedOutput": "TARGET SOURCE    FSTYPE OPTIONS\n/      /dev/sda1 ext4   rw,relatime",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/filesystems/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "findmnt -T /data -o TARGET,SOURCE,FSTYPE,OPTIONS",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "findmnt -T /data -o TARGET,SOURCE,FSTYPE,OPTIONS"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 6,
+      "lesson": "l_6_guide",
+      "markdownLine": 1197
+    },
+    "manual": []
+  },
+  {
+    "id": "l_6_guide-09f93fe8ae72",
+    "section": "filesystems",
+    "title": "Scenario 2 — Filesystem becomes read-only",
+    "level": "Beginner",
+    "scenario": "Use the journalctl example from Scenario 2 — Filesystem becomes read-only to inspect or change the lab sandbox.",
+    "goals": [
+      "Read the journal with journalctl."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service."
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the journalctl operation and inspect its exit status.",
+        "sudo journalctl -k -n --no-pager …",
+        "sudo journalctl -k -n 100 --no-pager"
+      ]
+    ],
+    "expectedOutput": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service.",
+    "verify": [
+      "sudo journalctl -k -n 100 --no-pager"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/filesystems/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo journalctl -k -n 100 --no-pager",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo journalctl -k -n 100 --no-pager"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 6,
+      "lesson": "l_6_guide",
+      "markdownLine": 1203
+    },
+    "manual": []
+  },
+  {
+    "id": "l_6_guide-663f51e098ea",
+    "section": "filesystems",
+    "title": "Scenario 5 — EBS volume expanded but filesystem remains small",
+    "level": "Beginner",
+    "scenario": "Use the lsblk example from Scenario 5 — EBS volume expanded but filesystem remains small to inspect or change the lab sandbox.",
+    "goals": [
+      "Run the example with lsblk · lsblk",
+      "Run the example with df · df -h"
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS\nsda      8:0    0   40G  0 disk\n└─sda1   8:1    0   40G  0 part /\nsdb      8:16   0  100G  0 disk"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1        40G   18G   20G  48% /\ntmpfs           3.9G     0  3.9G   0% /dev/shm\n/dev/sdb1       100G   61G   39G  62% /data"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the lsblk operation and inspect its exit status.",
+        "lsblk",
+        "lsblk"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the df operation and inspect its exit status.",
+        "df -h …",
+        "df -h"
+      ]
+    ],
+    "expectedOutput": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1        40G   18G   20G  48% /\ntmpfs           3.9G     0  3.9G   0% /dev/shm\n/dev/sdb1       100G   61G   39G  62% /data",
+    "verify": [
+      "df -h"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/filesystems/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "lsblk",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "df -h",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "lsblk",
+      "df -h"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 6,
+      "lesson": "l_6_guide",
+      "markdownLine": 1257
+    },
+    "manual": []
+  },
+  {
+    "id": "ptask_6_1",
+    "section": "filesystems",
+    "title": "Task 1: Disk Usage Investigation",
+    "scenario": "Inspect block devices, partitions and filesystem saturation.",
+    "level": "Intermediate",
+    "source": "c1-task",
+    "mode": "brief",
+    "requirements": [
+      {
+        "text": "Identify all available disks.",
+        "checked": false
+      },
+      {
+        "text": "Inspect partitions.",
+        "checked": false
+      },
+      {
+        "text": "Check filesystem usage.",
+        "checked": false
+      },
+      {
+        "text": "Find large files.",
+        "checked": false
+      },
+      {
+        "text": "Identify directories consuming the most storage.",
+        "checked": false
+      },
+      {
+        "text": "Generate a storage report.",
+        "checked": false
+      }
+    ],
+    "manual": [
+      "Identify all available disks.",
+      "Inspect partitions.",
+      "Check filesystem usage.",
+      "Find large files.",
+      "Identify directories consuming the most storage.",
+      "Generate a storage report."
+    ],
+    "goals": [],
+    "expectedOutput": "Comprehensive storage utilization audit.",
+    "learnLink": "#/filesystems/1"
+  },
+  {
+    "id": "ptask_6_2",
+    "section": "filesystems",
+    "title": "Task 2: Partition Management",
+    "scenario": "Partition and mount a disposable secondary drive persistently.",
+    "level": "Intermediate",
+    "source": "c1-task",
+    "mode": "brief",
+    "requirements": [
+      {
+        "text": "Using a disposable virtual disk: Create a partition.",
+        "checked": false
+      },
+      {
+        "text": "Format it with ext4.",
+        "checked": false
+      },
+      {
+        "text": "Mount it.",
+        "checked": false
+      },
+      {
+        "text": "Create files.",
+        "checked": false
+      },
+      {
+        "text": "Unmount it.",
+        "checked": false
+      },
+      {
+        "text": "Configure persistent mounting via /etc/fstab with UUID.",
+        "checked": false
+      },
+      {
+        "text": "Verify the mount after reboot.",
+        "checked": false
+      }
+    ],
+    "manual": [
+      "Using a disposable virtual disk: Create a partition.",
+      "Format it with ext4.",
+      "Mount it.",
+      "Create files.",
+      "Unmount it.",
+      "Configure persistent mounting via /etc/fstab with UUID.",
+      "Verify the mount after reboot."
+    ],
+    "goals": [],
+    "expectedOutput": "Persistent filesystem mount verified across reboots.",
+    "learnLink": "#/filesystems/1"
+  },
+  {
+    "id": "asgn_6_1",
+    "section": "filesystems",
+    "title": "Assignment 6.1 – Disk Monitoring",
+    "scenario": "Monitor block devices, filesystem saturation, and folder sizes.",
+    "level": "easy",
+    "source": "c1-assignment",
+    "mode": "brief",
+    "requirements": [
+      {
+        "text": "Display available disks using lsblk.",
+        "checked": false
+      },
+      {
+        "text": "Check filesystem usage using df -h.",
+        "checked": false
+      },
+      {
+        "text": "Check directory usage using du -sh.",
+        "checked": false
+      },
+      {
+        "text": "Identify the largest directories.",
+        "checked": false
+      },
+      {
+        "text": "Check mounted filesystems.",
+        "checked": false
+      },
+      {
+        "text": "Identify filesystem types.",
+        "checked": false
+      },
+      {
+        "text": "Generate a disk usage report.",
+        "checked": false
+      }
+    ],
+    "manual": [
+      "Display available disks using lsblk.",
+      "Check filesystem usage using df -h.",
+      "Check directory usage using du -sh.",
+      "Identify the largest directories.",
+      "Check mounted filesystems.",
+      "Identify filesystem types.",
+      "Generate a disk usage report."
+    ],
+    "goals": [],
+    "learnLink": "#/filesystems/1"
+  },
+  {
+    "id": "asgn_6_2",
+    "section": "filesystems",
+    "title": "Assignment 6.2 – Partition & Filesystem Management",
+    "scenario": "Attach disposable disk, partition, format and mount persistently.",
+    "level": "hard",
+    "source": "c1-assignment",
+    "mode": "brief",
+    "requirements": [
+      {
+        "text": "Attach a disposable virtual disk.",
+        "checked": false
+      },
+      {
+        "text": "Inspect the disk using fdisk -l.",
+        "checked": false
+      },
+      {
+        "text": "Create a partition.",
+        "checked": false
+      },
+      {
+        "text": "Format the partition using ext4.",
+        "checked": false
+      },
+      {
+        "text": "Create a mount directory.",
+        "checked": false
+      },
+      {
+        "text": "Mount the partition.",
+        "checked": false
+      },
+      {
+        "text": "Create files inside the mounted filesystem.",
+        "checked": false
+      },
+      {
+        "text": "Unmount the filesystem.",
+        "checked": false
+      },
+      {
+        "text": "Configure persistent mounting using /etc/fstab in the disposable VM.",
+        "checked": false
+      }
+    ],
+    "manual": [
+      "Attach a disposable virtual disk.",
+      "Inspect the disk using fdisk -l.",
+      "Create a partition.",
+      "Format the partition using ext4.",
+      "Create a mount directory.",
+      "Mount the partition.",
+      "Create files inside the mounted filesystem.",
+      "Unmount the filesystem.",
+      "Configure persistent mounting using /etc/fstab in the disposable VM."
+    ],
+    "goals": [],
+    "learnLink": "#/filesystems/1"
+  }
+]

@@ -1,144 +1,62 @@
-# LearnHub – All-in-One Learning & Productivity Platform
+# 🚀 Orivian Campus V2 — Interactive DevOps Engineering Platform
 
-**LearnHub** is a modern, production-grade SaaS web application unifying Learning Management (LMS), assignment submission & grading, individual & team Kanban task management, technical knowledge hub with code highlighting, practical project tracking, centralized scheduling, performance analytics, and gamification streaks.
-
----
-
-## 🌟 Key Features
-
-### 1. Role-Based Dashboards & Access
-- **Student Dashboard:** Enrolled courses, pending assignments, upcoming deadlines, weekly study hours chart, learning streaks, and XP points.
-- **Trainer Dashboard:** Student cohort tracking, assignment submission rates, average marks, review queue, and batch progress.
-- **Admin Dashboard:** Total user directory, trainer/student metrics, platform engagement analytics, and user status management (activate/suspend).
-- **Instant Role Switcher:** Switch between Student, Trainer, and Admin roles directly from the user menu in the top bar.
-
-### 2. Assignment Management System
-- Complete lifecycle: `Draft` ➔ `Published` ➔ `In Progress` ➔ `Submitted` ➔ `Under Review` ➔ `Completed` / `Overdue`.
-- GitHub repository link submission, markdown notes, and file attachments.
-- Trainer grading modal with numeric score input and qualitative feedback.
-
-### 3. Task Management & Kanban Board
-- Interactive drag-and-drop / status toggling across **To Do**, **In Progress**, **Review**, and **Completed**.
-- Priority management: **Low**, **Medium**, **High**, and **Urgent**.
-- Checklists, subtasks, due dates, and completion percentage calculation.
-- Dual view toggle: Kanban board and List view.
-
-### 4. Technical Blog & Knowledge Hub
-- Articles across 12 DevOps/Cloud categories: Docker, Kubernetes, AWS, Linux, Terraform, CI/CD, Python, etc.
-- Syntax-highlighted code blocks with a one-click **Copy Code** button.
-- Likes, reading time indicators, bookmarking, and interactive discussion comments.
-
-### 5. Course & Curriculum Management
-- Multi-module course breakdown with lessons categorized by **Video**, **PDF**, **Exercise**, and **Quiz**.
-- Real-time progress tracking with circular completion rings and lesson checkboxes.
-- Free enrollment workflows and lesson access control.
-
-### 6. Practical Project Tracking
-- Real-world milestone breakdown with GitHub repository integration.
-- Progress bars and trainer review notes.
-
-### 7. Centralized Calendar & Scheduling
-- Color-coded event categories (Assignments, Courses, Milestones, Announcements).
-- Monthly view with interactive date cell selection and upcoming deadline side panel.
-
-### 8. Analytics & Gamification
-- Interactive charts powered by **Recharts**: Area charts, Bar charts, Donut charts.
-- Study hours tracking, skill proficiency progress, XP points, and milestone badges.
+A multi-course interactive DevOps and Cloud engineering training platform with hands-on practice, architecture diagrams, step-by-step challenges, terminal tasks, and devops theory.
 
 ---
 
-## 🏗️ Technical Architecture
+## 📚 Included Courses
 
-### Frontend
-- **Framework:** React 18 with TypeScript
-- **Styling:** Tailwind CSS with custom Indigo theme
-- **Icons:** Lucide React
-- **Charts:** Recharts
-- **Router:** React Router v6
-- **Build Tool:** Vite 6
-
-### Backend
-- **Framework:** Python FastAPI
-- **Database:** SQLAlchemy ORM with PostgreSQL & SQLite compatibility
-- **Authentication:** JWT tokens with SHA-256 / bcrypt password security
-- **Data Validation:** Pydantic v2 schemas
-- **Database Migrations:** Full SQL migration script with 23 relational tables
+1. **Dashboard & Hub**: Overview, certifications, metrics, and progress tracking.
+2. **Linux Fundamentals**: File systems, process management, systemd services, permissions, and bash.
+3. **Computer Networking**: OSI model, TCP/IP, DNS, HTTP/HTTPS, subnets, proxies, and load balancers.
+4. **System Design**: High availability, caching, latency vs throughput, vertical vs horizontal scaling.
+5. **Docker**: Container lifecycles, Dockerfiles, multi-stage builds, networking, and volumes.
+6. **Docker Compose**: Multi-container orchestration, env variables, dependency order, health checks.
+7. **Kubernetes**: Pods, Deployments, Services, Ingress, ConfigMaps, Secrets, PVCs.
+8. **Helm**: Package manager for Kubernetes, templates, values, chart structure, releases.
+9. **AWS**: IAM, EC2, VPC, S3, RDS, Lambda, CloudWatch, ALB.
+10. **Terraform**: Infrastructure as Code, HCL, providers, state management, modules, drift.
+11. **Ansible**: Agentless configuration management, playbooks, inventory, roles, templates.
+12. **CI/CD**: Pipelines, GitHub Actions, Jenkins, testing stages, automated deployment.
+13. **Git & GitHub**: Branching strategies, rebase, merge conflict resolution, pull request workflows.
+14. **GitOps**: Declarative deployments, ArgoCD, reconciliation loops, pull-based delivery.
+15. **Cloud Fundamentals**: Public, private, hybrid cloud, cloud native patterns, multi-region.
+16. **Monitoring**: Metrics collection, Prometheus, Grafana, alerting rules, dashboards.
+17. **Logging & Tracing**: Distributed tracing, OpenTelemetry, centralized logging (ELK / Loki).
+18. **SRE Fundamentals**: SLOs, SLIs, SLAs, error budgets, incident management, blameless postmortems.
+19. **SRE Concepts**: Reliability engineering, chaos engineering, toil reduction, resilience.
+20. **Security & Secrets**: Secrets management (Vault), least privilege, OWASP, vulnerability scanning.
+21. **Service Mesh**: Istio, Envoy, mTLS, traffic splitting, circuit breakers.
+22. **Python for DevOps**: Scripting, automation, REST API consumption, SDKs (boto3).
+23. **Shell Scripting**: Bash scripting, error handling, automation scripts, cron jobs.
+24. **Performance Testing**: Load testing, stress testing (k6, Locust), benchmarking, bottlenecks.
+25. **AI for DevOps**: AI-assisted operations, LLM integrations, automated remediation.
 
 ---
 
-## 🚀 Getting Started
-
-### 1. Frontend Setup
+## 🛠️ Local Development
 
 ```bash
-cd learnhub
-
-# Install dependencies (already installed)
+# 1. Install dependencies
 npm install
 
-# Start Vite development server
+# 2. Build all courses into /site
+npm run build
+
+# 3. Start local development server
 npm run dev
 ```
 
-Visit **http://localhost:5173** to view the application.
-
-#### Demo Credentials
-- **Student:** `sarah@learnhub.dev` (Password: `password`)
-- **Trainer:** `mark@learnhub.dev` (Password: `password`)
-- **Admin:** `admin@learnhub.dev` (Password: `password`)
-*(Or click any of the "Quick Demo Login" buttons on the login screen)*
+Visit [http://localhost:4170](http://localhost:4170) to explore the courses.
 
 ---
 
-### 2. Backend Setup (FastAPI & Database)
+## 🚀 Deployment (Vercel)
 
-```bash
-cd learnhub/backend
+The repository includes a ready-to-deploy `vercel.json` configuration:
 
-# Activate the virtual environment
-source venv/bin/activate
+- **Build Command**: `node build.mjs`
+- **Output Directory**: `site`
+- **Clean URLs**: Enabled
 
-# Seed demo data (already seeded to learnhub.db)
-python seed.py
-
-# Launch FastAPI server with Uvicorn
-uvicorn main:app --reload --port 8000
-```
-
-The interactive Swagger API documentation will be accessible at:
-**http://localhost:8000/docs**
-
----
-
-## 🗄️ Relational Database Schema
-
-The database consists of **23 relational tables** with foreign keys, timestamps, indexes, and cascades:
-1. `roles` (admin, trainer, student)
-2. `users`
-3. `courses`
-4. `course_enrollments`
-5. `modules`
-6. `lessons`
-7. `assignments`
-8. `assignment_attachments`
-9. `submissions`
-10. `grades`
-11. `feedback`
-12. `tasks`
-13. `subtasks`
-14. `blogs`
-15. `blog_categories`
-16. `blog_bookmarks`
-17. `blog_comments`
-18. `projects`
-19. `project_milestones`
-20. `notifications`
-21. `calendar_events`
-22. `achievements`
-23. `user_activity`
-
-The production PostgreSQL migration script is available in:
-[`backend/migrations.sql`](file:///Users/kerthik/Downloads/Playground/learnhub/backend/migrations.sql)
-
-
-# oriviancampus
+When connected to Vercel via GitHub or deployed via Vercel CLI, Vercel automatically builds all 25 courses and serves them with static CDN caching.

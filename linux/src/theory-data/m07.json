@@ -1,0 +1,1324 @@
+{
+  "pages": {
+    "m07/overview/s1": {
+      "markdown": "# Linux Administration Masterclass — Module 7: Network Management\n\nBeginner → Intermediate → Advanced → Production DevOps / Cloud / SRE\n\nLinux Network Management is the process of configuring network interfaces, assigning IP addresses, managing routes, resolving DNS names, controlling network traffic with firewalls, and troubleshooting connectivity.\n\nFor DevOps and Cloud Engineering, networking is fundamental. A perfectly healthy application can still be unavailable because of an incorrect IP address, missing route, DNS failure, blocked port, or cloud security group.\n\nThis module teaches both **how to configure Linux networking** and **how to diagnose network failures systematically**.\n\n## Complete syllabus\n\n1. Networking fundamentals and the TCP/IP model\n2. Network interfaces, MAC addresses, IP addresses and CIDR\n3. IP configuration: static vs DHCP\n4. ifconfig vs ip commands\n5. Ubuntu networking with Netplan\n6. NetworkManager and nmcli\n7. DNS resolution and /etc/resolv.conf\n8. Linux routing tables and default gateways\n9. TCP, UDP, ports and listening sockets\n10. Linux firewall architecture: Netfilter and nftables\n11. UFW, firewalld and iptables\n12. Connectivity tools: ping, traceroute, dig, ss, curl\n13. Packet capture with tcpdump\n14. AWS VPC and EC2 networking\n15. Production troubleshooting and root cause analysis\n16. Hands-on labs, interview questions and capstone\n\n**Remote server safety**\n\nChanging IP addresses, default routes, DNS settings, or firewall rules can immediately disconnect your SSH session. Practice configuration changes on a disposable VM with console access. On a production EC2 instance, plan recovery before applying network changes.\n",
+      "html": "<h3 id=\"theory-linux-administration-masterclass-module-7-network-management\">Linux Administration Masterclass — Module 7: Network Management</h3><p>Beginner → Intermediate → Advanced → Production DevOps / Cloud / SRE</p>\n<p>Linux Network Management is the process of configuring network interfaces, assigning IP addresses, managing routes, resolving DNS names, controlling network traffic with firewalls, and troubleshooting connectivity.</p>\n<p>For DevOps and Cloud Engineering, networking is fundamental. A perfectly healthy application can still be unavailable because of an incorrect IP address, missing route, DNS failure, blocked port, or cloud security group.</p>\n<p>This module teaches both <strong>how to configure Linux networking</strong> and <strong>how to diagnose network failures systematically</strong>.</p>\n<h4 id=\"theory-complete-syllabus\">Complete syllabus</h4><ol>\n<li>Networking fundamentals and the TCP/IP model</li>\n<li>Network interfaces, MAC addresses, IP addresses and CIDR</li>\n<li>IP configuration: static vs DHCP</li>\n<li>ifconfig vs ip commands</li>\n<li>Ubuntu networking with Netplan</li>\n<li>NetworkManager and nmcli</li>\n<li>DNS resolution and /etc/resolv.conf</li>\n<li>Linux routing tables and default gateways</li>\n<li>TCP, UDP, ports and listening sockets</li>\n<li>Linux firewall architecture: Netfilter and nftables</li>\n<li>UFW, firewalld and iptables</li>\n<li>Connectivity tools: ping, traceroute, dig, ss, curl</li>\n<li>Packet capture with tcpdump</li>\n<li>AWS VPC and EC2 networking</li>\n<li>Production troubleshooting and root cause analysis</li>\n<li>Hands-on labs, interview questions and capstone</li>\n</ol>\n<p><strong>Remote server safety</strong></p>\n<p>Changing IP addresses, default routes, DNS settings, or firewall rules can immediately disconnect your SSH session. Practice configuration changes on a disposable VM with console access. On a production EC2 instance, plan recovery before applying network changes.</p>\n",
+      "headings": [
+        {
+          "id": "theory-linux-administration-masterclass-module-7-network-management",
+          "label": "Linux Administration Masterclass — Module 7: Network Management",
+          "depth": 1
+        },
+        {
+          "id": "theory-complete-syllabus",
+          "label": "Complete syllabus",
+          "depth": 2
+        }
+      ]
+    },
+    "m07/p1/s1": {
+      "markdown": "## 1. Networking fundamentals\n\nBefore using Linux networking commands, understand how data travels between systems.\n\n### 1.1 The TCP/IP networking model\n\n| Layer       | Responsibility                          | Examples              |\n| ----------- | --------------------------------------- | --------------------- |\n| Application | Application protocols and data exchange | HTTP, HTTPS, DNS, SSH |\n| Transport   | Process-to-process communication        | TCP, UDP              |\n| Internet    | Addressing and routing across networks  | IPv4, IPv6, ICMP      |\n| Link        | Local network delivery                  | Ethernet, Wi-Fi, ARP  |\n\nA Linux application usually communicates using sockets.\n\nFor example, when a browser connects to a web server over HTTPS, the operating system uses DNS to determine the destination IP, selects a route, and uses TCP (or QUIC over UDP for HTTP/3) to exchange traffic.\n",
+      "html": "<h3 id=\"theory-1-networking-fundamentals\">1. Networking fundamentals</h3><p>Before using Linux networking commands, understand how data travels between systems.</p>\n<h4 id=\"theory-1-1-the-tcp-ip-networking-model\">1.1 The TCP/IP networking model</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Layer</th>\n<th>Responsibility</th>\n<th>Examples</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Application</td>\n<td>Application protocols and data exchange</td>\n<td>HTTP, HTTPS, DNS, SSH</td>\n</tr>\n<tr>\n<td>Transport</td>\n<td>Process-to-process communication</td>\n<td>TCP, UDP</td>\n</tr>\n<tr>\n<td>Internet</td>\n<td>Addressing and routing across networks</td>\n<td>IPv4, IPv6, ICMP</td>\n</tr>\n<tr>\n<td>Link</td>\n<td>Local network delivery</td>\n<td>Ethernet, Wi-Fi, ARP</td>\n</tr>\n</tbody></table>\n</div>\n<p>A Linux application usually communicates using sockets.</p>\n<p>For example, when a browser connects to a web server over HTTPS, the operating system uses DNS to determine the destination IP, selects a route, and uses TCP (or QUIC over UDP for HTTP/3) to exchange traffic.</p>\n",
+      "headings": [
+        {
+          "id": "theory-1-networking-fundamentals",
+          "label": "1. Networking fundamentals",
+          "depth": 2
+        },
+        {
+          "id": "theory-1-1-the-tcp-ip-networking-model",
+          "label": "1.1 The TCP/IP networking model",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p1/s2": {
+      "markdown": "### 1.2 How a request reaches a server\n\n| Request stage | Purpose |\n| --- | --- |\n| Client | For example, curl https://app.example.com |\n| DNS resolution | Resolve the hostname to an IP address |\n| Routing and network path | Select the next hop and forward packets |\n| Firewalls and access controls | Host firewall, cloud controls and other filters |\n| Linux application server | Listening socket and application process |\n\nThis is a simplified logical path. DNS is usually performed before the application connection, while firewall processing and routing occur at multiple points.\n",
+      "html": "<h3 id=\"theory-1-2-how-a-request-reaches-a-server\">1.2 How a request reaches a server</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Request stage</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Client</td>\n<td>For example, curl <a href=\"https://app.example.com\" target=\"_blank\" rel=\"noopener noreferrer\">https://app.example.com</a></td>\n</tr>\n<tr>\n<td>DNS resolution</td>\n<td>Resolve the hostname to an IP address</td>\n</tr>\n<tr>\n<td>Routing and network path</td>\n<td>Select the next hop and forward packets</td>\n</tr>\n<tr>\n<td>Firewalls and access controls</td>\n<td>Host firewall, cloud controls and other filters</td>\n</tr>\n<tr>\n<td>Linux application server</td>\n<td>Listening socket and application process</td>\n</tr>\n</tbody></table>\n</div>\n<p>This is a simplified logical path. DNS is usually performed before the application connection, while firewall processing and routing occur at multiple points.</p>\n",
+      "headings": [
+        {
+          "id": "theory-1-2-how-a-request-reaches-a-server",
+          "label": "1.2 How a request reaches a server",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p1/s3": {
+      "markdown": "### 1.3 IP addresses\n\nAn IP address identifies a network interface or endpoint within an IP networking context.\n\nIPv4 example:\n\n```text\n192.168.10.25\n```\n\nIPv6 example:\n\n```text\n2001:db8:10::25\n```\n\nIPv4 uses 32-bit addresses. IPv6 uses 128-bit addresses.\n",
+      "html": "<h3 id=\"theory-1-3-ip-addresses\">1.3 IP addresses</h3><p>An IP address identifies a network interface or endpoint within an IP networking context.</p>\n<p>IPv4 example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>192.168.10.25\n</code></pre></figure>\n<p>IPv6 example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>2001:db8:10::25\n</code></pre></figure>\n<p>IPv4 uses 32-bit addresses. IPv6 uses 128-bit addresses.</p>\n",
+      "headings": [
+        {
+          "id": "theory-1-3-ip-addresses",
+          "label": "1.3 IP addresses",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p1/s4": {
+      "markdown": "### 1.4 Public vs private IPv4 addresses\n\nCommon private IPv4 ranges are:\n\n| Range                         | CIDR             |\n| ----------------------------- | ---------------- |\n| 10.0.0.0 – 10.255.255.255     | `10.0.0.0/8`     |\n| 172.16.0.0 – 172.31.255.255   | `172.16.0.0/12`  |\n| 192.168.0.0 – 192.168.255.255 | `192.168.0.0/16` |\n\nPrivate IPv4 addresses are not globally routed on the public internet. They typically require NAT or another network mechanism for outbound IPv4 internet access.\n\nNot every address outside these ranges is publicly routable; several other address blocks are reserved for special purposes.\n",
+      "html": "<h3 id=\"theory-1-4-public-vs-private-ipv4-addresses\">1.4 Public vs private IPv4 addresses</h3><p>Common private IPv4 ranges are:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Range</th>\n<th>CIDR</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>10.0.0.0 – 10.255.255.255</td>\n<td><code>10.0.0.0/8</code></td>\n</tr>\n<tr>\n<td>172.16.0.0 – 172.31.255.255</td>\n<td><code>172.16.0.0/12</code></td>\n</tr>\n<tr>\n<td>192.168.0.0 – 192.168.255.255</td>\n<td><code>192.168.0.0/16</code></td>\n</tr>\n</tbody></table>\n</div>\n<p>Private IPv4 addresses are not globally routed on the public internet. They typically require NAT or another network mechanism for outbound IPv4 internet access.</p>\n<p>Not every address outside these ranges is publicly routable; several other address blocks are reserved for special purposes.</p>\n",
+      "headings": [
+        {
+          "id": "theory-1-4-public-vs-private-ipv4-addresses",
+          "label": "1.4 Public vs private IPv4 addresses",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p1/s5": {
+      "markdown": "### 1.5 CIDR and subnet masks\n\nCIDR notation specifies the network prefix length.\n\nExample:\n\n```text\n192.168.10.25/24\n```\n\nThe `/24` means the first 24 bits are the network prefix.\n\nFor a conventional `/24` IPv4 subnet:\n\n```text\nNetwork:       192.168.10.0\nSubnet mask:   255.255.255.0\nHost example:  192.168.10.25\nBroadcast:     192.168.10.255\n```\n\nIn a traditional subnet, `.1` through `.254` are potential host addresses. Cloud providers may reserve additional addresses.\n",
+      "html": "<h3 id=\"theory-1-5-cidr-and-subnet-masks\">1.5 CIDR and subnet masks</h3><p>CIDR notation specifies the network prefix length.</p>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>192.168.10.25/24\n</code></pre></figure>\n<p>The <code>/24</code> means the first 24 bits are the network prefix.</p>\n<p>For a conventional <code>/24</code> IPv4 subnet:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Network:       192.168.10.0\nSubnet mask:   255.255.255.0\nHost example:  192.168.10.25\nBroadcast:     192.168.10.255\n</code></pre></figure>\n<p>In a traditional subnet, <code>.1</code> through <code>.254</code> are potential host addresses. Cloud providers may reserve additional addresses.</p>\n",
+      "headings": [
+        {
+          "id": "theory-1-5-cidr-and-subnet-masks",
+          "label": "1.5 CIDR and subnet masks",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p1/s6": {
+      "markdown": "### 1.6 Subnet example: /24\n\n| Property | Example value |\n| --- | --- |\n| IPv4 prefix length | /24 |\n| Subnet mask | 255.255.255.0 |\n| Total addresses | 256 |\n\nCounts include network and broadcast addresses where applicable. Usable host counts depend on subnet type and provider reservations.\n",
+      "html": "<h3 id=\"theory-1-6-subnet-example-24\">1.6 Subnet example: /24</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Property</th>\n<th>Example value</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>IPv4 prefix length</td>\n<td>/24</td>\n</tr>\n<tr>\n<td>Subnet mask</td>\n<td>255.255.255.0</td>\n</tr>\n<tr>\n<td>Total addresses</td>\n<td>256</td>\n</tr>\n</tbody></table>\n</div>\n<p>Counts include network and broadcast addresses where applicable. Usable host counts depend on subnet type and provider reservations.</p>\n",
+      "headings": [
+        {
+          "id": "theory-1-6-subnet-example-24",
+          "label": "1.6 Subnet example: /24",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p2/s1": {
+      "markdown": "## 2. Linux network interfaces\n\nA network interface is an operating-system representation of a network connection or virtual network endpoint.\n\nExamples:\n\n```text\neth0       Traditional Ethernet interface name\nens5       Predictable interface name\nenp0s3     PCI-based predictable name\nlo         Loopback interface\ndocker0    Docker bridge interface\nveth...    Virtual Ethernet interface\ntun0       Tunnel interface\n```\n\nInterface names vary by distribution, hypervisor, and hardware.\n\n### 2.1 Inspect interfaces\n\n```bash\nip link show\n```\n\nShow IP addresses:\n\n```bash\nip addr show\n```\n\nShort form:\n\n```bash\nip a\n```\n\nShow only IPv4 addresses:\n\n```bash\nip -4 addr\n```\n\nShow only IPv6 addresses:\n\n```bash\nip -6 addr\n```\n",
+      "html": "<h3 id=\"theory-2-linux-network-interfaces\">2. Linux network interfaces</h3><p>A network interface is an operating-system representation of a network connection or virtual network endpoint.</p>\n<p>Examples:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>eth0       Traditional Ethernet interface name\nens5       Predictable interface name\nenp0s3     PCI-based predictable name\nlo         Loopback interface\ndocker0    Docker bridge interface\nveth...    Virtual Ethernet interface\ntun0       Tunnel interface\n</code></pre></figure>\n<p>Interface names vary by distribution, hypervisor, and hardware.</p>\n<h4 id=\"theory-2-1-inspect-interfaces\">2.1 Inspect interfaces</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ip link show\n</code></pre></figure>\n<p>Show IP addresses:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ip addr show\n</code></pre></figure>\n<p>Short form:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ip a\n</code></pre></figure>\n<p>Show only IPv4 addresses:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ip -4 addr\n</code></pre></figure>\n<p>Show only IPv6 addresses:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ip -6 addr\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-2-linux-network-interfaces",
+          "label": "2. Linux network interfaces",
+          "depth": 2
+        },
+        {
+          "id": "theory-2-1-inspect-interfaces",
+          "label": "2.1 Inspect interfaces",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p2/s2": {
+      "markdown": "### 2.2 Understand `ip addr` output\n\nIllustrative output:\n\n```text\n2: ens5: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9001\n    link/ether 02:11:22:33:44:55\n    inet 10.0.1.25/24 scope global dynamic ens5\n```\n\n| Field        | Meaning                                       |\n| ------------ | --------------------------------------------- |\n| `ens5`       | Interface name                                |\n| `UP`         | Administratively enabled                      |\n| `LOWER_UP`   | Link-layer operational state                  |\n| `mtu`        | Maximum transmission unit                     |\n| `link/ether` | Ethernet MAC address                          |\n| `inet`       | IPv4 address                                  |\n| `/24`        | Prefix length                                 |\n| `dynamic`    | Address associated with dynamic configuration |\n",
+      "html": "<h3 id=\"theory-2-2-understand-ip-addr-output\">2.2 Understand <code>ip addr</code> output</h3><p>Illustrative output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>2: ens5: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 9001\n    link/ether 02:11:22:33:44:55\n    inet 10.0.1.25/24 scope global dynamic ens5\n</code></pre></figure>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Field</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>ens5</code></td>\n<td>Interface name</td>\n</tr>\n<tr>\n<td><code>UP</code></td>\n<td>Administratively enabled</td>\n</tr>\n<tr>\n<td><code>LOWER_UP</code></td>\n<td>Link-layer operational state</td>\n</tr>\n<tr>\n<td><code>mtu</code></td>\n<td>Maximum transmission unit</td>\n</tr>\n<tr>\n<td><code>link/ether</code></td>\n<td>Ethernet MAC address</td>\n</tr>\n<tr>\n<td><code>inet</code></td>\n<td>IPv4 address</td>\n</tr>\n<tr>\n<td><code>/24</code></td>\n<td>Prefix length</td>\n</tr>\n<tr>\n<td><code>dynamic</code></td>\n<td>Address associated with dynamic configuration</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-2-2-understand-ip-addr-output",
+          "label": "2.2 Understand ip addr output",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p2/s3": {
+      "markdown": "### 2.3 Loopback interface\n\n```bash\nip addr show lo\n```\n\nThe IPv4 loopback address is commonly:\n\n```text\n127.0.0.1\n```\n\nIPv6 loopback:\n\n```text\n::1\n```\n\nA service bound only to `127.0.0.1` is not directly reachable through the host's external network interface.\n\nThis is a frequent cause of application connectivity problems.\n",
+      "html": "<h3 id=\"theory-2-3-loopback-interface\">2.3 Loopback interface</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ip addr show lo\n</code></pre></figure>\n<p>The IPv4 loopback address is commonly:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>127.0.0.1\n</code></pre></figure>\n<p>IPv6 loopback:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>::1\n</code></pre></figure>\n<p>A service bound only to <code>127.0.0.1</code> is not directly reachable through the host&#39;s external network interface.</p>\n<p>This is a frequent cause of application connectivity problems.</p>\n",
+      "headings": [
+        {
+          "id": "theory-2-3-loopback-interface",
+          "label": "2.3 Loopback interface",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p3/s1": {
+      "markdown": "## 3. Static IP vs DHCP\n\nThere are two common ways to configure IP addresses.\n\n| Static IP                                    | DHCP                                    |\n| -------------------------------------------- | --------------------------------------- |\n| Explicitly configured                        | Assigned through DHCP                   |\n| Predictable addressing                       | Centralized address allocation          |\n| Requires careful network planning            | Convenient for general clients          |\n| Useful for selected infrastructure endpoints | Common on cloud and enterprise networks |\n\n### 3.1 DHCP fundamentals\n\nDHCP commonly follows the DORA sequence:\n\n| DHCP step | What happens |\n| --- | --- |\n| Discover | Client searches for DHCP servers |\n| Offer | Server offers network configuration |\n| Request | Client requests an offered configuration |\n| Acknowledge | Server confirms the lease |\n\nDHCP may supply an IP address, subnet mask, gateway, DNS servers, and other options.\n",
+      "html": "<h3 id=\"theory-3-static-ip-vs-dhcp\">3. Static IP vs DHCP</h3><p>There are two common ways to configure IP addresses.</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Static IP</th>\n<th>DHCP</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Explicitly configured</td>\n<td>Assigned through DHCP</td>\n</tr>\n<tr>\n<td>Predictable addressing</td>\n<td>Centralized address allocation</td>\n</tr>\n<tr>\n<td>Requires careful network planning</td>\n<td>Convenient for general clients</td>\n</tr>\n<tr>\n<td>Useful for selected infrastructure endpoints</td>\n<td>Common on cloud and enterprise networks</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-3-1-dhcp-fundamentals\">3.1 DHCP fundamentals</h4><p>DHCP commonly follows the DORA sequence:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>DHCP step</th>\n<th>What happens</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Discover</td>\n<td>Client searches for DHCP servers</td>\n</tr>\n<tr>\n<td>Offer</td>\n<td>Server offers network configuration</td>\n</tr>\n<tr>\n<td>Request</td>\n<td>Client requests an offered configuration</td>\n</tr>\n<tr>\n<td>Acknowledge</td>\n<td>Server confirms the lease</td>\n</tr>\n</tbody></table>\n</div>\n<p>DHCP may supply an IP address, subnet mask, gateway, DNS servers, and other options.</p>\n",
+      "headings": [
+        {
+          "id": "theory-3-static-ip-vs-dhcp",
+          "label": "3. Static IP vs DHCP",
+          "depth": 2
+        },
+        {
+          "id": "theory-3-1-dhcp-fundamentals",
+          "label": "3.1 DHCP fundamentals",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p3/s2": {
+      "markdown": "### 3.2 Temporary IP configuration using `ip`\n\nOn a disposable VM with a known interface and network:\n\n```text\nsudo ip addr add 192.168.10.50/24 dev eth0\n```\n\nBring interface up:\n\n```text\nsudo ip link set eth0 up\n```\n\nRemove that address:\n\n```text\nsudo ip addr del 192.168.10.50/24 dev eth0\n```\n\nThese commands modify runtime kernel networking state. They do not necessarily persist after reboot or network-manager reconfiguration.\n\nNever assign an address unless it belongs to the connected subnet and is available for use.\n",
+      "html": "<h3 id=\"theory-3-2-temporary-ip-configuration-using-ip\">3.2 Temporary IP configuration using <code>ip</code></h3><p>On a disposable VM with a known interface and network:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ip addr add 192.168.10.50/24 dev eth0\n</code></pre></figure>\n<p>Bring interface up:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ip link set eth0 up\n</code></pre></figure>\n<p>Remove that address:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ip addr del 192.168.10.50/24 dev eth0\n</code></pre></figure>\n<p>These commands modify runtime kernel networking state. They do not necessarily persist after reboot or network-manager reconfiguration.</p>\n<p>Never assign an address unless it belongs to the connected subnet and is available for use.</p>\n",
+      "headings": [
+        {
+          "id": "theory-3-2-temporary-ip-configuration-using-ip",
+          "label": "3.2 Temporary IP configuration using ip",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p4/s1": {
+      "markdown": "## 4. `ifconfig` vs `ip`\n\n`ifconfig` is part of the older `net-tools` suite.\n\nThe modern `ip` command comes from `iproute2` and provides a more complete interface for Linux networking.\n\n### 4.1 Command comparison\n\n| Task                   | Older command        | Modern command          |\n| ---------------------- | -------------------- | ----------------------- |\n| Show addresses         | `ifconfig`           | `ip addr`               |\n| Show interfaces        | `ifconfig -a`        | `ip link`               |\n| Show routes            | `route -n`           | `ip route`              |\n| Enable interface       | `ifconfig eth0 up`   | `ip link set eth0 up`   |\n| Disable interface      | `ifconfig eth0 down` | `ip link set eth0 down` |\n| Show neighbors         | `arp -a`             | `ip neigh`              |\n| Show listening sockets | `netstat -tulnp`     | `ss -tulnp`             |\n",
+      "html": "<h3 id=\"theory-4-ifconfig-vs-ip\">4. <code>ifconfig</code> vs <code>ip</code></h3><p><code>ifconfig</code> is part of the older <code>net-tools</code> suite.</p>\n<p>The modern <code>ip</code> command comes from <code>iproute2</code> and provides a more complete interface for Linux networking.</p>\n<h4 id=\"theory-4-1-command-comparison\">4.1 Command comparison</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Task</th>\n<th>Older command</th>\n<th>Modern command</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Show addresses</td>\n<td><code>ifconfig</code></td>\n<td><code>ip addr</code></td>\n</tr>\n<tr>\n<td>Show interfaces</td>\n<td><code>ifconfig -a</code></td>\n<td><code>ip link</code></td>\n</tr>\n<tr>\n<td>Show routes</td>\n<td><code>route -n</code></td>\n<td><code>ip route</code></td>\n</tr>\n<tr>\n<td>Enable interface</td>\n<td><code>ifconfig eth0 up</code></td>\n<td><code>ip link set eth0 up</code></td>\n</tr>\n<tr>\n<td>Disable interface</td>\n<td><code>ifconfig eth0 down</code></td>\n<td><code>ip link set eth0 down</code></td>\n</tr>\n<tr>\n<td>Show neighbors</td>\n<td><code>arp -a</code></td>\n<td><code>ip neigh</code></td>\n</tr>\n<tr>\n<td>Show listening sockets</td>\n<td><code>netstat -tulnp</code></td>\n<td><code>ss -tulnp</code></td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-4-ifconfig-vs-ip",
+          "label": "4. ifconfig vs ip",
+          "depth": 2
+        },
+        {
+          "id": "theory-4-1-command-comparison",
+          "label": "4.1 Command comparison",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p4/s2": {
+      "markdown": "### 4.2 Install legacy tools if needed\n\nUbuntu:\n\n```bash\nsudo apt install net-tools\n```\n\nAmazon Linux 2023:\n\n```bash\nsudo dnf install net-tools\n```\n\nFor new automation and troubleshooting, prefer `ip` and `ss`.\n",
+      "html": "<h3 id=\"theory-4-2-install-legacy-tools-if-needed\">4.2 Install legacy tools if needed</h3><p>Ubuntu:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apt install net-tools\n</code></pre></figure>\n<p>Amazon Linux 2023:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dnf install net-tools\n</code></pre></figure>\n<p>For new automation and troubleshooting, prefer <code>ip</code> and <code>ss</code>.</p>\n",
+      "headings": [
+        {
+          "id": "theory-4-2-install-legacy-tools-if-needed",
+          "label": "4.2 Install legacy tools if needed",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p4/s3": {
+      "markdown": "### 4.3 Important `ip` subcommands\n\n```bash\nip addr\nip link\nip route\nip rule\nip neigh\nip -s link\n```\n\n`ip -s link` shows interface counters, including errors and drops.\n",
+      "html": "<h3 id=\"theory-4-3-important-ip-subcommands\">4.3 Important <code>ip</code> subcommands</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ip addr\nip link\nip route\nip rule\nip neigh\nip -s link\n</code></pre></figure>\n<p><code>ip -s link</code> shows interface counters, including errors and drops.</p>\n",
+      "headings": [
+        {
+          "id": "theory-4-3-important-ip-subcommands",
+          "label": "4.3 Important ip subcommands",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p5/s1": {
+      "markdown": "## 5. Ubuntu networking with Netplan\n\nNetplan is a network configuration system used on many Ubuntu installations.\n\nIt reads YAML configuration and generates configuration for a backend such as `systemd-networkd` or NetworkManager.\n\n### 5.1 Netplan architecture\n\n| Configuration layer | Role |\n| --- | --- |\n| Netplan YAML | /etc/netplan/*.yaml |\n| Renderer selection | Selects a backend |\n| systemd-networkd | Common on servers |\n| NetworkManager | Common on desktops |\n",
+      "html": "<h3 id=\"theory-5-ubuntu-networking-with-netplan\">5. Ubuntu networking with Netplan</h3><p>Netplan is a network configuration system used on many Ubuntu installations.</p>\n<p>It reads YAML configuration and generates configuration for a backend such as <code>systemd-networkd</code> or NetworkManager.</p>\n<h4 id=\"theory-5-1-netplan-architecture\">5.1 Netplan architecture</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Configuration layer</th>\n<th>Role</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Netplan YAML</td>\n<td>/etc/netplan/*.yaml</td>\n</tr>\n<tr>\n<td>Renderer selection</td>\n<td>Selects a backend</td>\n</tr>\n<tr>\n<td>systemd-networkd</td>\n<td>Common on servers</td>\n</tr>\n<tr>\n<td>NetworkManager</td>\n<td>Common on desktops</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-5-ubuntu-networking-with-netplan",
+          "label": "5. Ubuntu networking with Netplan",
+          "depth": 2
+        },
+        {
+          "id": "theory-5-1-netplan-architecture",
+          "label": "5.1 Netplan architecture",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p5/s2": {
+      "markdown": "### 5.2 Inspect Netplan configuration\n\n```bash\nls -l /etc/netplan/\n```\n\nInspect files:\n\n```bash\nsudo cat /etc/netplan/*.yaml\n```\n",
+      "html": "<h3 id=\"theory-5-2-inspect-netplan-configuration\">5.2 Inspect Netplan configuration</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ls -l /etc/netplan/\n</code></pre></figure>\n<p>Inspect files:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo cat /etc/netplan/*.yaml\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-5-2-inspect-netplan-configuration",
+          "label": "5.2 Inspect Netplan configuration",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p5/s3": {
+      "markdown": "### 5.3 DHCP example\n\n```yaml\nnetwork:\n  version: 2\n  renderer: networkd\n  ethernets:\n    ens5:\n      dhcp4: true\n```\n\nThis is an illustrative configuration. Replace `ens5` with the actual interface name.\n",
+      "html": "<h3 id=\"theory-5-3-dhcp-example\">5.3 DHCP example</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>yaml</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>network:\n  version: 2\n  renderer: networkd\n  ethernets:\n    ens5:\n      dhcp4: true\n</code></pre></figure>\n<p>This is an illustrative configuration. Replace <code>ens5</code> with the actual interface name.</p>\n",
+      "headings": [
+        {
+          "id": "theory-5-3-dhcp-example",
+          "label": "5.3 DHCP example",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p5/s4": {
+      "markdown": "### 5.4 Static IPv4 example\n\n```yaml\nnetwork:\n  version: 2\n  renderer: networkd\n  ethernets:\n    ens5:\n      dhcp4: false\n      addresses:\n        - 192.168.10.50/24\n      routes:\n        - to: default\n          via: 192.168.10.1\n      nameservers:\n        addresses:\n          - 192.168.10.10\n          - 1.1.1.1\n```\n\nThe address, gateway, and DNS settings must be valid for the actual network. Do not copy these values into an EC2 instance.\n",
+      "html": "<h3 id=\"theory-5-4-static-ipv4-example\">5.4 Static IPv4 example</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>yaml</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>network:\n  version: 2\n  renderer: networkd\n  ethernets:\n    ens5:\n      dhcp4: false\n      addresses:\n        - 192.168.10.50/24\n      routes:\n        - to: default\n          via: 192.168.10.1\n      nameservers:\n        addresses:\n          - 192.168.10.10\n          - 1.1.1.1\n</code></pre></figure>\n<p>The address, gateway, and DNS settings must be valid for the actual network. Do not copy these values into an EC2 instance.</p>\n",
+      "headings": [
+        {
+          "id": "theory-5-4-static-ipv4-example",
+          "label": "5.4 Static IPv4 example",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p5/s5": {
+      "markdown": "### 5.5 Validate and apply\n\nCheck configuration:\n\n```bash\nsudo netplan generate\n```\n\nOn a remote server, prefer:\n\n```text\nsudo netplan try\n```\n\nThis attempts to apply changes with a confirmation/rollback mechanism.\n\nAfter verifying connectivity, changes can be applied using:\n\n```text\nsudo netplan apply\n```\n\n**Important:** Even `netplan try` is not a substitute for out-of-band recovery access. Cloud-init or other configuration tools may also manage networking and overwrite manual changes.\n",
+      "html": "<h3 id=\"theory-5-5-validate-and-apply\">5.5 Validate and apply</h3><p>Check configuration:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo netplan generate\n</code></pre></figure>\n<p>On a remote server, prefer:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo netplan try\n</code></pre></figure>\n<p>This attempts to apply changes with a confirmation/rollback mechanism.</p>\n<p>After verifying connectivity, changes can be applied using:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo netplan apply\n</code></pre></figure>\n<p><strong>Important:</strong> Even <code>netplan try</code> is not a substitute for out-of-band recovery access. Cloud-init or other configuration tools may also manage networking and overwrite manual changes.</p>\n",
+      "headings": [
+        {
+          "id": "theory-5-5-validate-and-apply",
+          "label": "5.5 Validate and apply",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p6/s1": {
+      "markdown": "## 6. NetworkManager and `nmcli`\n\nNetworkManager is a service that manages network connections and device configuration.\n\nIt is common on desktop Linux and many RHEL-family systems.\n\n### 6.1 Check NetworkManager\n\n```bash\nsystemctl status NetworkManager\n```\n\nShow devices:\n\n```bash\nnmcli device status\n```\n\nShow connections:\n\n```bash\nnmcli connection show\n```\n",
+      "html": "<h3 id=\"theory-6-networkmanager-and-nmcli\">6. NetworkManager and <code>nmcli</code></h3><p>NetworkManager is a service that manages network connections and device configuration.</p>\n<p>It is common on desktop Linux and many RHEL-family systems.</p>\n<h4 id=\"theory-6-1-check-networkmanager\">6.1 Check NetworkManager</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl status NetworkManager\n</code></pre></figure>\n<p>Show devices:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>nmcli device status\n</code></pre></figure>\n<p>Show connections:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>nmcli connection show\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-6-networkmanager-and-nmcli",
+          "label": "6. NetworkManager and nmcli",
+          "depth": 2
+        },
+        {
+          "id": "theory-6-1-check-networkmanager",
+          "label": "6.1 Check NetworkManager",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p6/s2": {
+      "markdown": "### 6.2 Understand devices vs connections\n\nA **device** is an interface such as `ens5`.\n\nA **connection profile** is a saved configuration that NetworkManager can activate on a device.\n\nOne device may have multiple connection profiles, although normally only an appropriate active configuration is applied at a time.\n",
+      "html": "<h3 id=\"theory-6-2-understand-devices-vs-connections\">6.2 Understand devices vs connections</h3><p>A <strong>device</strong> is an interface such as <code>ens5</code>.</p>\n<p>A <strong>connection profile</strong> is a saved configuration that NetworkManager can activate on a device.</p>\n<p>One device may have multiple connection profiles, although normally only an appropriate active configuration is applied at a time.</p>\n",
+      "headings": [
+        {
+          "id": "theory-6-2-understand-devices-vs-connections",
+          "label": "6.2 Understand devices vs connections",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p6/s3": {
+      "markdown": "### 6.3 Inspect a connection\n\n```bash\nnmcli connection show \"System eth0\"\n```\n\nReplace the example name with an actual profile from:\n\n```bash\nnmcli connection show\n```\n",
+      "html": "<h3 id=\"theory-6-3-inspect-a-connection\">6.3 Inspect a connection</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>nmcli connection show &quot;System eth0&quot;\n</code></pre></figure>\n<p>Replace the example name with an actual profile from:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>nmcli connection show\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-6-3-inspect-a-connection",
+          "label": "6.3 Inspect a connection",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p6/s4": {
+      "markdown": "### 6.4 Configure DHCP\n\nFor an appropriate test connection:\n\n```text\nsudo nmcli connection modify \"lab-connection\" \\\n  ipv4.method auto\n```\n\nActivate the changed profile:\n\n```text\nsudo nmcli connection up \"lab-connection\"\n```\n",
+      "html": "<h3 id=\"theory-6-4-configure-dhcp\">6.4 Configure DHCP</h3><p>For an appropriate test connection:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo nmcli connection modify &quot;lab-connection&quot; \\\n  ipv4.method auto\n</code></pre></figure>\n<p>Activate the changed profile:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo nmcli connection up &quot;lab-connection&quot;\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-6-4-configure-dhcp",
+          "label": "6.4 Configure DHCP",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p6/s5": {
+      "markdown": "### 6.5 Configure static IPv4\n\nOn an isolated test VM:\n\n```text\nsudo nmcli connection modify \"lab-connection\" \\\n  ipv4.method manual \\\n  ipv4.addresses 192.168.10.50/24 \\\n  ipv4.gateway 192.168.10.1 \\\n  ipv4.dns \"192.168.10.10 1.1.1.1\"\n```\n\nActivate:\n\n```text\nsudo nmcli connection up \"lab-connection\"\n```\n\nThis can disrupt SSH connectivity if applied to the active remote management interface.\n",
+      "html": "<h3 id=\"theory-6-5-configure-static-ipv4\">6.5 Configure static IPv4</h3><p>On an isolated test VM:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo nmcli connection modify &quot;lab-connection&quot; \\\n  ipv4.method manual \\\n  ipv4.addresses 192.168.10.50/24 \\\n  ipv4.gateway 192.168.10.1 \\\n  ipv4.dns &quot;192.168.10.10 1.1.1.1&quot;\n</code></pre></figure>\n<p>Activate:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo nmcli connection up &quot;lab-connection&quot;\n</code></pre></figure>\n<p>This can disrupt SSH connectivity if applied to the active remote management interface.</p>\n",
+      "headings": [
+        {
+          "id": "theory-6-5-configure-static-ipv4",
+          "label": "6.5 Configure static IPv4",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p6/s6": {
+      "markdown": "### 6.6 Netplan vs NetworkManager\n\n| Netplan                                          | NetworkManager                             |\n| ------------------------------------------------ | ------------------------------------------ |\n| Declarative YAML configuration frontend          | Network management service                 |\n| Can generate configuration for multiple backends | Manages device and connection state        |\n| Common on Ubuntu servers                         | Common on desktops and RHEL-family systems |\n| Commands: `netplan generate`, `try`, `apply`     | Commands: `nmcli`, `nmtui`                 |\n\nThey are not always alternatives. Netplan can use NetworkManager as its backend.\n",
+      "html": "<h3 id=\"theory-6-6-netplan-vs-networkmanager\">6.6 Netplan vs NetworkManager</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Netplan</th>\n<th>NetworkManager</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Declarative YAML configuration frontend</td>\n<td>Network management service</td>\n</tr>\n<tr>\n<td>Can generate configuration for multiple backends</td>\n<td>Manages device and connection state</td>\n</tr>\n<tr>\n<td>Common on Ubuntu servers</td>\n<td>Common on desktops and RHEL-family systems</td>\n</tr>\n<tr>\n<td>Commands: <code>netplan generate</code>, <code>try</code>, <code>apply</code></td>\n<td>Commands: <code>nmcli</code>, <code>nmtui</code></td>\n</tr>\n</tbody></table>\n</div>\n<p>They are not always alternatives. Netplan can use NetworkManager as its backend.</p>\n",
+      "headings": [
+        {
+          "id": "theory-6-6-netplan-vs-networkmanager",
+          "label": "6.6 Netplan vs NetworkManager",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p7/s1": {
+      "markdown": "## 7. DNS configuration and `/etc/resolv.conf`\n\nDNS translates domain names into records such as IPv4 and IPv6 addresses.\n\nExample:\n\n```text\napp.example.com → 203.0.113.20\n```\n\nThe address above is reserved for documentation.\n\n### 7.1 DNS resolution process\n\n| Resolution stage | Action |\n| --- | --- |\n| Application | Requests address information for app.example.com |\n| Name-resolution layer | Consults NSS policy, local sources and configured resolvers |\n| DNS resolver | Queries cache or upstream DNS infrastructure |\n| DNS response | Returns A, AAAA or other records |\n| Application | Uses the returned address to initiate a connection |\n\nActual behavior depends on the application, resolver library, `/etc/nsswitch.conf`, caching, and configured DNS infrastructure.\n",
+      "html": "<h3 id=\"theory-7-dns-configuration-and-etc-resolv-conf\">7. DNS configuration and <code>/etc/resolv.conf</code></h3><p>DNS translates domain names into records such as IPv4 and IPv6 addresses.</p>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>app.example.com → 203.0.113.20\n</code></pre></figure>\n<p>The address above is reserved for documentation.</p>\n<h4 id=\"theory-7-1-dns-resolution-process\">7.1 DNS resolution process</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Resolution stage</th>\n<th>Action</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Application</td>\n<td>Requests address information for app.example.com</td>\n</tr>\n<tr>\n<td>Name-resolution layer</td>\n<td>Consults NSS policy, local sources and configured resolvers</td>\n</tr>\n<tr>\n<td>DNS resolver</td>\n<td>Queries cache or upstream DNS infrastructure</td>\n</tr>\n<tr>\n<td>DNS response</td>\n<td>Returns A, AAAA or other records</td>\n</tr>\n<tr>\n<td>Application</td>\n<td>Uses the returned address to initiate a connection</td>\n</tr>\n</tbody></table>\n</div>\n<p>Actual behavior depends on the application, resolver library, <code>/etc/nsswitch.conf</code>, caching, and configured DNS infrastructure.</p>\n",
+      "headings": [
+        {
+          "id": "theory-7-dns-configuration-and-etc-resolv-conf",
+          "label": "7. DNS configuration and /etc/resolv.conf",
+          "depth": 2
+        },
+        {
+          "id": "theory-7-1-dns-resolution-process",
+          "label": "7.1 DNS resolution process",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p7/s2": {
+      "markdown": "### 7.2 Inspect `/etc/resolv.conf`\n\n```bash\ncat /etc/resolv.conf\n```\n\nExample:\n\n```text\nnameserver 127.0.0.53\nsearch example.internal\n```\n\n`127.0.0.53` is commonly the local `systemd-resolved` stub resolver address.\n\nIt does not mean that an external DNS server is listening on that address.\n",
+      "html": "<h3 id=\"theory-7-2-inspect-etc-resolv-conf\">7.2 Inspect <code>/etc/resolv.conf</code></h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /etc/resolv.conf\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>nameserver 127.0.0.53\nsearch example.internal\n</code></pre></figure>\n<p><code>127.0.0.53</code> is commonly the local <code>systemd-resolved</code> stub resolver address.</p>\n<p>It does not mean that an external DNS server is listening on that address.</p>\n",
+      "headings": [
+        {
+          "id": "theory-7-2-inspect-etc-resolv-conf",
+          "label": "7.2 Inspect /etc/resolv.conf",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p7/s3": {
+      "markdown": "### 7.3 Inspect DNS configuration\n\n```bash\nresolvectl status\n```\n\nOn systems using `systemd-resolved`, this shows per-link and global DNS settings.\n\nInspect the resolver configuration link:\n\n```bash\nls -l /etc/resolv.conf\n```\n\n**Important:** `/etc/resolv.conf` may be generated by NetworkManager, systemd-resolved, DHCP, or cloud-init. Direct edits may be overwritten.\n",
+      "html": "<h3 id=\"theory-7-3-inspect-dns-configuration\">7.3 Inspect DNS configuration</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>resolvectl status\n</code></pre></figure>\n<p>On systems using <code>systemd-resolved</code>, this shows per-link and global DNS settings.</p>\n<p>Inspect the resolver configuration link:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ls -l /etc/resolv.conf\n</code></pre></figure>\n<p><strong>Important:</strong> <code>/etc/resolv.conf</code> may be generated by NetworkManager, systemd-resolved, DHCP, or cloud-init. Direct edits may be overwritten.</p>\n",
+      "headings": [
+        {
+          "id": "theory-7-3-inspect-dns-configuration",
+          "label": "7.3 Inspect DNS configuration",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p7/s4": {
+      "markdown": "### 7.4 DNS record types\n\n| Record | Purpose                        |\n| ------ | ------------------------------ |\n| A      | Hostname to IPv4 address       |\n| AAAA   | Hostname to IPv6 address       |\n| CNAME  | Alias to another DNS name      |\n| MX     | Mail exchange                  |\n| TXT    | Text metadata and verification |\n| NS     | Authoritative name servers     |\n| SOA    | Zone authority information     |\n| PTR    | Reverse DNS mapping            |\n",
+      "html": "<h3 id=\"theory-7-4-dns-record-types\">7.4 DNS record types</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Record</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>A</td>\n<td>Hostname to IPv4 address</td>\n</tr>\n<tr>\n<td>AAAA</td>\n<td>Hostname to IPv6 address</td>\n</tr>\n<tr>\n<td>CNAME</td>\n<td>Alias to another DNS name</td>\n</tr>\n<tr>\n<td>MX</td>\n<td>Mail exchange</td>\n</tr>\n<tr>\n<td>TXT</td>\n<td>Text metadata and verification</td>\n</tr>\n<tr>\n<td>NS</td>\n<td>Authoritative name servers</td>\n</tr>\n<tr>\n<td>SOA</td>\n<td>Zone authority information</td>\n</tr>\n<tr>\n<td>PTR</td>\n<td>Reverse DNS mapping</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-7-4-dns-record-types",
+          "label": "7.4 DNS record types",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p7/s5": {
+      "markdown": "### 7.5 `dig`\n\nQuery a domain:\n\n```bash\ndig example.com\n```\n\nQuery only the address:\n\n```bash\ndig +short example.com\n```\n\nQuery a specific record:\n\n```bash\ndig example.com MX\n```\n\nQuery a specific resolver:\n\n```bash\ndig @1.1.1.1 example.com\n```\n\nTrace DNS delegation:\n\n```bash\ndig +trace example.com\n```\n",
+      "html": "<h3 id=\"theory-7-5-dig\">7.5 <code>dig</code></h3><p>Query a domain:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>dig example.com\n</code></pre></figure>\n<p>Query only the address:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>dig +short example.com\n</code></pre></figure>\n<p>Query a specific record:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>dig example.com MX\n</code></pre></figure>\n<p>Query a specific resolver:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>dig @1.1.1.1 example.com\n</code></pre></figure>\n<p>Trace DNS delegation:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>dig +trace example.com\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-7-5-dig",
+          "label": "7.5 dig",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p7/s6": {
+      "markdown": "### 7.6 `nslookup` and `host`\n\n```bash\nnslookup example.com\n```\n\n```bash\nhost example.com\n```\n",
+      "html": "<h3 id=\"theory-7-6-nslookup-and-host\">7.6 <code>nslookup</code> and <code>host</code></h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>nslookup example.com\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>host example.com\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-7-6-nslookup-and-host",
+          "label": "7.6 nslookup and host",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p7/s7": {
+      "markdown": "### 7.7 `getent` vs `dig`\n\n```bash\ngetent ahosts example.com\n```\n\n`getent` uses the system's configured name-service mechanisms, making it useful for diagnosing what applications using the standard resolver path may see.\n\n`dig` performs DNS queries directly and may produce different results.\n\nFor example, an entry in `/etc/hosts` may affect `getent` but not `dig`.\n",
+      "html": "<h3 id=\"theory-7-7-getent-vs-dig\">7.7 <code>getent</code> vs <code>dig</code></h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>getent ahosts example.com\n</code></pre></figure>\n<p><code>getent</code> uses the system&#39;s configured name-service mechanisms, making it useful for diagnosing what applications using the standard resolver path may see.</p>\n<p><code>dig</code> performs DNS queries directly and may produce different results.</p>\n<p>For example, an entry in <code>/etc/hosts</code> may affect <code>getent</code> but not <code>dig</code>.</p>\n",
+      "headings": [
+        {
+          "id": "theory-7-7-getent-vs-dig",
+          "label": "7.7 getent vs dig",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p7/s8": {
+      "markdown": "### 7.8 `/etc/hosts`\n\nInspect:\n\n```bash\ncat /etc/hosts\n```\n\nExample:\n\n```text\n127.0.0.1 localhost\n192.168.10.20 app.internal\n```\n\nLocal hosts-file entries can override or supplement DNS resolution according to the configured name-service order.\n",
+      "html": "<h3 id=\"theory-7-8-etc-hosts\">7.8 <code>/etc/hosts</code></h3><p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /etc/hosts\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>127.0.0.1 localhost\n192.168.10.20 app.internal\n</code></pre></figure>\n<p>Local hosts-file entries can override or supplement DNS resolution according to the configured name-service order.</p>\n",
+      "headings": [
+        {
+          "id": "theory-7-8-etc-hosts",
+          "label": "7.8 /etc/hosts",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p8/s1": {
+      "markdown": "## 8. Linux routing tables\n\nA routing table tells the kernel where to send packets for a given destination.\n\n### 8.1 Inspect routes\n\n```bash\nip route\n```\n\nIllustrative output:\n\n```text\ndefault via 192.168.10.1 dev eth0\n192.168.10.0/24 dev eth0 proto kernel scope link src 192.168.10.50\n```\n\nInterpretation:\n\n- `default` is the route used when no more specific route matches.\n- `via 192.168.10.1` identifies a next-hop gateway.\n- `dev eth0` identifies the outgoing interface.\n- `src 192.168.10.50` is the preferred source address for that route.\n",
+      "html": "<h3 id=\"theory-8-linux-routing-tables\">8. Linux routing tables</h3><p>A routing table tells the kernel where to send packets for a given destination.</p>\n<h4 id=\"theory-8-1-inspect-routes\">8.1 Inspect routes</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ip route\n</code></pre></figure>\n<p>Illustrative output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>default via 192.168.10.1 dev eth0\n192.168.10.0/24 dev eth0 proto kernel scope link src 192.168.10.50\n</code></pre></figure>\n<p>Interpretation:</p>\n<ul>\n<li><code>default</code> is the route used when no more specific route matches.</li>\n<li><code>via 192.168.10.1</code> identifies a next-hop gateway.</li>\n<li><code>dev eth0</code> identifies the outgoing interface.</li>\n<li><code>src 192.168.10.50</code> is the preferred source address for that route.</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-8-linux-routing-tables",
+          "label": "8. Linux routing tables",
+          "depth": 2
+        },
+        {
+          "id": "theory-8-1-inspect-routes",
+          "label": "8.1 Inspect routes",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p8/s2": {
+      "markdown": "### 8.2 Longest-prefix match\n\nLinux generally chooses the most specific matching route, subject to routing policy and table selection.\n\nFor example:\n\n| Destination route | Prefix                    |\n| ----------------- | ------------------------- |\n| `0.0.0.0/0`       | Default                   |\n| `10.0.0.0/8`      | Broad private network     |\n| `10.1.0.0/16`     | More specific             |\n| `10.1.2.0/24`     | Most specific among these |\n\nFor destination `10.1.2.50`, the `/24` route wins if the routes are in the applicable routing table and no policy changes the selection.\n",
+      "html": "<h3 id=\"theory-8-2-longest-prefix-match\">8.2 Longest-prefix match</h3><p>Linux generally chooses the most specific matching route, subject to routing policy and table selection.</p>\n<p>For example:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Destination route</th>\n<th>Prefix</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>0.0.0.0/0</code></td>\n<td>Default</td>\n</tr>\n<tr>\n<td><code>10.0.0.0/8</code></td>\n<td>Broad private network</td>\n</tr>\n<tr>\n<td><code>10.1.0.0/16</code></td>\n<td>More specific</td>\n</tr>\n<tr>\n<td><code>10.1.2.0/24</code></td>\n<td>Most specific among these</td>\n</tr>\n</tbody></table>\n</div>\n<p>For destination <code>10.1.2.50</code>, the <code>/24</code> route wins if the routes are in the applicable routing table and no policy changes the selection.</p>\n",
+      "headings": [
+        {
+          "id": "theory-8-2-longest-prefix-match",
+          "label": "8.2 Longest-prefix match",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p8/s3": {
+      "markdown": "### 8.3 Find the route to a destination\n\n```bash\nip route get 8.8.8.8\n```\n\nExample:\n\n```text\n8.8.8.8 via 192.168.10.1 dev eth0 src 192.168.10.50\n```\n\nThis is one of the most useful commands for diagnosing incorrect routing.\n",
+      "html": "<h3 id=\"theory-8-3-find-the-route-to-a-destination\">8.3 Find the route to a destination</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ip route get 8.8.8.8\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>8.8.8.8 via 192.168.10.1 dev eth0 src 192.168.10.50\n</code></pre></figure>\n<p>This is one of the most useful commands for diagnosing incorrect routing.</p>\n",
+      "headings": [
+        {
+          "id": "theory-8-3-find-the-route-to-a-destination",
+          "label": "8.3 Find the route to a destination",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p8/s4": {
+      "markdown": "### 8.4 Add a temporary route\n\nOn a disposable lab VM:\n\n```text\nsudo ip route add 10.20.0.0/16 via 192.168.10.1\n```\n\nRemove:\n\n```text\nsudo ip route del 10.20.0.0/16 via 192.168.10.1\n```\n\nThese changes are usually temporary and may be overwritten by the network configuration manager.\n",
+      "html": "<h3 id=\"theory-8-4-add-a-temporary-route\">8.4 Add a temporary route</h3><p>On a disposable lab VM:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ip route add 10.20.0.0/16 via 192.168.10.1\n</code></pre></figure>\n<p>Remove:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ip route del 10.20.0.0/16 via 192.168.10.1\n</code></pre></figure>\n<p>These changes are usually temporary and may be overwritten by the network configuration manager.</p>\n",
+      "headings": [
+        {
+          "id": "theory-8-4-add-a-temporary-route",
+          "label": "8.4 Add a temporary route",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p8/s5": {
+      "markdown": "### 8.5 Default gateway\n\nThe default gateway is the next-hop router used for destinations not covered by a more specific route.\n\nA host can communicate with devices on its local subnet without using its default gateway, provided the link-layer configuration and network are functioning correctly.\n",
+      "html": "<h3 id=\"theory-8-5-default-gateway\">8.5 Default gateway</h3><p>The default gateway is the next-hop router used for destinations not covered by a more specific route.</p>\n<p>A host can communicate with devices on its local subnet without using its default gateway, provided the link-layer configuration and network are functioning correctly.</p>\n",
+      "headings": [
+        {
+          "id": "theory-8-5-default-gateway",
+          "label": "8.5 Default gateway",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p8/s6": {
+      "markdown": "### 8.6 Advanced routing: policy routing\n\nLinux supports multiple routing tables and rules.\n\nInspect:\n\n```bash\nip rule show\n```\n\nShow all route tables:\n\n```bash\nip route show table all\n```\n\nPolicy routing is useful for multi-homed hosts, VPNs, multiple uplinks, and source-based routing.\n",
+      "html": "<h3 id=\"theory-8-6-advanced-routing-policy-routing\">8.6 Advanced routing: policy routing</h3><p>Linux supports multiple routing tables and rules.</p>\n<p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ip rule show\n</code></pre></figure>\n<p>Show all route tables:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ip route show table all\n</code></pre></figure>\n<p>Policy routing is useful for multi-homed hosts, VPNs, multiple uplinks, and source-based routing.</p>\n",
+      "headings": [
+        {
+          "id": "theory-8-6-advanced-routing-policy-routing",
+          "label": "8.6 Advanced routing: policy routing",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p9/s1": {
+      "markdown": "## 9. TCP, UDP, ports and listening sockets\n\nA process can listen for network connections on a specific address and port.\n\nExamples:\n\n| Protocol   | Common port                  |\n| ---------- | ---------------------------- |\n| SSH        | TCP 22                       |\n| HTTP       | TCP 80                       |\n| HTTPS      | TCP 443; HTTP/3 uses UDP 443 |\n| DNS        | UDP/TCP 53                   |\n| PostgreSQL | TCP 5432                     |\n| MySQL      | TCP 3306                     |\n| Redis      | TCP 6379                     |\n\nA port number identifies a transport-layer endpoint; it does not guarantee which application is using it.\n\n### 9.1 TCP vs UDP\n\n| TCP                                   | UDP                                |\n| ------------------------------------- | ---------------------------------- |\n| Connection-oriented                   | Connectionless                     |\n| Reliable ordered byte stream          | Datagram-oriented                  |\n| Retransmission and congestion control | No built-in reliability guarantees |\n| Common for SSH, HTTP/1.1, HTTP/2      | Common for DNS, streaming and QUIC |\n",
+      "html": "<h3 id=\"theory-9-tcp-udp-ports-and-listening-sockets\">9. TCP, UDP, ports and listening sockets</h3><p>A process can listen for network connections on a specific address and port.</p>\n<p>Examples:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Protocol</th>\n<th>Common port</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>SSH</td>\n<td>TCP 22</td>\n</tr>\n<tr>\n<td>HTTP</td>\n<td>TCP 80</td>\n</tr>\n<tr>\n<td>HTTPS</td>\n<td>TCP 443; HTTP/3 uses UDP 443</td>\n</tr>\n<tr>\n<td>DNS</td>\n<td>UDP/TCP 53</td>\n</tr>\n<tr>\n<td>PostgreSQL</td>\n<td>TCP 5432</td>\n</tr>\n<tr>\n<td>MySQL</td>\n<td>TCP 3306</td>\n</tr>\n<tr>\n<td>Redis</td>\n<td>TCP 6379</td>\n</tr>\n</tbody></table>\n</div>\n<p>A port number identifies a transport-layer endpoint; it does not guarantee which application is using it.</p>\n<h4 id=\"theory-9-1-tcp-vs-udp\">9.1 TCP vs UDP</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>TCP</th>\n<th>UDP</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Connection-oriented</td>\n<td>Connectionless</td>\n</tr>\n<tr>\n<td>Reliable ordered byte stream</td>\n<td>Datagram-oriented</td>\n</tr>\n<tr>\n<td>Retransmission and congestion control</td>\n<td>No built-in reliability guarantees</td>\n</tr>\n<tr>\n<td>Common for SSH, HTTP/1.1, HTTP/2</td>\n<td>Common for DNS, streaming and QUIC</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-9-tcp-udp-ports-and-listening-sockets",
+          "label": "9. TCP, UDP, ports and listening sockets",
+          "depth": 2
+        },
+        {
+          "id": "theory-9-1-tcp-vs-udp",
+          "label": "9.1 TCP vs UDP",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p9/s2": {
+      "markdown": "### 9.2 Inspect listening ports with `ss`\n\n```bash\nsudo ss -tulnp\n```\n\nOptions:\n\n- `-t`: TCP\n- `-u`: UDP\n- `-l`: Listening sockets\n- `-n`: Numeric addresses and ports\n- `-p`: Associated processes\n\nCheck port 8000:\n\n```bash\nsudo ss -lntp '( sport = :8000 )'\n```\n",
+      "html": "<h3 id=\"theory-9-2-inspect-listening-ports-with-ss\">9.2 Inspect listening ports with <code>ss</code></h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ss -tulnp\n</code></pre></figure>\n<p>Options:</p>\n<ul>\n<li><code>-t</code>: TCP</li>\n<li><code>-u</code>: UDP</li>\n<li><code>-l</code>: Listening sockets</li>\n<li><code>-n</code>: Numeric addresses and ports</li>\n<li><code>-p</code>: Associated processes</li>\n</ul>\n<p>Check port 8000:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ss -lntp &#39;( sport = :8000 )&#39;\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-9-2-inspect-listening-ports-with-ss",
+          "label": "9.2 Inspect listening ports with ss",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p9/s3": {
+      "markdown": "### 9.3 Binding to loopback vs all interfaces\n\nA service bound to:\n\n```text\n127.0.0.1:8000\n```\n\naccepts IPv4 connections through loopback.\n\nA service bound to:\n\n```text\n0.0.0.0:8000\n```\n\nlistens on all IPv4 addresses in its network namespace, subject to other network and firewall controls.\n\nBinding to all interfaces does not automatically make a service publicly reachable.\n",
+      "html": "<h3 id=\"theory-9-3-binding-to-loopback-vs-all-interfaces\">9.3 Binding to loopback vs all interfaces</h3><p>A service bound to:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>127.0.0.1:8000\n</code></pre></figure>\n<p>accepts IPv4 connections through loopback.</p>\n<p>A service bound to:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>0.0.0.0:8000\n</code></pre></figure>\n<p>listens on all IPv4 addresses in its network namespace, subject to other network and firewall controls.</p>\n<p>Binding to all interfaces does not automatically make a service publicly reachable.</p>\n",
+      "headings": [
+        {
+          "id": "theory-9-3-binding-to-loopback-vs-all-interfaces",
+          "label": "9.3 Binding to loopback vs all interfaces",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p9/s4": {
+      "markdown": "### 9.4 Check a TCP connection\n\n```bash\nnc -vz example.com 443\n```\n\nOr:\n\n```bash\ncurl -v https://example.com\n```\n\n`curl` provides additional information about DNS resolution, TLS negotiation, HTTP responses, and connection failures.\n",
+      "html": "<h3 id=\"theory-9-4-check-a-tcp-connection\">9.4 Check a TCP connection</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>nc -vz example.com 443\n</code></pre></figure>\n<p>Or:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>curl -v https://example.com\n</code></pre></figure>\n<p><code>curl</code> provides additional information about DNS resolution, TLS negotiation, HTTP responses, and connection failures.</p>\n",
+      "headings": [
+        {
+          "id": "theory-9-4-check-a-tcp-connection",
+          "label": "9.4 Check a TCP connection",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p10/s1": {
+      "markdown": "## 10. Linux firewall architecture\n\nA firewall controls network traffic according to defined rules.\n\nLinux uses the Netfilter framework for packet filtering, NAT, and related packet processing.\n\nModern Linux systems commonly use nftables as the underlying packet-filtering system, although iptables interfaces and compatibility layers remain widely used.\n\n### 10.1 Firewall architecture\n\n| Firewall layer | Role |\n| --- | --- |\n| Administrative interface | UFW, firewalld, iptables or nft |\n| Rules and policy | Allow, reject, drop, NAT and connection tracking |\n| Linux kernel Netfilter | Processes packets at networking hooks |\n",
+      "html": "<h3 id=\"theory-10-linux-firewall-architecture\">10. Linux firewall architecture</h3><p>A firewall controls network traffic according to defined rules.</p>\n<p>Linux uses the Netfilter framework for packet filtering, NAT, and related packet processing.</p>\n<p>Modern Linux systems commonly use nftables as the underlying packet-filtering system, although iptables interfaces and compatibility layers remain widely used.</p>\n<h4 id=\"theory-10-1-firewall-architecture\">10.1 Firewall architecture</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Firewall layer</th>\n<th>Role</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Administrative interface</td>\n<td>UFW, firewalld, iptables or nft</td>\n</tr>\n<tr>\n<td>Rules and policy</td>\n<td>Allow, reject, drop, NAT and connection tracking</td>\n</tr>\n<tr>\n<td>Linux kernel Netfilter</td>\n<td>Processes packets at networking hooks</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-10-linux-firewall-architecture",
+          "label": "10. Linux firewall architecture",
+          "depth": 2
+        },
+        {
+          "id": "theory-10-1-firewall-architecture",
+          "label": "10.1 Firewall architecture",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p10/s2": {
+      "markdown": "### 10.2 Stateful firewalls\n\nStateful firewalls track connection state.\n\nFor example, a firewall can allow outbound TCP connections and permit the corresponding return traffic without explicitly allowing all inbound traffic.\n\nConnection tracking states commonly include `NEW`, `ESTABLISHED`, `RELATED`, and `INVALID`.\n",
+      "html": "<h3 id=\"theory-10-2-stateful-firewalls\">10.2 Stateful firewalls</h3><p>Stateful firewalls track connection state.</p>\n<p>For example, a firewall can allow outbound TCP connections and permit the corresponding return traffic without explicitly allowing all inbound traffic.</p>\n<p>Connection tracking states commonly include <code>NEW</code>, <code>ESTABLISHED</code>, <code>RELATED</code>, and <code>INVALID</code>.</p>\n",
+      "headings": [
+        {
+          "id": "theory-10-2-stateful-firewalls",
+          "label": "10.2 Stateful firewalls",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p10/s3": {
+      "markdown": "### 10.3 Firewall actions\n\n| Action | Meaning                                                     |\n| ------ | ----------------------------------------------------------- |\n| ACCEPT | Permit matching traffic                                     |\n| DROP   | Silently discard matching traffic                           |\n| REJECT | Reject and normally send an error response                  |\n| LOG    | Record matching traffic, often combined with another action |\n",
+      "html": "<h3 id=\"theory-10-3-firewall-actions\">10.3 Firewall actions</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Action</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>ACCEPT</td>\n<td>Permit matching traffic</td>\n</tr>\n<tr>\n<td>DROP</td>\n<td>Silently discard matching traffic</td>\n</tr>\n<tr>\n<td>REJECT</td>\n<td>Reject and normally send an error response</td>\n</tr>\n<tr>\n<td>LOG</td>\n<td>Record matching traffic, often combined with another action</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-10-3-firewall-actions",
+          "label": "10.3 Firewall actions",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p11/s1": {
+      "markdown": "## 11. UFW — Uncomplicated Firewall\n\nUFW provides a simplified firewall management interface, commonly used on Ubuntu.\n\n### 11.1 Inspect UFW\n\n```bash\nsudo ufw status verbose\n```\n",
+      "html": "<h3 id=\"theory-11-ufw-uncomplicated-firewall\">11. UFW — Uncomplicated Firewall</h3><p>UFW provides a simplified firewall management interface, commonly used on Ubuntu.</p>\n<h4 id=\"theory-11-1-inspect-ufw\">11.1 Inspect UFW</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ufw status verbose\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-11-ufw-uncomplicated-firewall",
+          "label": "11. UFW — Uncomplicated Firewall",
+          "depth": 2
+        },
+        {
+          "id": "theory-11-1-inspect-ufw",
+          "label": "11.1 Inspect UFW",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p11/s2": {
+      "markdown": "### 11.2 Allow SSH before enabling\n\n```text\nsudo ufw allow OpenSSH\n```\n\nVerify that the application profile matches the actual SSH port.\n\nFor a custom SSH port, allow the correct TCP port explicitly.\n",
+      "html": "<h3 id=\"theory-11-2-allow-ssh-before-enabling\">11.2 Allow SSH before enabling</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ufw allow OpenSSH\n</code></pre></figure>\n<p>Verify that the application profile matches the actual SSH port.</p>\n<p>For a custom SSH port, allow the correct TCP port explicitly.</p>\n",
+      "headings": [
+        {
+          "id": "theory-11-2-allow-ssh-before-enabling",
+          "label": "11.2 Allow SSH before enabling",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p11/s3": {
+      "markdown": "### 11.3 Enable UFW\n\n```text\nsudo ufw enable\n```\n\nDo this only after verifying that SSH access will remain permitted and that you have a recovery method.\n",
+      "html": "<h3 id=\"theory-11-3-enable-ufw\">11.3 Enable UFW</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ufw enable\n</code></pre></figure>\n<p>Do this only after verifying that SSH access will remain permitted and that you have a recovery method.</p>\n",
+      "headings": [
+        {
+          "id": "theory-11-3-enable-ufw",
+          "label": "11.3 Enable UFW",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p11/s4": {
+      "markdown": "### 11.4 Allow web traffic\n\n```text\nsudo ufw allow 80/tcp\nsudo ufw allow 443/tcp\n```\n\nAllow a trusted source IP to reach SSH:\n\n```text\nsudo ufw allow from 203.0.113.10 to any port 22 proto tcp\n```\n\nThe address is an illustrative documentation IP. Replace it with the correct trusted source.\n",
+      "html": "<h3 id=\"theory-11-4-allow-web-traffic\">11.4 Allow web traffic</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ufw allow 80/tcp\nsudo ufw allow 443/tcp\n</code></pre></figure>\n<p>Allow a trusted source IP to reach SSH:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ufw allow from 203.0.113.10 to any port 22 proto tcp\n</code></pre></figure>\n<p>The address is an illustrative documentation IP. Replace it with the correct trusted source.</p>\n",
+      "headings": [
+        {
+          "id": "theory-11-4-allow-web-traffic",
+          "label": "11.4 Allow web traffic",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p11/s5": {
+      "markdown": "### 11.5 Deny traffic\n\n```text\nsudo ufw deny 8000/tcp\n```\n\nInspect numbered rules:\n\n```bash\nsudo ufw status numbered\n```\n\nDelete a rule by its current number:\n\n```text\nsudo ufw delete 3\n```\n\nRule numbers can change after deletion, so always inspect the list first.\n",
+      "html": "<h3 id=\"theory-11-5-deny-traffic\">11.5 Deny traffic</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ufw deny 8000/tcp\n</code></pre></figure>\n<p>Inspect numbered rules:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ufw status numbered\n</code></pre></figure>\n<p>Delete a rule by its current number:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ufw delete 3\n</code></pre></figure>\n<p>Rule numbers can change after deletion, so always inspect the list first.</p>\n",
+      "headings": [
+        {
+          "id": "theory-11-5-deny-traffic",
+          "label": "11.5 Deny traffic",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p11/s6": {
+      "markdown": "### 11.6 Default policies\n\nA common host policy is:\n\n```text\nsudo ufw default deny incoming\nsudo ufw default allow outgoing\n```\n\nThese defaults are not suitable for every host. Routers, VPN gateways, and servers with special traffic requirements need different policies.\n",
+      "html": "<h3 id=\"theory-11-6-default-policies\">11.6 Default policies</h3><p>A common host policy is:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ufw default deny incoming\nsudo ufw default allow outgoing\n</code></pre></figure>\n<p>These defaults are not suitable for every host. Routers, VPN gateways, and servers with special traffic requirements need different policies.</p>\n",
+      "headings": [
+        {
+          "id": "theory-11-6-default-policies",
+          "label": "11.6 Default policies",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p12/s1": {
+      "markdown": "## 12. firewalld\n\nfirewalld is commonly used on RHEL-family systems.\n\nIt provides zones, services, ports, and runtime/permanent configuration.\n\n### 12.1 Inspect firewalld\n\n```bash\nsudo firewall-cmd --state\n```\n\nList active zones:\n\n```bash\nsudo firewall-cmd --get-active-zones\n```\n\nShow current zone configuration:\n\n```bash\nsudo firewall-cmd --list-all\n```\n",
+      "html": "<h3 id=\"theory-12-firewalld\">12. firewalld</h3><p>firewalld is commonly used on RHEL-family systems.</p>\n<p>It provides zones, services, ports, and runtime/permanent configuration.</p>\n<h4 id=\"theory-12-1-inspect-firewalld\">12.1 Inspect firewalld</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo firewall-cmd --state\n</code></pre></figure>\n<p>List active zones:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo firewall-cmd --get-active-zones\n</code></pre></figure>\n<p>Show current zone configuration:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo firewall-cmd --list-all\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-12-firewalld",
+          "label": "12. firewalld",
+          "depth": 2
+        },
+        {
+          "id": "theory-12-1-inspect-firewalld",
+          "label": "12.1 Inspect firewalld",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p12/s2": {
+      "markdown": "### 12.2 Allow HTTP and HTTPS\n\n```text\nsudo firewall-cmd --permanent --add-service=http\nsudo firewall-cmd --permanent --add-service=https\n```\n\nApply permanent configuration to runtime:\n\n```text\nsudo firewall-cmd --reload\n```\n",
+      "html": "<h3 id=\"theory-12-2-allow-http-and-https\">12.2 Allow HTTP and HTTPS</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo firewall-cmd --permanent --add-service=http\nsudo firewall-cmd --permanent --add-service=https\n</code></pre></figure>\n<p>Apply permanent configuration to runtime:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo firewall-cmd --reload\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-12-2-allow-http-and-https",
+          "label": "12.2 Allow HTTP and HTTPS",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p12/s3": {
+      "markdown": "### 12.3 Open a specific port\n\n```text\nsudo firewall-cmd --permanent --add-port=8000/tcp\nsudo firewall-cmd --reload\n```\n\nRemove:\n\n```text\nsudo firewall-cmd --permanent --remove-port=8000/tcp\nsudo firewall-cmd --reload\n```\n",
+      "html": "<h3 id=\"theory-12-3-open-a-specific-port\">12.3 Open a specific port</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo firewall-cmd --permanent --add-port=8000/tcp\nsudo firewall-cmd --reload\n</code></pre></figure>\n<p>Remove:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo firewall-cmd --permanent --remove-port=8000/tcp\nsudo firewall-cmd --reload\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-12-3-open-a-specific-port",
+          "label": "12.3 Open a specific port",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p12/s4": {
+      "markdown": "### 12.4 Firewalld zones\n\nZones represent different levels of trust and traffic policy.\n\nExamples include `public`, `home`, `internal`, and `trusted`.\n\nA zone's actual rules depend on its configuration. Do not assume a zone is safe based only on its name.\n",
+      "html": "<h3 id=\"theory-12-4-firewalld-zones\">12.4 Firewalld zones</h3><p>Zones represent different levels of trust and traffic policy.</p>\n<p>Examples include <code>public</code>, <code>home</code>, <code>internal</code>, and <code>trusted</code>.</p>\n<p>A zone&#39;s actual rules depend on its configuration. Do not assume a zone is safe based only on its name.</p>\n",
+      "headings": [
+        {
+          "id": "theory-12-4-firewalld-zones",
+          "label": "12.4 Firewalld zones",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p12/s5": {
+      "markdown": "### 12.5 Runtime vs permanent\n\n| Runtime                          | Permanent                 |\n| -------------------------------- | ------------------------- |\n| Affects current running firewall | Stored configuration      |\n| May be lost on reload/restart    | Survives reload/restart   |\n| Useful for temporary tests       | Useful for durable policy |\n\n**Important:** Amazon Linux 2023 does not necessarily have firewalld installed or active by default. Check the host before using `firewall-cmd`.\n",
+      "html": "<h3 id=\"theory-12-5-runtime-vs-permanent\">12.5 Runtime vs permanent</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Runtime</th>\n<th>Permanent</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Affects current running firewall</td>\n<td>Stored configuration</td>\n</tr>\n<tr>\n<td>May be lost on reload/restart</td>\n<td>Survives reload/restart</td>\n</tr>\n<tr>\n<td>Useful for temporary tests</td>\n<td>Useful for durable policy</td>\n</tr>\n</tbody></table>\n</div>\n<p><strong>Important:</strong> Amazon Linux 2023 does not necessarily have firewalld installed or active by default. Check the host before using <code>firewall-cmd</code>.</p>\n",
+      "headings": [
+        {
+          "id": "theory-12-5-runtime-vs-permanent",
+          "label": "12.5 Runtime vs permanent",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p13/s1": {
+      "markdown": "## 13. iptables and nftables\n\n`iptables` is a traditional command-line interface for Linux packet filtering.\n\nMany modern distributions implement `iptables` commands through an nftables compatibility backend.\n\n### 13.1 Inspect iptables rules\n\n```bash\nsudo iptables -L -n -v\n```\n\nShow rules in command-like format:\n\n```bash\nsudo iptables -S\n```\n\nInspect NAT rules:\n\n```bash\nsudo iptables -t nat -L -n -v\n```\n",
+      "html": "<h3 id=\"theory-13-iptables-and-nftables\">13. iptables and nftables</h3><p><code>iptables</code> is a traditional command-line interface for Linux packet filtering.</p>\n<p>Many modern distributions implement <code>iptables</code> commands through an nftables compatibility backend.</p>\n<h4 id=\"theory-13-1-inspect-iptables-rules\">13.1 Inspect iptables rules</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo iptables -L -n -v\n</code></pre></figure>\n<p>Show rules in command-like format:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo iptables -S\n</code></pre></figure>\n<p>Inspect NAT rules:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo iptables -t nat -L -n -v\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-13-iptables-and-nftables",
+          "label": "13. iptables and nftables",
+          "depth": 2
+        },
+        {
+          "id": "theory-13-1-inspect-iptables-rules",
+          "label": "13.1 Inspect iptables rules",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p13/s2": {
+      "markdown": "### 13.2 Important chains\n\n| Chain   | Purpose                             |\n| ------- | ----------------------------------- |\n| INPUT   | Packets destined for the local host |\n| OUTPUT  | Packets generated locally           |\n| FORWARD | Packets routed through the host     |\n",
+      "html": "<h3 id=\"theory-13-2-important-chains\">13.2 Important chains</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Chain</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>INPUT</td>\n<td>Packets destined for the local host</td>\n</tr>\n<tr>\n<td>OUTPUT</td>\n<td>Packets generated locally</td>\n</tr>\n<tr>\n<td>FORWARD</td>\n<td>Packets routed through the host</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-13-2-important-chains",
+          "label": "13.2 Important chains",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p13/s3": {
+      "markdown": "### 13.3 Example iptables rule\n\nAllow TCP port 8080:\n\n```text\nsudo iptables -A INPUT -p tcp --dport 8080 -j ACCEPT\n```\n\nThis appends a rule to the INPUT chain.\n\n**Warning:** Appending an ACCEPT rule after an earlier matching DROP or REJECT rule may not allow the traffic. Rule order matters.\n",
+      "html": "<h3 id=\"theory-13-3-example-iptables-rule\">13.3 Example iptables rule</h3><p>Allow TCP port 8080:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo iptables -A INPUT -p tcp --dport 8080 -j ACCEPT\n</code></pre></figure>\n<p>This appends a rule to the INPUT chain.</p>\n<p><strong>Warning:</strong> Appending an ACCEPT rule after an earlier matching DROP or REJECT rule may not allow the traffic. Rule order matters.</p>\n",
+      "headings": [
+        {
+          "id": "theory-13-3-example-iptables-rule",
+          "label": "13.3 Example iptables rule",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p13/s4": {
+      "markdown": "### 13.4 nftables\n\nInspect nftables rules:\n\n```bash\nsudo nft list ruleset\n```\n\nnftables provides tables, chains, sets, maps, and expressive matching capabilities.\n\nFor new low-level Linux firewall implementations, nftables is generally preferable to building new complex rulesets around legacy iptables syntax.\n",
+      "html": "<h3 id=\"theory-13-4-nftables\">13.4 nftables</h3><p>Inspect nftables rules:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo nft list ruleset\n</code></pre></figure>\n<p>nftables provides tables, chains, sets, maps, and expressive matching capabilities.</p>\n<p>For new low-level Linux firewall implementations, nftables is generally preferable to building new complex rulesets around legacy iptables syntax.</p>\n",
+      "headings": [
+        {
+          "id": "theory-13-4-nftables",
+          "label": "13.4 nftables",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p13/s5": {
+      "markdown": "### 13.5 Avoid mixing firewall managers\n\nDocker, Kubernetes, UFW, firewalld, iptables and nftables may all interact with the host's packet filtering.\n\nDirectly modifying rules without understanding the active management system can break container networking, NAT, or application access.\n\nChoose a clear owner for host firewall policy and inspect existing rules before modifying them.\n",
+      "html": "<h3 id=\"theory-13-5-avoid-mixing-firewall-managers\">13.5 Avoid mixing firewall managers</h3><p>Docker, Kubernetes, UFW, firewalld, iptables and nftables may all interact with the host&#39;s packet filtering.</p>\n<p>Directly modifying rules without understanding the active management system can break container networking, NAT, or application access.</p>\n<p>Choose a clear owner for host firewall policy and inspect existing rules before modifying them.</p>\n",
+      "headings": [
+        {
+          "id": "theory-13-5-avoid-mixing-firewall-managers",
+          "label": "13.5 Avoid mixing firewall managers",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p14/s1": {
+      "markdown": "## 14. Connectivity troubleshooting tools\n\nA good network engineer does not rely on one command.\n\nEach tool tests a different part of the network path.\n\n### 14.1 `ping`\n\n```bash\nping -c 4 8.8.8.8\n```\n\nTests ICMP echo request/reply connectivity.\n\nExample:\n\n```text\n4 packets transmitted, 4 received, 0% packet loss\n```\n\nHowever, failed ping does not prove a host is unreachable for TCP or UDP. ICMP may be blocked or rate-limited.\n",
+      "html": "<h3 id=\"theory-14-connectivity-troubleshooting-tools\">14. Connectivity troubleshooting tools</h3><p>A good network engineer does not rely on one command.</p>\n<p>Each tool tests a different part of the network path.</p>\n<h4 id=\"theory-14-1-ping\">14.1 <code>ping</code></h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ping -c 4 8.8.8.8\n</code></pre></figure>\n<p>Tests ICMP echo request/reply connectivity.</p>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>4 packets transmitted, 4 received, 0% packet loss\n</code></pre></figure>\n<p>However, failed ping does not prove a host is unreachable for TCP or UDP. ICMP may be blocked or rate-limited.</p>\n",
+      "headings": [
+        {
+          "id": "theory-14-connectivity-troubleshooting-tools",
+          "label": "14. Connectivity troubleshooting tools",
+          "depth": 2
+        },
+        {
+          "id": "theory-14-1-ping",
+          "label": "14.1 ping",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p14/s2": {
+      "markdown": "### 14.2 `traceroute`\n\n```bash\ntraceroute example.com\n```\n\nShows intermediate hops that respond to traceroute probes.\n\nInstall on Ubuntu:\n\n```bash\nsudo apt install traceroute\n```\n\nInstall on Amazon Linux:\n\n```bash\nsudo dnf install traceroute\n```\n\nAsterisks in traceroute output do not necessarily indicate packet loss for application traffic. Routers may not respond to probes.\n",
+      "html": "<h3 id=\"theory-14-2-traceroute\">14.2 <code>traceroute</code></h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>traceroute example.com\n</code></pre></figure>\n<p>Shows intermediate hops that respond to traceroute probes.</p>\n<p>Install on Ubuntu:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apt install traceroute\n</code></pre></figure>\n<p>Install on Amazon Linux:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dnf install traceroute\n</code></pre></figure>\n<p>Asterisks in traceroute output do not necessarily indicate packet loss for application traffic. Routers may not respond to probes.</p>\n",
+      "headings": [
+        {
+          "id": "theory-14-2-traceroute",
+          "label": "14.2 traceroute",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p14/s3": {
+      "markdown": "### 14.3 `tracepath`\n\n```bash\ntracepath example.com\n```\n\nUseful for investigating paths and potential MTU-related issues.\n",
+      "html": "<h3 id=\"theory-14-3-tracepath\">14.3 <code>tracepath</code></h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>tracepath example.com\n</code></pre></figure>\n<p>Useful for investigating paths and potential MTU-related issues.</p>\n",
+      "headings": [
+        {
+          "id": "theory-14-3-tracepath",
+          "label": "14.3 tracepath",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p14/s4": {
+      "markdown": "### 14.4 `dig`\n\n```bash\ndig example.com\n```\n\nUse it to determine whether DNS is returning the expected records.\n",
+      "html": "<h3 id=\"theory-14-4-dig\">14.4 <code>dig</code></h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>dig example.com\n</code></pre></figure>\n<p>Use it to determine whether DNS is returning the expected records.</p>\n",
+      "headings": [
+        {
+          "id": "theory-14-4-dig",
+          "label": "14.4 dig",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p14/s5": {
+      "markdown": "### 14.5 `curl`\n\n```bash\ncurl -I https://example.com\n```\n\nInspect the complete connection:\n\n```bash\ncurl -v https://example.com\n```\n\nMeasure request timing:\n\n```bash\ncurl -sS -o /dev/null \\\n  -w 'DNS=%{time_namelookup} Connect=%{time_connect} TLS=%{time_appconnect} Total=%{time_total}\\n' \\\n  https://example.com\n```\n\nThis can help separate DNS, connection establishment, TLS, and total request latency.\n",
+      "html": "<h3 id=\"theory-14-5-curl\">14.5 <code>curl</code></h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>curl -I https://example.com\n</code></pre></figure>\n<p>Inspect the complete connection:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>curl -v https://example.com\n</code></pre></figure>\n<p>Measure request timing:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>curl -sS -o /dev/null \\\n  -w &#39;DNS=%{time_namelookup} Connect=%{time_connect} TLS=%{time_appconnect} Total=%{time_total}\\n&#39; \\\n  https://example.com\n</code></pre></figure>\n<p>This can help separate DNS, connection establishment, TLS, and total request latency.</p>\n",
+      "headings": [
+        {
+          "id": "theory-14-5-curl",
+          "label": "14.5 curl",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p14/s6": {
+      "markdown": "### 14.6 `ss`\n\n```bash\nsudo ss -tulnp\n```\n\nInspect established TCP connections:\n\n```bash\nss -tn state established\n```\n",
+      "html": "<h3 id=\"theory-14-6-ss\">14.6 <code>ss</code></h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ss -tulnp\n</code></pre></figure>\n<p>Inspect established TCP connections:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ss -tn state established\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-14-6-ss",
+          "label": "14.6 ss",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p14/s7": {
+      "markdown": "### 14.7 `nc`\n\n```bash\nnc -vz example.com 443\n```\n\nUseful for testing whether a TCP connection can be established.\n",
+      "html": "<h3 id=\"theory-14-7-nc\">14.7 <code>nc</code></h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>nc -vz example.com 443\n</code></pre></figure>\n<p>Useful for testing whether a TCP connection can be established.</p>\n",
+      "headings": [
+        {
+          "id": "theory-14-7-nc",
+          "label": "14.7 nc",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p14/s8": {
+      "markdown": "### Tool selection\n\n| Symptom                    | First useful tools                             |\n| -------------------------- | ---------------------------------------------- |\n| No IP address              | `ip addr`, `nmcli`, `networkctl`               |\n| No route                   | `ip route`, `ip route get`                     |\n| DNS failure                | `resolvectl`, `getent`, `dig`                  |\n| Port not listening         | `ss`, `systemctl`, `journalctl`                |\n| TCP connection fails       | `nc`, `curl`, firewall inspection              |\n| Unexpected path            | `traceroute`, `tracepath`, `ip route`          |\n| Intermittent network issue | `ping`, `mtr`, packet capture                  |\n| Suspected packet loss      | Interface counters, `tcpdump`, network metrics |\n",
+      "html": "<h3 id=\"theory-tool-selection\">Tool selection</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Symptom</th>\n<th>First useful tools</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>No IP address</td>\n<td><code>ip addr</code>, <code>nmcli</code>, <code>networkctl</code></td>\n</tr>\n<tr>\n<td>No route</td>\n<td><code>ip route</code>, <code>ip route get</code></td>\n</tr>\n<tr>\n<td>DNS failure</td>\n<td><code>resolvectl</code>, <code>getent</code>, <code>dig</code></td>\n</tr>\n<tr>\n<td>Port not listening</td>\n<td><code>ss</code>, <code>systemctl</code>, <code>journalctl</code></td>\n</tr>\n<tr>\n<td>TCP connection fails</td>\n<td><code>nc</code>, <code>curl</code>, firewall inspection</td>\n</tr>\n<tr>\n<td>Unexpected path</td>\n<td><code>traceroute</code>, <code>tracepath</code>, <code>ip route</code></td>\n</tr>\n<tr>\n<td>Intermittent network issue</td>\n<td><code>ping</code>, <code>mtr</code>, packet capture</td>\n</tr>\n<tr>\n<td>Suspected packet loss</td>\n<td>Interface counters, <code>tcpdump</code>, network metrics</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-tool-selection",
+          "label": "Tool selection",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p15/s1": {
+      "markdown": "## 15. Packet capture with `tcpdump`\n\n`tcpdump` captures and displays packets observed on a network interface.\n\nIt is one of the most valuable tools for advanced Linux network troubleshooting.\n\n### 15.1 List interfaces\n\n```bash\nsudo tcpdump -D\n```\n",
+      "html": "<h3 id=\"theory-15-packet-capture-with-tcpdump\">15. Packet capture with <code>tcpdump</code></h3><p><code>tcpdump</code> captures and displays packets observed on a network interface.</p>\n<p>It is one of the most valuable tools for advanced Linux network troubleshooting.</p>\n<h4 id=\"theory-15-1-list-interfaces\">15.1 List interfaces</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo tcpdump -D\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-15-packet-capture-with-tcpdump",
+          "label": "15. Packet capture with tcpdump",
+          "depth": 2
+        },
+        {
+          "id": "theory-15-1-list-interfaces",
+          "label": "15.1 List interfaces",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p15/s2": {
+      "markdown": "### 15.2 Capture ICMP traffic\n\n```bash\nsudo tcpdump -ni any icmp\n```\n",
+      "html": "<h3 id=\"theory-15-2-capture-icmp-traffic\">15.2 Capture ICMP traffic</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo tcpdump -ni any icmp\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-15-2-capture-icmp-traffic",
+          "label": "15.2 Capture ICMP traffic",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p15/s3": {
+      "markdown": "### 15.3 Capture traffic on port 443\n\n```bash\nsudo tcpdump -ni any 'tcp port 443'\n```\n",
+      "html": "<h3 id=\"theory-15-3-capture-traffic-on-port-443\">15.3 Capture traffic on port 443</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo tcpdump -ni any &#39;tcp port 443&#39;\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-15-3-capture-traffic-on-port-443",
+          "label": "15.3 Capture traffic on port 443",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p15/s4": {
+      "markdown": "### 15.4 Capture DNS traffic\n\n```bash\nsudo tcpdump -ni any 'port 53'\n```\n",
+      "html": "<h3 id=\"theory-15-4-capture-dns-traffic\">15.4 Capture DNS traffic</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo tcpdump -ni any &#39;port 53&#39;\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-15-4-capture-dns-traffic",
+          "label": "15.4 Capture DNS traffic",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p15/s5": {
+      "markdown": "### 15.5 Save a packet capture\n\n```bash\nsudo tcpdump -ni any -c 100 -w /tmp/network-debug.pcap\n```\n\n`-c 100` stops after 100 captured packets.\n\nPacket captures may contain credentials, tokens, internal addresses, or application data. Protect and retain them according to your organization's security policies.\n",
+      "html": "<h3 id=\"theory-15-5-save-a-packet-capture\">15.5 Save a packet capture</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo tcpdump -ni any -c 100 -w /tmp/network-debug.pcap\n</code></pre></figure>\n<p><code>-c 100</code> stops after 100 captured packets.</p>\n<p>Packet captures may contain credentials, tokens, internal addresses, or application data. Protect and retain them according to your organization&#39;s security policies.</p>\n",
+      "headings": [
+        {
+          "id": "theory-15-5-save-a-packet-capture",
+          "label": "15.5 Save a packet capture",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p15/s6": {
+      "markdown": "### 15.6 Understanding the TCP handshake\n\n```text\nClient -> Server: SYN\nServer -> Client: SYN-ACK\nClient -> Server: ACK\n```\n\nSimplified TCP three-way handshake. Once established, the connection can exchange application data.\n\nIf you observe outgoing SYN packets but no SYN-ACK responses, possible causes include routing problems, filtering, server unavailability, or return-path problems.\n\nIf the server responds with RST, the destination may be rejecting the connection or no suitable listener exists.\n\nPacket capture evidence should be interpreted together with routing, firewall, and application state.\n",
+      "html": "<h3 id=\"theory-15-6-understanding-the-tcp-handshake\">15.6 Understanding the TCP handshake</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Client -&gt; Server: SYN\nServer -&gt; Client: SYN-ACK\nClient -&gt; Server: ACK\n</code></pre></figure>\n<p>Simplified TCP three-way handshake. Once established, the connection can exchange application data.</p>\n<p>If you observe outgoing SYN packets but no SYN-ACK responses, possible causes include routing problems, filtering, server unavailability, or return-path problems.</p>\n<p>If the server responds with RST, the destination may be rejecting the connection or no suitable listener exists.</p>\n<p>Packet capture evidence should be interpreted together with routing, firewall, and application state.</p>\n",
+      "headings": [
+        {
+          "id": "theory-15-6-understanding-the-tcp-handshake",
+          "label": "15.6 Understanding the TCP handshake",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p16/s1": {
+      "markdown": "## 16. AWS EC2 networking\n\nLinux networking and AWS networking must be understood together.\n\nAn EC2 instance can have correct Linux network configuration but still be unreachable because of AWS network controls.\n\n### 16.1 EC2 network architecture\n\n| EC2 network component | Role |\n| --- | --- |\n| Internet client | Starts the request |\n| Internet Gateway | Internet connectivity for appropriately routed public subnets |\n| VPC subnet and route table | Determines routing |\n| Security group and network ACL | Cloud traffic controls |\n| EC2 Linux instance | Host firewall, listening socket and application |\n\nThis diagram is conceptual. Security groups apply to network interfaces, network ACLs apply at subnet boundaries, and routing decisions occur at relevant points in the network path.\n",
+      "html": "<h3 id=\"theory-16-aws-ec2-networking\">16. AWS EC2 networking</h3><p>Linux networking and AWS networking must be understood together.</p>\n<p>An EC2 instance can have correct Linux network configuration but still be unreachable because of AWS network controls.</p>\n<h4 id=\"theory-16-1-ec2-network-architecture\">16.1 EC2 network architecture</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>EC2 network component</th>\n<th>Role</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Internet client</td>\n<td>Starts the request</td>\n</tr>\n<tr>\n<td>Internet Gateway</td>\n<td>Internet connectivity for appropriately routed public subnets</td>\n</tr>\n<tr>\n<td>VPC subnet and route table</td>\n<td>Determines routing</td>\n</tr>\n<tr>\n<td>Security group and network ACL</td>\n<td>Cloud traffic controls</td>\n</tr>\n<tr>\n<td>EC2 Linux instance</td>\n<td>Host firewall, listening socket and application</td>\n</tr>\n</tbody></table>\n</div>\n<p>This diagram is conceptual. Security groups apply to network interfaces, network ACLs apply at subnet boundaries, and routing decisions occur at relevant points in the network path.</p>\n",
+      "headings": [
+        {
+          "id": "theory-16-aws-ec2-networking",
+          "label": "16. AWS EC2 networking",
+          "depth": 2
+        },
+        {
+          "id": "theory-16-1-ec2-network-architecture",
+          "label": "16.1 EC2 network architecture",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p16/s2": {
+      "markdown": "### 16.2 Security groups vs network ACLs\n\n| Security group                                           | Network ACL                                 |\n| -------------------------------------------------------- | ------------------------------------------- |\n| Stateful                                                 | Stateless                                   |\n| Associated with ENIs                                     | Associated with subnets                     |\n| Allow rules                                              | Allow and deny rules                        |\n| Return traffic automatically tracked for supported flows | Return traffic must be explicitly permitted |\n| Common for instance-level network access policy          | Additional subnet-level traffic controls    |\n",
+      "html": "<h3 id=\"theory-16-2-security-groups-vs-network-acls\">16.2 Security groups vs network ACLs</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Security group</th>\n<th>Network ACL</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Stateful</td>\n<td>Stateless</td>\n</tr>\n<tr>\n<td>Associated with ENIs</td>\n<td>Associated with subnets</td>\n</tr>\n<tr>\n<td>Allow rules</td>\n<td>Allow and deny rules</td>\n</tr>\n<tr>\n<td>Return traffic automatically tracked for supported flows</td>\n<td>Return traffic must be explicitly permitted</td>\n</tr>\n<tr>\n<td>Common for instance-level network access policy</td>\n<td>Additional subnet-level traffic controls</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-16-2-security-groups-vs-network-acls",
+          "label": "16.2 Security groups vs network ACLs",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p16/s3": {
+      "markdown": "### 16.3 Common EC2 access requirements\n\nFor a public web server:\n\n| Port | Protocol | Typical source                                  |\n| ---- | -------- | ----------------------------------------------- |\n| 22   | TCP      | Trusted admin IP or approved management network |\n| 80   | TCP      | Public internet, if serving HTTP                |\n| 443  | TCP      | Public internet, if serving HTTPS               |\n| 8000 | TCP      | Usually internal only                           |\n| 5432 | TCP      | Approved application tier only                  |\n\nFor production, avoid exposing databases or internal application ports directly to the public internet.\n",
+      "html": "<h3 id=\"theory-16-3-common-ec2-access-requirements\">16.3 Common EC2 access requirements</h3><p>For a public web server:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Port</th>\n<th>Protocol</th>\n<th>Typical source</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>22</td>\n<td>TCP</td>\n<td>Trusted admin IP or approved management network</td>\n</tr>\n<tr>\n<td>80</td>\n<td>TCP</td>\n<td>Public internet, if serving HTTP</td>\n</tr>\n<tr>\n<td>443</td>\n<td>TCP</td>\n<td>Public internet, if serving HTTPS</td>\n</tr>\n<tr>\n<td>8000</td>\n<td>TCP</td>\n<td>Usually internal only</td>\n</tr>\n<tr>\n<td>5432</td>\n<td>TCP</td>\n<td>Approved application tier only</td>\n</tr>\n</tbody></table>\n</div>\n<p>For production, avoid exposing databases or internal application ports directly to the public internet.</p>\n",
+      "headings": [
+        {
+          "id": "theory-16-3-common-ec2-access-requirements",
+          "label": "16.3 Common EC2 access requirements",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p16/s4": {
+      "markdown": "### 16.4 Public IP vs private IP\n\nAn EC2 instance typically uses private IP addressing inside its VPC.\n\nA public IPv4 address or Elastic IP can provide internet reachability through AWS networking, provided routes and access controls permit it.\n\nAn Elastic IP is not a Linux interface address you normally assign manually inside the instance.\n",
+      "html": "<h3 id=\"theory-16-4-public-ip-vs-private-ip\">16.4 Public IP vs private IP</h3><p>An EC2 instance typically uses private IP addressing inside its VPC.</p>\n<p>A public IPv4 address or Elastic IP can provide internet reachability through AWS networking, provided routes and access controls permit it.</p>\n<p>An Elastic IP is not a Linux interface address you normally assign manually inside the instance.</p>\n",
+      "headings": [
+        {
+          "id": "theory-16-4-public-ip-vs-private-ip",
+          "label": "16.4 Public IP vs private IP",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p16/s5": {
+      "markdown": "### 16.5 Common EC2 connection failure\n\nYou attempt:\n\n```text\nssh -i key.pem ec2-user@PUBLIC_IP\n```\n\nThe connection times out.\n\nPossible causes:\n\n- Security group does not allow SSH from your source IP.\n- Instance lacks appropriate public connectivity.\n- Subnet route table lacks a valid internet route.\n- Network ACL blocks traffic.\n- Host firewall blocks SSH.\n- SSH daemon is not listening.\n- Wrong public IP or instance state.\n\nA timeout is different from:\n\n```text\nPermission denied (publickey)\n```\n\n`Permission denied (publickey)` usually indicates that the SSH connection reached an SSH server, but authentication failed.\n\nThis distinction is important for root cause analysis.\n",
+      "html": "<h3 id=\"theory-16-5-common-ec2-connection-failure\">16.5 Common EC2 connection failure</h3><p>You attempt:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ssh -i key.pem ec2-user@PUBLIC_IP\n</code></pre></figure>\n<p>The connection times out.</p>\n<p>Possible causes:</p>\n<ul>\n<li>Security group does not allow SSH from your source IP.</li>\n<li>Instance lacks appropriate public connectivity.</li>\n<li>Subnet route table lacks a valid internet route.</li>\n<li>Network ACL blocks traffic.</li>\n<li>Host firewall blocks SSH.</li>\n<li>SSH daemon is not listening.</li>\n<li>Wrong public IP or instance state.</li>\n</ul>\n<p>A timeout is different from:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Permission denied (publickey)\n</code></pre></figure>\n<p><code>Permission denied (publickey)</code> usually indicates that the SSH connection reached an SSH server, but authentication failed.</p>\n<p>This distinction is important for root cause analysis.</p>\n",
+      "headings": [
+        {
+          "id": "theory-16-5-common-ec2-connection-failure",
+          "label": "16.5 Common EC2 connection failure",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p17/s1": {
+      "markdown": "## 17. Production network troubleshooting\n\nUse a layered approach instead of randomly changing firewall rules.\n\n### Scenario 1 — Server has no network connectivity\n\nInspect:\n\n```bash\nip addr\nip link\nip route\n```\n\nVerify the interface has an appropriate IP address and route.\n\nThen test the next hop, where ICMP is permitted.\n\nPossible causes include missing DHCP configuration, interface down, wrong subnet, or missing default route.\n",
+      "html": "<h3 id=\"theory-17-production-network-troubleshooting\">17. Production network troubleshooting</h3><p>Use a layered approach instead of randomly changing firewall rules.</p>\n<h4 id=\"theory-scenario-1-server-has-no-network-connectivity\">Scenario 1 — Server has no network connectivity</h4><p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ip addr\nip link\nip route\n</code></pre></figure>\n<p>Verify the interface has an appropriate IP address and route.</p>\n<p>Then test the next hop, where ICMP is permitted.</p>\n<p>Possible causes include missing DHCP configuration, interface down, wrong subnet, or missing default route.</p>\n",
+      "headings": [
+        {
+          "id": "theory-17-production-network-troubleshooting",
+          "label": "17. Production network troubleshooting",
+          "depth": 2
+        },
+        {
+          "id": "theory-scenario-1-server-has-no-network-connectivity",
+          "label": "Scenario 1 — Server has no network connectivity",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p17/s2": {
+      "markdown": "### Scenario 2 — IP connectivity works but DNS fails\n\nExample:\n\n```bash\nping -c 3 1.1.1.1\n```\n\nworks, but:\n\n```bash\ngetent hosts example.com\n```\n\nfails.\n\nInspect:\n\n```bash\ncat /etc/resolv.conf\nresolvectl status\ndig example.com\n```\n\nInvestigate DNS server reachability, resolver configuration, search domains, and firewall rules for DNS traffic.\n",
+      "html": "<h3 id=\"theory-scenario-2-ip-connectivity-works-but-dns-fails\">Scenario 2 — IP connectivity works but DNS fails</h3><p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ping -c 3 1.1.1.1\n</code></pre></figure>\n<p>works, but:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>getent hosts example.com\n</code></pre></figure>\n<p>fails.</p>\n<p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /etc/resolv.conf\nresolvectl status\ndig example.com\n</code></pre></figure>\n<p>Investigate DNS server reachability, resolver configuration, search domains, and firewall rules for DNS traffic.</p>\n",
+      "headings": [
+        {
+          "id": "theory-scenario-2-ip-connectivity-works-but-dns-fails",
+          "label": "Scenario 2 — IP connectivity works but DNS fails",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p17/s3": {
+      "markdown": "### Scenario 3 — Application runs but port is inaccessible\n\nInspect the service:\n\n```bash\nsystemctl status myapp\n```\n\nCheck listening sockets:\n\n```bash\nsudo ss -lntp\n```\n\nTest locally:\n\n```bash\ncurl -v http://127.0.0.1:8000/\n```\n\nThen test through the instance's private address and relevant network path.\n\nPotential causes include binding only to loopback, host firewall rules, cloud security groups, or reverse-proxy misconfiguration.\n",
+      "html": "<h3 id=\"theory-scenario-3-application-runs-but-port-is-inaccessible\">Scenario 3 — Application runs but port is inaccessible</h3><p>Inspect the service:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl status myapp\n</code></pre></figure>\n<p>Check listening sockets:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ss -lntp\n</code></pre></figure>\n<p>Test locally:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>curl -v http://127.0.0.1:8000/\n</code></pre></figure>\n<p>Then test through the instance&#39;s private address and relevant network path.</p>\n<p>Potential causes include binding only to loopback, host firewall rules, cloud security groups, or reverse-proxy misconfiguration.</p>\n",
+      "headings": [
+        {
+          "id": "theory-scenario-3-application-runs-but-port-is-inaccessible",
+          "label": "Scenario 3 — Application runs but port is inaccessible",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p17/s4": {
+      "markdown": "### Scenario 4 — Connection refused vs timeout\n\n| Symptom                | Common interpretation                                                                          |\n| ---------------------- | ---------------------------------------------------------------------------------------------- |\n| Connection refused     | Destination or intermediary actively rejected the connection, often because no listener exists |\n| Connection timed out   | No successful connection response within the timeout                                           |\n| DNS resolution failure | Name could not be resolved through the configured resolver path                                |\n| TLS certificate error  | Network connection may work, but certificate validation failed                                 |\n| HTTP 502               | Gateway or reverse proxy could not obtain a valid upstream response                            |\n\nThese are diagnostic clues, not definitive root causes.\n",
+      "html": "<h3 id=\"theory-scenario-4-connection-refused-vs-timeout\">Scenario 4 — Connection refused vs timeout</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Symptom</th>\n<th>Common interpretation</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Connection refused</td>\n<td>Destination or intermediary actively rejected the connection, often because no listener exists</td>\n</tr>\n<tr>\n<td>Connection timed out</td>\n<td>No successful connection response within the timeout</td>\n</tr>\n<tr>\n<td>DNS resolution failure</td>\n<td>Name could not be resolved through the configured resolver path</td>\n</tr>\n<tr>\n<td>TLS certificate error</td>\n<td>Network connection may work, but certificate validation failed</td>\n</tr>\n<tr>\n<td>HTTP 502</td>\n<td>Gateway or reverse proxy could not obtain a valid upstream response</td>\n</tr>\n</tbody></table>\n</div>\n<p>These are diagnostic clues, not definitive root causes.</p>\n",
+      "headings": [
+        {
+          "id": "theory-scenario-4-connection-refused-vs-timeout",
+          "label": "Scenario 4 — Connection refused vs timeout",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p17/s5": {
+      "markdown": "### Scenario 5 — Intermittent connectivity\n\nInspect:\n\n```bash\nip -s link\n```\n\nCheck interface errors and drops.\n\nUse:\n\n```bash\nmtr example.com\n```\n\nwhere installed and permitted.\n\nCorrelate packet loss, latency, application logs, and network metrics over time.\n\nDo not assume an intermediate router's missing traceroute response proves end-to-end packet loss.\n",
+      "html": "<h3 id=\"theory-scenario-5-intermittent-connectivity\">Scenario 5 — Intermittent connectivity</h3><p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ip -s link\n</code></pre></figure>\n<p>Check interface errors and drops.</p>\n<p>Use:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>mtr example.com\n</code></pre></figure>\n<p>where installed and permitted.</p>\n<p>Correlate packet loss, latency, application logs, and network metrics over time.</p>\n<p>Do not assume an intermediate router&#39;s missing traceroute response proves end-to-end packet loss.</p>\n",
+      "headings": [
+        {
+          "id": "theory-scenario-5-intermittent-connectivity",
+          "label": "Scenario 5 — Intermittent connectivity",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p17/s6": {
+      "markdown": "### Scenario 6 — Wrong routing table\n\nInspect:\n\n```bash\nip route\nip rule\nip route get 10.20.1.10\n```\n\nLook for an incorrect default route, overly broad static route, policy routing rule, or unexpected source address.\n\nOn multi-interface hosts, asymmetric routing can cause connections to fail even when both interfaces appear healthy.\n",
+      "html": "<h3 id=\"theory-scenario-6-wrong-routing-table\">Scenario 6 — Wrong routing table</h3><p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ip route\nip rule\nip route get 10.20.1.10\n</code></pre></figure>\n<p>Look for an incorrect default route, overly broad static route, policy routing rule, or unexpected source address.</p>\n<p>On multi-interface hosts, asymmetric routing can cause connections to fail even when both interfaces appear healthy.</p>\n",
+      "headings": [
+        {
+          "id": "theory-scenario-6-wrong-routing-table",
+          "label": "Scenario 6 — Wrong routing table",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p17/s7": {
+      "markdown": "### Scenario 7 — Firewall rule blocks a service\n\nInspect the active firewall manager.\n\nUFW:\n\n```bash\nsudo ufw status verbose\n```\n\nfirewalld:\n\n```bash\nsudo firewall-cmd --list-all\n```\n\nnftables:\n\n```bash\nsudo nft list ruleset\n```\n\niptables:\n\n```bash\nsudo iptables -S\n```\n\nAlso inspect cloud security controls where applicable.\n\nAvoid disabling the entire firewall as a first troubleshooting step.\n",
+      "html": "<h3 id=\"theory-scenario-7-firewall-rule-blocks-a-service\">Scenario 7 — Firewall rule blocks a service</h3><p>Inspect the active firewall manager.</p>\n<p>UFW:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ufw status verbose\n</code></pre></figure>\n<p>firewalld:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo firewall-cmd --list-all\n</code></pre></figure>\n<p>nftables:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo nft list ruleset\n</code></pre></figure>\n<p>iptables:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo iptables -S\n</code></pre></figure>\n<p>Also inspect cloud security controls where applicable.</p>\n<p>Avoid disabling the entire firewall as a first troubleshooting step.</p>\n",
+      "headings": [
+        {
+          "id": "theory-scenario-7-firewall-rule-blocks-a-service",
+          "label": "Scenario 7 — Firewall rule blocks a service",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p18/s1": {
+      "markdown": "## 18. Hands-on networking labs\n\nUse a disposable Linux VM or an isolated lab network. For AWS labs, use a test EC2 instance and maintain a recovery path.\n\n**Linux networking lab tracker**\n\nNine practical labs, with 45 tasks in total.\n\n### Lab 1 · Interface and IP discovery\n\n- Identify all network interfaces\n\n- Inspect IPv4 and IPv6 addresses\n\n- Find MAC addresses and MTU values\n\n- Identify the active interface\n\n- Explain loopback vs external interfaces\n",
+      "html": "<h3 id=\"theory-18-hands-on-networking-labs\">18. Hands-on networking labs</h3><p>Use a disposable Linux VM or an isolated lab network. For AWS labs, use a test EC2 instance and maintain a recovery path.</p>\n<p><strong>Linux networking lab tracker</strong></p>\n<p>Nine practical labs, with 45 tasks in total.</p>\n<h4 id=\"theory-lab-1-interface-and-ip-discovery\">Lab 1 · Interface and IP discovery</h4><ul>\n<li><p>Identify all network interfaces</p>\n</li>\n<li><p>Inspect IPv4 and IPv6 addresses</p>\n</li>\n<li><p>Find MAC addresses and MTU values</p>\n</li>\n<li><p>Identify the active interface</p>\n</li>\n<li><p>Explain loopback vs external interfaces</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-18-hands-on-networking-labs",
+          "label": "18. Hands-on networking labs",
+          "depth": 2
+        },
+        {
+          "id": "theory-lab-1-interface-and-ip-discovery",
+          "label": "Lab 1 · Interface and IP discovery",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p18/s2": {
+      "markdown": "### Lab 2 · IP and subnetting\n\n- Calculate /24 and /26 subnets\n\n- Identify network and broadcast addresses\n\n- Inspect the current default gateway\n\n- Add and remove a temporary lab IP\n\n- Verify interface state\n",
+      "html": "<h3 id=\"theory-lab-2-ip-and-subnetting\">Lab 2 · IP and subnetting</h3><ul>\n<li><p>Calculate /24 and /26 subnets</p>\n</li>\n<li><p>Identify network and broadcast addresses</p>\n</li>\n<li><p>Inspect the current default gateway</p>\n</li>\n<li><p>Add and remove a temporary lab IP</p>\n</li>\n<li><p>Verify interface state</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-lab-2-ip-and-subnetting",
+          "label": "Lab 2 · IP and subnetting",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p18/s3": {
+      "markdown": "### Lab 3 · Netplan or NetworkManager\n\n- Identify the active network manager\n\n- Inspect existing connection configuration\n\n- Create a test network configuration\n\n- Validate configuration before applying\n\n- Verify IP, gateway and DNS settings\n",
+      "html": "<h3 id=\"theory-lab-3-netplan-or-networkmanager\">Lab 3 · Netplan or NetworkManager</h3><ul>\n<li><p>Identify the active network manager</p>\n</li>\n<li><p>Inspect existing connection configuration</p>\n</li>\n<li><p>Create a test network configuration</p>\n</li>\n<li><p>Validate configuration before applying</p>\n</li>\n<li><p>Verify IP, gateway and DNS settings</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-lab-3-netplan-or-networkmanager",
+          "label": "Lab 3 · Netplan or NetworkManager",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p18/s4": {
+      "markdown": "### Lab 4 · DNS troubleshooting\n\n- Inspect /etc/resolv.conf\n\n- Query DNS with dig\n\n- Compare dig and getent results\n\n- Inspect systemd-resolved settings where applicable\n\n- Diagnose a simulated DNS failure\n",
+      "html": "<h3 id=\"theory-lab-4-dns-troubleshooting\">Lab 4 · DNS troubleshooting</h3><ul>\n<li><p>Inspect /etc/resolv.conf</p>\n</li>\n<li><p>Query DNS with dig</p>\n</li>\n<li><p>Compare dig and getent results</p>\n</li>\n<li><p>Inspect systemd-resolved settings where applicable</p>\n</li>\n<li><p>Diagnose a simulated DNS failure</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-lab-4-dns-troubleshooting",
+          "label": "Lab 4 · DNS troubleshooting",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p18/s5": {
+      "markdown": "### Lab 5 · Routing\n\n- Inspect the main routing table\n\n- Find a route using ip route get\n\n- Create a temporary route in an isolated lab\n\n- Inspect policy routing rules\n\n- Remove the temporary route\n",
+      "html": "<h3 id=\"theory-lab-5-routing\">Lab 5 · Routing</h3><ul>\n<li><p>Inspect the main routing table</p>\n</li>\n<li><p>Find a route using ip route get</p>\n</li>\n<li><p>Create a temporary route in an isolated lab</p>\n</li>\n<li><p>Inspect policy routing rules</p>\n</li>\n<li><p>Remove the temporary route</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-lab-5-routing",
+          "label": "Lab 5 · Routing",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p18/s6": {
+      "markdown": "### Lab 6 · Firewalls\n\n- Identify the active firewall backend\n\n- Inspect current firewall rules\n\n- Create a restricted test-port rule\n\n- Verify allowed and blocked traffic\n\n- Remove the test rule safely\n",
+      "html": "<h3 id=\"theory-lab-6-firewalls\">Lab 6 · Firewalls</h3><ul>\n<li><p>Identify the active firewall backend</p>\n</li>\n<li><p>Inspect current firewall rules</p>\n</li>\n<li><p>Create a restricted test-port rule</p>\n</li>\n<li><p>Verify allowed and blocked traffic</p>\n</li>\n<li><p>Remove the test rule safely</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-lab-6-firewalls",
+          "label": "Lab 6 · Firewalls",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p18/s7": {
+      "markdown": "### Lab 7 · Connectivity and packet capture\n\n- Test ICMP connectivity\n\n- Trace a network path\n\n- Test a TCP port using nc\n\n- Inspect listening sockets using ss\n\n- Capture a TCP handshake using tcpdump\n",
+      "html": "<h3 id=\"theory-lab-7-connectivity-and-packet-capture\">Lab 7 · Connectivity and packet capture</h3><ul>\n<li><p>Test ICMP connectivity</p>\n</li>\n<li><p>Trace a network path</p>\n</li>\n<li><p>Test a TCP port using nc</p>\n</li>\n<li><p>Inspect listening sockets using ss</p>\n</li>\n<li><p>Capture a TCP handshake using tcpdump</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-lab-7-connectivity-and-packet-capture",
+          "label": "Lab 7 · Connectivity and packet capture",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p18/s8": {
+      "markdown": "### Lab 8 · AWS EC2 networking\n\n- Inspect EC2 private and public IP information\n\n- Review subnet routing\n\n- Review security group rules\n\n- Verify SSH and HTTP reachability\n\n- Diagnose a simulated application connectivity issue\n",
+      "html": "<h3 id=\"theory-lab-8-aws-ec2-networking\">Lab 8 · AWS EC2 networking</h3><ul>\n<li><p>Inspect EC2 private and public IP information</p>\n</li>\n<li><p>Review subnet routing</p>\n</li>\n<li><p>Review security group rules</p>\n</li>\n<li><p>Verify SSH and HTTP reachability</p>\n</li>\n<li><p>Diagnose a simulated application connectivity issue</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-lab-8-aws-ec2-networking",
+          "label": "Lab 8 · AWS EC2 networking",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p18/s9": {
+      "markdown": "### Lab 9 · Incident response\n\n- Investigate a DNS failure\n\n- Diagnose a connection timeout\n\n- Investigate a connection refused error\n\n- Trace a blocked application port\n\n- Write a root cause analysis and prevention plan\n\n \n",
+      "html": "<h3 id=\"theory-lab-9-incident-response\">Lab 9 · Incident response</h3><ul>\n<li><p>Investigate a DNS failure</p>\n</li>\n<li><p>Diagnose a connection timeout</p>\n</li>\n<li><p>Investigate a connection refused error</p>\n</li>\n<li><p>Trace a blocked application port</p>\n</li>\n<li><p>Write a root cause analysis and prevention plan</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-lab-9-incident-response",
+          "label": "Lab 9 · Incident response",
+          "depth": 3
+        }
+      ]
+    },
+    "m07/p19/s1": {
+      "markdown": "## 19. Networking interview questions\n\nTry answering each question before checking the relevant section.\n\n- What is the difference between a MAC address and an IP address?\n\n- What is CIDR?\n\n- What is the difference between static IP and DHCP?\n\n- Why is ip preferred over ifconfig?\n\n- What is Netplan?\n\n- What is NetworkManager?\n\n- What is /etc/resolv.conf?\n\n- What is the default gateway?\n\n- How does Linux select a route?\n\n- What is the difference between TCP and UDP?\n\n- What is the difference between UFW and iptables?\n\n- What is the difference between security groups and NACLs?\n\n- Why can ping fail while HTTPS works?\n\n- What is the difference between connection refused and timeout?\n\n- How do you investigate a service listening on localhost only?\n\n- What does tcpdump do?\n",
+      "html": "<h3 id=\"theory-19-networking-interview-questions\">19. Networking interview questions</h3><p>Try answering each question before checking the relevant section.</p>\n<ul>\n<li><p>What is the difference between a MAC address and an IP address?</p>\n</li>\n<li><p>What is CIDR?</p>\n</li>\n<li><p>What is the difference between static IP and DHCP?</p>\n</li>\n<li><p>Why is ip preferred over ifconfig?</p>\n</li>\n<li><p>What is Netplan?</p>\n</li>\n<li><p>What is NetworkManager?</p>\n</li>\n<li><p>What is /etc/resolv.conf?</p>\n</li>\n<li><p>What is the default gateway?</p>\n</li>\n<li><p>How does Linux select a route?</p>\n</li>\n<li><p>What is the difference between TCP and UDP?</p>\n</li>\n<li><p>What is the difference between UFW and iptables?</p>\n</li>\n<li><p>What is the difference between security groups and NACLs?</p>\n</li>\n<li><p>Why can ping fail while HTTPS works?</p>\n</li>\n<li><p>What is the difference between connection refused and timeout?</p>\n</li>\n<li><p>How do you investigate a service listening on localhost only?</p>\n</li>\n<li><p>What does tcpdump do?</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-19-networking-interview-questions",
+          "label": "19. Networking interview questions",
+          "depth": 2
+        }
+      ]
+    },
+    "m07/p20/s1": {
+      "markdown": "## 20. Essential command reference\n\n| Category             | Commands                                           |\n| -------------------- | -------------------------------------------------- |\n| Interfaces           | `ip addr`, `ip link`, `ip -s link`                 |\n| IP configuration     | `ip addr add`, `ip addr del`                       |\n| Routing              | `ip route`, `ip route get`, `ip rule`              |\n| Neighbor discovery   | `ip neigh`                                         |\n| Ubuntu configuration | `netplan generate`, `netplan try`, `netplan apply` |\n| NetworkManager       | `nmcli`, `nmtui`                                   |\n| DNS                  | `dig`, `nslookup`, `host`, `getent`, `resolvectl`  |\n| TCP/UDP sockets      | `ss`, `nc`                                         |\n| Connectivity         | `ping`, `traceroute`, `tracepath`, `mtr`           |\n| HTTP/TLS             | `curl`, `openssl s_client`                         |\n| UFW                  | `ufw status`, `allow`, `deny`, `delete`            |\n| firewalld            | `firewall-cmd`                                     |\n| iptables             | `iptables -L`, `iptables -S`                       |\n| nftables             | `nft list ruleset`                                 |\n| Packet capture       | `tcpdump`                                          |\n| Service logs         | `journalctl`, `systemctl`                          |\n",
+      "html": "<h3 id=\"theory-20-essential-command-reference\">20. Essential command reference</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Category</th>\n<th>Commands</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Interfaces</td>\n<td><code>ip addr</code>, <code>ip link</code>, <code>ip -s link</code></td>\n</tr>\n<tr>\n<td>IP configuration</td>\n<td><code>ip addr add</code>, <code>ip addr del</code></td>\n</tr>\n<tr>\n<td>Routing</td>\n<td><code>ip route</code>, <code>ip route get</code>, <code>ip rule</code></td>\n</tr>\n<tr>\n<td>Neighbor discovery</td>\n<td><code>ip neigh</code></td>\n</tr>\n<tr>\n<td>Ubuntu configuration</td>\n<td><code>netplan generate</code>, <code>netplan try</code>, <code>netplan apply</code></td>\n</tr>\n<tr>\n<td>NetworkManager</td>\n<td><code>nmcli</code>, <code>nmtui</code></td>\n</tr>\n<tr>\n<td>DNS</td>\n<td><code>dig</code>, <code>nslookup</code>, <code>host</code>, <code>getent</code>, <code>resolvectl</code></td>\n</tr>\n<tr>\n<td>TCP/UDP sockets</td>\n<td><code>ss</code>, <code>nc</code></td>\n</tr>\n<tr>\n<td>Connectivity</td>\n<td><code>ping</code>, <code>traceroute</code>, <code>tracepath</code>, <code>mtr</code></td>\n</tr>\n<tr>\n<td>HTTP/TLS</td>\n<td><code>curl</code>, <code>openssl s_client</code></td>\n</tr>\n<tr>\n<td>UFW</td>\n<td><code>ufw status</code>, <code>allow</code>, <code>deny</code>, <code>delete</code></td>\n</tr>\n<tr>\n<td>firewalld</td>\n<td><code>firewall-cmd</code></td>\n</tr>\n<tr>\n<td>iptables</td>\n<td><code>iptables -L</code>, <code>iptables -S</code></td>\n</tr>\n<tr>\n<td>nftables</td>\n<td><code>nft list ruleset</code></td>\n</tr>\n<tr>\n<td>Packet capture</td>\n<td><code>tcpdump</code></td>\n</tr>\n<tr>\n<td>Service logs</td>\n<td><code>journalctl</code>, <code>systemctl</code></td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-20-essential-command-reference",
+          "label": "20. Essential command reference",
+          "depth": 2
+        }
+      ]
+    },
+    "m07/p21/s1": {
+      "markdown": "## 21. Final capstone — Production-style AWS networking\n\nDeploy a Linux web application on EC2 with a secure network design.\n\n| Capstone component | Responsibility |\n| --- | --- |\n| Internet users | HTTPS requests |\n| AWS VPC networking | Public routing, security groups and subnet controls |\n| EC2 Nginx reverse proxy | Listens on 443 and forwards to the local application |\n| Python / Django application | Listens on 127.0.0.1:8000 |\n| Logs | Nginx, application and systemd |\n| Monitoring | Latency, errors and reachability |\n\nThe project should demonstrate:\n\n- Correct VPC, subnet, and route-table configuration.\n- SSH restricted to trusted administration access.\n- HTTPS exposed to intended users.\n- Application port 8000 not directly exposed publicly.\n- DNS records resolving to the intended public endpoint.\n- Linux firewall rules consistent with AWS security groups.\n- Connectivity verification using `ip`, `ss`, `dig`, `curl`, and `tcpdump`.\n- A troubleshooting runbook for DNS failures, timeouts, and unavailable services.\n\n### Production readiness checklist\n\nBy the end of Module 7, you should be able to configure and inspect Linux network interfaces, understand subnetting and routing, manage Netplan or NetworkManager, troubleshoot DNS, configure host firewalls safely, inspect sockets and packets, and diagnose EC2 connectivity issues.\n\n**Key engineering principle:** Network troubleshooting becomes much faster when you identify the failing layer — DNS, routing, transport, firewall, or application — instead of treating every connectivity problem as a firewall issue.\n\n**Next module: Linux SSH & Remote Access Management** — OpenSSH client/server, SSH key authentication, `sshd_config`, SCP, SFTP, SSH tunneling, agent forwarding, bastion hosts, security hardening, and production SSH troubleshooting.\n",
+      "html": "<h3 id=\"theory-21-final-capstone-production-style-aws-networking\">21. Final capstone — Production-style AWS networking</h3><p>Deploy a Linux web application on EC2 with a secure network design.</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Capstone component</th>\n<th>Responsibility</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Internet users</td>\n<td>HTTPS requests</td>\n</tr>\n<tr>\n<td>AWS VPC networking</td>\n<td>Public routing, security groups and subnet controls</td>\n</tr>\n<tr>\n<td>EC2 Nginx reverse proxy</td>\n<td>Listens on 443 and forwards to the local application</td>\n</tr>\n<tr>\n<td>Python / Django application</td>\n<td>Listens on 127.0.0.1:8000</td>\n</tr>\n<tr>\n<td>Logs</td>\n<td>Nginx, application and systemd</td>\n</tr>\n<tr>\n<td>Monitoring</td>\n<td>Latency, errors and reachability</td>\n</tr>\n</tbody></table>\n</div>\n<p>The project should demonstrate:</p>\n<ul>\n<li>Correct VPC, subnet, and route-table configuration.</li>\n<li>SSH restricted to trusted administration access.</li>\n<li>HTTPS exposed to intended users.</li>\n<li>Application port 8000 not directly exposed publicly.</li>\n<li>DNS records resolving to the intended public endpoint.</li>\n<li>Linux firewall rules consistent with AWS security groups.</li>\n<li>Connectivity verification using <code>ip</code>, <code>ss</code>, <code>dig</code>, <code>curl</code>, and <code>tcpdump</code>.</li>\n<li>A troubleshooting runbook for DNS failures, timeouts, and unavailable services.</li>\n</ul>\n<h4 id=\"theory-production-readiness-checklist\">Production readiness checklist</h4><p>By the end of Module 7, you should be able to configure and inspect Linux network interfaces, understand subnetting and routing, manage Netplan or NetworkManager, troubleshoot DNS, configure host firewalls safely, inspect sockets and packets, and diagnose EC2 connectivity issues.</p>\n<p><strong>Key engineering principle:</strong> Network troubleshooting becomes much faster when you identify the failing layer — DNS, routing, transport, firewall, or application — instead of treating every connectivity problem as a firewall issue.</p>\n<p><strong>Next module: Linux SSH &amp; Remote Access Management</strong> — OpenSSH client/server, SSH key authentication, <code>sshd_config</code>, SCP, SFTP, SSH tunneling, agent forwarding, bastion hosts, security hardening, and production SSH troubleshooting.</p>\n",
+      "headings": [
+        {
+          "id": "theory-21-final-capstone-production-style-aws-networking",
+          "label": "21. Final capstone — Production-style AWS networking",
+          "depth": 2
+        },
+        {
+          "id": "theory-production-readiness-checklist",
+          "label": "Production readiness checklist",
+          "depth": 3
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "l_7_guide",
+      "routes": [
+        "m07/overview/s1",
+        "m07/p1/s1",
+        "m07/p1/s2",
+        "m07/p1/s3",
+        "m07/p1/s4",
+        "m07/p1/s5",
+        "m07/p1/s6",
+        "m07/p2/s1",
+        "m07/p2/s2",
+        "m07/p2/s3",
+        "m07/p3/s1",
+        "m07/p3/s2",
+        "m07/p4/s1",
+        "m07/p4/s2",
+        "m07/p4/s3",
+        "m07/p5/s1",
+        "m07/p5/s2",
+        "m07/p5/s3",
+        "m07/p5/s4",
+        "m07/p5/s5",
+        "m07/p6/s1",
+        "m07/p6/s2",
+        "m07/p6/s3",
+        "m07/p6/s4",
+        "m07/p6/s5",
+        "m07/p6/s6",
+        "m07/p7/s1",
+        "m07/p7/s2",
+        "m07/p7/s3",
+        "m07/p7/s4",
+        "m07/p7/s5",
+        "m07/p7/s6",
+        "m07/p7/s7",
+        "m07/p7/s8",
+        "m07/p8/s1",
+        "m07/p8/s2",
+        "m07/p8/s3",
+        "m07/p8/s4",
+        "m07/p8/s5",
+        "m07/p8/s6",
+        "m07/p9/s1",
+        "m07/p9/s2",
+        "m07/p9/s3",
+        "m07/p9/s4",
+        "m07/p10/s1",
+        "m07/p10/s2",
+        "m07/p10/s3",
+        "m07/p11/s1",
+        "m07/p11/s2",
+        "m07/p11/s3",
+        "m07/p11/s4",
+        "m07/p11/s5",
+        "m07/p11/s6",
+        "m07/p12/s1",
+        "m07/p12/s2",
+        "m07/p12/s3",
+        "m07/p12/s4",
+        "m07/p12/s5",
+        "m07/p13/s1",
+        "m07/p13/s2",
+        "m07/p13/s3",
+        "m07/p13/s4",
+        "m07/p13/s5",
+        "m07/p14/s1",
+        "m07/p14/s2",
+        "m07/p14/s3",
+        "m07/p14/s4",
+        "m07/p14/s5",
+        "m07/p14/s6",
+        "m07/p14/s7",
+        "m07/p14/s8",
+        "m07/p15/s1",
+        "m07/p15/s2",
+        "m07/p15/s3",
+        "m07/p15/s4",
+        "m07/p15/s5",
+        "m07/p15/s6",
+        "m07/p16/s1",
+        "m07/p16/s2",
+        "m07/p16/s3",
+        "m07/p16/s4",
+        "m07/p16/s5",
+        "m07/p17/s1",
+        "m07/p17/s2",
+        "m07/p17/s3",
+        "m07/p17/s4",
+        "m07/p17/s5",
+        "m07/p17/s6",
+        "m07/p17/s7",
+        "m07/p18/s1",
+        "m07/p18/s2",
+        "m07/p18/s3",
+        "m07/p18/s4",
+        "m07/p18/s5",
+        "m07/p18/s6",
+        "m07/p18/s7",
+        "m07/p18/s8",
+        "m07/p18/s9",
+        "m07/p19/s1",
+        "m07/p20/s1",
+        "m07/p21/s1"
+      ],
+      "characters": 43367
+    }
+  ]
+}

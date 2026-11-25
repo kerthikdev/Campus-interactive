@@ -1,0 +1,653 @@
+{
+  "pages": {
+    "m03/overview/s1": {
+      "markdown": "# Linux Administration Masterclass — Module 3: File Permission Management\n\nBeginner → Intermediate → Advanced → Production DevOps\n\nLinux File Permission Management controls **who can read, modify, execute, or access files and directories**. It is one of the most important security foundations for DevOps, Cloud Engineering, Linux Administration, and SRE.\n\nIn real production environments, incorrect permissions can cause application failures, SSH authentication errors, CI/CD deployment failures, data leaks, and privilege escalation vulnerabilities.\n\nThis module covers the five topics you requested — `chmod`, `chown`, `chgrp`, `umask`, and ACLs — along with special permissions, internal Linux access checks, troubleshooting, production use cases, labs, and interview preparation.\n\n## Complete syllabus\n\n1. Linux permission fundamentals\n2. Read, write, and execute permissions\n3. File permissions vs directory permissions\n4. Numeric and symbolic permission notation\n5. chmod — changing permissions\n6. chown — changing ownership\n7. chgrp — changing group ownership\n8. umask — default permission restrictions\n9. ACLs — advanced access control\n10. Special permissions: SUID, SGID, sticky bit\n11. How Linux evaluates permissions internally\n12. Security best practices for production\n13. DevOps and cloud use cases\n14. Troubleshooting permission errors\n15. Hands-on labs and interview questions\n",
+      "html": "<h3 id=\"theory-linux-administration-masterclass-module-3-file-permission-management\">Linux Administration Masterclass — Module 3: File Permission Management</h3><p>Beginner → Intermediate → Advanced → Production DevOps</p>\n<p>Linux File Permission Management controls <strong>who can read, modify, execute, or access files and directories</strong>. It is one of the most important security foundations for DevOps, Cloud Engineering, Linux Administration, and SRE.</p>\n<p>In real production environments, incorrect permissions can cause application failures, SSH authentication errors, CI/CD deployment failures, data leaks, and privilege escalation vulnerabilities.</p>\n<p>This module covers the five topics you requested — <code>chmod</code>, <code>chown</code>, <code>chgrp</code>, <code>umask</code>, and ACLs — along with special permissions, internal Linux access checks, troubleshooting, production use cases, labs, and interview preparation.</p>\n<h4 id=\"theory-complete-syllabus\">Complete syllabus</h4><ol>\n<li>Linux permission fundamentals</li>\n<li>Read, write, and execute permissions</li>\n<li>File permissions vs directory permissions</li>\n<li>Numeric and symbolic permission notation</li>\n<li>chmod — changing permissions</li>\n<li>chown — changing ownership</li>\n<li>chgrp — changing group ownership</li>\n<li>umask — default permission restrictions</li>\n<li>ACLs — advanced access control</li>\n<li>Special permissions: SUID, SGID, sticky bit</li>\n<li>How Linux evaluates permissions internally</li>\n<li>Security best practices for production</li>\n<li>DevOps and cloud use cases</li>\n<li>Troubleshooting permission errors</li>\n<li>Hands-on labs and interview questions</li>\n</ol>\n",
+      "headings": [
+        {
+          "id": "theory-linux-administration-masterclass-module-3-file-permission-management",
+          "label": "Linux Administration Masterclass — Module 3: File Permission Management",
+          "depth": 1
+        },
+        {
+          "id": "theory-complete-syllabus",
+          "label": "Complete syllabus",
+          "depth": 2
+        }
+      ]
+    },
+    "m03/p1/s1": {
+      "markdown": "## 1. Linux file permission fundamentals\n\nLinux is a multi-user operating system. Multiple users, applications, and services may operate on the same machine.\n\nThe operating system must prevent unauthorized access to files and directories.\n\nTraditional Linux discretionary access control uses three permission classes:\n\n- **User (u):** The owner of the file.\n- **Group (g):** The group associated with the file.\n- **Others (o):** Everyone who does not match the owner or applicable group class.\n\n### 1.1 Understanding `ls -l`\n\nRun:\n\n```bash\nls -l\n```\n\nExample:\n\n```text\n-rwxr-xr-- 1 alice developers 2048 Nov 13 10:30 deploy.sh\n```\n\n| File type | Owner | Group | Others |\n| --- | --- | --- | --- |\n| `-` (regular file) | `rwx` | `r-x` | `r--` |\n\n`-rwxr-xr--` means a regular file whose owner can read, write, and execute; group members can read and execute; others can only read.\n\nThe remaining output fields represent the link count, owner, group, file size, modification time, and filename.\n",
+      "html": "<h3 id=\"theory-1-linux-file-permission-fundamentals\">1. Linux file permission fundamentals</h3><p>Linux is a multi-user operating system. Multiple users, applications, and services may operate on the same machine.</p>\n<p>The operating system must prevent unauthorized access to files and directories.</p>\n<p>Traditional Linux discretionary access control uses three permission classes:</p>\n<ul>\n<li><strong>User (u):</strong> The owner of the file.</li>\n<li><strong>Group (g):</strong> The group associated with the file.</li>\n<li><strong>Others (o):</strong> Everyone who does not match the owner or applicable group class.</li>\n</ul>\n<h4 id=\"theory-1-1-understanding-ls-l\">1.1 Understanding <code>ls -l</code></h4><p>Run:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ls -l\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>-rwxr-xr-- 1 alice developers 2048 Nov 13 10:30 deploy.sh\n</code></pre></figure>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>File type</th>\n<th>Owner</th>\n<th>Group</th>\n<th>Others</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>-</code> (regular file)</td>\n<td><code>rwx</code></td>\n<td><code>r-x</code></td>\n<td><code>r--</code></td>\n</tr>\n</tbody></table>\n</div>\n<p><code>-rwxr-xr--</code> means a regular file whose owner can read, write, and execute; group members can read and execute; others can only read.</p>\n<p>The remaining output fields represent the link count, owner, group, file size, modification time, and filename.</p>\n",
+      "headings": [
+        {
+          "id": "theory-1-linux-file-permission-fundamentals",
+          "label": "1. Linux file permission fundamentals",
+          "depth": 2
+        },
+        {
+          "id": "theory-1-1-understanding-ls-l",
+          "label": "1.1 Understanding ls -l",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p1/s2": {
+      "markdown": "### 1.2 Permission values\n\n| Permission    | Symbol | Numeric value |\n| ------------- | ------ | ------------- |\n| Read          | `r`    | 4             |\n| Write         | `w`    | 2             |\n| Execute       | `x`    | 1             |\n| No permission | `-`    | 0             |\n\nPermissions are added together.\n\n| Numeric | Symbolic | Meaning                |\n| ------- | -------- | ---------------------- |\n| 0       | `---`    | No permissions         |\n| 1       | `--x`    | Execute only           |\n| 2       | `-w-`    | Write only             |\n| 3       | `-wx`    | Write + execute        |\n| 4       | `r--`    | Read only              |\n| 5       | `r-x`    | Read + execute         |\n| 6       | `rw-`    | Read + write           |\n| 7       | `rwx`    | Read + write + execute |\n",
+      "html": "<h3 id=\"theory-1-2-permission-values\">1.2 Permission values</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Permission</th>\n<th>Symbol</th>\n<th>Numeric value</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Read</td>\n<td><code>r</code></td>\n<td>4</td>\n</tr>\n<tr>\n<td>Write</td>\n<td><code>w</code></td>\n<td>2</td>\n</tr>\n<tr>\n<td>Execute</td>\n<td><code>x</code></td>\n<td>1</td>\n</tr>\n<tr>\n<td>No permission</td>\n<td><code>-</code></td>\n<td>0</td>\n</tr>\n</tbody></table>\n</div>\n<p>Permissions are added together.</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Numeric</th>\n<th>Symbolic</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>0</td>\n<td><code>---</code></td>\n<td>No permissions</td>\n</tr>\n<tr>\n<td>1</td>\n<td><code>--x</code></td>\n<td>Execute only</td>\n</tr>\n<tr>\n<td>2</td>\n<td><code>-w-</code></td>\n<td>Write only</td>\n</tr>\n<tr>\n<td>3</td>\n<td><code>-wx</code></td>\n<td>Write + execute</td>\n</tr>\n<tr>\n<td>4</td>\n<td><code>r--</code></td>\n<td>Read only</td>\n</tr>\n<tr>\n<td>5</td>\n<td><code>r-x</code></td>\n<td>Read + execute</td>\n</tr>\n<tr>\n<td>6</td>\n<td><code>rw-</code></td>\n<td>Read + write</td>\n</tr>\n<tr>\n<td>7</td>\n<td><code>rwx</code></td>\n<td>Read + write + execute</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-1-2-permission-values",
+          "label": "1.2 Permission values",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p1/s3": {
+      "markdown": "### Permission example: 750\n\n| Class | Read | Write | Execute | Value |\n| --- | --- | --- | --- | --- |\n| Owner | Yes | Yes | Yes | 7 |\n| Group | Yes | No | Yes | 5 |\n| Others | No | No | No | 0 |\n\n```text\n750 = rwxr-x---\nchmod 750 file.txt\n```\n\nThis example shows the ordinary permission bits, without SUID, SGID, sticky bits, or ACL effects.\n",
+      "html": "<h3 id=\"theory-permission-example-750\">Permission example: 750</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Class</th>\n<th>Read</th>\n<th>Write</th>\n<th>Execute</th>\n<th>Value</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Owner</td>\n<td>Yes</td>\n<td>Yes</td>\n<td>Yes</td>\n<td>7</td>\n</tr>\n<tr>\n<td>Group</td>\n<td>Yes</td>\n<td>No</td>\n<td>Yes</td>\n<td>5</td>\n</tr>\n<tr>\n<td>Others</td>\n<td>No</td>\n<td>No</td>\n<td>No</td>\n<td>0</td>\n</tr>\n</tbody></table>\n</div>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>750 = rwxr-x---\nchmod 750 file.txt\n</code></pre></figure>\n<p>This example shows the ordinary permission bits, without SUID, SGID, sticky bits, or ACL effects.</p>\n",
+      "headings": [
+        {
+          "id": "theory-permission-example-750",
+          "label": "Permission example: 750",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p2/s1": {
+      "markdown": "## 2. File permissions vs directory permissions\n\nThis distinction is extremely important in Linux.\n\nThe same permission bits have different meanings depending on whether the object is a file or directory.\n\n| Permission | Regular file                                 | Directory                                                                    |\n| ---------- | -------------------------------------------- | ---------------------------------------------------------------------------- |\n| `r`        | Read file contents                           | List directory entry names                                                   |\n| `w`        | Modify file contents                         | Create, remove, or rename directory entries when combined with search access |\n| `x`        | Execute as a program/script where applicable | Traverse/search the directory                                                |\n\n### Example: directory access\n\nSuppose:\n\n```text\ndrwxr-x--- root developers /srv/projects\n```\n\nInterpretation:\n\n- Root can list, traverse, and modify the directory.\n- Members of `developers` can list and traverse it.\n- Others have no directory access.\n\n**Important:** Deleting a file generally depends on permissions on its parent directory, not the file's write bit.\n\nFor example, a user may be able to delete a read-only file from a writable directory.\n\nExceptions include sticky-directory restrictions, immutable attributes, filesystem policies, and other access controls.\n",
+      "html": "<h3 id=\"theory-2-file-permissions-vs-directory-permissions\">2. File permissions vs directory permissions</h3><p>This distinction is extremely important in Linux.</p>\n<p>The same permission bits have different meanings depending on whether the object is a file or directory.</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Permission</th>\n<th>Regular file</th>\n<th>Directory</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>r</code></td>\n<td>Read file contents</td>\n<td>List directory entry names</td>\n</tr>\n<tr>\n<td><code>w</code></td>\n<td>Modify file contents</td>\n<td>Create, remove, or rename directory entries when combined with search access</td>\n</tr>\n<tr>\n<td><code>x</code></td>\n<td>Execute as a program/script where applicable</td>\n<td>Traverse/search the directory</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-example-directory-access\">Example: directory access</h4><p>Suppose:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>drwxr-x--- root developers /srv/projects\n</code></pre></figure>\n<p>Interpretation:</p>\n<ul>\n<li>Root can list, traverse, and modify the directory.</li>\n<li>Members of <code>developers</code> can list and traverse it.</li>\n<li>Others have no directory access.</li>\n</ul>\n<p><strong>Important:</strong> Deleting a file generally depends on permissions on its parent directory, not the file&#39;s write bit.</p>\n<p>For example, a user may be able to delete a read-only file from a writable directory.</p>\n<p>Exceptions include sticky-directory restrictions, immutable attributes, filesystem policies, and other access controls.</p>\n",
+      "headings": [
+        {
+          "id": "theory-2-file-permissions-vs-directory-permissions",
+          "label": "2. File permissions vs directory permissions",
+          "depth": 2
+        },
+        {
+          "id": "theory-example-directory-access",
+          "label": "Example: directory access",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p2/s2": {
+      "markdown": "### Why directory execute permission matters\n\nConsider:\n\n```text\n/home/alice/projects/app.py\n```\n\nTo access `app.py`, a process normally needs search (`x`) permission on each parent directory in the path.\n\nDiagnose with:\n\n```bash\nnamei -l /home/alice/projects/app.py\n```\n\nThis is often more useful than checking only the final file.\n",
+      "html": "<h3 id=\"theory-why-directory-execute-permission-matters\">Why directory execute permission matters</h3><p>Consider:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/home/alice/projects/app.py\n</code></pre></figure>\n<p>To access <code>app.py</code>, a process normally needs search (<code>x</code>) permission on each parent directory in the path.</p>\n<p>Diagnose with:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>namei -l /home/alice/projects/app.py\n</code></pre></figure>\n<p>This is often more useful than checking only the final file.</p>\n",
+      "headings": [
+        {
+          "id": "theory-why-directory-execute-permission-matters",
+          "label": "Why directory execute permission matters",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p3/s1": {
+      "markdown": "## 3. `chmod` — change file permissions\n\n`chmod` stands for *change mode*.\n\nIt modifies permission bits on files and directories.\n\n### 3.1 Numeric mode\n\nSyntax:\n\n```text\nchmod MODE FILE\n```\n\nExamples:\n\n```bash\nchmod 644 config.yaml\nchmod 600 private.key\nchmod 755 deploy.sh\nchmod 700 private-directory\n```\n\nCommon permission patterns:\n\n| Mode  | Typical use                                  |\n| ----- | -------------------------------------------- |\n| `600` | Private configuration or key file            |\n| `640` | File readable by owner and group             |\n| `644` | Non-sensitive, readable configuration        |\n| `700` | Private directory                            |\n| `750` | Restricted team directory                    |\n| `755` | Publicly traversable directory or executable |\n| `770` | Group-shared private directory               |\n\nThese are examples, not universal requirements.\n",
+      "html": "<h3 id=\"theory-3-chmod-change-file-permissions\">3. <code>chmod</code> — change file permissions</h3><p><code>chmod</code> stands for <em>change mode</em>.</p>\n<p>It modifies permission bits on files and directories.</p>\n<h4 id=\"theory-3-1-numeric-mode\">3.1 Numeric mode</h4><p>Syntax:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>chmod MODE FILE\n</code></pre></figure>\n<p>Examples:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>chmod 644 config.yaml\nchmod 600 private.key\nchmod 755 deploy.sh\nchmod 700 private-directory\n</code></pre></figure>\n<p>Common permission patterns:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Mode</th>\n<th>Typical use</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>600</code></td>\n<td>Private configuration or key file</td>\n</tr>\n<tr>\n<td><code>640</code></td>\n<td>File readable by owner and group</td>\n</tr>\n<tr>\n<td><code>644</code></td>\n<td>Non-sensitive, readable configuration</td>\n</tr>\n<tr>\n<td><code>700</code></td>\n<td>Private directory</td>\n</tr>\n<tr>\n<td><code>750</code></td>\n<td>Restricted team directory</td>\n</tr>\n<tr>\n<td><code>755</code></td>\n<td>Publicly traversable directory or executable</td>\n</tr>\n<tr>\n<td><code>770</code></td>\n<td>Group-shared private directory</td>\n</tr>\n</tbody></table>\n</div>\n<p>These are examples, not universal requirements.</p>\n",
+      "headings": [
+        {
+          "id": "theory-3-chmod-change-file-permissions",
+          "label": "3. chmod — change file permissions",
+          "depth": 2
+        },
+        {
+          "id": "theory-3-1-numeric-mode",
+          "label": "3.1 Numeric mode",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p3/s2": {
+      "markdown": "### 3.2 Symbolic mode\n\nSymbolic mode uses:\n\n- `u` — user/owner\n- `g` — group\n- `o` — others\n- `a` — all classes\n- `+` — add permissions\n- `-` — remove permissions\n- `=` — set permissions exactly\n\nExamples:\n\n```bash\nchmod u+x deploy.sh\nchmod g+w shared.txt\nchmod o-r secret.txt\nchmod a+r public.txt\nchmod u=rw,g=r,o= config.txt\n```\n\nExample:\n\n```bash\nchmod 644 app.py\nchmod u+x app.py\n```\n\nResult:\n\n```text\n-rwxr--r--\n```\n",
+      "html": "<h3 id=\"theory-3-2-symbolic-mode\">3.2 Symbolic mode</h3><p>Symbolic mode uses:</p>\n<ul>\n<li><code>u</code> — user/owner</li>\n<li><code>g</code> — group</li>\n<li><code>o</code> — others</li>\n<li><code>a</code> — all classes</li>\n<li><code>+</code> — add permissions</li>\n<li><code>-</code> — remove permissions</li>\n<li><code>=</code> — set permissions exactly</li>\n</ul>\n<p>Examples:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>chmod u+x deploy.sh\nchmod g+w shared.txt\nchmod o-r secret.txt\nchmod a+r public.txt\nchmod u=rw,g=r,o= config.txt\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>chmod 644 app.py\nchmod u+x app.py\n</code></pre></figure>\n<p>Result:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>-rwxr--r--\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-3-2-symbolic-mode",
+          "label": "3.2 Symbolic mode",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p3/s3": {
+      "markdown": "### 3.3 Recursive chmod\n\n```bash\nchmod -R 750 /srv/myapp\n```\n\nThis changes permissions recursively on files and directories.\n\nHowever, applying the same mode to everything is usually inappropriate.\n\nA file normally does not need execute permission simply because its parent directory needs it.\n\nBetter pattern:\n\n```bash\nfind /srv/myapp -type d -exec chmod 750 {} +\nfind /srv/myapp -type f -exec chmod 640 {} +\n```\n\nThen grant execute permission only to specific scripts or binaries that require it.\n\nBe careful with symlinks, mount points, concurrent changes, and untrusted directory trees when applying recursive operations.\n",
+      "html": "<h3 id=\"theory-3-3-recursive-chmod\">3.3 Recursive chmod</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>chmod -R 750 /srv/myapp\n</code></pre></figure>\n<p>This changes permissions recursively on files and directories.</p>\n<p>However, applying the same mode to everything is usually inappropriate.</p>\n<p>A file normally does not need execute permission simply because its parent directory needs it.</p>\n<p>Better pattern:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>find /srv/myapp -type d -exec chmod 750 {} +\nfind /srv/myapp -type f -exec chmod 640 {} +\n</code></pre></figure>\n<p>Then grant execute permission only to specific scripts or binaries that require it.</p>\n<p>Be careful with symlinks, mount points, concurrent changes, and untrusted directory trees when applying recursive operations.</p>\n",
+      "headings": [
+        {
+          "id": "theory-3-3-recursive-chmod",
+          "label": "3.3 Recursive chmod",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p3/s4": {
+      "markdown": "### 3.4 `chmod` and scripts\n\nFor a shell script:\n\n```bash\ncat > hello.sh <<'EOF'\n#!/usr/bin/env bash\necho \"Hello DevOps\"\nEOF\n\nchmod 750 hello.sh\n./hello.sh\n```\n\nA script without execute permission may still be readable by an interpreter:\n\n```bash\nbash hello.sh\n```\n\nTherefore, removing the execute bit does not prevent someone who can read a script from supplying it to an interpreter.\n",
+      "html": "<h3 id=\"theory-3-4-chmod-and-scripts\">3.4 <code>chmod</code> and scripts</h3><p>For a shell script:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat &gt; hello.sh &lt;&lt;&#39;EOF&#39;\n#!/usr/bin/env bash\necho &quot;Hello DevOps&quot;\nEOF\n\nchmod 750 hello.sh\n./hello.sh\n</code></pre></figure>\n<p>A script without execute permission may still be readable by an interpreter:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>bash hello.sh\n</code></pre></figure>\n<p>Therefore, removing the execute bit does not prevent someone who can read a script from supplying it to an interpreter.</p>\n",
+      "headings": [
+        {
+          "id": "theory-3-4-chmod-and-scripts",
+          "label": "3.4 chmod and scripts",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p4/s1": {
+      "markdown": "## 4. `chown` — change file ownership\n\n`chown` stands for *change owner*.\n\n### 4.1 Basic syntax\n\n```text\nsudo chown USER FILE\n```\n\nExample:\n\n```bash\nsudo chown alice report.txt\n```\n\nChange owner and group together:\n\n```bash\nsudo chown alice:developers report.txt\n```\n\nChange only the group using `chown`:\n\n```bash\nsudo chown :developers report.txt\n```\n",
+      "html": "<h3 id=\"theory-4-chown-change-file-ownership\">4. <code>chown</code> — change file ownership</h3><p><code>chown</code> stands for <em>change owner</em>.</p>\n<h4 id=\"theory-4-1-basic-syntax\">4.1 Basic syntax</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo chown USER FILE\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo chown alice report.txt\n</code></pre></figure>\n<p>Change owner and group together:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo chown alice:developers report.txt\n</code></pre></figure>\n<p>Change only the group using <code>chown</code>:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo chown :developers report.txt\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-4-chown-change-file-ownership",
+          "label": "4. chown — change file ownership",
+          "depth": 2
+        },
+        {
+          "id": "theory-4-1-basic-syntax",
+          "label": "4.1 Basic syntax",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p4/s2": {
+      "markdown": "### 4.2 Recursive ownership\n\n```bash\nsudo chown -R deploy:deploy /srv/myapp\n```\n\nThis is useful for controlled directories, but dangerous when used indiscriminately.\n\nDo not recursively change ownership of `/etc`, `/usr`, `/var`, or an entire application tree without understanding which files must remain owned by root or a separate service account.\n",
+      "html": "<h3 id=\"theory-4-2-recursive-ownership\">4.2 Recursive ownership</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo chown -R deploy:deploy /srv/myapp\n</code></pre></figure>\n<p>This is useful for controlled directories, but dangerous when used indiscriminately.</p>\n<p>Do not recursively change ownership of <code>/etc</code>, <code>/usr</code>, <code>/var</code>, or an entire application tree without understanding which files must remain owned by root or a separate service account.</p>\n",
+      "headings": [
+        {
+          "id": "theory-4-2-recursive-ownership",
+          "label": "4.2 Recursive ownership",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p4/s3": {
+      "markdown": "### 4.3 Real-world deployment example\n\nA common production model separates the deployment identity from the runtime identity.\n\n```text\n/srv/myapp/releases     deploy-controlled release artifacts\n/etc/myapp              root-controlled configuration\n/var/lib/myapp          appsvc-controlled persistent data\n```\n\nExample:\n\n```bash\nsudo install -d -o deploy -g deploy -m 750 /srv/myapp/releases\nsudo install -d -o root -g appsvc -m 750 /etc/myapp\nsudo install -d -o appsvc -g appsvc -m 750 /var/lib/myapp\n```\n\nThis assumes the accounts and groups exist.\n\nThe application runtime identity should generally not be able to modify its own executable code or privileged configuration.\n",
+      "html": "<h3 id=\"theory-4-3-real-world-deployment-example\">4.3 Real-world deployment example</h3><p>A common production model separates the deployment identity from the runtime identity.</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/srv/myapp/releases     deploy-controlled release artifacts\n/etc/myapp              root-controlled configuration\n/var/lib/myapp          appsvc-controlled persistent data\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo install -d -o deploy -g deploy -m 750 /srv/myapp/releases\nsudo install -d -o root -g appsvc -m 750 /etc/myapp\nsudo install -d -o appsvc -g appsvc -m 750 /var/lib/myapp\n</code></pre></figure>\n<p>This assumes the accounts and groups exist.</p>\n<p>The application runtime identity should generally not be able to modify its own executable code or privileged configuration.</p>\n",
+      "headings": [
+        {
+          "id": "theory-4-3-real-world-deployment-example",
+          "label": "4.3 Real-world deployment example",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p5/s1": {
+      "markdown": "## 5. `chgrp` — change group ownership\n\n`chgrp` changes the group associated with a file or directory.\n\nSyntax:\n\n```text\nsudo chgrp GROUP FILE\n```\n\nExample:\n\n```bash\nsudo chgrp developers project.txt\n```\n\nRecursive example:\n\n```bash\nsudo chgrp -R developers /srv/team-project\n```\n\nVerify:\n\n```bash\nls -l project.txt\nstat project.txt\n```\n\n### `chown` vs `chgrp`\n\n| Command                       | Changes         |\n| ----------------------------- | --------------- |\n| `chown alice file`            | Owner           |\n| `chown alice:developers file` | Owner and group |\n| `chown :developers file`      | Group           |\n| `chgrp developers file`       | Group           |\n\nNon-root users may be permitted to change a file's group to one of their own groups, subject to filesystem and system restrictions.\n\nChanging the owner generally requires elevated privileges.\n",
+      "html": "<h3 id=\"theory-5-chgrp-change-group-ownership\">5. <code>chgrp</code> — change group ownership</h3><p><code>chgrp</code> changes the group associated with a file or directory.</p>\n<p>Syntax:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo chgrp GROUP FILE\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo chgrp developers project.txt\n</code></pre></figure>\n<p>Recursive example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo chgrp -R developers /srv/team-project\n</code></pre></figure>\n<p>Verify:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ls -l project.txt\nstat project.txt\n</code></pre></figure>\n<h4 id=\"theory-chown-vs-chgrp\"><code>chown</code> vs <code>chgrp</code></h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Command</th>\n<th>Changes</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>chown alice file</code></td>\n<td>Owner</td>\n</tr>\n<tr>\n<td><code>chown alice:developers file</code></td>\n<td>Owner and group</td>\n</tr>\n<tr>\n<td><code>chown :developers file</code></td>\n<td>Group</td>\n</tr>\n<tr>\n<td><code>chgrp developers file</code></td>\n<td>Group</td>\n</tr>\n</tbody></table>\n</div>\n<p>Non-root users may be permitted to change a file&#39;s group to one of their own groups, subject to filesystem and system restrictions.</p>\n<p>Changing the owner generally requires elevated privileges.</p>\n",
+      "headings": [
+        {
+          "id": "theory-5-chgrp-change-group-ownership",
+          "label": "5. chgrp — change group ownership",
+          "depth": 2
+        },
+        {
+          "id": "theory-chown-vs-chgrp",
+          "label": "chown vs chgrp",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p6/s1": {
+      "markdown": "## 6. `umask` — default permission restrictions\n\n`umask` controls which permission bits are removed when a process creates new filesystem objects.\n\nIt does not grant permissions. It restricts the mode requested during creation.\n\n### 6.1 Inspect umask\n\n```bash\numask\n```\n\nExample:\n\n```text\n0022\n```\n\nShow symbolic representation:\n\n```bash\numask -S\n```\n",
+      "html": "<h3 id=\"theory-6-umask-default-permission-restrictions\">6. <code>umask</code> — default permission restrictions</h3><p><code>umask</code> controls which permission bits are removed when a process creates new filesystem objects.</p>\n<p>It does not grant permissions. It restricts the mode requested during creation.</p>\n<h4 id=\"theory-6-1-inspect-umask\">6.1 Inspect umask</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>umask\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>0022\n</code></pre></figure>\n<p>Show symbolic representation:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>umask -S\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-6-umask-default-permission-restrictions",
+          "label": "6. umask — default permission restrictions",
+          "depth": 2
+        },
+        {
+          "id": "theory-6-1-inspect-umask",
+          "label": "6.1 Inspect umask",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p6/s2": {
+      "markdown": "### 6.2 How umask works\n\nFor ordinary file creation, programs commonly request mode `0666`.\n\nFor directories, programs commonly request mode `0777`.\n\nThe kernel applies:\n\n```text\nFinal mode = requested mode & ~umask\n```\n\nThis is a bitwise operation, not ordinary arithmetic subtraction.\n\nTypical results:\n\n| Umask | New file | New directory |\n| ----- | -------- | ------------- |\n| `000` | `666`    | `777`         |\n| `002` | `664`    | `775`         |\n| `022` | `644`    | `755`         |\n| `027` | `640`    | `750`         |\n| `077` | `600`    | `700`         |\n\nThese results assume standard requested modes, no default ACL changing the outcome, and no additional application-specific restrictions.\n",
+      "html": "<h3 id=\"theory-6-2-how-umask-works\">6.2 How umask works</h3><p>For ordinary file creation, programs commonly request mode <code>0666</code>.</p>\n<p>For directories, programs commonly request mode <code>0777</code>.</p>\n<p>The kernel applies:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Final mode = requested mode &amp; ~umask\n</code></pre></figure>\n<p>This is a bitwise operation, not ordinary arithmetic subtraction.</p>\n<p>Typical results:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Umask</th>\n<th>New file</th>\n<th>New directory</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>000</code></td>\n<td><code>666</code></td>\n<td><code>777</code></td>\n</tr>\n<tr>\n<td><code>002</code></td>\n<td><code>664</code></td>\n<td><code>775</code></td>\n</tr>\n<tr>\n<td><code>022</code></td>\n<td><code>644</code></td>\n<td><code>755</code></td>\n</tr>\n<tr>\n<td><code>027</code></td>\n<td><code>640</code></td>\n<td><code>750</code></td>\n</tr>\n<tr>\n<td><code>077</code></td>\n<td><code>600</code></td>\n<td><code>700</code></td>\n</tr>\n</tbody></table>\n</div>\n<p>These results assume standard requested modes, no default ACL changing the outcome, and no additional application-specific restrictions.</p>\n",
+      "headings": [
+        {
+          "id": "theory-6-2-how-umask-works",
+          "label": "6.2 How umask works",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p6/s3": {
+      "markdown": "### 6.3 Hands-on umask test\n\n```bash\nmkdir -p ~/permission-lab\ncd ~/permission-lab\n\numask 077\ntouch private.txt\nmkdir private-dir\n\nstat -c '%a %n' private.txt private-dir\n```\n\nExpected:\n\n```text\n600 private.txt\n700 private-dir\n```\n",
+      "html": "<h3 id=\"theory-6-3-hands-on-umask-test\">6.3 Hands-on umask test</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>mkdir -p ~/permission-lab\ncd ~/permission-lab\n\numask 077\ntouch private.txt\nmkdir private-dir\n\nstat -c &#39;%a %n&#39; private.txt private-dir\n</code></pre></figure>\n<p>Expected:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>600 private.txt\n700 private-dir\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-6-3-hands-on-umask-test",
+          "label": "6.3 Hands-on umask test",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p6/s4": {
+      "markdown": "### 6.4 Where is umask configured?\n\nDepending on the distribution and login method, umask may be set through:\n\n- `/etc/login.defs`\n- PAM session modules\n- `/etc/profile`\n- Shell startup files\n- systemd service configuration\n- Application code\n\nFor a systemd service, `UMask=` can specify the service's creation mask.\n\nExample:\n\n```ini\n[Service]\nUser=myapp\nUMask=0027\n```\n\nA production service should explicitly control the permissions of sensitive files rather than relying only on a global umask.\n",
+      "html": "<h3 id=\"theory-6-4-where-is-umask-configured\">6.4 Where is umask configured?</h3><p>Depending on the distribution and login method, umask may be set through:</p>\n<ul>\n<li><code>/etc/login.defs</code></li>\n<li>PAM session modules</li>\n<li><code>/etc/profile</code></li>\n<li>Shell startup files</li>\n<li>systemd service configuration</li>\n<li>Application code</li>\n</ul>\n<p>For a systemd service, <code>UMask=</code> can specify the service&#39;s creation mask.</p>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>ini</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>[Service]\nUser=myapp\nUMask=0027\n</code></pre></figure>\n<p>A production service should explicitly control the permissions of sensitive files rather than relying only on a global umask.</p>\n",
+      "headings": [
+        {
+          "id": "theory-6-4-where-is-umask-configured",
+          "label": "6.4 Where is umask configured?",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p7/s1": {
+      "markdown": "## 7. ACLs — Access Control Lists\n\nTraditional Unix permissions have three main classes: owner, group, and others.\n\nSometimes that model is too restrictive.\n\nFor example, suppose a file is owned by `alice`, belongs to `developers`, but a monitoring user needs read-only access.\n\nYou do not necessarily want to change the file's owner or primary group.\n\nPOSIX ACLs provide additional per-user and per-group entries on supporting filesystems.\n\n### 7.1 Inspect ACLs\n\n```bash\ngetfacl report.txt\n```\n\nExample:\n\n```text\n# file: report.txt\n# owner: alice\n# group: developers\nuser::rw-\ngroup::r--\nother::---\n```\n",
+      "html": "<h3 id=\"theory-7-acls-access-control-lists\">7. ACLs — Access Control Lists</h3><p>Traditional Unix permissions have three main classes: owner, group, and others.</p>\n<p>Sometimes that model is too restrictive.</p>\n<p>For example, suppose a file is owned by <code>alice</code>, belongs to <code>developers</code>, but a monitoring user needs read-only access.</p>\n<p>You do not necessarily want to change the file&#39;s owner or primary group.</p>\n<p>POSIX ACLs provide additional per-user and per-group entries on supporting filesystems.</p>\n<h4 id=\"theory-7-1-inspect-acls\">7.1 Inspect ACLs</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>getfacl report.txt\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code># file: report.txt\n# owner: alice\n# group: developers\nuser::rw-\ngroup::r--\nother::---\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-7-acls-access-control-lists",
+          "label": "7. ACLs — Access Control Lists",
+          "depth": 2
+        },
+        {
+          "id": "theory-7-1-inspect-acls",
+          "label": "7.1 Inspect ACLs",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p7/s2": {
+      "markdown": "### 7.2 Grant access to a specific user\n\n```bash\nsetfacl -m u:bob:r-- report.txt\n```\n\nVerify:\n\n```bash\ngetfacl report.txt\n```\n\nPossible result:\n\n```text\nuser::rw-\nuser:bob:r--\ngroup::r--\nmask::r--\nother::---\n```\n\nThe ACL mask limits effective permissions for named users, named groups, and the owning group class. It does not limit the file owner's entry or the others entry.\n",
+      "html": "<h3 id=\"theory-7-2-grant-access-to-a-specific-user\">7.2 Grant access to a specific user</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>setfacl -m u:bob:r-- report.txt\n</code></pre></figure>\n<p>Verify:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>getfacl report.txt\n</code></pre></figure>\n<p>Possible result:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>user::rw-\nuser:bob:r--\ngroup::r--\nmask::r--\nother::---\n</code></pre></figure>\n<p>The ACL mask limits effective permissions for named users, named groups, and the owning group class. It does not limit the file owner&#39;s entry or the others entry.</p>\n",
+      "headings": [
+        {
+          "id": "theory-7-2-grant-access-to-a-specific-user",
+          "label": "7.2 Grant access to a specific user",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p7/s3": {
+      "markdown": "### 7.3 Grant group access\n\n```bash\nsetfacl -m g:auditors:r-- report.txt\n```\n\nGrant read and write:\n\n```bash\nsetfacl -m u:bob:rw- report.txt\n```\n\nRemove a named user's ACL entry:\n\n```bash\nsetfacl -x u:bob report.txt\n```\n\nRemove extended ACL entries:\n\n```bash\nsetfacl -b report.txt\n```\n",
+      "html": "<h3 id=\"theory-7-3-grant-group-access\">7.3 Grant group access</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>setfacl -m g:auditors:r-- report.txt\n</code></pre></figure>\n<p>Grant read and write:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>setfacl -m u:bob:rw- report.txt\n</code></pre></figure>\n<p>Remove a named user&#39;s ACL entry:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>setfacl -x u:bob report.txt\n</code></pre></figure>\n<p>Remove extended ACL entries:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>setfacl -b report.txt\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-7-3-grant-group-access",
+          "label": "7.3 Grant group access",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p7/s4": {
+      "markdown": "### 7.4 Default ACLs for directories\n\nDefault ACLs specify ACL entries that newly created children inherit, subject to creation-mode rules.\n\nExample:\n\n```bash\nsudo mkdir -p /srv/shared\nsudo chgrp developers /srv/shared\nsudo chmod 2770 /srv/shared\n\nsudo setfacl -m g:developers:rwx /srv/shared\nsudo setfacl -d -m g:developers:rwx /srv/shared\n```\n\nVerify:\n\n```bash\ngetfacl /srv/shared\n```\n\nA default ACL is not retroactive: existing files and directories are not automatically changed.\n",
+      "html": "<h3 id=\"theory-7-4-default-acls-for-directories\">7.4 Default ACLs for directories</h3><p>Default ACLs specify ACL entries that newly created children inherit, subject to creation-mode rules.</p>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo mkdir -p /srv/shared\nsudo chgrp developers /srv/shared\nsudo chmod 2770 /srv/shared\n\nsudo setfacl -m g:developers:rwx /srv/shared\nsudo setfacl -d -m g:developers:rwx /srv/shared\n</code></pre></figure>\n<p>Verify:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>getfacl /srv/shared\n</code></pre></figure>\n<p>A default ACL is not retroactive: existing files and directories are not automatically changed.</p>\n",
+      "headings": [
+        {
+          "id": "theory-7-4-default-acls-for-directories",
+          "label": "7.4 Default ACLs for directories",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p7/s5": {
+      "markdown": "### 7.5 ACL mask troubleshooting\n\nSuppose:\n\n```text\nuser:bob:rwx\nmask::r--\n```\n\nBob's effective permissions are restricted to read-only by the ACL mask.\n\nThis explains why an ACL entry may appear to grant access but the user still receives `Permission denied`.\n\nCheck:\n\n```bash\ngetfacl file.txt\n```\n\nAlso remember that ACL access to the final file does not eliminate the need for search permission on its parent directories.\n",
+      "html": "<h3 id=\"theory-7-5-acl-mask-troubleshooting\">7.5 ACL mask troubleshooting</h3><p>Suppose:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>user:bob:rwx\nmask::r--\n</code></pre></figure>\n<p>Bob&#39;s effective permissions are restricted to read-only by the ACL mask.</p>\n<p>This explains why an ACL entry may appear to grant access but the user still receives <code>Permission denied</code>.</p>\n<p>Check:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>getfacl file.txt\n</code></pre></figure>\n<p>Also remember that ACL access to the final file does not eliminate the need for search permission on its parent directories.</p>\n",
+      "headings": [
+        {
+          "id": "theory-7-5-acl-mask-troubleshooting",
+          "label": "7.5 ACL mask troubleshooting",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p7/s6": {
+      "markdown": "### 7.6 Standard permissions vs ACLs\n\n| Feature               | Standard Unix permissions  | POSIX ACL                   |\n| --------------------- | -------------------------- | --------------------------- |\n| Owner access          | Yes                        | Yes                         |\n| Owning group access   | Yes                        | Yes                         |\n| Others access         | Yes                        | Yes                         |\n| Specific named user   | No                         | Yes                         |\n| Multiple named groups | No                         | Yes                         |\n| Inheritance defaults  | Limited through umask/SGID | Default ACLs on directories |\n| Complexity            | Low                        | Higher                      |\n\nUse ordinary permissions when they are sufficient. Use ACLs when additional access rules are genuinely needed.\n",
+      "html": "<h3 id=\"theory-7-6-standard-permissions-vs-acls\">7.6 Standard permissions vs ACLs</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Feature</th>\n<th>Standard Unix permissions</th>\n<th>POSIX ACL</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Owner access</td>\n<td>Yes</td>\n<td>Yes</td>\n</tr>\n<tr>\n<td>Owning group access</td>\n<td>Yes</td>\n<td>Yes</td>\n</tr>\n<tr>\n<td>Others access</td>\n<td>Yes</td>\n<td>Yes</td>\n</tr>\n<tr>\n<td>Specific named user</td>\n<td>No</td>\n<td>Yes</td>\n</tr>\n<tr>\n<td>Multiple named groups</td>\n<td>No</td>\n<td>Yes</td>\n</tr>\n<tr>\n<td>Inheritance defaults</td>\n<td>Limited through umask/SGID</td>\n<td>Default ACLs on directories</td>\n</tr>\n<tr>\n<td>Complexity</td>\n<td>Low</td>\n<td>Higher</td>\n</tr>\n</tbody></table>\n</div>\n<p>Use ordinary permissions when they are sufficient. Use ACLs when additional access rules are genuinely needed.</p>\n",
+      "headings": [
+        {
+          "id": "theory-7-6-standard-permissions-vs-acls",
+          "label": "7.6 Standard permissions vs ACLs",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p8/s1": {
+      "markdown": "## 8. Special permissions: SUID, SGID, and sticky bit\n\nLinux also supports special permission bits.\n\n| Special bit | Numeric value | Primary purpose                                                                             |\n| ----------- | ------------- | ------------------------------------------------------------------------------------------- |\n| SUID        | 4000          | Execute eligible programs with file owner's effective UID                                   |\n| SGID        | 2000          | Execute eligible programs with file group's effective GID; group inheritance on directories |\n| Sticky bit  | 1000          | Restrict deletion/renaming within shared directories                                        |\n\n### 8.1 SUID\n\nInspect:\n\n```bash\nls -l /usr/bin/passwd\n```\n\nOn systems using a setuid `passwd` executable, the owner execute field may show `s`.\n\nExample:\n\n```text\n-rwsr-xr-x root root ... /usr/bin/passwd\n```\n\nSUID is primarily meaningful for executable binaries. Linux generally ignores setuid bits on interpreted scripts for security reasons.\n\nDo not experiment with setuid-root executables on production servers.\n",
+      "html": "<h3 id=\"theory-8-special-permissions-suid-sgid-and-sticky-bit\">8. Special permissions: SUID, SGID, and sticky bit</h3><p>Linux also supports special permission bits.</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Special bit</th>\n<th>Numeric value</th>\n<th>Primary purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>SUID</td>\n<td>4000</td>\n<td>Execute eligible programs with file owner&#39;s effective UID</td>\n</tr>\n<tr>\n<td>SGID</td>\n<td>2000</td>\n<td>Execute eligible programs with file group&#39;s effective GID; group inheritance on directories</td>\n</tr>\n<tr>\n<td>Sticky bit</td>\n<td>1000</td>\n<td>Restrict deletion/renaming within shared directories</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-8-1-suid\">8.1 SUID</h4><p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ls -l /usr/bin/passwd\n</code></pre></figure>\n<p>On systems using a setuid <code>passwd</code> executable, the owner execute field may show <code>s</code>.</p>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>-rwsr-xr-x root root ... /usr/bin/passwd\n</code></pre></figure>\n<p>SUID is primarily meaningful for executable binaries. Linux generally ignores setuid bits on interpreted scripts for security reasons.</p>\n<p>Do not experiment with setuid-root executables on production servers.</p>\n",
+      "headings": [
+        {
+          "id": "theory-8-special-permissions-suid-sgid-and-sticky-bit",
+          "label": "8. Special permissions: SUID, SGID, and sticky bit",
+          "depth": 2
+        },
+        {
+          "id": "theory-8-1-suid",
+          "label": "8.1 SUID",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p8/s2": {
+      "markdown": "### 8.2 SGID\n\nCreate a shared directory:\n\n```bash\nsudo mkdir -p /srv/devteam\nsudo chgrp developers /srv/devteam\nsudo chmod 2770 /srv/devteam\n```\n\nThe leading `2` enables SGID.\n\nNew children normally inherit the directory's group, which is useful for collaboration.\n",
+      "html": "<h3 id=\"theory-8-2-sgid\">8.2 SGID</h3><p>Create a shared directory:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo mkdir -p /srv/devteam\nsudo chgrp developers /srv/devteam\nsudo chmod 2770 /srv/devteam\n</code></pre></figure>\n<p>The leading <code>2</code> enables SGID.</p>\n<p>New children normally inherit the directory&#39;s group, which is useful for collaboration.</p>\n",
+      "headings": [
+        {
+          "id": "theory-8-2-sgid",
+          "label": "8.2 SGID",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p8/s3": {
+      "markdown": "### 8.3 Sticky bit\n\nThe classic example is `/tmp`.\n\n```bash\nls -ld /tmp\n```\n\nTypical result:\n\n```text\ndrwxrwxrwt ... /tmp\n```\n\nThe `t` represents the sticky bit combined with execute permission.\n\nIn a sticky directory, users cannot normally delete or rename other users' files merely because the directory is writable. The file owner, directory owner, or an appropriately privileged process may still do so.\n",
+      "html": "<h3 id=\"theory-8-3-sticky-bit\">8.3 Sticky bit</h3><p>The classic example is <code>/tmp</code>.</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ls -ld /tmp\n</code></pre></figure>\n<p>Typical result:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>drwxrwxrwt ... /tmp\n</code></pre></figure>\n<p>The <code>t</code> represents the sticky bit combined with execute permission.</p>\n<p>In a sticky directory, users cannot normally delete or rename other users&#39; files merely because the directory is writable. The file owner, directory owner, or an appropriately privileged process may still do so.</p>\n",
+      "headings": [
+        {
+          "id": "theory-8-3-sticky-bit",
+          "label": "8.3 Sticky bit",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p8/s4": {
+      "markdown": "### Special permission examples\n\n```bash\nchmod 1777 shared-temp\nchmod 2770 shared-project\n```\n\n`1777` is appropriate only for directories intended to be writable by all local users, with sticky-bit protection.\n",
+      "html": "<h3 id=\"theory-special-permission-examples\">Special permission examples</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>chmod 1777 shared-temp\nchmod 2770 shared-project\n</code></pre></figure>\n<p><code>1777</code> is appropriate only for directories intended to be writable by all local users, with sticky-bit protection.</p>\n",
+      "headings": [
+        {
+          "id": "theory-special-permission-examples",
+          "label": "Special permission examples",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p9/s1": {
+      "markdown": "## 9. How Linux evaluates file access internally\n\nLinux does not simply check whether a filename says `777`.\n\nThe kernel evaluates credentials and multiple layers of access control.\n\n```text\nProcess credentials -> parent-directory search -> filesystem permissions/ACLs\n-> additional security controls -> allow or deny the operation\n```\n\nThe checks consider filesystem UID/GID, supplementary groups and capabilities, path permissions, ACLs, and controls such as SELinux, AppArmor and mount restrictions.\n\n### Important permission evaluation rules\n\nUnder traditional discretionary access control:\n\n1. If the process matches the file owner, the owner permissions apply.\n2. Otherwise, matching group permissions are considered, including relevant ACL entries.\n3. Otherwise, the others permissions apply.\n\nThese classes are not simply added together.\n\nFor example, if Alice owns a file but has no owner read permission, she does not automatically gain read access through the `others` bits.\n\nRoot and processes with appropriate capabilities may bypass certain discretionary permission checks, but they are not exempt from every security mechanism or filesystem restriction.\n",
+      "html": "<h3 id=\"theory-9-how-linux-evaluates-file-access-internally\">9. How Linux evaluates file access internally</h3><p>Linux does not simply check whether a filename says <code>777</code>.</p>\n<p>The kernel evaluates credentials and multiple layers of access control.</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Process credentials -&gt; parent-directory search -&gt; filesystem permissions/ACLs\n-&gt; additional security controls -&gt; allow or deny the operation\n</code></pre></figure>\n<p>The checks consider filesystem UID/GID, supplementary groups and capabilities, path permissions, ACLs, and controls such as SELinux, AppArmor and mount restrictions.</p>\n<h4 id=\"theory-important-permission-evaluation-rules\">Important permission evaluation rules</h4><p>Under traditional discretionary access control:</p>\n<ol>\n<li>If the process matches the file owner, the owner permissions apply.</li>\n<li>Otherwise, matching group permissions are considered, including relevant ACL entries.</li>\n<li>Otherwise, the others permissions apply.</li>\n</ol>\n<p>These classes are not simply added together.</p>\n<p>For example, if Alice owns a file but has no owner read permission, she does not automatically gain read access through the <code>others</code> bits.</p>\n<p>Root and processes with appropriate capabilities may bypass certain discretionary permission checks, but they are not exempt from every security mechanism or filesystem restriction.</p>\n",
+      "headings": [
+        {
+          "id": "theory-9-how-linux-evaluates-file-access-internally",
+          "label": "9. How Linux evaluates file access internally",
+          "depth": 2
+        },
+        {
+          "id": "theory-important-permission-evaluation-rules",
+          "label": "Important permission evaluation rules",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p10/s1": {
+      "markdown": "## 10. Production DevOps use cases\n\n### 10.1 SSH private key permissions\n\nA common private-key configuration is:\n\n```bash\nchmod 600 ~/.ssh/id_ed25519\nchmod 700 ~/.ssh\n```\n\nVerify:\n\n```bash\nls -ld ~/.ssh\nls -l ~/.ssh/id_ed25519\n```\n\nThe SSH client may refuse to use a private key whose permissions expose it to other users.\n",
+      "html": "<h3 id=\"theory-10-production-devops-use-cases\">10. Production DevOps use cases</h3><h4 id=\"theory-10-1-ssh-private-key-permissions\">10.1 SSH private key permissions</h4><p>A common private-key configuration is:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>chmod 600 ~/.ssh/id_ed25519\nchmod 700 ~/.ssh\n</code></pre></figure>\n<p>Verify:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ls -ld ~/.ssh\nls -l ~/.ssh/id_ed25519\n</code></pre></figure>\n<p>The SSH client may refuse to use a private key whose permissions expose it to other users.</p>\n",
+      "headings": [
+        {
+          "id": "theory-10-production-devops-use-cases",
+          "label": "10. Production DevOps use cases",
+          "depth": 2
+        },
+        {
+          "id": "theory-10-1-ssh-private-key-permissions",
+          "label": "10.1 SSH private key permissions",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p10/s2": {
+      "markdown": "### 10.2 Application secrets\n\nSuppose an application reads:\n\n```text\n/etc/myapp/secrets.env\n```\n\nConfigure a dedicated owner and group:\n\n```bash\nsudo chown root:myapp /etc/myapp/secrets.env\nsudo chmod 640 /etc/myapp/secrets.env\n```\n\nThis permits root to modify the file and members of the `myapp` group to read it.\n\nBe aware that environment variables and environment files are not complete secret-management solutions. For production, consider a secrets manager, runtime access controls, rotation, and audit logging.\n",
+      "html": "<h3 id=\"theory-10-2-application-secrets\">10.2 Application secrets</h3><p>Suppose an application reads:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/etc/myapp/secrets.env\n</code></pre></figure>\n<p>Configure a dedicated owner and group:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo chown root:myapp /etc/myapp/secrets.env\nsudo chmod 640 /etc/myapp/secrets.env\n</code></pre></figure>\n<p>This permits root to modify the file and members of the <code>myapp</code> group to read it.</p>\n<p>Be aware that environment variables and environment files are not complete secret-management solutions. For production, consider a secrets manager, runtime access controls, rotation, and audit logging.</p>\n",
+      "headings": [
+        {
+          "id": "theory-10-2-application-secrets",
+          "label": "10.2 Application secrets",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p10/s3": {
+      "markdown": "### 10.3 GitHub Actions deployment permissions\n\nA deployment account may need write access to a release directory but should not own every system file.\n\nExample:\n\n```bash\nsudo install -d \\\n  -o deploy \\\n  -g deploy \\\n  -m 750 \\\n  /srv/myapp/releases\n```\n\nA systemd service can then run the application as a separate, less-privileged identity.\n",
+      "html": "<h3 id=\"theory-10-3-github-actions-deployment-permissions\">10.3 GitHub Actions deployment permissions</h3><p>A deployment account may need write access to a release directory but should not own every system file.</p>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo install -d \\\n  -o deploy \\\n  -g deploy \\\n  -m 750 \\\n  /srv/myapp/releases\n</code></pre></figure>\n<p>A systemd service can then run the application as a separate, less-privileged identity.</p>\n",
+      "headings": [
+        {
+          "id": "theory-10-3-github-actions-deployment-permissions",
+          "label": "10.3 GitHub Actions deployment permissions",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p10/s4": {
+      "markdown": "### 10.4 Docker socket security\n\nYou may see:\n\n```bash\nsudo usermod -aG docker deploy\n```\n\nThis can enable a deployment user to interact with the Docker daemon.\n\n**Security warning:** Membership in the `docker` group is effectively root-equivalent on typical rootful Docker installations. Do not treat it as a harmless group permission.\n\nFor stronger isolation, consider rootless Docker, controlled CI/CD runners, or a dedicated deployment mechanism.\n",
+      "html": "<h3 id=\"theory-10-4-docker-socket-security\">10.4 Docker socket security</h3><p>You may see:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo usermod -aG docker deploy\n</code></pre></figure>\n<p>This can enable a deployment user to interact with the Docker daemon.</p>\n<p><strong>Security warning:</strong> Membership in the <code>docker</code> group is effectively root-equivalent on typical rootful Docker installations. Do not treat it as a harmless group permission.</p>\n<p>For stronger isolation, consider rootless Docker, controlled CI/CD runners, or a dedicated deployment mechanism.</p>\n",
+      "headings": [
+        {
+          "id": "theory-10-4-docker-socket-security",
+          "label": "10.4 Docker socket security",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p10/s5": {
+      "markdown": "### 10.5 Kubernetes connection\n\nLinux file permissions also matter inside containers.\n\nExamples include:\n\n- Container process UID/GID.\n- Writable mounted volumes.\n- Kubernetes `runAsUser`.\n- Kubernetes `runAsGroup`.\n- Kubernetes `fsGroup`.\n- Read-only root filesystems.\n\nKubernetes adds its own security context and storage behavior, so Linux permissions remain essential even after learning container orchestration.\n",
+      "html": "<h3 id=\"theory-10-5-kubernetes-connection\">10.5 Kubernetes connection</h3><p>Linux file permissions also matter inside containers.</p>\n<p>Examples include:</p>\n<ul>\n<li>Container process UID/GID.</li>\n<li>Writable mounted volumes.</li>\n<li>Kubernetes <code>runAsUser</code>.</li>\n<li>Kubernetes <code>runAsGroup</code>.</li>\n<li>Kubernetes <code>fsGroup</code>.</li>\n<li>Read-only root filesystems.</li>\n</ul>\n<p>Kubernetes adds its own security context and storage behavior, so Linux permissions remain essential even after learning container orchestration.</p>\n",
+      "headings": [
+        {
+          "id": "theory-10-5-kubernetes-connection",
+          "label": "10.5 Kubernetes connection",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p11/s1": {
+      "markdown": "## 11. Troubleshooting permission failures\n\n### Scenario 1: `Permission denied` while executing a script\n\n```text\nbash: ./deploy.sh: Permission denied\n```\n\nDiagnose:\n\n```bash\nls -l deploy.sh\nnamei -l ./deploy.sh\nfindmnt -T deploy.sh\n```\n\nPossible causes:\n\n- Missing execute permission.\n- No search permission on a parent directory.\n- Filesystem mounted with `noexec`.\n- SELinux/AppArmor restrictions.\n\nIf execute permission is the actual issue:\n\n```bash\nchmod u+x deploy.sh\n```\n",
+      "html": "<h3 id=\"theory-11-troubleshooting-permission-failures\">11. Troubleshooting permission failures</h3><h4 id=\"theory-scenario-1-permission-denied-while-executing-a-script\">Scenario 1: <code>Permission denied</code> while executing a script</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>bash: ./deploy.sh: Permission denied\n</code></pre></figure>\n<p>Diagnose:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ls -l deploy.sh\nnamei -l ./deploy.sh\nfindmnt -T deploy.sh\n</code></pre></figure>\n<p>Possible causes:</p>\n<ul>\n<li>Missing execute permission.</li>\n<li>No search permission on a parent directory.</li>\n<li>Filesystem mounted with <code>noexec</code>.</li>\n<li>SELinux/AppArmor restrictions.</li>\n</ul>\n<p>If execute permission is the actual issue:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>chmod u+x deploy.sh\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-11-troubleshooting-permission-failures",
+          "label": "11. Troubleshooting permission failures",
+          "depth": 2
+        },
+        {
+          "id": "theory-scenario-1-permission-denied-while-executing-a-script",
+          "label": "Scenario 1: Permission denied while executing a script",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p11/s2": {
+      "markdown": "### Scenario 2: Cannot write to application directory\n\nDiagnose:\n\n```bash\nid\nls -ld /var/lib/myapp\nnamei -l /var/lib/myapp/data\ngetfacl /var/lib/myapp\n```\n\nFix only the necessary ownership or permissions.\n\nAvoid using `chmod -R 777` as a shortcut.\n",
+      "html": "<h3 id=\"theory-scenario-2-cannot-write-to-application-directory\">Scenario 2: Cannot write to application directory</h3><p>Diagnose:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>id\nls -ld /var/lib/myapp\nnamei -l /var/lib/myapp/data\ngetfacl /var/lib/myapp\n</code></pre></figure>\n<p>Fix only the necessary ownership or permissions.</p>\n<p>Avoid using <code>chmod -R 777</code> as a shortcut.</p>\n",
+      "headings": [
+        {
+          "id": "theory-scenario-2-cannot-write-to-application-directory",
+          "label": "Scenario 2: Cannot write to application directory",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p11/s3": {
+      "markdown": "### Scenario 3: ACL entry exists but access is denied\n\nCheck:\n\n```bash\ngetfacl report.txt\n```\n\nLook for:\n\n```text\nuser:bob:rwx\nmask::r--\n```\n\nThe mask may be restricting Bob's effective permissions.\n\nAlso verify the parent directories and other security policies.\n",
+      "html": "<h3 id=\"theory-scenario-3-acl-entry-exists-but-access-is-denied\">Scenario 3: ACL entry exists but access is denied</h3><p>Check:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>getfacl report.txt\n</code></pre></figure>\n<p>Look for:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>user:bob:rwx\nmask::r--\n</code></pre></figure>\n<p>The mask may be restricting Bob&#39;s effective permissions.</p>\n<p>Also verify the parent directories and other security policies.</p>\n",
+      "headings": [
+        {
+          "id": "theory-scenario-3-acl-entry-exists-but-access-is-denied",
+          "label": "Scenario 3: ACL entry exists but access is denied",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p11/s4": {
+      "markdown": "### Scenario 4: Permission denied even as root\n\nPossible causes include:\n\n- Read-only filesystem.\n- Immutable attribute.\n- SELinux/AppArmor policy.\n- NFS root squashing.\n- Missing Linux capabilities.\n- Container restrictions.\n\nDiagnose:\n\n```bash\nfindmnt -T /path/to/file\nlsattr /path/to/file\nls -l /path/to/file\n```\n\nThen inspect relevant security logs and mount configuration.\n",
+      "html": "<h3 id=\"theory-scenario-4-permission-denied-even-as-root\">Scenario 4: Permission denied even as root</h3><p>Possible causes include:</p>\n<ul>\n<li>Read-only filesystem.</li>\n<li>Immutable attribute.</li>\n<li>SELinux/AppArmor policy.</li>\n<li>NFS root squashing.</li>\n<li>Missing Linux capabilities.</li>\n<li>Container restrictions.</li>\n</ul>\n<p>Diagnose:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>findmnt -T /path/to/file\nlsattr /path/to/file\nls -l /path/to/file\n</code></pre></figure>\n<p>Then inspect relevant security logs and mount configuration.</p>\n",
+      "headings": [
+        {
+          "id": "theory-scenario-4-permission-denied-even-as-root",
+          "label": "Scenario 4: Permission denied even as root",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p11/s5": {
+      "markdown": "### Scenario 5: New files have unexpected permissions\n\nCheck:\n\n```bash\numask\ngetfacl .\nstat -c '%a %n' .\n```\n\nPotential causes include process umask, default ACLs, application-requested modes, and filesystem-specific behavior.\n",
+      "html": "<h3 id=\"theory-scenario-5-new-files-have-unexpected-permissions\">Scenario 5: New files have unexpected permissions</h3><p>Check:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>umask\ngetfacl .\nstat -c &#39;%a %n&#39; .\n</code></pre></figure>\n<p>Potential causes include process umask, default ACLs, application-requested modes, and filesystem-specific behavior.</p>\n",
+      "headings": [
+        {
+          "id": "theory-scenario-5-new-files-have-unexpected-permissions",
+          "label": "Scenario 5: New files have unexpected permissions",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p12/s1": {
+      "markdown": "## 12. Hands-on practical labs\n\nPractice these in a disposable Linux VM. The commands should operate only on your designated lab directories.\n\n**Permission management lab tracker**\n\nSix practical labs, with five tasks in each.\n\n### Lab 1 · chmod fundamentals\n\n- Create a test file and directory\n\n- Inspect their permissions with ls -l and stat\n\n- Apply numeric modes 600, 640, 644 and 755\n\n- Apply symbolic permission changes\n\n- Explain the resulting permission strings\n",
+      "html": "<h3 id=\"theory-12-hands-on-practical-labs\">12. Hands-on practical labs</h3><p>Practice these in a disposable Linux VM. The commands should operate only on your designated lab directories.</p>\n<p><strong>Permission management lab tracker</strong></p>\n<p>Six practical labs, with five tasks in each.</p>\n<h4 id=\"theory-lab-1-chmod-fundamentals\">Lab 1 · chmod fundamentals</h4><ul>\n<li><p>Create a test file and directory</p>\n</li>\n<li><p>Inspect their permissions with ls -l and stat</p>\n</li>\n<li><p>Apply numeric modes 600, 640, 644 and 755</p>\n</li>\n<li><p>Apply symbolic permission changes</p>\n</li>\n<li><p>Explain the resulting permission strings</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-12-hands-on-practical-labs",
+          "label": "12. Hands-on practical labs",
+          "depth": 2
+        },
+        {
+          "id": "theory-lab-1-chmod-fundamentals",
+          "label": "Lab 1 · chmod fundamentals",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p12/s2": {
+      "markdown": "### Lab 2 · chown and chgrp\n\n- Create two test users and a shared group\n\n- Create a test directory\n\n- Change file ownership using chown\n\n- Change group ownership using chgrp\n\n- Verify ownership with stat and ls\n",
+      "html": "<h3 id=\"theory-lab-2-chown-and-chgrp\">Lab 2 · chown and chgrp</h3><ul>\n<li><p>Create two test users and a shared group</p>\n</li>\n<li><p>Create a test directory</p>\n</li>\n<li><p>Change file ownership using chown</p>\n</li>\n<li><p>Change group ownership using chgrp</p>\n</li>\n<li><p>Verify ownership with stat and ls</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-lab-2-chown-and-chgrp",
+          "label": "Lab 2 · chown and chgrp",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p12/s3": {
+      "markdown": "### Lab 3 · umask\n\n- Inspect the current umask\n\n- Set umask 022 and create test objects\n\n- Set umask 077 and create test objects\n\n- Compare resulting modes\n\n- Explain why regular files are not executable by default\n",
+      "html": "<h3 id=\"theory-lab-3-umask\">Lab 3 · umask</h3><ul>\n<li><p>Inspect the current umask</p>\n</li>\n<li><p>Set umask 022 and create test objects</p>\n</li>\n<li><p>Set umask 077 and create test objects</p>\n</li>\n<li><p>Compare resulting modes</p>\n</li>\n<li><p>Explain why regular files are not executable by default</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-lab-3-umask",
+          "label": "Lab 3 · umask",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p12/s4": {
+      "markdown": "### Lab 4 · ACLs\n\n- Create a test file owned by one user\n\n- Grant another user read access with setfacl\n\n- Inspect effective ACL entries\n\n- Test access under a second user\n\n- Remove the ACL and verify access changes\n",
+      "html": "<h3 id=\"theory-lab-4-acls\">Lab 4 · ACLs</h3><ul>\n<li><p>Create a test file owned by one user</p>\n</li>\n<li><p>Grant another user read access with setfacl</p>\n</li>\n<li><p>Inspect effective ACL entries</p>\n</li>\n<li><p>Test access under a second user</p>\n</li>\n<li><p>Remove the ACL and verify access changes</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-lab-4-acls",
+          "label": "Lab 4 · ACLs",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p12/s5": {
+      "markdown": "### Lab 5 · SGID and sticky bit\n\n- Create a shared group directory\n\n- Enable SGID and verify group inheritance\n\n- Create a separate world-writable test directory\n\n- Enable the sticky bit\n\n- Test file deletion restrictions between users\n",
+      "html": "<h3 id=\"theory-lab-5-sgid-and-sticky-bit\">Lab 5 · SGID and sticky bit</h3><ul>\n<li><p>Create a shared group directory</p>\n</li>\n<li><p>Enable SGID and verify group inheritance</p>\n</li>\n<li><p>Create a separate world-writable test directory</p>\n</li>\n<li><p>Enable the sticky bit</p>\n</li>\n<li><p>Test file deletion restrictions between users</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-lab-5-sgid-and-sticky-bit",
+          "label": "Lab 5 · SGID and sticky bit",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p12/s6": {
+      "markdown": "### Lab 6 · Production troubleshooting\n\n- Simulate an application write failure\n\n- Diagnose owner, group and path permissions\n\n- Simulate an ACL mask restriction\n\n- Repair permissions with least privilege\n\n- Document root cause, fix and prevention\n\n \n",
+      "html": "<h3 id=\"theory-lab-6-production-troubleshooting\">Lab 6 · Production troubleshooting</h3><ul>\n<li><p>Simulate an application write failure</p>\n</li>\n<li><p>Diagnose owner, group and path permissions</p>\n</li>\n<li><p>Simulate an ACL mask restriction</p>\n</li>\n<li><p>Repair permissions with least privilege</p>\n</li>\n<li><p>Document root cause, fix and prevention</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-lab-6-production-troubleshooting",
+          "label": "Lab 6 · Production troubleshooting",
+          "depth": 3
+        }
+      ]
+    },
+    "m03/p13/s1": {
+      "markdown": "## 13. Interview questions\n\nTry answering each question before checking the relevant section.\n\n- What is the difference between chmod, chown and chgrp?\n\n- What does chmod 755 mean?\n\n- What does chmod 644 mean?\n\n- Why does a directory need execute permission?\n\n- Can a user delete a file without write permission on the file?\n\n- What is umask 027?\n\n- What is the difference between ACL and standard permissions?\n\n- What is the ACL mask?\n\n- What is the purpose of SGID on a directory?\n\n- What does the sticky bit do?\n\n- Why is chmod 777 dangerous?\n\n- Why might root still receive Permission denied?\n",
+      "html": "<h3 id=\"theory-13-interview-questions\">13. Interview questions</h3><p>Try answering each question before checking the relevant section.</p>\n<ul>\n<li><p>What is the difference between chmod, chown and chgrp?</p>\n</li>\n<li><p>What does chmod 755 mean?</p>\n</li>\n<li><p>What does chmod 644 mean?</p>\n</li>\n<li><p>Why does a directory need execute permission?</p>\n</li>\n<li><p>Can a user delete a file without write permission on the file?</p>\n</li>\n<li><p>What is umask 027?</p>\n</li>\n<li><p>What is the difference between ACL and standard permissions?</p>\n</li>\n<li><p>What is the ACL mask?</p>\n</li>\n<li><p>What is the purpose of SGID on a directory?</p>\n</li>\n<li><p>What does the sticky bit do?</p>\n</li>\n<li><p>Why is chmod 777 dangerous?</p>\n</li>\n<li><p>Why might root still receive Permission denied?</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-13-interview-questions",
+          "label": "13. Interview questions",
+          "depth": 2
+        }
+      ]
+    },
+    "m03/p14/s1": {
+      "markdown": "## 14. Essential command reference\n\n| Command       | Purpose                                   |\n| ------------- | ----------------------------------------- |\n| `ls -l`       | View permissions and ownership            |\n| `stat`        | Inspect detailed file metadata            |\n| `chmod`       | Change permission bits                    |\n| `chown`       | Change file owner and optionally group    |\n| `chgrp`       | Change file group                         |\n| `umask`       | View or set creation permission mask      |\n| `getfacl`     | Inspect ACL entries                       |\n| `setfacl`     | Modify ACL entries                        |\n| `namei -l`    | Inspect each component of a path          |\n| `id`          | Inspect process/user identity information |\n| `groups`      | Show group memberships                    |\n| `find -perm`  | Search files by permission bits           |\n| `find -user`  | Search files by owner                     |\n| `find -group` | Search files by group                     |\n| `findmnt`     | Inspect filesystem mounts                 |\n| `lsattr`      | Inspect supported filesystem attributes   |\n| `chattr`      | Modify supported filesystem attributes    |\n",
+      "html": "<h3 id=\"theory-14-essential-command-reference\">14. Essential command reference</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Command</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>ls -l</code></td>\n<td>View permissions and ownership</td>\n</tr>\n<tr>\n<td><code>stat</code></td>\n<td>Inspect detailed file metadata</td>\n</tr>\n<tr>\n<td><code>chmod</code></td>\n<td>Change permission bits</td>\n</tr>\n<tr>\n<td><code>chown</code></td>\n<td>Change file owner and optionally group</td>\n</tr>\n<tr>\n<td><code>chgrp</code></td>\n<td>Change file group</td>\n</tr>\n<tr>\n<td><code>umask</code></td>\n<td>View or set creation permission mask</td>\n</tr>\n<tr>\n<td><code>getfacl</code></td>\n<td>Inspect ACL entries</td>\n</tr>\n<tr>\n<td><code>setfacl</code></td>\n<td>Modify ACL entries</td>\n</tr>\n<tr>\n<td><code>namei -l</code></td>\n<td>Inspect each component of a path</td>\n</tr>\n<tr>\n<td><code>id</code></td>\n<td>Inspect process/user identity information</td>\n</tr>\n<tr>\n<td><code>groups</code></td>\n<td>Show group memberships</td>\n</tr>\n<tr>\n<td><code>find -perm</code></td>\n<td>Search files by permission bits</td>\n</tr>\n<tr>\n<td><code>find -user</code></td>\n<td>Search files by owner</td>\n</tr>\n<tr>\n<td><code>find -group</code></td>\n<td>Search files by group</td>\n</tr>\n<tr>\n<td><code>findmnt</code></td>\n<td>Inspect filesystem mounts</td>\n</tr>\n<tr>\n<td><code>lsattr</code></td>\n<td>Inspect supported filesystem attributes</td>\n</tr>\n<tr>\n<td><code>chattr</code></td>\n<td>Modify supported filesystem attributes</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-14-essential-command-reference",
+          "label": "14. Essential command reference",
+          "depth": 2
+        }
+      ]
+    },
+    "m03/p15/s1": {
+      "markdown": "## 15. Production readiness checklist\n\nYou should be able to explain and demonstrate all of the following:\n\n- Interpret Linux permission strings and octal modes.\n- Explain the different meanings of permissions on files and directories.\n- Use `chmod` in numeric and symbolic modes.\n- Manage ownership using `chown` and `chgrp`.\n- Configure appropriate default permissions using `umask`.\n- Apply and troubleshoot POSIX ACLs.\n- Understand SUID, SGID, and sticky-bit behavior.\n- Diagnose `Permission denied` errors systematically.\n- Design least-privilege access for applications and deployment users.\n- Explain why root, Docker group membership, and privileged service accounts require careful controls.\n\n**Final project:** Configure a Linux application server with separate `admin`, `deploy`, and `appsvc` identities. The deployment account should manage releases, the application identity should read code and write only to its data directory, and the administrator should control system configuration. Verify both allowed and denied operations using actual login sessions.\n\nThe next module is **Linux Process Management**, covering `ps`, `top`, `htop`, `kill`, `killall`, `jobs`, `bg`, `fg`, process states, signals, priorities, `nice`, `renice`, systemd services, and production troubleshooting.\n",
+      "html": "<h3 id=\"theory-15-production-readiness-checklist\">15. Production readiness checklist</h3><p>You should be able to explain and demonstrate all of the following:</p>\n<ul>\n<li>Interpret Linux permission strings and octal modes.</li>\n<li>Explain the different meanings of permissions on files and directories.</li>\n<li>Use <code>chmod</code> in numeric and symbolic modes.</li>\n<li>Manage ownership using <code>chown</code> and <code>chgrp</code>.</li>\n<li>Configure appropriate default permissions using <code>umask</code>.</li>\n<li>Apply and troubleshoot POSIX ACLs.</li>\n<li>Understand SUID, SGID, and sticky-bit behavior.</li>\n<li>Diagnose <code>Permission denied</code> errors systematically.</li>\n<li>Design least-privilege access for applications and deployment users.</li>\n<li>Explain why root, Docker group membership, and privileged service accounts require careful controls.</li>\n</ul>\n<p><strong>Final project:</strong> Configure a Linux application server with separate <code>admin</code>, <code>deploy</code>, and <code>appsvc</code> identities. The deployment account should manage releases, the application identity should read code and write only to its data directory, and the administrator should control system configuration. Verify both allowed and denied operations using actual login sessions.</p>\n<p>The next module is <strong>Linux Process Management</strong>, covering <code>ps</code>, <code>top</code>, <code>htop</code>, <code>kill</code>, <code>killall</code>, <code>jobs</code>, <code>bg</code>, <code>fg</code>, process states, signals, priorities, <code>nice</code>, <code>renice</code>, systemd services, and production troubleshooting.</p>\n",
+      "headings": [
+        {
+          "id": "theory-15-production-readiness-checklist",
+          "label": "15. Production readiness checklist",
+          "depth": 2
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "l_3_guide",
+      "routes": [
+        "m03/overview/s1",
+        "m03/p1/s1",
+        "m03/p1/s2",
+        "m03/p1/s3",
+        "m03/p2/s1",
+        "m03/p2/s2",
+        "m03/p3/s1",
+        "m03/p3/s2",
+        "m03/p3/s3",
+        "m03/p3/s4",
+        "m03/p4/s1",
+        "m03/p4/s2",
+        "m03/p4/s3",
+        "m03/p5/s1",
+        "m03/p6/s1",
+        "m03/p6/s2",
+        "m03/p6/s3",
+        "m03/p6/s4",
+        "m03/p7/s1",
+        "m03/p7/s2",
+        "m03/p7/s3",
+        "m03/p7/s4",
+        "m03/p7/s5",
+        "m03/p7/s6",
+        "m03/p8/s1",
+        "m03/p8/s2",
+        "m03/p8/s3",
+        "m03/p8/s4",
+        "m03/p9/s1",
+        "m03/p10/s1",
+        "m03/p10/s2",
+        "m03/p10/s3",
+        "m03/p10/s4",
+        "m03/p10/s5",
+        "m03/p11/s1",
+        "m03/p11/s2",
+        "m03/p11/s3",
+        "m03/p11/s4",
+        "m03/p11/s5",
+        "m03/p12/s1",
+        "m03/p12/s2",
+        "m03/p12/s3",
+        "m03/p12/s4",
+        "m03/p12/s5",
+        "m03/p12/s6",
+        "m03/p13/s1",
+        "m03/p14/s1",
+        "m03/p15/s1"
+      ],
+      "characters": 26401
+    }
+  ]
+}

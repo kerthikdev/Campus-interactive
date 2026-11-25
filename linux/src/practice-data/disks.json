@@ -1,0 +1,1118 @@
+[
+  {
+    "id": "l_6_guide-87b72aa2944f",
+    "section": "disks",
+    "title": "lsblk",
+    "level": "Beginner",
+    "scenario": "Use the lsblk example from lsblk to inspect or change the lab sandbox.",
+    "goals": [
+      "Run the example with lsblk."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS\nsda      8:0    0   40G  0 disk\n└─sda1   8:1    0   40G  0 part /\nsdb      8:16   0  100G  0 disk"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the lsblk operation and inspect its exit status.",
+        "lsblk",
+        "lsblk"
+      ]
+    ],
+    "expectedOutput": "NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS\nsda      8:0    0   40G  0 disk\n└─sda1   8:1    0   40G  0 part /\nsdb      8:16   0  100G  0 disk",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/disks/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "lsblk",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "lsblk"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 6,
+      "lesson": "l_6_guide",
+      "markdownLine": 79
+    },
+    "manual": []
+  },
+  {
+    "id": "l_6_guide-caf64368a15f",
+    "section": "disks",
+    "title": "lsblk",
+    "level": "Beginner",
+    "scenario": "Use the lsblk example from lsblk to inspect or change the lab sandbox.",
+    "goals": [
+      "Run the example with lsblk · lsblk -f",
+      "Run the example with lsblk · lsblk -o NAME,SIZE,TYPE,FSTYPE,UUID,MOUNTPOINTS",
+      "Run the example with lsblk · lsblk -p"
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS\nsda      8:0    0   40G  0 disk\n└─sda1   8:1    0   40G  0 part /\nsdb      8:16   0  100G  0 disk"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS\nsda      8:0    0   40G  0 disk\n└─sda1   8:1    0   40G  0 part /\nsdb      8:16   0  100G  0 disk"
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": "NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS\nsda      8:0    0   40G  0 disk\n└─sda1   8:1    0   40G  0 part /\nsdb      8:16   0  100G  0 disk"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the lsblk operation and inspect its exit status.",
+        "lsblk -f …",
+        "lsblk -f"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the lsblk operation and inspect its exit status.",
+        "lsblk -o …",
+        "lsblk -o NAME,SIZE,TYPE,FSTYPE,UUID,MOUNTPOINTS"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the lsblk operation and inspect its exit status.",
+        "lsblk -p …",
+        "lsblk -p"
+      ]
+    ],
+    "expectedOutput": "NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS\nsda      8:0    0   40G  0 disk\n└─sda1   8:1    0   40G  0 part /\nsdb      8:16   0  100G  0 disk",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/disks/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "lsblk -f",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "lsblk -o NAME,SIZE,TYPE,FSTYPE,UUID,MOUNTPOINTS",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "lsblk -p",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "lsblk -f",
+      "lsblk -o NAME,SIZE,TYPE,FSTYPE,UUID,MOUNTPOINTS",
+      "lsblk -p"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 6,
+      "lesson": "l_6_guide",
+      "markdownLine": 102
+    },
+    "manual": []
+  },
+  {
+    "id": "l_6_guide-2d570114e6c8",
+    "section": "disks",
+    "title": "findmnt",
+    "level": "Beginner",
+    "scenario": "Use the findmnt example from findmnt to inspect or change the lab sandbox.",
+    "goals": [
+      "Run the example with findmnt."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "TARGET SOURCE    FSTYPE OPTIONS\n/      /dev/sda1 ext4   rw,relatime"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the findmnt operation and inspect its exit status.",
+        "findmnt",
+        "findmnt"
+      ]
+    ],
+    "expectedOutput": "TARGET SOURCE    FSTYPE OPTIONS\n/      /dev/sda1 ext4   rw,relatime",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/disks/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "findmnt",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "findmnt"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 6,
+      "lesson": "l_6_guide",
+      "markdownLine": 134
+    },
+    "manual": []
+  },
+  {
+    "id": "l_6_guide-9b07ab5d242c",
+    "section": "disks",
+    "title": "findmnt",
+    "level": "Beginner",
+    "scenario": "Use the findmnt example from findmnt to inspect or change the lab sandbox.",
+    "goals": [
+      "Run the example with findmnt."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "TARGET SOURCE    FSTYPE OPTIONS\n/      /dev/sda1 ext4   rw,relatime"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the findmnt operation and inspect its exit status.",
+        "findmnt -T …",
+        "findmnt -T /var/log"
+      ]
+    ],
+    "expectedOutput": "TARGET SOURCE    FSTYPE OPTIONS\n/      /dev/sda1 ext4   rw,relatime",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/disks/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "findmnt -T /var/log",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "findmnt -T /var/log"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 6,
+      "lesson": "l_6_guide",
+      "markdownLine": 140
+    },
+    "manual": []
+  },
+  {
+    "id": "l_6_guide-aee9b96b2bb3",
+    "section": "disks",
+    "title": "Create a partition — disposable disk only",
+    "level": "Beginner",
+    "scenario": "Use the lsblk example from Create a partition — disposable disk only to inspect or change the lab sandbox.",
+    "goals": [
+      "Run the example with lsblk."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS\nsda      8:0    0   40G  0 disk\n└─sda1   8:1    0   40G  0 part /\nsdb      8:16   0  100G  0 disk"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the lsblk operation and inspect its exit status.",
+        "lsblk -f …",
+        "lsblk -f"
+      ]
+    ],
+    "expectedOutput": "NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS\nsda      8:0    0   40G  0 disk\n└─sda1   8:1    0   40G  0 part /\nsdb      8:16   0  100G  0 disk",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/disks/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "lsblk -f",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "lsblk -f"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 6,
+      "lesson": "l_6_guide",
+      "markdownLine": 240
+    },
+    "manual": []
+  },
+  {
+    "id": "l_6_guide-e36aa4681aa0",
+    "section": "disks",
+    "title": "Partition management with parted",
+    "level": "Beginner",
+    "scenario": "Use the lsblk example from Partition management with parted to inspect or change the lab sandbox.",
+    "goals": [
+      "Run the example with lsblk."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS\nsda      8:0    0   40G  0 disk\n└─sda1   8:1    0   40G  0 part /\nsdb      8:16   0  100G  0 disk"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the lsblk operation and inspect its exit status.",
+        "lsblk …",
+        "lsblk /dev/nvme1n1"
+      ]
+    ],
+    "expectedOutput": "NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS\nsda      8:0    0   40G  0 disk\n└─sda1   8:1    0   40G  0 part /\nsdb      8:16   0  100G  0 disk",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/disks/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "lsblk /dev/nvme1n1",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "lsblk /dev/nvme1n1"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 6,
+      "lesson": "l_6_guide",
+      "markdownLine": 265
+    },
+    "manual": []
+  },
+  {
+    "id": "l_6_guide-cf0c999e4f72",
+    "section": "disks",
+    "title": "Safe configuration procedure",
+    "level": "Beginner",
+    "scenario": "Use the systemctl example from Safe configuration procedure to inspect or change the lab sandbox.",
+    "goals": [
+      "Inspect or change the unit with systemctl · sudo systemctl daemon-reload",
+      "Run the example with findmnt · sudo findmnt --verify"
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "TARGET SOURCE    FSTYPE OPTIONS\n/      /dev/sda1 ext4   rw,relatime"
+      }
+    ],
+    "hints": [
+      [
+        "Check which unit and which lifecycle action this goal calls for.",
+        "sudo systemctl …",
+        "sudo systemctl daemon-reload"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the findmnt operation and inspect its exit status.",
+        "sudo findmnt --verify …",
+        "sudo findmnt --verify"
+      ]
+    ],
+    "expectedOutput": "TARGET SOURCE    FSTYPE OPTIONS\n/      /dev/sda1 ext4   rw,relatime",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/disks/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo systemctl daemon-reload",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo findmnt --verify",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo systemctl daemon-reload",
+      "sudo findmnt --verify"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 6,
+      "lesson": "l_6_guide",
+      "markdownLine": 459
+    },
+    "manual": []
+  },
+  {
+    "id": "l_6_guide-254ada39cd34",
+    "section": "disks",
+    "title": "Safe configuration procedure",
+    "level": "Beginner",
+    "scenario": "Use the findmnt example from Safe configuration procedure to inspect or change the lab sandbox.",
+    "goals": [
+      "Run the example with findmnt."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "TARGET SOURCE    FSTYPE OPTIONS\n/      /dev/sda1 ext4   rw,relatime"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the findmnt operation and inspect its exit status.",
+        "findmnt …",
+        "findmnt /data"
+      ]
+    ],
+    "expectedOutput": "TARGET SOURCE    FSTYPE OPTIONS\n/      /dev/sda1 ext4   rw,relatime",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/disks/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "findmnt /data",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "findmnt /data"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 6,
+      "lesson": "l_6_guide",
+      "markdownLine": 472
+    },
+    "manual": []
+  },
+  {
+    "id": "l_6_guide-a07a70bf7599",
+    "section": "disks",
+    "title": "Create RAID 1 — disposable disks only",
+    "level": "Beginner",
+    "scenario": "Use the mkdir example from Create RAID 1 — disposable disks only to inspect or change the lab sandbox.",
+    "goals": [
+      "Create a directory with mkdir."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Start with the parent directory. For a nested path, one flag can create the missing parents.",
+        "sudo mkdir -p …",
+        "sudo mkdir -p /mnt/raid-lab"
+      ]
+    ],
+    "expectedOutput": "The command completes without printing output.",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/disks/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo mkdir -p /mnt/raid-lab",
+                "code": 0
+              }
+            ]
+          },
+          {
+            "kind": "file",
+            "path": "/mnt",
+            "fields": {
+              "type": "dir",
+              "mode": "rwxr-xr-x",
+              "owner": "root",
+              "group": "root"
+            }
+          },
+          {
+            "kind": "file",
+            "path": "/mnt/raid-lab",
+            "fields": {
+              "type": "dir",
+              "mode": "rwxr-xr-x",
+              "owner": "root",
+              "group": "root"
+            }
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo mkdir -p /mnt/raid-lab"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 6,
+      "lesson": "l_6_guide",
+      "markdownLine": 795
+    },
+    "manual": []
+  },
+  {
+    "id": "l_6_guide-05329991b90a",
+    "section": "disks",
+    "title": "lsblk",
+    "level": "Beginner",
+    "scenario": "Use the lsblk example from lsblk to inspect or change the lab sandbox.",
+    "goals": [
+      "Run the example with lsblk."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS\nsda      8:0    0   40G  0 disk\n└─sda1   8:1    0   40G  0 part /\nsdb      8:16   0  100G  0 disk"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the lsblk operation and inspect its exit status.",
+        "lsblk -o …",
+        "lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS"
+      ]
+    ],
+    "expectedOutput": "NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS\nsda      8:0    0   40G  0 disk\n└─sda1   8:1    0   40G  0 part /\nsdb      8:16   0  100G  0 disk",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/disks/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 6,
+      "lesson": "l_6_guide",
+      "markdownLine": 896
+    },
+    "manual": []
+  },
+  {
+    "id": "l_6_guide-1900896e19f4",
+    "section": "disks",
+    "title": "iostat",
+    "level": "Beginner",
+    "scenario": "Use the iostat example from iostat to inspect or change the lab sandbox.",
+    "goals": [
+      "Run the example with iostat."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Device             tps    kB_read/s    kB_wrtn/s\nsda               4.00         6.00         4.00"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the iostat operation and inspect its exit status.",
+        "iostat -xz …",
+        "iostat -xz 1"
+      ]
+    ],
+    "expectedOutput": "Device             tps    kB_read/s    kB_wrtn/s\nsda               4.00         6.00         4.00",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/disks/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "iostat -xz 1",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "iostat -xz 1"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 6,
+      "lesson": "l_6_guide",
+      "markdownLine": 956
+    },
+    "manual": []
+  },
+  {
+    "id": "l_6_guide-7ae4d88e3b7e",
+    "section": "disks",
+    "title": "Attach and discover a new EBS volume",
+    "level": "Beginner",
+    "scenario": "Use the mkdir example from Attach and discover a new EBS volume to inspect or change the lab sandbox.",
+    "goals": [
+      "Create a directory with mkdir."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Start with the parent directory. For a nested path, one flag can create the missing parents.",
+        "sudo mkdir -p …",
+        "sudo mkdir -p /data"
+      ]
+    ],
+    "expectedOutput": "The command completes without printing output.",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/disks/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo mkdir -p /data",
+                "code": 0
+              }
+            ]
+          },
+          {
+            "kind": "file",
+            "path": "/data",
+            "fields": {
+              "type": "dir",
+              "mode": "rwxr-xr-x",
+              "owner": "root",
+              "group": "root"
+            }
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo mkdir -p /data"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 6,
+      "lesson": "l_6_guide",
+      "markdownLine": 1076
+    },
+    "manual": []
+  },
+  {
+    "id": "l_6_guide-0e59f6f22692",
+    "section": "disks",
+    "title": "Expand an EBS volume",
+    "level": "Beginner",
+    "scenario": "Use the lsblk example from Expand an EBS volume to inspect or change the lab sandbox.",
+    "goals": [
+      "Run the example with lsblk · lsblk",
+      "Run the example with df · df -h"
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS\nsda      8:0    0   40G  0 disk\n└─sda1   8:1    0   40G  0 part /\nsdb      8:16   0  100G  0 disk"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1        40G   18G   20G  48% /\ntmpfs           3.9G     0  3.9G   0% /dev/shm\n/dev/sdb1       100G   61G   39G  62% /data"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the lsblk operation and inspect its exit status.",
+        "lsblk",
+        "lsblk"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the df operation and inspect its exit status.",
+        "df -h …",
+        "df -h"
+      ]
+    ],
+    "expectedOutput": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1        40G   18G   20G  48% /\ntmpfs           3.9G     0  3.9G   0% /dev/shm\n/dev/sdb1       100G   61G   39G  62% /data",
+    "verify": [
+      "df -h"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/disks/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "lsblk",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "df -h",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "lsblk",
+      "df -h"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 6,
+      "lesson": "l_6_guide",
+      "markdownLine": 1102
+    },
+    "manual": []
+  },
+  {
+    "id": "l_6_guide-91afd1cf6fb1",
+    "section": "disks",
+    "title": "Scenario 3 — Disk exists but application cannot access data",
+    "level": "Beginner",
+    "scenario": "Use the lsblk example from Scenario 3 — Disk exists but application cannot access data to inspect or change the lab sandbox.",
+    "goals": [
+      "Run the example with lsblk · lsblk -f",
+      "Run the example with findmnt · findmnt /data"
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS\nsda      8:0    0   40G  0 disk\n└─sda1   8:1    0   40G  0 part /\nsdb      8:16   0  100G  0 disk"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "TARGET SOURCE    FSTYPE OPTIONS\n/      /dev/sda1 ext4   rw,relatime"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the lsblk operation and inspect its exit status.",
+        "lsblk -f …",
+        "lsblk -f"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the findmnt operation and inspect its exit status.",
+        "findmnt …",
+        "findmnt /data"
+      ]
+    ],
+    "expectedOutput": "TARGET SOURCE    FSTYPE OPTIONS\n/      /dev/sda1 ext4   rw,relatime",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/disks/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "lsblk -f",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "findmnt /data",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "lsblk -f",
+      "findmnt /data"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 6,
+      "lesson": "l_6_guide",
+      "markdownLine": 1215
+    },
+    "manual": []
+  },
+  {
+    "id": "l_6_guide-8975ba6eb747",
+    "section": "disks",
+    "title": "Scenario 4 — High disk latency",
+    "level": "Beginner",
+    "scenario": "Use the iostat example from Scenario 4 — High disk latency to inspect or change the lab sandbox.",
+    "goals": [
+      "Run the example with iostat · iostat -xz 1",
+      "Run the example with vmstat · vmstat 1"
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Device             tps    kB_read/s    kB_wrtn/s\nsda               4.00         6.00         4.00"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "procs -----------memory---------- ---swap-- -----io---- -system-- ------cpu-----\n r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st\n 1  0      0 3145728  53248 2726297    0    0     4     3  131  242  3  2 95  0  0"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the iostat operation and inspect its exit status.",
+        "iostat -xz …",
+        "iostat -xz 1"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the vmstat operation and inspect its exit status.",
+        "vmstat …",
+        "vmstat 1"
+      ]
+    ],
+    "expectedOutput": "procs -----------memory---------- ---swap-- -----io---- -system-- ------cpu-----\n r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st\n 1  0      0 3145728  53248 2726297    0    0     4     3  131  242  3  2 95  0  0",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/disks/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "iostat -xz 1",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "vmstat 1",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "iostat -xz 1",
+      "vmstat 1"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 6,
+      "lesson": "l_6_guide",
+      "markdownLine": 1244
+    },
+    "manual": []
+  },
+  {
+    "id": "guided-disks-fdisk",
+    "section": "disks",
+    "title": "List partition tables with fdisk",
+    "level": "Intermediate",
+    "scenario": "Read a disk partition table before considering storage changes.",
+    "goals": [
+      "List the partition table of the guide’s NVMe device."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Disk /dev/nvme1n1: 20 GiB\nDisklabel type: gpt\n\nDevice             Start      End  Sectors Size Type\n/dev/nvme1n1p1      2048 41940991 41938944  20G Linux filesystem"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the fdisk operation and inspect its exit status.",
+        "sudo fdisk -l …",
+        "sudo fdisk -l /dev/nvme1n1"
+      ]
+    ],
+    "expectedOutput": "Disk /dev/nvme1n1: 20 GiB\nDisklabel type: gpt\n\nDevice             Start      End  Sectors Size Type\n/dev/nvme1n1p1      2048 41940991 41938944  20G Linux filesystem",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/disks/3",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo fdisk -l /dev/nvme1n1",
+                "code": 0
+              }
+            ]
+          },
+          {
+            "kind": "record",
+            "device": "/dev/nvme1n1",
+            "key": "[\"sudo\",\"fdisk\",\"-l\",\"/dev/nvme1n1\"]"
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo fdisk -l /dev/nvme1n1"
+    ],
+    "source": "c1-theory",
+    "manual": [],
+    "transcripts": [
+      {
+        "key": "[\"sudo\",\"fdisk\",\"-l\",\"/dev/nvme1n1\"]",
+        "device": "/dev/nvme1n1",
+        "output": "Disk /dev/nvme1n1: 20 GiB\nDisklabel type: gpt\n\nDevice             Start      End  Sectors Size Type\n/dev/nvme1n1p1      2048 41940991 41938944  20G Linux filesystem"
+      }
+    ]
+  },
+  {
+    "id": "ptask_6_4",
+    "section": "disks",
+    "title": "Task 4: Storage Failure Simulation",
+    "scenario": "Simulate and recover from 4 critical disk failure conditions.",
+    "level": "Intermediate",
+    "source": "c1-task",
+    "mode": "brief",
+    "requirements": [
+      {
+        "text": "Simulate 1: Disk usage reaching 95%.",
+        "checked": false
+      },
+      {
+        "text": "Simulate 2: Filesystem not mounted.",
+        "checked": false
+      },
+      {
+        "text": "Simulate 3: Incorrect /etc/fstab entry.",
+        "checked": false
+      },
+      {
+        "text": "Simulate 4: Insufficient logical volume capacity.",
+        "checked": false
+      },
+      {
+        "text": "Troubleshoot and recover each scenario.",
+        "checked": false
+      }
+    ],
+    "manual": [
+      "Simulate 1: Disk usage reaching 95%.",
+      "Simulate 2: Filesystem not mounted.",
+      "Simulate 3: Incorrect /etc/fstab entry.",
+      "Simulate 4: Insufficient logical volume capacity.",
+      "Troubleshoot and recover each scenario."
+    ],
+    "goals": [],
+    "expectedOutput": "Linux storage management environment with LVM.",
+    "learnLink": "#/disks/1"
+  }
+]

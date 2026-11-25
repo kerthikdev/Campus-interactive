@@ -1,0 +1,118 @@
+{
+  "pages": {
+    "m10/p1/s1": {
+      "markdown": "### Archiving & Sync: tar, gzip, rsync\n\n#### Key Topics Covered:\n- Creating compressed archives: `tar -czvf <archive.tar.gz> <source_dir>`\n- Inspecting contents without extracting: `tar -tzvf <archive.tar.gz>`\n- Extracting archives: `tar -xzvf <archive.tar.gz> -C /destination/`\n- High-velocity differential synchronization with `rsync`:\n  - `-a`: archive mode (preserves permissions, ownership, timestamps, symlinks)\n  - `-v`: verbose\n  - `-z`: compression during transit\n  - `-P`: progress bar and resume interrupted transfers\n  - `--delete`: removes orphaned destination files\n\n```bash\n# Create timestamped tarball\ntar -czvf /backup/app_$(date +%F).tar.gz -C /opt app\n\n# Sync directory\nrsync -avzP --delete /opt/app/ /backup/app_mirror/\n```\n\n#### Lesson Notes & Custom Content:\n*(Instructor content space — add specific lecture notes, video embeds, or lab guidelines here)*",
+      "html": "<h3 id=\"theory-archiving-sync-tar-gzip-rsync\">Archiving &amp; Sync: tar, gzip, rsync</h3><h4 id=\"theory-key-topics-covered\">Key Topics Covered:</h4><ul>\n<li>Creating compressed archives: <code>tar -czvf &lt;archive.tar.gz&gt; &lt;source_dir&gt;</code></li>\n<li>Inspecting contents without extracting: <code>tar -tzvf &lt;archive.tar.gz&gt;</code></li>\n<li>Extracting archives: <code>tar -xzvf &lt;archive.tar.gz&gt; -C /destination/</code></li>\n<li>High-velocity differential synchronization with <code>rsync</code>:<ul>\n<li><code>-a</code>: archive mode (preserves permissions, ownership, timestamps, symlinks)</li>\n<li><code>-v</code>: verbose</li>\n<li><code>-z</code>: compression during transit</li>\n<li><code>-P</code>: progress bar and resume interrupted transfers</li>\n<li><code>--delete</code>: removes orphaned destination files</li>\n</ul>\n</li>\n</ul>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code># Create timestamped tarball\ntar -czvf /backup/app_$(date +%F).tar.gz -C /opt app\n\n# Sync directory\nrsync -avzP --delete /opt/app/ /backup/app_mirror/\n</code></pre></figure>\n<h4 id=\"theory-lesson-notes-custom-content\">Lesson Notes &amp; Custom Content:</h4><p><em>(Instructor content space — add specific lecture notes, video embeds, or lab guidelines here)</em></p>\n",
+      "headings": [
+        {
+          "id": "theory-archiving-sync-tar-gzip-rsync",
+          "label": "Archiving & Sync: tar, gzip, rsync",
+          "depth": 3
+        },
+        {
+          "id": "theory-key-topics-covered",
+          "label": "Key Topics Covered:",
+          "depth": 4
+        },
+        {
+          "id": "theory-lesson-notes-custom-content",
+          "label": "Lesson Notes & Custom Content:",
+          "depth": 4
+        }
+      ]
+    },
+    "m10/p2/s1": {
+      "markdown": "### Incremental Backup Strategies\n\n#### Key Topics Covered:\n- Full backup vs differential vs incremental\n- Space-efficient daily snapshots using `rsync --link-dest` (creates hard links to unchanged files from previous day)\n- Backup retention and pruning using `find -mtime`\n\n```bash\n# Incremental backup using previous backup as reference\nrsync -a --delete --link-dest=/backup/yesterday /source/ /backup/today/\n\n# Prune archives older than 30 days\nfind /backup -name \"*.tar.gz\" -type f -mtime +30 -delete\n```\n\n#### Lesson Notes & Custom Content:\n*(Instructor content space — add specific lecture notes, video embeds, or lab guidelines here)*",
+      "html": "<h3 id=\"theory-incremental-backup-strategies\">Incremental Backup Strategies</h3><h4 id=\"theory-key-topics-covered\">Key Topics Covered:</h4><ul>\n<li>Full backup vs differential vs incremental</li>\n<li>Space-efficient daily snapshots using <code>rsync --link-dest</code> (creates hard links to unchanged files from previous day)</li>\n<li>Backup retention and pruning using <code>find -mtime</code></li>\n</ul>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code># Incremental backup using previous backup as reference\nrsync -a --delete --link-dest=/backup/yesterday /source/ /backup/today/\n\n# Prune archives older than 30 days\nfind /backup -name &quot;*.tar.gz&quot; -type f -mtime +30 -delete\n</code></pre></figure>\n<h4 id=\"theory-lesson-notes-custom-content\">Lesson Notes &amp; Custom Content:</h4><p><em>(Instructor content space — add specific lecture notes, video embeds, or lab guidelines here)</em></p>\n",
+      "headings": [
+        {
+          "id": "theory-incremental-backup-strategies",
+          "label": "Incremental Backup Strategies",
+          "depth": 3
+        },
+        {
+          "id": "theory-key-topics-covered",
+          "label": "Key Topics Covered:",
+          "depth": 4
+        },
+        {
+          "id": "theory-lesson-notes-custom-content",
+          "label": "Lesson Notes & Custom Content:",
+          "depth": 4
+        }
+      ]
+    },
+    "m10/p3/s1": {
+      "markdown": "### Point-in-Time Snapshot Tools\n\n#### Key Topics Covered:\n- Copy-On-Write (COW) snapshot architecture\n- Creating LVM volume snapshots: `lvcreate -L 2G -s -n lv_snap /dev/vg/lv_data`\n- Mounting read-only snapshot for consistent backups\n- Merging / restoring snapshot: `lvconvert --merge`\n- Btrfs and ZFS instantaneous subvolume snapshots\n\n```bash\n# Create 2GB COW snapshot of logical volume\nsudo lvcreate -L 2G -s -n data_snap /dev/vg_storage/lv_data\n\n# Mount snapshot to backup consistent state\nsudo mount -o ro /dev/vg_storage/data_snap /mnt/snapshot\n```\n\n#### Lesson Notes & Custom Content:\n*(Instructor content space — add specific lecture notes, video embeds, or lab guidelines here)*",
+      "html": "<h3 id=\"theory-point-in-time-snapshot-tools\">Point-in-Time Snapshot Tools</h3><h4 id=\"theory-key-topics-covered\">Key Topics Covered:</h4><ul>\n<li>Copy-On-Write (COW) snapshot architecture</li>\n<li>Creating LVM volume snapshots: <code>lvcreate -L 2G -s -n lv_snap /dev/vg/lv_data</code></li>\n<li>Mounting read-only snapshot for consistent backups</li>\n<li>Merging / restoring snapshot: <code>lvconvert --merge</code></li>\n<li>Btrfs and ZFS instantaneous subvolume snapshots</li>\n</ul>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code># Create 2GB COW snapshot of logical volume\nsudo lvcreate -L 2G -s -n data_snap /dev/vg_storage/lv_data\n\n# Mount snapshot to backup consistent state\nsudo mount -o ro /dev/vg_storage/data_snap /mnt/snapshot\n</code></pre></figure>\n<h4 id=\"theory-lesson-notes-custom-content\">Lesson Notes &amp; Custom Content:</h4><p><em>(Instructor content space — add specific lecture notes, video embeds, or lab guidelines here)</em></p>\n",
+      "headings": [
+        {
+          "id": "theory-point-in-time-snapshot-tools",
+          "label": "Point-in-Time Snapshot Tools",
+          "depth": 3
+        },
+        {
+          "id": "theory-key-topics-covered",
+          "label": "Key Topics Covered:",
+          "depth": 4
+        },
+        {
+          "id": "theory-lesson-notes-custom-content",
+          "label": "Lesson Notes & Custom Content:",
+          "depth": 4
+        }
+      ]
+    },
+    "m10/p4/s1": {
+      "markdown": "### Remote Secure Backup: scp, sftp\n\n#### Key Topics Covered:\n- Secure copy over SSH: `scp -P <port> -r <source> <user>@<host>:<dest>`\n- Interactive and batch scriptable SFTP: `sftp -b <batchfile> <user>@<host>`\n- Automating offsite backups with non-interactive SSH keypairs\n\n```bash\n# Push compressed backup to remote storage server\nscp -i ~/.ssh/backup_key /backup/app_latest.tar.gz backup-user@10.0.1.200:/data/incoming/\n```\n\n#### Lesson Notes & Custom Content:\n*(Instructor content space — add specific lecture notes, video embeds, or lab guidelines here)*",
+      "html": "<h3 id=\"theory-remote-secure-backup-scp-sftp\">Remote Secure Backup: scp, sftp</h3><h4 id=\"theory-key-topics-covered\">Key Topics Covered:</h4><ul>\n<li>Secure copy over SSH: <code>scp -P &lt;port&gt; -r &lt;source&gt; &lt;user&gt;@&lt;host&gt;:&lt;dest&gt;</code></li>\n<li>Interactive and batch scriptable SFTP: <code>sftp -b &lt;batchfile&gt; &lt;user&gt;@&lt;host&gt;</code></li>\n<li>Automating offsite backups with non-interactive SSH keypairs</li>\n</ul>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code># Push compressed backup to remote storage server\nscp -i ~/.ssh/backup_key /backup/app_latest.tar.gz backup-user@10.0.1.200:/data/incoming/\n</code></pre></figure>\n<h4 id=\"theory-lesson-notes-custom-content\">Lesson Notes &amp; Custom Content:</h4><p><em>(Instructor content space — add specific lecture notes, video embeds, or lab guidelines here)</em></p>\n",
+      "headings": [
+        {
+          "id": "theory-remote-secure-backup-scp-sftp",
+          "label": "Remote Secure Backup: scp, sftp",
+          "depth": 3
+        },
+        {
+          "id": "theory-key-topics-covered",
+          "label": "Key Topics Covered:",
+          "depth": 4
+        },
+        {
+          "id": "theory-lesson-notes-custom-content",
+          "label": "Lesson Notes & Custom Content:",
+          "depth": 4
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "l_10_1",
+      "routes": [
+        "m10/p1/s1"
+      ],
+      "characters": 876
+    },
+    {
+      "id": "l_10_2",
+      "routes": [
+        "m10/p2/s1"
+      ],
+      "characters": 641
+    },
+    {
+      "id": "l_10_3",
+      "routes": [
+        "m10/p3/s1"
+      ],
+      "characters": 689
+    },
+    {
+      "id": "l_10_4",
+      "routes": [
+        "m10/p4/s1"
+      ],
+      "characters": 560
+    }
+  ]
+}

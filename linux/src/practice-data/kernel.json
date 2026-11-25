@@ -1,0 +1,200 @@
+[
+  {
+    "id": "l_15_2-02cb4afd14c3",
+    "section": "kernel",
+    "title": "Kernel modules (lsmod, modprobe)",
+    "level": "Beginner",
+    "scenario": "Use the lsmod example from Kernel modules (lsmod, modprobe) to inspect or change the lab sandbox.",
+    "goals": [
+      "Run the example with lsmod · lsmod | grep -i overlay",
+      "Run the example with modinfo · modinfo overlay",
+      "Run the example with modprobe · sudo modprobe overlay"
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "overlay              204800  0"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "filename:       /lib/modules/6.8.0-45-generic/kernel/fs/overlayfs/overlay.ko\nlicense:        GPL\ndescription:    Overlay filesystem"
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the lsmod operation and inspect its exit status.",
+        "lsmod -i …",
+        "lsmod | grep -i overlay"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the modinfo operation and inspect its exit status.",
+        "modinfo …",
+        "modinfo overlay"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the modprobe operation and inspect its exit status.",
+        "sudo modprobe …",
+        "sudo modprobe overlay"
+      ]
+    ],
+    "expectedOutput": "filename:       /lib/modules/6.8.0-45-generic/kernel/fs/overlayfs/overlay.ko\nlicense:        GPL\ndescription:    Overlay filesystem",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/kernel/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "lsmod | grep -i overlay",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "modinfo overlay",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo modprobe overlay",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "lsmod | grep -i overlay",
+      "modinfo overlay",
+      "sudo modprobe overlay"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 15,
+      "lesson": "l_15_2",
+      "markdownLine": 12
+    },
+    "manual": []
+  },
+  {
+    "id": "ptask_15_2",
+    "section": "kernel",
+    "title": "Task 2: Kernel Module Management",
+    "scenario": "Manage loadable kernel modules and kernel dmesg ring buffer.",
+    "level": "Intermediate",
+    "source": "c1-task",
+    "mode": "brief",
+    "requirements": [
+      {
+        "text": "Display loaded modules with lsmod.",
+        "checked": false
+      },
+      {
+        "text": "Inspect module information with modinfo.",
+        "checked": false
+      },
+      {
+        "text": "Identify module dependencies.",
+        "checked": false
+      },
+      {
+        "text": "Explore modprobe operations.",
+        "checked": false
+      },
+      {
+        "text": "Inspect kernel messages with dmesg -T.",
+        "checked": false
+      }
+    ],
+    "manual": [
+      "Display loaded modules with lsmod.",
+      "Inspect module information with modinfo.",
+      "Identify module dependencies.",
+      "Explore modprobe operations.",
+      "Inspect kernel messages with dmesg -T."
+    ],
+    "goals": [],
+    "expectedOutput": "Kernel driver and module inventory.",
+    "learnLink": "#/kernel/1"
+  },
+  {
+    "id": "asgn_15_2",
+    "section": "kernel",
+    "title": "Assignment 15.2 – Kernel Module Management",
+    "scenario": "Inspect loadable drivers, modprobe operations, and dmesg ring buffer.",
+    "level": "hard",
+    "source": "c1-assignment",
+    "mode": "brief",
+    "requirements": [
+      {
+        "text": "Display the running kernel version.",
+        "checked": false
+      },
+      {
+        "text": "List loaded kernel modules using lsmod.",
+        "checked": false
+      },
+      {
+        "text": "Inspect a module using modinfo.",
+        "checked": false
+      },
+      {
+        "text": "Explore modprobe.",
+        "checked": false
+      },
+      {
+        "text": "Inspect kernel messages using dmesg.",
+        "checked": false
+      },
+      {
+        "text": "Identify the modules loaded during boot.",
+        "checked": false
+      },
+      {
+        "text": "Explain the difference between kernel modules and applications.",
+        "checked": false
+      }
+    ],
+    "manual": [
+      "Display the running kernel version.",
+      "List loaded kernel modules using lsmod.",
+      "Inspect a module using modinfo.",
+      "Explore modprobe.",
+      "Inspect kernel messages using dmesg.",
+      "Identify the modules loaded during boot.",
+      "Explain the difference between kernel modules and applications."
+    ],
+    "goals": [],
+    "learnLink": "#/kernel/1"
+  }
+]

@@ -1,0 +1,1490 @@
+[
+  {
+    "id": "c1-lab-groups",
+    "section": "groups",
+    "title": "Lab 2 · Group-based collaboration",
+    "level": "Beginner",
+    "scenario": "Use a shared group to give a team access to the same project directory.",
+    "goals": [
+      "Create the developers group",
+      "Add Alice and Bob as supplementary members",
+      "Create /srv/projects/webapp",
+      "Configure group ownership and setgid",
+      "Verify access using fresh processes or login sessions"
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 3,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 3,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 4,
+        "exitCode": 0,
+        "output": "uid=1001(alice) gid=1001(alice) groups=1001(alice),1003(developers)"
+      },
+      {
+        "goal": 4,
+        "exitCode": 0,
+        "output": "drwxrws--- 2 root  developers  4096 Nov 25 09:00 /srv/projects/webapp"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the groupadd operation and inspect its exit status.",
+        "sudo groupadd …",
+        "sudo groupadd developers"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the usermod operation and inspect its exit status.",
+        "sudo usermod -aG …\nsudo usermod -aG …",
+        "sudo usermod -aG developers alice\nsudo usermod -aG developers bob"
+      ],
+      [
+        "Start with the parent directory. For a nested path, one flag can create the missing parents.",
+        "sudo mkdir -p …",
+        "sudo mkdir -p /srv/projects/webapp"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the chown operation and inspect its exit status.",
+        "sudo chown …\nsudo chmod …",
+        "sudo chown root:developers /srv/projects/webapp\nsudo chmod 2770 /srv/projects/webapp"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the -u operation and inspect its exit status.",
+        "sudo -u -u …\nsudo -u -u -ld …",
+        "sudo -u alice id\nsudo -u bob ls -ld /srv/projects/webapp"
+      ]
+    ],
+    "expectedOutput": "drwxrws--- 2 root  developers  4096 Nov 25 09:00 /srv/projects/webapp",
+    "verify": [],
+    "commonMistake": {
+      "command": "groupadd developers",
+      "code": 1,
+      "message": "groupadd: Permission denied."
+    },
+    "learnLink": "#/groups/5",
+    "fixtures": {
+      "accounts": {
+        "alice": {
+          "uid": 1001,
+          "group": "alice",
+          "home": "/home/alice",
+          "shell": "/bin/bash",
+          "createHome": true,
+          "password": true
+        },
+        "bob": {
+          "uid": 1002,
+          "group": "bob",
+          "home": "/home/bob",
+          "shell": "/bin/bash",
+          "createHome": true
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo groupadd developers",
+                "code": 0
+              }
+            ]
+          },
+          {
+            "kind": "state",
+            "path": [
+              "groups",
+              "developers"
+            ],
+            "value": 1003
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo usermod -aG developers alice",
+                "code": 0
+              },
+              {
+                "command": "sudo usermod -aG developers bob",
+                "code": 0
+              }
+            ]
+          },
+          {
+            "kind": "state",
+            "path": [
+              "accounts",
+              "alice"
+            ],
+            "value": {
+              "groups": [
+                "developers"
+              ],
+              "uid": 1001,
+              "group": "alice",
+              "home": "/home/alice",
+              "shell": "/bin/bash",
+              "createHome": true,
+              "password": true
+            }
+          },
+          {
+            "kind": "state",
+            "path": [
+              "accounts",
+              "bob"
+            ],
+            "value": {
+              "groups": [
+                "developers"
+              ],
+              "uid": 1002,
+              "group": "bob",
+              "home": "/home/bob",
+              "shell": "/bin/bash",
+              "createHome": true
+            }
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo mkdir -p /srv/projects/webapp",
+                "code": 0
+              }
+            ]
+          },
+          {
+            "kind": "file",
+            "path": "/srv/projects",
+            "fields": {
+              "type": "dir",
+              "mode": "rwxr-xr-x",
+              "owner": "root",
+              "group": "root"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo chown root:developers /srv/projects/webapp",
+                "code": 0
+              },
+              {
+                "command": "sudo chmod 2770 /srv/projects/webapp",
+                "code": 0
+              }
+            ]
+          },
+          {
+            "kind": "file",
+            "path": "/srv/projects/webapp",
+            "fields": {
+              "type": "dir",
+              "mode": "rwxrws---",
+              "owner": "root",
+              "group": "developers"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo -u alice id",
+                "code": 0
+              },
+              {
+                "command": "sudo -u bob ls -ld /srv/projects/webapp",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo groupadd developers",
+      "sudo usermod -aG developers alice",
+      "sudo usermod -aG developers bob",
+      "sudo mkdir -p /srv/projects/webapp",
+      "sudo chown root:developers /srv/projects/webapp",
+      "sudo chmod 2770 /srv/projects/webapp",
+      "sudo -u alice id",
+      "sudo -u bob ls -ld /srv/projects/webapp"
+    ],
+    "source": "c1-theory",
+    "manual": []
+  },
+  {
+    "id": "l_1_guide-fixture-4e784a373e4a",
+    "section": "groups",
+    "title": "Primary vs supplementary groups",
+    "level": "Beginner",
+    "scenario": "Use the id example from Primary vs supplementary groups with its named prerequisites in a prepared sandbox.",
+    "goals": [
+      "Run the example and check the terminal result."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "uid=1001(alice) gid=1001(alice) groups=1001(alice),2000(developers)"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the id operation and inspect its exit status.",
+        "id …",
+        "id alice"
+      ]
+    ],
+    "expectedOutput": "uid=1001(alice) gid=1001(alice) groups=1001(alice),2000(developers)",
+    "verify": [
+      "id alice"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/groups/1",
+    "fixtures": {
+      "files": {},
+      "accounts": {
+        "alice": {
+          "uid": 1001,
+          "group": "alice",
+          "home": "/home/alice",
+          "shell": "/bin/bash",
+          "createHome": true,
+          "password": true,
+          "groups": [
+            "developers"
+          ]
+        }
+      },
+      "groups": {
+        "developers": 2000
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "id alice",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "id alice"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 1,
+      "lesson": "l_1_guide",
+      "markdownLine": 106
+    },
+    "manual": []
+  },
+  {
+    "id": "l_1_guide-fixture-9d5e61717ccf",
+    "section": "groups",
+    "title": "Primary vs supplementary groups",
+    "level": "Beginner",
+    "scenario": "Use the groups example from Primary vs supplementary groups with its named prerequisites in a prepared sandbox.",
+    "goals": [
+      "Run the example and check the terminal result."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "alice : alice developers"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the groups operation and inspect its exit status.",
+        "groups …",
+        "groups alice"
+      ]
+    ],
+    "expectedOutput": "alice : alice developers",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/groups/1",
+    "fixtures": {
+      "files": {},
+      "accounts": {
+        "alice": {
+          "uid": 1001,
+          "group": "alice",
+          "home": "/home/alice",
+          "shell": "/bin/bash",
+          "createHome": true,
+          "password": true,
+          "groups": [
+            "developers"
+          ]
+        }
+      },
+      "groups": {
+        "developers": 2000
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "groups alice",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "groups alice"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 1,
+      "lesson": "l_1_guide",
+      "markdownLine": 108
+    },
+    "manual": []
+  },
+  {
+    "id": "l_1_guide-fixture-c4f5b893a7c8",
+    "section": "groups",
+    "title": "Primary vs supplementary groups",
+    "level": "Beginner",
+    "scenario": "Use the getent example from Primary vs supplementary groups with its named prerequisites in a prepared sandbox.",
+    "goals": [
+      "Run the example and check the terminal result."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "alice:x:1001:1001::/home/alice:/bin/bash"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the getent operation and inspect its exit status.",
+        "getent …",
+        "getent passwd alice"
+      ]
+    ],
+    "expectedOutput": "alice:x:1001:1001::/home/alice:/bin/bash",
+    "verify": [
+      "getent passwd alice"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/groups/1",
+    "fixtures": {
+      "files": {},
+      "accounts": {
+        "alice": {
+          "uid": 1001,
+          "group": "alice",
+          "home": "/home/alice",
+          "shell": "/bin/bash",
+          "createHome": true,
+          "password": true,
+          "groups": [
+            "developers"
+          ]
+        }
+      },
+      "groups": {
+        "developers": 2000
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "getent passwd alice",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "getent passwd alice"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 1,
+      "lesson": "l_1_guide",
+      "markdownLine": 109
+    },
+    "manual": []
+  },
+  {
+    "id": "l_1_guide-fixture-8fc0ee314e46",
+    "section": "groups",
+    "title": "Primary vs supplementary groups",
+    "level": "Beginner",
+    "scenario": "Use the getent example from Primary vs supplementary groups with its named prerequisites in a prepared sandbox.",
+    "goals": [
+      "Run the example and check the terminal result."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "developers:x:2000:"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the getent operation and inspect its exit status.",
+        "getent …",
+        "getent group developers"
+      ]
+    ],
+    "expectedOutput": "developers:x:2000:",
+    "verify": [
+      "getent group developers"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/groups/1",
+    "fixtures": {
+      "files": {},
+      "accounts": {},
+      "groups": {
+        "developers": 2000
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "getent group developers",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "getent group developers"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 1,
+      "lesson": "l_1_guide",
+      "markdownLine": 110
+    },
+    "manual": []
+  },
+  {
+    "id": "l_1_guide-3935fe2447ac",
+    "section": "groups",
+    "title": "Primary vs supplementary groups",
+    "level": "Beginner",
+    "scenario": "Use the whoami example from Primary vs supplementary groups to inspect or change the lab sandbox.",
+    "goals": [
+      "Run the example with whoami · whoami",
+      "Inspect identity with id · id",
+      "Run the example with groups · groups"
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "alex"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "uid=1000(alex) gid=1000(alex) groups=1000(alex),27(sudo)"
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": "alex sudo"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the whoami operation and inspect its exit status.",
+        "whoami",
+        "whoami"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the id operation and inspect its exit status.",
+        "id",
+        "id"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the groups operation and inspect its exit status.",
+        "groups",
+        "groups"
+      ]
+    ],
+    "expectedOutput": "alex sudo",
+    "verify": [
+      "id"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/groups/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "whoami",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "id",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "groups",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "whoami",
+      "id",
+      "groups"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 1,
+      "lesson": "l_1_guide",
+      "markdownLine": 104
+    },
+    "manual": []
+  },
+  {
+    "id": "l_1_guide-d4895ca38304",
+    "section": "groups",
+    "title": "Create a group",
+    "level": "Beginner",
+    "scenario": "Use the groupadd example from Create a group to inspect or change the lab sandbox.",
+    "goals": [
+      "Create a group with groupadd."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the groupadd operation and inspect its exit status.",
+        "sudo groupadd …",
+        "sudo groupadd developers"
+      ]
+    ],
+    "expectedOutput": "The command completes without printing output.",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/groups/2",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo groupadd developers",
+                "code": 0
+              }
+            ]
+          },
+          {
+            "kind": "state",
+            "path": [
+              "groups",
+              "developers"
+            ],
+            "value": 1001
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo groupadd developers"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 1,
+      "lesson": "l_1_guide",
+      "markdownLine": 340
+    },
+    "manual": []
+  },
+  {
+    "id": "l_1_guide-a4145c442407",
+    "section": "groups",
+    "title": "Create a group",
+    "level": "Beginner",
+    "scenario": "Use the groupadd example from Create a group to inspect or change the lab sandbox.",
+    "goals": [
+      "Create a group with groupadd."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the groupadd operation and inspect its exit status.",
+        "sudo groupadd -g …",
+        "sudo groupadd -g 2500 devops"
+      ]
+    ],
+    "expectedOutput": "The command completes without printing output.",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/groups/2",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo groupadd -g 2500 devops",
+                "code": 0
+              }
+            ]
+          },
+          {
+            "kind": "state",
+            "path": [
+              "groups",
+              "devops"
+            ],
+            "value": 2500
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo groupadd -g 2500 devops"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 1,
+      "lesson": "l_1_guide",
+      "markdownLine": 360
+    },
+    "manual": []
+  },
+  {
+    "id": "l_1_guide-fixture-b515f7f27463",
+    "section": "groups",
+    "title": "Add users to groups",
+    "level": "Beginner",
+    "scenario": "Use the usermod example from Add users to groups with its named prerequisites in a prepared sandbox.",
+    "goals": [
+      "Run the example and check the terminal result."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the usermod operation and inspect its exit status.",
+        "sudo usermod -aG …",
+        "sudo usermod -aG developers alice"
+      ]
+    ],
+    "expectedOutput": "The command completes without printing output.",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/groups/3",
+    "fixtures": {
+      "files": {},
+      "accounts": {
+        "alice": {
+          "uid": 1001,
+          "group": "alice",
+          "home": "/home/alice",
+          "shell": "/bin/bash",
+          "createHome": true,
+          "password": true,
+          "groups": [
+            "developers"
+          ]
+        }
+      },
+      "groups": {
+        "developers": 2000
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo usermod -aG developers alice",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo usermod -aG developers alice"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 1,
+      "lesson": "l_1_guide",
+      "markdownLine": 366
+    },
+    "manual": []
+  },
+  {
+    "id": "l_1_guide-fixture-02c5edb0863c",
+    "section": "groups",
+    "title": "Add users to groups",
+    "level": "Beginner",
+    "scenario": "Use the usermod example from Add users to groups with its named prerequisites in a prepared sandbox.",
+    "goals": [
+      "Run the example and check the terminal result."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the usermod operation and inspect its exit status.",
+        "sudo usermod -aG …",
+        "sudo usermod -aG developers bob"
+      ]
+    ],
+    "expectedOutput": "The command completes without printing output.",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/groups/3",
+    "fixtures": {
+      "files": {},
+      "accounts": {
+        "bob": {
+          "uid": 1002,
+          "group": "bob",
+          "home": "/home/bob",
+          "shell": "/bin/bash",
+          "createHome": true,
+          "password": true
+        }
+      },
+      "groups": {
+        "developers": 2000
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo usermod -aG developers bob",
+                "code": 0
+              }
+            ]
+          },
+          {
+            "kind": "state",
+            "path": [
+              "accounts",
+              "bob"
+            ],
+            "value": {
+              "groups": [
+                "developers"
+              ],
+              "uid": 1002,
+              "group": "bob",
+              "home": "/home/bob",
+              "shell": "/bin/bash",
+              "createHome": true,
+              "password": true
+            }
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo usermod -aG developers bob"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 1,
+      "lesson": "l_1_guide",
+      "markdownLine": 380
+    },
+    "manual": []
+  },
+  {
+    "id": "l_1_guide-fixture-72048d2247cd",
+    "section": "groups",
+    "title": "Add users to groups",
+    "level": "Beginner",
+    "scenario": "Use the usermod example from Add users to groups with its named prerequisites in a prepared sandbox.",
+    "goals": [
+      "Run the example and check the terminal result."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the usermod operation and inspect its exit status.",
+        "sudo usermod -aG …",
+        "sudo usermod -aG developers charlie"
+      ]
+    ],
+    "expectedOutput": "The command completes without printing output.",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/groups/3",
+    "fixtures": {
+      "files": {},
+      "accounts": {
+        "charlie": {
+          "uid": 1005,
+          "group": "charlie",
+          "home": "/home/charlie",
+          "shell": "/bin/bash",
+          "createHome": true
+        }
+      },
+      "groups": {
+        "developers": 2000
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo usermod -aG developers charlie",
+                "code": 0
+              }
+            ]
+          },
+          {
+            "kind": "state",
+            "path": [
+              "accounts",
+              "charlie"
+            ],
+            "value": {
+              "groups": [
+                "developers"
+              ],
+              "uid": 1005,
+              "group": "charlie",
+              "home": "/home/charlie",
+              "shell": "/bin/bash",
+              "createHome": true
+            }
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo usermod -aG developers charlie"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 1,
+      "lesson": "l_1_guide",
+      "markdownLine": 381
+    },
+    "manual": []
+  },
+  {
+    "id": "l_1_guide-fixture-29b61c828e3f",
+    "section": "groups",
+    "title": "Remove a user from a group",
+    "level": "Beginner",
+    "scenario": "Use the gpasswd example from Remove a user from a group with its named prerequisites in a prepared sandbox.",
+    "goals": [
+      "Run the example and check the terminal result."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Removing user alice from group developers"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the gpasswd operation and inspect its exit status.",
+        "sudo gpasswd -d …",
+        "sudo gpasswd -d alice developers"
+      ]
+    ],
+    "expectedOutput": "Removing user alice from group developers",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/groups/3",
+    "fixtures": {
+      "files": {},
+      "accounts": {
+        "alice": {
+          "uid": 1001,
+          "group": "alice",
+          "home": "/home/alice",
+          "shell": "/bin/bash",
+          "createHome": true,
+          "password": true,
+          "groups": [
+            "developers"
+          ]
+        }
+      },
+      "groups": {
+        "developers": 2000
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo gpasswd -d alice developers",
+                "code": 0
+              }
+            ]
+          },
+          {
+            "kind": "state",
+            "path": [
+              "accounts",
+              "alice"
+            ],
+            "value": {
+              "groups": [],
+              "uid": 1001,
+              "group": "alice",
+              "home": "/home/alice",
+              "shell": "/bin/bash",
+              "createHome": true,
+              "password": true
+            }
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo gpasswd -d alice developers"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 1,
+      "lesson": "l_1_guide",
+      "markdownLine": 405
+    },
+    "manual": []
+  },
+  {
+    "id": "l_1_guide-fixture-662ae00a43b8",
+    "section": "groups",
+    "title": "Change a primary group",
+    "level": "Beginner",
+    "scenario": "Use the usermod example from Change a primary group with its named prerequisites in a prepared sandbox.",
+    "goals": [
+      "Run the example and check the terminal result."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the usermod operation and inspect its exit status.",
+        "sudo usermod -g …",
+        "sudo usermod -g developers alice"
+      ]
+    ],
+    "expectedOutput": "The command completes without printing output.",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/groups/3",
+    "fixtures": {
+      "files": {},
+      "accounts": {
+        "alice": {
+          "uid": 1001,
+          "group": "alice",
+          "home": "/home/alice",
+          "shell": "/bin/bash",
+          "createHome": true,
+          "password": true,
+          "groups": [
+            "developers"
+          ]
+        }
+      },
+      "groups": {
+        "developers": 2000
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo usermod -g developers alice",
+                "code": 0
+              }
+            ]
+          },
+          {
+            "kind": "state",
+            "path": [
+              "accounts",
+              "alice"
+            ],
+            "value": {
+              "groups": [
+                "developers"
+              ],
+              "uid": 1001,
+              "group": "developers",
+              "home": "/home/alice",
+              "shell": "/bin/bash",
+              "createHome": true,
+              "password": true
+            }
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo usermod -g developers alice"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 1,
+      "lesson": "l_1_guide",
+      "markdownLine": 413
+    },
+    "manual": []
+  },
+  {
+    "id": "l_1_guide-fixture-4a5454bebe8e",
+    "section": "groups",
+    "title": "Rename or delete groups",
+    "level": "Beginner",
+    "scenario": "Use the groupmod example from Rename or delete groups with its named prerequisites in a prepared sandbox.",
+    "goals": [
+      "Run the example and check the terminal result."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the groupmod operation and inspect its exit status.",
+        "sudo groupmod -n …",
+        "sudo groupmod -n engineering developers"
+      ]
+    ],
+    "expectedOutput": "The command completes without printing output.",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/groups/4",
+    "fixtures": {
+      "files": {},
+      "accounts": {},
+      "groups": {
+        "developers": 2000
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo groupmod -n engineering developers",
+                "code": 0
+              }
+            ]
+          },
+          {
+            "kind": "state",
+            "path": [
+              "groups",
+              "developers"
+            ],
+            "absent": true
+          },
+          {
+            "kind": "state",
+            "path": [
+              "groups",
+              "engineering"
+            ],
+            "value": 2000
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo groupmod -n engineering developers"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 1,
+      "lesson": "l_1_guide",
+      "markdownLine": 423
+    },
+    "manual": []
+  },
+  {
+    "id": "l_1_guide-fixture-382998440659",
+    "section": "groups",
+    "title": "Rename or delete groups",
+    "level": "Beginner",
+    "scenario": "Use the groupdel example from Rename or delete groups with its named prerequisites in a prepared sandbox.",
+    "goals": [
+      "Run the example and check the terminal result."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the groupdel operation and inspect its exit status.",
+        "sudo groupdel …",
+        "sudo groupdel engineering"
+      ]
+    ],
+    "expectedOutput": "The command completes without printing output.",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/groups/6",
+    "fixtures": {
+      "files": {},
+      "accounts": {},
+      "groups": {
+        "engineering": 2001
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo groupdel engineering",
+                "code": 0
+              }
+            ]
+          },
+          {
+            "kind": "state",
+            "path": [
+              "groups",
+              "engineering"
+            ],
+            "absent": true
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo groupdel engineering"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 1,
+      "lesson": "l_1_guide",
+      "markdownLine": 429
+    },
+    "manual": []
+  },
+  {
+    "id": "l_1_guide-fixture-87e4eac96071",
+    "section": "groups",
+    "title": "Scenario 3: Group membership changed but access still fails",
+    "level": "Beginner",
+    "scenario": "Use the ls example from Scenario 3: Group membership changed but access still fails with its named prerequisites in a prepared sandbox.",
+    "goals": [
+      "Run the example and check the terminal result."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "drwxrws--- 2 root  developers  4096 Nov 25 09:00 /srv/projects/webapp"
+      }
+    ],
+    "hints": [
+      [
+        "Choose the directory or file to inspect. Options control which details are shown.",
+        "ls -ld …",
+        "ls -ld /srv/projects/webapp"
+      ]
+    ],
+    "expectedOutput": "drwxrws--- 2 root  developers  4096 Nov 25 09:00 /srv/projects/webapp",
+    "verify": [
+      "ls -ld /srv/projects/webapp"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/groups/3",
+    "fixtures": {
+      "files": {
+        "/srv/projects/webapp": [
+          null,
+          "root",
+          "rwxrws---",
+          "developers"
+        ]
+      },
+      "accounts": {},
+      "groups": {}
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "ls -ld /srv/projects/webapp",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "ls -ld /srv/projects/webapp"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 1,
+      "lesson": "l_1_guide",
+      "markdownLine": 1321
+    },
+    "manual": []
+  },
+  {
+    "id": "l_1_guide-ca5aa719e0c5",
+    "section": "groups",
+    "title": "Scenario 3: Group membership changed but access still fails",
+    "level": "Beginner",
+    "scenario": "Use the id example from Scenario 3: Group membership changed but access still fails to inspect or change the lab sandbox.",
+    "goals": [
+      "Inspect identity with id."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "uid=1000(alex) gid=1000(alex) groups=1000(alex),27(sudo)"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the id operation and inspect its exit status.",
+        "id",
+        "id"
+      ]
+    ],
+    "expectedOutput": "uid=1000(alex) gid=1000(alex) groups=1000(alex),27(sudo)",
+    "verify": [
+      "id"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/groups/3",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "id",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "id"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 1,
+      "lesson": "l_1_guide",
+      "markdownLine": 1327
+    },
+    "manual": []
+  }
+]

@@ -1,0 +1,848 @@
+{
+  "pages": {
+    "m08/overview/s1": {
+      "markdown": "# Linux Administration Masterclass — Module 8: Service Management\n\nBeginner → Intermediate → Advanced → Production DevOps / Cloud / SRE\n\n**Service management** is the process of starting, stopping, supervising, configuring, monitoring, and recovering long-running applications and background processes on Linux.\n\nModern Ubuntu, Debian, RHEL, Rocky Linux, and Amazon Linux 2023 systems commonly use **systemd** as their service manager.\n\nBy the end of this module, you should be able to manage production services, configure automatic startup, create custom systemd units, investigate failures using `journalctl`, and design reliable service recovery.\n\n## Module roadmap\n\n1. Linux services and daemons\n2. systemd architecture and PID 1\n3. `systemctl` commands\n4. Service states and unit files\n5. Starting services at boot\n6. Service dependencies and ordering\n7. Service logs with `journalctl`\n8. Creating a custom Python service\n9. Restart policies and graceful shutdown\n10. Service security and resource limits\n11. Production troubleshooting\n12. Hands-on labs and interview questions\n",
+      "html": "<h3 id=\"theory-linux-administration-masterclass-module-8-service-management\">Linux Administration Masterclass — Module 8: Service Management</h3><p>Beginner → Intermediate → Advanced → Production DevOps / Cloud / SRE</p>\n<p><strong>Service management</strong> is the process of starting, stopping, supervising, configuring, monitoring, and recovering long-running applications and background processes on Linux.</p>\n<p>Modern Ubuntu, Debian, RHEL, Rocky Linux, and Amazon Linux 2023 systems commonly use <strong>systemd</strong> as their service manager.</p>\n<p>By the end of this module, you should be able to manage production services, configure automatic startup, create custom systemd units, investigate failures using <code>journalctl</code>, and design reliable service recovery.</p>\n<h4 id=\"theory-module-roadmap\">Module roadmap</h4><ol>\n<li>Linux services and daemons</li>\n<li>systemd architecture and PID 1</li>\n<li><code>systemctl</code> commands</li>\n<li>Service states and unit files</li>\n<li>Starting services at boot</li>\n<li>Service dependencies and ordering</li>\n<li>Service logs with <code>journalctl</code></li>\n<li>Creating a custom Python service</li>\n<li>Restart policies and graceful shutdown</li>\n<li>Service security and resource limits</li>\n<li>Production troubleshooting</li>\n<li>Hands-on labs and interview questions</li>\n</ol>\n",
+      "headings": [
+        {
+          "id": "theory-linux-administration-masterclass-module-8-service-management",
+          "label": "Linux Administration Masterclass — Module 8: Service Management",
+          "depth": 1
+        },
+        {
+          "id": "theory-module-roadmap",
+          "label": "Module roadmap",
+          "depth": 2
+        }
+      ]
+    },
+    "m08/p1/s1": {
+      "markdown": "## 1. What is a Linux service?\n\nA Linux service is a program or workload managed to perform a particular function, often over an extended period.\n\nExamples include:\n\n| Service           | Purpose                      | Typical unit                      |\n| ----------------- | ---------------------------- | --------------------------------- |\n| SSH               | Remote server administration | `ssh.service` or `sshd.service`   |\n| Nginx             | Web server / reverse proxy   | `nginx.service`                   |\n| Docker            | Container runtime daemon     | `docker.service`                  |\n| PostgreSQL        | Database server              | `postgresql.service`              |\n| Cron              | Scheduled task execution     | `cron.service` or `crond.service` |\n| Custom Python API | Application backend          | `myapp.service`                   |\n\nA service may run continuously, start on demand, or execute briefly and exit. Not every systemd service is a permanent background process.\n\n### What is a daemon?\n\nA **daemon** is a background process that provides a system or application function, often without an interactive terminal.\n\nExamples:\n\n- `sshd` — SSH daemon\n- `dockerd` — Docker daemon\n- `crond` — Cron daemon\n- `systemd-journald` — Journal logging daemon\n\n**Process vs daemon vs service:**\n\n| Term    | Meaning                                                              |\n| ------- | -------------------------------------------------------------------- |\n| Process | Running instance of a program                                        |\n| Daemon  | Background process providing a function                              |\n| Service | Managed workload or function, commonly represented by a systemd unit |\n",
+      "html": "<h3 id=\"theory-1-what-is-a-linux-service\">1. What is a Linux service?</h3><p>A Linux service is a program or workload managed to perform a particular function, often over an extended period.</p>\n<p>Examples include:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Service</th>\n<th>Purpose</th>\n<th>Typical unit</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>SSH</td>\n<td>Remote server administration</td>\n<td><code>ssh.service</code> or <code>sshd.service</code></td>\n</tr>\n<tr>\n<td>Nginx</td>\n<td>Web server / reverse proxy</td>\n<td><code>nginx.service</code></td>\n</tr>\n<tr>\n<td>Docker</td>\n<td>Container runtime daemon</td>\n<td><code>docker.service</code></td>\n</tr>\n<tr>\n<td>PostgreSQL</td>\n<td>Database server</td>\n<td><code>postgresql.service</code></td>\n</tr>\n<tr>\n<td>Cron</td>\n<td>Scheduled task execution</td>\n<td><code>cron.service</code> or <code>crond.service</code></td>\n</tr>\n<tr>\n<td>Custom Python API</td>\n<td>Application backend</td>\n<td><code>myapp.service</code></td>\n</tr>\n</tbody></table>\n</div>\n<p>A service may run continuously, start on demand, or execute briefly and exit. Not every systemd service is a permanent background process.</p>\n<h4 id=\"theory-what-is-a-daemon\">What is a daemon?</h4><p>A <strong>daemon</strong> is a background process that provides a system or application function, often without an interactive terminal.</p>\n<p>Examples:</p>\n<ul>\n<li><code>sshd</code> — SSH daemon</li>\n<li><code>dockerd</code> — Docker daemon</li>\n<li><code>crond</code> — Cron daemon</li>\n<li><code>systemd-journald</code> — Journal logging daemon</li>\n</ul>\n<p><strong>Process vs daemon vs service:</strong></p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Term</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Process</td>\n<td>Running instance of a program</td>\n</tr>\n<tr>\n<td>Daemon</td>\n<td>Background process providing a function</td>\n</tr>\n<tr>\n<td>Service</td>\n<td>Managed workload or function, commonly represented by a systemd unit</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-1-what-is-a-linux-service",
+          "label": "1. What is a Linux service?",
+          "depth": 2
+        },
+        {
+          "id": "theory-what-is-a-daemon",
+          "label": "What is a daemon?",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p2/s1": {
+      "markdown": "## 2. How systemd works internally\n\n`systemd` is a Linux system and service manager.\n\nOn many Linux hosts, it runs as **PID 1**, making it responsible for system initialization and coordinating services.\n\nCheck PID 1:\n\n```bash\nps -p 1 -o pid,comm,args\n```\n\nExpected on a typical systemd host:\n\n```text\nPID COMMAND  COMMAND\n  1 systemd  /sbin/init\n```\n\nThe command line varies by distribution.\n\n### systemd architecture\n\n| Component | Role |\n| --- | --- |\n| Administrator | Runs `systemctl start nginx` |\n| systemctl | Client communicating with systemd |\n| systemd manager — PID 1 | Unit dependencies, lifecycle, supervision and cgroups |\n| Managed services | nginx.service, docker.service and myapp.service |\n",
+      "html": "<h3 id=\"theory-2-how-systemd-works-internally\">2. How systemd works internally</h3><p><code>systemd</code> is a Linux system and service manager.</p>\n<p>On many Linux hosts, it runs as <strong>PID 1</strong>, making it responsible for system initialization and coordinating services.</p>\n<p>Check PID 1:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ps -p 1 -o pid,comm,args\n</code></pre></figure>\n<p>Expected on a typical systemd host:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>PID COMMAND  COMMAND\n  1 systemd  /sbin/init\n</code></pre></figure>\n<p>The command line varies by distribution.</p>\n<h4 id=\"theory-systemd-architecture\">systemd architecture</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Component</th>\n<th>Role</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Administrator</td>\n<td>Runs <code>systemctl start nginx</code></td>\n</tr>\n<tr>\n<td>systemctl</td>\n<td>Client communicating with systemd</td>\n</tr>\n<tr>\n<td>systemd manager — PID 1</td>\n<td>Unit dependencies, lifecycle, supervision and cgroups</td>\n</tr>\n<tr>\n<td>Managed services</td>\n<td>nginx.service, docker.service and myapp.service</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-2-how-systemd-works-internally",
+          "label": "2. How systemd works internally",
+          "depth": 2
+        },
+        {
+          "id": "theory-systemd-architecture",
+          "label": "systemd architecture",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p2/s2": {
+      "markdown": "### Important systemd components\n\n| Component   | Function                                                     |\n| ----------- | ------------------------------------------------------------ |\n| `systemd`   | System and service manager                                   |\n| `systemctl` | Controls and inspects units                                  |\n| `journald`  | Collects journal logs                                        |\n| Unit files  | Describe services, sockets, mounts, timers, and dependencies |\n| Targets     | Group units into boot or operational states                  |\n| cgroups     | Track and control service process groups                     |\n\nA major benefit of systemd is that it tracks services using cgroups, not merely by searching for process names.\n",
+      "html": "<h3 id=\"theory-important-systemd-components\">Important systemd components</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Component</th>\n<th>Function</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>systemd</code></td>\n<td>System and service manager</td>\n</tr>\n<tr>\n<td><code>systemctl</code></td>\n<td>Controls and inspects units</td>\n</tr>\n<tr>\n<td><code>journald</code></td>\n<td>Collects journal logs</td>\n</tr>\n<tr>\n<td>Unit files</td>\n<td>Describe services, sockets, mounts, timers, and dependencies</td>\n</tr>\n<tr>\n<td>Targets</td>\n<td>Group units into boot or operational states</td>\n</tr>\n<tr>\n<td>cgroups</td>\n<td>Track and control service process groups</td>\n</tr>\n</tbody></table>\n</div>\n<p>A major benefit of systemd is that it tracks services using cgroups, not merely by searching for process names.</p>\n",
+      "headings": [
+        {
+          "id": "theory-important-systemd-components",
+          "label": "Important systemd components",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p3/s1": {
+      "markdown": "## 3. Managing services with `systemctl`\n\nThe four commands you must master are `start`, `stop`, `enable`, and `disable`.\n\n### 3.1 Start a service\n\n```bash\nsudo systemctl start nginx\n```\n\nStarts the service now.\n\nVerify:\n\n```bash\nsystemctl status nginx\n```\n",
+      "html": "<h3 id=\"theory-3-managing-services-with-systemctl\">3. Managing services with <code>systemctl</code></h3><p>The four commands you must master are <code>start</code>, <code>stop</code>, <code>enable</code>, and <code>disable</code>.</p>\n<h4 id=\"theory-3-1-start-a-service\">3.1 Start a service</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl start nginx\n</code></pre></figure>\n<p>Starts the service now.</p>\n<p>Verify:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl status nginx\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-3-managing-services-with-systemctl",
+          "label": "3. Managing services with systemctl",
+          "depth": 2
+        },
+        {
+          "id": "theory-3-1-start-a-service",
+          "label": "3.1 Start a service",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p3/s2": {
+      "markdown": "### 3.2 Stop a service\n\n```bash\nsudo systemctl stop nginx\n```\n\nRequests the service to stop according to its unit configuration.\n",
+      "html": "<h3 id=\"theory-3-2-stop-a-service\">3.2 Stop a service</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl stop nginx\n</code></pre></figure>\n<p>Requests the service to stop according to its unit configuration.</p>\n",
+      "headings": [
+        {
+          "id": "theory-3-2-stop-a-service",
+          "label": "3.2 Stop a service",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p3/s3": {
+      "markdown": "### 3.3 Restart a service\n\n```bash\nsudo systemctl restart nginx\n```\n\nStops and starts the service again.\n\nThis may interrupt active connections.\n",
+      "html": "<h3 id=\"theory-3-3-restart-a-service\">3.3 Restart a service</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl restart nginx\n</code></pre></figure>\n<p>Stops and starts the service again.</p>\n<p>This may interrupt active connections.</p>\n",
+      "headings": [
+        {
+          "id": "theory-3-3-restart-a-service",
+          "label": "3.3 Restart a service",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p3/s4": {
+      "markdown": "### 3.4 Reload a service\n\n```bash\nsudo systemctl reload nginx\n```\n\nRequests the service to reload configuration without a full restart, if supported by its unit.\n\nFor Nginx, validate configuration first:\n\n```bash\nsudo nginx -t\nsudo systemctl reload nginx\n```\n\nNot every service supports reload.\n",
+      "html": "<h3 id=\"theory-3-4-reload-a-service\">3.4 Reload a service</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl reload nginx\n</code></pre></figure>\n<p>Requests the service to reload configuration without a full restart, if supported by its unit.</p>\n<p>For Nginx, validate configuration first:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo nginx -t\nsudo systemctl reload nginx\n</code></pre></figure>\n<p>Not every service supports reload.</p>\n",
+      "headings": [
+        {
+          "id": "theory-3-4-reload-a-service",
+          "label": "3.4 Reload a service",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p3/s5": {
+      "markdown": "### 3.5 Enable a service\n\n```bash\nsudo systemctl enable nginx\n```\n\nConfigures the service to be activated through its installation relationships, commonly during boot.\n\n**Important:** `enable` does not necessarily start the service immediately.\n",
+      "html": "<h3 id=\"theory-3-5-enable-a-service\">3.5 Enable a service</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl enable nginx\n</code></pre></figure>\n<p>Configures the service to be activated through its installation relationships, commonly during boot.</p>\n<p><strong>Important:</strong> <code>enable</code> does not necessarily start the service immediately.</p>\n",
+      "headings": [
+        {
+          "id": "theory-3-5-enable-a-service",
+          "label": "3.5 Enable a service",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p3/s6": {
+      "markdown": "### 3.6 Disable a service\n\n```bash\nsudo systemctl disable nginx\n```\n\nRemoves its enablement links.\n\nDisabling does not necessarily stop a currently running service or prevent manual or dependency-based activation.\n",
+      "html": "<h3 id=\"theory-3-6-disable-a-service\">3.6 Disable a service</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl disable nginx\n</code></pre></figure>\n<p>Removes its enablement links.</p>\n<p>Disabling does not necessarily stop a currently running service or prevent manual or dependency-based activation.</p>\n",
+      "headings": [
+        {
+          "id": "theory-3-6-disable-a-service",
+          "label": "3.6 Disable a service",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p3/s7": {
+      "markdown": "### 3.7 Enable and start together\n\n```bash\nsudo systemctl enable --now nginx\n```\n\nDisable and stop together:\n\n```bash\nsudo systemctl disable --now nginx\n```\n",
+      "html": "<h3 id=\"theory-3-7-enable-and-start-together\">3.7 Enable and start together</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl enable --now nginx\n</code></pre></figure>\n<p>Disable and stop together:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl disable --now nginx\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-3-7-enable-and-start-together",
+          "label": "3.7 Enable and start together",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p3/s8": {
+      "markdown": "### 3.8 Command comparison\n\n| Command         | Immediate effect                   | Future boot behavior  |\n| --------------- | ---------------------------------- | --------------------- |\n| `start`         | Starts service                     | No enablement change  |\n| `stop`          | Stops service                      | No enablement change  |\n| `restart`       | Restarts service                   | No enablement change  |\n| `reload`        | Reloads configuration if supported | No enablement change  |\n| `enable`        | Usually no immediate start         | Configures activation |\n| `disable`       | Usually no immediate stop          | Removes enablement    |\n| `enable --now`  | Starts service                     | Enables service       |\n| `disable --now` | Stops service                      | Disables service      |\n",
+      "html": "<h3 id=\"theory-3-8-command-comparison\">3.8 Command comparison</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Command</th>\n<th>Immediate effect</th>\n<th>Future boot behavior</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>start</code></td>\n<td>Starts service</td>\n<td>No enablement change</td>\n</tr>\n<tr>\n<td><code>stop</code></td>\n<td>Stops service</td>\n<td>No enablement change</td>\n</tr>\n<tr>\n<td><code>restart</code></td>\n<td>Restarts service</td>\n<td>No enablement change</td>\n</tr>\n<tr>\n<td><code>reload</code></td>\n<td>Reloads configuration if supported</td>\n<td>No enablement change</td>\n</tr>\n<tr>\n<td><code>enable</code></td>\n<td>Usually no immediate start</td>\n<td>Configures activation</td>\n</tr>\n<tr>\n<td><code>disable</code></td>\n<td>Usually no immediate stop</td>\n<td>Removes enablement</td>\n</tr>\n<tr>\n<td><code>enable --now</code></td>\n<td>Starts service</td>\n<td>Enables service</td>\n</tr>\n<tr>\n<td><code>disable --now</code></td>\n<td>Stops service</td>\n<td>Disables service</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-3-8-command-comparison",
+          "label": "3.8 Command comparison",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p4/s1": {
+      "markdown": "## 4. Inspecting service status\n\n```bash\nsystemctl status nginx\n```\n\nIllustrative output:\n\n```text\n● nginx.service - A high performance web server\n     Loaded: loaded (/usr/lib/systemd/system/nginx.service; enabled)\n     Active: active (running)\n   Main PID: 1234 (nginx)\n      Tasks: 3\n     Memory: 12.4M\n```\n\n### Important status fields\n\n| Field    | Meaning                                   |\n| -------- | ----------------------------------------- |\n| Loaded   | Whether the unit definition is available  |\n| Active   | Current high-level state                  |\n| Sub      | More specific runtime state               |\n| Main PID | Tracked primary process                   |\n| Tasks    | Tasks associated with the unit            |\n| Memory   | Memory attributed to the unit             |\n| CGroup   | Control group associated with the service |\n",
+      "html": "<h3 id=\"theory-4-inspecting-service-status\">4. Inspecting service status</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl status nginx\n</code></pre></figure>\n<p>Illustrative output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>● nginx.service - A high performance web server\n     Loaded: loaded (/usr/lib/systemd/system/nginx.service; enabled)\n     Active: active (running)\n   Main PID: 1234 (nginx)\n      Tasks: 3\n     Memory: 12.4M\n</code></pre></figure>\n<h4 id=\"theory-important-status-fields\">Important status fields</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Field</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Loaded</td>\n<td>Whether the unit definition is available</td>\n</tr>\n<tr>\n<td>Active</td>\n<td>Current high-level state</td>\n</tr>\n<tr>\n<td>Sub</td>\n<td>More specific runtime state</td>\n</tr>\n<tr>\n<td>Main PID</td>\n<td>Tracked primary process</td>\n</tr>\n<tr>\n<td>Tasks</td>\n<td>Tasks associated with the unit</td>\n</tr>\n<tr>\n<td>Memory</td>\n<td>Memory attributed to the unit</td>\n</tr>\n<tr>\n<td>CGroup</td>\n<td>Control group associated with the service</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-4-inspecting-service-status",
+          "label": "4. Inspecting service status",
+          "depth": 2
+        },
+        {
+          "id": "theory-important-status-fields",
+          "label": "Important status fields",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p4/s2": {
+      "markdown": "### Common service states\n\n| State | Meaning |\n| --- | --- |\n| active (running) | Service is running |\n| inactive (dead) | Service is not running |\n| failed | Service entered a failed state |\n| activating | Service is starting or performing an activation action |\n| deactivating | Service is stopping |\n| active (exited) | Unit completed its action and remains considered active |\n\n`active (running)` means the service process is running. It does **not** guarantee that the application is healthy or responding correctly.\n\nUseful checks:\n\n```bash\nsystemctl is-active nginx\nsystemctl is-enabled nginx\nsystemctl is-failed nginx\n```\n\nThese commands are useful in scripts because their exit codes can indicate status.\n",
+      "html": "<h3 id=\"theory-common-service-states\">Common service states</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>State</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>active (running)</td>\n<td>Service is running</td>\n</tr>\n<tr>\n<td>inactive (dead)</td>\n<td>Service is not running</td>\n</tr>\n<tr>\n<td>failed</td>\n<td>Service entered a failed state</td>\n</tr>\n<tr>\n<td>activating</td>\n<td>Service is starting or performing an activation action</td>\n</tr>\n<tr>\n<td>deactivating</td>\n<td>Service is stopping</td>\n</tr>\n<tr>\n<td>active (exited)</td>\n<td>Unit completed its action and remains considered active</td>\n</tr>\n</tbody></table>\n</div>\n<p><code>active (running)</code> means the service process is running. It does <strong>not</strong> guarantee that the application is healthy or responding correctly.</p>\n<p>Useful checks:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl is-active nginx\nsystemctl is-enabled nginx\nsystemctl is-failed nginx\n</code></pre></figure>\n<p>These commands are useful in scripts because their exit codes can indicate status.</p>\n",
+      "headings": [
+        {
+          "id": "theory-common-service-states",
+          "label": "Common service states",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p5/s1": {
+      "markdown": "## 5. Listing services\n\nList active service units:\n\n```bash\nsystemctl list-units --type=service\n```\n\nList all loaded service units, including inactive:\n\n```bash\nsystemctl list-units --type=service --all\n```\n\nList installed service unit files:\n\n```bash\nsystemctl list-unit-files --type=service\n```\n\nList failed units:\n\n```bash\nsystemctl --failed\n```\n\nInspect dependencies:\n\n```bash\nsystemctl list-dependencies nginx.service\n```\n\nShow unit configuration:\n\n```bash\nsystemctl cat nginx.service\n```\n\nInspect detailed properties:\n\n```bash\nsystemctl show nginx.service\n```\n",
+      "html": "<h3 id=\"theory-5-listing-services\">5. Listing services</h3><p>List active service units:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl list-units --type=service\n</code></pre></figure>\n<p>List all loaded service units, including inactive:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl list-units --type=service --all\n</code></pre></figure>\n<p>List installed service unit files:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl list-unit-files --type=service\n</code></pre></figure>\n<p>List failed units:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl --failed\n</code></pre></figure>\n<p>Inspect dependencies:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl list-dependencies nginx.service\n</code></pre></figure>\n<p>Show unit configuration:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl cat nginx.service\n</code></pre></figure>\n<p>Inspect detailed properties:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl show nginx.service\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-5-listing-services",
+          "label": "5. Listing services",
+          "depth": 2
+        }
+      ]
+    },
+    "m08/p6/s1": {
+      "markdown": "## 6. systemd unit files\n\nA unit file describes how systemd manages a resource.\n\nCommon unit types:\n\n| Unit type    | Purpose                                |\n| ------------ | -------------------------------------- |\n| `.service`   | Service or application process         |\n| `.socket`    | Socket activation                      |\n| `.target`    | Grouping and synchronization           |\n| `.timer`     | Scheduled activation                   |\n| `.mount`     | Filesystem mount                       |\n| `.automount` | On-demand filesystem mounting          |\n| `.path`      | Activation based on filesystem changes |\n\n### Important unit file directories\n\n| Directory                  | Purpose                                    |\n| -------------------------- | ------------------------------------------ |\n| `/etc/systemd/system/`     | Administrator-created units and overrides  |\n| `/usr/lib/systemd/system/` | Common location for vendor-installed units |\n| `/lib/systemd/system/`     | Vendor unit location on some distributions |\n| `/run/systemd/system/`     | Runtime unit configuration                 |\n\nFor custom system-wide services, use `/etc/systemd/system/`.\n\nAvoid directly editing package-owned vendor unit files. Package updates may replace them.\n",
+      "html": "<h3 id=\"theory-6-systemd-unit-files\">6. systemd unit files</h3><p>A unit file describes how systemd manages a resource.</p>\n<p>Common unit types:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Unit type</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>.service</code></td>\n<td>Service or application process</td>\n</tr>\n<tr>\n<td><code>.socket</code></td>\n<td>Socket activation</td>\n</tr>\n<tr>\n<td><code>.target</code></td>\n<td>Grouping and synchronization</td>\n</tr>\n<tr>\n<td><code>.timer</code></td>\n<td>Scheduled activation</td>\n</tr>\n<tr>\n<td><code>.mount</code></td>\n<td>Filesystem mount</td>\n</tr>\n<tr>\n<td><code>.automount</code></td>\n<td>On-demand filesystem mounting</td>\n</tr>\n<tr>\n<td><code>.path</code></td>\n<td>Activation based on filesystem changes</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-important-unit-file-directories\">Important unit file directories</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Directory</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>/etc/systemd/system/</code></td>\n<td>Administrator-created units and overrides</td>\n</tr>\n<tr>\n<td><code>/usr/lib/systemd/system/</code></td>\n<td>Common location for vendor-installed units</td>\n</tr>\n<tr>\n<td><code>/lib/systemd/system/</code></td>\n<td>Vendor unit location on some distributions</td>\n</tr>\n<tr>\n<td><code>/run/systemd/system/</code></td>\n<td>Runtime unit configuration</td>\n</tr>\n</tbody></table>\n</div>\n<p>For custom system-wide services, use <code>/etc/systemd/system/</code>.</p>\n<p>Avoid directly editing package-owned vendor unit files. Package updates may replace them.</p>\n",
+      "headings": [
+        {
+          "id": "theory-6-systemd-unit-files",
+          "label": "6. systemd unit files",
+          "depth": 2
+        },
+        {
+          "id": "theory-important-unit-file-directories",
+          "label": "Important unit file directories",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p6/s2": {
+      "markdown": "### Example service file\n\n```ini\n[Unit]\nDescription=My Python Application\nAfter=network.target\n\n[Service]\nType=simple\nUser=myapp\nWorkingDirectory=/opt/myapp\nExecStart=/opt/myapp/.venv/bin/python /opt/myapp/app.py\nRestart=on-failure\nRestartSec=5\n\n[Install]\nWantedBy=multi-user.target\n```\n\nThe file has three important sections.\n\n`[Unit]` describes the unit and its relationships with other units.\n\n`[Service]` describes the process and how systemd should supervise it.\n\n`[Install]` describes how the unit participates in enablement.\n",
+      "html": "<h3 id=\"theory-example-service-file\">Example service file</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>ini</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>[Unit]\nDescription=My Python Application\nAfter=network.target\n\n[Service]\nType=simple\nUser=myapp\nWorkingDirectory=/opt/myapp\nExecStart=/opt/myapp/.venv/bin/python /opt/myapp/app.py\nRestart=on-failure\nRestartSec=5\n\n[Install]\nWantedBy=multi-user.target\n</code></pre></figure>\n<p>The file has three important sections.</p>\n<p><code>[Unit]</code> describes the unit and its relationships with other units.</p>\n<p><code>[Service]</code> describes the process and how systemd should supervise it.</p>\n<p><code>[Install]</code> describes how the unit participates in enablement.</p>\n",
+      "headings": [
+        {
+          "id": "theory-example-service-file",
+          "label": "Example service file",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p7/s1": {
+      "markdown": "## 7. Starting services at boot\n\nModern Linux systems often use systemd targets to coordinate boot.\n\n### 7.1 Boot process overview\n\n| Component | Role |\n| --- | --- |\n| Firmware | UEFI or BIOS initializes the system |\n| Bootloader | Loads the Linux kernel and initramfs |\n| Linux kernel | Initializes hardware, drivers and core subsystems |\n| systemd — PID 1 | Starts units according to dependencies |\n| Boot targets | Activate required services and system resources |\n| Operational system | SSH, networking and application services |\n",
+      "html": "<h3 id=\"theory-7-starting-services-at-boot\">7. Starting services at boot</h3><p>Modern Linux systems often use systemd targets to coordinate boot.</p>\n<h4 id=\"theory-7-1-boot-process-overview\">7.1 Boot process overview</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Component</th>\n<th>Role</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Firmware</td>\n<td>UEFI or BIOS initializes the system</td>\n</tr>\n<tr>\n<td>Bootloader</td>\n<td>Loads the Linux kernel and initramfs</td>\n</tr>\n<tr>\n<td>Linux kernel</td>\n<td>Initializes hardware, drivers and core subsystems</td>\n</tr>\n<tr>\n<td>systemd — PID 1</td>\n<td>Starts units according to dependencies</td>\n</tr>\n<tr>\n<td>Boot targets</td>\n<td>Activate required services and system resources</td>\n</tr>\n<tr>\n<td>Operational system</td>\n<td>SSH, networking and application services</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-7-starting-services-at-boot",
+          "label": "7. Starting services at boot",
+          "depth": 2
+        },
+        {
+          "id": "theory-7-1-boot-process-overview",
+          "label": "7.1 Boot process overview",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p7/s2": {
+      "markdown": "### 7.2 Common targets\n\n| Target              | Purpose                                |\n| ------------------- | -------------------------------------- |\n| `multi-user.target` | Multi-user, non-graphical system state |\n| `graphical.target`  | Graphical system state                 |\n| `rescue.target`     | Rescue environment                     |\n| `emergency.target`  | Minimal emergency environment          |\n| `reboot.target`     | System reboot                          |\n| `poweroff.target`   | System shutdown                        |\n\nInspect the default target:\n\n```bash\nsystemctl get-default\n```\n\nA typical server uses:\n\n```text\nmulti-user.target\n```\n",
+      "html": "<h3 id=\"theory-7-2-common-targets\">7.2 Common targets</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Target</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>multi-user.target</code></td>\n<td>Multi-user, non-graphical system state</td>\n</tr>\n<tr>\n<td><code>graphical.target</code></td>\n<td>Graphical system state</td>\n</tr>\n<tr>\n<td><code>rescue.target</code></td>\n<td>Rescue environment</td>\n</tr>\n<tr>\n<td><code>emergency.target</code></td>\n<td>Minimal emergency environment</td>\n</tr>\n<tr>\n<td><code>reboot.target</code></td>\n<td>System reboot</td>\n</tr>\n<tr>\n<td><code>poweroff.target</code></td>\n<td>System shutdown</td>\n</tr>\n</tbody></table>\n</div>\n<p>Inspect the default target:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl get-default\n</code></pre></figure>\n<p>A typical server uses:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>multi-user.target\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-7-2-common-targets",
+          "label": "7.2 Common targets",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p7/s3": {
+      "markdown": "### 7.3 Enable an application at boot\n\n```bash\nsudo systemctl enable myapp.service\n```\n\nVerify:\n\n```bash\nsystemctl is-enabled myapp.service\n```\n\nFor an enabled unit containing:\n\n```ini\n[Install]\nWantedBy=multi-user.target\n```\n\nsystemd typically creates an enablement symlink under:\n\n```text\n/etc/systemd/system/multi-user.target.wants/\n```\n",
+      "html": "<h3 id=\"theory-7-3-enable-an-application-at-boot\">7.3 Enable an application at boot</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl enable myapp.service\n</code></pre></figure>\n<p>Verify:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl is-enabled myapp.service\n</code></pre></figure>\n<p>For an enabled unit containing:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>ini</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>[Install]\nWantedBy=multi-user.target\n</code></pre></figure>\n<p>systemd typically creates an enablement symlink under:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/etc/systemd/system/multi-user.target.wants/\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-7-3-enable-an-application-at-boot",
+          "label": "7.3 Enable an application at boot",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p7/s4": {
+      "markdown": "### 7.4 Service startup order\n\nA service might require:\n\n- Network connectivity.\n- Mounted application storage.\n- Another service.\n- Credentials or configuration files.\n\nUse systemd dependencies rather than inserting arbitrary delays.\n\nFor example:\n\n```ini\n[Unit]\nWants=network-online.target\nAfter=network-online.target\nRequiresMountsFor=/data\n```\n\n`After=` specifies ordering, not a dependency by itself.\n\n`Wants=` establishes a weaker dependency.\n\n`Requires=` establishes a stronger dependency.\n\n`network-online.target` indicates that the network management stack considers network configuration ready according to its implementation. It does not guarantee external internet connectivity or that a remote database is reachable.\n",
+      "html": "<h3 id=\"theory-7-4-service-startup-order\">7.4 Service startup order</h3><p>A service might require:</p>\n<ul>\n<li>Network connectivity.</li>\n<li>Mounted application storage.</li>\n<li>Another service.</li>\n<li>Credentials or configuration files.</li>\n</ul>\n<p>Use systemd dependencies rather than inserting arbitrary delays.</p>\n<p>For example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>ini</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>[Unit]\nWants=network-online.target\nAfter=network-online.target\nRequiresMountsFor=/data\n</code></pre></figure>\n<p><code>After=</code> specifies ordering, not a dependency by itself.</p>\n<p><code>Wants=</code> establishes a weaker dependency.</p>\n<p><code>Requires=</code> establishes a stronger dependency.</p>\n<p><code>network-online.target</code> indicates that the network management stack considers network configuration ready according to its implementation. It does not guarantee external internet connectivity or that a remote database is reachable.</p>\n",
+      "headings": [
+        {
+          "id": "theory-7-4-service-startup-order",
+          "label": "7.4 Service startup order",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p8/s1": {
+      "markdown": "## 8. Service logs with `journalctl`\n\nsystemd's journal provides structured logging for services and system components.\n\n### 8.1 View service logs\n\n```bash\nsudo journalctl -u nginx.service\n```\n\nLast 50 entries:\n\n```bash\nsudo journalctl -u nginx.service -n 50\n```\n\nFollow logs in real time:\n\n```bash\nsudo journalctl -u nginx.service -f\n```\n",
+      "html": "<h3 id=\"theory-8-service-logs-with-journalctl\">8. Service logs with <code>journalctl</code></h3><p>systemd&#39;s journal provides structured logging for services and system components.</p>\n<h4 id=\"theory-8-1-view-service-logs\">8.1 View service logs</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -u nginx.service\n</code></pre></figure>\n<p>Last 50 entries:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -u nginx.service -n 50\n</code></pre></figure>\n<p>Follow logs in real time:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -u nginx.service -f\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-8-service-logs-with-journalctl",
+          "label": "8. Service logs with journalctl",
+          "depth": 2
+        },
+        {
+          "id": "theory-8-1-view-service-logs",
+          "label": "8.1 View service logs",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p8/s2": {
+      "markdown": "### 8.2 View logs for the current boot\n\n```bash\njournalctl -b\n```\n\nPrevious boot, if retained:\n\n```bash\njournalctl -b -1\n```\n",
+      "html": "<h3 id=\"theory-8-2-view-logs-for-the-current-boot\">8.2 View logs for the current boot</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>journalctl -b\n</code></pre></figure>\n<p>Previous boot, if retained:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>journalctl -b -1\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-8-2-view-logs-for-the-current-boot",
+          "label": "8.2 View logs for the current boot",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p8/s3": {
+      "markdown": "### 8.3 Filter by time\n\n```bash\njournalctl -u nginx --since \"1 hour ago\"\n```\n\n```bash\njournalctl -u nginx \\\n  --since \"2026-11-13 10:00:00\" \\\n  --until \"2026-11-13 11:00:00\"\n```\n",
+      "html": "<h3 id=\"theory-8-3-filter-by-time\">8.3 Filter by time</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>journalctl -u nginx --since &quot;1 hour ago&quot;\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>journalctl -u nginx \\\n  --since &quot;2026-11-13 10:00:00&quot; \\\n  --until &quot;2026-11-13 11:00:00&quot;\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-8-3-filter-by-time",
+          "label": "8.3 Filter by time",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p8/s4": {
+      "markdown": "### 8.4 Filter by priority\n\n```bash\njournalctl -p err -b\n```\n\nCommon priorities include:\n\n| Priority  | Meaning                   |\n| --------- | ------------------------- |\n| `emerg`   | Emergency                 |\n| `alert`   | Immediate action required |\n| `crit`    | Critical                  |\n| `err`     | Error                     |\n| `warning` | Warning                   |\n| `notice`  | Significant normal event  |\n| `info`    | Informational             |\n| `debug`   | Debug                     |\n",
+      "html": "<h3 id=\"theory-8-4-filter-by-priority\">8.4 Filter by priority</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>journalctl -p err -b\n</code></pre></figure>\n<p>Common priorities include:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Priority</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>emerg</code></td>\n<td>Emergency</td>\n</tr>\n<tr>\n<td><code>alert</code></td>\n<td>Immediate action required</td>\n</tr>\n<tr>\n<td><code>crit</code></td>\n<td>Critical</td>\n</tr>\n<tr>\n<td><code>err</code></td>\n<td>Error</td>\n</tr>\n<tr>\n<td><code>warning</code></td>\n<td>Warning</td>\n</tr>\n<tr>\n<td><code>notice</code></td>\n<td>Significant normal event</td>\n</tr>\n<tr>\n<td><code>info</code></td>\n<td>Informational</td>\n</tr>\n<tr>\n<td><code>debug</code></td>\n<td>Debug</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-8-4-filter-by-priority",
+          "label": "8.4 Filter by priority",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p8/s5": {
+      "markdown": "### 8.5 Journal storage\n\nCheck disk usage:\n\n```bash\njournalctl --disk-usage\n```\n\nInspect journal configuration:\n\n```bash\ncat /etc/systemd/journald.conf\n```\n\nDepending on distribution and configuration, logs may be stored persistently under `/var/log/journal/` or kept in runtime storage under `/run/log/journal/`.\n\nFor production, configure retention and centralized logging rather than relying only on local journal storage.\n",
+      "html": "<h3 id=\"theory-8-5-journal-storage\">8.5 Journal storage</h3><p>Check disk usage:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>journalctl --disk-usage\n</code></pre></figure>\n<p>Inspect journal configuration:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /etc/systemd/journald.conf\n</code></pre></figure>\n<p>Depending on distribution and configuration, logs may be stored persistently under <code>/var/log/journal/</code> or kept in runtime storage under <code>/run/log/journal/</code>.</p>\n<p>For production, configure retention and centralized logging rather than relying only on local journal storage.</p>\n",
+      "headings": [
+        {
+          "id": "theory-8-5-journal-storage",
+          "label": "8.5 Journal storage",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p9/s1": {
+      "markdown": "## 9. Practical project — Create a custom Python systemd service\n\nThis lab builds a real Python HTTP service managed by systemd.\n\nThe application will:\n\n- Listen on `127.0.0.1:8000`.\n- Expose a `/health` endpoint.\n- Run under a dedicated non-root account.\n- Write logs to the journal.\n- Shut down gracefully.\n- Restart automatically after unexpected failures.\n- Start at boot.\n\n| Component | Role |\n| --- | --- |\n| systemd | myapp.service |\n| Python HTTP server | 127.0.0.1:8000 |\n| Health | GET /health |\n| Logs | journalctl -u myapp |\n\n### Step 1 — Install Python\n\nUbuntu:\n\n```bash\nsudo apt update\nsudo apt install -y python3\n```\n\nAmazon Linux 2023:\n\n```bash\nsudo dnf install -y python3\n```\n\nVerify:\n\n```bash\npython3 --version\n```\n",
+      "html": "<h3 id=\"theory-9-practical-project-create-a-custom-python-systemd-service\">9. Practical project — Create a custom Python systemd service</h3><p>This lab builds a real Python HTTP service managed by systemd.</p>\n<p>The application will:</p>\n<ul>\n<li>Listen on <code>127.0.0.1:8000</code>.</li>\n<li>Expose a <code>/health</code> endpoint.</li>\n<li>Run under a dedicated non-root account.</li>\n<li>Write logs to the journal.</li>\n<li>Shut down gracefully.</li>\n<li>Restart automatically after unexpected failures.</li>\n<li>Start at boot.</li>\n</ul>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Component</th>\n<th>Role</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>systemd</td>\n<td>myapp.service</td>\n</tr>\n<tr>\n<td>Python HTTP server</td>\n<td>127.0.0.1:8000</td>\n</tr>\n<tr>\n<td>Health</td>\n<td>GET /health</td>\n</tr>\n<tr>\n<td>Logs</td>\n<td>journalctl -u myapp</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-step-1-install-python\">Step 1 — Install Python</h4><p>Ubuntu:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apt update\nsudo apt install -y python3\n</code></pre></figure>\n<p>Amazon Linux 2023:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dnf install -y python3\n</code></pre></figure>\n<p>Verify:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>python3 --version\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-9-practical-project-create-a-custom-python-systemd-service",
+          "label": "9. Practical project — Create a custom Python systemd service",
+          "depth": 2
+        },
+        {
+          "id": "theory-step-1-install-python",
+          "label": "Step 1 — Install Python",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p9/s2": {
+      "markdown": "### Step 2 — Create a dedicated service account\n\n```bash\nsudo useradd --system --user-group \\\n  --home-dir /opt/myapp \\\n  --shell /usr/sbin/nologin \\\n  myapp\n```\n\nOn some distributions, the `nologin` executable may be located elsewhere. Verify its path before creating the account.\n",
+      "html": "<h3 id=\"theory-step-2-create-a-dedicated-service-account\">Step 2 — Create a dedicated service account</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo useradd --system --user-group \\\n  --home-dir /opt/myapp \\\n  --shell /usr/sbin/nologin \\\n  myapp\n</code></pre></figure>\n<p>On some distributions, the <code>nologin</code> executable may be located elsewhere. Verify its path before creating the account.</p>\n",
+      "headings": [
+        {
+          "id": "theory-step-2-create-a-dedicated-service-account",
+          "label": "Step 2 — Create a dedicated service account",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p9/s3": {
+      "markdown": "### Step 3 — Create the application directory\n\n```bash\nsudo mkdir -p /opt/myapp\nsudo chown root:root /opt/myapp\nsudo chmod 755 /opt/myapp\n```\n\nThe application code should be owned by root or a trusted deployment identity, not writable by the runtime service account.\n",
+      "html": "<h3 id=\"theory-step-3-create-the-application-directory\">Step 3 — Create the application directory</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo mkdir -p /opt/myapp\nsudo chown root:root /opt/myapp\nsudo chmod 755 /opt/myapp\n</code></pre></figure>\n<p>The application code should be owned by root or a trusted deployment identity, not writable by the runtime service account.</p>\n",
+      "headings": [
+        {
+          "id": "theory-step-3-create-the-application-directory",
+          "label": "Step 3 — Create the application directory",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p9/s4": {
+      "markdown": "### Step 4 — Create the Python application\n\n```bash\nsudo nano /opt/myapp/app.py\n```\n\nAdd:\n\n```python\nimport json\nimport logging\nimport signal\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\n\nlogging.basicConfig(\n    level=logging.INFO,\n    format=\"%(asctime)s %(levelname)s %(message)s\",\n)\n\n\nclass Handler(BaseHTTPRequestHandler):\n    def do_GET(self):\n        if self.path == \"/health\":\n            body = json.dumps({\"status\": \"healthy\"}).encode()\n            self.send_response(200)\n            self.send_header(\"Content-Type\", \"application/json\")\n            self.send_header(\"Content-Length\", str(len(body)))\n            self.end_headers()\n            self.wfile.write(body)\n        else:\n            self.send_error(404, \"Not Found\")\n\n\nserver = HTTPServer((\"127.0.0.1\", 8000), Handler)\n\n\ndef shutdown(signum, frame):\n    logging.info(\"Received signal %s, shutting down\", signum)\n    raise KeyboardInterrupt\n\n\nsignal.signal(signal.SIGTERM, shutdown)\nsignal.signal(signal.SIGINT, shutdown)\nlogging.info(\"Application listening on 127.0.0.1:8000\")\ntry:\n    server.serve_forever()\nexcept KeyboardInterrupt:\n    logging.info(\"Application stopping\")\nfinally:\n    server.server_close()\n```\n\nThis is a simple lab server, not a production-ready application server.\n",
+      "html": "<h3 id=\"theory-step-4-create-the-python-application\">Step 4 — Create the Python application</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo nano /opt/myapp/app.py\n</code></pre></figure>\n<p>Add:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>python</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>import json\nimport logging\nimport signal\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\n\nlogging.basicConfig(\n    level=logging.INFO,\n    format=&quot;%(asctime)s %(levelname)s %(message)s&quot;,\n)\n\n\nclass Handler(BaseHTTPRequestHandler):\n    def do_GET(self):\n        if self.path == &quot;/health&quot;:\n            body = json.dumps({&quot;status&quot;: &quot;healthy&quot;}).encode()\n            self.send_response(200)\n            self.send_header(&quot;Content-Type&quot;, &quot;application/json&quot;)\n            self.send_header(&quot;Content-Length&quot;, str(len(body)))\n            self.end_headers()\n            self.wfile.write(body)\n        else:\n            self.send_error(404, &quot;Not Found&quot;)\n\n\nserver = HTTPServer((&quot;127.0.0.1&quot;, 8000), Handler)\n\n\ndef shutdown(signum, frame):\n    logging.info(&quot;Received signal %s, shutting down&quot;, signum)\n    raise KeyboardInterrupt\n\n\nsignal.signal(signal.SIGTERM, shutdown)\nsignal.signal(signal.SIGINT, shutdown)\nlogging.info(&quot;Application listening on 127.0.0.1:8000&quot;)\ntry:\n    server.serve_forever()\nexcept KeyboardInterrupt:\n    logging.info(&quot;Application stopping&quot;)\nfinally:\n    server.server_close()\n</code></pre></figure>\n<p>This is a simple lab server, not a production-ready application server.</p>\n",
+      "headings": [
+        {
+          "id": "theory-step-4-create-the-python-application",
+          "label": "Step 4 — Create the Python application",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p9/s5": {
+      "markdown": "### Step 5 — Set file permissions\n\n```bash\nsudo chown root:root /opt/myapp/app.py\nsudo chmod 644 /opt/myapp/app.py\n```\n",
+      "html": "<h3 id=\"theory-step-5-set-file-permissions\">Step 5 — Set file permissions</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo chown root:root /opt/myapp/app.py\nsudo chmod 644 /opt/myapp/app.py\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-step-5-set-file-permissions",
+          "label": "Step 5 — Set file permissions",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p9/s6": {
+      "markdown": "### Step 6 — Create the systemd unit\n\n```bash\nsudo nano /etc/systemd/system/myapp.service\n```\n\nAdd:\n\n```ini\n[Unit]\nDescription=My Python HTTP Application\nAfter=network.target\n\n[Service]\nType=exec\nUser=myapp\nGroup=myapp\nWorkingDirectory=/opt/myapp\nExecStart=/usr/bin/python3 -u /opt/myapp/app.py\n\nRestart=on-failure\nRestartSec=5\n\nTimeoutStopSec=20\n\nStandardOutput=journal\nStandardError=journal\n\nNoNewPrivileges=true\nProtectSystem=strict\nProtectHome=true\nPrivateTmp=true\n\n[Install]\nWantedBy=multi-user.target\n```\n\n`Type=exec` is supported on modern systemd versions, including typical Ubuntu and Amazon Linux 2023 installations.\n\nThe hardening settings suit this read-only demonstration application. A real application that writes data may need carefully scoped writable directories.\n",
+      "html": "<h3 id=\"theory-step-6-create-the-systemd-unit\">Step 6 — Create the systemd unit</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo nano /etc/systemd/system/myapp.service\n</code></pre></figure>\n<p>Add:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>ini</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>[Unit]\nDescription=My Python HTTP Application\nAfter=network.target\n\n[Service]\nType=exec\nUser=myapp\nGroup=myapp\nWorkingDirectory=/opt/myapp\nExecStart=/usr/bin/python3 -u /opt/myapp/app.py\n\nRestart=on-failure\nRestartSec=5\n\nTimeoutStopSec=20\n\nStandardOutput=journal\nStandardError=journal\n\nNoNewPrivileges=true\nProtectSystem=strict\nProtectHome=true\nPrivateTmp=true\n\n[Install]\nWantedBy=multi-user.target\n</code></pre></figure>\n<p><code>Type=exec</code> is supported on modern systemd versions, including typical Ubuntu and Amazon Linux 2023 installations.</p>\n<p>The hardening settings suit this read-only demonstration application. A real application that writes data may need carefully scoped writable directories.</p>\n",
+      "headings": [
+        {
+          "id": "theory-step-6-create-the-systemd-unit",
+          "label": "Step 6 — Create the systemd unit",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p9/s7": {
+      "markdown": "### Step 7 — Reload systemd\n\n```bash\nsudo systemctl daemon-reload\n```\n\nThis tells systemd to reload unit configuration from disk.\n",
+      "html": "<h3 id=\"theory-step-7-reload-systemd\">Step 7 — Reload systemd</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl daemon-reload\n</code></pre></figure>\n<p>This tells systemd to reload unit configuration from disk.</p>\n",
+      "headings": [
+        {
+          "id": "theory-step-7-reload-systemd",
+          "label": "Step 7 — Reload systemd",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p9/s8": {
+      "markdown": "### Step 8 — Start the service\n\n```bash\nsudo systemctl start myapp\n```\n\nVerify:\n\n```bash\nsystemctl status myapp\n```\n",
+      "html": "<h3 id=\"theory-step-8-start-the-service\">Step 8 — Start the service</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl start myapp\n</code></pre></figure>\n<p>Verify:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl status myapp\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-step-8-start-the-service",
+          "label": "Step 8 — Start the service",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p9/s9": {
+      "markdown": "### Step 9 — Test the health endpoint\n\n```bash\ncurl http://127.0.0.1:8000/health\n```\n\nExpected:\n\n```json\n{\"status\": \"healthy\"}\n```\n",
+      "html": "<h3 id=\"theory-step-9-test-the-health-endpoint\">Step 9 — Test the health endpoint</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>curl http://127.0.0.1:8000/health\n</code></pre></figure>\n<p>Expected:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>json</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>{&quot;status&quot;: &quot;healthy&quot;}\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-step-9-test-the-health-endpoint",
+          "label": "Step 9 — Test the health endpoint",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p9/s10": {
+      "markdown": "### Step 10 — Inspect logs\n\n```bash\nsudo journalctl -u myapp -n 30 --no-pager\n```\n\nFollow logs:\n\n```bash\nsudo journalctl -u myapp -f\n```\n",
+      "html": "<h3 id=\"theory-step-10-inspect-logs\">Step 10 — Inspect logs</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -u myapp -n 30 --no-pager\n</code></pre></figure>\n<p>Follow logs:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -u myapp -f\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-step-10-inspect-logs",
+          "label": "Step 10 — Inspect logs",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p9/s11": {
+      "markdown": "### Step 11 — Enable startup at boot\n\n```bash\nsudo systemctl enable myapp\n```\n\nVerify:\n\n```bash\nsystemctl is-enabled myapp\n```\n\nExpected:\n\n```text\nenabled\n```\n",
+      "html": "<h3 id=\"theory-step-11-enable-startup-at-boot\">Step 11 — Enable startup at boot</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl enable myapp\n</code></pre></figure>\n<p>Verify:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl is-enabled myapp\n</code></pre></figure>\n<p>Expected:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>enabled\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-step-11-enable-startup-at-boot",
+          "label": "Step 11 — Enable startup at boot",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p9/s12": {
+      "markdown": "### Step 12 — Test restart recovery\n\nFind the main PID:\n\n```bash\nsystemctl show myapp -p MainPID\n```\n\nIn this disposable lab, simulate an unexpected crash:\n\n```bash\nsudo systemctl kill --kill-whom=main \\\n  --signal=SIGKILL myapp\n```\n\nWait for the configured restart delay, then inspect:\n\n```bash\nsystemctl status myapp\n```\n\n```bash\nsudo journalctl -u myapp -n 40 --no-pager\n```\n\nYou should see the failure and a restart attempt, subject to systemd's start-rate limits.\n\nVerify the endpoint again:\n\n```bash\ncurl http://127.0.0.1:8000/health\n```\n",
+      "html": "<h3 id=\"theory-step-12-test-restart-recovery\">Step 12 — Test restart recovery</h3><p>Find the main PID:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl show myapp -p MainPID\n</code></pre></figure>\n<p>In this disposable lab, simulate an unexpected crash:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl kill --kill-whom=main \\\n  --signal=SIGKILL myapp\n</code></pre></figure>\n<p>Wait for the configured restart delay, then inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl status myapp\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -u myapp -n 40 --no-pager\n</code></pre></figure>\n<p>You should see the failure and a restart attempt, subject to systemd&#39;s start-rate limits.</p>\n<p>Verify the endpoint again:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>curl http://127.0.0.1:8000/health\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-step-12-test-restart-recovery",
+          "label": "Step 12 — Test restart recovery",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p10/s1": {
+      "markdown": "## 10. Restart policies and graceful shutdown\n\nRestart behavior is a major part of production reliability.\n\n### Common restart policies\n\n| Policy        | Behavior                                        |\n| ------------- | ----------------------------------------------- |\n| `no`          | Do not automatically restart                    |\n| `on-success`  | Restart after successful exit                   |\n| `on-failure`  | Restart after qualifying failures               |\n| `on-abnormal` | Restart after abnormal termination conditions   |\n| `always`      | Restart after most exits, subject to exceptions |\n\nFor many long-running application services:\n\n```ini\nRestart=on-failure\nRestartSec=5\n```\n\nis a sensible starting point.\n\nHowever, automatic restarts do not solve configuration errors, missing credentials, or broken dependencies.\n",
+      "html": "<h3 id=\"theory-10-restart-policies-and-graceful-shutdown\">10. Restart policies and graceful shutdown</h3><p>Restart behavior is a major part of production reliability.</p>\n<h4 id=\"theory-common-restart-policies\">Common restart policies</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Policy</th>\n<th>Behavior</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>no</code></td>\n<td>Do not automatically restart</td>\n</tr>\n<tr>\n<td><code>on-success</code></td>\n<td>Restart after successful exit</td>\n</tr>\n<tr>\n<td><code>on-failure</code></td>\n<td>Restart after qualifying failures</td>\n</tr>\n<tr>\n<td><code>on-abnormal</code></td>\n<td>Restart after abnormal termination conditions</td>\n</tr>\n<tr>\n<td><code>always</code></td>\n<td>Restart after most exits, subject to exceptions</td>\n</tr>\n</tbody></table>\n</div>\n<p>For many long-running application services:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>ini</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Restart=on-failure\nRestartSec=5\n</code></pre></figure>\n<p>is a sensible starting point.</p>\n<p>However, automatic restarts do not solve configuration errors, missing credentials, or broken dependencies.</p>\n",
+      "headings": [
+        {
+          "id": "theory-10-restart-policies-and-graceful-shutdown",
+          "label": "10. Restart policies and graceful shutdown",
+          "depth": 2
+        },
+        {
+          "id": "theory-common-restart-policies",
+          "label": "Common restart policies",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p10/s2": {
+      "markdown": "### Graceful shutdown\n\nWhen systemd stops a service, it normally sends a termination signal, often `SIGTERM`, and allows a configured timeout.\n\nIf the process does not exit in time, systemd may escalate termination.\n\nFor a web application, graceful shutdown should ideally:\n\n1. Stop accepting new work.\n2. Allow in-flight requests to complete within a bounded period.\n3. Close database and network connections.\n4. Flush relevant buffers.\n5. Exit cleanly.\n\nConfigure:\n\n```ini\nTimeoutStopSec=30\nKillSignal=SIGTERM\n```\n\nThe correct timeout depends on workload characteristics.\n",
+      "html": "<h3 id=\"theory-graceful-shutdown\">Graceful shutdown</h3><p>When systemd stops a service, it normally sends a termination signal, often <code>SIGTERM</code>, and allows a configured timeout.</p>\n<p>If the process does not exit in time, systemd may escalate termination.</p>\n<p>For a web application, graceful shutdown should ideally:</p>\n<ol>\n<li>Stop accepting new work.</li>\n<li>Allow in-flight requests to complete within a bounded period.</li>\n<li>Close database and network connections.</li>\n<li>Flush relevant buffers.</li>\n<li>Exit cleanly.</li>\n</ol>\n<p>Configure:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>ini</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>TimeoutStopSec=30\nKillSignal=SIGTERM\n</code></pre></figure>\n<p>The correct timeout depends on workload characteristics.</p>\n",
+      "headings": [
+        {
+          "id": "theory-graceful-shutdown",
+          "label": "Graceful shutdown",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p11/s1": {
+      "markdown": "## 11. systemd dependencies and service ordering\n\nProduction applications often depend on network interfaces, mounted filesystems, databases, or other services.\n\n### 11.1 `After=` vs `Requires=` vs `Wants=`\n\n| Directive   | Meaning                                           |\n| ----------- | ------------------------------------------------- |\n| `After=`    | Ordering relationship                             |\n| `Before=`   | Reverse ordering relationship                     |\n| `Requires=` | Strong requirement relationship                   |\n| `Wants=`    | Weaker requirement relationship                   |\n| `BindsTo=`  | Stronger lifecycle coupling in relevant scenarios |\n\nExample:\n\n```ini\n[Unit]\nWants=network-online.target\nAfter=network-online.target\nRequiresMountsFor=/data\n```\n\nThis is more appropriate than blindly inserting:\n\n```ini\nExecStartPre=/bin/sleep 30\n```\n\nArbitrary sleeps do not establish actual readiness.\n",
+      "html": "<h3 id=\"theory-11-systemd-dependencies-and-service-ordering\">11. systemd dependencies and service ordering</h3><p>Production applications often depend on network interfaces, mounted filesystems, databases, or other services.</p>\n<h4 id=\"theory-11-1-after-vs-requires-vs-wants\">11.1 <code>After=</code> vs <code>Requires=</code> vs <code>Wants=</code></h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Directive</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>After=</code></td>\n<td>Ordering relationship</td>\n</tr>\n<tr>\n<td><code>Before=</code></td>\n<td>Reverse ordering relationship</td>\n</tr>\n<tr>\n<td><code>Requires=</code></td>\n<td>Strong requirement relationship</td>\n</tr>\n<tr>\n<td><code>Wants=</code></td>\n<td>Weaker requirement relationship</td>\n</tr>\n<tr>\n<td><code>BindsTo=</code></td>\n<td>Stronger lifecycle coupling in relevant scenarios</td>\n</tr>\n</tbody></table>\n</div>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>ini</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>[Unit]\nWants=network-online.target\nAfter=network-online.target\nRequiresMountsFor=/data\n</code></pre></figure>\n<p>This is more appropriate than blindly inserting:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>ini</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ExecStartPre=/bin/sleep 30\n</code></pre></figure>\n<p>Arbitrary sleeps do not establish actual readiness.</p>\n",
+      "headings": [
+        {
+          "id": "theory-11-systemd-dependencies-and-service-ordering",
+          "label": "11. systemd dependencies and service ordering",
+          "depth": 2
+        },
+        {
+          "id": "theory-11-1-after-vs-requires-vs-wants",
+          "label": "11.1 After= vs Requires= vs Wants=",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p11/s2": {
+      "markdown": "### 11.2 Service readiness\n\nA service may be running but not ready to serve requests.\n\nFor applications that support systemd readiness notification:\n\n```ini\nType=notify\n```\n\ncan allow the application to signal readiness using `sd_notify`.\n\nDo not configure `Type=notify` unless the application actually supports the notification protocol.\n\nFor HTTP services, an external health check is often still required.\n",
+      "html": "<h3 id=\"theory-11-2-service-readiness\">11.2 Service readiness</h3><p>A service may be running but not ready to serve requests.</p>\n<p>For applications that support systemd readiness notification:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>ini</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Type=notify\n</code></pre></figure>\n<p>can allow the application to signal readiness using <code>sd_notify</code>.</p>\n<p>Do not configure <code>Type=notify</code> unless the application actually supports the notification protocol.</p>\n<p>For HTTP services, an external health check is often still required.</p>\n",
+      "headings": [
+        {
+          "id": "theory-11-2-service-readiness",
+          "label": "11.2 Service readiness",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p12/s1": {
+      "markdown": "## 12. Production service security\n\nsystemd offers useful security controls.\n\n| Directive              | Purpose                                                                    |\n| ---------------------- | -------------------------------------------------------------------------- |\n| `User=`                | Run under a specified account                                              |\n| `Group=`               | Run under a specified group                                                |\n| `NoNewPrivileges=true` | Prevent gaining additional privileges through execution                    |\n| `ProtectSystem=strict` | Make much of the filesystem read-only within the service's mount namespace |\n| `ProtectHome=true`     | Restrict access to home directories                                        |\n| `PrivateTmp=true`      | Isolate temporary directories                                              |\n| `ReadWritePaths=`      | Permit selected writable paths                                             |\n| `MemoryMax=`           | Set a cgroup memory limit                                                  |\n| `CPUQuota=`            | Limit CPU usage over time                                                  |\n| `TasksMax=`            | Limit the number of tasks                                                  |\n\nExample:\n\n```ini\n[Service]\nUser=myapp\nNoNewPrivileges=true\nProtectSystem=strict\nProtectHome=true\nPrivateTmp=true\n\nMemoryMax=512M\nCPUQuota=100%\nTasksMax=100\n```\n\n`CPUQuota=100%` generally represents the equivalent of one CPU's worth of time, not necessarily 100% of all CPUs on a multi-core host.\n\n### Inspect security posture\n\n```bash\nsystemd-analyze security myapp.service\n```\n\nThis reports a heuristic exposure assessment for supported systemd versions. It is not a complete security audit.\n",
+      "html": "<h3 id=\"theory-12-production-service-security\">12. Production service security</h3><p>systemd offers useful security controls.</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Directive</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>User=</code></td>\n<td>Run under a specified account</td>\n</tr>\n<tr>\n<td><code>Group=</code></td>\n<td>Run under a specified group</td>\n</tr>\n<tr>\n<td><code>NoNewPrivileges=true</code></td>\n<td>Prevent gaining additional privileges through execution</td>\n</tr>\n<tr>\n<td><code>ProtectSystem=strict</code></td>\n<td>Make much of the filesystem read-only within the service&#39;s mount namespace</td>\n</tr>\n<tr>\n<td><code>ProtectHome=true</code></td>\n<td>Restrict access to home directories</td>\n</tr>\n<tr>\n<td><code>PrivateTmp=true</code></td>\n<td>Isolate temporary directories</td>\n</tr>\n<tr>\n<td><code>ReadWritePaths=</code></td>\n<td>Permit selected writable paths</td>\n</tr>\n<tr>\n<td><code>MemoryMax=</code></td>\n<td>Set a cgroup memory limit</td>\n</tr>\n<tr>\n<td><code>CPUQuota=</code></td>\n<td>Limit CPU usage over time</td>\n</tr>\n<tr>\n<td><code>TasksMax=</code></td>\n<td>Limit the number of tasks</td>\n</tr>\n</tbody></table>\n</div>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>ini</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>[Service]\nUser=myapp\nNoNewPrivileges=true\nProtectSystem=strict\nProtectHome=true\nPrivateTmp=true\n\nMemoryMax=512M\nCPUQuota=100%\nTasksMax=100\n</code></pre></figure>\n<p><code>CPUQuota=100%</code> generally represents the equivalent of one CPU&#39;s worth of time, not necessarily 100% of all CPUs on a multi-core host.</p>\n<h4 id=\"theory-inspect-security-posture\">Inspect security posture</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemd-analyze security myapp.service\n</code></pre></figure>\n<p>This reports a heuristic exposure assessment for supported systemd versions. It is not a complete security audit.</p>\n",
+      "headings": [
+        {
+          "id": "theory-12-production-service-security",
+          "label": "12. Production service security",
+          "depth": 2
+        },
+        {
+          "id": "theory-inspect-security-posture",
+          "label": "Inspect security posture",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p12/s2": {
+      "markdown": "### Secrets management\n\nAvoid placing passwords or API keys directly inside unit files.\n\nEnvironment variables are also not automatically secret-safe: they may be exposed through process inspection, diagnostic tooling, or configuration access.\n\nFor sensitive credentials, consider systemd credentials mechanisms, a cloud secrets manager, and appropriate filesystem access controls.\n",
+      "html": "<h3 id=\"theory-secrets-management\">Secrets management</h3><p>Avoid placing passwords or API keys directly inside unit files.</p>\n<p>Environment variables are also not automatically secret-safe: they may be exposed through process inspection, diagnostic tooling, or configuration access.</p>\n<p>For sensitive credentials, consider systemd credentials mechanisms, a cloud secrets manager, and appropriate filesystem access controls.</p>\n",
+      "headings": [
+        {
+          "id": "theory-secrets-management",
+          "label": "Secrets management",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p13/s1": {
+      "markdown": "## 13. Editing existing services safely\n\nDo not directly modify package-owned service files.\n\nInstead:\n\n```bash\nsudo systemctl edit nginx.service\n```\n\nExample override:\n\n```ini\n[Service]\nRestart=on-failure\nRestartSec=10\n```\n\nThis creates a drop-in override under the systemd configuration hierarchy.\n\nReload and restart when appropriate:\n\n```bash\nsudo systemctl daemon-reload\nsudo systemctl restart nginx\n```\n\nInspect the effective unit configuration:\n\n```bash\nsystemctl cat nginx\n```\n\n### Verify unit syntax\n\n```bash\nsudo systemd-analyze verify /etc/systemd/system/myapp.service\n```\n\nThis catches many unit-file configuration errors, although it does not prove the application will start successfully.\n",
+      "html": "<h3 id=\"theory-13-editing-existing-services-safely\">13. Editing existing services safely</h3><p>Do not directly modify package-owned service files.</p>\n<p>Instead:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl edit nginx.service\n</code></pre></figure>\n<p>Example override:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>ini</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>[Service]\nRestart=on-failure\nRestartSec=10\n</code></pre></figure>\n<p>This creates a drop-in override under the systemd configuration hierarchy.</p>\n<p>Reload and restart when appropriate:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl daemon-reload\nsudo systemctl restart nginx\n</code></pre></figure>\n<p>Inspect the effective unit configuration:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl cat nginx\n</code></pre></figure>\n<h4 id=\"theory-verify-unit-syntax\">Verify unit syntax</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemd-analyze verify /etc/systemd/system/myapp.service\n</code></pre></figure>\n<p>This catches many unit-file configuration errors, although it does not prove the application will start successfully.</p>\n",
+      "headings": [
+        {
+          "id": "theory-13-editing-existing-services-safely",
+          "label": "13. Editing existing services safely",
+          "depth": 2
+        },
+        {
+          "id": "theory-verify-unit-syntax",
+          "label": "Verify unit syntax",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p14/s1": {
+      "markdown": "## 14. Production troubleshooting scenarios\n\n### Scenario 1 — Service fails immediately\n\nSymptom:\n\n```text\nActive: failed (Result: exit-code)\n```\n\nInspect:\n\n```bash\nsystemctl status myapp\nsudo journalctl -u myapp -n 100 --no-pager\n```\n\nCheck:\n\n```bash\nsystemctl show myapp \\\n  -p ExecMainCode \\\n  -p ExecMainStatus\n```\n\nCommon causes include incorrect executable paths, permission errors, missing dependencies, invalid configuration, and application exceptions.\n",
+      "html": "<h3 id=\"theory-14-production-troubleshooting-scenarios\">14. Production troubleshooting scenarios</h3><h4 id=\"theory-scenario-1-service-fails-immediately\">Scenario 1 — Service fails immediately</h4><p>Symptom:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Active: failed (Result: exit-code)\n</code></pre></figure>\n<p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl status myapp\nsudo journalctl -u myapp -n 100 --no-pager\n</code></pre></figure>\n<p>Check:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl show myapp \\\n  -p ExecMainCode \\\n  -p ExecMainStatus\n</code></pre></figure>\n<p>Common causes include incorrect executable paths, permission errors, missing dependencies, invalid configuration, and application exceptions.</p>\n",
+      "headings": [
+        {
+          "id": "theory-14-production-troubleshooting-scenarios",
+          "label": "14. Production troubleshooting scenarios",
+          "depth": 2
+        },
+        {
+          "id": "theory-scenario-1-service-fails-immediately",
+          "label": "Scenario 1 — Service fails immediately",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p14/s2": {
+      "markdown": "### Scenario 2 — `status=203/EXEC`\n\nThis often indicates systemd could not execute the configured command.\n\nCheck:\n\n```bash\nsystemctl cat myapp\nls -l /usr/bin/python3\nls -l /opt/myapp/app.py\n```\n\nVerify `ExecStart` and permissions.\n",
+      "html": "<h3 id=\"theory-scenario-2-status-203-exec\">Scenario 2 — <code>status=203/EXEC</code></h3><p>This often indicates systemd could not execute the configured command.</p>\n<p>Check:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl cat myapp\nls -l /usr/bin/python3\nls -l /opt/myapp/app.py\n</code></pre></figure>\n<p>Verify <code>ExecStart</code> and permissions.</p>\n",
+      "headings": [
+        {
+          "id": "theory-scenario-2-status-203-exec",
+          "label": "Scenario 2 — status=203/EXEC",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p14/s3": {
+      "markdown": "### Scenario 3 — Service enters restart loop\n\nInspect:\n\n```bash\nsudo journalctl -u myapp -n 100 --no-pager\n```\n\n```bash\nsystemctl show myapp \\\n  -p NRestarts \\\n  -p Restart \\\n  -p RestartUSec\n```\n\nLook for repeated crashes, failed dependencies, resource limits, and startup errors.\n\nA restart policy can hide an ongoing application defect if monitoring only checks whether the process is currently active.\n",
+      "html": "<h3 id=\"theory-scenario-3-service-enters-restart-loop\">Scenario 3 — Service enters restart loop</h3><p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -u myapp -n 100 --no-pager\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl show myapp \\\n  -p NRestarts \\\n  -p Restart \\\n  -p RestartUSec\n</code></pre></figure>\n<p>Look for repeated crashes, failed dependencies, resource limits, and startup errors.</p>\n<p>A restart policy can hide an ongoing application defect if monitoring only checks whether the process is currently active.</p>\n",
+      "headings": [
+        {
+          "id": "theory-scenario-3-service-enters-restart-loop",
+          "label": "Scenario 3 — Service enters restart loop",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p14/s4": {
+      "markdown": "### Scenario 4 — Service starts manually but not at boot\n\nInspect:\n\n```bash\nsystemctl is-enabled myapp\nsystemctl get-default\nsystemctl list-dependencies multi-user.target\n```\n\nCheck boot logs:\n\n```bash\nsudo journalctl -b -u myapp\n```\n\nPossible causes include missing enablement, incorrect dependencies, unavailable mounts, or configuration that differs during boot.\n",
+      "html": "<h3 id=\"theory-scenario-4-service-starts-manually-but-not-at-boot\">Scenario 4 — Service starts manually but not at boot</h3><p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl is-enabled myapp\nsystemctl get-default\nsystemctl list-dependencies multi-user.target\n</code></pre></figure>\n<p>Check boot logs:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -b -u myapp\n</code></pre></figure>\n<p>Possible causes include missing enablement, incorrect dependencies, unavailable mounts, or configuration that differs during boot.</p>\n",
+      "headings": [
+        {
+          "id": "theory-scenario-4-service-starts-manually-but-not-at-boot",
+          "label": "Scenario 4 — Service starts manually but not at boot",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p14/s5": {
+      "markdown": "### Scenario 5 — Port already in use\n\nSymptom:\n\n```text\nAddress already in use\n```\n\nInspect:\n\n```bash\nsudo ss -lntp '( sport = :8000 )'\n```\n\nIdentify the process using the port before deciding whether to stop it or change the application's port.\n",
+      "html": "<h3 id=\"theory-scenario-5-port-already-in-use\">Scenario 5 — Port already in use</h3><p>Symptom:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Address already in use\n</code></pre></figure>\n<p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ss -lntp &#39;( sport = :8000 )&#39;\n</code></pre></figure>\n<p>Identify the process using the port before deciding whether to stop it or change the application&#39;s port.</p>\n",
+      "headings": [
+        {
+          "id": "theory-scenario-5-port-already-in-use",
+          "label": "Scenario 5 — Port already in use",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p14/s6": {
+      "markdown": "### Scenario 6 — Service is active but API returns errors\n\nInspect:\n\n```bash\nsystemctl status myapp\ncurl -v http://127.0.0.1:8000/health\nsudo journalctl -u myapp -n 100 --no-pager\n```\n\nCheck application dependencies, database connectivity, upstream services, and reverse-proxy configuration.\n\n**Remember:** systemd supervises processes; it does not automatically understand application-level correctness.\n",
+      "html": "<h3 id=\"theory-scenario-6-service-is-active-but-api-returns-errors\">Scenario 6 — Service is active but API returns errors</h3><p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl status myapp\ncurl -v http://127.0.0.1:8000/health\nsudo journalctl -u myapp -n 100 --no-pager\n</code></pre></figure>\n<p>Check application dependencies, database connectivity, upstream services, and reverse-proxy configuration.</p>\n<p><strong>Remember:</strong> systemd supervises processes; it does not automatically understand application-level correctness.</p>\n",
+      "headings": [
+        {
+          "id": "theory-scenario-6-service-is-active-but-api-returns-errors",
+          "label": "Scenario 6 — Service is active but API returns errors",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p14/s7": {
+      "markdown": "### Scenario 7 — Service killed due to memory limits\n\nInspect:\n\n```bash\nsystemctl show myapp -p MemoryMax -p MemoryCurrent\n```\n\nCheck kernel and service logs:\n\n```bash\nsudo journalctl -k --since \"1 hour ago\"\nsudo journalctl -u myapp --since \"1 hour ago\"\n```\n\nLook for cgroup OOM events and memory pressure.\n\nDo not automatically increase memory limits without investigating whether the application has a leak.\n",
+      "html": "<h3 id=\"theory-scenario-7-service-killed-due-to-memory-limits\">Scenario 7 — Service killed due to memory limits</h3><p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl show myapp -p MemoryMax -p MemoryCurrent\n</code></pre></figure>\n<p>Check kernel and service logs:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -k --since &quot;1 hour ago&quot;\nsudo journalctl -u myapp --since &quot;1 hour ago&quot;\n</code></pre></figure>\n<p>Look for cgroup OOM events and memory pressure.</p>\n<p>Do not automatically increase memory limits without investigating whether the application has a leak.</p>\n",
+      "headings": [
+        {
+          "id": "theory-scenario-7-service-killed-due-to-memory-limits",
+          "label": "Scenario 7 — Service killed due to memory limits",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p15/s1": {
+      "markdown": "## 15. systemd vs Docker vs Kubernetes\n\nThese technologies solve related but different operational problems.\n\n| Capability                | systemd                                              | Docker                                      | Kubernetes                        |\n| ------------------------- | ---------------------------------------------------- | ------------------------------------------- | --------------------------------- |\n| Primary scope             | Host services                                        | Containers                                  | Container orchestration           |\n| Restart policy            | Yes                                                  | Yes                                         | Yes                               |\n| Boot integration          | Native                                               | Usually through runtime/service integration | Through node components           |\n| Resource limits           | cgroups                                              | cgroups                                     | Requests/limits                   |\n| Application health checks | Limited native supervision; external checks possible | Container health checks                     | Liveness/readiness/startup probes |\n| Multi-host scheduling     | No                                                   | Not by itself                               | Yes                               |\n| Rolling deployments       | Requires additional tooling                          | Requires additional tooling                 | Native deployment controllers     |\n\nOn an EC2 host running Docker, systemd commonly manages the Docker daemon. Docker manages container lifecycle, and an orchestrator may manage workloads across nodes.\n\nA container restart policy and a systemd service restart policy are not interchangeable in every scenario.\n",
+      "html": "<h3 id=\"theory-15-systemd-vs-docker-vs-kubernetes\">15. systemd vs Docker vs Kubernetes</h3><p>These technologies solve related but different operational problems.</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Capability</th>\n<th>systemd</th>\n<th>Docker</th>\n<th>Kubernetes</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Primary scope</td>\n<td>Host services</td>\n<td>Containers</td>\n<td>Container orchestration</td>\n</tr>\n<tr>\n<td>Restart policy</td>\n<td>Yes</td>\n<td>Yes</td>\n<td>Yes</td>\n</tr>\n<tr>\n<td>Boot integration</td>\n<td>Native</td>\n<td>Usually through runtime/service integration</td>\n<td>Through node components</td>\n</tr>\n<tr>\n<td>Resource limits</td>\n<td>cgroups</td>\n<td>cgroups</td>\n<td>Requests/limits</td>\n</tr>\n<tr>\n<td>Application health checks</td>\n<td>Limited native supervision; external checks possible</td>\n<td>Container health checks</td>\n<td>Liveness/readiness/startup probes</td>\n</tr>\n<tr>\n<td>Multi-host scheduling</td>\n<td>No</td>\n<td>Not by itself</td>\n<td>Yes</td>\n</tr>\n<tr>\n<td>Rolling deployments</td>\n<td>Requires additional tooling</td>\n<td>Requires additional tooling</td>\n<td>Native deployment controllers</td>\n</tr>\n</tbody></table>\n</div>\n<p>On an EC2 host running Docker, systemd commonly manages the Docker daemon. Docker manages container lifecycle, and an orchestrator may manage workloads across nodes.</p>\n<p>A container restart policy and a systemd service restart policy are not interchangeable in every scenario.</p>\n",
+      "headings": [
+        {
+          "id": "theory-15-systemd-vs-docker-vs-kubernetes",
+          "label": "15. systemd vs Docker vs Kubernetes",
+          "depth": 2
+        }
+      ]
+    },
+    "m08/p16/s1": {
+      "markdown": "## 16. Hands-on lab tracker\n\n**Service management lab tracker**\n\n35 practical tasks · Complete these in your own lab.\n\n### Lab 1 — Basic service management\n\n- Identify PID 1\n\n- List running services\n\n- Start and stop a disposable service\n\n- Restart and reload a supported service\n\n- Compare active, enabled and failed states\n",
+      "html": "<h3 id=\"theory-16-hands-on-lab-tracker\">16. Hands-on lab tracker</h3><p><strong>Service management lab tracker</strong></p>\n<p>35 practical tasks · Complete these in your own lab.</p>\n<h4 id=\"theory-lab-1-basic-service-management\">Lab 1 — Basic service management</h4><ul>\n<li><p>Identify PID 1</p>\n</li>\n<li><p>List running services</p>\n</li>\n<li><p>Start and stop a disposable service</p>\n</li>\n<li><p>Restart and reload a supported service</p>\n</li>\n<li><p>Compare active, enabled and failed states</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-16-hands-on-lab-tracker",
+          "label": "16. Hands-on lab tracker",
+          "depth": 2
+        },
+        {
+          "id": "theory-lab-1-basic-service-management",
+          "label": "Lab 1 — Basic service management",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p16/s2": {
+      "markdown": "### Lab 2 — Boot management\n\n- Inspect the default target\n\n- Enable a test service\n\n- Verify enablement symlinks\n\n- Disable the service\n\n- Inspect boot-specific service logs\n",
+      "html": "<h3 id=\"theory-lab-2-boot-management\">Lab 2 — Boot management</h3><ul>\n<li><p>Inspect the default target</p>\n</li>\n<li><p>Enable a test service</p>\n</li>\n<li><p>Verify enablement symlinks</p>\n</li>\n<li><p>Disable the service</p>\n</li>\n<li><p>Inspect boot-specific service logs</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-lab-2-boot-management",
+          "label": "Lab 2 — Boot management",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p16/s3": {
+      "markdown": "### Lab 3 — Service logging\n\n- Inspect logs using journalctl -u\n\n- Filter logs by boot and time\n\n- Follow logs in real time\n\n- Inspect error-priority logs\n\n- Check journal disk usage\n",
+      "html": "<h3 id=\"theory-lab-3-service-logging\">Lab 3 — Service logging</h3><ul>\n<li><p>Inspect logs using journalctl -u</p>\n</li>\n<li><p>Filter logs by boot and time</p>\n</li>\n<li><p>Follow logs in real time</p>\n</li>\n<li><p>Inspect error-priority logs</p>\n</li>\n<li><p>Check journal disk usage</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-lab-3-service-logging",
+          "label": "Lab 3 — Service logging",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p16/s4": {
+      "markdown": "### Lab 4 — Custom Python service\n\n- Create a dedicated service user\n\n- Write the Python HTTP application\n\n- Create a systemd unit file\n\n- Start and verify the health endpoint\n\n- Enable the service at boot\n",
+      "html": "<h3 id=\"theory-lab-4-custom-python-service\">Lab 4 — Custom Python service</h3><ul>\n<li><p>Create a dedicated service user</p>\n</li>\n<li><p>Write the Python HTTP application</p>\n</li>\n<li><p>Create a systemd unit file</p>\n</li>\n<li><p>Start and verify the health endpoint</p>\n</li>\n<li><p>Enable the service at boot</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-lab-4-custom-python-service",
+          "label": "Lab 4 — Custom Python service",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p16/s5": {
+      "markdown": "### Lab 5 — Recovery and dependencies\n\n- Simulate an application crash\n\n- Verify automatic restart\n\n- Inspect restart counters\n\n- Configure service dependencies\n\n- Test graceful shutdown\n",
+      "html": "<h3 id=\"theory-lab-5-recovery-and-dependencies\">Lab 5 — Recovery and dependencies</h3><ul>\n<li><p>Simulate an application crash</p>\n</li>\n<li><p>Verify automatic restart</p>\n</li>\n<li><p>Inspect restart counters</p>\n</li>\n<li><p>Configure service dependencies</p>\n</li>\n<li><p>Test graceful shutdown</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-lab-5-recovery-and-dependencies",
+          "label": "Lab 5 — Recovery and dependencies",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p16/s6": {
+      "markdown": "### Lab 6 — Hardening\n\n- Run the service as non-root\n\n- Configure filesystem protections\n\n- Apply memory and CPU limits\n\n- Run systemd-analyze security\n\n- Verify the service still works\n",
+      "html": "<h3 id=\"theory-lab-6-hardening\">Lab 6 — Hardening</h3><ul>\n<li><p>Run the service as non-root</p>\n</li>\n<li><p>Configure filesystem protections</p>\n</li>\n<li><p>Apply memory and CPU limits</p>\n</li>\n<li><p>Run systemd-analyze security</p>\n</li>\n<li><p>Verify the service still works</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-lab-6-hardening",
+          "label": "Lab 6 — Hardening",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p16/s7": {
+      "markdown": "### Lab 7 — Incident response\n\n- Diagnose a failed ExecStart\n\n- Investigate a restart loop\n\n- Diagnose an occupied TCP port\n\n- Investigate service startup at boot\n\n- Write a root cause analysis\n",
+      "html": "<h3 id=\"theory-lab-7-incident-response\">Lab 7 — Incident response</h3><ul>\n<li><p>Diagnose a failed ExecStart</p>\n</li>\n<li><p>Investigate a restart loop</p>\n</li>\n<li><p>Diagnose an occupied TCP port</p>\n</li>\n<li><p>Investigate service startup at boot</p>\n</li>\n<li><p>Write a root cause analysis</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-lab-7-incident-response",
+          "label": "Lab 7 — Incident response",
+          "depth": 3
+        }
+      ]
+    },
+    "m08/p17/s1": {
+      "markdown": "## 17. Interview questions\n\nUse these questions to explain and review what you practised.\n\n- What is a daemon?\n\n- What is systemd?\n\n- What is the difference between start and enable?\n\n- What is the difference between stop and disable?\n\n- What is the difference between restart and reload?\n\n- What does daemon-reload do?\n\n- What is a systemd unit file?\n\n- What is WantedBy=multi-user.target?\n\n- What is the difference between After and Requires?\n\n- What is Restart=on-failure?\n\n- What is journalctl?\n\n- Why use a dedicated service account?\n\n- What does active (exited) mean?\n\n- Why can a service be active but unhealthy?\n\n- How would you diagnose a failed systemd service?\n\n- How does systemd use cgroups?\n",
+      "html": "<h3 id=\"theory-17-interview-questions\">17. Interview questions</h3><p>Use these questions to explain and review what you practised.</p>\n<ul>\n<li><p>What is a daemon?</p>\n</li>\n<li><p>What is systemd?</p>\n</li>\n<li><p>What is the difference between start and enable?</p>\n</li>\n<li><p>What is the difference between stop and disable?</p>\n</li>\n<li><p>What is the difference between restart and reload?</p>\n</li>\n<li><p>What does daemon-reload do?</p>\n</li>\n<li><p>What is a systemd unit file?</p>\n</li>\n<li><p>What is WantedBy=multi-user.target?</p>\n</li>\n<li><p>What is the difference between After and Requires?</p>\n</li>\n<li><p>What is Restart=on-failure?</p>\n</li>\n<li><p>What is journalctl?</p>\n</li>\n<li><p>Why use a dedicated service account?</p>\n</li>\n<li><p>What does active (exited) mean?</p>\n</li>\n<li><p>Why can a service be active but unhealthy?</p>\n</li>\n<li><p>How would you diagnose a failed systemd service?</p>\n</li>\n<li><p>How does systemd use cgroups?</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-17-interview-questions",
+          "label": "17. Interview questions",
+          "depth": 2
+        }
+      ]
+    },
+    "m08/p18/s1": {
+      "markdown": "## 18. Essential command reference\n\n| Command                          | Purpose                                 |\n| -------------------------------- | --------------------------------------- |\n| `systemctl start`                | Start service                           |\n| `systemctl stop`                 | Stop service                            |\n| `systemctl restart`              | Restart service                         |\n| `systemctl reload`               | Reload configuration                    |\n| `systemctl enable`               | Configure boot activation               |\n| `systemctl disable`              | Remove enablement                       |\n| `systemctl enable --now`         | Enable and start                        |\n| `systemctl status`               | Inspect service status                  |\n| `systemctl is-active`            | Check active state                      |\n| `systemctl is-enabled`           | Check enablement                        |\n| `systemctl list-units`           | List loaded units                       |\n| `systemctl list-unit-files`      | List installed unit files               |\n| `systemctl --failed`             | List failed units                       |\n| `systemctl cat`                  | Inspect unit definition                 |\n| `systemctl edit`                 | Create an override                      |\n| `systemctl daemon-reload`        | Reload unit configuration               |\n| `systemctl show`                 | Inspect detailed properties             |\n| `systemctl list-dependencies`    | Inspect dependencies                    |\n| `journalctl -u`                  | View service logs                       |\n| `journalctl -f`                  | Follow logs                             |\n| `journalctl -b`                  | View boot logs                          |\n| `systemd-analyze blame`          | Inspect unit activation durations       |\n| `systemd-analyze critical-chain` | Inspect critical boot dependency timing |\n| `systemd-analyze security`       | Assess unit hardening heuristically     |\n",
+      "html": "<h3 id=\"theory-18-essential-command-reference\">18. Essential command reference</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Command</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>systemctl start</code></td>\n<td>Start service</td>\n</tr>\n<tr>\n<td><code>systemctl stop</code></td>\n<td>Stop service</td>\n</tr>\n<tr>\n<td><code>systemctl restart</code></td>\n<td>Restart service</td>\n</tr>\n<tr>\n<td><code>systemctl reload</code></td>\n<td>Reload configuration</td>\n</tr>\n<tr>\n<td><code>systemctl enable</code></td>\n<td>Configure boot activation</td>\n</tr>\n<tr>\n<td><code>systemctl disable</code></td>\n<td>Remove enablement</td>\n</tr>\n<tr>\n<td><code>systemctl enable --now</code></td>\n<td>Enable and start</td>\n</tr>\n<tr>\n<td><code>systemctl status</code></td>\n<td>Inspect service status</td>\n</tr>\n<tr>\n<td><code>systemctl is-active</code></td>\n<td>Check active state</td>\n</tr>\n<tr>\n<td><code>systemctl is-enabled</code></td>\n<td>Check enablement</td>\n</tr>\n<tr>\n<td><code>systemctl list-units</code></td>\n<td>List loaded units</td>\n</tr>\n<tr>\n<td><code>systemctl list-unit-files</code></td>\n<td>List installed unit files</td>\n</tr>\n<tr>\n<td><code>systemctl --failed</code></td>\n<td>List failed units</td>\n</tr>\n<tr>\n<td><code>systemctl cat</code></td>\n<td>Inspect unit definition</td>\n</tr>\n<tr>\n<td><code>systemctl edit</code></td>\n<td>Create an override</td>\n</tr>\n<tr>\n<td><code>systemctl daemon-reload</code></td>\n<td>Reload unit configuration</td>\n</tr>\n<tr>\n<td><code>systemctl show</code></td>\n<td>Inspect detailed properties</td>\n</tr>\n<tr>\n<td><code>systemctl list-dependencies</code></td>\n<td>Inspect dependencies</td>\n</tr>\n<tr>\n<td><code>journalctl -u</code></td>\n<td>View service logs</td>\n</tr>\n<tr>\n<td><code>journalctl -f</code></td>\n<td>Follow logs</td>\n</tr>\n<tr>\n<td><code>journalctl -b</code></td>\n<td>View boot logs</td>\n</tr>\n<tr>\n<td><code>systemd-analyze blame</code></td>\n<td>Inspect unit activation durations</td>\n</tr>\n<tr>\n<td><code>systemd-analyze critical-chain</code></td>\n<td>Inspect critical boot dependency timing</td>\n</tr>\n<tr>\n<td><code>systemd-analyze security</code></td>\n<td>Assess unit hardening heuristically</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-18-essential-command-reference",
+          "label": "18. Essential command reference",
+          "depth": 2
+        }
+      ]
+    },
+    "m08/p19/s1": {
+      "markdown": "## 19. Final capstone — Production service supervision on EC2\n\nBuild a Linux application server using the following design.\n\n| Component | Role |\n| --- | --- |\n| AWS EC2 Linux | Ubuntu or Amazon Linux 2023 |\n| systemd | Startup, supervision, restart and limits |\n| Nginx + Python application | Reverse proxy and backend service |\n| Logs | journald |\n| Health | HTTP checks and alerts |\n\n### Production acceptance criteria\n\nYour deployment is complete when you can demonstrate that the application starts after reboot, runs without root privileges, recovers from an unexpected crash, shuts down gracefully, writes useful logs, enforces appropriate resource limits, and passes an application-level health check.\n\nFor a more advanced implementation, automate the systemd unit deployment using Ansible and integrate service monitoring with Prometheus or CloudWatch.\n\n**Key engineering principle:** A production service needs more than a command that starts it. It needs controlled lifecycle management, secure execution, observability, recovery behavior, and verifiable health.\n\n**Next module: Linux Logging & Monitoring** — `journalctl`, `rsyslog`, log rotation, `/var/log`, `dmesg`, `sar`, `vmstat`, `iostat`, performance metrics, alerting, and incident investigation.",
+      "html": "<h3 id=\"theory-19-final-capstone-production-service-supervision-on-ec2\">19. Final capstone — Production service supervision on EC2</h3><p>Build a Linux application server using the following design.</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Component</th>\n<th>Role</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>AWS EC2 Linux</td>\n<td>Ubuntu or Amazon Linux 2023</td>\n</tr>\n<tr>\n<td>systemd</td>\n<td>Startup, supervision, restart and limits</td>\n</tr>\n<tr>\n<td>Nginx + Python application</td>\n<td>Reverse proxy and backend service</td>\n</tr>\n<tr>\n<td>Logs</td>\n<td>journald</td>\n</tr>\n<tr>\n<td>Health</td>\n<td>HTTP checks and alerts</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-production-acceptance-criteria\">Production acceptance criteria</h4><p>Your deployment is complete when you can demonstrate that the application starts after reboot, runs without root privileges, recovers from an unexpected crash, shuts down gracefully, writes useful logs, enforces appropriate resource limits, and passes an application-level health check.</p>\n<p>For a more advanced implementation, automate the systemd unit deployment using Ansible and integrate service monitoring with Prometheus or CloudWatch.</p>\n<p><strong>Key engineering principle:</strong> A production service needs more than a command that starts it. It needs controlled lifecycle management, secure execution, observability, recovery behavior, and verifiable health.</p>\n<p><strong>Next module: Linux Logging &amp; Monitoring</strong> — <code>journalctl</code>, <code>rsyslog</code>, log rotation, <code>/var/log</code>, <code>dmesg</code>, <code>sar</code>, <code>vmstat</code>, <code>iostat</code>, performance metrics, alerting, and incident investigation.</p>\n",
+      "headings": [
+        {
+          "id": "theory-19-final-capstone-production-service-supervision-on-ec2",
+          "label": "19. Final capstone — Production service supervision on EC2",
+          "depth": 2
+        },
+        {
+          "id": "theory-production-acceptance-criteria",
+          "label": "Production acceptance criteria",
+          "depth": 3
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "l_8_guide",
+      "routes": [
+        "m08/overview/s1",
+        "m08/p1/s1",
+        "m08/p2/s1",
+        "m08/p2/s2",
+        "m08/p3/s1",
+        "m08/p3/s2",
+        "m08/p3/s3",
+        "m08/p3/s4",
+        "m08/p3/s5",
+        "m08/p3/s6",
+        "m08/p3/s7",
+        "m08/p3/s8",
+        "m08/p4/s1",
+        "m08/p4/s2",
+        "m08/p5/s1",
+        "m08/p6/s1",
+        "m08/p6/s2",
+        "m08/p7/s1",
+        "m08/p7/s2",
+        "m08/p7/s3",
+        "m08/p7/s4",
+        "m08/p8/s1",
+        "m08/p8/s2",
+        "m08/p8/s3",
+        "m08/p8/s4",
+        "m08/p8/s5",
+        "m08/p9/s1",
+        "m08/p9/s2",
+        "m08/p9/s3",
+        "m08/p9/s4",
+        "m08/p9/s5",
+        "m08/p9/s6",
+        "m08/p9/s7",
+        "m08/p9/s8",
+        "m08/p9/s9",
+        "m08/p9/s10",
+        "m08/p9/s11",
+        "m08/p9/s12",
+        "m08/p10/s1",
+        "m08/p10/s2",
+        "m08/p11/s1",
+        "m08/p11/s2",
+        "m08/p12/s1",
+        "m08/p12/s2",
+        "m08/p13/s1",
+        "m08/p14/s1",
+        "m08/p14/s2",
+        "m08/p14/s3",
+        "m08/p14/s4",
+        "m08/p14/s5",
+        "m08/p14/s6",
+        "m08/p14/s7",
+        "m08/p15/s1",
+        "m08/p16/s1",
+        "m08/p16/s2",
+        "m08/p16/s3",
+        "m08/p16/s4",
+        "m08/p16/s5",
+        "m08/p16/s6",
+        "m08/p16/s7",
+        "m08/p17/s1",
+        "m08/p18/s1",
+        "m08/p19/s1"
+      ],
+      "characters": 34712
+    }
+  ]
+}
