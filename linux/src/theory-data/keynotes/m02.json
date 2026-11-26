@@ -83,7 +83,7 @@
       "Copy into another directory — cp config.txt /tmp/.",
       "Copy multiple files — cp file1.txt file2.txt /tmp/."
     ],
-    "takeaway": "Basic cp — cp source.txt destination.txt.",
+    "takeaway": "Use cp with the intended source first and destination second, then verify the resulting file.",
     "remember": "cp source.txt destination.txt"
   },
   "m02/p5/s2": {
@@ -101,7 +101,7 @@
       "-a — Archive mode.",
       "-i — Prompt before overwriting."
     ],
-    "takeaway": "-r, -R — Recursive copy.",
+    "takeaway": "Use cp -R or cp -r when the source is a directory tree that must be copied recursively.",
     "remember": "cp -iv config.txt config.backup"
   },
   "m02/p5/s4": {
@@ -124,12 +124,11 @@
   },
   "m02/p6/s2": {
     "keyNotes": [
-      "A real deployment should also set ownership and permissions, validate content, and consider durability and concurrent updates.",
-      "A rename within the same filesystem provides an atomic namespace replacement, but does not by itself guarantee crash durability.",
-      "Create a temporary file in the destination directory — cat > /etc/myapp/config.tmp <<'EOF'."
+      "Write /etc/myapp/config.tmp in the destination directory and validate it before replacement.",
+      "Set the required ownership and permissions before moving the file into place.",
+      "A same-filesystem mv provides an atomic name replacement but does not guarantee crash durability."
     ],
-    "takeaway": "A real deployment should also set ownership and permissions, validate content, and consider durability and concurrent updates.",
-    "remember": "cat > /etc/myapp/config.tmp <<'EOF'"
+    "takeaway": "Validate the temporary configuration on the destination filesystem before using mv to replace the live name."
   },
   "m02/p7/s1": {
     "keyNotes": [
@@ -137,7 +136,7 @@
       "Delete multiple files — rm file1.txt file2.txt.",
       "Prompt before deletion — rm -i file.txt."
     ],
-    "takeaway": "Delete a file — rm file.txt."
+    "takeaway": "Check the exact path before using rm, because the file is removed without a trash step."
   },
   "m02/p7/s2": {
     "keyNotes": [
@@ -237,7 +236,7 @@
       "Inode number — Same as target · Different.",
       "Target name removed — Link still accesses data · Usually becomes dangling."
     ],
-    "takeaway": "References — Same inode · Pathname."
+    "takeaway": "A hard link shares the file’s inode, while a symbolic link follows the stored pathname."
   },
   "m02/p9/s5": {
     "keyNotes": [
@@ -433,7 +432,7 @@
       "cd — Change directory.",
       "ls — List directory contents."
     ],
-    "takeaway": "pwd — Print working directory."
+    "takeaway": "Use the command reference to choose the narrowest filesystem operation and verify the path before running it."
   },
   "m02/p17/s1": {
     "keyNotes": [

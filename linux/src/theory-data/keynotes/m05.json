@@ -94,7 +94,7 @@
       "Display package details — apt show nginx.",
       "Check installed package version — apt list --installed nginx."
     ],
-    "takeaway": "Search for packages — apt search nginx.",
+    "takeaway": "Search with apt search and inspect the package details before deciding what to install.",
     "remember": "apt search nginx"
   },
   "m05/p3/s4": {
@@ -213,7 +213,7 @@
       "Show package information — dnf info nginx.",
       "List installed packages — dnf list installed."
     ],
-    "takeaway": "Search packages — dnf search nginx.",
+    "takeaway": "Use dnf search to find the candidate package before relying on the exact package name.",
     "remember": "dnf search nginx"
   },
   "m05/p5/s3": {
@@ -231,7 +231,7 @@
       "Remove dependencies no longer required — sudo dnf autoremove.",
       "Remove packages — Always review the removal list."
     ],
-    "takeaway": "Remove packages — sudo dnf remove nginx.",
+    "takeaway": "Review the packages DNF plans to remove before confirming a removal.",
     "remember": "sudo dnf remove nginx"
   },
   "m05/p5/s5": {
@@ -240,7 +240,7 @@
       "List all configured repositories — dnf repolist --all.",
       "Inspect repository configuration — ls /etc/yum.repos.d/."
     ],
-    "takeaway": "Inspect repositories — dnf repolist.",
+    "takeaway": "Use dnf repolist to check enabled repositories and --all when you also need disabled entries.",
     "remember": "dnf repolist"
   },
   "m05/p5/s6": {
@@ -419,7 +419,7 @@
       "May preserve existing node_modules — Removes existing node_modules before installation.",
       "Useful during development — Preferred for CI/CD."
     ],
-    "takeaway": "Can update the lockfile — Requires compatible lockfile.",
+    "takeaway": "Use npm ci to install from a compatible lockfile without updating its dependency resolution.",
     "remember": "npm ci"
   },
   "m05/p9/s6": {
@@ -667,7 +667,7 @@
       "APT policy — apt-cache policy, apt-mark hold, apt-mark unhold.",
       "dpkg — dpkg -i, -l, -s, -L, -S, --audit."
     ],
-    "takeaway": "APT — apt update, install, upgrade, remove, purge, autoremove, search, show."
+    "takeaway": "Use the reference to choose APT or DNF for package transactions and dpkg or RPM for package records."
   },
   "m05/p20/s1": {
     "keyNotes": [

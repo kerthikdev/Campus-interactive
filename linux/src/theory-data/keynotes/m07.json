@@ -37,7 +37,7 @@
       "172.16.0.0 – 172.31.255.255 — 172.16.0.0/12.",
       "192.168.0.0 – 192.168.255.255 — 192.168.0.0/16."
     ],
-    "takeaway": "10.0.0.0 – 10.255.255.255 — 10.0.0.0/8."
+    "takeaway": "Recognize 10.0.0.0/8 as one of the private IPv4 ranges."
   },
   "m07/p1/s5": {
     "keyNotes": [
@@ -70,7 +70,7 @@
       "UP — Administratively enabled.",
       "LOWER_UP — Link-layer operational state."
     ],
-    "takeaway": "ens5 — Interface name."
+    "takeaway": "Read the interface name and state together before using the interface in an ip command."
   },
   "m07/p2/s3": {
     "keyNotes": [
@@ -191,12 +191,11 @@
   },
   "m07/p6/s4": {
     "keyNotes": [
-      "For an appropriate test connection — sudo nmcli connection modify \"lab-connection\" \\.",
-      "Activate the changed profile — sudo nmcli connection up \"lab-connection\".",
-      "Configure DHCP — For an appropriate test connection:."
+      "Change ipv4.method to auto on the selected NetworkManager profile for DHCP.",
+      "The nmcli example modifies the profile named lab-connection.",
+      "Use nmcli connection up after the change to activate that profile."
     ],
-    "takeaway": "For an appropriate test connection — sudo nmcli connection modify \"lab-connection\" \\.",
-    "remember": "sudo nmcli connection modify \"lab-connection\" \\"
+    "takeaway": "Apply ipv4.method auto to the intended profile and activate it with nmcli."
   },
   "m07/p6/s5": {
     "keyNotes": [
@@ -245,7 +244,7 @@
       "CNAME — Alias to another DNS name.",
       "MX — Mail exchange."
     ],
-    "takeaway": "AAAA — Hostname to IPv6 address."
+    "takeaway": "Choose the DNS record type that answers the question, such as AAAA for an IPv6 address."
   },
   "m07/p7/s5": {
     "keyNotes": [
@@ -386,7 +385,7 @@
       "DROP — Silently discard matching traffic.",
       "REJECT — Reject and normally send an error response."
     ],
-    "takeaway": "ACCEPT — Permit matching traffic."
+    "takeaway": "Distinguish ACCEPT from DROP and REJECT when reading a firewall rule’s effect on matching traffic."
   },
   "m07/p11/s1": {
     "keyNotes": [
@@ -428,7 +427,7 @@
       "Inspect numbered rules — sudo ufw status numbered.",
       "Delete a rule by its current number — sudo ufw delete 3."
     ],
-    "takeaway": "Deny traffic — sudo ufw deny 8000/tcp.",
+    "takeaway": "Use an explicit protocol such as 8000/tcp when reviewing or changing a UFW port rule.",
     "remember": "sudo ufw deny 8000/tcp"
   },
   "m07/p11/s6": {
@@ -455,7 +454,7 @@
       "Apply permanent configuration to runtime — sudo firewall-cmd --reload.",
       "Allow HTTP and HTTPS — Apply permanent configuration to runtime:."
     ],
-    "takeaway": "Allow HTTP and HTTPS — sudo firewall-cmd --permanent --add-service=http.",
+    "takeaway": "Use firewall-cmd to allow a named service permanently in the intended zone, then reload to apply it.",
     "remember": "sudo firewall-cmd --permanent --add-service=http"
   },
   "m07/p12/s3": {
@@ -464,7 +463,7 @@
       "Remove — sudo firewall-cmd --reload.",
       "Remove — sudo firewall-cmd --permanent --remove-port=8000/tcp."
     ],
-    "takeaway": "Open a specific port — sudo firewall-cmd --permanent --add-port=8000/tcp.",
+    "takeaway": "Specify both the port and protocol when opening a custom port with firewall-cmd.",
     "remember": "sudo firewall-cmd --permanent --add-port=8000/tcp"
   },
   "m07/p12/s4": {
@@ -590,7 +589,7 @@
       "No route — ip route, ip route get.",
       "DNS failure — resolvectl, getent, dig."
     ],
-    "takeaway": "No IP address — ip addr, nmcli, networkctl."
+    "takeaway": "Choose the diagnostic command that corresponds to the observed symptom, beginning with interface addressing for a missing IP address."
   },
   "m07/p15/s1": {
     "keyNotes": [
@@ -664,7 +663,7 @@
       "80 — TCP · Public internet, if serving HTTP.",
       "8000 — TCP · Usually internal only."
     ],
-    "takeaway": "22 — TCP · Trusted admin IP or approved management network."
+    "takeaway": "Restrict SSH on TCP port 22 to the intended administrative source network."
   },
   "m07/p16/s4": {
     "keyNotes": [
@@ -716,7 +715,7 @@
       "DNS resolution failure — Name could not be resolved through the configured resolver path.",
       "TLS certificate error — Network connection may work, but certificate validation failed."
     ],
-    "takeaway": "Connection timed out — No successful connection response within the timeout."
+    "takeaway": "A timed-out connection indicates no successful response within the timeout and calls for checks along the network path."
   },
   "m07/p17/s5": {
     "keyNotes": [
@@ -830,7 +829,7 @@
       "IP configuration — ip addr add, ip addr del.",
       "Routing — ip route, ip route get, ip rule."
     ],
-    "takeaway": "Interfaces — ip addr, ip link, ip -s link."
+    "takeaway": "Use the networking reference to match commands to interfaces, routes, name resolution, sockets, or filtering."
   },
   "m07/p21/s1": {
     "keyNotes": [

@@ -101,7 +101,7 @@
       "stop — Stops service · No enablement change.",
       "restart — Restarts service · No enablement change."
     ],
-    "takeaway": "start — Starts service · No enablement change."
+    "takeaway": "Starting a service changes its current runtime state and leaves its boot enablement policy intact."
   },
   "m08/p4/s1": {
     "keyNotes": [
@@ -197,12 +197,11 @@
   },
   "m08/p8/s3": {
     "keyNotes": [
-      "journalctl -u nginx --since \"1 hour ago\" queries the systemd journal.",
-      "journalctl -u nginx \\ queries the systemd journal.",
-      "Filter by time — journalctl -u nginx --since \"1 hour ago\"."
+      "Use journalctl -u nginx --since \"1 hour ago\" for a recent window.",
+      "Use both --since and --until to bound a past incident interval.",
+      "Keep the time expressions quoted so journalctl parses each one as a single argument."
     ],
-    "takeaway": "journalctl -u nginx --since \"1 hour ago\" queries the systemd journal.",
-    "remember": "journalctl -u nginx --since \"1 hour ago\""
+    "takeaway": "Combine a service filter with a bounded time window when isolating an incident in journalctl."
   },
   "m08/p8/s4": {
     "keyNotes": [
@@ -233,12 +232,11 @@
   },
   "m08/p9/s2": {
     "keyNotes": [
-      "On some distributions, the nologin executable may be located elsewhere.",
-      "sudo useradd --system --user-group \\ creates the requested user account.",
-      "Create a dedicated service account — sudo useradd --system --user-group \\."
+      "Use useradd --system --user-group to create a dedicated myapp identity.",
+      "The example declares /opt/myapp as the account home.",
+      "Check the local nologin path before setting the account’s shell."
     ],
-    "takeaway": "On some distributions, the nologin executable may be located elsewhere.",
-    "remember": "sudo useradd --system --user-group \\"
+    "takeaway": "Give myapp a dedicated system account and verify the nologin shell path before creating it."
   },
   "m08/p9/s3": {
     "keyNotes": [
@@ -319,12 +317,11 @@
   },
   "m08/p9/s12": {
     "keyNotes": [
-      "You should see the failure and a restart attempt, subject to systemd's start-rate limits.",
-      "systemctl show myapp -p MainPID queries or changes the selected systemd unit.",
-      "sudo systemctl kill --kill-whom=main \\ queries or changes the selected systemd unit."
+      "Use systemctl show myapp -p MainPID to identify the supervised process.",
+      "Observe the configured restart delay and any systemd start-rate limits after the disposable crash test.",
+      "Check journalctl for the failure and restart attempt, then retest the /health endpoint."
     ],
-    "takeaway": "You should see the failure and a restart attempt, subject to systemd's start-rate limits.",
-    "remember": "systemctl show myapp -p MainPID"
+    "takeaway": "Verify restart recovery with both systemd logs and a successful application health check."
   },
   "m08/p10/s1": {
     "keyNotes": [
@@ -386,12 +383,11 @@
   },
   "m08/p14/s1": {
     "keyNotes": [
-      "Common causes include incorrect executable paths, permission errors, missing dependencies, invalid configuration, and application exceptions.",
-      "sudo journalctl -u myapp -n 100 --no-pager queries the systemd journal.",
-      "systemctl show myapp \\ queries or changes the selected systemd unit."
+      "Use systemctl status myapp and journalctl to inspect an immediate service failure.",
+      "Query ExecMainCode and ExecMainStatus to distinguish exit status from service state.",
+      "Check executable paths, permissions, and dependencies before attempting another start."
     ],
-    "takeaway": "Common causes include incorrect executable paths, permission errors, missing dependencies, invalid configuration, and application exceptions.",
-    "remember": "systemctl status myapp"
+    "takeaway": "Use the journal and the recorded main process status to diagnose why a systemd service failed immediately."
   },
   "m08/p14/s2": {
     "keyNotes": [
@@ -405,7 +401,7 @@
     "keyNotes": [
       "Look for repeated crashes, failed dependencies, resource limits, and startup errors.",
       "A restart policy can hide an ongoing application defect if monitoring only checks whether the process is currently active.",
-      "Inspect — sudo journalctl -u myapp -n 100 --no-pager."
+      "sudo journalctl -u myapp -n 100 --no-pager queries the systemd journal."
     ],
     "takeaway": "Look for repeated crashes, failed dependencies, resource limits, and startup errors.",
     "remember": "sudo journalctl -u myapp -n 100 --no-pager"
@@ -492,7 +488,7 @@
       "Inspect restart counters.",
       "Configure service dependencies."
     ],
-    "takeaway": "Lab 5 — Recovery and dependencies — Simulate an application crash."
+    "takeaway": "Prove that the service recovers after a controlled crash and inspect its restart counters and dependencies."
   },
   "m08/p16/s6": {
     "keyNotes": [
@@ -524,7 +520,7 @@
       "systemctl stop — Stop service.",
       "systemctl restart — Restart service."
     ],
-    "takeaway": "systemctl start — Start service."
+    "takeaway": "Use the systemctl and journalctl reference to choose the command for the unit state or evidence you need."
   },
   "m08/p19/s1": {
     "keyNotes": [
@@ -532,7 +528,7 @@
       "Build a Linux application server using the following design.",
       "For a more advanced implementation, automate the systemd unit deployment using Ansible and integrate service monitoring with Prometheus or CloudWatch."
     ],
-    "takeaway": "Next module: Linux Logging & Monitoring — journalctl, rsyslog, log rotation, /var/log, dmesg, sar, vmstat, iostat, performance metrics, alerting, and incident investigation."
+    "takeaway": "Carry forward the systemd runtime and journal checks before moving on to log rotation and host metrics."
   },
   "m08/interactive-services/s1": {
     "keyNotes": [

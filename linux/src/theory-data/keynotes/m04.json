@@ -115,7 +115,7 @@
       "k — Send a signal.",
       "r — Renice a process."
     ],
-    "takeaway": "P — Sort by CPU.",
+    "takeaway": "In interactive top, sort by CPU with P or by memory with M to investigate the busiest process.",
     "remember": "top -p 1234"
   },
   "m04/p6/s1": {
@@ -248,7 +248,7 @@
       "Start a process with a nice value — Start a lower-priority workload:.",
       "Start a process with a nice value — Raising priority normally requires appropriate privileges or resource limits."
     ],
-    "takeaway": "Start a lower-priority workload — nice -n 10 python3 batch_job.py.",
+    "takeaway": "Use nice -n 10 at launch to give an ordinary workload less scheduling weight under contention.",
     "remember": "nice -n 10 python3 batch_job.py"
   },
   "m04/p10/s3": {
@@ -300,7 +300,7 @@
       "Process resource limits — Possible causes include a low file descriptor limit or a descriptor leak.",
       "Process resource limits — Increasing a limit should follow investigation of actual usage and application behavior, not replace diagnosis."
     ],
-    "takeaway": "Process resource limits — Applications can fail with errors such as:."
+    "takeaway": "Inspect the process resource limits before blaming the application for a resource allocation failure."
   },
   "m04/p12/s1": {
     "keyNotes": [
@@ -317,7 +317,7 @@
       "systemctl start nginx — Start service.",
       "systemctl reload nginx — Request configuration reload if supported."
     ],
-    "takeaway": "systemctl status nginx — Inspect service status."
+    "takeaway": "Use systemctl for unit lifecycle operations and verify the resulting runtime or boot state separately."
   },
   "m04/p12/s3": {
     "keyNotes": [
@@ -348,12 +348,11 @@
   },
   "m04/p13/s1": {
     "keyNotes": [
-      "Let's build a simple Python worker that runs continuously and can be supervised by systemd.",
-      "sudo useradd --system --user-group \\ creates the requested user account.",
-      "On a test VM — sudo useradd --system --user-group \\."
+      "Use useradd --system --user-group to create myworker with its own group.",
+      "The --no-create-home option suits a worker that does not need a home directory.",
+      "Choose the nologin executable as the shell and verify an existing myworker account before recreating it."
     ],
-    "takeaway": "Let's build a simple Python worker that runs continuously and can be supervised by systemd.",
-    "remember": "sudo useradd --system --user-group \\"
+    "takeaway": "Create or verify the dedicated myworker service account before writing the systemd unit."
   },
   "m04/p13/s2": {
     "keyNotes": [
@@ -573,7 +572,7 @@
       "top — Real-time process monitoring.",
       "htop — Interactive process monitor."
     ],
-    "takeaway": "ps — Process snapshot."
+    "takeaway": "Use ps for a snapshot, then choose the process reference command that matches the action you need."
   },
   "m04/p19/s1": {
     "keyNotes": [

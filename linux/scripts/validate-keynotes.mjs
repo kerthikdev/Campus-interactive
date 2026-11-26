@@ -85,7 +85,7 @@ export function validateKeynotes(ids) {
         errors.push(route + ' needs one specific takeaway sentence of at most 30 words');
       }
       if (remember !== undefined && (typeof remember !== 'string' || !remember.trim() ||
-        /[\r\n]/.test(remember) || words(remember) > 22 || !isSpecific(remember, terms))) {
+        /[\r\n]|\\\s*$|<</.test(remember) || words(remember) > 22 || !isSpecific(remember, terms))) {
         errors.push(route + ' needs a single short and source-specific remember chip');
       }
     }

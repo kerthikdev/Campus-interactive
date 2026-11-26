@@ -79,12 +79,11 @@
   },
   "m03/p3/s4": {
     "keyNotes": [
-      "chmod 750 hello.sh changes permission bits.",
-      "For a shell script — cat > hello.sh <<'EOF'.",
-      "Choose the chmod mode for the people who need access and verify the resulting bits."
+      "chmod 750 hello.sh permits direct execution by the owner and owning group.",
+      "The shebang selects Bash when you invoke ./hello.sh directly.",
+      "A user who can read hello.sh can pass it to bash even without execute permission."
     ],
-    "takeaway": "chmod 750 hello.sh changes permission bits.",
-    "remember": "chmod 750 hello.sh"
+    "takeaway": "Use chmod to control direct execution and consider read access when a script must stay private."
   },
   "m03/p4/s1": {
     "keyNotes": [
@@ -178,7 +177,7 @@
       "Grant read and write — setfacl -m u:bob:rw- report.txt.",
       "Remove a named user's ACL entry — setfacl -x u:bob report.txt."
     ],
-    "takeaway": "Grant group access — setfacl -m g:auditors:r-- report.txt.",
+    "takeaway": "Grant a named group access with setfacl and inspect its effective access before relying on it.",
     "remember": "setfacl -m g:auditors:r-- report.txt"
   },
   "m03/p7/s4": {
@@ -270,12 +269,11 @@
   },
   "m03/p10/s3": {
     "keyNotes": [
-      "A deployment account may need write access to a release directory but should not own every system file.",
-      "A systemd service can then run the application as a separate, less-privileged identity.",
-      "sudo install -d \\ creates a directory with the requested ownership and mode."
+      "Use install -d to set ownership and mode when creating /srv/myapp/releases.",
+      "The example assigns ownership to deploy and limits group mode to read and execute with 750.",
+      "Run the systemd service under a separate identity from the one that writes releases."
     ],
-    "takeaway": "A deployment account may need write access to a release directory but should not own every system file.",
-    "remember": "sudo install -d \\"
+    "takeaway": "Give the deploy account access to its release directory while running the systemd service under a separate identity."
   },
   "m03/p10/s4": {
     "keyNotes": [
@@ -401,7 +399,7 @@
       "stat — Inspect detailed file metadata.",
       "chmod — Change permission bits."
     ],
-    "takeaway": "ls -l — View permissions and ownership."
+    "takeaway": "Use ls -l for an initial ownership and permissions check, then select the command for the field that needs to change."
   },
   "m03/p15/s1": {
     "keyNotes": [

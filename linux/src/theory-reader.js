@@ -210,6 +210,39 @@ export function createTheoryReader({ modules, root, store, title, description, l
     signal.addEventListener('abort', () => { clearTimeout(timer); observer.disconnect(); }, { once: true });
   }
 
+  function showOverlayScrollPositions(article, signal) {
+    if (CSS.supports('selector(::-webkit-scrollbar)')) return;
+    const workspace = article.parentElement;
+    const panes = ['.theory-desktop-contents', '.theory-reading', '.theory-rail'];
+    const desktop = matchMedia('(min-width: 1024px)');
+    for (const [index, selector] of panes.entries()) {
+      const pane = workspace.querySelector(selector);
+      const indicator = document.createElement('div');
+      indicator.className = 'theory-scroll-indicator theory-scroll-indicator--' + index;
+      indicator.setAttribute('aria-hidden', 'true');
+      const thumb = indicator.appendChild(document.createElement('span'));
+      workspace.append(indicator);
+      const refresh = () => {
+        const { clientHeight, offsetWidth, clientWidth, scrollHeight, scrollTop } = pane;
+        const style = getComputedStyle(pane);
+        const borders = parseFloat(style.borderLeftWidth) + parseFloat(style.borderRightWidth);
+        indicator.hidden = !desktop.matches || clientHeight < 1 || scrollHeight <= clientHeight ||
+          offsetWidth - clientWidth - borders > 2;
+        if (indicator.hidden) return;
+        const track = indicator.clientHeight;
+        const size = Math.max(20, track * clientHeight / scrollHeight);
+        thumb.style.height = size + 'px';
+        thumb.style.transform = 'translateY(' + ((track - size) * scrollTop / (scrollHeight - clientHeight)) + 'px)';
+      };
+      const observer = new ResizeObserver(refresh);
+      observer.observe(pane);
+      for (const child of pane.children) observer.observe(child);
+      pane.addEventListener('scroll', refresh, { passive: true, signal });
+      signal.addEventListener('abort', () => observer.disconnect(), { once: true });
+      refresh();
+    }
+  }
+
   function connectWorkspace(box, topic, signal) {
     const article = box.querySelector('#theory-reading');
     const title = article.querySelector('#theory-topic-title');
@@ -264,6 +297,7 @@ export function createTheoryReader({ modules, root, store, title, description, l
     const tree = box.querySelector('.theory-desktop-contents');
     if (tree.clientWidth) tree.querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'nearest' });
     currentScroller().scrollTop = stored;
+    showOverlayScrollPositions(article, signal);
     const wideBlocks = [...article.querySelectorAll('.theory-prose pre, .theory-table')];
     const refreshFocus = () => {
       for (const block of wideBlocks) {
@@ -321,7 +355,7 @@ export function createTheoryReader({ modules, root, store, title, description, l
         ${libraryHref ? `<a class="theory-library-link" href="${esc(libraryHref)}">All DevOps theory ${icon('right', 12)}</a>` : ''}</div>
       <button type="button" class="btn btn--sm theory-contents-button">${icon('list', 14)} Contents</button>
       <div class="theory-search"><label for="theory-search">Search theory</label>
-        <input id="theory-search" type="search" placeholder="Search topics or commands…" autocomplete="off" />
+        <input id="theory-search" type="search" placeholder="${toolbar ? 'Search theory' : 'Search topics or commands…'}" autocomplete="off" />
         <div class="card theory-results" aria-live="polite" hidden></div>
       </div>
     </div>`;

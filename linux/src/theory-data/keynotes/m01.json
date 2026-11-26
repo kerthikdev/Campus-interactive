@@ -360,7 +360,7 @@
       "Validate syntax — sudo sshd -t.",
       "SSH server hardening — A hardened configuration might include:."
     ],
-    "takeaway": "Check the effective settings — sudo sshd -T | grep -E 'permitrootlogin|pubkeyauthentication|passwordauthentication'.",
+    "takeaway": "Use sshd -T to inspect the server’s effective authentication settings before relying on the configuration.",
     "remember": "sudo sshd -T | grep -E  'permitrootlogin|pubkeyauthentication|passwordauthentication'"
   },
   "m01/p10/s1": {
@@ -513,7 +513,7 @@
       "groups — Display group memberships.",
       "getent group — Query group database."
     ],
-    "takeaway": "id — Current UID and group credentials."
+    "takeaway": "Use this command reference to choose whether you need account records, current credentials, group membership, or password state."
   },
   "m01/p16/s1": {
     "keyNotes": [

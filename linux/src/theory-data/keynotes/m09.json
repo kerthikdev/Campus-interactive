@@ -286,7 +286,7 @@
       "weekly — Weekly rotation.",
       "monthly — Monthly rotation."
     ],
-    "takeaway": "daily — Rotate based on daily schedule."
+    "takeaway": "Use daily or size to choose when logrotate runs a rotation, and rotate to set the retained copy count."
   },
   "m09/p9/s4": {
     "keyNotes": [
@@ -294,7 +294,7 @@
       "copytruncate — Works with some applications that cannot reopen logs · Can lose or duplicate log entries during the copy/truncate window.",
       "copytruncate vs rename-and-reopen — For production, prefer application-supported log reopening or logging to stdout/stderr when appropriate."
     ],
-    "takeaway": "Rename + signal application to reopen — Generally avoids copy/truncate race · Application must support reopening logs."
+    "takeaway": "Prefer rename and reopen when the application supports it, because copytruncate can miss writes during rotation."
   },
   "m09/p9/s5": {
     "keyNotes": [
@@ -338,7 +338,7 @@
       "Retention policy design — Regulatory and audit requirements.",
       "Retention policy design — Cost of storage and indexing."
     ],
-    "takeaway": "Retention policy design — Regulatory and audit requirements."
+    "takeaway": "Choose log retention by balancing investigation needs, storage limits, and audit requirements."
   },
   "m09/p11/s1": {
     "keyNotes": [
@@ -364,7 +364,7 @@
       "Primarily current kernel buffer — Can include previous boots if retained.",
       "Buffer can overwrite old messages — Retention governed by journal storage."
     ],
-    "takeaway": "Reads kernel ring-buffer messages — Queries kernel messages stored in journal."
+    "takeaway": "Use dmesg for the kernel ring buffer and journalctl -k when you need kernel entries retained in the journal."
   },
   "m09/p11/s4": {
     "keyNotes": [
@@ -619,7 +619,7 @@
       "Text logs — cat, less, tail, tail -F, grep.",
       "Journal basics — journalctl, journalctl -n, journalctl -f."
     ],
-    "takeaway": "Log directories — ls -lah /var/log, du -sh /var/log."
+    "takeaway": "Use the logging reference to choose between inspecting log files, querying the journal, and verifying rotation."
   },
   "m09/p18/s1": {
     "keyNotes": [
