@@ -92,10 +92,14 @@ export function installServiceCommands({ S, fixtures, commands, node, seed, file
   }]));
   if (fixtures.packageManager) delete defaults['nginx.service'];
   S.units = Object.assign(Object.create(null), structuredClone({ ...defaults, ...fixtures.services }));
+  for (const name of config?.targets ?? []) {
+    S.units[name] = { active: true, enabled: false, log: [] };
+  }
   const describe = (name, loaded = {}) => ({
     path: loaded.path ?? PACKAGE_UNITS + '/' + name,
     description: loaded.directives?.['Unit.Description'] ?? descriptions[name] ?? name,
-    target: loaded.directives ? loaded.directives['Install.WantedBy'] : 'multi-user.target',
+    target: name.endsWith('.target') ? undefined : loaded.directives ? loaded.directives['Install.WantedBy'] : 'multi-user.target',
+    directives: loaded.directives ?? {},
     reloadable: loaded.directives ? Boolean(loaded.directives['Service.ExecReload']) : /^(nginx|ssh|sshd)\.service$/.test(name),
   });
   const runtime = Object.fromEntries(Object.keys(S.units).map((name, i) => [name, {
@@ -182,16 +186,29 @@ export function installServiceCommands({ S, fixtures, commands, node, seed, file
     return { out: [...lines, ...recent.map((entry) => formatEntry(entry, 'short'))].join('\n'), code: unit.active ? 0 : 3 };
   }
   const nginxBlocked = () => config?.portHolder && S.units[unitName(config.portHolder)]?.active;
+  const nginxConfigError = () => {
+    if (config?.invalidNginxConfig) return 'unexpected "}" in /etc/nginx/nginx.conf:12';
+    if (!config?.checkNginxConfig) return '';
+    const text = node('/etc/nginx/nginx.conf')?.content;
+    if (!text) return 'cannot read /etc/nginx/nginx.conf';
+    let depth = 0;
+    for (const ch of text.replace(/#.*$/gm, '')) {
+      if (ch === '{') depth++;
+      if (ch === '}' && --depth < 0) return 'unexpected "}" in /etc/nginx/nginx.conf';
+    }
+    if (depth) return 'unexpected end of file, expecting "}" in /etc/nginx/nginx.conf';
+    return /\bevents\s*\{/.test(text) && /\bhttp\s*\{/.test(text) ? '' : 'expected events and http blocks in /etc/nginx/nginx.conf';
+  };
   function start(name, unit, info, restart = false) {
     if (info.masked) return fail(`Failed to start ${name}: Unit ${name} is masked.`);
     if (!restart && unit.active) return ok();
-    if (name === 'nginx.service' && (nginxBlocked() || config?.invalidNginxConfig)) {
+    if (name === 'nginx.service' && (nginxBlocked() || nginxConfigError())) {
       unit.active = false;
       unit.failed = true;
       info.pid = 0;
       info.since = CLOCK;
       log(name, nginxBlocked() ? 'bind() to 0.0.0.0:80 failed (98: Address already in use)' :
-        'unexpected "}" in /etc/nginx/nginx.conf:12', 3, 'nginx[720]');
+        nginxConfigError(), 3, 'nginx[720]');
       return fail(`Job for ${name} failed because the control process exited with error code.\nSee 'systemctl status ${name}' and 'journalctl -xeu ${name}' for details.`);
     }
     unit.active = true;
@@ -219,7 +236,7 @@ export function installServiceCommands({ S, fixtures, commands, node, seed, file
       if (!files && !args.includes('--all') && !wantedState && state === 'inactive') return [];
       if (wantedState && wantedState !== sub && wantedState !== state) return [];
       return [files ? `${name} ${enabledState(unit, info)} enabled` :
-        `${name.padEnd(15)} ${info.masked ? 'masked' : 'loaded'} ${state} ${sub} ${info.description}`];
+        `${name.padEnd(15)} ${info.masked ? 'masked' : 'loaded'} ${state} ${name.endsWith('.target') && unit.active ? 'active' : sub} ${info.description}`];
     });
     const header = files ? 'UNIT FILE       STATE PRESET' : 'UNIT            LOAD   ACTIVE SUB     DESCRIPTION';
     return ok([...(args.includes('--no-legend') ? [] : [header]), ...rows].join('\n'));
@@ -227,6 +244,9 @@ export function installServiceCommands({ S, fixtures, commands, node, seed, file
   const mutations = ['start', 'stop', 'restart', 'reload', 'try-restart', 'reload-or-restart', 'enable', 'disable', 'mask', 'unmask'];
   function systemctl([operation, ...args]) {
     if (operation === '--version') return ok('systemd 255 (255.4-1ubuntu8.11)\n+PAM +AUDIT +APPARMOR +SELINUX +SECCOMP +OPENSSL');
+    if (operation === 'get-default') return ok(config?.defaultTarget ?? 'multi-user.target');
+    if (operation === 'list-timers') return ok(['NEXT  LEFT  LAST  PASSED  UNIT  ACTIVATES',
+      ...(config?.timers ?? []), '', `${config?.timers?.length ?? 0} timers listed.`].join('\n'));
     if (listOptions.includes(operation)) return list(operation, args);
     if (operation === 'daemon-reload') {
       if (S.user !== 'root') return fail('Failed to reload daemon: Access denied');
@@ -242,7 +262,24 @@ export function installServiceCommands({ S, fixtures, commands, node, seed, file
     if (operation === 'status') return status(name, unit, info);
     if (operation === 'is-active') return { out: stateOf(unit), code: unit.active ? 0 : 3 };
     if (operation === 'is-enabled') return { out: enabledState(unit, info), code: !info.masked && (unit.enabled || !info.target) ? 0 : 1 };
-    if (operation === 'show' && args[args.indexOf('-p') + 1] === 'MainPID') return ok((args.includes('--value') ? '' : 'MainPID=') + info.pid);
+    if (operation === 'show' && args.includes('-p')) {
+      const key = args[args.indexOf('-p') + 1];
+      const props = { MainPID: info.pid, Restart: info.directives['Service.Restart'] ?? 'no',
+        After: info.directives['Unit.After'] ?? '', Wants: info.directives['Unit.Wants'] ?? '',
+        Requires: info.directives['Unit.Requires'] ?? '', ProtectSystem: info.directives['Service.ProtectSystem'] ?? 'no',
+        NoNewPrivileges: info.directives['Service.NoNewPrivileges'] ?? 'no' };
+      return Object.hasOwn(props, key) ? ok((args.includes('--value') ? '' : key + '=') + props[key]) : fail('Unknown property ' + key);
+    }
+    if (operation === 'list-dependencies') {
+      const linked = ['Requires', 'Wants'].flatMap(key => (info.directives['Unit.' + key] ?? '').split(/\s+/).filter(Boolean));
+      return ok([name, ...new Set(linked)].join('\n'));
+    }
+    if (operation === 'edit') {
+      if (S.user !== 'root') return fail('Failed to edit ' + name + ': Access denied');
+      if (!node(info.path) || args.some(arg => arg.startsWith('-'))) return fail('This lab supports the default system unit drop-in');
+      const target = ADMIN_UNITS + '/' + name + '.d/override.conf';
+      return { ...ok(node(target)?.content ?? ''), editor: { tool: 'systemctl', target } };
+    }
     if (operation === 'cat') {
       const content = node(info.path)?.content;
       return content ? ok([[info.path, content], ...dropIns(name)].map(([path, body]) =>
@@ -278,7 +315,7 @@ export function installServiceCommands({ S, fixtures, commands, node, seed, file
     if (operation === 'reload' || operation === 'reload-or-restart' && info.reloadable && unit.active) {
       if (!unit.active) return fail(`${name} is not active, cannot reload.`);
       if (!info.reloadable) return fail(`Failed to reload ${name}: Job type reload is not applicable for unit ${name}.`);
-      if (name === 'nginx.service' && config?.invalidNginxConfig) return fail(`Job for ${name} failed. See the journal for details.`);
+      if (name === 'nginx.service' && nginxConfigError()) return fail(`Job for ${name} failed. See the journal for details.`);
       log(name, `Reloaded ${name}.`);
       return ok();
     }
@@ -316,7 +353,8 @@ export function installServiceCommands({ S, fixtures, commands, node, seed, file
       fail(`${path}: Missing service definition or executable in ExecStart.`) : fail('Usage: systemd-analyze verify FILE', 2),
     nginx: ([option]) => {
       if (option !== '-t') return fail('Usage: nginx -t', 2);
-      if (config?.invalidNginxConfig) return fail('nginx: [emerg] unexpected "}" in /etc/nginx/nginx.conf:12\nnginx: configuration file /etc/nginx/nginx.conf test failed');
+      const error = nginxConfigError();
+      if (error) return fail(`nginx: [emerg] ${error}\nnginx: configuration file /etc/nginx/nginx.conf test failed`);
       return { ...ok(), err: 'nginx: the configuration file /etc/nginx/nginx.conf syntax is ok\nnginx: configuration file /etc/nginx/nginx.conf test is successful' };
     },
   });

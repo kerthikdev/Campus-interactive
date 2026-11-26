@@ -1,14 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { SECTIONS } from '../src/sections.js';
+import { SECTIONS, LEGACY_SECTIONS } from '../src/sections.js';
+import { expandLesson } from '../src/lessons/_expanded.js';
 import { OUTLINES } from '../src/outlines.js';
 import ch01 from '../src/lessons/ch01-foundations.js';
 import ch02 from '../src/lessons/ch02-users.js';
 import ch03 from '../src/lessons/ch03-processes.js';
+import ch04 from '../src/lessons/ch04-storage.js';
 
-const AUTHORED = { ...ch01, ...ch02, ...ch03 };
+const AUTHORED = { ...ch01, ...ch02, ...ch03, ...ch04 };
 // step titles per topic, from the full lesson or from its outline
-const stepsOf = (id) => AUTHORED[id]?.steps.map((s) => s.title) ?? OUTLINES[id]?.map(([, t]) => t);
+const stepsOf = (id) => AUTHORED[id] ? expandLesson(id, AUTHORED[id]).steps.map((s) => s.title) : OUTLINES[id]?.map(([, t]) => t);
 
 test('the course has 30 unique sections', () => {
   assert.equal(SECTIONS.length, 30);
@@ -16,13 +18,13 @@ test('the course has 30 unique sections', () => {
 });
 
 test('File Management has one sidebar destination per step, including Overview and Recap', () => {
-  const [, , items] = SECTIONS.find(([id]) => id === 'files');
+  const [, , items] = LEGACY_SECTIONS.find(([id]) => id === 'files');
   assert.deepEqual([['Overview', 0], ...items], ch01.files.steps.map(({ short }, index) => [short, index]));
 });
 
 test('User Management keeps its seven topics and teaches with the Foundations grid', () => {
   const { users } = ch02;
-  const [, , items] = SECTIONS.find(([id]) => id === 'users');
+  const [, , items] = LEGACY_SECTIONS.find(([id]) => id === 'users');
   assert.deepEqual(items, [['useradd & passwd', 1], ['su & sudo -u', 2], ['usermod', 3], ['Locking accounts', 4], ['userdel', 5]]);
   assert.deepEqual(users.steps.map(({ short }) => short), ['Accounts', 'useradd', 'Switch', 'usermod', 'Lock', 'userdel', 'Recap']);
   assert.deepEqual(users.learn.map(({ at }) => at), [0, 1, 3, 4]);
@@ -49,7 +51,7 @@ test('User Management keeps its seven topics and teaches with the Foundations gr
 
 test('Group Management has seven distinct destinations and ordered beginner guides', () => {
   const { groups } = ch02;
-  const [, , items] = SECTIONS.find(([id]) => id === 'groups');
+  const [, , items] = LEGACY_SECTIONS.find(([id]) => id === 'groups');
   const names = ['Overview', 'groupadd', 'usermod -aG', 'groupmod', 'Shared directories', 'groupdel', 'Recap'];
   assert.deepEqual([['Overview', 0], ...items], names.map((name, index) => [name, index]));
   assert.deepEqual(groups.steps.map(step => step.short), names);
@@ -86,7 +88,7 @@ test('Group Management has seven distinct destinations and ordered beginner guid
 
 test('File Permissions keeps its destinations and teaches verified metadata', () => {
   const { permissions } = ch02;
-  const [, , items] = SECTIONS.find(([id]) => id === 'permissions');
+  const [, , items] = LEGACY_SECTIONS.find(([id]) => id === 'permissions');
   assert.deepEqual(items, [['Permission denied', 1], ['chmod', 2], ['Executable scripts', 3], ['chown & chgrp', 4], ['umask & special bits', 5]]);
   assert.deepEqual(permissions.steps.map(step => step.short), ['rwx', 'Denied', 'chmod', 'Execute', 'chown', 'umask', 'Recap']);
   assert.deepEqual(permissions.learn.map(item => item.at), [0, 2, 4, 5]);

@@ -3,149 +3,275 @@
     {
       "id": "basics",
       "title": "Linux Basics",
-      "count": 5,
+      "count": 27,
       "counts": {
-        "learn": 5
+        "learn": 8,
+        "workplace": 11,
+        "subtopic": 6,
+        "subtopic-bridge": 2
       },
       "briefs": {},
-      "guided": []
+      "guided": [],
+      "kinds": {
+        "guided": 5,
+        "independent": 6,
+        "task": 4,
+        "checkpoint": 1,
+        "capstone": 1,
+        "troubleshooting": 2
+      }
     },
     {
       "id": "commands",
       "title": "Linux Commands",
-      "count": 6,
+      "count": 36,
       "counts": {
-        "learn": 6
+        "learn": 12,
+        "workplace": 10,
+        "subtopic": 12,
+        "subtopic-bridge": 2
       },
       "briefs": {},
-      "guided": []
+      "guided": [],
+      "kinds": {
+        "guided": 7,
+        "independent": 8,
+        "task": 4,
+        "checkpoint": 1,
+        "capstone": 0,
+        "troubleshooting": 4
+      }
     },
     {
       "id": "files",
       "title": "File and Directory Management",
-      "count": 77,
+      "count": 102,
       "counts": {
         "c1-theory": 72,
         "c1-task": 3,
-        "c1-assignment": 2
+        "c1-assignment": 2,
+        "learn": 4,
+        "workplace": 8,
+        "subtopic": 12,
+        "subtopic-bridge": 1
       },
       "briefs": {
         "c1-task": 1,
         "c1-assignment": 1
       },
-      "guided": []
+      "guided": [],
+      "kinds": {
+        "guided": 5,
+        "independent": 7,
+        "task": 4,
+        "checkpoint": 1,
+        "capstone": 0,
+        "troubleshooting": 4
+      }
     },
     {
       "id": "users",
       "title": "User Management",
-      "count": 58,
+      "count": 83,
       "counts": {
         "c1-theory": 54,
         "c1-task": 2,
-        "c1-assignment": 2
+        "c1-assignment": 2,
+        "learn": 2,
+        "workplace": 9,
+        "subtopic": 12,
+        "subtopic-bridge": 2
       },
       "briefs": {
         "c1-task": 2,
         "c1-assignment": 1
       },
-      "guided": []
+      "guided": [],
+      "kinds": {
+        "guided": 6,
+        "independent": 8,
+        "task": 4,
+        "checkpoint": 1,
+        "capstone": 0,
+        "troubleshooting": 4
+      }
     },
     {
       "id": "groups",
       "title": "Group Management",
-      "count": 17,
+      "count": 35,
       "counts": {
-        "c1-theory": 17
+        "c1-theory": 17,
+        "learn": 1,
+        "workplace": 8,
+        "subtopic": 6,
+        "subtopic-bridge": 3
       },
       "briefs": {},
-      "guided": []
+      "guided": [],
+      "kinds": {
+        "guided": 3,
+        "independent": 6,
+        "task": 4,
+        "checkpoint": 1,
+        "capstone": 1,
+        "troubleshooting": 2
+      }
     },
     {
       "id": "permissions",
       "title": "File Permissions",
-      "count": 38,
+      "count": 63,
       "counts": {
         "c1-theory": 37,
-        "c1-assignment": 1
+        "c1-assignment": 1,
+        "learn": 2,
+        "workplace": 9,
+        "subtopic": 12,
+        "subtopic-bridge": 2
       },
       "briefs": {
         "c1-task": 4,
         "c1-assignment": 2
       },
-      "guided": []
+      "guided": [],
+      "kinds": {
+        "guided": 5,
+        "independent": 8,
+        "task": 5,
+        "checkpoint": 1,
+        "capstone": 0,
+        "troubleshooting": 4
+      }
     },
     {
       "id": "processes",
       "title": "Process Management",
-      "count": 57,
+      "count": 83,
       "counts": {
-        "learn": 7,
+        "learn": 9,
         "c1-theory": 47,
-        "c1-task": 3
+        "c1-task": 3,
+        "workplace": 8,
+        "subtopic": 15,
+        "subtopic-bridge": 1
       },
       "briefs": {
         "c1-task": 1,
         "c1-assignment": 3
       },
-      "guided": []
+      "guided": [],
+      "kinds": {
+        "guided": 7,
+        "independent": 7,
+        "task": 4,
+        "checkpoint": 1,
+        "capstone": 0,
+        "troubleshooting": 5
+      }
     },
     {
       "id": "services",
       "title": "Service Management",
-      "count": 53,
+      "count": 75,
       "counts": {
-        "learn": 12,
+        "learn": 13,
         "c1-theory": 39,
         "c1-task": 1,
-        "c1-assignment": 1
+        "c1-assignment": 1,
+        "workplace": 9,
+        "subtopic": 12
       },
       "briefs": {
         "c1-task": 3,
         "c1-assignment": 2
       },
-      "guided": []
+      "guided": [],
+      "kinds": {
+        "guided": 5,
+        "independent": 5,
+        "task": 5,
+        "checkpoint": 1,
+        "capstone": 1,
+        "troubleshooting": 4
+      }
     },
     {
       "id": "packages",
       "title": "Package Management",
-      "count": 22,
+      "count": 61,
       "counts": {
-        "c1-theory": 20,
+        "learn": 13,
+        "c1-theory": 25,
         "c1-task": 1,
-        "c1-assignment": 1
+        "c1-assignment": 1,
+        "workplace": 8,
+        "subtopic": 12,
+        "subtopic-bridge": 1
       },
       "briefs": {
         "c1-task": 3,
         "c1-assignment": 2
       },
-      "guided": []
+      "guided": [],
+      "kinds": {
+        "guided": 5,
+        "independent": 6,
+        "task": 5,
+        "checkpoint": 1,
+        "capstone": 0,
+        "troubleshooting": 4
+      }
     },
     {
       "id": "disks",
       "title": "Disk Management",
-      "count": 16,
+      "count": 45,
       "counts": {
-        "c1-theory": 16
+        "learn": 12,
+        "c1-theory": 16,
+        "workplace": 7,
+        "subtopic": 9,
+        "subtopic-bridge": 1
       },
       "briefs": {
         "c1-task": 1
       },
       "guided": [
         "guided-disks-fdisk"
-      ]
+      ],
+      "kinds": {
+        "guided": 4,
+        "independent": 5,
+        "task": 4,
+        "checkpoint": 1,
+        "capstone": 0,
+        "troubleshooting": 3
+      }
     },
     {
       "id": "filesystems",
       "title": "File System Management",
-      "count": 11,
+      "count": 68,
       "counts": {
-        "c1-theory": 11
+        "learn": 31,
+        "c1-theory": 11,
+        "workplace": 17,
+        "subtopic": 9
       },
       "briefs": {
         "c1-task": 2,
         "c1-assignment": 2
       },
-      "guided": []
+      "guided": [],
+      "kinds": {
+        "guided": 6,
+        "independent": 9,
+        "task": 5,
+        "checkpoint": 1,
+        "capstone": 2,
+        "troubleshooting": 3
+      }
     },
     {
       "id": "lvm",
@@ -802,6 +928,335 @@
           "section": "services",
           "id": "ptask_8_1",
           "title": "Task 1: Nginx Service Administration"
+        }
+      ]
+    },
+    {
+      "id": "capstone-onboard-server",
+      "title": "Onboard a new Linux server",
+      "kind": "capstone",
+      "level": "Advanced",
+      "scenario": "Prepare a newly provisioned Ubuntu host for the platform team and assemble the handoff.",
+      "architecture": "web01 → operator account + platform group → protected SSH directory → APT baseline → disk inventory.",
+      "next": "A real team would publish the inventory in configuration management and enroll the host in patching and monitoring.",
+      "deliverable": "Finish with a durable inventory and least-privilege handoff.",
+      "requirements": [
+        "Set the virtual hostname to web01 and verify it.",
+        "Create the platform group (GID 2300).",
+        "Create operator with the requested home and shell.",
+        "Grant operator sudo and platform access.",
+        "Set /home/operator/.ssh to mode 700 and owner operator:operator.",
+        "Refresh packages and install Git and tree.",
+        "Record both disks and their mount points.",
+        "Finish with a durable inventory and least-privilege handoff."
+      ],
+      "stages": [
+        {
+          "section": "basics",
+          "id": "capstone-onboard-server",
+          "goal": 0,
+          "title": "Set the virtual hostname to web01 and verify it."
+        },
+        {
+          "section": "basics",
+          "id": "capstone-onboard-server",
+          "goal": 1,
+          "title": "Create the platform group (GID 2300)."
+        },
+        {
+          "section": "basics",
+          "id": "capstone-onboard-server",
+          "goal": 2,
+          "title": "Create operator with the requested home and shell."
+        },
+        {
+          "section": "basics",
+          "id": "capstone-onboard-server",
+          "goal": 3,
+          "title": "Grant operator sudo and platform access."
+        },
+        {
+          "section": "basics",
+          "id": "capstone-onboard-server",
+          "goal": 4,
+          "title": "Set /home/operator/.ssh to mode 700 and owner operator:operator."
+        },
+        {
+          "section": "basics",
+          "id": "capstone-onboard-server",
+          "goal": 5,
+          "title": "Refresh packages and install Git and tree."
+        },
+        {
+          "section": "basics",
+          "id": "capstone-onboard-server",
+          "goal": 6,
+          "title": "Record both disks and their mount points."
+        },
+        {
+          "section": "basics",
+          "id": "capstone-onboard-server",
+          "goal": 7,
+          "title": "Finish with a durable inventory and least-privilege handoff."
+        }
+      ]
+    },
+    {
+      "id": "capstone-web-server",
+      "title": "Stand up a web server end to end",
+      "kind": "capstone",
+      "level": "Advanced",
+      "scenario": "Install nginx, serve a real file from the sandbox, recover from a bad configuration and leave a health check.",
+      "architecture": "APT → nginx unit → document root /var/www/html → virtual localhost HTTP check → repair and recovery.",
+      "next": "A real team would deploy through version control, run smoke tests in CI, and configure HTTPS and monitoring.",
+      "deliverable": "Create an executable health check that returns the status page.",
+      "requirements": [
+        "Refresh the package index and install nginx.",
+        "Publish the status page with owner root and mode 644.",
+        "Load the site configuration and enable nginx.",
+        "Verify the page through HTTP and read the nginx journal.",
+        "Reproduce a broken configuration and collect the failure.",
+        "Restore the valid configuration and recover nginx.",
+        "Create an executable health check that returns the status page."
+      ],
+      "stages": [
+        {
+          "section": "services",
+          "id": "capstone-web-server",
+          "goal": 0,
+          "title": "Refresh the package index and install nginx."
+        },
+        {
+          "section": "services",
+          "id": "capstone-web-server",
+          "goal": 1,
+          "title": "Publish the status page with owner root and mode 644."
+        },
+        {
+          "section": "services",
+          "id": "capstone-web-server",
+          "goal": 2,
+          "title": "Load the site configuration and enable nginx."
+        },
+        {
+          "section": "services",
+          "id": "capstone-web-server",
+          "goal": 3,
+          "title": "Verify the page through HTTP and read the nginx journal."
+        },
+        {
+          "section": "services",
+          "id": "capstone-web-server",
+          "goal": 4,
+          "title": "Reproduce a broken configuration and collect the failure."
+        },
+        {
+          "section": "services",
+          "id": "capstone-web-server",
+          "goal": 5,
+          "title": "Restore the valid configuration and recover nginx."
+        },
+        {
+          "section": "services",
+          "id": "capstone-web-server",
+          "goal": 6,
+          "title": "Create an executable health check that returns the status page."
+        }
+      ]
+    },
+    {
+      "id": "capstone-data-disk",
+      "title": "Add and manage a data disk",
+      "kind": "capstone",
+      "level": "Advanced",
+      "scenario": "Provision the spare as a shared data volume with a persistent UUID mount and an offline handoff.",
+      "architecture": "spare sdb → GPT sdb1 → ext4 label data → UUID-based /data mount → setgid team space → offline check.",
+      "next": "A real team would monitor capacity, document backup ownership, and attach the approved storage tier to its recovery plan.",
+      "deliverable": "Submit the storage record with the fstab entry and offline result intact.",
+      "requirements": [
+        "Identify the spare disk and distinguish it from the root volume.",
+        "Create the aligned GPT partition on the spare only.",
+        "Format the partition as ext4 with label data.",
+        "Register the UUID and mount /data using fstab.",
+        "Set up the storage team directory and handoff sample.",
+        "Save both filesystem capacity and directory usage.",
+        "Unmount safely and verify ext4 read-only.",
+        "Submit the storage record with the fstab entry and offline result intact."
+      ],
+      "stages": [
+        {
+          "section": "filesystems",
+          "id": "capstone-data-disk",
+          "goal": 0,
+          "title": "Identify the spare disk and distinguish it from the root volume."
+        },
+        {
+          "section": "filesystems",
+          "id": "capstone-data-disk",
+          "goal": 1,
+          "title": "Create the aligned GPT partition on the spare only."
+        },
+        {
+          "section": "filesystems",
+          "id": "capstone-data-disk",
+          "goal": 2,
+          "title": "Format the partition as ext4 with label data."
+        },
+        {
+          "section": "filesystems",
+          "id": "capstone-data-disk",
+          "goal": 3,
+          "title": "Register the UUID and mount /data using fstab."
+        },
+        {
+          "section": "filesystems",
+          "id": "capstone-data-disk",
+          "goal": 4,
+          "title": "Set up the storage team directory and handoff sample."
+        },
+        {
+          "section": "filesystems",
+          "id": "capstone-data-disk",
+          "goal": 5,
+          "title": "Save both filesystem capacity and directory usage."
+        },
+        {
+          "section": "filesystems",
+          "id": "capstone-data-disk",
+          "goal": 6,
+          "title": "Unmount safely and verify ext4 read-only."
+        },
+        {
+          "section": "filesystems",
+          "id": "capstone-data-disk",
+          "goal": 7,
+          "title": "Submit the storage record with the fstab entry and offline result intact."
+        }
+      ]
+    },
+    {
+      "id": "capstone-incident-drill",
+      "title": "Production incident drill",
+      "kind": "capstone",
+      "level": "Advanced",
+      "scenario": "Handle three incidents on one virtual host. Diagnose disk capacity, a failed nginx startup and blocked report access.",
+      "architecture": "On-call queue → storage triage → systemd journal → permissions diagnosis → post-incident summary.",
+      "next": "A real team would assign owners to follow-up actions and check that alerts fire early enough for a safe response.",
+      "deliverable": "Record recovery evidence for all three incidents.",
+      "requirements": [
+        "Locate the full filesystem and the largest retired log.",
+        "Remove only the retired log and record available space.",
+        "Find the nginx error in the journal.",
+        "Stop the test listener, then restore nginx.",
+        "Diagnose denied access to the incident report.",
+        "Restore owner-only access to the report.",
+        "Record recovery evidence for all three incidents."
+      ],
+      "stages": [
+        {
+          "section": "filesystems",
+          "id": "capstone-incident-drill",
+          "goal": 0,
+          "title": "Locate the full filesystem and the largest retired log."
+        },
+        {
+          "section": "filesystems",
+          "id": "capstone-incident-drill",
+          "goal": 1,
+          "title": "Remove only the retired log and record available space."
+        },
+        {
+          "section": "filesystems",
+          "id": "capstone-incident-drill",
+          "goal": 2,
+          "title": "Find the nginx error in the journal."
+        },
+        {
+          "section": "filesystems",
+          "id": "capstone-incident-drill",
+          "goal": 3,
+          "title": "Stop the test listener, then restore nginx."
+        },
+        {
+          "section": "filesystems",
+          "id": "capstone-incident-drill",
+          "goal": 4,
+          "title": "Diagnose denied access to the incident report."
+        },
+        {
+          "section": "filesystems",
+          "id": "capstone-incident-drill",
+          "goal": 5,
+          "title": "Restore owner-only access to the report."
+        },
+        {
+          "section": "filesystems",
+          "id": "capstone-incident-drill",
+          "goal": 6,
+          "title": "Record recovery evidence for all three incidents."
+        }
+      ]
+    },
+    {
+      "id": "capstone-team-access",
+      "title": "Team workspace and access control",
+      "kind": "capstone",
+      "level": "Advanced",
+      "scenario": "Provision three people, create two team folders and give the operator a narrow restart permission.",
+      "architecture": "Priya + Mei → development; Sam → operations; shared /srv folders inherit team groups; sudoers allows one action.",
+      "next": "A real team would review access with a second approver, apply it through configuration management and set an expiration for temporary rights.",
+      "deliverable": "Confirm permitted and denied actions, then save the membership audit.",
+      "requirements": [
+        "Create the dev group (GID 2300).",
+        "Create the ops group (GID 2301).",
+        "Create Priya, Mei and Sam with individual home directories.",
+        "Add the intended supplementary memberships.",
+        "Create private setgid shares for dev and ops.",
+        "Give Sam only restart access and verify the policy.",
+        "Confirm permitted and denied actions, then save the membership audit."
+      ],
+      "stages": [
+        {
+          "section": "groups",
+          "id": "capstone-team-access",
+          "goal": 0,
+          "title": "Create the dev group (GID 2300)."
+        },
+        {
+          "section": "groups",
+          "id": "capstone-team-access",
+          "goal": 1,
+          "title": "Create the ops group (GID 2301)."
+        },
+        {
+          "section": "groups",
+          "id": "capstone-team-access",
+          "goal": 2,
+          "title": "Create Priya, Mei and Sam with individual home directories."
+        },
+        {
+          "section": "groups",
+          "id": "capstone-team-access",
+          "goal": 3,
+          "title": "Add the intended supplementary memberships."
+        },
+        {
+          "section": "groups",
+          "id": "capstone-team-access",
+          "goal": 4,
+          "title": "Create private setgid shares for dev and ops."
+        },
+        {
+          "section": "groups",
+          "id": "capstone-team-access",
+          "goal": 5,
+          "title": "Give Sam only restart access and verify the policy."
+        },
+        {
+          "section": "groups",
+          "id": "capstone-team-access",
+          "goal": 6,
+          "title": "Confirm permitted and denied actions, then save the membership audit."
         }
       ]
     }
@@ -1846,38 +2301,8 @@
       ],
       "l_5_guide": [
         {
-          "at": 236,
-          "command": "sudo apt full-upgrade",
-          "reason": "No matching fixture or successful source example"
-        },
-        {
-          "at": 268,
-          "command": "sudo apt clean",
-          "reason": "No matching fixture or successful source example"
-        },
-        {
-          "at": 274,
-          "command": "sudo apt autoclean",
-          "reason": "No matching fixture or successful source example"
-        },
-        {
-          "at": 282,
-          "command": "apt list --upgradable",
-          "reason": "No matching fixture or successful source example"
-        },
-        {
-          "at": 288,
-          "command": "apt-cache policy nginx",
-          "reason": "Unsupported syntax or requires an external environment"
-        },
-        {
           "at": 296,
           "command": "sudo apt-mark hold nginx",
-          "reason": "Unsupported syntax or requires an external environment"
-        },
-        {
-          "at": 302,
-          "command": "apt-mark showhold",
           "reason": "Unsupported syntax or requires an external environment"
         },
         {
@@ -1906,11 +2331,6 @@
           "reason": "No matching fixture or successful source example"
         },
         {
-          "at": 372,
-          "command": "dpkg -L nginx",
-          "reason": "No matching fixture or successful source example"
-        },
-        {
           "at": 378,
           "command": "dpkg-deb -I package.deb",
           "reason": "Unsupported syntax or requires an external environment"
@@ -1931,11 +2351,6 @@
           "reason": "No matching fixture or successful source example"
         },
         {
-          "at": 404,
-          "command": "sudo apt --fix-broken install",
-          "reason": "No matching fixture or successful source example"
-        },
-        {
           "at": 416,
           "command": "sudo dnf install nginx",
           "reason": "Unsupported syntax or requires an external environment"
@@ -1946,23 +2361,8 @@
           "reason": "Unsupported syntax or requires an external environment"
         },
         {
-          "at": 428,
-          "command": "sudo dnf install -y nginx",
-          "reason": "Unsupported syntax or requires an external environment"
-        },
-        {
           "at": 434,
           "command": "dnf search nginx",
-          "reason": "Unsupported syntax or requires an external environment"
-        },
-        {
-          "at": 440,
-          "command": "dnf info nginx",
-          "reason": "Unsupported syntax or requires an external environment"
-        },
-        {
-          "at": 446,
-          "command": "dnf list installed",
           "reason": "Unsupported syntax or requires an external environment"
         },
         {
@@ -2048,16 +2448,6 @@
         {
           "at": 564,
           "command": "rpm -q nginx",
-          "reason": "Unsupported syntax or requires an external environment"
-        },
-        {
-          "at": 570,
-          "command": "rpm -qi nginx",
-          "reason": "Unsupported syntax or requires an external environment"
-        },
-        {
-          "at": 576,
-          "command": "rpm -ql nginx",
           "reason": "Unsupported syntax or requires an external environment"
         },
         {
@@ -2301,11 +2691,6 @@
           "reason": "Unsupported syntax or requires an external environment"
         },
         {
-          "at": 1189,
-          "command": "apt-cache policy nginx",
-          "reason": "Unsupported syntax or requires an external environment"
-        },
-        {
           "at": 1195,
           "command": "dnf search nginx",
           "reason": "Unsupported syntax or requires an external environment"
@@ -2318,11 +2703,6 @@
         {
           "at": 1212,
           "command": "sudo dpkg --audit",
-          "reason": "No matching fixture or successful source example"
-        },
-        {
-          "at": 1213,
-          "command": "sudo apt --fix-broken install",
           "reason": "No matching fixture or successful source example"
         },
         {
@@ -2349,11 +2729,6 @@
           "at": 1266,
           "command": "python3 -m pip list",
           "reason": "Unsupported syntax or requires an external environment"
-        },
-        {
-          "at": 1276,
-          "command": "systemctl status myapp",
-          "reason": "No matching fixture or successful source example"
         },
         {
           "at": 1283,
@@ -2618,11 +2993,6 @@
           "reason": "No matching fixture or successful source example"
         },
         {
-          "at": 914,
-          "command": "sudo lsof +L1",
-          "reason": "Unsupported syntax or requires an external environment"
-        },
-        {
           "at": 944,
           "command": "sudo apt install sysstat",
           "reason": "No matching fixture or successful source example"
@@ -2665,11 +3035,6 @@
         {
           "at": 1115,
           "command": "sudo resize2fs /dev/nvme1n1",
-          "reason": "Unsupported syntax or requires an external environment"
-        },
-        {
-          "at": 1179,
-          "command": "sudo lsof +L1",
           "reason": "Unsupported syntax or requires an external environment"
         },
         {

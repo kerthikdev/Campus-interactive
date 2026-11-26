@@ -10,8 +10,10 @@
 import { chromium } from 'playwright';
 import { readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { expandLesson } from '../src/lessons/_expanded.js';
 
-const [id = 'basics', W = '1440', H = '900'] = process.argv.slice(2);
+const [id = 'basics', W = '1440', H = '900', scope] = process.argv.slice(2);
+const base = process.env.LINUX_OVERLAP_BASE ?? 'http://localhost:4199/linux/';
 const dir = fileURLToPath(new URL('../src/lessons/', import.meta.url));
 let lesson;
 for (const f of readdirSync(dir).filter((f) => /^ch.*\.js$/.test(f))) {
@@ -19,18 +21,27 @@ for (const f of readdirSync(dir).filter((f) => /^ch.*\.js$/.test(f))) {
   if (mod[id]) lesson = mod[id];
 }
 if (!lesson) { console.error(`no lesson "${id}"`); process.exit(2); }
+lesson = expandLesson(id, lesson);
 
 const b = await chromium.launch();
-const p = await b.newPage({ viewport: { width: +W, height: +H } });
+const p = await b.newPage({ viewport: { width: +W, height: +H }, reducedMotion: 'reduce' });
 const errs = []; p.on('pageerror', (e) => errs.push(e.message));
 let total = 0;
 for (let i = 0; i < lesson.steps.length; i++) {
+  if (scope === '--new' && !lesson.steps[i].subtopic) continue;
   const times = [0, ...(lesson.steps[i].reveal || []).map((r) => r.after)];
-  await p.goto('about:blank'); await p.goto(`http://localhost:4199/linux/#/${id}/${i + 1}`);
+  await p.goto(base + '#/' + id + '/' + (i + 1));
+  await p.locator('#lesson-title').waitFor();
   const t0 = Date.now();
   for (const [k, t] of times.entries()) {
-    await p.waitForTimeout(Math.max(0, t + 1300 - (Date.now() - t0))); // let the beat settle
-    const hits = await p.evaluate(() => {
+    const button = p.locator(`#beat-controls [data-beat="${k}"]`);
+    if (await button.isVisible()) {
+      await button.click();
+      await p.waitForTimeout(160);
+    } else {
+      await p.waitForTimeout(Math.max(0, t + 1300 - (Date.now() - t0)));
+    }
+    const hits = await p.evaluate(checkNodes => {
       const svg = document.querySelector('#stage-svg');
       const vis = (e) => { for (let n = e; n && n !== svg; n = n.parentElement) { const cs = getComputedStyle(n); if (n.classList?.contains('is-hidden') || cs.display === 'none' || +cs.opacity < 0.3) return false; } return true; };
       const items = [];
@@ -59,8 +70,14 @@ for (let i = 0; i < lesson.steps.length; i++) {
       });
       const sr = svg.getBoundingClientRect();
       for (const it of items) if (it.r.left < sr.left - 1 || it.r.right > sr.right + 1 || it.r.top < sr.top - 1) out.push(`CLIPPED ${name(it)}`);
+      if (checkNodes) {
+        for (const node of svg.querySelectorAll('.node:not(.is-hidden) .node__body')) {
+          const rect = node.getBoundingClientRect();
+          if (rect.left < sr.left - 1 || rect.right > sr.right + 1) out.push('CLIPPED node ' + node.closest('.node').dataset.id);
+        }
+      }
       return out;
-    });
+    }, Boolean(lesson.steps[i].subtopic));
     if (hits.length) { console.log(`step ${i + 1} (${lesson.steps[i].short}) beat ${k}:`); hits.forEach((h) => console.log('   ' + h)); total += hits.length; }
   }
 }

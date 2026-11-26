@@ -666,7 +666,7 @@
       "code": 1,
       "message": "chattr: Operation not permitted while setting flags on important.conf"
     },
-    "learnLink": "#/files/5",
+    "learnLink": "#/files/7",
     "fixtures": {
       "files": {
         "/home/alex/audit.log": ""
@@ -822,7 +822,8 @@
       "sudo chattr -a audit.log"
     ],
     "source": "c1-theory",
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/files/5"
   },
   {
     "id": "c1-lab-lab4",
@@ -902,7 +903,7 @@
       "code": 2,
       "message": "ls: cannot access '/etc/sshd_config': No such file or directory"
     },
-    "learnLink": "#/files/6",
+    "learnLink": "#/files/9",
     "fixtures": {
       "files": {
         "/usr": [
@@ -1009,7 +1010,8 @@
     "source": "c1-theory",
     "manual": [
       "Document appropriate locations for application code, config and data"
-    ]
+    ],
+    "learnLinkBeforeTopics": "#/files/6"
   },
   {
     "id": "c1-lab-lab5",
@@ -1108,7 +1110,7 @@
       "code": 1,
       "message": "No output."
     },
-    "learnLink": "#/files/4",
+    "learnLink": "#/files/6",
     "fixtures": {
       "cwd": "/srv/myapp",
       "files": {
@@ -1272,7 +1274,8 @@
     "source": "c1-theory",
     "manual": [
       "Explain atomic rename limitations"
-    ]
+    ],
+    "learnLinkBeforeTopics": "#/files/4"
   },
   {
     "id": "c1-lab-lab6",
@@ -1367,7 +1370,7 @@
       "code": 1,
       "message": "cat: symlink.txt: No such file or directory"
     },
-    "learnLink": "#/files/6",
+    "learnLink": "#/files/9",
     "fixtures": {
       "cwd": "/home/alex/linux-lab",
       "files": {
@@ -1512,7 +1515,8 @@
     "source": "c1-theory",
     "manual": [
       "Document root cause and prevention"
-    ]
+    ],
+    "learnLinkBeforeTopics": "#/files/6"
   },
   {
     "id": "l_2_guide-fixture-e7b449348ff1",
@@ -3157,7 +3161,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/files/4",
+    "learnLink": "#/files/6",
     "fixtures": {
       "files": {
         "/home/alex/source.txt": ""
@@ -3201,7 +3205,8 @@
       "lesson": "l_2_guide",
       "markdownLine": 327
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/files/4"
   },
   {
     "id": "l_2_guide-fixture-3b7860d31e60",
@@ -3229,7 +3234,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/files/4",
+    "learnLink": "#/files/6",
     "fixtures": {
       "files": {
         "/home/alex/config.txt": ""
@@ -3273,7 +3278,8 @@
       "lesson": "l_2_guide",
       "markdownLine": 333
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/files/4"
   },
   {
     "id": "l_2_guide-fixture-97490b557b3b",
@@ -3301,7 +3307,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/files/4",
+    "learnLink": "#/files/6",
     "fixtures": {
       "files": {
         "/home/alex/file1.txt": "",
@@ -3357,7 +3363,8 @@
       "lesson": "l_2_guide",
       "markdownLine": 339
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/files/4"
   },
   {
     "id": "l_2_guide-fixture-3d20583a8f45",
@@ -3385,7 +3392,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/files/4",
+    "learnLink": "#/files/6",
     "fixtures": {
       "files": {
         "/home/alex/source-directory": null
@@ -3428,7 +3435,8 @@
       "lesson": "l_2_guide",
       "markdownLine": 345
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/files/4"
   },
   {
     "id": "l_2_guide-fixture-46fc8a49a472",
@@ -3456,7 +3464,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/files/4",
+    "learnLink": "#/files/6",
     "fixtures": {
       "files": {
         "/home/alex/source-directory": null
@@ -3499,7 +3507,8 @@
       "lesson": "l_2_guide",
       "markdownLine": 353
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/files/4"
   },
   {
     "id": "l_2_guide-fixture-684112aaeeba",
@@ -3527,7 +3536,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/files/4",
+    "learnLink": "#/files/6",
     "fixtures": {
       "files": {
         "/home/alex/config.txt": ""
@@ -3571,7 +3580,8 @@
       "lesson": "l_2_guide",
       "markdownLine": 373
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/files/4"
   },
   {
     "id": "l_2_guide-fixture-dabf024f3c73",
@@ -3599,7 +3609,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/files/4",
+    "learnLink": "#/files/6",
     "fixtures": {
       "files": {
         "/srv/myapp": [
@@ -3654,7 +3664,8 @@
       "lesson": "l_2_guide",
       "markdownLine": 398
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/files/4"
   },
   {
     "id": "l_2_guide-fixture-3c475d68001e",
@@ -3682,7 +3693,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/files/5",
+    "learnLink": "#/files/7",
     "fixtures": {
       "files": {
         "/home/alex/oldname.txt": ""
@@ -3731,7 +3742,8 @@
       "lesson": "l_2_guide",
       "markdownLine": 412
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/files/5"
   },
   {
     "id": "l_2_guide-fixture-750a0063bd70",
@@ -3759,7 +3771,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/files/5",
+    "learnLink": "#/files/7",
     "fixtures": {
       "files": {
         "/home/alex/app.log": ""
@@ -3808,7 +3820,8 @@
       "lesson": "l_2_guide",
       "markdownLine": 418
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/files/5"
   },
   {
     "id": "l_2_guide-fixture-cb955dce76aa",
@@ -3836,7 +3849,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/files/5",
+    "learnLink": "#/files/7",
     "fixtures": {
       "files": {
         "/home/alex/old-project": null
@@ -3884,7 +3897,8 @@
       "lesson": "l_2_guide",
       "markdownLine": 424
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/files/5"
   },
   {
     "id": "l_2_guide-fixture-a86c2b1f942a",
@@ -3912,7 +3926,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/files/5",
+    "learnLink": "#/files/7",
     "fixtures": {
       "files": {
         "/home/alex/source.txt": ""
@@ -3961,7 +3975,8 @@
       "lesson": "l_2_guide",
       "markdownLine": 432
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/files/5"
   },
   {
     "id": "l_2_guide-fixture-29db916d5132",
@@ -3989,7 +4004,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/files/6",
+    "learnLink": "#/files/9",
     "fixtures": {
       "files": {
         "/home/alex/file.txt": ""
@@ -4027,7 +4042,8 @@
       "lesson": "l_2_guide",
       "markdownLine": 471
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/files/6"
   },
   {
     "id": "l_2_guide-fixture-0754942d6861",
@@ -4055,7 +4071,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/files/6",
+    "learnLink": "#/files/9",
     "fixtures": {
       "files": {
         "/home/alex/file1.txt": "",
@@ -4099,7 +4115,8 @@
       "lesson": "l_2_guide",
       "markdownLine": 477
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/files/6"
   },
   {
     "id": "l_2_guide-fixture-7b2c04fdf408",
@@ -4127,7 +4144,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/files/6",
+    "learnLink": "#/files/9",
     "fixtures": {
       "files": {
         "/home/alex/empty-directory": null
@@ -4165,7 +4182,8 @@
       "lesson": "l_2_guide",
       "markdownLine": 489
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/files/6"
   },
   {
     "id": "l_2_guide-fixture-998babdbd668",
@@ -4193,7 +4211,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/files/6",
+    "learnLink": "#/files/9",
     "fixtures": {
       "files": {
         "/home/alex/directory-name": null
@@ -4231,7 +4249,8 @@
       "lesson": "l_2_guide",
       "markdownLine": 495
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/files/6"
   },
   {
     "id": "l_2_guide-9f745eaf6fa9",
@@ -4259,7 +4278,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/files/6",
+    "learnLink": "#/files/9",
     "fixtures": {},
     "checks": [
       {
@@ -4286,7 +4305,8 @@
       "lesson": "l_2_guide",
       "markdownLine": 501
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/files/6"
   },
   {
     "id": "l_2_guide-f54edfe06cd9",
@@ -4316,7 +4336,7 @@
       "find /srv -name \"config.yaml\""
     ],
     "commonMistake": null,
-    "learnLink": "#/files/7",
+    "learnLink": "#/files/10",
     "fixtures": {},
     "checks": [
       {
@@ -4343,7 +4363,8 @@
       "lesson": "l_2_guide",
       "markdownLine": 553
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/files/7"
   },
   {
     "id": "l_2_guide-0197cf552a99",
@@ -4373,7 +4394,7 @@
       "find /srv -iname \"*.log\""
     ],
     "commonMistake": null,
-    "learnLink": "#/files/7",
+    "learnLink": "#/files/10",
     "fixtures": {},
     "checks": [
       {
@@ -4400,7 +4421,8 @@
       "lesson": "l_2_guide",
       "markdownLine": 559
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/files/7"
   },
   {
     "id": "l_2_guide-87e073d01dd0",
@@ -4430,7 +4452,7 @@
       "find /srv -type f"
     ],
     "commonMistake": null,
-    "learnLink": "#/files/7",
+    "learnLink": "#/files/10",
     "fixtures": {},
     "checks": [
       {
@@ -4457,7 +4479,8 @@
       "lesson": "l_2_guide",
       "markdownLine": 565
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/files/7"
   },
   {
     "id": "l_2_guide-0b7386b694ad",
@@ -4487,7 +4510,7 @@
       "find /srv -type d"
     ],
     "commonMistake": null,
-    "learnLink": "#/files/7",
+    "learnLink": "#/files/10",
     "fixtures": {},
     "checks": [
       {
@@ -4514,7 +4537,8 @@
       "lesson": "l_2_guide",
       "markdownLine": 571
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/files/7"
   },
   {
     "id": "l_2_guide-a15dcbc7e213",
@@ -4544,7 +4568,7 @@
       "find /srv -type f -empty"
     ],
     "commonMistake": null,
-    "learnLink": "#/files/7",
+    "learnLink": "#/files/10",
     "fixtures": {},
     "checks": [
       {
@@ -4571,7 +4595,8 @@
       "lesson": "l_2_guide",
       "markdownLine": 595
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/files/7"
   },
   {
     "id": "l_2_guide-fixture-192f571f2f6b",
@@ -4601,7 +4626,7 @@
       "find /tmp/myapp-test -type f -name \"*.tmp\" -print"
     ],
     "commonMistake": null,
-    "learnLink": "#/files/7",
+    "learnLink": "#/files/10",
     "fixtures": {
       "files": {
         "/tmp/myapp-test": [
@@ -4637,7 +4662,8 @@
       "lesson": "l_2_guide",
       "markdownLine": 603
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/files/7"
   },
   {
     "id": "l_2_guide-5ad358626136",
@@ -4775,7 +4801,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/files/4",
+    "learnLink": "#/files/6",
     "fixtures": {},
     "checks": [
       {
@@ -4813,7 +4839,8 @@
       "lesson": "l_2_guide",
       "markdownLine": 647
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/files/4"
   },
   {
     "id": "l_2_guide-fixture-b82e8cff438c",
@@ -4841,7 +4868,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/files/4",
+    "learnLink": "#/files/6",
     "fixtures": {
       "files": {
         "/home/alex/original.txt": ""
@@ -4885,7 +4912,8 @@
       "lesson": "l_2_guide",
       "markdownLine": 653
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/files/4"
   },
   {
     "id": "l_2_guide-15ba06052a1c",
@@ -4913,7 +4941,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/files/4",
+    "learnLink": "#/files/6",
     "fixtures": {},
     "checks": [
       {
@@ -4951,7 +4979,8 @@
       "lesson": "l_2_guide",
       "markdownLine": 682
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/files/4"
   },
   {
     "id": "l_2_guide-b48877b2ae18",
@@ -4990,7 +5019,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/files/4",
+    "learnLink": "#/files/6",
     "fixtures": {},
     "checks": [
       {
@@ -5048,7 +5077,8 @@
       "lesson": "l_2_guide",
       "markdownLine": 737
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/files/4"
   },
   {
     "id": "l_2_guide-fixture-01cb3bdd1653",
@@ -5076,7 +5106,7 @@
     "expectedOutput": "--------------e------- file.txt",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/files/6",
+    "learnLink": "#/files/9",
     "fixtures": {
       "files": {
         "/home/alex/file.txt": ""
@@ -5109,7 +5139,8 @@
       "lesson": "l_2_guide",
       "markdownLine": 758
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/files/6"
   },
   {
     "id": "l_2_guide-fixture-78dba270856c",
@@ -5137,7 +5168,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/files/6",
+    "learnLink": "#/files/9",
     "fixtures": {
       "files": {
         "/home/alex/important.conf": ""
@@ -5182,7 +5213,8 @@
       "lesson": "l_2_guide",
       "markdownLine": 776
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/files/6"
   },
   {
     "id": "l_2_guide-fixture-ba353feebd72",
@@ -5210,7 +5242,7 @@
     "expectedOutput": "--------------e------- important.conf",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/files/6",
+    "learnLink": "#/files/9",
     "fixtures": {
       "files": {
         "/home/alex/important.conf": ""
@@ -5243,7 +5275,8 @@
       "lesson": "l_2_guide",
       "markdownLine": 784
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/files/6"
   },
   {
     "id": "l_2_guide-fixture-b3eb4fc73141",
@@ -5271,7 +5304,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/files/6",
+    "learnLink": "#/files/9",
     "fixtures": {
       "files": {
         "/home/alex/important.conf": ""
@@ -5316,7 +5349,8 @@
       "lesson": "l_2_guide",
       "markdownLine": 790
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/files/6"
   },
   {
     "id": "l_2_guide-fixture-315d9bd334de",
@@ -5344,7 +5378,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/files/6",
+    "learnLink": "#/files/9",
     "fixtures": {
       "files": {
         "/home/alex/audit.log": ""
@@ -5389,7 +5423,8 @@
       "lesson": "l_2_guide",
       "markdownLine": 798
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/files/6"
   },
   {
     "id": "l_2_guide-fixture-2a252e92aa3f",
@@ -5417,7 +5452,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/files/6",
+    "learnLink": "#/files/9",
     "fixtures": {
       "files": {
         "/home/alex/audit.log": ""
@@ -5462,7 +5497,8 @@
       "lesson": "l_2_guide",
       "markdownLine": 806
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/files/6"
   },
   {
     "id": "l_2_guide-7968a4464de2",
@@ -5490,7 +5526,7 @@
     "expectedOutput": "TARGET SOURCE    FSTYPE OPTIONS\n/      /dev/sda1 ext4   rw,relatime",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/files/7",
+    "learnLink": "#/files/10",
     "fixtures": {},
     "checks": [
       {
@@ -5517,7 +5553,8 @@
       "lesson": "l_2_guide",
       "markdownLine": 827
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/files/7"
   },
   {
     "id": "l_2_guide-bb7e290fa47f",
@@ -5558,7 +5595,7 @@
       "id"
     ],
     "commonMistake": null,
-    "learnLink": "#/files/7",
+    "learnLink": "#/files/10",
     "fixtures": {},
     "checks": [
       {
@@ -5600,7 +5637,8 @@
       "lesson": "l_2_guide",
       "markdownLine": 845
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/files/7"
   },
   {
     "id": "l_2_guide-fixture-d6bf696cd826",
@@ -6080,7 +6118,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/files/4",
+    "learnLink": "#/files/6",
     "fixtures": {
       "files": {
         "/home/alex/source": null
@@ -6123,7 +6161,8 @@
       "lesson": "l_2_guide",
       "markdownLine": 1044
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/files/4"
   },
   {
     "id": "ptask_2_1",
@@ -6595,7 +6634,7 @@
       "find . -xtype l"
     ],
     "commonMistake": null,
-    "learnLink": "#/files/4",
+    "learnLink": "#/files/6",
     "fixtures": {
       "files": {
         "/home/alex/original.txt": "Production data\n",
@@ -6762,7 +6801,8 @@
         "text": "Identify broken symbolic links.",
         "checked": true
       }
-    ]
+    ],
+    "learnLinkBeforeTopics": "#/files/4"
   },
   {
     "id": "ptask_2_4",
@@ -6837,7 +6877,7 @@
       "code": 1,
       "message": "chattr: Operation not permitted while setting flags on important.conf"
     },
-    "learnLink": "#/files/6",
+    "learnLink": "#/files/9",
     "fixtures": {
       "files": {
         "/home/alex/important.conf": "APP_NAME=myapp\n"
@@ -6954,7 +6994,8 @@
         "text": "Document the use cases.",
         "checked": false
       }
-    ]
+    ],
+    "learnLinkBeforeTopics": "#/files/6"
   },
   {
     "id": "asgn_2_1",
@@ -7713,7 +7754,7 @@
       "code": 1,
       "message": "ln: failed to access 'original.txt': No such file or directory"
     },
-    "learnLink": "#/files/4",
+    "learnLink": "#/files/6",
     "fixtures": {},
     "checks": [
       {
@@ -7962,6 +8003,2200 @@
         "text": "Remove the immutable attribute.",
         "checked": true
       }
-    ]
+    ],
+    "learnLinkBeforeTopics": "#/files/4"
+  },
+  {
+    "id": "audit-files-copy-metadata",
+    "section": "files",
+    "title": "Preserve metadata and compare copies",
+    "level": "Beginner",
+    "scenario": "Create a timestamp-preserving copy, verify it, then compare an edited copy with the original.",
+    "goals": [
+      "Preserve mode and verify the copied file.",
+      "Confirm equality, then preserve the original while declining an overwrite.",
+      "Find the differences after editing the copy."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "640"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "cp: overwrite 'notes-copy.txt'?"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "buy milk\ndeploy at 5pm\ncall the bank"
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 2,
+        "exitCode": 1,
+        "output": "Files notes.txt and notes-copy.txt differ"
+      }
+    ],
+    "hints": [
+      [
+        "Read the current mode and decide which user class needs each permission.",
+        "chmod …\ncp -p …\nstat -c …",
+        "chmod 640 notes.txt\ncp -p notes.txt notes-copy.txt\nstat -c \"%a\" notes-copy.txt"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the diff operation and inspect its exit status.",
+        "diff …\necho -i …\ncat …",
+        "diff notes.txt notes-copy.txt\necho no | cp -i .bashrc notes-copy.txt\ncat notes-copy.txt"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the echo operation and inspect its exit status.",
+        "echo …\ndiff -q …",
+        "echo 'new content' > notes-copy.txt\ndiff -q notes.txt notes-copy.txt"
+      ]
+    ],
+    "expectedOutput": "Files notes.txt and notes-copy.txt differ",
+    "verify": [
+      "stat -c \"%a\" notes-copy.txt",
+      "cat notes-copy.txt"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/files/6",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "chmod 640 notes.txt",
+                "code": 0
+              },
+              {
+                "command": "cp -p notes.txt notes-copy.txt",
+                "code": 0
+              },
+              {
+                "command": "stat -c \"%a\" notes-copy.txt",
+                "code": 0,
+                "contains": "640"
+              }
+            ]
+          },
+          {
+            "kind": "file",
+            "path": "/home/alex/notes.txt",
+            "fields": {
+              "type": "file",
+              "content": "buy milk\ndeploy at 5pm\ncall the bank\n",
+              "mode": "rw-r-----",
+              "owner": "alex"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "diff notes.txt notes-copy.txt",
+                "code": 0
+              },
+              {
+                "command": "echo no | cp -i .bashrc notes-copy.txt",
+                "code": 0
+              },
+              {
+                "command": "cat notes-copy.txt",
+                "code": 0,
+                "contains": "buy milk"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "echo 'new content' > notes-copy.txt",
+                "code": 0
+              },
+              {
+                "command": "diff -q notes.txt notes-copy.txt",
+                "code": 1,
+                "contains": "differ"
+              }
+            ]
+          },
+          {
+            "kind": "file",
+            "path": "/home/alex/notes-copy.txt",
+            "fields": {
+              "type": "file",
+              "content": "new content\n",
+              "mode": "rw-r-----",
+              "owner": "alex"
+            }
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "chmod 640 notes.txt",
+      "cp -p notes.txt notes-copy.txt",
+      "stat -c \"%a\" notes-copy.txt",
+      "diff notes.txt notes-copy.txt",
+      "echo no | cp -i .bashrc notes-copy.txt",
+      "cat notes-copy.txt",
+      "echo 'new content' > notes-copy.txt",
+      "diff -q notes.txt notes-copy.txt"
+    ],
+    "source": "learn",
+    "manual": [],
+    "learnLinkBeforeTopics": "#/files/4"
+  },
+  {
+    "id": "audit-files-confirm-removal",
+    "section": "files",
+    "title": "Preview and confirm removal of a scratch file",
+    "level": "Beginner",
+    "scenario": "A temporary log and a retained log share a directory. Preview the wildcard and remove only the temporary log.",
+    "goals": [
+      "Preview both logs.",
+      "Decline removing the retained log and confirm it exists.",
+      "Approve removing only the temporary log."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "keep.log\nscratch.log"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "rm: remove regular empty file 'keep.log'?"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "keep.log"
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": "rm: remove regular empty file 'scratch.log'?"
+      },
+      {
+        "goal": 2,
+        "exitCode": 2,
+        "output": "ls: cannot access 'scratch.log': No such file or directory"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the touch operation and inspect its exit status.",
+        "touch …\nls …",
+        "touch keep.log scratch.log\nls *.log"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the echo operation and inspect its exit status.",
+        "echo -i …\nls …",
+        "echo no | rm -i keep.log\nls keep.log"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the echo operation and inspect its exit status.",
+        "echo -i …\nls …",
+        "echo yes | rm -i scratch.log\nls scratch.log 2>&1"
+      ]
+    ],
+    "expectedOutput": "ls: cannot access 'scratch.log': No such file or directory",
+    "verify": [
+      "ls *.log",
+      "ls keep.log",
+      "ls scratch.log 2>&1"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/files/9",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "touch keep.log scratch.log",
+                "code": 0
+              },
+              {
+                "command": "ls *.log",
+                "code": 0,
+                "contains": "keep.log"
+              }
+            ]
+          },
+          {
+            "kind": "file",
+            "path": "/home/alex/keep.log",
+            "fields": {
+              "type": "file",
+              "content": "",
+              "mode": "rw-r--r--",
+              "owner": "alex",
+              "group": "alex"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "echo no | rm -i keep.log",
+                "code": 0
+              },
+              {
+                "command": "ls keep.log",
+                "code": 0,
+                "contains": "keep.log"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "echo yes | rm -i scratch.log",
+                "code": 0
+              },
+              {
+                "command": "ls scratch.log 2>&1",
+                "code": 2,
+                "contains": "No such file"
+              }
+            ]
+          },
+          {
+            "kind": "file",
+            "path": "/home/alex/scratch.log",
+            "absent": true
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "touch keep.log scratch.log",
+      "ls *.log",
+      "echo no | rm -i keep.log",
+      "ls keep.log",
+      "echo yes | rm -i scratch.log",
+      "ls scratch.log 2>&1"
+    ],
+    "source": "learn",
+    "manual": [],
+    "learnLinkBeforeTopics": "#/files/6"
+  },
+  {
+    "id": "audit-files-indexed-search",
+    "section": "files",
+    "title": "Compare an index with live file discovery",
+    "level": "Beginner",
+    "scenario": "An index was built earlier. Check whether it sees a new file with a misleading extension.",
+    "goals": [
+      "Find a path already in the index.",
+      "Create the new text file, then check it using both searches.",
+      "Inspect what the new file contains."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "/home/alex/notes.txt"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 1,
+        "exitCode": 1,
+        "output": ""
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "./report.jpg"
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": "report.jpg: ASCII text"
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": "1"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the locate operation and inspect its exit status.",
+        "locate …",
+        "locate notes.txt"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the echo operation and inspect its exit status.",
+        "echo …\nlocate …\nfind -name …",
+        "echo 'plain text' > report.jpg\nlocate report.jpg\nfind . -name report.jpg"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the file operation and inspect its exit status.",
+        "file …\nwc -l …",
+        "file report.jpg\nwc -l report.jpg"
+      ]
+    ],
+    "expectedOutput": "1",
+    "verify": [
+      "find . -name report.jpg"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/files/10",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "locate notes.txt",
+                "code": 0,
+                "contains": "/home/alex/notes.txt"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "echo 'plain text' > report.jpg",
+                "code": 0
+              },
+              {
+                "command": "locate report.jpg",
+                "code": 1
+              },
+              {
+                "command": "find . -name report.jpg",
+                "code": 0,
+                "contains": "./report.jpg"
+              }
+            ]
+          },
+          {
+            "kind": "file",
+            "path": "/home/alex/report.jpg",
+            "fields": {
+              "type": "file",
+              "content": "plain text\n",
+              "mode": "rw-r--r--",
+              "owner": "alex",
+              "group": "alex"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "file report.jpg",
+                "code": 0,
+                "contains": "text"
+              },
+              {
+                "command": "wc -l report.jpg",
+                "code": 0,
+                "contains": "1"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "locate notes.txt",
+      "echo 'plain text' > report.jpg",
+      "locate report.jpg",
+      "find . -name report.jpg",
+      "file report.jpg",
+      "wc -l report.jpg"
+    ],
+    "source": "learn",
+    "manual": [],
+    "learnLinkBeforeTopics": "#/files/7"
+  },
+  {
+    "id": "audit-files-write-and-archive",
+    "section": "files",
+    "title": "Write input to a file and inspect an archive",
+    "level": "Beginner",
+    "scenario": "Save a plain configuration file through stdin, then archive it for handoff.",
+    "goals": [
+      "Use redirected cat to create the configuration and read back its content.",
+      "Bundle the file with tar and gzip, then inspect the archive listing."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "PORT=8080"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "config.txt"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the printf operation and inspect its exit status.",
+        "printf …\ncat …",
+        "printf 'PORT=8080\\n' | cat > config.txt\ncat config.txt"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the tar operation and inspect its exit status.",
+        "tar -czf …\ntar -tzf …",
+        "tar -czf config.tar.gz config.txt\ntar -tzf config.tar.gz"
+      ]
+    ],
+    "expectedOutput": "config.txt",
+    "verify": [
+      "cat config.txt"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/files/3",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "printf 'PORT=8080\\n' | cat > config.txt",
+                "code": 0
+              },
+              {
+                "command": "cat config.txt",
+                "code": 0,
+                "contains": "PORT=8080"
+              }
+            ]
+          },
+          {
+            "kind": "file",
+            "path": "/home/alex/config.txt",
+            "fields": {
+              "type": "file",
+              "content": "PORT=8080\n",
+              "mode": "rw-r--r--",
+              "owner": "alex",
+              "group": "alex"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "tar -czf config.tar.gz config.txt",
+                "code": 0
+              },
+              {
+                "command": "tar -tzf config.tar.gz",
+                "code": 0,
+                "contains": "config.txt"
+              }
+            ]
+          },
+          {
+            "kind": "file",
+            "path": "/home/alex/config.tar.gz",
+            "fields": {
+              "type": "file",
+              "content": "",
+              "mode": "rw-r--r--",
+              "owner": "alex"
+            }
+          },
+          {
+            "kind": "state",
+            "path": [
+              "archives",
+              "/home/alex/config.tar.gz"
+            ],
+            "value": {
+              "config.txt": {
+                "type": "file",
+                "content": "PORT=8080\n",
+                "mode": "rw-r--r--",
+                "owner": "alex",
+                "group": "alex"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "printf 'PORT=8080\\n' | cat > config.txt",
+      "cat config.txt",
+      "tar -czf config.tar.gz config.txt",
+      "tar -tzf config.tar.gz"
+    ],
+    "source": "learn",
+    "manual": []
+  },
+  {
+    "id": "guided-files-rename-document",
+    "section": "files",
+    "title": "Rename a draft in place",
+    "level": "Beginner",
+    "kind": "guided",
+    "track": "guided",
+    "brief": "Guided · Promote a draft without leaving a duplicate behind.",
+    "scenario": "Promote a draft without leaving a duplicate behind.",
+    "goals": [
+      "Rename draft.txt to release.txt."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Use a move command on two names in the same directory.",
+        "mv …",
+        "mv draft.txt release.txt"
+      ]
+    ],
+    "expectedOutput": "Rename draft.txt to release.txt.",
+    "verify": [],
+    "commonMistake": {
+      "command": "cd /no-such-directory",
+      "code": 1,
+      "message": "cd: /no-such-directory: No such file or directory",
+      "unmetGoals": [
+        "Rename draft.txt to release.txt."
+      ]
+    },
+    "whyItWorks": "Moving within a filesystem changes directory entries.",
+    "learnLink": "#/files/7",
+    "fixtures": {
+      "files": {
+        "/home/alex/draft.txt": "release candidate\n"
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "file",
+            "path": "/home/alex/draft.txt",
+            "absent": true
+          },
+          {
+            "kind": "file",
+            "path": "/home/alex/release.txt",
+            "fields": {},
+            "contains": [
+              "release candidate"
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "mv draft.txt release.txt"
+    ],
+    "source": "workplace",
+    "learnLinkBeforeTopics": "#/files/5"
+  },
+  {
+    "id": "independent-files-preserve-target",
+    "section": "files",
+    "title": "Protect an existing destination while copying",
+    "level": "Intermediate",
+    "kind": "independent",
+    "track": "independent",
+    "brief": "Independent · A reviewed document already exists. Keep it and create a separate comparison copy of the source.",
+    "scenario": "A reviewed document already exists. Keep it and create a separate comparison copy of the source.",
+    "goals": [
+      "Keep reviewed.txt intact and copy notes.txt to review-candidate.txt."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Use a different output name for the candidate.",
+        "cp …",
+        "cp notes.txt review-candidate.txt"
+      ]
+    ],
+    "expectedOutput": "Keep reviewed.txt intact and copy notes.txt to review-candidate.txt.",
+    "verify": [],
+    "commonMistake": {
+      "command": "cp notes.txt reviewed.txt",
+      "code": 0,
+      "message": "",
+      "unmetGoals": [
+        "Keep reviewed.txt intact and copy notes.txt to review-candidate.txt."
+      ]
+    },
+    "whyItWorks": "Confirm an overwrite or select another destination before copying.",
+    "learnLink": "#/files/6",
+    "fixtures": {
+      "files": {
+        "/home/alex/reviewed.txt": "Approved\n"
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "file",
+            "path": "/home/alex/reviewed.txt",
+            "fields": {
+              "content": "Approved\n"
+            },
+            "contains": []
+          },
+          {
+            "kind": "file",
+            "path": "/home/alex/review-candidate.txt",
+            "fields": {},
+            "contains": [
+              "deploy at 5pm"
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "cp notes.txt review-candidate.txt"
+    ],
+    "source": "workplace",
+    "learnLinkBeforeTopics": "#/files/4"
+  },
+  {
+    "id": "independent-files-discover-dangling",
+    "section": "files",
+    "title": "Report a dangling deployment link",
+    "level": "Intermediate",
+    "kind": "independent",
+    "track": "independent",
+    "brief": "Independent · Find the link that points to a missing release and save the path.",
+    "scenario": "Find the link that points to a missing release and save the path.",
+    "goals": [
+      "Write the dangling link’s exact path to dangling.txt."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Walk for links whose targets do not exist.",
+        "find …",
+        "find . -xtype l > dangling.txt"
+      ]
+    ],
+    "expectedOutput": "Write the dangling link’s exact path to dangling.txt.",
+    "verify": [],
+    "commonMistake": {
+      "command": "cat current",
+      "code": 1,
+      "message": "cat: /home/alex/absent: No such file or directory",
+      "unmetGoals": [
+        "Write the dangling link’s exact path to dangling.txt."
+      ]
+    },
+    "whyItWorks": "A dangling symlink is a link whose target cannot be resolved.",
+    "learnLink": "#/files/8",
+    "fixtures": {
+      "files": {
+        "/home/alex/old.txt": "saved\n"
+      },
+      "links": {
+        "/home/alex/current": "absent"
+      }
+    },
+    "checks": [
+      {
+        "kind": "file",
+        "path": "/home/alex/dangling.txt",
+        "fields": {
+          "content": "./current\n"
+        },
+        "contains": []
+      }
+    ],
+    "solution": [
+      "find . -xtype l > dangling.txt"
+    ],
+    "source": "workplace",
+    "learnLinkBeforeTopics": "#/files/7"
+  },
+  {
+    "id": "work-files-assemble-release",
+    "section": "files",
+    "title": "Stage a deployment tree",
+    "level": "Beginner",
+    "kind": "task",
+    "track": "independent",
+    "brief": "Release · Build a repeatable release tree without removing its source.",
+    "scenario": "Build a repeatable release tree without removing its source.",
+    "goals": [
+      "Create the nested release configuration directory.",
+      "Copy the application into the release tree."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Create all missing parents together.",
+        "mkdir …",
+        "mkdir -p release/config"
+      ],
+      [
+        "Keep the source and compare the destination.",
+        "cp …",
+        "cp projects/app.py release/config/app.py"
+      ]
+    ],
+    "expectedOutput": "Copy the application into the release tree.",
+    "verify": [],
+    "commonMistake": {
+      "command": "mkdir release/config",
+      "code": 1,
+      "message": "mkdir: cannot create directory 'release/config': No such file or directory",
+      "unmetGoals": [
+        "Create the nested release configuration directory.",
+        "Copy the application into the release tree."
+      ]
+    },
+    "whyItWorks": "A separate staging tree lets you verify inputs before promoting a release.",
+    "learnLink": "#/files/12",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "file",
+        "path": "/home/alex/release/config",
+        "fields": {
+          "type": "dir"
+        },
+        "contains": []
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "file",
+            "path": "/home/alex/projects/app.py",
+            "fields": {
+              "type": "file"
+            },
+            "contains": []
+          },
+          {
+            "kind": "file",
+            "path": "/home/alex/release/config/app.py",
+            "fields": {},
+            "contains": [
+              "hello from app.py"
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "mkdir -p release/config",
+      "cp projects/app.py release/config/app.py"
+    ],
+    "source": "workplace",
+    "learnLinkBeforeTopics": "#/files/8"
+  },
+  {
+    "id": "work-files-scan-logs",
+    "section": "files",
+    "title": "Build a live log inventory",
+    "level": "Beginner",
+    "kind": "task",
+    "track": "independent",
+    "brief": "Inventory · Save a list of log files beneath the staged app.",
+    "scenario": "Save a list of log files beneath the staged app.",
+    "goals": [
+      "Record both log paths and skip log directories."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Use a live walk with a regular-file filter and an execute action.",
+        "find …",
+        "find app -type f -name \"*.log\" -exec echo {} \\; > inventory.txt"
+      ]
+    ],
+    "expectedOutput": "Record both log paths and skip log directories.",
+    "verify": [],
+    "commonMistake": {
+      "command": "ls app/*.log > inventory.txt",
+      "code": 0,
+      "message": "",
+      "unmetGoals": [
+        "Record both log paths and skip log directories."
+      ]
+    },
+    "whyItWorks": "Walk the actual release tree. Running the check from the tree avoids unrelated paths.",
+    "learnLink": "#/files/10",
+    "fixtures": {
+      "files": {
+        "/home/alex/app/current.log": "live\n",
+        "/home/alex/app/archive/old.log": "old\n",
+        "/home/alex/app/fake.log": null
+      }
+    },
+    "checks": [
+      {
+        "kind": "file",
+        "path": "/home/alex/inventory.txt",
+        "fields": {},
+        "contains": [
+          "app/current.log",
+          "app/archive/old.log"
+        ],
+        "excludes": [
+          "app/fake.log"
+        ]
+      }
+    ],
+    "solution": [
+      "find app -type f -name \"*.log\" -exec echo {} \\; > inventory.txt"
+    ],
+    "source": "workplace",
+    "learnLinkBeforeTopics": "#/files/7"
+  },
+  {
+    "id": "work-files-dangling-release",
+    "section": "files",
+    "title": "Restore a broken current release link",
+    "level": "Intermediate",
+    "kind": "task",
+    "track": "troubleshooting",
+    "brief": "Incident · The current release symlink points to a path that has been retired.",
+    "scenario": "The current release symlink points to a path that has been retired.",
+    "goals": [
+      "Point current at releases/v2 and verify the file through the link."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "ready"
+      }
+    ],
+    "hints": [
+      [
+        "Update the symlink and check its target before promotion.",
+        "ln …\ncat …",
+        "ln -sfn releases/v2 current\ncat current/health.txt"
+      ]
+    ],
+    "expectedOutput": "Point current at releases/v2 and verify the file through the link.",
+    "verify": [],
+    "commonMistake": {
+      "command": "cat current/health.txt",
+      "code": 1,
+      "message": "cat: current/health.txt: No such file or directory",
+      "unmetGoals": [
+        "Point current at releases/v2 and verify the file through the link."
+      ]
+    },
+    "whyItWorks": "A relative symbolic link resolves from the directory containing the link.",
+    "learnLink": "#/files/8",
+    "fixtures": {
+      "files": {
+        "/home/alex/releases/v2/health.txt": "ready\n"
+      },
+      "links": {
+        "/home/alex/current": "releases/v1"
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "file",
+            "path": "/home/alex/current",
+            "fields": {
+              "type": "link",
+              "targetPath": "/home/alex/releases/v2"
+            },
+            "contains": []
+          },
+          {
+            "kind": "observed",
+            "tools": [
+              "cat",
+              "head"
+            ],
+            "contains": [
+              "ready"
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "ln -sfn releases/v2 current",
+      "cat current/health.txt"
+    ],
+    "source": "workplace",
+    "learnLinkBeforeTopics": "#/files/4"
+  },
+  {
+    "id": "work-files-cleanup-log",
+    "section": "files",
+    "title": "Remove only an obsolete artifact",
+    "level": "Intermediate",
+    "kind": "task",
+    "track": "troubleshooting",
+    "brief": "Incident · A stale scratch file blocks the next build. Keep the active log.",
+    "scenario": "A stale scratch file blocks the next build. Keep the active log.",
+    "goals": [
+      "Remove scratch.log and keep live.log intact."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "scratch.log"
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Preview the scratch path before the irreversible remove.",
+        "ls …\nrm …",
+        "ls scratch.log\nrm scratch.log"
+      ]
+    ],
+    "expectedOutput": "Remove scratch.log and keep live.log intact.",
+    "verify": [],
+    "commonMistake": {
+      "command": "rm missing.log",
+      "code": 1,
+      "message": "rm: cannot remove 'missing.log': No such file or directory",
+      "unmetGoals": [
+        "Remove scratch.log and keep live.log intact."
+      ]
+    },
+    "whyItWorks": "Preview the exact paths and limit the change to the retired file.",
+    "learnLink": "#/files/9",
+    "fixtures": {
+      "files": {
+        "/home/alex/scratch.log": "obsolete\n",
+        "/home/alex/live.log": "active\n"
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "file",
+            "path": "/home/alex/scratch.log",
+            "absent": true
+          },
+          {
+            "kind": "file",
+            "path": "/home/alex/live.log",
+            "fields": {
+              "content": "active\n"
+            },
+            "contains": []
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "ls scratch.log",
+      "rm scratch.log"
+    ],
+    "source": "workplace",
+    "learnLinkBeforeTopics": "#/files/6"
+  },
+  {
+    "id": "checkpoint-files",
+    "section": "files",
+    "title": "Checkpoint · Stage and clean a release tree",
+    "level": "Intermediate",
+    "kind": "checkpoint",
+    "track": "checkpoint",
+    "brief": "Checkpoint · Build a release without changing its source or live data.",
+    "scenario": "Build a release without changing its source or live data.",
+    "goals": [
+      "Create the nested release configuration directory.",
+      "Copy the application into the release tree.",
+      "Create a release pointer to the new configuration.",
+      "Remove the temporary artifact.",
+      "Archive the staged release tree."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 3,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 4,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Create all missing parents together.",
+        "mkdir …",
+        "mkdir -p release/config"
+      ],
+      [
+        "Keep the source and compare the destination.",
+        "cp …",
+        "cp projects/app.py release/config/app.py"
+      ],
+      [
+        "Use a symbolic rather than a hard link for the release path.",
+        "ln …",
+        "ln -s release/config current"
+      ],
+      [
+        "Remove the exact scratch filename from staging.",
+        "rm …",
+        "rm scratch.log"
+      ],
+      [
+        "Store the archive outside the tree and include the release directory.",
+        "tar …",
+        "tar -czf release.tar.gz release"
+      ]
+    ],
+    "expectedOutput": "Archive the staged release tree.",
+    "verify": [],
+    "commonMistake": {
+      "command": "ln release/config current",
+      "code": 1,
+      "message": "ln: failed to access 'release/config': No such file or directory",
+      "unmetGoals": [
+        "Create the nested release configuration directory.",
+        "Copy the application into the release tree.",
+        "Create a release pointer to the new configuration.",
+        "Remove the temporary artifact.",
+        "Archive the staged release tree."
+      ]
+    },
+    "whyItWorks": "File state records the exact deliverable. Confirm the old scratch artifact is gone while the original is retained.",
+    "learnLink": "#/files/12",
+    "fixtures": {
+      "files": {
+        "/home/alex/scratch.log": "obsolete\n"
+      }
+    },
+    "checks": [
+      {
+        "kind": "file",
+        "path": "/home/alex/release/config",
+        "fields": {
+          "type": "dir"
+        },
+        "contains": []
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "file",
+            "path": "/home/alex/projects/app.py",
+            "fields": {
+              "type": "file"
+            },
+            "contains": []
+          },
+          {
+            "kind": "file",
+            "path": "/home/alex/release/config/app.py",
+            "fields": {},
+            "contains": [
+              "hello from app.py"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "file",
+        "path": "/home/alex/current",
+        "fields": {
+          "type": "link",
+          "targetPath": "/home/alex/release/config"
+        },
+        "contains": []
+      },
+      {
+        "kind": "file",
+        "path": "/home/alex/scratch.log",
+        "absent": true
+      },
+      {
+        "kind": "state",
+        "path": [
+          "archives",
+          "/home/alex/release.tar.gz",
+          "release"
+        ],
+        "present": true
+      }
+    ],
+    "solution": [
+      "mkdir -p release/config",
+      "cp projects/app.py release/config/app.py",
+      "ln -s release/config current",
+      "rm scratch.log",
+      "tar -czf release.tar.gz release"
+    ],
+    "source": "workplace",
+    "learnLinkBeforeTopics": "#/files/8"
+  },
+  {
+    "id": "topic-files-inspect-guided",
+    "section": "files",
+    "title": "Read the file type of run.txt despite its suffix.",
+    "level": "Beginner",
+    "kind": "guided",
+    "track": "guided",
+    "brief": "Guided practice · Read the file type of run.txt despite its suffix.",
+    "scenario": "Read the file type of run.txt despite its suffix.",
+    "goals": [
+      "Read the file type of run.txt despite its suffix."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "run.txt: script, ASCII text executable"
+      }
+    ],
+    "hints": [
+      [
+        "Ask file to inspect the script contents.",
+        "file …",
+        "file run.txt"
+      ]
+    ],
+    "expectedOutput": "Read the file type of run.txt despite its suffix.",
+    "verify": [],
+    "commonMistake": {
+      "command": "ls run.txt",
+      "code": 0,
+      "message": "run.txt",
+      "unmetGoals": [
+        "Read the file type of run.txt despite its suffix."
+      ]
+    },
+    "whyItWorks": "ls -l lists modes, owners and size. stat exposes exact metadata such as an inode and timestamps. file examines contents so a filename extension need not match the actual type. Filesystem flags add another control. lsattr shows flags such as immutable and append-only on supported filesystems. Use chattr only on the intended file and with the appropriate privileges.",
+    "learnLink": "#/files/4",
+    "fixtures": {
+      "files": {
+        "/home/alex/run.txt": "#!/bin/bash\necho ready\n",
+        "/home/alex/owned.txt": "owned\n"
+      }
+    },
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "file"
+        ],
+        "contains": [
+          "script"
+        ]
+      }
+    ],
+    "solution": [
+      "file run.txt"
+    ],
+    "source": "subtopic",
+    "learnTopic": "inspect"
+  },
+  {
+    "id": "topic-files-inspect-independent",
+    "section": "files",
+    "title": "Record directory listing and numeric permissions for owned.txt.",
+    "level": "Intermediate",
+    "kind": "independent",
+    "track": "independent",
+    "brief": "Independent practice · Record directory listing and numeric permissions for owned.txt.",
+    "scenario": "Record directory listing and numeric permissions for owned.txt.",
+    "goals": [
+      "Record directory listing and numeric permissions for owned.txt."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "-rw-r--r-- 1 alex  alex      6 Nov 25 09:00 owned.txt"
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "644"
+      }
+    ],
+    "hints": [
+      [
+        "Use a long listing followed by stat’s formatted output.",
+        "ls …\nstat …",
+        "ls -l owned.txt\nstat -c %a owned.txt"
+      ]
+    ],
+    "expectedOutput": "Record directory listing and numeric permissions for owned.txt.",
+    "verify": [],
+    "commonMistake": {
+      "command": "ls owned.txt",
+      "code": 0,
+      "message": "owned.txt",
+      "unmetGoals": [
+        "Record directory listing and numeric permissions for owned.txt."
+      ]
+    },
+    "whyItWorks": "ls -l lists modes, owners and size. stat exposes exact metadata such as an inode and timestamps. file examines contents so a filename extension need not match the actual type. Filesystem flags add another control. lsattr shows flags such as immutable and append-only on supported filesystems. Use chattr only on the intended file and with the appropriate privileges.",
+    "learnLink": "#/files/4",
+    "fixtures": {
+      "files": {
+        "/home/alex/run.txt": "#!/bin/bash\necho ready\n",
+        "/home/alex/owned.txt": "owned\n"
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "observed",
+            "tools": [
+              "ls"
+            ],
+            "contains": [
+              "owned.txt"
+            ]
+          },
+          {
+            "kind": "observed",
+            "tools": [
+              "stat"
+            ],
+            "contains": [
+              "644"
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "ls -l owned.txt",
+      "stat -c %a owned.txt"
+    ],
+    "source": "subtopic",
+    "learnTopic": "inspect"
+  },
+  {
+    "id": "topic-files-inspect-troubleshooting",
+    "section": "files",
+    "title": "Set immutable on owned.txt and inspect its flags.",
+    "level": "Intermediate",
+    "kind": "troubleshooting",
+    "track": "troubleshooting",
+    "brief": "Troubleshooting · Set immutable on owned.txt and inspect its flags.",
+    "scenario": "Set immutable on owned.txt and inspect its flags.",
+    "goals": [
+      "Set immutable on owned.txt and inspect its flags."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "----i---------e------- owned.txt"
+      }
+    ],
+    "hints": [
+      [
+        "Change the extra filesystem attribute, then check it.",
+        "sudo chattr …\nlsattr …",
+        "sudo chattr +i owned.txt\nlsattr owned.txt"
+      ]
+    ],
+    "expectedOutput": "Set immutable on owned.txt and inspect its flags.",
+    "verify": [],
+    "commonMistake": {
+      "command": "chmod 444 owned.txt",
+      "code": 0,
+      "message": "",
+      "unmetGoals": [
+        "Set immutable on owned.txt and inspect its flags."
+      ]
+    },
+    "whyItWorks": "ls -l lists modes, owners and size. stat exposes exact metadata such as an inode and timestamps. file examines contents so a filename extension need not match the actual type. Filesystem flags add another control. lsattr shows flags such as immutable and append-only on supported filesystems. Use chattr only on the intended file and with the appropriate privileges.",
+    "learnLink": "#/files/4",
+    "fixtures": {
+      "files": {
+        "/home/alex/run.txt": "#!/bin/bash\necho ready\n",
+        "/home/alex/owned.txt": "owned\n"
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "file",
+            "path": "/home/alex/owned.txt",
+            "fields": {
+              "immutable": true
+            },
+            "contains": []
+          },
+          {
+            "kind": "observed",
+            "tools": [
+              "lsattr"
+            ],
+            "contains": [
+              "owned.txt"
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo chattr +i owned.txt",
+      "lsattr owned.txt"
+    ],
+    "source": "subtopic",
+    "learnTopic": "inspect"
+  },
+  {
+    "id": "topic-files-editing-guided",
+    "section": "files",
+    "title": "Use Nano to save a review note.",
+    "level": "Beginner",
+    "kind": "guided",
+    "track": "guided",
+    "brief": "Guided practice · Use Nano to save a review note.",
+    "scenario": "Use Nano to save a review note.",
+    "goals": [
+      "Use Nano to save a review note."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Open the file with Nano and save one line.",
+        "printf …",
+        "printf '%s\\n' reviewed | nano notes-draft.txt"
+      ]
+    ],
+    "expectedOutput": "Use Nano to save a review note.",
+    "verify": [],
+    "commonMistake": {
+      "command": "cat notes-draft.txt",
+      "code": 1,
+      "message": "cat: notes-draft.txt: No such file or directory",
+      "unmetGoals": [
+        "Use Nano to save a review note."
+      ]
+    },
+    "whyItWorks": "Nano is a modeless editor: type to edit, Ctrl+O writes the file and Ctrl+X exits. In Vim, i enters insert mode and Esc returns to normal mode. :wq writes and exits. Check the file after saving and use :q! in Vim to discard unintended changes. The virtual terminal supports basic open/save work and a deterministic batch form for automated checking.",
+    "learnLink": "#/files/5",
+    "fixtures": {
+      "files": {
+        "/home/alex/settings.env": "MODE=old\n"
+      }
+    },
+    "checks": [
+      {
+        "kind": "file",
+        "path": "/home/alex/notes-draft.txt",
+        "fields": {
+          "type": "file",
+          "content": "reviewed\n"
+        },
+        "contains": []
+      }
+    ],
+    "solution": [
+      "printf '%s\\n' reviewed | nano notes-draft.txt"
+    ],
+    "source": "subtopic",
+    "learnTopic": "editing"
+  },
+  {
+    "id": "topic-files-editing-independent",
+    "section": "files",
+    "title": "Write the ready marker to a new file through Vim.",
+    "level": "Intermediate",
+    "kind": "independent",
+    "track": "independent",
+    "brief": "Independent practice · Write the ready marker to a new file through Vim.",
+    "scenario": "Write the ready marker to a new file through Vim.",
+    "goals": [
+      "Write the ready marker to a new file through Vim."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "In a real Vim session, insert text and save with Esc followed by :wq.",
+        "printf …",
+        "printf '%s\\n' READY | vim -es -c 'read /dev/stdin' -c '1delete' -c wq status.txt"
+      ]
+    ],
+    "expectedOutput": "Write the ready marker to a new file through Vim.",
+    "verify": [],
+    "commonMistake": {
+      "command": "ls status.txt",
+      "code": 2,
+      "message": "ls: cannot access 'status.txt': No such file or directory",
+      "unmetGoals": [
+        "Write the ready marker to a new file through Vim."
+      ]
+    },
+    "whyItWorks": "Nano is a modeless editor: type to edit, Ctrl+O writes the file and Ctrl+X exits. In Vim, i enters insert mode and Esc returns to normal mode. :wq writes and exits. Check the file after saving and use :q! in Vim to discard unintended changes. The virtual terminal supports basic open/save work and a deterministic batch form for automated checking.",
+    "learnLink": "#/files/5",
+    "fixtures": {
+      "files": {
+        "/home/alex/settings.env": "MODE=old\n"
+      }
+    },
+    "checks": [
+      {
+        "kind": "file",
+        "path": "/home/alex/status.txt",
+        "fields": {
+          "type": "file",
+          "content": "READY\n"
+        },
+        "contains": []
+      }
+    ],
+    "solution": [
+      "printf '%s\\n' READY | vim -es -c 'read /dev/stdin' -c '1delete' -c wq status.txt"
+    ],
+    "source": "subtopic",
+    "learnTopic": "editing"
+  },
+  {
+    "id": "topic-files-editing-troubleshooting",
+    "section": "files",
+    "title": "Replace the outdated setting and confirm the saved contents.",
+    "level": "Intermediate",
+    "kind": "troubleshooting",
+    "track": "troubleshooting",
+    "brief": "Troubleshooting · Replace the outdated setting and confirm the saved contents.",
+    "scenario": "Replace the outdated setting and confirm the saved contents.",
+    "goals": [
+      "Replace the outdated setting and confirm the saved contents."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Save the corrected line rather than just reading the old setting.",
+        "printf …",
+        "printf '%s\\n' MODE=review | nano settings.env"
+      ]
+    ],
+    "expectedOutput": "Replace the outdated setting and confirm the saved contents.",
+    "verify": [],
+    "commonMistake": {
+      "command": "cat settings.env",
+      "code": 0,
+      "message": "MODE=old",
+      "unmetGoals": [
+        "Replace the outdated setting and confirm the saved contents."
+      ]
+    },
+    "whyItWorks": "Nano is a modeless editor: type to edit, Ctrl+O writes the file and Ctrl+X exits. In Vim, i enters insert mode and Esc returns to normal mode. :wq writes and exits. Check the file after saving and use :q! in Vim to discard unintended changes. The virtual terminal supports basic open/save work and a deterministic batch form for automated checking.",
+    "learnLink": "#/files/5",
+    "fixtures": {
+      "files": {
+        "/home/alex/settings.env": "MODE=old\n"
+      }
+    },
+    "checks": [
+      {
+        "kind": "file",
+        "path": "/home/alex/settings.env",
+        "fields": {
+          "type": "file",
+          "content": "MODE=review\n"
+        },
+        "contains": []
+      }
+    ],
+    "solution": [
+      "printf '%s\\n' MODE=review | nano settings.env"
+    ],
+    "source": "subtopic",
+    "learnTopic": "editing"
+  },
+  {
+    "id": "topic-files-links-guided",
+    "section": "files",
+    "title": "Make a symbolic link to the release note.",
+    "level": "Beginner",
+    "kind": "guided",
+    "track": "guided",
+    "brief": "Guided practice · Make a symbolic link to the release note.",
+    "scenario": "Make a symbolic link to the release note.",
+    "goals": [
+      "Make a symbolic link to the release note."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Use ln with the symbolic-link option.",
+        "ln …",
+        "ln -s notes.txt current-note"
+      ]
+    ],
+    "expectedOutput": "Make a symbolic link to the release note.",
+    "verify": [],
+    "commonMistake": {
+      "command": "ln notes.txt current-note",
+      "code": 0,
+      "message": "",
+      "unmetGoals": [
+        "Make a symbolic link to the release note."
+      ]
+    },
+    "whyItWorks": "A hard link adds a pathname for an existing inode on the same filesystem. Both names address the same bytes, and removing one name leaves the other usable. A symbolic link stores another path. A relative target is interpreted from the link’s directory. Removing or moving the target can leave the symbolic link dangling.",
+    "learnLink": "#/files/8",
+    "fixtures": {
+      "links": {
+        "/home/alex/current": "missing.txt"
+      }
+    },
+    "checks": [
+      {
+        "kind": "file",
+        "path": "/home/alex/current-note",
+        "fields": {
+          "type": "link",
+          "targetPath": "/home/alex/notes.txt"
+        },
+        "contains": []
+      }
+    ],
+    "solution": [
+      "ln -s notes.txt current-note"
+    ],
+    "source": "subtopic",
+    "learnTopic": "links"
+  },
+  {
+    "id": "topic-files-links-independent",
+    "section": "files",
+    "title": "Create one more hard-link name for the original note.",
+    "level": "Intermediate",
+    "kind": "independent",
+    "track": "independent",
+    "brief": "Independent practice · Create one more hard-link name for the original note.",
+    "scenario": "Create one more hard-link name for the original note.",
+    "goals": [
+      "Create one more hard-link name for the original note."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "2"
+      }
+    ],
+    "hints": [
+      [
+        "Use ln without the symbolic option.",
+        "ln …\nstat …",
+        "ln notes.txt notes-alias\nstat -c %h notes-alias"
+      ]
+    ],
+    "expectedOutput": "Create one more hard-link name for the original note.",
+    "verify": [],
+    "commonMistake": {
+      "command": "cp notes.txt notes-alias",
+      "code": 0,
+      "message": "",
+      "unmetGoals": [
+        "Create one more hard-link name for the original note."
+      ]
+    },
+    "whyItWorks": "A hard link adds a pathname for an existing inode on the same filesystem. Both names address the same bytes, and removing one name leaves the other usable. A symbolic link stores another path. A relative target is interpreted from the link’s directory. Removing or moving the target can leave the symbolic link dangling.",
+    "learnLink": "#/files/8",
+    "fixtures": {
+      "links": {
+        "/home/alex/current": "missing.txt"
+      }
+    },
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "stat"
+        ],
+        "contains": [
+          "2"
+        ]
+      }
+    ],
+    "solution": [
+      "ln notes.txt notes-alias",
+      "stat -c %h notes-alias"
+    ],
+    "source": "subtopic",
+    "learnTopic": "links"
+  },
+  {
+    "id": "topic-files-links-troubleshooting",
+    "section": "files",
+    "title": "Repair the dangling current link and confirm it opens the note.",
+    "level": "Intermediate",
+    "kind": "troubleshooting",
+    "track": "troubleshooting",
+    "brief": "Troubleshooting · Repair the dangling current link and confirm it opens the note.",
+    "scenario": "Repair the dangling current link and confirm it opens the note.",
+    "goals": [
+      "Repair the dangling current link and confirm it opens the note."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "buy milk\ndeploy at 5pm\ncall the bank"
+      }
+    ],
+    "hints": [
+      [
+        "Replace the stored path rather than copying the old entry.",
+        "ln …\ncat …",
+        "ln -sfn notes.txt current\ncat current"
+      ]
+    ],
+    "expectedOutput": "Repair the dangling current link and confirm it opens the note.",
+    "verify": [],
+    "commonMistake": {
+      "command": "cat current",
+      "code": 1,
+      "message": "cat: /home/alex/missing.txt: No such file or directory",
+      "unmetGoals": [
+        "Repair the dangling current link and confirm it opens the note."
+      ]
+    },
+    "whyItWorks": "A hard link adds a pathname for an existing inode on the same filesystem. Both names address the same bytes, and removing one name leaves the other usable. A symbolic link stores another path. A relative target is interpreted from the link’s directory. Removing or moving the target can leave the symbolic link dangling.",
+    "learnLink": "#/files/8",
+    "fixtures": {
+      "links": {
+        "/home/alex/current": "missing.txt"
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "file",
+            "path": "/home/alex/current",
+            "fields": {
+              "type": "link",
+              "targetPath": "/home/alex/notes.txt"
+            },
+            "contains": []
+          },
+          {
+            "kind": "observed",
+            "tools": [
+              "cat"
+            ],
+            "contains": [
+              "deploy at 5pm"
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "ln -sfn notes.txt current",
+      "cat current"
+    ],
+    "source": "subtopic",
+    "learnTopic": "links"
+  },
+  {
+    "id": "topic-files-archive-guided",
+    "section": "files",
+    "title": "Create a compressed tar archive of the project tree.",
+    "level": "Beginner",
+    "kind": "guided",
+    "track": "guided",
+    "brief": "Guided practice · Create a compressed tar archive of the project tree.",
+    "scenario": "Create a compressed tar archive of the project tree.",
+    "goals": [
+      "Create a compressed tar archive of the project tree."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Create with gzip compression and give the archive a filename.",
+        "tar …",
+        "tar -czf project.tar.gz projects"
+      ]
+    ],
+    "expectedOutput": "Create a compressed tar archive of the project tree.",
+    "verify": [],
+    "commonMistake": {
+      "command": "tar -tzf project.tar.gz",
+      "code": 2,
+      "message": "tar: project.tar.gz: Cannot open: No such file or directory",
+      "unmetGoals": [
+        "Create a compressed tar archive of the project tree."
+      ]
+    },
+    "whyItWorks": "Tar bundles multiple paths and their metadata into one archive. Use tar -czf to create a gzip-compressed archive and tar -tzf to list it before extracting. Gzip compresses a byte stream. -k keeps the original file. Extract untrusted archives in an isolated destination and review entries before writing them.",
+    "learnLink": "#/files/11",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "file",
+            "path": "/home/alex/project.tar.gz",
+            "fields": {
+              "type": "file",
+              "compressed": true
+            },
+            "contains": []
+          },
+          {
+            "kind": "state",
+            "path": [
+              "archives",
+              "/home/alex/project.tar.gz",
+              "projects",
+              "children",
+              "app.py",
+              "content"
+            ],
+            "value": "print(\"hello from app.py\")\n"
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "tar -czf project.tar.gz projects"
+    ],
+    "source": "subtopic",
+    "learnTopic": "archive"
+  },
+  {
+    "id": "topic-files-archive-independent",
+    "section": "files",
+    "title": "Compress notes.txt and keep the original.",
+    "level": "Intermediate",
+    "kind": "independent",
+    "track": "independent",
+    "brief": "Independent practice · Compress notes.txt and keep the original.",
+    "scenario": "Compress notes.txt and keep the original.",
+    "goals": [
+      "Compress notes.txt and keep the original."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Choose the keep option for gzip.",
+        "gzip …",
+        "gzip -k notes.txt"
+      ]
+    ],
+    "expectedOutput": "Compress notes.txt and keep the original.",
+    "verify": [],
+    "commonMistake": {
+      "command": "gzip notes.txt",
+      "code": 0,
+      "message": "",
+      "unmetGoals": [
+        "Compress notes.txt and keep the original."
+      ]
+    },
+    "whyItWorks": "Tar bundles multiple paths and their metadata into one archive. Use tar -czf to create a gzip-compressed archive and tar -tzf to list it before extracting. Gzip compresses a byte stream. -k keeps the original file. Extract untrusted archives in an isolated destination and review entries before writing them.",
+    "learnLink": "#/files/11",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "file",
+            "path": "/home/alex/notes.txt",
+            "fields": {
+              "type": "file"
+            },
+            "contains": []
+          },
+          {
+            "kind": "file",
+            "path": "/home/alex/notes.txt.gz",
+            "fields": {
+              "type": "file",
+              "compressed": true
+            },
+            "contains": []
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "gzip -k notes.txt"
+    ],
+    "source": "subtopic",
+    "learnTopic": "archive"
+  },
+  {
+    "id": "topic-files-archive-troubleshooting",
+    "section": "files",
+    "title": "Recover the notes from a compressed copy without deleting the copy.",
+    "level": "Intermediate",
+    "kind": "troubleshooting",
+    "track": "troubleshooting",
+    "brief": "Troubleshooting · Recover the notes from a compressed copy without deleting the copy.",
+    "scenario": "Recover the notes from a compressed copy without deleting the copy.",
+    "goals": [
+      "Recover the notes from a compressed copy without deleting the copy."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Write the decompressed stream to a separate file.",
+        "gzip …\ngzip …",
+        "gzip -k notes.txt\ngzip -dc notes.txt.gz > recovered.txt"
+      ]
+    ],
+    "expectedOutput": "Recover the notes from a compressed copy without deleting the copy.",
+    "verify": [],
+    "commonMistake": {
+      "command": "cat notes.txt.gz",
+      "code": 1,
+      "message": "cat: notes.txt.gz: No such file or directory",
+      "unmetGoals": [
+        "Recover the notes from a compressed copy without deleting the copy."
+      ]
+    },
+    "whyItWorks": "Tar bundles multiple paths and their metadata into one archive. Use tar -czf to create a gzip-compressed archive and tar -tzf to list it before extracting. Gzip compresses a byte stream. -k keeps the original file. Extract untrusted archives in an isolated destination and review entries before writing them.",
+    "learnLink": "#/files/11",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "file",
+            "path": "/home/alex/notes.txt.gz",
+            "fields": {
+              "type": "file",
+              "compressed": true
+            },
+            "contains": []
+          },
+          {
+            "kind": "file",
+            "path": "/home/alex/recovered.txt",
+            "fields": {
+              "type": "file",
+              "content": "buy milk\ndeploy at 5pm\ncall the bank\n"
+            },
+            "contains": []
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "gzip -k notes.txt",
+      "gzip -dc notes.txt.gz > recovered.txt"
+    ],
+    "source": "subtopic",
+    "learnTopic": "archive"
+  },
+  {
+    "id": "bridge-files-recap-snapshot",
+    "section": "files",
+    "title": "Build a clean project snapshot",
+    "level": "Intermediate",
+    "kind": "independent",
+    "track": "independent",
+    "brief": "Build a clean project snapshot",
+    "scenario": "Build a clean project snapshot",
+    "goals": [
+      "Build a clean project snapshot"
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Create a release tree and keep the original app.",
+        "mkdir …\ncp …",
+        "mkdir -p release/src\ncp projects/app.py release/src/app.py"
+      ]
+    ],
+    "expectedOutput": "Build a clean project snapshot",
+    "verify": [],
+    "commonMistake": {
+      "command": "mkdir release",
+      "code": 0,
+      "message": "",
+      "unmetGoals": [
+        "Build a clean project snapshot"
+      ]
+    },
+    "whyItWorks": "Create a release tree and keep the original app.",
+    "learnLink": "#/files/12",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "file",
+            "path": "/home/alex/release/src/app.py",
+            "fields": {},
+            "contains": [
+              "hello from app.py"
+            ]
+          },
+          {
+            "kind": "file",
+            "path": "/home/alex/projects/app.py",
+            "fields": {},
+            "contains": [
+              "hello from app.py"
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "mkdir -p release/src",
+      "cp projects/app.py release/src/app.py"
+    ],
+    "source": "subtopic-bridge"
   }
 ]

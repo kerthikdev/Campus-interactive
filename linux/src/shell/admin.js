@@ -1,6 +1,8 @@
 import { installSystemCommands } from './system.js';
 import { installFileCommands } from './files.js';
 import { installMachineCommands } from './machine.js';
+import { installDiskCommands } from './disks.js';
+import { installFilesystemCommands } from './filesystems.js';
 
 const accountName = /^[a-zA-Z_][\w.-]*\$?$/;
 const userOptions = {
@@ -54,6 +56,8 @@ export function installPracticeCommands(context) {
   S.groups = toTable({ root: 0, alex: 1000, sudo: 27, 'www-data': 33 });
   const updateIdentity = (name) => {
     S.user = name;
+    const { group, groups } = S.accounts[name];
+    S.sessionGroups = [group, ...groups];
     Object.assign(S.env, { USER: name, HOME: S.accounts[name].home, SHELL: S.accounts[name].shell });
   };
   const seed = (absolute, entry) => {
@@ -73,9 +77,18 @@ export function installPracticeCommands(context) {
   Object.assign(S.groups, fixtures.groups);
   seed('/root', dir({}, 'rwx------', 'root'));
   seed('/srv', dir({}, 'rwxr-xr-x', 'root'));
+  seed('/etc/skel', dir({ '.profile': file('# Default login profile\n', 'rw-r--r--', 'root'),
+    '.bashrc': file('# User Bash settings\n', 'rw-r--r--', 'root') }, 'rwxr-xr-x', 'root'));
+  seed('/etc/login.defs', file('UID_MIN 1000\nUID_MAX 60000\nSYS_UID_MIN 100\nSYS_UID_MAX 999\n', 'rw-r--r--', 'root'));
+  seed('/etc/sudoers', file('root ALL=(ALL:ALL) ALL\n%sudo ALL=(ALL:ALL) ALL\n', 'r--r-----', 'root'));
   for (const [name, entry] of Object.entries(fixtures.files ?? {})) {
     const [content, owner = 'alex', mode, group = owner] = Array.isArray(entry) ? entry : [entry];
     seed(name, { ...(content === null ? dir({}, mode, owner) : file(content, mode, owner)), group });
+  }
+  for (const [name, target] of Object.entries(fixtures.links ?? {})) {
+    const parent = name.slice(0, name.lastIndexOf('/')) || '/';
+    const targetPath = path(target.startsWith('/') ? target : parent + '/' + target);
+    seed(name, { ...file(target, 'rwxrwxrwx'), type: 'link', targetPath });
   }
   updateIdentity(S.user);
   S.cwd = fixtures.cwd ?? S.env.HOME;
@@ -115,8 +128,9 @@ export function installPracticeCommands(context) {
   };
   const temporaryUser = (name, callback) => {
     const previous = S.user;
+    const groups = S.sessionGroups;
     updateIdentity(name);
-    try { return callback(); } finally { updateIdentity(previous); }
+    try { return callback(); } finally { updateIdentity(previous); S.sessionGroups = groups; }
   };
   const runAs = (name, argv, stdin) => {
     if (!S.accounts[name]) return missing('sudo', name);
@@ -152,6 +166,16 @@ export function installPracticeCommands(context) {
   Object.assign(commands, {
     help: () => ok('Linux practice shell. Try pwd, ls, mkdir, id or help.\nPipes and redirects operate on this lab only. Use ↑/↓ for history.'),
     whoami: () => ok(S.user),
+    hostname: () => ok(node('/etc/hostname')?.content.trim() || 'web01'),
+    hostnamectl: ([action, name]) => {
+      if (action === 'hostname' && !name) return commands.hostname();
+      if (!['hostname', 'set-hostname'].includes(action) || !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(name ?? '')) {
+        return fail('hostnamectl: expected set-hostname NAME', 2);
+      }
+      if (S.user !== 'root') return fail('Could not set hostname: Access denied');
+      seed('/etc/hostname', file(name + '\n', 'rw-r--r--', 'root'));
+      return ok();
+    },
     printenv: ([key]) => key ? Object.hasOwn(S.env, key) ? ok(S.env[key]) : fail('') : commands.env(),
     true: () => ok(),
     false: () => fail(''),
@@ -160,17 +184,18 @@ export function installPracticeCommands(context) {
       const name = args.find((arg) => !arg.startsWith('-')) ?? S.user;
       const a = S.accounts[name];
       if (!a) return fail(`id: ‘${name}’: no such user`);
-      const gs = [a.group, ...a.groups];
+      const gs = args.some((arg) => !arg.startsWith('-')) ? [a.group, ...a.groups] : S.sessionGroups;
+      const group = gs[0];
       if (args.includes('-un')) return ok(name);
-      if (args.includes('-gn')) return ok(a.group);
+      if (args.includes('-gn')) return ok(group);
       if (args.includes('-u')) return ok(String(a.uid));
-      if (args.includes('-g')) return ok(String(S.groups[a.group]));
+      if (args.includes('-g')) return ok(String(S.groups[group]));
       if (args.includes('-Gn')) return ok(gs.join(' '));
-      return ok(`uid=${a.uid}(${name}) gid=${S.groups[a.group]}(${a.group}) groups=${gs.map((g) => `${S.groups[g]}(${g})`).join(',')}`);
+      return ok(`uid=${a.uid}(${name}) gid=${S.groups[group]}(${group}) groups=${gs.map((g) => `${S.groups[g]}(${g})`).join(',')}`);
     },
     groups: ([name]) => {
       const a = S.accounts[name ?? S.user];
-      return a ? ok((name ? name + ' : ' : '') + [a.group, ...a.groups].join(' ')) : fail(`groups: ‘${name}’: no such user`);
+      return a ? ok((name ? name + ' : ' + [a.group, ...a.groups].join(' ') : S.sessionGroups.join(' '))) : fail(`groups: ‘${name}’: no such user`);
     },
     getent: ([db, key]) => {
       const table = db === 'passwd' ? S.accounts : db === 'group' ? S.groups : null;
@@ -194,8 +219,36 @@ export function installPracticeCommands(context) {
       S.groups[group] ??= nextId(Object.values(S.groups), o.r);
       const home = o.d ?? `/home/${name}`, shell = o.s ?? '/bin/sh';
       S.accounts[name] = { uid, group, groups, home, shell, comment: o.c, expires: o.e };
-      if (o.m && !o.M && !lookup(S.fs, home)) seed(home, { ...dir({}, 'rwxr-x---', name), group });
+      if (o.m && !o.M && !lookup(S.fs, home)) {
+        const fromSkeleton = (entry) => ({ ...entry, owner: name, group,
+          ...(entry.children ? { children: Object.fromEntries(Object.entries(entry.children).map(([key, child]) => [key, fromSkeleton(child)])) } : {}) });
+        const children = fromSkeleton(node('/etc/skel')).children;
+        seed(home, { ...dir(children, 'rwxr-x---', name), group });
+      }
       return ok();
+    }),
+    adduser: rootOnly('adduser', ([name, ...rest]) => {
+      if (!name || rest.length) return fail('Usage: adduser USER');
+      return commands.useradd(['-m', '-s', '/bin/bash', name]);
+    }),
+    newgrp: ([group]) => {
+      group ||= S.accounts[S.user].group;
+      const available = [S.accounts[S.user].group, ...S.accounts[S.user].groups];
+      if (!available.includes(group) || S.groups[group] === undefined) return fail(`newgrp: ${group}: permission denied`);
+      S.previousSession = { user: S.user, groups: S.sessionGroups, cwd: S.cwd };
+      S.sessionGroups = [group, ...available.filter((entry) => entry !== group)];
+      return ok();
+    },
+    who: () => ok('alex     pts/0        2026-11-25 08:00 (192.0.2.12)'),
+    w: () => ok(' 09:41:02 up 12 days,  3:07,  1 user,  load average: 0.21, 0.34, 0.30\nUSER     TTY      FROM             LOGIN@   IDLE   WHAT\nalex     pts/0    192.0.2.12       08:00    0.00s  -bash'),
+    last: () => ok('alex     pts/0        192.0.2.12       Wed Nov 25 08:00   still logged in\nalex     pts/0        192.0.2.12       Tue Nov 24 08:00 - 08:27  (00:27)'),
+    visudo: rootOnly('visudo', ([mode, option, name]) => {
+      if (mode !== '-c' || option && option !== '-f') return fail('Usage: visudo -c [-f path]');
+      const target = name || '/etc/sudoers', entry = node(target);
+      if (!entry || entry.type !== 'file') return fail(`visudo: ${target}: No such file or directory`);
+      const invalid = entry.content.split('\n').findIndex((line) => line.trim() && !line.trim().startsWith('#') &&
+        !/^%?[\w.-]+\s+ALL\s*=\s*\([\w: -]+\)\s+(?:ALL|\/[\w /.-]+)\s*$/.test(line));
+      return invalid >= 0 ? fail(`${target}:${invalid + 1}: syntax error`) : ok(`${target}: parsed OK`);
     }),
     usermod: rootOnly('usermod', (args) => {
       const [o, [name]] = parse(args, new Set(['u', 'g', 'G', 'd', 's', 'c', 'e', 'l']), userOptions);
@@ -233,6 +286,8 @@ export function installPracticeCommands(context) {
       const a = S.accounts[name];
       if (!a) return missing('userdel', name);
       if (a.uid === 0 || name === 'alex') return fail(`userdel: user ${name} is currently used by the simulation`, 8);
+      const active = Object.entries(S.processes).find(([, process]) => process.user === name);
+      if (active) return fail(`userdel: user ${name} is currently used by process ${active[0]}`, 8);
       if (o.r) delete lookup(S.fs, a.home.replace(/\/[^/]+$/, ''))?.children[pathBase(a.home)];
       delete S.accounts[name];
       if (a.group === name && !Object.values(S.accounts).some((entry) => entry.group === name)) delete S.groups[name];
@@ -311,7 +366,18 @@ export function installPracticeCommands(context) {
       return ok();
     }),
     sudo: (args, stdin) => {
-      if (S.user !== 'root' && !S.accounts[S.user].groups.includes('sudo')) return fail(`${S.user} is not in the sudoers file.`);
+      const isAdmin = S.user === 'root' || S.sessionGroups.includes('sudo');
+      if (!isAdmin) {
+        if (!fixtures.restrictSudo) return fail(`${S.user} is not in the sudoers file.`);
+        const allowed = Object.values(node('/etc/sudoers.d')?.children ?? {}).filter((entry) => entry.type === 'file' &&
+          entry.owner === 'root' && entry.mode === 'r--r-----').flatMap((entry) => entry.content.split('\n'))
+          .map((line) => /^(\w[\w.-]*)\s+ALL=\(root\)\s+\/usr\/bin\/(systemctl (?:restart|reload) [\w.-]+)$/.exec(line.trim()))
+          .filter((match) => match?.[1] === S.user).map((match) => match[2]);
+        if (args.length === 1 && args[0] === '-l' && allowed.length) return ok(allowed.map((command) => '(root) /usr/bin/' + command).join('\n'));
+        const requested = args.join(' ').replace(/^\/usr\/bin\//, '');
+        if (!allowed.includes(requested)) return fail(`Sorry, user ${S.user} is not allowed to execute that command as root.`);
+        return runAs('root', requested.split(' '), stdin);
+      }
       if (!args.length) return fail('usage: sudo [-u user] command', 1);
       if (args[0] === '-u') return runAs(args[1], args.slice(2), stdin);
       if (args[0] === '-l') return ok(`User ${S.user} may run the following commands on web01:\n    (ALL : ALL) ALL`);
@@ -331,6 +397,14 @@ export function installPracticeCommands(context) {
       return ok();
     },
     exit: () => {
+      if (S.previousSession) {
+        const { user, groups, cwd } = S.previousSession;
+        updateIdentity(user);
+        S.sessionGroups = groups;
+        S.cwd = cwd;
+        delete S.previousSession;
+        return ok('exit');
+      }
       if (!S.previousUser) return ok('exit');
       updateIdentity(S.previousUser);
       S.previousUser = undefined;
@@ -360,17 +434,19 @@ export function installPracticeCommands(context) {
         const group = entry.group ?? entry.owner;
         const perms = [0, 3, 6].map((i) => (entry.mode[i] === 'r' ? 4 : 0) + (entry.mode[i + 1] === 'w' ? 2 : 0) + (/[xst]/.test(entry.mode[i + 2]) ? 1 : 0)).join('');
         const special = (/[sS]/.test(entry.mode[2]) ? 4 : 0) + (/[sS]/.test(entry.mode[5]) ? 2 : 0) + (/[tT]/.test(entry.mode[8]) ? 1 : 0);
-        const symbolic = (entry.type === 'dir' ? 'd' : '-') + entry.mode;
+        const symbolic = ({ dir: 'd', link: 'l', block: 'b', char: 'c' }[entry.type] ?? '-') + entry.mode;
+        const type = { dir: 'directory', link: 'symbolic link', block: 'block special file', char: 'character special file' }[entry.type] ?? 'regular file';
         if (options.length) {
-          const spec = { a: (special || '') + perms, A: symbolic, U: entry.owner, G: group, n: name, i: inode(entry), h: linkCount(entry), s: entry.type === 'dir' ? 4096 : entry.content.length };
-          lines.push(options[1].replace(/%([aAUGnihs])/g, (_, key) => spec[key]));
-        } else lines.push(`  File: ${name}\n  Size: ${entry.type === 'dir' ? 4096 : entry.content.length}\nAccess: (${special}${perms}/${symbolic})  Uid: (${S.accounts[entry.owner]?.uid ?? '?'}/${entry.owner})  Gid: (${S.groups[group] ?? '?'}/${group})`);
+          const spec = { a: (special || '') + perms, A: symbolic, U: entry.owner, G: group, n: name, i: inode(entry), h: linkCount(entry), s: entry.type === 'dir' ? 4096 : entry.content?.length ?? 0, F: type };
+          lines.push(options[1].replace(/%([aAUGnihsF])/g, (_, key) => spec[key]));
+        } else lines.push(`  File: ${name}\n  Size: ${entry.type === 'dir' ? 4096 : entry.content?.length ?? 0}    Inode: ${inode(entry)}\nAccess: (${special}${perms}/${symbolic})  Uid: (${S.accounts[entry.owner]?.uid ?? '?'}/${entry.owner})  Gid: (${S.groups[group] ?? '?'}/${group})`);
       }
       return ok(lines.join('\n'));
     },
     file: (args) => ok(args.map((name) => {
       const entry = node(name);
-      return name + ': ' + (entry?.type === 'dir' ? 'directory' : entry ? entry.content ? 'ASCII text' : 'empty' : "cannot open (No such file or directory)");
+      const type = entry?.content?.startsWith('#!') ? 'script, ASCII text executable' : entry?.content ? 'ASCII text' : 'empty';
+      return name + ': ' + (entry?.type === 'dir' ? 'directory' : entry ? type : "cannot open (No such file or directory)");
     }).join('\n')),
     install: (args) => {
       const [o, paths] = parse(args, new Set(['m', 'o', 'g']));
@@ -388,5 +464,7 @@ export function installPracticeCommands(context) {
   installFileCommands({ ...context, seed });
   installSystemCommands({ ...context, seed });
   installMachineCommands({ ...context, seed });
+  const blockDevices = installDiskCommands({ ...context, seed });
+  if (fixtures.filesystemLab && blockDevices) installFilesystemCommands({ ...context, seed, blockDevices });
   sync();
 }

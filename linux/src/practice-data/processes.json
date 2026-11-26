@@ -240,7 +240,7 @@
       "code": 1,
       "message": "No output."
     },
-    "learnLink": "#/processes/2",
+    "learnLink": "#/processes/3",
     "fixtures": {
       "metrics": {
         "cpu": 48,
@@ -371,7 +371,8 @@
       "ps aux --sort=-%cpu"
     ],
     "source": "learn",
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/processes/2"
   },
   {
     "id": "learn-processes-3",
@@ -425,7 +426,7 @@
       "code": 1,
       "message": "top: unsupported iteration count or sort field"
     },
-    "learnLink": "#/processes/3",
+    "learnLink": "#/processes/4",
     "fixtures": {
       "metrics": {
         "cpu": 48,
@@ -541,7 +542,8 @@
       "top -b -n 1 -p 3120"
     ],
     "source": "learn",
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/processes/3"
   },
   {
     "id": "learn-processes-4",
@@ -646,7 +648,7 @@
       "code": 1,
       "message": "bash: kill: (9999) - No such process"
     },
-    "learnLink": "#/processes/4",
+    "learnLink": "#/processes/6",
     "fixtures": {
       "metrics": {
         "cpu": 48,
@@ -849,7 +851,8 @@
       "ps -p 2321"
     ],
     "source": "learn",
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/processes/4"
   },
   {
     "id": "learn-processes-5",
@@ -922,7 +925,7 @@
       "code": 1,
       "message": "renice: failed to set priority for 3301 (process ID): Permission denied"
     },
-    "learnLink": "#/processes/5",
+    "learnLink": "#/processes/8",
     "fixtures": {
       "metrics": {
         "cpu": 48,
@@ -1091,7 +1094,8 @@
       "top -b -n 1 -p 3301"
     ],
     "source": "learn",
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/processes/5"
   },
   {
     "id": "learn-processes-6",
@@ -1172,7 +1176,7 @@
       "code": 1,
       "message": "bash: fg: %1: no such job"
     },
-    "learnLink": "#/processes/6",
+    "learnLink": "#/processes/9",
     "fixtures": {
       "metrics": {
         "cpu": 48,
@@ -1364,7 +1368,8 @@
       "nohup sleep 300 &"
     ],
     "source": "learn",
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/processes/6"
   },
   {
     "id": "learn-processes-7",
@@ -1442,7 +1447,7 @@
       "code": 1,
       "message": "No output."
     },
-    "learnLink": "#/processes/7",
+    "learnLink": "#/processes/12",
     "fixtures": {
       "metrics": {
         "cpu": 48,
@@ -1591,7 +1596,8 @@
       "ps -p 3120"
     ],
     "source": "learn",
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/processes/7"
   },
   {
     "id": "l_4_guide-588c8c949295",
@@ -1621,7 +1627,7 @@
       "ps -p $$ -o pid,ppid,user,stat,cmd"
     ],
     "commonMistake": null,
-    "learnLink": "#/processes/2",
+    "learnLink": "#/processes/3",
     "fixtures": {},
     "checks": [
       {
@@ -1648,7 +1654,8 @@
       "lesson": "l_4_guide",
       "markdownLine": 95
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/processes/2"
   },
   {
     "id": "l_4_guide-749e3ea435c2",
@@ -1678,7 +1685,7 @@
       "ps -ef --forest"
     ],
     "commonMistake": null,
-    "learnLink": "#/processes/2",
+    "learnLink": "#/processes/3",
     "fixtures": {},
     "checks": [
       {
@@ -1705,7 +1712,8 @@
       "lesson": "l_4_guide",
       "markdownLine": 127
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/processes/2"
   },
   {
     "id": "l_4_guide-11b09d9c4b0c",
@@ -1735,7 +1743,7 @@
       "ps -p 1 -o pid,comm,args"
     ],
     "commonMistake": null,
-    "learnLink": "#/processes/2",
+    "learnLink": "#/processes/3",
     "fixtures": {},
     "checks": [
       {
@@ -1762,7 +1770,8 @@
       "lesson": "l_4_guide",
       "markdownLine": 133
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/processes/2"
   },
   {
     "id": "l_4_guide-39c8653902c6",
@@ -1792,7 +1801,7 @@
       "ps aux"
     ],
     "commonMistake": null,
-    "learnLink": "#/processes/2",
+    "learnLink": "#/processes/3",
     "fixtures": {},
     "checks": [
       {
@@ -1819,7 +1828,8 @@
       "lesson": "l_4_guide",
       "markdownLine": 156
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/processes/2"
   },
   {
     "id": "l_4_guide-92c70cbe1ca8",
@@ -1849,7 +1859,7 @@
       "ps -eo pid,ppid,stat,comm"
     ],
     "commonMistake": null,
-    "learnLink": "#/processes/2",
+    "learnLink": "#/processes/3",
     "fixtures": {},
     "checks": [
       {
@@ -1876,7 +1886,8 @@
       "lesson": "l_4_guide",
       "markdownLine": 162
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/processes/2"
   },
   {
     "id": "l_4_guide-753ec0da56ff",
@@ -1906,7 +1917,7 @@
       "ps"
     ],
     "commonMistake": null,
-    "learnLink": "#/processes/2",
+    "learnLink": "#/processes/3",
     "fixtures": {},
     "checks": [
       {
@@ -1933,7 +1944,8 @@
       "lesson": "l_4_guide",
       "markdownLine": 220
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/processes/2"
   },
   {
     "id": "l_4_guide-6e4f2f734899",
@@ -1963,7 +1975,7 @@
       "ps -ef"
     ],
     "commonMistake": null,
-    "learnLink": "#/processes/2",
+    "learnLink": "#/processes/3",
     "fixtures": {},
     "checks": [
       {
@@ -1990,7 +2002,8 @@
       "lesson": "l_4_guide",
       "markdownLine": 232
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/processes/2"
   },
   {
     "id": "l_4_guide-feceb7e59297",
@@ -2020,7 +2033,7 @@
       "ps -eo pid,ppid,user,stat,%cpu,%mem,etime,cmd"
     ],
     "commonMistake": null,
-    "learnLink": "#/processes/2",
+    "learnLink": "#/processes/3",
     "fixtures": {},
     "checks": [
       {
@@ -2047,7 +2060,8 @@
       "lesson": "l_4_guide",
       "markdownLine": 256
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/processes/2"
   },
   {
     "id": "l_4_guide-f32719260376",
@@ -2077,7 +2091,7 @@
       "ps -eo pid,user,%cpu,%mem,cmd --sort=-%cpu | head"
     ],
     "commonMistake": null,
-    "learnLink": "#/processes/2",
+    "learnLink": "#/processes/3",
     "fixtures": {},
     "checks": [
       {
@@ -2104,7 +2118,8 @@
       "lesson": "l_4_guide",
       "markdownLine": 316
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/processes/2"
   },
   {
     "id": "l_4_guide-cb2b32e9de88",
@@ -2134,7 +2149,7 @@
       "ps -eo pid,user,%mem,rss,cmd --sort=-%mem | head"
     ],
     "commonMistake": null,
-    "learnLink": "#/processes/2",
+    "learnLink": "#/processes/3",
     "fixtures": {},
     "checks": [
       {
@@ -2161,7 +2176,8 @@
       "lesson": "l_4_guide",
       "markdownLine": 322
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/processes/2"
   },
   {
     "id": "l_4_guide-a088b862d0c1",
@@ -2189,7 +2205,7 @@
     "expectedOutput": "top - 10:42:00 up 2 days, 1 user, load average: 0.45, 0.60, 0.70\nTasks: 3 total, 0 running, 3 sleeping, 0 stopped, 0 zombie\n%Cpu(s): 12.0 us, 0.0 sy, 0.0 ni, 88.0 id, 0.0 wa, 0.0 hi, 0.0 si, 0.0 st\nMiB Mem :  8192.0 total, 6144.0 free, 2048.0 used, 0.0 buff/cache\nMiB Swap:     0.0 total,    0.0 free,    0.0 used.\n\n    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND\n      1 root      20   0       0      0      0 S   0.0   0.0   0:00.00 systemd",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/processes/3",
+    "learnLink": "#/processes/4",
     "fixtures": {},
     "checks": [
       {
@@ -2216,7 +2232,8 @@
       "lesson": "l_4_guide",
       "markdownLine": 334
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/processes/3"
   },
   {
     "id": "l_4_guide-138ed6b1e9f9",
@@ -2244,7 +2261,7 @@
     "expectedOutput": "top - 10:42:00 up 2 days, 1 user, load average: 0.45, 0.60, 0.70\nTasks: 0 total, 0 running, 0 sleeping, 0 stopped, 0 zombie\n%Cpu(s): 12.0 us, 0.0 sy, 0.0 ni, 88.0 id, 0.0 wa, 0.0 hi, 0.0 si, 0.0 st\nMiB Mem :  8192.0 total, 6144.0 free, 2048.0 used, 0.0 buff/cache\nMiB Swap:     0.0 total,    0.0 free,    0.0 used.\n\n    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/processes/3",
+    "learnLink": "#/processes/4",
     "fixtures": {},
     "checks": [
       {
@@ -2271,7 +2288,8 @@
       "lesson": "l_4_guide",
       "markdownLine": 378
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/processes/3"
   },
   {
     "id": "l_4_guide-cfe6a020b922",
@@ -2299,7 +2317,7 @@
     "expectedOutput": "top - 10:42:00 up 2 days, 1 user, load average: 0.45, 0.60, 0.70\nTasks: 3 total, 0 running, 3 sleeping, 0 stopped, 0 zombie\n%Cpu(s): 12.0 us, 0.0 sy, 0.0 ni, 88.0 id, 0.0 wa, 0.0 hi, 0.0 si, 0.0 st\nMiB Mem :  8192.0 total, 6144.0 free, 2048.0 used, 0.0 buff/cache\nMiB Swap:     0.0 total,    0.0 free,    0.0 used.\n\n    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND\n      1 root      20   0       0      0      0 S   0.0   0.0   0:00.00 systemd",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/processes/3",
+    "learnLink": "#/processes/4",
     "fixtures": {},
     "checks": [
       {
@@ -2326,7 +2344,8 @@
       "lesson": "l_4_guide",
       "markdownLine": 384
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/processes/3"
   },
   {
     "id": "l_4_guide-be534e77eb43",
@@ -2505,7 +2524,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/processes/4",
+    "learnLink": "#/processes/6",
     "fixtures": {
       "files": {},
       "accounts": {},
@@ -2557,7 +2576,8 @@
       "lesson": "l_4_guide",
       "markdownLine": 455
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/processes/4"
   },
   {
     "id": "l_4_guide-fixture-5c2213eb1e3a",
@@ -2585,7 +2605,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/processes/4",
+    "learnLink": "#/processes/6",
     "fixtures": {
       "files": {},
       "accounts": {},
@@ -2637,7 +2657,8 @@
       "lesson": "l_4_guide",
       "markdownLine": 461
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/processes/4"
   },
   {
     "id": "l_4_guide-fixture-63461201a5b4",
@@ -2665,7 +2686,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/processes/4",
+    "learnLink": "#/processes/6",
     "fixtures": {
       "files": {},
       "accounts": {},
@@ -2717,7 +2738,8 @@
       "lesson": "l_4_guide",
       "markdownLine": 467
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/processes/4"
   },
   {
     "id": "l_4_guide-fixture-2949f053ef83",
@@ -2745,7 +2767,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/processes/4",
+    "learnLink": "#/processes/6",
     "fixtures": {
       "files": {},
       "accounts": {},
@@ -2797,7 +2819,8 @@
       "lesson": "l_4_guide",
       "markdownLine": 473
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/processes/4"
   },
   {
     "id": "l_4_guide-fixture-f54a51f63641",
@@ -2825,7 +2848,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/processes/4",
+    "learnLink": "#/processes/6",
     "fixtures": {
       "files": {},
       "accounts": {},
@@ -2882,7 +2905,8 @@
       "lesson": "l_4_guide",
       "markdownLine": 479
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/processes/4"
   },
   {
     "id": "l_4_guide-fixture-18030f2e0dfe",
@@ -2910,7 +2934,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/processes/4",
+    "learnLink": "#/processes/6",
     "fixtures": {
       "files": {},
       "accounts": {},
@@ -2967,7 +2991,8 @@
       "lesson": "l_4_guide",
       "markdownLine": 485
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/processes/4"
   },
   {
     "id": "l_4_guide-b21f6e9a980a",
@@ -2995,7 +3020,7 @@
     "expectedOutput": "1) SIGHUP   2) SIGINT   9) SIGKILL   15) SIGTERM   18) SIGCONT   19) SIGSTOP",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/processes/4",
+    "learnLink": "#/processes/6",
     "fixtures": {},
     "checks": [
       {
@@ -3022,7 +3047,8 @@
       "lesson": "l_4_guide",
       "markdownLine": 491
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/processes/4"
   },
   {
     "id": "l_4_guide-985e4a82da00",
@@ -3105,7 +3131,7 @@
     "expectedOutput": "[1] 3001",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/processes/6",
+    "learnLink": "#/processes/9",
     "fixtures": {},
     "checks": [
       {
@@ -3146,7 +3172,8 @@
       "lesson": "l_4_guide",
       "markdownLine": 580
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/processes/6"
   },
   {
     "id": "l_4_guide-2f3f7dcdc273",
@@ -3174,7 +3201,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/processes/6",
+    "learnLink": "#/processes/9",
     "fixtures": {},
     "checks": [
       {
@@ -3201,7 +3228,8 @@
       "lesson": "l_4_guide",
       "markdownLine": 594
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/processes/6"
   },
   {
     "id": "l_4_guide-44414c602f04",
@@ -3229,7 +3257,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/processes/6",
+    "learnLink": "#/processes/9",
     "fixtures": {},
     "checks": [
       {
@@ -3256,7 +3284,8 @@
       "lesson": "l_4_guide",
       "markdownLine": 612
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/processes/6"
   },
   {
     "id": "l_4_guide-33676fbcd417",
@@ -3353,7 +3382,7 @@
     "expectedOutput": "1234 (process ID) old priority 0, new priority 10",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/processes/5",
+    "learnLink": "#/processes/8",
     "fixtures": {
       "files": {},
       "accounts": {},
@@ -3410,7 +3439,8 @@
       "lesson": "l_4_guide",
       "markdownLine": 718
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/processes/5"
   },
   {
     "id": "l_4_guide-05d1ae66553c",
@@ -4240,7 +4270,7 @@
       "ps -eo pid,ppid,%cpu,%mem,stat,cmd --sort=-%cpu | head"
     ],
     "commonMistake": null,
-    "learnLink": "#/processes/2",
+    "learnLink": "#/processes/3",
     "fixtures": {},
     "checks": [
       {
@@ -4267,7 +4297,8 @@
       "lesson": "l_4_guide",
       "markdownLine": 1273
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/processes/2"
   },
   {
     "id": "l_4_guide-a74edabaac82",
@@ -4295,7 +4326,7 @@
     "expectedOutput": "               total        used        free      shared  buff/cache   available\nMem:           7.7Gi       2.1Gi       3.0Gi        52Mi       2.6Gi       5.3Gi\nSwap:          2.0Gi          0B       2.0Gi",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/processes/4",
+    "learnLink": "#/processes/6",
     "fixtures": {},
     "checks": [
       {
@@ -4322,7 +4353,8 @@
       "lesson": "l_4_guide",
       "markdownLine": 1301
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/processes/4"
   },
   {
     "id": "l_4_guide-947bf41240ad",
@@ -4631,7 +4663,7 @@
       "ps aux"
     ],
     "commonMistake": null,
-    "learnLink": "#/processes/2",
+    "learnLink": "#/processes/3",
     "fixtures": {},
     "checks": [
       {
@@ -4685,7 +4717,8 @@
         "text": "Monitor processes using top and htop.",
         "checked": false
       }
-    ]
+    ],
+    "learnLinkBeforeTopics": "#/processes/2"
   },
   {
     "id": "ptask_4_2",
@@ -4816,7 +4849,7 @@
       "code": 1,
       "message": "bash: kill: (%1) - No such process"
     },
-    "learnLink": "#/processes/6",
+    "learnLink": "#/processes/9",
     "fixtures": {},
     "checks": [
       {
@@ -5027,7 +5060,8 @@
         "text": "Terminate processes using different signals (SIGTERM vs SIGKILL).",
         "checked": true
       }
-    ]
+    ],
+    "learnLinkBeforeTopics": "#/processes/6"
   },
   {
     "id": "ptask_4_3",
@@ -5104,7 +5138,7 @@
       "code": 1,
       "message": "nice: cannot set niceness: Permission denied"
     },
-    "learnLink": "#/processes/5",
+    "learnLink": "#/processes/8",
     "fixtures": {},
     "checks": [
       {
@@ -5238,7 +5272,8 @@
         "text": "Compare process scheduling behavior.",
         "checked": false
       }
-    ]
+    ],
+    "learnLinkBeforeTopics": "#/processes/5"
   },
   {
     "id": "ptask_4_4",
@@ -5440,5 +5475,3742 @@
     ],
     "goals": [],
     "learnLink": "#/processes/1"
+  },
+  {
+    "id": "audit-processes-background-pid",
+    "section": "processes",
+    "title": "Track a background PID after disown",
+    "level": "Beginner",
+    "scenario": "A background command should continue after it leaves Bash’s job list.",
+    "goals": [
+      "Read the shell PID and launch a background job.",
+      "Inspect the child PID and descriptor limit.",
+      "Remove the job from Bash and confirm the process remains."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "2817"
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "[1] 3302"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "3302"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "Name:\tsleep\nState:\tS (sleeping)\nPid:\t3302\nPPid:\t2817"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "1024"
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": "PID   COMMAND\n3302  sleep"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the echo operation and inspect its exit status.",
+        "echo …\nsleep …",
+        "echo $$\nsleep 300 &"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the echo operation and inspect its exit status.",
+        "echo …\ncat …\nulimit -n …",
+        "echo $!\ncat /proc/3302/status\nulimit -n"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the disown operation and inspect its exit status.",
+        "disown …\njobs\nps -p -o …",
+        "disown %1\njobs\nps -p 3302 -o pid,comm"
+      ]
+    ],
+    "expectedOutput": "PID   COMMAND\n3302  sleep",
+    "verify": [
+      "cat /proc/3302/status",
+      "ps -p 3302 -o pid,comm"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/processes/10",
+    "fixtures": {
+      "metrics": {
+        "cpu": 48,
+        "usedMiB": 2412,
+        "load": "1.21, 0.98, 0.71"
+      },
+      "processes": {
+        "1": {
+          "name": "/sbin/init",
+          "comm": "systemd",
+          "user": "root",
+          "ppid": 0,
+          "nice": 0,
+          "state": "Ss"
+        },
+        "2321": {
+          "name": "gzip -c report.log",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 3.4,
+          "memory": 0.2,
+          "tty": "pts/0"
+        },
+        "2817": {
+          "name": "bash",
+          "user": "alex",
+          "ppid": 1,
+          "nice": 0,
+          "state": "Ss",
+          "tty": "pts/0"
+        },
+        "2930": {
+          "name": "sleep 90",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "tty": "pts/0"
+        },
+        "3120": {
+          "name": "python train.py",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "state": "R",
+          "cpu": 92,
+          "memory": 6.1,
+          "rss": 511705,
+          "vsz": 724000,
+          "tty": "pts/0"
+        },
+        "3301": {
+          "name": "/bin/bash backup.sh",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 4.2,
+          "memory": 9.2,
+          "rss": 771752,
+          "vsz": 864000,
+          "tty": "pts/0",
+          "ignoreTerm": true
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "echo $$",
+                "code": 0,
+                "contains": "2817"
+              },
+              {
+                "command": "sleep 300 &",
+                "code": 0,
+                "contains": "[1]"
+              }
+            ]
+          },
+          {
+            "kind": "state",
+            "path": [
+              "processes",
+              "3302"
+            ],
+            "value": {
+              "name": "sleep 300",
+              "user": "alex",
+              "ppid": 2817,
+              "tty": "pts/0",
+              "nice": 0
+            }
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "echo $!",
+                "code": 0,
+                "contains": "3302"
+              },
+              {
+                "command": "cat /proc/3302/status",
+                "code": 0,
+                "contains": "PPid:"
+              },
+              {
+                "command": "ulimit -n",
+                "code": 0,
+                "contains": "1024"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "disown %1",
+                "code": 0
+              },
+              {
+                "command": "jobs",
+                "code": 0
+              },
+              {
+                "command": "ps -p 3302 -o pid,comm",
+                "code": 0,
+                "contains": "sleep"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "echo $$",
+      "sleep 300 &",
+      "echo $!",
+      "cat /proc/3302/status",
+      "ulimit -n",
+      "disown %1",
+      "jobs",
+      "ps -p 3302 -o pid,comm"
+    ],
+    "source": "learn",
+    "manual": [],
+    "learnLinkBeforeTopics": "#/processes/6"
+  },
+  {
+    "id": "audit-processes-stop-and-resume",
+    "section": "processes",
+    "title": "Stop and resume a disposable process",
+    "level": "Beginner",
+    "scenario": "Use a reversible signal on the simulated worker, then verify its state before resuming it.",
+    "goals": [
+      "Find the signal number and inspect the worker.",
+      "Send STOP and observe its state.",
+      "Send CONT and verify it is running again."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "1) SIGHUP   2) SIGINT   9) SIGKILL   15) SIGTERM   18) SIGCONT   19) SIGSTOP"
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Name:\tpython\nState:\tR (running)\nPid:\t3120\nPPid:\t2817"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "Name:\tpython\nState:\tT (stopped)\nPid:\t3120\nPPid:\t2817"
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": "PID   COMMAND\n3120  python"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the kill operation and inspect its exit status.",
+        "kill -l …\ncat …",
+        "kill -l\ncat /proc/3120/status"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the kill operation and inspect its exit status.",
+        "kill -STOP …\ncat …",
+        "kill -STOP 3120\ncat /proc/3120/status"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the kill operation and inspect its exit status.",
+        "kill -CONT …\nps -p -o …",
+        "kill -CONT 3120\nps -p 3120 -o pid,comm"
+      ]
+    ],
+    "expectedOutput": "PID   COMMAND\n3120  python",
+    "verify": [
+      "cat /proc/3120/status",
+      "cat /proc/3120/status",
+      "ps -p 3120 -o pid,comm"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/processes/6",
+    "fixtures": {
+      "metrics": {
+        "cpu": 48,
+        "usedMiB": 2412,
+        "load": "1.21, 0.98, 0.71"
+      },
+      "processes": {
+        "1": {
+          "name": "/sbin/init",
+          "comm": "systemd",
+          "user": "root",
+          "ppid": 0,
+          "nice": 0,
+          "state": "Ss"
+        },
+        "2321": {
+          "name": "gzip -c report.log",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 3.4,
+          "memory": 0.2,
+          "tty": "pts/0"
+        },
+        "2817": {
+          "name": "bash",
+          "user": "alex",
+          "ppid": 1,
+          "nice": 0,
+          "state": "Ss",
+          "tty": "pts/0"
+        },
+        "2930": {
+          "name": "sleep 90",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "tty": "pts/0"
+        },
+        "3120": {
+          "name": "python train.py",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "state": "R",
+          "cpu": 92,
+          "memory": 6.1,
+          "rss": 511705,
+          "vsz": 724000,
+          "tty": "pts/0"
+        },
+        "3301": {
+          "name": "/bin/bash backup.sh",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 4.2,
+          "memory": 9.2,
+          "rss": 771752,
+          "vsz": 864000,
+          "tty": "pts/0",
+          "ignoreTerm": true
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "kill -l",
+                "code": 0,
+                "contains": "SIGSTOP"
+              },
+              {
+                "command": "cat /proc/3120/status",
+                "code": 0,
+                "contains": "3120"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "kill -STOP 3120",
+                "code": 0
+              },
+              {
+                "command": "cat /proc/3120/status",
+                "code": 0,
+                "contains": "T (stopped)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "kill -CONT 3120",
+                "code": 0
+              },
+              {
+                "command": "ps -p 3120 -o pid,comm",
+                "code": 0,
+                "contains": "python"
+              }
+            ]
+          },
+          {
+            "kind": "state",
+            "path": [
+              "processes",
+              "3120"
+            ],
+            "value": {
+              "name": "python train.py",
+              "user": "alex",
+              "ppid": 2817,
+              "nice": 0,
+              "state": "R",
+              "cpu": 92,
+              "memory": 6.1,
+              "rss": 511705,
+              "vsz": 724000,
+              "tty": "pts/0",
+              "stopped": false
+            }
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "kill -l",
+      "cat /proc/3120/status",
+      "kill -STOP 3120",
+      "cat /proc/3120/status",
+      "kill -CONT 3120",
+      "ps -p 3120 -o pid,comm"
+    ],
+    "source": "learn",
+    "manual": [],
+    "learnLinkBeforeTopics": "#/processes/4"
+  },
+  {
+    "id": "guided-processes-parent-column",
+    "section": "processes",
+    "title": "Read a worker’s PID and parent",
+    "level": "Beginner",
+    "kind": "guided",
+    "track": "guided",
+    "brief": "Guided · Find the worker and the process that started it.",
+    "scenario": "Find the worker and the process that started it.",
+    "goals": [
+      "Show the Python worker and its parent."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "PID   PPID  COMMAND\n3120  2817  python"
+      }
+    ],
+    "hints": [
+      [
+        "Select PID and PPID columns.",
+        "ps …",
+        "ps -p 3120 -o pid,ppid,comm"
+      ]
+    ],
+    "expectedOutput": "Show the Python worker and its parent.",
+    "verify": [],
+    "commonMistake": {
+      "command": "cd /no-such-directory",
+      "code": 1,
+      "message": "cd: /no-such-directory: No such file or directory",
+      "unmetGoals": [
+        "Show the Python worker and its parent."
+      ]
+    },
+    "whyItWorks": "The PID labels one instance. The PPID identifies its current parent.",
+    "learnLink": "#/processes/3",
+    "fixtures": {
+      "metrics": {
+        "cpu": 48,
+        "usedMiB": 2412,
+        "load": "1.21, 0.98, 0.71"
+      },
+      "processes": {
+        "1": {
+          "name": "/sbin/init",
+          "comm": "systemd",
+          "user": "root",
+          "ppid": 0,
+          "nice": 0,
+          "state": "Ss"
+        },
+        "2321": {
+          "name": "gzip -c report.log",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 3.4,
+          "memory": 0.2,
+          "tty": "pts/0"
+        },
+        "2817": {
+          "name": "bash",
+          "user": "alex",
+          "ppid": 1,
+          "nice": 0,
+          "state": "Ss",
+          "tty": "pts/0"
+        },
+        "2930": {
+          "name": "sleep 90",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "tty": "pts/0"
+        },
+        "3120": {
+          "name": "python train.py",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "state": "R",
+          "cpu": 92,
+          "memory": 6.1,
+          "rss": 511705,
+          "vsz": 724000,
+          "tty": "pts/0"
+        },
+        "3301": {
+          "name": "/bin/bash backup.sh",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 4.2,
+          "memory": 9.2,
+          "rss": 771752,
+          "vsz": 864000,
+          "tty": "pts/0",
+          "ignoreTerm": true
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "ps"
+        ],
+        "contains": [
+          "3120",
+          "2817"
+        ]
+      }
+    ],
+    "solution": [
+      "ps -p 3120 -o pid,ppid,comm"
+    ],
+    "source": "workplace",
+    "learnLinkBeforeTopics": "#/processes/2"
+  },
+  {
+    "id": "guided-processes-top-sample",
+    "section": "processes",
+    "title": "Sample live CPU use without an interactive screen",
+    "level": "Beginner",
+    "kind": "guided",
+    "track": "guided",
+    "brief": "Guided · Collect one reading from the virtual top display.",
+    "scenario": "Collect one reading from the virtual top display.",
+    "goals": [
+      "Show a single CPU sample for the busy process."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "top - 10:42:00 up 2 days, 1 user, load average: 1.21, 0.98, 0.71\nTasks: 1 total, 1 running, 0 sleeping, 0 stopped, 0 zombie\n%Cpu(s): 48.0 us, 0.0 sy, 0.0 ni, 52.0 id, 0.0 wa, 0.0 hi, 0.0 si, 0.0 st\nMiB Mem :  8192.0 total, 5780.0 free, 2412.0 used, 0.0 buff/cache\nMiB Swap:     0.0 total,    0.0 free,    0.0 used.\n\n    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND\n   3120 alex      20   0  724000 511705      0 R  92.0   6.1   0:00.00 python"
+      }
+    ],
+    "hints": [
+      [
+        "Choose batch mode, one iteration, and the PID filter.",
+        "top …",
+        "top -b -n 1 -p 3120"
+      ]
+    ],
+    "expectedOutput": "Show a single CPU sample for the busy process.",
+    "verify": [],
+    "commonMistake": {
+      "command": "cd /no-such-directory",
+      "code": 1,
+      "message": "cd: /no-such-directory: No such file or directory",
+      "unmetGoals": [
+        "Show a single CPU sample for the busy process."
+      ]
+    },
+    "whyItWorks": "Batch mode emits a snapshot suitable for reports.",
+    "learnLink": "#/processes/4",
+    "fixtures": {
+      "metrics": {
+        "cpu": 48,
+        "usedMiB": 2412,
+        "load": "1.21, 0.98, 0.71"
+      },
+      "processes": {
+        "1": {
+          "name": "/sbin/init",
+          "comm": "systemd",
+          "user": "root",
+          "ppid": 0,
+          "nice": 0,
+          "state": "Ss"
+        },
+        "2321": {
+          "name": "gzip -c report.log",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 3.4,
+          "memory": 0.2,
+          "tty": "pts/0"
+        },
+        "2817": {
+          "name": "bash",
+          "user": "alex",
+          "ppid": 1,
+          "nice": 0,
+          "state": "Ss",
+          "tty": "pts/0"
+        },
+        "2930": {
+          "name": "sleep 90",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "tty": "pts/0"
+        },
+        "3120": {
+          "name": "python train.py",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "state": "R",
+          "cpu": 92,
+          "memory": 6.1,
+          "rss": 511705,
+          "vsz": 724000,
+          "tty": "pts/0"
+        },
+        "3301": {
+          "name": "/bin/bash backup.sh",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 4.2,
+          "memory": 9.2,
+          "rss": 771752,
+          "vsz": 864000,
+          "tty": "pts/0",
+          "ignoreTerm": true
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "top"
+        ],
+        "contains": [
+          "3120",
+          "92.0"
+        ]
+      }
+    ],
+    "solution": [
+      "top -b -n 1 -p 3120"
+    ],
+    "source": "workplace",
+    "learnLinkBeforeTopics": "#/processes/3"
+  },
+  {
+    "id": "independent-processes-foreground-roundtrip",
+    "section": "processes",
+    "title": "Resume a suspended job in the background",
+    "level": "Intermediate",
+    "kind": "independent",
+    "track": "independent",
+    "brief": "Independent · Return a job to the foreground, suspend it, then resume it without blocking the terminal.",
+    "scenario": "Return a job to the foreground, suspend it, then resume it without blocking the terminal.",
+    "goals": [
+      "Observe the job stop and finish with its PID running in the background."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "[1] 3302"
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "sleep 300"
+      },
+      {
+        "goal": 0,
+        "exitCode": 148,
+        "output": "[1]+  Stopped    sleep 300"
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "[1]+ sleep 300 &"
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "[1]+  3302 Running    sleep 300 &"
+      }
+    ],
+    "hints": [
+      [
+        "Use the foreground, suspend and background controls in that order.",
+        "sleep …\nfg …\n^Z\nbg …\njobs …",
+        "sleep 300 &\nfg %1\n^Z\nbg %1\njobs -l"
+      ]
+    ],
+    "expectedOutput": "Observe the job stop and finish with its PID running in the background.",
+    "verify": [],
+    "commonMistake": {
+      "command": "fg %1",
+      "code": 1,
+      "message": "bash: fg: %1: no such job",
+      "unmetGoals": [
+        "Observe the job stop and finish with its PID running in the background."
+      ]
+    },
+    "whyItWorks": "Bash tracks a background job and its foreground process group separately.",
+    "learnLink": "#/processes/9",
+    "fixtures": {
+      "metrics": {
+        "cpu": 48,
+        "usedMiB": 2412,
+        "load": "1.21, 0.98, 0.71"
+      },
+      "processes": {
+        "1": {
+          "name": "/sbin/init",
+          "comm": "systemd",
+          "user": "root",
+          "ppid": 0,
+          "nice": 0,
+          "state": "Ss"
+        },
+        "2321": {
+          "name": "gzip -c report.log",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 3.4,
+          "memory": 0.2,
+          "tty": "pts/0"
+        },
+        "2817": {
+          "name": "bash",
+          "user": "alex",
+          "ppid": 1,
+          "nice": 0,
+          "state": "Ss",
+          "tty": "pts/0"
+        },
+        "2930": {
+          "name": "sleep 90",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "tty": "pts/0"
+        },
+        "3120": {
+          "name": "python train.py",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "state": "R",
+          "cpu": 92,
+          "memory": 6.1,
+          "rss": 511705,
+          "vsz": 724000,
+          "tty": "pts/0"
+        },
+        "3301": {
+          "name": "/bin/bash backup.sh",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 4.2,
+          "memory": 9.2,
+          "rss": 771752,
+          "vsz": 864000,
+          "tty": "pts/0",
+          "ignoreTerm": true
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "observed",
+            "tools": [
+              "^Z"
+            ],
+            "contains": [
+              "Stopped"
+            ],
+            "code": 148
+          },
+          {
+            "kind": "state",
+            "path": [
+              "foreground"
+            ],
+            "value": null
+          },
+          {
+            "kind": "observed",
+            "tools": [
+              "jobs"
+            ],
+            "contains": [
+              "Running",
+              "3302"
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sleep 300 &",
+      "fg %1",
+      "^Z",
+      "bg %1",
+      "jobs -l"
+    ],
+    "source": "workplace",
+    "learnLinkBeforeTopics": "#/processes/6"
+  },
+  {
+    "id": "work-processes-batch-weight",
+    "section": "processes",
+    "title": "Reduce a batch worker’s CPU priority",
+    "level": "Beginner",
+    "kind": "task",
+    "track": "independent",
+    "brief": "Change · Python PID 3120 competes with an interactive service.",
+    "scenario": "Python PID 3120 competes with an interactive service.",
+    "goals": [
+      "Set the worker’s niceness to 10 and keep it running."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "3120 (process ID) old priority 0, new priority 10"
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "PID   NI  COMMAND\n3120  10  python"
+      }
+    ],
+    "hints": [
+      [
+        "Change the existing process, then inspect NI.",
+        "renice …\nps …",
+        "renice -n 10 -p 3120\nps -p 3120 -o pid,ni,comm"
+      ]
+    ],
+    "expectedOutput": "Set the worker’s niceness to 10 and keep it running.",
+    "verify": [],
+    "commonMistake": {
+      "command": "renice -n -10 -p 3120",
+      "code": 1,
+      "message": "renice: failed to set priority for 3120 (process ID): Permission denied",
+      "unmetGoals": [
+        "Set the worker’s niceness to 10 and keep it running."
+      ]
+    },
+    "whyItWorks": "Higher nice values give ordinary jobs less CPU weight under contention.",
+    "learnLink": "#/processes/8",
+    "fixtures": {
+      "metrics": {
+        "cpu": 48,
+        "usedMiB": 2412,
+        "load": "1.21, 0.98, 0.71"
+      },
+      "processes": {
+        "1": {
+          "name": "/sbin/init",
+          "comm": "systemd",
+          "user": "root",
+          "ppid": 0,
+          "nice": 0,
+          "state": "Ss"
+        },
+        "2321": {
+          "name": "gzip -c report.log",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 3.4,
+          "memory": 0.2,
+          "tty": "pts/0"
+        },
+        "2817": {
+          "name": "bash",
+          "user": "alex",
+          "ppid": 1,
+          "nice": 0,
+          "state": "Ss",
+          "tty": "pts/0"
+        },
+        "2930": {
+          "name": "sleep 90",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "tty": "pts/0"
+        },
+        "3120": {
+          "name": "python train.py",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "state": "R",
+          "cpu": 92,
+          "memory": 6.1,
+          "rss": 511705,
+          "vsz": 724000,
+          "tty": "pts/0"
+        },
+        "3301": {
+          "name": "/bin/bash backup.sh",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 4.2,
+          "memory": 9.2,
+          "rss": 771752,
+          "vsz": 864000,
+          "tty": "pts/0",
+          "ignoreTerm": true
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "state",
+        "path": [
+          "processes",
+          "3120",
+          "nice"
+        ],
+        "value": 10
+      }
+    ],
+    "solution": [
+      "renice -n 10 -p 3120",
+      "ps -p 3120 -o pid,ni,comm"
+    ],
+    "source": "workplace",
+    "learnLinkBeforeTopics": "#/processes/5"
+  },
+  {
+    "id": "work-processes-detach-report",
+    "section": "processes",
+    "title": "Keep a background report running",
+    "level": "Beginner",
+    "kind": "task",
+    "track": "independent",
+    "brief": "Maintenance · Start a timed worker and detach it from the shell’s job table.",
+    "scenario": "Start a timed worker and detach it from the shell’s job table.",
+    "goals": [
+      "Launch a sleep job and disown it."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "[1] 3302"
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "A background job has a PID and can be removed from the job list.",
+        "sleep …\ndisown …\njobs",
+        "sleep 300 &\ndisown %1\njobs"
+      ]
+    ],
+    "expectedOutput": "Launch a sleep job and disown it.",
+    "verify": [],
+    "commonMistake": {
+      "command": "disown %1",
+      "code": 1,
+      "message": "bash: disown: %1: no such job",
+      "unmetGoals": [
+        "Launch a sleep job and disown it."
+      ]
+    },
+    "whyItWorks": "Disown changes the shell’s job table without stopping the running process.",
+    "learnLink": "#/processes/9",
+    "fixtures": {
+      "metrics": {
+        "cpu": 48,
+        "usedMiB": 2412,
+        "load": "1.21, 0.98, 0.71"
+      },
+      "processes": {
+        "1": {
+          "name": "/sbin/init",
+          "comm": "systemd",
+          "user": "root",
+          "ppid": 0,
+          "nice": 0,
+          "state": "Ss"
+        },
+        "2321": {
+          "name": "gzip -c report.log",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 3.4,
+          "memory": 0.2,
+          "tty": "pts/0"
+        },
+        "2817": {
+          "name": "bash",
+          "user": "alex",
+          "ppid": 1,
+          "nice": 0,
+          "state": "Ss",
+          "tty": "pts/0"
+        },
+        "2930": {
+          "name": "sleep 90",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "tty": "pts/0"
+        },
+        "3120": {
+          "name": "python train.py",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "state": "R",
+          "cpu": 92,
+          "memory": 6.1,
+          "rss": 511705,
+          "vsz": 724000,
+          "tty": "pts/0"
+        },
+        "3301": {
+          "name": "/bin/bash backup.sh",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 4.2,
+          "memory": 9.2,
+          "rss": 771752,
+          "vsz": 864000,
+          "tty": "pts/0",
+          "ignoreTerm": true
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "state",
+            "path": [
+              "jobs",
+              "0"
+            ],
+            "value": null
+          },
+          {
+            "kind": "state",
+            "path": [
+              "processes",
+              "3302",
+              "name"
+            ],
+            "value": "sleep 300"
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sleep 300 &",
+      "disown %1",
+      "jobs"
+    ],
+    "source": "workplace",
+    "learnLinkBeforeTopics": "#/processes/6"
+  },
+  {
+    "id": "work-processes-runaway-worker",
+    "section": "processes",
+    "title": "Stop a runaway worker gracefully",
+    "level": "Intermediate",
+    "kind": "task",
+    "track": "troubleshooting",
+    "brief": "Alert · A Python process is consuming most of a CPU. Identify it, lower its priority, and stop it gracefully.",
+    "scenario": "A Python process is consuming most of a CPU. Identify it, lower its priority, and stop it gracefully.",
+    "goals": [
+      "Identify the worker and lower its priority to nice 10.",
+      "Stop the worker and confirm it has left the process table."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "PID   COMMAND\n3120  python"
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "3120 (process ID) old priority 0, new priority 10"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Check the PID before changing its scheduling weight.",
+        "ps …\nrenice …",
+        "ps -p 3120 -o pid,comm\nrenice -n 10 -p 3120"
+      ],
+      [
+        "Ask the identified Python process to exit and check that it is gone.",
+        "kill …",
+        "kill -TERM 3120"
+      ]
+    ],
+    "expectedOutput": "Stop the worker and confirm it has left the process table.",
+    "verify": [],
+    "commonMistake": {
+      "command": "kill 9999",
+      "code": 1,
+      "message": "bash: kill: (9999) - No such process",
+      "unmetGoals": [
+        "Identify the worker and lower its priority to nice 10.",
+        "Stop the worker and confirm it has left the process table."
+      ]
+    },
+    "whyItWorks": "A higher nice value lowers scheduling weight. TERM gives the worker a chance to shut down before you confirm that it is gone.",
+    "learnLink": "#/processes/6",
+    "fixtures": {
+      "metrics": {
+        "cpu": 48,
+        "usedMiB": 2412,
+        "load": "1.21, 0.98, 0.71"
+      },
+      "processes": {
+        "1": {
+          "name": "/sbin/init",
+          "comm": "systemd",
+          "user": "root",
+          "ppid": 0,
+          "nice": 0,
+          "state": "Ss"
+        },
+        "2321": {
+          "name": "gzip -c report.log",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 3.4,
+          "memory": 0.2,
+          "tty": "pts/0"
+        },
+        "2817": {
+          "name": "bash",
+          "user": "alex",
+          "ppid": 1,
+          "nice": 0,
+          "state": "Ss",
+          "tty": "pts/0"
+        },
+        "2930": {
+          "name": "sleep 90",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "tty": "pts/0"
+        },
+        "3120": {
+          "name": "python train.py",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "state": "R",
+          "cpu": 92,
+          "memory": 6.1,
+          "rss": 511705,
+          "vsz": 724000,
+          "tty": "pts/0"
+        },
+        "3301": {
+          "name": "/bin/bash backup.sh",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 4.2,
+          "memory": 9.2,
+          "rss": 771752,
+          "vsz": 864000,
+          "tty": "pts/0",
+          "ignoreTerm": true
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "observed",
+            "tools": [
+              "ps",
+              "pgrep",
+              "top"
+            ],
+            "contains": [
+              "3120"
+            ]
+          },
+          {
+            "kind": "observed",
+            "tools": [
+              "renice"
+            ],
+            "contains": [
+              "3120 (process ID)",
+              "new priority 10"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "state",
+        "path": [
+          "processes",
+          "3120"
+        ],
+        "absent": true
+      }
+    ],
+    "solution": [
+      "ps -p 3120 -o pid,comm",
+      "renice -n 10 -p 3120",
+      "kill -TERM 3120"
+    ],
+    "source": "workplace",
+    "learnLinkBeforeTopics": "#/processes/4"
+  },
+  {
+    "id": "work-processes-unresponsive-worker",
+    "section": "processes",
+    "title": "Recover from a worker that ignores TERM",
+    "level": "Intermediate",
+    "kind": "task",
+    "track": "troubleshooting",
+    "brief": "Incident · The synthetic worker remains present after a graceful stop.",
+    "scenario": "The synthetic worker remains present after a graceful stop.",
+    "goals": [
+      "Confirm the target remains after TERM and then stop it."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "PID   COMMAND\n3890  hung-worker"
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Inspect the PID, ask it to stop, then verify before escalating.",
+        "kill …\nps …\nkill …",
+        "kill -TERM 3890\nps -p 3890 -o pid,comm\nkill -KILL 3890"
+      ]
+    ],
+    "expectedOutput": "Confirm the target remains after TERM and then stop it.",
+    "verify": [],
+    "commonMistake": {
+      "command": "kill -KILL 3891",
+      "code": 0,
+      "message": "",
+      "unmetGoals": [
+        "Confirm the target remains after TERM and then stop it."
+      ]
+    },
+    "whyItWorks": "Confirm identity and verify graceful stop failure before escalating to force in the virtual machine.",
+    "learnLink": "#/processes/6",
+    "fixtures": {
+      "metrics": {
+        "cpu": 48,
+        "usedMiB": 2412,
+        "load": "1.21, 0.98, 0.71"
+      },
+      "processes": {
+        "1": {
+          "name": "/sbin/init",
+          "comm": "systemd",
+          "user": "root",
+          "ppid": 0,
+          "nice": 0,
+          "state": "Ss"
+        },
+        "2321": {
+          "name": "gzip -c report.log",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 3.4,
+          "memory": 0.2,
+          "tty": "pts/0"
+        },
+        "2817": {
+          "name": "bash",
+          "user": "alex",
+          "ppid": 1,
+          "nice": 0,
+          "state": "Ss",
+          "tty": "pts/0"
+        },
+        "2930": {
+          "name": "sleep 90",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "tty": "pts/0"
+        },
+        "3120": {
+          "name": "python train.py",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "state": "R",
+          "cpu": 92,
+          "memory": 6.1,
+          "rss": 511705,
+          "vsz": 724000,
+          "tty": "pts/0"
+        },
+        "3301": {
+          "name": "/bin/bash backup.sh",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 4.2,
+          "memory": 9.2,
+          "rss": 771752,
+          "vsz": 864000,
+          "tty": "pts/0",
+          "ignoreTerm": true
+        },
+        "3890": {
+          "name": "hung-worker",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "ignoreTerm": true
+        },
+        "3891": {
+          "name": "report-worker",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "state": "Z"
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "observed",
+            "tools": [
+              "ps"
+            ],
+            "contains": [
+              "3890",
+              "hung-worker"
+            ]
+          },
+          {
+            "kind": "state",
+            "path": [
+              "processes",
+              "3890"
+            ],
+            "absent": true
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "kill -TERM 3890",
+      "ps -p 3890 -o pid,comm",
+      "kill -KILL 3890"
+    ],
+    "source": "workplace",
+    "learnLinkBeforeTopics": "#/processes/4"
+  },
+  {
+    "id": "checkpoint-processes",
+    "section": "processes",
+    "title": "Checkpoint · Handle process pressure",
+    "level": "Intermediate",
+    "kind": "checkpoint",
+    "track": "checkpoint",
+    "brief": "Checkpoint · Record the busy worker, reduce load and identify a zombie before handoff.",
+    "scenario": "Record the busy worker, reduce load and identify a zombie before handoff.",
+    "goals": [
+      "Identify PID 3120 in a CPU-ranked snapshot.",
+      "Run down the worker’s priority and record its new NI.",
+      "Stop the Python worker gracefully.",
+      "Identify the exited but unreaped job.",
+      "Run a timed job in the background."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "USER  PID   %CPU  %MEM  VSZ     RSS     TTY    STAT  START  TIME  COMMAND\nalex  3120  92.0  6.1   724000  511705  pts/0  R     10:00  0:00  python train.py\nalex  3301  4.2   9.2   864000  771752  pts/0  S     10:00  0:00  /bin/bash backup.sh\nalex  2321  3.4   0.2   0       0       pts/0  S     10:00  0:00  gzip -c report.log\nroot  1     0.0   0.0   0       0       ?      Ss    10:00  0:00  /sbin/init\nalex  2817  0.0   0.0   0       0       pts/0  Ss    10:00  0:00  bash\nalex  2930  0.0   0.0   0       0       pts/0  S     10:00  0:00  sleep 90\nalex  3890  0.0   0.0   0       0       ?      S     10:00  0:00  hung-worker\nalex  3891  0.0   0.0   0       0       ?      Z     10:00  0:00  report-worker"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "3120 (process ID) old priority 0, new priority 10"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 3,
+        "exitCode": 0,
+        "output": "PID   STAT  COMMAND\n3891  Z     report-worker"
+      },
+      {
+        "goal": 4,
+        "exitCode": 0,
+        "output": "[1] 3892"
+      }
+    ],
+    "hints": [
+      [
+        "Sort by CPU and identify the process name.",
+        "ps …",
+        "ps aux --sort=-%cpu"
+      ],
+      [
+        "Change the live process before documenting its new priority.",
+        "renice …\nps …",
+        "renice -n 10 -p 3120\nps -p 3120 -o pid,ni > worker-ni.txt"
+      ],
+      [
+        "Use TERM and confirm the target no longer exists.",
+        "kill …",
+        "kill -TERM 3120"
+      ],
+      [
+        "Check the state column rather than treating all listed tasks as running.",
+        "ps …",
+        "ps -p 3891 -o pid,stat,comm"
+      ],
+      [
+        "Ask the shell to run a new timed job without holding the prompt.",
+        "sleep …",
+        "sleep 300 &"
+      ]
+    ],
+    "expectedOutput": "Run a timed job in the background.",
+    "verify": [],
+    "commonMistake": {
+      "command": "kill 9999",
+      "code": 1,
+      "message": "bash: kill: (9999) - No such process",
+      "unmetGoals": [
+        "Identify PID 3120 in a CPU-ranked snapshot.",
+        "Run down the worker’s priority and record its new NI.",
+        "Stop the Python worker gracefully.",
+        "Identify the exited but unreaped job.",
+        "Run a timed job in the background."
+      ]
+    },
+    "whyItWorks": "Use PID evidence to choose a target. A zombie is already exited and cannot be cleared by sending it another signal.",
+    "learnLink": "#/processes/12",
+    "fixtures": {
+      "metrics": {
+        "cpu": 48,
+        "usedMiB": 2412,
+        "load": "1.21, 0.98, 0.71"
+      },
+      "processes": {
+        "1": {
+          "name": "/sbin/init",
+          "comm": "systemd",
+          "user": "root",
+          "ppid": 0,
+          "nice": 0,
+          "state": "Ss"
+        },
+        "2321": {
+          "name": "gzip -c report.log",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 3.4,
+          "memory": 0.2,
+          "tty": "pts/0"
+        },
+        "2817": {
+          "name": "bash",
+          "user": "alex",
+          "ppid": 1,
+          "nice": 0,
+          "state": "Ss",
+          "tty": "pts/0"
+        },
+        "2930": {
+          "name": "sleep 90",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "tty": "pts/0"
+        },
+        "3120": {
+          "name": "python train.py",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "state": "R",
+          "cpu": 92,
+          "memory": 6.1,
+          "rss": 511705,
+          "vsz": 724000,
+          "tty": "pts/0"
+        },
+        "3301": {
+          "name": "/bin/bash backup.sh",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 4.2,
+          "memory": 9.2,
+          "rss": 771752,
+          "vsz": 864000,
+          "tty": "pts/0",
+          "ignoreTerm": true
+        },
+        "3890": {
+          "name": "hung-worker",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "ignoreTerm": true
+        },
+        "3891": {
+          "name": "report-worker",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "state": "Z"
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "ps",
+          "top"
+        ],
+        "contains": [
+          "3120",
+          "python"
+        ]
+      },
+      {
+        "kind": "file",
+        "path": "/home/alex/worker-ni.txt",
+        "fields": {},
+        "contains": [
+          "3120",
+          "10"
+        ]
+      },
+      {
+        "kind": "state",
+        "path": [
+          "processes",
+          "3120"
+        ],
+        "absent": true
+      },
+      {
+        "kind": "observed",
+        "tools": [
+          "ps"
+        ],
+        "contains": [
+          "3891",
+          "Z"
+        ]
+      },
+      {
+        "kind": "state",
+        "path": [
+          "processes",
+          "3892",
+          "name"
+        ],
+        "value": "sleep 300"
+      }
+    ],
+    "solution": [
+      "ps aux --sort=-%cpu",
+      "renice -n 10 -p 3120",
+      "ps -p 3120 -o pid,ni > worker-ni.txt",
+      "kill -TERM 3120",
+      "ps -p 3891 -o pid,stat,comm",
+      "sleep 300 &"
+    ],
+    "source": "workplace",
+    "learnLinkBeforeTopics": "#/processes/7"
+  },
+  {
+    "id": "topic-processes-pid-tree-guided",
+    "section": "processes",
+    "title": "Show the running worker’s PID, PPID and state.",
+    "level": "Beginner",
+    "kind": "guided",
+    "track": "guided",
+    "brief": "Guided practice · Show the running worker’s PID, PPID and state.",
+    "scenario": "Show the running worker’s PID, PPID and state.",
+    "goals": [
+      "Show the running worker’s PID, PPID and state."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "PID   PPID  STAT\n3120  2817  R"
+      }
+    ],
+    "hints": [
+      [
+        "Select a PID and include the parent and state columns.",
+        "ps …",
+        "ps -p 3120 -o pid,ppid,stat"
+      ]
+    ],
+    "expectedOutput": "Show the running worker’s PID, PPID and state.",
+    "verify": [],
+    "commonMistake": {
+      "command": "ps -p 3120 -o pid",
+      "code": 0,
+      "message": "PID\n3120",
+      "unmetGoals": [
+        "Show the running worker’s PID, PPID and state."
+      ]
+    },
+    "whyItWorks": "A PID names a running or recently exited process. Its PPID identifies its parent. Process states include running R, sleeping S, uninterruptible wait D, stopped T and zombie Z. A zombie already exited and is waiting for its parent to collect its status. Its parent relation matters when investigating reaping. A new process may reuse a PID later.",
+    "learnLink": "#/processes/2",
+    "fixtures": {
+      "metrics": {
+        "cpu": 48,
+        "usedMiB": 2412,
+        "load": "1.21, 0.98, 0.71"
+      },
+      "processes": {
+        "1": {
+          "name": "/sbin/init",
+          "comm": "systemd",
+          "user": "root",
+          "ppid": 0,
+          "nice": 0,
+          "state": "Ss"
+        },
+        "2321": {
+          "name": "gzip -c report.log",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 3.4,
+          "memory": 0.2,
+          "tty": "pts/0"
+        },
+        "2817": {
+          "name": "bash",
+          "user": "alex",
+          "ppid": 1,
+          "nice": 0,
+          "state": "Ss",
+          "tty": "pts/0"
+        },
+        "2930": {
+          "name": "sleep 90",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "tty": "pts/0"
+        },
+        "3120": {
+          "name": "python train.py",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "state": "R",
+          "cpu": 92,
+          "memory": 6.1,
+          "rss": 511705,
+          "vsz": 724000,
+          "tty": "pts/0"
+        },
+        "3301": {
+          "name": "/bin/bash backup.sh",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 4.2,
+          "memory": 9.2,
+          "rss": 771752,
+          "vsz": 864000,
+          "tty": "pts/0",
+          "ignoreTerm": true
+        },
+        "3891": {
+          "name": "report-worker",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "state": "Z"
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "ps"
+        ],
+        "contains": [
+          "PPID",
+          "2817",
+          "3120"
+        ]
+      }
+    ],
+    "solution": [
+      "ps -p 3120 -o pid,ppid,stat"
+    ],
+    "source": "subtopic",
+    "learnTopic": "pid-tree"
+  },
+  {
+    "id": "topic-processes-pid-tree-independent",
+    "section": "processes",
+    "title": "Identify the known unreaped process in state Z.",
+    "level": "Intermediate",
+    "kind": "independent",
+    "track": "independent",
+    "brief": "Independent practice · Identify the known unreaped process in state Z.",
+    "scenario": "Identify the known unreaped process in state Z.",
+    "goals": [
+      "Identify the known unreaped process in state Z."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "PID   STAT  COMMAND\n3891  Z     report-worker"
+      }
+    ],
+    "hints": [
+      [
+        "Check the state of PID 3891.",
+        "ps …",
+        "ps -p 3891 -o pid,stat,comm"
+      ]
+    ],
+    "expectedOutput": "Identify the known unreaped process in state Z.",
+    "verify": [],
+    "commonMistake": {
+      "command": "ps -p 3120 -o pid,stat",
+      "code": 0,
+      "message": "PID   STAT\n3120  R",
+      "unmetGoals": [
+        "Identify the known unreaped process in state Z."
+      ]
+    },
+    "whyItWorks": "A PID names a running or recently exited process. Its PPID identifies its parent. Process states include running R, sleeping S, uninterruptible wait D, stopped T and zombie Z. A zombie already exited and is waiting for its parent to collect its status. Its parent relation matters when investigating reaping. A new process may reuse a PID later.",
+    "learnLink": "#/processes/2",
+    "fixtures": {
+      "metrics": {
+        "cpu": 48,
+        "usedMiB": 2412,
+        "load": "1.21, 0.98, 0.71"
+      },
+      "processes": {
+        "1": {
+          "name": "/sbin/init",
+          "comm": "systemd",
+          "user": "root",
+          "ppid": 0,
+          "nice": 0,
+          "state": "Ss"
+        },
+        "2321": {
+          "name": "gzip -c report.log",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 3.4,
+          "memory": 0.2,
+          "tty": "pts/0"
+        },
+        "2817": {
+          "name": "bash",
+          "user": "alex",
+          "ppid": 1,
+          "nice": 0,
+          "state": "Ss",
+          "tty": "pts/0"
+        },
+        "2930": {
+          "name": "sleep 90",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "tty": "pts/0"
+        },
+        "3120": {
+          "name": "python train.py",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "state": "R",
+          "cpu": 92,
+          "memory": 6.1,
+          "rss": 511705,
+          "vsz": 724000,
+          "tty": "pts/0"
+        },
+        "3301": {
+          "name": "/bin/bash backup.sh",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 4.2,
+          "memory": 9.2,
+          "rss": 771752,
+          "vsz": 864000,
+          "tty": "pts/0",
+          "ignoreTerm": true
+        },
+        "3891": {
+          "name": "report-worker",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "state": "Z"
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "ps"
+        ],
+        "contains": [
+          "3891",
+          "Z"
+        ]
+      }
+    ],
+    "solution": [
+      "ps -p 3891 -o pid,stat,comm"
+    ],
+    "source": "subtopic",
+    "learnTopic": "pid-tree"
+  },
+  {
+    "id": "topic-processes-pid-tree-troubleshooting",
+    "section": "processes",
+    "title": "Find the zombie’s parent without signalling the child.",
+    "level": "Intermediate",
+    "kind": "troubleshooting",
+    "track": "troubleshooting",
+    "brief": "Troubleshooting · Find the zombie’s parent without signalling the child.",
+    "scenario": "Find the zombie’s parent without signalling the child.",
+    "goals": [
+      "Find the zombie’s parent without signalling the child."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "PID   PPID  STAT\n3891  2817  Z"
+      }
+    ],
+    "hints": [
+      [
+        "Report the child with its true PPID using a process column.",
+        "ps …",
+        "ps -p 3891 -o pid,ppid,stat"
+      ]
+    ],
+    "expectedOutput": "Find the zombie’s parent without signalling the child.",
+    "verify": [],
+    "commonMistake": {
+      "command": "kill -TERM 3891",
+      "code": 0,
+      "message": "",
+      "unmetGoals": [
+        "Find the zombie’s parent without signalling the child."
+      ]
+    },
+    "whyItWorks": "A PID names a running or recently exited process. Its PPID identifies its parent. Process states include running R, sleeping S, uninterruptible wait D, stopped T and zombie Z. A zombie already exited and is waiting for its parent to collect its status. Its parent relation matters when investigating reaping. A new process may reuse a PID later.",
+    "learnLink": "#/processes/2",
+    "fixtures": {
+      "metrics": {
+        "cpu": 48,
+        "usedMiB": 2412,
+        "load": "1.21, 0.98, 0.71"
+      },
+      "processes": {
+        "1": {
+          "name": "/sbin/init",
+          "comm": "systemd",
+          "user": "root",
+          "ppid": 0,
+          "nice": 0,
+          "state": "Ss"
+        },
+        "2321": {
+          "name": "gzip -c report.log",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 3.4,
+          "memory": 0.2,
+          "tty": "pts/0"
+        },
+        "2817": {
+          "name": "bash",
+          "user": "alex",
+          "ppid": 1,
+          "nice": 0,
+          "state": "Ss",
+          "tty": "pts/0"
+        },
+        "2930": {
+          "name": "sleep 90",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "tty": "pts/0"
+        },
+        "3120": {
+          "name": "python train.py",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "state": "R",
+          "cpu": 92,
+          "memory": 6.1,
+          "rss": 511705,
+          "vsz": 724000,
+          "tty": "pts/0"
+        },
+        "3301": {
+          "name": "/bin/bash backup.sh",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 4.2,
+          "memory": 9.2,
+          "rss": 771752,
+          "vsz": 864000,
+          "tty": "pts/0",
+          "ignoreTerm": true
+        },
+        "3891": {
+          "name": "report-worker",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "state": "Z"
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "ps"
+        ],
+        "contains": [
+          "2817",
+          "3891",
+          "Z"
+        ]
+      }
+    ],
+    "solution": [
+      "ps -p 3891 -o pid,ppid,stat"
+    ],
+    "source": "subtopic",
+    "learnTopic": "pid-tree"
+  },
+  {
+    "id": "topic-processes-proc-htop-guided",
+    "section": "processes",
+    "title": "Read the Python process’s status file.",
+    "level": "Beginner",
+    "kind": "guided",
+    "track": "guided",
+    "brief": "Guided practice · Read the Python process’s status file.",
+    "scenario": "Read the Python process’s status file.",
+    "goals": [
+      "Read the Python process’s status file."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Name:\tpython\nState:\tR (running)\nPid:\t3120\nPPid:\t2817"
+      }
+    ],
+    "hints": [
+      [
+        "Look under the worker PID in /proc.",
+        "cat …",
+        "cat /proc/3120/status"
+      ]
+    ],
+    "expectedOutput": "Read the Python process’s status file.",
+    "verify": [],
+    "commonMistake": {
+      "command": "cat /proc/3120/comm",
+      "code": 0,
+      "message": "python",
+      "unmetGoals": [
+        "Read the Python process’s status file."
+      ]
+    },
+    "whyItWorks": "/proc/PID/status exposes fields such as Name, State and PPid. It is generated from kernel state and disappears when the process is gone. htop is an interactive process viewer that can sort by resource use or display a tree. Installation is separate on many systems. The simulator displays a snapshot.",
+    "learnLink": "#/processes/5",
+    "fixtures": {
+      "metrics": {
+        "cpu": 48,
+        "usedMiB": 2412,
+        "load": "1.21, 0.98, 0.71"
+      },
+      "processes": {
+        "1": {
+          "name": "/sbin/init",
+          "comm": "systemd",
+          "user": "root",
+          "ppid": 0,
+          "nice": 0,
+          "state": "Ss"
+        },
+        "2321": {
+          "name": "gzip -c report.log",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 3.4,
+          "memory": 0.2,
+          "tty": "pts/0"
+        },
+        "2817": {
+          "name": "bash",
+          "user": "alex",
+          "ppid": 1,
+          "nice": 0,
+          "state": "Ss",
+          "tty": "pts/0"
+        },
+        "2930": {
+          "name": "sleep 90",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "tty": "pts/0"
+        },
+        "3120": {
+          "name": "python train.py",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "state": "R",
+          "cpu": 92,
+          "memory": 6.1,
+          "rss": 511705,
+          "vsz": 724000,
+          "tty": "pts/0"
+        },
+        "3301": {
+          "name": "/bin/bash backup.sh",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 4.2,
+          "memory": 9.2,
+          "rss": 771752,
+          "vsz": 864000,
+          "tty": "pts/0",
+          "ignoreTerm": true
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "cat"
+        ],
+        "contains": [
+          "PPid:",
+          "2817"
+        ]
+      }
+    ],
+    "solution": [
+      "cat /proc/3120/status"
+    ],
+    "source": "subtopic",
+    "learnTopic": "proc-htop"
+  },
+  {
+    "id": "topic-processes-proc-htop-independent",
+    "section": "processes",
+    "title": "Inspect a snapshot of running processes with htop.",
+    "level": "Intermediate",
+    "kind": "independent",
+    "track": "independent",
+    "brief": "Independent practice · Inspect a snapshot of running processes with htop.",
+    "scenario": "Inspect a snapshot of running processes with htop.",
+    "goals": [
+      "Inspect a snapshot of running processes with htop."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "top - 10:42:00 up 2 days, 1 user, load average: 1.21, 0.98, 0.71\nTasks: 6 total, 1 running, 5 sleeping, 0 stopped, 0 zombie\n%Cpu(s): 48.0 us, 0.0 sy, 0.0 ni, 52.0 id, 0.0 wa, 0.0 hi, 0.0 si, 0.0 st\nMiB Mem :  8192.0 total, 5780.0 free, 2412.0 used, 0.0 buff/cache\nMiB Swap:     0.0 total,    0.0 free,    0.0 used.\n\n    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND\n   3120 alex      20   0  724000 511705      0 R  92.0   6.1   0:00.00 python\n   3301 alex      20   0  864000 771752      0 S   4.2   9.2   0:00.00 bash\n   2321 alex      20   0       0      0      0 S   3.4   0.2   0:00.00 gzip\n      1 root      20   0       0      0      0 Ss   0.0   0.0   0:00.00 systemd\n   2817 alex      20   0       0      0      0 Ss   0.0   0.0   0:00.00 bash\n   2930 alex      20   0       0      0      0 S   0.0   0.0   0:00.00 sleep"
+      }
+    ],
+    "hints": [
+      [
+        "Use the interactive viewer; the lab captures one refresh.",
+        "htop",
+        "htop"
+      ]
+    ],
+    "expectedOutput": "Inspect a snapshot of running processes with htop.",
+    "verify": [],
+    "commonMistake": {
+      "command": "ps -p 3120",
+      "code": 0,
+      "message": "PID   TTY    TIME      CMD\n3120  pts/0  00:00:00  python train.py",
+      "unmetGoals": [
+        "Inspect a snapshot of running processes with htop."
+      ]
+    },
+    "whyItWorks": "/proc/PID/status exposes fields such as Name, State and PPid. It is generated from kernel state and disappears when the process is gone. htop is an interactive process viewer that can sort by resource use or display a tree. Installation is separate on many systems. The simulator displays a snapshot.",
+    "learnLink": "#/processes/5",
+    "fixtures": {
+      "metrics": {
+        "cpu": 48,
+        "usedMiB": 2412,
+        "load": "1.21, 0.98, 0.71"
+      },
+      "processes": {
+        "1": {
+          "name": "/sbin/init",
+          "comm": "systemd",
+          "user": "root",
+          "ppid": 0,
+          "nice": 0,
+          "state": "Ss"
+        },
+        "2321": {
+          "name": "gzip -c report.log",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 3.4,
+          "memory": 0.2,
+          "tty": "pts/0"
+        },
+        "2817": {
+          "name": "bash",
+          "user": "alex",
+          "ppid": 1,
+          "nice": 0,
+          "state": "Ss",
+          "tty": "pts/0"
+        },
+        "2930": {
+          "name": "sleep 90",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "tty": "pts/0"
+        },
+        "3120": {
+          "name": "python train.py",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "state": "R",
+          "cpu": 92,
+          "memory": 6.1,
+          "rss": 511705,
+          "vsz": 724000,
+          "tty": "pts/0"
+        },
+        "3301": {
+          "name": "/bin/bash backup.sh",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 4.2,
+          "memory": 9.2,
+          "rss": 771752,
+          "vsz": 864000,
+          "tty": "pts/0",
+          "ignoreTerm": true
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "htop"
+        ],
+        "contains": [
+          "3120"
+        ]
+      }
+    ],
+    "solution": [
+      "htop"
+    ],
+    "source": "subtopic",
+    "learnTopic": "proc-htop"
+  },
+  {
+    "id": "topic-processes-proc-htop-troubleshooting",
+    "section": "processes",
+    "title": "Recover the live command name after trying a stale PID.",
+    "level": "Intermediate",
+    "kind": "troubleshooting",
+    "track": "troubleshooting",
+    "brief": "Troubleshooting · Recover the live command name after trying a stale PID.",
+    "scenario": "Recover the live command name after trying a stale PID.",
+    "goals": [
+      "Recover the live command name after trying a stale PID."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "python"
+      }
+    ],
+    "hints": [
+      [
+        "Read the comm field under the known running PID.",
+        "cat …",
+        "cat /proc/3120/comm"
+      ]
+    ],
+    "expectedOutput": "Recover the live command name after trying a stale PID.",
+    "verify": [],
+    "commonMistake": {
+      "command": "cat /proc/9999/comm",
+      "code": 1,
+      "message": "cat: /proc/9999/comm: No such file or directory",
+      "unmetGoals": [
+        "Recover the live command name after trying a stale PID."
+      ]
+    },
+    "whyItWorks": "/proc/PID/status exposes fields such as Name, State and PPid. It is generated from kernel state and disappears when the process is gone. htop is an interactive process viewer that can sort by resource use or display a tree. Installation is separate on many systems. The simulator displays a snapshot.",
+    "learnLink": "#/processes/5",
+    "fixtures": {
+      "metrics": {
+        "cpu": 48,
+        "usedMiB": 2412,
+        "load": "1.21, 0.98, 0.71"
+      },
+      "processes": {
+        "1": {
+          "name": "/sbin/init",
+          "comm": "systemd",
+          "user": "root",
+          "ppid": 0,
+          "nice": 0,
+          "state": "Ss"
+        },
+        "2321": {
+          "name": "gzip -c report.log",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 3.4,
+          "memory": 0.2,
+          "tty": "pts/0"
+        },
+        "2817": {
+          "name": "bash",
+          "user": "alex",
+          "ppid": 1,
+          "nice": 0,
+          "state": "Ss",
+          "tty": "pts/0"
+        },
+        "2930": {
+          "name": "sleep 90",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "tty": "pts/0"
+        },
+        "3120": {
+          "name": "python train.py",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "state": "R",
+          "cpu": 92,
+          "memory": 6.1,
+          "rss": 511705,
+          "vsz": 724000,
+          "tty": "pts/0"
+        },
+        "3301": {
+          "name": "/bin/bash backup.sh",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 4.2,
+          "memory": 9.2,
+          "rss": 771752,
+          "vsz": 864000,
+          "tty": "pts/0",
+          "ignoreTerm": true
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "cat"
+        ],
+        "contains": [
+          "python"
+        ]
+      }
+    ],
+    "solution": [
+      "cat /proc/3120/comm"
+    ],
+    "source": "subtopic",
+    "learnTopic": "proc-htop"
+  },
+  {
+    "id": "topic-processes-pids-signals-guided",
+    "section": "processes",
+    "title": "List the PID and command line for Python using an exact name match.",
+    "level": "Beginner",
+    "kind": "guided",
+    "track": "guided",
+    "brief": "Guided practice · List the PID and command line for Python using an exact name match.",
+    "scenario": "List the PID and command line for Python using an exact name match.",
+    "goals": [
+      "List the PID and command line for Python using an exact name match."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "3120 python train.py"
+      }
+    ],
+    "hints": [
+      [
+        "Combine exact matching with full command display.",
+        "pgrep …",
+        "pgrep -ax python"
+      ]
+    ],
+    "expectedOutput": "List the PID and command line for Python using an exact name match.",
+    "verify": [],
+    "commonMistake": {
+      "command": "pgrep -x train.py",
+      "code": 1,
+      "message": "",
+      "unmetGoals": [
+        "List the PID and command line for Python using an exact name match."
+      ]
+    },
+    "whyItWorks": "pgrep lists matching PIDs. The -x flag matches a process name exactly. -a displays arguments, while -f changes matching to the full command line. pkill signals the matching processes. Preview the same selection with pgrep first to avoid signalling an adjacent workload.",
+    "learnLink": "#/processes/7",
+    "fixtures": {
+      "metrics": {
+        "cpu": 48,
+        "usedMiB": 2412,
+        "load": "1.21, 0.98, 0.71"
+      },
+      "processes": {
+        "1": {
+          "name": "/sbin/init",
+          "comm": "systemd",
+          "user": "root",
+          "ppid": 0,
+          "nice": 0,
+          "state": "Ss"
+        },
+        "2321": {
+          "name": "gzip -c report.log",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 3.4,
+          "memory": 0.2,
+          "tty": "pts/0"
+        },
+        "2817": {
+          "name": "bash",
+          "user": "alex",
+          "ppid": 1,
+          "nice": 0,
+          "state": "Ss",
+          "tty": "pts/0"
+        },
+        "2930": {
+          "name": "sleep 90",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "tty": "pts/0"
+        },
+        "3120": {
+          "name": "python train.py",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "state": "R",
+          "cpu": 92,
+          "memory": 6.1,
+          "rss": 511705,
+          "vsz": 724000,
+          "tty": "pts/0"
+        },
+        "3301": {
+          "name": "/bin/bash backup.sh",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 4.2,
+          "memory": 9.2,
+          "rss": 771752,
+          "vsz": 864000,
+          "tty": "pts/0",
+          "ignoreTerm": true
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "pgrep"
+        ],
+        "contains": [
+          "3120 python train.py"
+        ]
+      }
+    ],
+    "solution": [
+      "pgrep -ax python"
+    ],
+    "source": "subtopic",
+    "learnTopic": "pids-signals"
+  },
+  {
+    "id": "topic-processes-pids-signals-independent",
+    "section": "processes",
+    "title": "Terminate only the lab sleep process by exact name.",
+    "level": "Intermediate",
+    "kind": "independent",
+    "track": "independent",
+    "brief": "Independent practice · Terminate only the lab sleep process by exact name.",
+    "scenario": "Terminate only the lab sleep process by exact name.",
+    "goals": [
+      "Terminate only the lab sleep process by exact name."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Confirm the name and send TERM to just the matching process.",
+        "pkill …",
+        "pkill -TERM -x sleep"
+      ]
+    ],
+    "expectedOutput": "Terminate only the lab sleep process by exact name.",
+    "verify": [],
+    "commonMistake": {
+      "command": "pkill -TERM -x missing",
+      "code": 1,
+      "message": "",
+      "unmetGoals": [
+        "Terminate only the lab sleep process by exact name."
+      ]
+    },
+    "whyItWorks": "pgrep lists matching PIDs. The -x flag matches a process name exactly. -a displays arguments, while -f changes matching to the full command line. pkill signals the matching processes. Preview the same selection with pgrep first to avoid signalling an adjacent workload.",
+    "learnLink": "#/processes/7",
+    "fixtures": {
+      "metrics": {
+        "cpu": 48,
+        "usedMiB": 2412,
+        "load": "1.21, 0.98, 0.71"
+      },
+      "processes": {
+        "1": {
+          "name": "/sbin/init",
+          "comm": "systemd",
+          "user": "root",
+          "ppid": 0,
+          "nice": 0,
+          "state": "Ss"
+        },
+        "2321": {
+          "name": "gzip -c report.log",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 3.4,
+          "memory": 0.2,
+          "tty": "pts/0"
+        },
+        "2817": {
+          "name": "bash",
+          "user": "alex",
+          "ppid": 1,
+          "nice": 0,
+          "state": "Ss",
+          "tty": "pts/0"
+        },
+        "2930": {
+          "name": "sleep 90",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "tty": "pts/0"
+        },
+        "3120": {
+          "name": "python train.py",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "state": "R",
+          "cpu": 92,
+          "memory": 6.1,
+          "rss": 511705,
+          "vsz": 724000,
+          "tty": "pts/0"
+        },
+        "3301": {
+          "name": "/bin/bash backup.sh",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 4.2,
+          "memory": 9.2,
+          "rss": 771752,
+          "vsz": 864000,
+          "tty": "pts/0",
+          "ignoreTerm": true
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "state",
+            "path": [
+              "processes",
+              "2930"
+            ],
+            "absent": true
+          },
+          {
+            "kind": "state",
+            "path": [
+              "processes",
+              "3120",
+              "name"
+            ],
+            "value": "python train.py"
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "pkill -TERM -x sleep"
+    ],
+    "source": "subtopic",
+    "learnTopic": "pids-signals"
+  },
+  {
+    "id": "topic-processes-pids-signals-troubleshooting",
+    "section": "processes",
+    "title": "Find the intended backup by an argument in its full command line.",
+    "level": "Intermediate",
+    "kind": "troubleshooting",
+    "track": "troubleshooting",
+    "brief": "Troubleshooting · Find the intended backup by an argument in its full command line.",
+    "scenario": "Find the intended backup by an argument in its full command line.",
+    "goals": [
+      "Find the intended backup by an argument in its full command line."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "3301 /bin/bash backup.sh"
+      }
+    ],
+    "hints": [
+      [
+        "Select full-command matching for the script name.",
+        "pgrep …",
+        "pgrep -af backup.sh"
+      ]
+    ],
+    "expectedOutput": "Find the intended backup by an argument in its full command line.",
+    "verify": [],
+    "commonMistake": {
+      "command": "pgrep -x backup.sh",
+      "code": 1,
+      "message": "",
+      "unmetGoals": [
+        "Find the intended backup by an argument in its full command line."
+      ]
+    },
+    "whyItWorks": "pgrep lists matching PIDs. The -x flag matches a process name exactly. -a displays arguments, while -f changes matching to the full command line. pkill signals the matching processes. Preview the same selection with pgrep first to avoid signalling an adjacent workload.",
+    "learnLink": "#/processes/7",
+    "fixtures": {
+      "metrics": {
+        "cpu": 48,
+        "usedMiB": 2412,
+        "load": "1.21, 0.98, 0.71"
+      },
+      "processes": {
+        "1": {
+          "name": "/sbin/init",
+          "comm": "systemd",
+          "user": "root",
+          "ppid": 0,
+          "nice": 0,
+          "state": "Ss"
+        },
+        "2321": {
+          "name": "gzip -c report.log",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 3.4,
+          "memory": 0.2,
+          "tty": "pts/0"
+        },
+        "2817": {
+          "name": "bash",
+          "user": "alex",
+          "ppid": 1,
+          "nice": 0,
+          "state": "Ss",
+          "tty": "pts/0"
+        },
+        "2930": {
+          "name": "sleep 90",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "tty": "pts/0"
+        },
+        "3120": {
+          "name": "python train.py",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "state": "R",
+          "cpu": 92,
+          "memory": 6.1,
+          "rss": 511705,
+          "vsz": 724000,
+          "tty": "pts/0"
+        },
+        "3301": {
+          "name": "/bin/bash backup.sh",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 4.2,
+          "memory": 9.2,
+          "rss": 771752,
+          "vsz": 864000,
+          "tty": "pts/0",
+          "ignoreTerm": true
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "pgrep"
+        ],
+        "contains": [
+          "3301",
+          "backup.sh"
+        ]
+      }
+    ],
+    "solution": [
+      "pgrep -af backup.sh"
+    ],
+    "source": "subtopic",
+    "learnTopic": "pids-signals"
+  },
+  {
+    "id": "topic-processes-detach-guided",
+    "section": "processes",
+    "title": "Start a background worker with SIGHUP ignored.",
+    "level": "Beginner",
+    "kind": "guided",
+    "track": "guided",
+    "brief": "Guided practice · Start a background worker with SIGHUP ignored.",
+    "scenario": "Start a background worker with SIGHUP ignored.",
+    "goals": [
+      "Start a background worker with SIGHUP ignored."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "[1] 3302\nnohup: ignoring input and appending output to 'nohup.out'"
+      }
+    ],
+    "hints": [
+      [
+        "Use nohup and run the worker in the background.",
+        "nohup …",
+        "nohup sleep 300 &"
+      ]
+    ],
+    "expectedOutput": "Start a background worker with SIGHUP ignored.",
+    "verify": [],
+    "commonMistake": {
+      "command": "sleep 300 &",
+      "code": 0,
+      "message": "[1] 3302",
+      "unmetGoals": [
+        "Start a background worker with SIGHUP ignored."
+      ]
+    },
+    "whyItWorks": "nohup arranges for a process to ignore SIGHUP. When output is still a terminal it normally goes to nohup.out. Use & to start the command in the background. disown removes a job from Bash’s job table without stopping it. For managed long-running production work prefer a supervisor that can report status and restart failures.",
+    "learnLink": "#/processes/10",
+    "fixtures": {
+      "metrics": {
+        "cpu": 48,
+        "usedMiB": 2412,
+        "load": "1.21, 0.98, 0.71"
+      },
+      "processes": {
+        "1": {
+          "name": "/sbin/init",
+          "comm": "systemd",
+          "user": "root",
+          "ppid": 0,
+          "nice": 0,
+          "state": "Ss"
+        },
+        "2321": {
+          "name": "gzip -c report.log",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 3.4,
+          "memory": 0.2,
+          "tty": "pts/0"
+        },
+        "2817": {
+          "name": "bash",
+          "user": "alex",
+          "ppid": 1,
+          "nice": 0,
+          "state": "Ss",
+          "tty": "pts/0"
+        },
+        "2930": {
+          "name": "sleep 90",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "tty": "pts/0"
+        },
+        "3120": {
+          "name": "python train.py",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "state": "R",
+          "cpu": 92,
+          "memory": 6.1,
+          "rss": 511705,
+          "vsz": 724000,
+          "tty": "pts/0"
+        },
+        "3301": {
+          "name": "/bin/bash backup.sh",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 4.2,
+          "memory": 9.2,
+          "rss": 771752,
+          "vsz": 864000,
+          "tty": "pts/0",
+          "ignoreTerm": true
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "state",
+        "path": [
+          "processes",
+          "3302",
+          "ignoreHup"
+        ],
+        "value": true
+      }
+    ],
+    "solution": [
+      "nohup sleep 300 &"
+    ],
+    "source": "subtopic",
+    "learnTopic": "detach"
+  },
+  {
+    "id": "topic-processes-detach-independent",
+    "section": "processes",
+    "title": "Disown the background job without stopping its process.",
+    "level": "Intermediate",
+    "kind": "independent",
+    "track": "independent",
+    "brief": "Independent practice · Disown the background job without stopping its process.",
+    "scenario": "Disown the background job without stopping its process.",
+    "goals": [
+      "Disown the background job without stopping its process."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "[1] 3302"
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Remove the job entry after starting the worker.",
+        "sleep …\ndisown …",
+        "sleep 180 &\ndisown %1"
+      ]
+    ],
+    "expectedOutput": "Disown the background job without stopping its process.",
+    "verify": [],
+    "commonMistake": {
+      "command": "sleep 180 &",
+      "code": 0,
+      "message": "[1] 3302",
+      "unmetGoals": [
+        "Disown the background job without stopping its process."
+      ]
+    },
+    "whyItWorks": "nohup arranges for a process to ignore SIGHUP. When output is still a terminal it normally goes to nohup.out. Use & to start the command in the background. disown removes a job from Bash’s job table without stopping it. For managed long-running production work prefer a supervisor that can report status and restart failures.",
+    "learnLink": "#/processes/10",
+    "fixtures": {
+      "metrics": {
+        "cpu": 48,
+        "usedMiB": 2412,
+        "load": "1.21, 0.98, 0.71"
+      },
+      "processes": {
+        "1": {
+          "name": "/sbin/init",
+          "comm": "systemd",
+          "user": "root",
+          "ppid": 0,
+          "nice": 0,
+          "state": "Ss"
+        },
+        "2321": {
+          "name": "gzip -c report.log",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 3.4,
+          "memory": 0.2,
+          "tty": "pts/0"
+        },
+        "2817": {
+          "name": "bash",
+          "user": "alex",
+          "ppid": 1,
+          "nice": 0,
+          "state": "Ss",
+          "tty": "pts/0"
+        },
+        "2930": {
+          "name": "sleep 90",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "tty": "pts/0"
+        },
+        "3120": {
+          "name": "python train.py",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "state": "R",
+          "cpu": 92,
+          "memory": 6.1,
+          "rss": 511705,
+          "vsz": 724000,
+          "tty": "pts/0"
+        },
+        "3301": {
+          "name": "/bin/bash backup.sh",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 4.2,
+          "memory": 9.2,
+          "rss": 771752,
+          "vsz": 864000,
+          "tty": "pts/0",
+          "ignoreTerm": true
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "state",
+            "path": [
+              "jobs",
+              "0"
+            ],
+            "value": null
+          },
+          {
+            "kind": "state",
+            "path": [
+              "processes",
+              "3302",
+              "name"
+            ],
+            "value": "sleep 180"
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sleep 180 &",
+      "disown %1"
+    ],
+    "source": "subtopic",
+    "learnTopic": "detach"
+  },
+  {
+    "id": "topic-processes-detach-troubleshooting",
+    "section": "processes",
+    "title": "Start the staged worker detached and verify nohup.out exists.",
+    "level": "Intermediate",
+    "kind": "troubleshooting",
+    "track": "troubleshooting",
+    "brief": "Troubleshooting · Start the staged worker detached and verify nohup.out exists.",
+    "scenario": "Start the staged worker detached and verify nohup.out exists.",
+    "goals": [
+      "Start the staged worker detached and verify nohup.out exists."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "[1] 3302\nnohup: ignoring input and appending output to 'nohup.out'"
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "nohup.out"
+      }
+    ],
+    "hints": [
+      [
+        "Protect the worker from SIGHUP and inspect its redirected output file.",
+        "nohup …\nls …",
+        "nohup sleep 90 &\nls nohup.out"
+      ]
+    ],
+    "expectedOutput": "Start the staged worker detached and verify nohup.out exists.",
+    "verify": [],
+    "commonMistake": {
+      "command": "ls nohup.out",
+      "code": 2,
+      "message": "ls: cannot access 'nohup.out': No such file or directory",
+      "unmetGoals": [
+        "Start the staged worker detached and verify nohup.out exists."
+      ]
+    },
+    "whyItWorks": "nohup arranges for a process to ignore SIGHUP. When output is still a terminal it normally goes to nohup.out. Use & to start the command in the background. disown removes a job from Bash’s job table without stopping it. For managed long-running production work prefer a supervisor that can report status and restart failures.",
+    "learnLink": "#/processes/10",
+    "fixtures": {
+      "metrics": {
+        "cpu": 48,
+        "usedMiB": 2412,
+        "load": "1.21, 0.98, 0.71"
+      },
+      "processes": {
+        "1": {
+          "name": "/sbin/init",
+          "comm": "systemd",
+          "user": "root",
+          "ppid": 0,
+          "nice": 0,
+          "state": "Ss"
+        },
+        "2321": {
+          "name": "gzip -c report.log",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 3.4,
+          "memory": 0.2,
+          "tty": "pts/0"
+        },
+        "2817": {
+          "name": "bash",
+          "user": "alex",
+          "ppid": 1,
+          "nice": 0,
+          "state": "Ss",
+          "tty": "pts/0"
+        },
+        "2930": {
+          "name": "sleep 90",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "tty": "pts/0"
+        },
+        "3120": {
+          "name": "python train.py",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "state": "R",
+          "cpu": 92,
+          "memory": 6.1,
+          "rss": 511705,
+          "vsz": 724000,
+          "tty": "pts/0"
+        },
+        "3301": {
+          "name": "/bin/bash backup.sh",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 4.2,
+          "memory": 9.2,
+          "rss": 771752,
+          "vsz": 864000,
+          "tty": "pts/0",
+          "ignoreTerm": true
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "file",
+            "path": "/home/alex/nohup.out",
+            "fields": {
+              "type": "file"
+            },
+            "contains": []
+          },
+          {
+            "kind": "state",
+            "path": [
+              "processes",
+              "3302",
+              "ignoreHup"
+            ],
+            "value": true
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "nohup sleep 90 &",
+      "ls nohup.out"
+    ],
+    "source": "subtopic",
+    "learnTopic": "detach"
+  },
+  {
+    "id": "topic-processes-runaway-guided",
+    "section": "processes",
+    "title": "Identify the CPU-heavy Python job with a ranked process snapshot.",
+    "level": "Beginner",
+    "kind": "guided",
+    "track": "guided",
+    "brief": "Guided practice · Identify the CPU-heavy Python job with a ranked process snapshot.",
+    "scenario": "Identify the CPU-heavy Python job with a ranked process snapshot.",
+    "goals": [
+      "Identify the CPU-heavy Python job with a ranked process snapshot."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "USER  PID   %CPU  %MEM  VSZ     RSS     TTY    STAT  START  TIME  COMMAND\nalex  3120  92.0  6.1   724000  511705  pts/0  R     10:00  0:00  python train.py\nalex  3301  4.2   9.2   864000  771752  pts/0  S     10:00  0:00  /bin/bash backup.sh\nalex  2321  3.4   0.2   0       0       pts/0  S     10:00  0:00  gzip -c report.log\nroot  1     0.0   0.0   0       0       ?      Ss    10:00  0:00  /sbin/init\nalex  2817  0.0   0.0   0       0       pts/0  Ss    10:00  0:00  bash\nalex  2930  0.0   0.0   0       0       pts/0  S     10:00  0:00  sleep 90"
+      }
+    ],
+    "hints": [
+      [
+        "Sort by CPU and confirm the command behind PID 3120.",
+        "ps …",
+        "ps aux --sort=-%cpu"
+      ]
+    ],
+    "expectedOutput": "Identify the CPU-heavy Python job with a ranked process snapshot.",
+    "verify": [],
+    "commonMistake": {
+      "command": "ps -p 2930",
+      "code": 0,
+      "message": "PID   TTY    TIME      CMD\n2930  pts/0  00:00:00  sleep 90",
+      "unmetGoals": [
+        "Identify the CPU-heavy Python job with a ranked process snapshot."
+      ]
+    },
+    "whyItWorks": "Start with a CPU-ranked snapshot and verify the target’s PID and command. A CPU percentage is an observation over a sampling interval, so compare the same workload before and after. A positive nice value lowers scheduling weight under contention. Prefer a graceful stop and verify that the exact process went away before escalating.",
+    "learnLink": "#/processes/11",
+    "fixtures": {
+      "metrics": {
+        "cpu": 48,
+        "usedMiB": 2412,
+        "load": "1.21, 0.98, 0.71"
+      },
+      "processes": {
+        "1": {
+          "name": "/sbin/init",
+          "comm": "systemd",
+          "user": "root",
+          "ppid": 0,
+          "nice": 0,
+          "state": "Ss"
+        },
+        "2321": {
+          "name": "gzip -c report.log",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 3.4,
+          "memory": 0.2,
+          "tty": "pts/0"
+        },
+        "2817": {
+          "name": "bash",
+          "user": "alex",
+          "ppid": 1,
+          "nice": 0,
+          "state": "Ss",
+          "tty": "pts/0"
+        },
+        "2930": {
+          "name": "sleep 90",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "tty": "pts/0"
+        },
+        "3120": {
+          "name": "python train.py",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "state": "R",
+          "cpu": 92,
+          "memory": 6.1,
+          "rss": 511705,
+          "vsz": 724000,
+          "tty": "pts/0"
+        },
+        "3301": {
+          "name": "/bin/bash backup.sh",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 4.2,
+          "memory": 9.2,
+          "rss": 771752,
+          "vsz": 864000,
+          "tty": "pts/0",
+          "ignoreTerm": true
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "ps"
+        ],
+        "contains": [
+          "3120",
+          "92.0"
+        ]
+      }
+    ],
+    "solution": [
+      "ps aux --sort=-%cpu"
+    ],
+    "source": "subtopic",
+    "learnTopic": "runaway"
+  },
+  {
+    "id": "topic-processes-runaway-independent",
+    "section": "processes",
+    "title": "Lower the Python worker’s CPU priority without stopping it.",
+    "level": "Intermediate",
+    "kind": "independent",
+    "track": "independent",
+    "brief": "Independent practice · Lower the Python worker’s CPU priority without stopping it.",
+    "scenario": "Lower the Python worker’s CPU priority without stopping it.",
+    "goals": [
+      "Lower the Python worker’s CPU priority without stopping it."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "3120 (process ID) old priority 0, new priority 10"
+      }
+    ],
+    "hints": [
+      [
+        "Change PID 3120 to nice 10.",
+        "renice …",
+        "renice -n 10 -p 3120"
+      ]
+    ],
+    "expectedOutput": "Lower the Python worker’s CPU priority without stopping it.",
+    "verify": [],
+    "commonMistake": {
+      "command": "renice -n 10 -p 2930",
+      "code": 0,
+      "message": "2930 (process ID) old priority 0, new priority 10",
+      "unmetGoals": [
+        "Lower the Python worker’s CPU priority without stopping it."
+      ]
+    },
+    "whyItWorks": "Start with a CPU-ranked snapshot and verify the target’s PID and command. A CPU percentage is an observation over a sampling interval, so compare the same workload before and after. A positive nice value lowers scheduling weight under contention. Prefer a graceful stop and verify that the exact process went away before escalating.",
+    "learnLink": "#/processes/11",
+    "fixtures": {
+      "metrics": {
+        "cpu": 48,
+        "usedMiB": 2412,
+        "load": "1.21, 0.98, 0.71"
+      },
+      "processes": {
+        "1": {
+          "name": "/sbin/init",
+          "comm": "systemd",
+          "user": "root",
+          "ppid": 0,
+          "nice": 0,
+          "state": "Ss"
+        },
+        "2321": {
+          "name": "gzip -c report.log",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 3.4,
+          "memory": 0.2,
+          "tty": "pts/0"
+        },
+        "2817": {
+          "name": "bash",
+          "user": "alex",
+          "ppid": 1,
+          "nice": 0,
+          "state": "Ss",
+          "tty": "pts/0"
+        },
+        "2930": {
+          "name": "sleep 90",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "tty": "pts/0"
+        },
+        "3120": {
+          "name": "python train.py",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "state": "R",
+          "cpu": 92,
+          "memory": 6.1,
+          "rss": 511705,
+          "vsz": 724000,
+          "tty": "pts/0"
+        },
+        "3301": {
+          "name": "/bin/bash backup.sh",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 4.2,
+          "memory": 9.2,
+          "rss": 771752,
+          "vsz": 864000,
+          "tty": "pts/0",
+          "ignoreTerm": true
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "state",
+        "path": [
+          "processes",
+          "3120",
+          "nice"
+        ],
+        "value": 10
+      }
+    ],
+    "solution": [
+      "renice -n 10 -p 3120"
+    ],
+    "source": "subtopic",
+    "learnTopic": "runaway"
+  },
+  {
+    "id": "topic-processes-runaway-troubleshooting",
+    "section": "processes",
+    "title": "Confirm and gracefully stop the actual runaway job.",
+    "level": "Intermediate",
+    "kind": "troubleshooting",
+    "track": "troubleshooting",
+    "brief": "Troubleshooting · Confirm and gracefully stop the actual runaway job.",
+    "scenario": "Confirm and gracefully stop the actual runaway job.",
+    "goals": [
+      "Confirm and gracefully stop the actual runaway job."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "PID   COMMAND\n3120  python"
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Inspect the known PID before directing TERM to it.",
+        "ps …\nkill …",
+        "ps -p 3120 -o pid,comm\nkill -TERM 3120"
+      ]
+    ],
+    "expectedOutput": "Confirm and gracefully stop the actual runaway job.",
+    "verify": [],
+    "commonMistake": {
+      "command": "kill -TERM 2930",
+      "code": 0,
+      "message": "",
+      "unmetGoals": [
+        "Confirm and gracefully stop the actual runaway job."
+      ]
+    },
+    "whyItWorks": "Start with a CPU-ranked snapshot and verify the target’s PID and command. A CPU percentage is an observation over a sampling interval, so compare the same workload before and after. A positive nice value lowers scheduling weight under contention. Prefer a graceful stop and verify that the exact process went away before escalating.",
+    "learnLink": "#/processes/11",
+    "fixtures": {
+      "metrics": {
+        "cpu": 48,
+        "usedMiB": 2412,
+        "load": "1.21, 0.98, 0.71"
+      },
+      "processes": {
+        "1": {
+          "name": "/sbin/init",
+          "comm": "systemd",
+          "user": "root",
+          "ppid": 0,
+          "nice": 0,
+          "state": "Ss"
+        },
+        "2321": {
+          "name": "gzip -c report.log",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 3.4,
+          "memory": 0.2,
+          "tty": "pts/0"
+        },
+        "2817": {
+          "name": "bash",
+          "user": "alex",
+          "ppid": 1,
+          "nice": 0,
+          "state": "Ss",
+          "tty": "pts/0"
+        },
+        "2930": {
+          "name": "sleep 90",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "tty": "pts/0"
+        },
+        "3120": {
+          "name": "python train.py",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "state": "R",
+          "cpu": 92,
+          "memory": 6.1,
+          "rss": 511705,
+          "vsz": 724000,
+          "tty": "pts/0"
+        },
+        "3301": {
+          "name": "/bin/bash backup.sh",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 4.2,
+          "memory": 9.2,
+          "rss": 771752,
+          "vsz": 864000,
+          "tty": "pts/0",
+          "ignoreTerm": true
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "observed",
+            "tools": [
+              "ps"
+            ],
+            "contains": [
+              "3120",
+              "python"
+            ]
+          },
+          {
+            "kind": "state",
+            "path": [
+              "processes",
+              "3120"
+            ],
+            "absent": true
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "ps -p 3120 -o pid,comm",
+      "kill -TERM 3120"
+    ],
+    "source": "subtopic",
+    "learnTopic": "runaway"
+  },
+  {
+    "id": "bridge-processes-recap-pids",
+    "section": "processes",
+    "title": "Document a worker while reducing its CPU priority",
+    "level": "Intermediate",
+    "kind": "independent",
+    "track": "independent",
+    "brief": "Document a worker while reducing its CPU priority",
+    "scenario": "Document a worker while reducing its CPU priority",
+    "goals": [
+      "Document a worker while reducing its CPU priority"
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "3120 (process ID) old priority 0, new priority 10"
+      }
+    ],
+    "hints": [
+      [
+        "Record the selected PID before changing its scheduling weight.",
+        "ps …\nrenice …",
+        "ps -p 3120 -o pid,comm > worker.txt\nrenice -n 10 -p 3120"
+      ]
+    ],
+    "expectedOutput": "Document a worker while reducing its CPU priority",
+    "verify": [],
+    "commonMistake": {
+      "command": "ps -p 2930",
+      "code": 0,
+      "message": "PID   TTY    TIME      CMD\n2930  pts/0  00:00:00  sleep 90",
+      "unmetGoals": [
+        "Document a worker while reducing its CPU priority"
+      ]
+    },
+    "whyItWorks": "Record the selected PID before changing its scheduling weight.",
+    "learnLink": "#/processes/12",
+    "fixtures": {
+      "metrics": {
+        "cpu": 48,
+        "usedMiB": 2412,
+        "load": "1.21, 0.98, 0.71"
+      },
+      "processes": {
+        "1": {
+          "name": "/sbin/init",
+          "comm": "systemd",
+          "user": "root",
+          "ppid": 0,
+          "nice": 0,
+          "state": "Ss"
+        },
+        "2321": {
+          "name": "gzip -c report.log",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 3.4,
+          "memory": 0.2,
+          "tty": "pts/0"
+        },
+        "2817": {
+          "name": "bash",
+          "user": "alex",
+          "ppid": 1,
+          "nice": 0,
+          "state": "Ss",
+          "tty": "pts/0"
+        },
+        "2930": {
+          "name": "sleep 90",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "tty": "pts/0"
+        },
+        "3120": {
+          "name": "python train.py",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "state": "R",
+          "cpu": 92,
+          "memory": 6.1,
+          "rss": 511705,
+          "vsz": 724000,
+          "tty": "pts/0"
+        },
+        "3301": {
+          "name": "/bin/bash backup.sh",
+          "user": "alex",
+          "ppid": 2817,
+          "nice": 0,
+          "cpu": 4.2,
+          "memory": 9.2,
+          "rss": 771752,
+          "vsz": 864000,
+          "tty": "pts/0",
+          "ignoreTerm": true
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "file",
+            "path": "/home/alex/worker.txt",
+            "fields": {},
+            "contains": [
+              "3120"
+            ]
+          },
+          {
+            "kind": "state",
+            "path": [
+              "processes",
+              "3120",
+              "nice"
+            ],
+            "value": 10
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "ps -p 3120 -o pid,comm > worker.txt",
+      "renice -n 10 -p 3120"
+    ],
+    "source": "subtopic-bridge"
   }
 ]

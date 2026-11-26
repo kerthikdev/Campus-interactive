@@ -842,16 +842,17 @@ export class Stage {
       pill(ne.hud, o.text, ne.cx, y, `pill--tag pill--${TONES[o.tone] || 'plain'}`, o.icon);
       y -= 36;
     }
-    if (stats && stats.cpu != null) {
+    const percent = stats?.cpu ?? stats?.use;
+    if (percent != null) {
       const w = 112;
-      const g = el('g', { class: `stat ${stats.cpu >= 85 ? 'stat--bad' : stats.cpu >= 65 ? 'stat--warn' : ''}`, transform: `translate(${ne.cx},${y})` }, ne.hud);
+      const g = el('g', { class: `stat ${percent >= 85 ? 'stat--bad' : percent >= 65 ? 'stat--warn' : ''}`, transform: `translate(${ne.cx},${y})` }, ne.hud);
       el('rect', { x: -w / 2 + 2, y: -10, width: w, height: 26, rx: 13, class: 'pill__drop' }, g);
       el('rect', { x: -w / 2, y: -13, width: w, height: 26, rx: 13, class: 'pill__bg' }, g);
-      nestedIcon(g, 'cog', -w / 2 + 16, 0, 14);
+      nestedIcon(g, stats.use == null ? 'cog' : 'hdd', -w / 2 + 16, 0, 14);
       el('rect', { x: -w / 2 + 29, y: -3.5, width: 40, height: 7, rx: 3.5, class: 'stat__track' }, g);
-      el('rect', { x: -w / 2 + 29, y: -3.5, width: Math.max(5, (40 * Math.min(100, stats.cpu)) / 100), height: 7, rx: 3.5, class: 'stat__fill' }, g);
+      el('rect', { x: -w / 2 + 29, y: -3.5, width: Math.max(5, (40 * Math.min(100, percent)) / 100), height: 7, rx: 3.5, class: 'stat__fill' }, g);
       const t = el('text', { x: w / 2 - 11, y: 4.5, 'text-anchor': 'end', class: 'stat__text' }, g);
-      t.textContent = `${stats.cpu}%`;
+      t.textContent = `${percent}%`;
       g.box = { cx: ne.cx, cy: y, w, h: 26 };
       y -= 34;
     }
@@ -992,6 +993,7 @@ export class Stage {
       // Spend spare room on margins without sacrificing the readable zoom target.
       w += Math.min(28, Math.max(0, rect.width / min - w));
       h += Math.min(36, Math.max(0, rect.height / min - h));
+      w += this.currentStep.diagramInset ?? 0;
     } else {
       w = Math.max(w, 470);
       h = Math.max(h, 300);

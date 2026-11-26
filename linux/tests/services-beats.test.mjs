@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import foundations from '../src/lessons/ch01-foundations.js';
 import chapter from '../src/lessons/ch03-processes.js';
 import serviceLabs from '../src/practice-data/services.json' with { type: 'json' };
-import { SECTIONS } from '../src/sections.js';
+import { LEGACY_SECTIONS as SECTIONS } from '../src/sections.js';
+import { migrateLearnLink } from '../src/lesson-order.js';
 import { validateFoundationLesson } from '../scripts/validate-foundations.mjs';
 
 const { services } = chapter;
@@ -60,7 +61,7 @@ test('each service topic has checked labs and the recap includes an outage lab',
   const labs = serviceLabs.filter(({ id }) => id.startsWith('learn-services-'));
   assert.deepEqual(labs.map(({ id }, i) => id === 'learn-services-' + (i + 1)), labs.map(() => true));
   for (const step of [2, 3, 4, 5, 6, 7]) {
-    const count = labs.filter(({ learnLink }) => learnLink === '#/services/' + step).length;
+    const count = labs.filter(({ learnLink }) => learnLink === migrateLearnLink('#/services/' + step)).length;
     assert.ok(count >= (step === 7 ? 1 : 2));
   }
   assert.ok(labs.every(({ hints, commonMistake }) => commonMistake && hints.every((levels) => levels.length === 3)));

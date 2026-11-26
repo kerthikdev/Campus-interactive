@@ -1,0 +1,450 @@
+{
+  "m03/overview/s1": {
+    "keyNotes": [
+      "In real production environments, incorrect permissions can cause application failures, SSH authentication errors, CI/CD deployment failures, data leaks, and privilege escalation vulnerabilities.",
+      "Linux File Permission Management controls who can read, modify, execute, or access files and directories.",
+      "Linux permission fundamentals."
+    ],
+    "takeaway": "In real production environments, incorrect permissions can cause application failures, SSH authentication errors, CI/CD deployment failures, data leaks, and privilege escalation vulnerabilities."
+  },
+  "m03/p1/s1": {
+    "keyNotes": [
+      "Linux is a multi-user operating system.",
+      "Group (g): The group associated with the file.",
+      "Others (o): Everyone who does not match the owner or applicable group class."
+    ],
+    "takeaway": "Linux is a multi-user operating system.",
+    "remember": "ls -l"
+  },
+  "m03/p1/s2": {
+    "keyNotes": [
+      "Read is 4, write is 2, and execute is 1 in a numeric mode.",
+      "Add the selected bits for each class: 6 means read plus write and 5 means read plus execute.",
+      "A value of 0 gives no access for that class."
+    ],
+    "takeaway": "Add 4, 2, and 1 as needed to represent read, write, and execute for one permission class."
+  },
+  "m03/p1/s3": {
+    "keyNotes": [
+      "The 7 in mode 750 gives the owner read, write, and execute permissions.",
+      "The 5 in mode 750 gives the group read and execute permissions.",
+      "The 0 in mode 750 leaves others without any of the ordinary access permissions.",
+      "chmod 750 file.txt produces rwxr-x--- for the ordinary permission bits."
+    ],
+    "takeaway": "Read 750 as owner 7, group 5, and others 0 before deciding whether that mode fits the task."
+  },
+  "m03/p2/s1": {
+    "keyNotes": [
+      "The same permission bits have different meanings depending on whether the object is a file or directory.",
+      "Root can list, traverse, and modify the directory.",
+      "Members of developers can list and traverse it."
+    ],
+    "takeaway": "The same permission bits have different meanings depending on whether the object is a file or directory."
+  },
+  "m03/p2/s2": {
+    "keyNotes": [
+      "A process needs execute or search permission on each directory in the path to app.py.",
+      "Use namei -l /home/alice/projects/app.py to locate the first blocked path component.",
+      "Check the parent directories even when app.py itself has readable permission bits."
+    ],
+    "takeaway": "A process needs execute or search permission on each directory in the path to app.py."
+  },
+  "m03/p3/s1": {
+    "keyNotes": [
+      "chmod sets permission bits for the owner, group, and others.",
+      "With 600, only the owner can read and write a private key. With 640, the group can also read.",
+      "Use 700 for a private directory and 750 when the owning group needs to traverse it.",
+      "755 lets others traverse a directory or run an executable when the other access checks pass."
+    ],
+    "takeaway": "Choose the numeric chmod mode by working out the access needed for the owner, group, and others.",
+    "remember": "chmod 640 file"
+  },
+  "m03/p3/s2": {
+    "keyNotes": [
+      "= — set permissions exactly.",
+      "g — group.",
+      "+ — add permissions."
+    ],
+    "takeaway": "chmod u+x deploy.sh changes permission bits.",
+    "remember": "chmod u+x deploy.sh"
+  },
+  "m03/p3/s3": {
+    "keyNotes": [
+      "A file normally does not need execute permission simply because its parent directory needs it.",
+      "Be careful with symlinks, mount points, concurrent changes, and untrusted directory trees when applying recursive operations.",
+      "chmod -R 750 /srv/myapp changes permission bits."
+    ],
+    "takeaway": "A file normally does not need execute permission simply because its parent directory needs it.",
+    "remember": "chmod -R 750 /srv/myapp"
+  },
+  "m03/p3/s4": {
+    "keyNotes": [
+      "chmod 750 hello.sh changes permission bits.",
+      "For a shell script — cat > hello.sh <<'EOF'.",
+      "Choose the chmod mode for the people who need access and verify the resulting bits."
+    ],
+    "takeaway": "chmod 750 hello.sh changes permission bits.",
+    "remember": "chmod 750 hello.sh"
+  },
+  "m03/p4/s1": {
+    "keyNotes": [
+      "chown stands for change owner.",
+      "sudo chown USER FILE changes file ownership.",
+      "sudo chown alice report.txt changes file ownership."
+    ],
+    "takeaway": "sudo chown USER FILE changes file ownership.",
+    "remember": "sudo chown USER FILE"
+  },
+  "m03/p4/s2": {
+    "keyNotes": [
+      "chown -R changes ownership recursively inside the chosen tree.",
+      "The example makes deploy the user and group owner of /srv/myapp.",
+      "Review root-owned files before using chown recursively on an application tree."
+    ],
+    "takeaway": "chown -R changes ownership recursively inside the chosen tree."
+  },
+  "m03/p4/s3": {
+    "keyNotes": [
+      "sudo install -d -o deploy -g deploy -m 750 /srv/myapp/releases creates a directory with the requested ownership and mode.",
+      "Real-world deployment example — sudo install -d -o deploy -g deploy -m 750 /srv/myapp/releases.",
+      "sudo install -d -o root -g appsvc -m 750 /etc/myapp creates a directory with the requested ownership and mode."
+    ],
+    "takeaway": "sudo install -d -o deploy -g deploy -m 750 /srv/myapp/releases creates a directory with the requested ownership and mode.",
+    "remember": "sudo install -d -o deploy -g deploy -m 750 /srv/myapp/releases"
+  },
+  "m03/p5/s1": {
+    "keyNotes": [
+      "chgrp changes the group associated with a file or directory.",
+      "Non-root users may be permitted to change a file's group to one of their own groups, subject to filesystem and system restrictions.",
+      "chown alice file — Owner."
+    ],
+    "takeaway": "chgrp changes the group associated with a file or directory.",
+    "remember": "sudo chgrp GROUP FILE"
+  },
+  "m03/p6/s1": {
+    "keyNotes": [
+      "umask removes mode bits when a process creates a filesystem object.",
+      "Run umask without arguments to inspect the current value, such as 0022.",
+      "Use umask -S to read the current mask in symbolic form."
+    ],
+    "takeaway": "umask removes mode bits when a process creates a filesystem object."
+  },
+  "m03/p6/s2": {
+    "keyNotes": [
+      "For ordinary file creation, programs commonly request mode 0666.",
+      "For directories, programs commonly request mode 0777.",
+      "000 — 666 · 777."
+    ],
+    "takeaway": "For ordinary file creation, programs commonly request mode 0666."
+  },
+  "m03/p6/s3": {
+    "keyNotes": [
+      "mkdir -p ~/permission-lab creates directories.",
+      "mkdir private-dir creates directories.",
+      "stat -c '%a %n' private.txt private-dir reports file metadata."
+    ],
+    "takeaway": "mkdir -p ~/permission-lab creates directories.",
+    "remember": "mkdir -p ~/permission-lab"
+  },
+  "m03/p6/s4": {
+    "keyNotes": [
+      "For a systemd service, UMask= can specify the service's creation mask.",
+      "PAM session modules.",
+      "Shell startup files."
+    ],
+    "takeaway": "For a systemd service, UMask= can specify the service's creation mask."
+  },
+  "m03/p7/s1": {
+    "keyNotes": [
+      "Traditional Unix permissions have three main classes: owner, group, and others.",
+      "You do not necessarily want to change the file's owner or primary group.",
+      "POSIX ACLs provide additional per-user and per-group entries on supporting filesystems."
+    ],
+    "takeaway": "Traditional Unix permissions have three main classes: owner, group, and others.",
+    "remember": "getfacl report.txt"
+  },
+  "m03/p7/s2": {
+    "keyNotes": [
+      "The ACL mask limits effective permissions for named users, named groups, and the owning group class.",
+      "Grant access to a specific user — setfacl -m u:bob:r-- report.txt.",
+      "Grant access to a specific user — getfacl report.txt."
+    ],
+    "takeaway": "The ACL mask limits effective permissions for named users, named groups, and the owning group class.",
+    "remember": "setfacl -m u:bob:r-- report.txt"
+  },
+  "m03/p7/s3": {
+    "keyNotes": [
+      "Grant group access — setfacl -m g:auditors:r-- report.txt.",
+      "Grant read and write — setfacl -m u:bob:rw- report.txt.",
+      "Remove a named user's ACL entry — setfacl -x u:bob report.txt."
+    ],
+    "takeaway": "Grant group access — setfacl -m g:auditors:r-- report.txt.",
+    "remember": "setfacl -m g:auditors:r-- report.txt"
+  },
+  "m03/p7/s4": {
+    "keyNotes": [
+      "Default ACLs specify ACL entries that newly created children inherit, subject to creation-mode rules.",
+      "A default ACL is not retroactive: existing files and directories are not automatically changed.",
+      "sudo mkdir -p /srv/shared creates directories."
+    ],
+    "takeaway": "Default ACLs specify ACL entries that newly created children inherit, subject to creation-mode rules.",
+    "remember": "sudo mkdir -p /srv/shared"
+  },
+  "m03/p7/s5": {
+    "keyNotes": [
+      "The ACL mask limits the effective permissions of a named user entry.",
+      "With user:bob:rwx and mask::r--, Bob’s effective named access is read-only.",
+      "Run getfacl file.txt to compare the requested entry with the effective permissions."
+    ],
+    "takeaway": "The ACL mask limits the effective permissions of a named user entry."
+  },
+  "m03/p7/s6": {
+    "keyNotes": [
+      "Use ordinary permissions when they are sufficient.",
+      "Owning group access — Yes · Yes.",
+      "Inheritance defaults — Limited through umask/SGID · Default ACLs on directories."
+    ],
+    "takeaway": "Use ordinary permissions when they are sufficient."
+  },
+  "m03/p8/s1": {
+    "keyNotes": [
+      "Linux also supports special permission bits.",
+      "On systems using a setuid passwd executable, the owner execute field may show s.",
+      "SUID is primarily meaningful for executable binaries."
+    ],
+    "takeaway": "Linux also supports special permission bits.",
+    "remember": "ls -l /usr/bin/passwd"
+  },
+  "m03/p8/s2": {
+    "keyNotes": [
+      "The leading 2 enables SGID.",
+      "New children normally inherit the directory's group, which is useful for collaboration.",
+      "sudo mkdir -p /srv/devteam creates directories."
+    ],
+    "takeaway": "New children normally inherit the directory's group, which is useful for collaboration.",
+    "remember": "sudo mkdir -p /srv/devteam"
+  },
+  "m03/p8/s3": {
+    "keyNotes": [
+      "The classic example is /tmp.",
+      "The t represents the sticky bit combined with execute permission.",
+      "In a sticky directory, users cannot normally delete or rename other users' files merely because the directory is writable."
+    ],
+    "takeaway": "The t represents the sticky bit combined with execute permission.",
+    "remember": "ls -ld /tmp"
+  },
+  "m03/p8/s4": {
+    "keyNotes": [
+      "1777 is appropriate only for directories intended to be writable by all local users, with sticky-bit protection.",
+      "chmod 1777 shared-temp changes permission bits.",
+      "Special permission examples — chmod 2770 shared-project."
+    ],
+    "takeaway": "1777 is appropriate only for directories intended to be writable by all local users, with sticky-bit protection.",
+    "remember": "chmod 1777 shared-temp"
+  },
+  "m03/p9/s1": {
+    "keyNotes": [
+      "Linux does not simply check whether a filename says 777.",
+      "The checks consider filesystem UID/GID, supplementary groups and capabilities, path permissions, ACLs, and controls such as SELinux, AppArmor and mount restrictions.",
+      "The kernel evaluates credentials and multiple layers of access control."
+    ],
+    "takeaway": "Linux does not simply check whether a filename says 777."
+  },
+  "m03/p10/s1": {
+    "keyNotes": [
+      "The SSH client may refuse to use a private key whose permissions expose it to other users.",
+      "chmod 600 ~/.ssh/id_ed25519 changes permission bits.",
+      "chmod 700 ~/.ssh changes permission bits."
+    ],
+    "takeaway": "The SSH client may refuse to use a private key whose permissions expose it to other users.",
+    "remember": "chmod 600 ~/.ssh/id_ed25519"
+  },
+  "m03/p10/s2": {
+    "keyNotes": [
+      "Be aware that environment variables and environment files are not complete secret-management solutions.",
+      "sudo chown root:myapp /etc/myapp/secrets.env changes file ownership.",
+      "sudo chmod 640 /etc/myapp/secrets.env changes permission bits."
+    ],
+    "takeaway": "Be aware that environment variables and environment files are not complete secret-management solutions.",
+    "remember": "sudo chown root:myapp /etc/myapp/secrets.env"
+  },
+  "m03/p10/s3": {
+    "keyNotes": [
+      "A deployment account may need write access to a release directory but should not own every system file.",
+      "A systemd service can then run the application as a separate, less-privileged identity.",
+      "sudo install -d \\ creates a directory with the requested ownership and mode."
+    ],
+    "takeaway": "A deployment account may need write access to a release directory but should not own every system file.",
+    "remember": "sudo install -d \\"
+  },
+  "m03/p10/s4": {
+    "keyNotes": [
+      "For stronger isolation, consider rootless Docker, controlled CI/CD runners, or a dedicated deployment mechanism.",
+      "Security warning: Membership in the docker group is effectively root-equivalent on typical rootful Docker installations.",
+      "Do not treat it as a harmless group permission."
+    ],
+    "takeaway": "For stronger isolation, consider rootless Docker, controlled CI/CD runners, or a dedicated deployment mechanism.",
+    "remember": "sudo usermod -aG docker deploy"
+  },
+  "m03/p10/s5": {
+    "keyNotes": [
+      "Container process UID/GID.",
+      "Linux file permissions also matter inside containers.",
+      "Read-only root filesystems."
+    ],
+    "takeaway": "Linux file permissions also matter inside containers."
+  },
+  "m03/p11/s1": {
+    "keyNotes": [
+      "Missing execute permission.",
+      "No search permission on a parent directory.",
+      "Filesystem mounted with noexec."
+    ],
+    "takeaway": "No search permission on a parent directory.",
+    "remember": "findmnt -T deploy.sh"
+  },
+  "m03/p11/s2": {
+    "keyNotes": [
+      "Avoid using chmod -R 777 as a shortcut.",
+      "Fix only the necessary ownership or permissions.",
+      "chmod -R 777 changes permission bits."
+    ],
+    "takeaway": "Avoid using chmod -R 777 as a shortcut.",
+    "remember": "chmod -R 777"
+  },
+  "m03/p11/s3": {
+    "keyNotes": [
+      "Run getfacl report.txt to see entries and their effective mask.",
+      "An ACL request of rwx can still be limited to r-- by the mask.",
+      "Validate directory traversal and other security controls if getfacl shows the needed file rights."
+    ],
+    "takeaway": "Run getfacl report.txt to see entries and their effective mask."
+  },
+  "m03/p11/s4": {
+    "keyNotes": [
+      "NFS root squashing.",
+      "Missing Linux capabilities.",
+      "findmnt -T /path/to/file reports the selected mount."
+    ],
+    "takeaway": "findmnt -T /path/to/file reports the selected mount.",
+    "remember": "findmnt -T /path/to/file"
+  },
+  "m03/p11/s5": {
+    "keyNotes": [
+      "Potential causes include process umask, default ACLs, application-requested modes, and filesystem-specific behavior.",
+      "stat -c '%a %n' . reports file metadata.",
+      "Scenario 5: New files have unexpected permissions — getfacl ."
+    ],
+    "takeaway": "Potential causes include process umask, default ACLs, application-requested modes, and filesystem-specific behavior.",
+    "remember": "stat -c '%a %n' ."
+  },
+  "m03/p12/s1": {
+    "keyNotes": [
+      "Apply numeric modes 600, 640, 644 and 755.",
+      "Practice these in a disposable Linux VM.",
+      "Permission management lab tracker."
+    ],
+    "takeaway": "Apply numeric modes 600, 640, 644 and 755."
+  },
+  "m03/p12/s2": {
+    "keyNotes": [
+      "Create two test users and a shared group.",
+      "Change file ownership using chown.",
+      "Change group ownership using chgrp."
+    ],
+    "takeaway": "Create two test users and a shared group."
+  },
+  "m03/p12/s3": {
+    "keyNotes": [
+      "Set umask 022 and create test objects.",
+      "Inspect the current umask.",
+      "Lab 3 · umask — Explain why regular files are not executable by default."
+    ],
+    "takeaway": "Set umask 022 and create test objects."
+  },
+  "m03/p12/s4": {
+    "keyNotes": [
+      "Use setfacl to grant a named second user read access to the test file.",
+      "Inspect the effective ACL and test access under that second identity.",
+      "Remove the named ACL and repeat the access check to verify the change."
+    ],
+    "takeaway": "Use setfacl to grant a named second user read access to the test file."
+  },
+  "m03/p12/s5": {
+    "keyNotes": [
+      "Create a shared group directory.",
+      "Enable SGID and verify group inheritance.",
+      "Enable the sticky bit."
+    ],
+    "takeaway": "Enable SGID and verify group inheritance."
+  },
+  "m03/p12/s6": {
+    "keyNotes": [
+      "Diagnose owner, group and path permissions.",
+      "Simulate an ACL mask restriction.",
+      "Repair permissions with least privilege."
+    ],
+    "takeaway": "Diagnose owner, group and path permissions."
+  },
+  "m03/p13/s1": {
+    "keyNotes": [
+      "Compare chmod, chown, and chgrp by naming the permission or ownership field each command changes.",
+      "Use chmod 755 and 644 to explain why directory traversal needs the execute bit.",
+      "Explain how the ACL mask can limit a named entry’s effective permissions.",
+      "Use sticky bit and SGID examples to explain sharing, inheritance, and deleting names in a directory."
+    ],
+    "takeaway": "Explain the observed access outcome from the mode, directory permissions, ACL mask, and special bits."
+  },
+  "m03/p14/s1": {
+    "keyNotes": [
+      "ls -l — View permissions and ownership.",
+      "stat — Inspect detailed file metadata.",
+      "chmod — Change permission bits."
+    ],
+    "takeaway": "ls -l — View permissions and ownership."
+  },
+  "m03/p15/s1": {
+    "keyNotes": [
+      "Interpret Linux permission strings and octal modes.",
+      "Explain the different meanings of permissions on files and directories.",
+      "Use chmod in numeric and symbolic modes."
+    ],
+    "takeaway": "Interpret Linux permission strings and octal modes."
+  },
+  "m03/interactive-permissions/s1": {
+    "keyNotes": [
+      "drwxr-xr-x root root /.",
+      "Use namei -l to inspect path components separately.",
+      "drwx------ root dev docs."
+    ],
+    "takeaway": "Use namei -l to inspect path components separately.",
+    "remember": "sudo chmod 710 /srv/docs"
+  },
+  "m03/interactive-permissions/s2": {
+    "keyNotes": [
+      "Ordinary files usually start from a requested mode of 666 and directories from 777.",
+      "With mask 027 a normally created file has mode 640 and a directory has mode 750.",
+      "A process’s umask clears permission bits when files and directories are created."
+    ],
+    "takeaway": "Ordinary files usually start from a requested mode of 666 and directories from 777.",
+    "remember": "umask 027"
+  },
+  "m03/interactive-permissions/s3": {
+    "keyNotes": [
+      "The leading octal mode digit selects special bits.",
+      "Setuid on a supported executable changes effective UID.",
+      "Setgid on a directory lets new entries inherit its owning group."
+    ],
+    "takeaway": "The leading octal mode digit selects special bits.",
+    "remember": "sudo chmod 2770 /srv/docs"
+  },
+  "m03/interactive-permissions/s4": {
+    "keyNotes": [
+      "POSIX ACLs let you grant access to a named user or group. setfacl -m u:mei:r-- FILE grants read access to Mei.",
+      "Path traversal permissions still apply.",
+      "The ACL mask limits effective rights for named users and groups and for the owning group."
+    ],
+    "takeaway": "POSIX ACLs let you grant access to a named user or group. setfacl -m u:mei:r-- FILE grants read access to Mei.",
+    "remember": "setfacl -m u:mei:r-- memo"
+  }
+}

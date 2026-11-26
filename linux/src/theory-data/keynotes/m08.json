@@ -1,0 +1,573 @@
+{
+  "m08/overview/s1": {
+    "keyNotes": [
+      "Beginner → Intermediate → Advanced → Production DevOps / Cloud / SRE.",
+      "Modern Ubuntu, Debian, RHEL, Rocky Linux, and Amazon Linux 2023 systems commonly use systemd as their service manager.",
+      "Service management is the process of starting, stopping, supervising, configuring, monitoring, and recovering long-running applications and background processes on Linux."
+    ],
+    "takeaway": "Beginner → Intermediate → Advanced → Production DevOps / Cloud / SRE."
+  },
+  "m08/p1/s1": {
+    "keyNotes": [
+      "A Linux service is a program or workload managed to perform a particular function, often over an extended period.",
+      "A service may run continuously, start on demand, or execute briefly and exit.",
+      "Not every systemd service is a permanent background process."
+    ],
+    "takeaway": "A Linux service is a program or workload managed to perform a particular function, often over an extended period."
+  },
+  "m08/p2/s1": {
+    "keyNotes": [
+      "systemd is a Linux system and service manager.",
+      "On many Linux hosts, it runs as PID 1, making it responsible for system initialization and coordinating services.",
+      "Administrator — Runs systemctl start nginx."
+    ],
+    "takeaway": "systemd is a Linux system and service manager.",
+    "remember": "ps -p 1 -o pid,comm,args"
+  },
+  "m08/p2/s2": {
+    "keyNotes": [
+      "A major benefit of systemd is that it tracks services using cgroups, not merely by searching for process names.",
+      "systemd — System and service manager.",
+      "systemctl — Controls and inspects units."
+    ],
+    "takeaway": "A major benefit of systemd is that it tracks services using cgroups, not merely by searching for process names."
+  },
+  "m08/p3/s1": {
+    "keyNotes": [
+      "The four commands you must master are start, stop, enable, and disable.",
+      "Starts the service now.",
+      "sudo systemctl start nginx starts the named unit for the current boot."
+    ],
+    "takeaway": "The four commands you must master are start, stop, enable, and disable.",
+    "remember": "sudo systemctl start nginx"
+  },
+  "m08/p3/s2": {
+    "keyNotes": [
+      "Requests the service to stop according to its unit configuration.",
+      "sudo systemctl stop nginx stops the named unit.",
+      "Stop a service — sudo systemctl stop nginx."
+    ],
+    "takeaway": "Requests the service to stop according to its unit configuration.",
+    "remember": "sudo systemctl stop nginx"
+  },
+  "m08/p3/s3": {
+    "keyNotes": [
+      "Stops and starts the service again.",
+      "sudo systemctl restart nginx restarts the named unit.",
+      "Restart a service — sudo systemctl restart nginx."
+    ],
+    "takeaway": "Stops and starts the service again.",
+    "remember": "sudo systemctl restart nginx"
+  },
+  "m08/p3/s4": {
+    "keyNotes": [
+      "Requests the service to reload configuration without a full restart, if supported by its unit.",
+      "Not every service supports reload.",
+      "sudo systemctl reload nginx asks the running unit to reload its configuration."
+    ],
+    "takeaway": "Requests the service to reload configuration without a full restart, if supported by its unit.",
+    "remember": "sudo systemctl reload nginx"
+  },
+  "m08/p3/s5": {
+    "keyNotes": [
+      "Configures the service to be activated through its installation relationships, commonly during boot.",
+      "Important: enable does not necessarily start the service immediately.",
+      "sudo systemctl enable nginx configures the unit’s boot enablement."
+    ],
+    "takeaway": "Configures the service to be activated through its installation relationships, commonly during boot.",
+    "remember": "sudo systemctl enable nginx"
+  },
+  "m08/p3/s6": {
+    "keyNotes": [
+      "Disabling does not necessarily stop a currently running service or prevent manual or dependency-based activation.",
+      "sudo systemctl disable nginx queries or changes the selected systemd unit.",
+      "Disable a service — sudo systemctl disable nginx."
+    ],
+    "takeaway": "Disabling does not necessarily stop a currently running service or prevent manual or dependency-based activation.",
+    "remember": "sudo systemctl disable nginx"
+  },
+  "m08/p3/s7": {
+    "keyNotes": [
+      "sudo systemctl enable --now nginx configures the unit’s boot enablement.",
+      "sudo systemctl disable --now nginx queries or changes the selected systemd unit.",
+      "Enable and start together — sudo systemctl enable --now nginx."
+    ],
+    "takeaway": "sudo systemctl enable --now nginx configures the unit’s boot enablement.",
+    "remember": "sudo systemctl enable --now nginx"
+  },
+  "m08/p3/s8": {
+    "keyNotes": [
+      "start — Starts service · No enablement change.",
+      "stop — Stops service · No enablement change.",
+      "restart — Restarts service · No enablement change."
+    ],
+    "takeaway": "start — Starts service · No enablement change."
+  },
+  "m08/p4/s1": {
+    "keyNotes": [
+      "Loaded — Whether the unit definition is available.",
+      "Active — Current high-level state.",
+      "Main PID — Tracked primary process."
+    ],
+    "takeaway": "systemctl status nginx reports the named unit’s current state.",
+    "remember": "systemctl status nginx"
+  },
+  "m08/p4/s2": {
+    "keyNotes": [
+      "active (running) means the service process is running.",
+      "active (running) — Service is running.",
+      "inactive (dead) — Service is not running."
+    ],
+    "takeaway": "active (running) means the service process is running.",
+    "remember": "systemctl is-active nginx"
+  },
+  "m08/p5/s1": {
+    "keyNotes": [
+      "Use systemctl list-units --type=service to list loaded service units and add --all to include inactive ones.",
+      "Use systemctl list-unit-files to inspect available unit definitions and enablement.",
+      "Use systemctl --failed to narrow the list to units in the failed state."
+    ],
+    "takeaway": "Choose systemctl list-units for loaded runtime state and list-unit-files for installed definitions and enablement."
+  },
+  "m08/p6/s1": {
+    "keyNotes": [
+      "For custom system-wide services, use /etc/systemd/system/.",
+      "A unit file describes how systemd manages a resource.",
+      "Package updates may replace them."
+    ],
+    "takeaway": "For custom system-wide services, use /etc/systemd/system/."
+  },
+  "m08/p6/s2": {
+    "keyNotes": [
+      "[Unit] describes the unit and its relationships with other units.",
+      "[Service] describes the process and how systemd should supervise it.",
+      "[Install] describes how the unit participates in enablement."
+    ],
+    "takeaway": "[Unit] describes the unit and its relationships with other units."
+  },
+  "m08/p7/s1": {
+    "keyNotes": [
+      "Modern Linux systems often use systemd targets to coordinate boot.",
+      "Firmware — UEFI or BIOS initializes the system.",
+      "Bootloader — Loads the Linux kernel and initramfs."
+    ],
+    "takeaway": "Modern Linux systems often use systemd targets to coordinate boot."
+  },
+  "m08/p7/s2": {
+    "keyNotes": [
+      "systemctl get-default reports the configured boot target.",
+      "multi-user.target is a typical non-graphical server state, while graphical.target includes a graphical session.",
+      "rescue.target and emergency.target are distinct recovery states."
+    ],
+    "takeaway": "Use systemctl get-default to tell which target the host is configured to reach when booting."
+  },
+  "m08/p7/s3": {
+    "keyNotes": [
+      "sudo systemctl enable myapp.service configures the unit’s boot enablement.",
+      "systemctl is-enabled myapp.service queries or changes the selected systemd unit.",
+      "Enable an application at boot — sudo systemctl enable myapp.service."
+    ],
+    "takeaway": "sudo systemctl enable myapp.service configures the unit’s boot enablement.",
+    "remember": "sudo systemctl enable myapp.service"
+  },
+  "m08/p7/s4": {
+    "keyNotes": [
+      "After= specifies ordering, not a dependency by itself.",
+      "Wants= establishes a weaker dependency.",
+      "Requires= establishes a stronger dependency."
+    ],
+    "takeaway": "After= specifies ordering, not a dependency by itself."
+  },
+  "m08/p8/s1": {
+    "keyNotes": [
+      "systemd's journal provides structured logging for services and system components.",
+      "sudo journalctl -u nginx.service queries the systemd journal.",
+      "View service logs — sudo journalctl -u nginx.service."
+    ],
+    "takeaway": "systemd's journal provides structured logging for services and system components.",
+    "remember": "sudo journalctl -u nginx.service"
+  },
+  "m08/p8/s2": {
+    "keyNotes": [
+      "journalctl -b shows entries for the current boot.",
+      "Use journalctl -b -1 to select the preceding boot when its logs were retained.",
+      "Compare journalctl -b with journalctl -b -1 to separate the current boot from an earlier startup failure."
+    ],
+    "takeaway": "Select the correct boot with journalctl -b before using journal entries as evidence for a boot-time incident."
+  },
+  "m08/p8/s3": {
+    "keyNotes": [
+      "journalctl -u nginx --since \"1 hour ago\" queries the systemd journal.",
+      "journalctl -u nginx \\ queries the systemd journal.",
+      "Filter by time — journalctl -u nginx --since \"1 hour ago\"."
+    ],
+    "takeaway": "journalctl -u nginx --since \"1 hour ago\" queries the systemd journal.",
+    "remember": "journalctl -u nginx --since \"1 hour ago\""
+  },
+  "m08/p8/s4": {
+    "keyNotes": [
+      "emerg — Emergency.",
+      "alert — Immediate action required.",
+      "crit — Critical."
+    ],
+    "takeaway": "journalctl -p err -b applies a priority threshold to the journal query.",
+    "remember": "journalctl -p err -b"
+  },
+  "m08/p8/s5": {
+    "keyNotes": [
+      "Depending on distribution and configuration, logs may be stored persistently under /var/log/journal/ or kept in runtime storage under /run/log/journal/.",
+      "For production, configure retention and centralized logging rather than relying only on local journal storage.",
+      "journalctl --disk-usage queries the systemd journal."
+    ],
+    "takeaway": "Depending on distribution and configuration, logs may be stored persistently under /var/log/journal/ or kept in runtime storage under /run/log/journal/.",
+    "remember": "journalctl --disk-usage"
+  },
+  "m08/p9/s1": {
+    "keyNotes": [
+      "Listen on 127.0.0.1:8000.",
+      "Expose a /health endpoint.",
+      "Write logs to the journal."
+    ],
+    "takeaway": "Expose a /health endpoint.",
+    "remember": "sudo apt update"
+  },
+  "m08/p9/s2": {
+    "keyNotes": [
+      "On some distributions, the nologin executable may be located elsewhere.",
+      "sudo useradd --system --user-group \\ creates the requested user account.",
+      "Create a dedicated service account — sudo useradd --system --user-group \\."
+    ],
+    "takeaway": "On some distributions, the nologin executable may be located elsewhere.",
+    "remember": "sudo useradd --system --user-group \\"
+  },
+  "m08/p9/s3": {
+    "keyNotes": [
+      "The application code should be owned by root or a trusted deployment identity, not writable by the runtime service account.",
+      "sudo mkdir -p /opt/myapp creates directories.",
+      "sudo chown root:root /opt/myapp changes file ownership."
+    ],
+    "takeaway": "The application code should be owned by root or a trusted deployment identity, not writable by the runtime service account.",
+    "remember": "sudo mkdir -p /opt/myapp"
+  },
+  "m08/p9/s4": {
+    "keyNotes": [
+      "Create app.py in /opt/myapp before pointing the service at it.",
+      "The Python application uses HTTPServer with a handler to serve health checks.",
+      "The handler and signal callbacks determine what the service reports and how it shuts down."
+    ],
+    "takeaway": "Create app.py in /opt/myapp before pointing the service at it."
+  },
+  "m08/p9/s5": {
+    "keyNotes": [
+      "sudo chown root:root /opt/myapp/app.py changes file ownership.",
+      "sudo chmod 644 /opt/myapp/app.py changes permission bits.",
+      "Choose the chmod mode for the people who need access and verify the resulting bits."
+    ],
+    "takeaway": "sudo chown root:root /opt/myapp/app.py changes file ownership.",
+    "remember": "sudo chown root:root /opt/myapp/app.py"
+  },
+  "m08/p9/s6": {
+    "keyNotes": [
+      "Type=exec is supported on modern systemd versions, including typical Ubuntu and Amazon Linux 2023 installations.",
+      "Create the systemd unit — The hardening settings suit this read-only demonstration application.",
+      "Create the systemd unit — A real application that writes data may need carefully scoped writable directories."
+    ],
+    "takeaway": "Type=exec is supported on modern systemd versions, including typical Ubuntu and Amazon Linux 2023 installations."
+  },
+  "m08/p9/s7": {
+    "keyNotes": [
+      "Run sudo systemctl daemon-reload after changing a unit definition on disk.",
+      "daemon-reload makes systemd reread unit configuration.",
+      "Starting or restarting the application is a separate systemctl action after loading its definition."
+    ],
+    "takeaway": "Run sudo systemctl daemon-reload after changing a unit definition on disk."
+  },
+  "m08/p9/s8": {
+    "keyNotes": [
+      "sudo systemctl start myapp starts the named unit for the current boot.",
+      "systemctl status myapp reports the named unit’s current state.",
+      "Start the service — sudo systemctl start myapp."
+    ],
+    "takeaway": "sudo systemctl start myapp starts the named unit for the current boot.",
+    "remember": "sudo systemctl start myapp"
+  },
+  "m08/p9/s9": {
+    "keyNotes": [
+      "Use curl http://127.0.0.1:8000/health to test the local endpoint.",
+      "The expected JSON is {\"status\": \"healthy\"}.",
+      "The port 8000 health check verifies that the application responds on loopback."
+    ],
+    "takeaway": "Use curl http://127.0.0.1:8000/health to test the local endpoint."
+  },
+  "m08/p9/s10": {
+    "keyNotes": [
+      "sudo journalctl -u myapp -n 30 --no-pager queries the systemd journal.",
+      "sudo journalctl -u myapp -f queries the systemd journal.",
+      "Inspect logs — sudo journalctl -u myapp -n 30 --no-pager."
+    ],
+    "takeaway": "sudo journalctl -u myapp -n 30 --no-pager queries the systemd journal.",
+    "remember": "sudo journalctl -u myapp -n 30 --no-pager"
+  },
+  "m08/p9/s11": {
+    "keyNotes": [
+      "sudo systemctl enable myapp configures the unit’s boot enablement.",
+      "systemctl is-enabled myapp queries or changes the selected systemd unit.",
+      "Enable startup at boot — sudo systemctl enable myapp."
+    ],
+    "takeaway": "sudo systemctl enable myapp configures the unit’s boot enablement.",
+    "remember": "sudo systemctl enable myapp"
+  },
+  "m08/p9/s12": {
+    "keyNotes": [
+      "You should see the failure and a restart attempt, subject to systemd's start-rate limits.",
+      "systemctl show myapp -p MainPID queries or changes the selected systemd unit.",
+      "sudo systemctl kill --kill-whom=main \\ queries or changes the selected systemd unit."
+    ],
+    "takeaway": "You should see the failure and a restart attempt, subject to systemd's start-rate limits.",
+    "remember": "systemctl show myapp -p MainPID"
+  },
+  "m08/p10/s1": {
+    "keyNotes": [
+      "Restart behavior is a major part of production reliability.",
+      "no — Do not automatically restart.",
+      "on-success — Restart after successful exit."
+    ],
+    "takeaway": "Restart behavior is a major part of production reliability."
+  },
+  "m08/p10/s2": {
+    "keyNotes": [
+      "When systemd stops a service, it normally sends a termination signal, often SIGTERM, and allows a configured timeout.",
+      "If the process does not exit in time, systemd may escalate termination.",
+      "Stop accepting new work."
+    ],
+    "takeaway": "When systemd stops a service, it normally sends a termination signal, often SIGTERM, and allows a configured timeout."
+  },
+  "m08/p11/s1": {
+    "keyNotes": [
+      "Production applications often depend on network interfaces, mounted filesystems, databases, or other services.",
+      "After= — Ordering relationship.",
+      "Before= — Reverse ordering relationship."
+    ],
+    "takeaway": "Production applications often depend on network interfaces, mounted filesystems, databases, or other services."
+  },
+  "m08/p11/s2": {
+    "keyNotes": [
+      "Do not configure Type=notify unless the application actually supports the notification protocol.",
+      "A service may be running but not ready to serve requests.",
+      "can allow the application to signal readiness using sd_notify."
+    ],
+    "takeaway": "Do not configure Type=notify unless the application actually supports the notification protocol."
+  },
+  "m08/p12/s1": {
+    "keyNotes": [
+      "CPUQuota=100% generally represents the equivalent of one CPU's worth of time, not necessarily 100% of all CPUs on a multi-core host.",
+      "systemd offers useful security controls.",
+      "User= — Run under a specified account."
+    ],
+    "takeaway": "CPUQuota=100% generally represents the equivalent of one CPU's worth of time, not necessarily 100% of all CPUs on a multi-core host.",
+    "remember": "systemd-analyze security myapp.service"
+  },
+  "m08/p12/s2": {
+    "keyNotes": [
+      "Avoid placing passwords or API keys directly inside unit files.",
+      "Environment variables are also not automatically secret-safe: they may be exposed through process inspection, diagnostic tooling, or configuration access.",
+      "For sensitive credentials, consider systemd credentials mechanisms, a cloud secrets manager, and appropriate filesystem access controls."
+    ],
+    "takeaway": "Avoid placing passwords or API keys directly inside unit files."
+  },
+  "m08/p13/s1": {
+    "keyNotes": [
+      "Do not directly modify package-owned service files.",
+      "sudo systemctl edit nginx.service queries or changes the selected systemd unit.",
+      "sudo systemctl daemon-reload reloads systemd’s unit definitions."
+    ],
+    "takeaway": "Do not directly modify package-owned service files.",
+    "remember": "sudo systemctl edit nginx.service"
+  },
+  "m08/p14/s1": {
+    "keyNotes": [
+      "Common causes include incorrect executable paths, permission errors, missing dependencies, invalid configuration, and application exceptions.",
+      "sudo journalctl -u myapp -n 100 --no-pager queries the systemd journal.",
+      "systemctl show myapp \\ queries or changes the selected systemd unit."
+    ],
+    "takeaway": "Common causes include incorrect executable paths, permission errors, missing dependencies, invalid configuration, and application exceptions.",
+    "remember": "systemctl status myapp"
+  },
+  "m08/p14/s2": {
+    "keyNotes": [
+      "status=203/EXEC indicates systemd could not execute the configured command.",
+      "Use systemctl cat myapp to inspect the effective source files and the configured ExecStart command.",
+      "Check that /usr/bin/python3 and /opt/myapp/app.py exist with the required permissions."
+    ],
+    "takeaway": "When systemd reports 203/EXEC, verify the ExecStart path and permissions before trying another restart."
+  },
+  "m08/p14/s3": {
+    "keyNotes": [
+      "Look for repeated crashes, failed dependencies, resource limits, and startup errors.",
+      "A restart policy can hide an ongoing application defect if monitoring only checks whether the process is currently active.",
+      "Inspect — sudo journalctl -u myapp -n 100 --no-pager."
+    ],
+    "takeaway": "Look for repeated crashes, failed dependencies, resource limits, and startup errors.",
+    "remember": "sudo journalctl -u myapp -n 100 --no-pager"
+  },
+  "m08/p14/s4": {
+    "keyNotes": [
+      "Possible causes include missing enablement, incorrect dependencies, unavailable mounts, or configuration that differs during boot.",
+      "systemctl get-default queries or changes the selected systemd unit.",
+      "systemctl list-dependencies multi-user.target queries or changes the selected systemd unit."
+    ],
+    "takeaway": "Possible causes include missing enablement, incorrect dependencies, unavailable mounts, or configuration that differs during boot.",
+    "remember": "systemctl is-enabled myapp"
+  },
+  "m08/p14/s5": {
+    "keyNotes": [
+      "Identify the process using the port before deciding whether to stop it or change the application's port.",
+      "sudo ss -lntp '( sport = :8000 )' reports local sockets.",
+      "Inspect — sudo ss -lntp '( sport = :8000 )'."
+    ],
+    "takeaway": "Identify the process using the port before deciding whether to stop it or change the application's port.",
+    "remember": "sudo ss -lntp '( sport = :8000 )'"
+  },
+  "m08/p14/s6": {
+    "keyNotes": [
+      "Check application dependencies, database connectivity, upstream services, and reverse-proxy configuration.",
+      "Remember: systemd supervises processes; it does not automatically understand application-level correctness.",
+      "Inspect — systemctl status myapp."
+    ],
+    "takeaway": "Check application dependencies, database connectivity, upstream services, and reverse-proxy configuration.",
+    "remember": "systemctl status myapp"
+  },
+  "m08/p14/s7": {
+    "keyNotes": [
+      "Look for cgroup OOM events and memory pressure.",
+      "systemctl show myapp -p MemoryMax -p MemoryCurrent queries or changes the selected systemd unit.",
+      "sudo journalctl -k --since \"1 hour ago\" queries the systemd journal."
+    ],
+    "takeaway": "Look for cgroup OOM events and memory pressure.",
+    "remember": "systemctl show myapp -p MemoryMax -p MemoryCurrent"
+  },
+  "m08/p15/s1": {
+    "keyNotes": [
+      "On an EC2 host running Docker, systemd commonly manages the Docker daemon.",
+      "Docker manages container lifecycle, and an orchestrator may manage workloads across nodes.",
+      "A container restart policy and a systemd service restart policy are not interchangeable in every scenario."
+    ],
+    "takeaway": "On an EC2 host running Docker, systemd commonly manages the Docker daemon."
+  },
+  "m08/p16/s1": {
+    "keyNotes": [
+      "The service-management lab tracker contains 35 practice tasks.",
+      "Start by verifying PID 1 before using systemd-specific tools.",
+      "Use the sandbox to distinguish service state from boot enablement."
+    ],
+    "takeaway": "Verify that PID 1 is systemd before using the lab tracker to practise separate runtime and boot settings."
+  },
+  "m08/p16/s2": {
+    "keyNotes": [
+      "Inspect the default systemd target before changing enablement.",
+      "Enable the test service and check the enablement symlinks, then disable it and confirm the change.",
+      "Use boot-specific service logs to see what actually ran."
+    ],
+    "takeaway": "Compare service enablement with boot-specific logs to verify what actually started."
+  },
+  "m08/p16/s3": {
+    "keyNotes": [
+      "Inspect logs using journalctl -u.",
+      "Check journal disk usage.",
+      "Lab 3 — Service logging — Filter logs by boot and time."
+    ],
+    "takeaway": "Inspect logs using journalctl -u."
+  },
+  "m08/p16/s4": {
+    "keyNotes": [
+      "Create a dedicated service user.",
+      "Write the Python HTTP application.",
+      "Create a systemd unit file."
+    ],
+    "takeaway": "Create a dedicated service user."
+  },
+  "m08/p16/s5": {
+    "keyNotes": [
+      "Verify automatic restart.",
+      "Inspect restart counters.",
+      "Configure service dependencies."
+    ],
+    "takeaway": "Lab 5 — Recovery and dependencies — Simulate an application crash."
+  },
+  "m08/p16/s6": {
+    "keyNotes": [
+      "Run the service as non-root.",
+      "Configure filesystem protections.",
+      "Apply memory and CPU limits."
+    ],
+    "takeaway": "Run the service as non-root."
+  },
+  "m08/p16/s7": {
+    "keyNotes": [
+      "Check whether a failed ExecStart path or an occupied TCP port explains the outage.",
+      "Investigate a restart loop by separating repeat failures from startup ordering at boot.",
+      "Write the root cause analysis around the evidence from the failed service."
+    ],
+    "takeaway": "Collect evidence for failed ExecStart, restart loops, and port conflicts before documenting the service incident."
+  },
+  "m08/p17/s1": {
+    "keyNotes": [
+      "What is systemd?",
+      "What is the difference between stop and disable?",
+      "What does daemon-reload do?"
+    ],
+    "takeaway": "Be ready to explain What is systemd and stop and disable with an example."
+  },
+  "m08/p18/s1": {
+    "keyNotes": [
+      "systemctl start — Start service.",
+      "systemctl stop — Stop service.",
+      "systemctl restart — Restart service."
+    ],
+    "takeaway": "systemctl start — Start service."
+  },
+  "m08/p19/s1": {
+    "keyNotes": [
+      "Next module: Linux Logging & Monitoring — journalctl, rsyslog, log rotation, /var/log, dmesg, sar, vmstat, iostat, performance metrics, alerting, and incident investigation.",
+      "Build a Linux application server using the following design.",
+      "For a more advanced implementation, automate the systemd unit deployment using Ansible and integrate service monitoring with Prometheus or CloudWatch."
+    ],
+    "takeaway": "Next module: Linux Logging & Monitoring — journalctl, rsyslog, log rotation, /var/log, dmesg, sar, vmstat, iostat, performance metrics, alerting, and incident investigation."
+  },
+  "m08/interactive-services/s1": {
+    "keyNotes": [
+      "Use --type=service or --type=target to narrow the list. list-unit-files reports installed unit files and enablement.",
+      "systemctl list-units reports loaded units.",
+      "Targets group units for an operational state. get-default reads the configured boot target and does not change it."
+    ],
+    "takeaway": "Use --type=service or --type=target to narrow the list. list-unit-files reports installed unit files and enablement.",
+    "remember": "systemctl list-units --type=target"
+  },
+  "m08/interactive-services/s2": {
+    "keyNotes": [
+      "Restart=on-failure requests another start after a qualifying failure.",
+      "RestartSec= can give the dependency or resource time to recover.",
+      "Inspect the effective Restart property after changing a unit and use the journal to diagnose repeated failures."
+    ],
+    "takeaway": "Restart=on-failure requests another start after a qualifying failure.",
+    "remember": "sudo systemctl daemon-reload"
+  },
+  "m08/interactive-services/s3": {
+    "keyNotes": [
+      "Wants= adds a weak dependency and Requires= adds a stronger dependency.",
+      "Inspect effective relationships with systemctl show -p After and systemctl list-dependencies.",
+      "sudo mkdir -p /etc/systemd/system/myapp.service.d creates directories."
+    ],
+    "takeaway": "Wants= adds a weak dependency and Requires= adds a stronger dependency.",
+    "remember": "sudo systemctl daemon-reload"
+  },
+  "m08/interactive-services/s4": {
+    "keyNotes": [
+      "ProtectSystem=full makes system directories read-only for the service.",
+      "sudo systemctl edit NAME opens an administrator drop-in.",
+      "Use systemctl cat NAME to show the main file and all loaded drop-in paths."
+    ],
+    "takeaway": "ProtectSystem=full makes system directories read-only for the service.",
+    "remember": "sudo systemctl daemon-reload"
+  }
+}

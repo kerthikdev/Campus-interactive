@@ -4604,5 +4604,278 @@
     "part": "p4",
     "module": "m16",
     "body": "### Script Execution & Permissions #### Key Topics Covered: - Making script directly executable: `chmod +x script.sh` -> `./script.sh` - Executing via shell interpreter: `bash script.sh` (does not require execute bit) - Sourcing script in current shell: `source script.sh` or `. script.sh` (runs in parent shell environment) - Subshell execution: `(cd /tmp && ls)` (preserves parent working directory and environment) ```bash # Make script executable chmod 750 /opt/scripts/deploy.sh # Execute in child process ./deploy.sh ``` #### Lesson Notes & Custom Content: *(Instructor content space — add specific lecture notes, video embeds, or lab guidelines here)*"
+  },
+  {
+    "route": "m02/interactive-basics/s1",
+    "title": "Everything is a file",
+    "part": "interactive-basics",
+    "module": "m02",
+    "body": "Linux represents ordinary files, devices and many kernel interfaces as paths. Which path you open matters: a regular file stores bytes, while a device or virtual interface can produce or consume them. Use /dev/null to discard output and /proc to read live system information where it is available. Device files and virtual files can behave differently from regular files. cat /dev/null echo discard > /dev/null; uname -s stat -c %F /dev/null cat /etc/hostname"
+  },
+  {
+    "route": "m01/interactive-basics/s2",
+    "title": "Users & privileges",
+    "part": "interactive-basics",
+    "module": "m01",
+    "body": "Your shell commonly uses $ for a regular prompt and # for a root prompt, but the prompt is configurable. Check the effective UID with id -u. UID 0 is root. sudo attempts an authorized command as another user, root by default. Run the smallest necessary command and return to ordinary privileges for everything else. cat /root/maintenance.txt id -u sudo id -u sudo cat /root/maintenance.txt"
+  },
+  {
+    "route": "m02/interactive-commands/s1",
+    "title": "Pipes & redirection",
+    "part": "interactive-commands",
+    "module": "m02",
+    "body": "A pipe connects the standard output of one program to the standard input of the next. Redirection connects a stream to a file: > replaces it, >> appends, < reads it and 2> captures standard error. Operators are applied left to right, so >output 2>&1 sends both streams to the file. Check the intended destination before overwriting it. ls absent.txt cat events.log | grep ERROR > errors.txt echo Reviewed >> todo.txt ls absent.txt 2> failure.txt"
+  },
+  {
+    "route": "m02/interactive-commands/s2",
+    "title": "Wildcards & quoting",
+    "part": "interactive-commands",
+    "module": "m02",
+    "body": "Bash expands unquoted *, ? and bracket patterns into matching pathnames before launching a command. Hidden names need an explicit leading dot unless shell options say otherwise. Quote a filename with spaces to pass one argument. Quoting a glob makes it literal. Verify the matches with a read-only command before using any wildcard to make changes. cat *.log > merged.txt cat ?.log cat \"daily report.txt\" > summary.txt cat [ab].log > merged.txt"
+  },
+  {
+    "route": "m02/interactive-commands/s3",
+    "title": "Viewing files",
+    "part": "interactive-commands",
+    "module": "m02",
+    "body": "head reads from the start and tail from the end. Use -n to choose the number of lines. Interactive less can page or search a large file without editing it. In a real terminal use / to search in less and q to exit. The virtual lab returns the file text for inspection rather than running the full-screen pager. tail -n 2 events.log head -n 2 events.log tail -n 2 events.log > handoff.txt less events.log"
+  },
+  {
+    "route": "m02/interactive-commands/s4",
+    "title": "Chaining & shortcuts",
+    "part": "interactive-commands",
+    "module": "m02",
+    "body": "&& runs the next command only after success, || only after failure, and ; regardless of the earlier exit status. The shell evaluates these operators using exit codes. Create interactive shortcuts with alias. In a real Bash session, Tab completes names, Ctrl+C interrupts the foreground command, Ctrl+D sends end-of-input, and Ctrl+L clears the display. ls missing.txt && echo Missing > fallback.txt mkdir build && cd build && pwd summary ls missing.txt || echo Missing > fallback.txt"
+  },
+  {
+    "route": "m02/interactive-files/s1",
+    "title": "Inspect: ls, stat & file",
+    "part": "interactive-files",
+    "module": "m02",
+    "body": "ls -l lists modes, owners and size. stat exposes exact metadata such as an inode and timestamps. file examines contents so a filename extension need not match the actual type. Filesystem flags add another control. lsattr shows flags such as immutable and append-only on supported filesystems. Use chattr only on the intended file and with the appropriate privileges. chmod 444 owned.txt file run.txt stat -c %a owned.txt lsattr owned.txt"
+  },
+  {
+    "route": "m02/interactive-files/s2",
+    "title": "Editing: nano & Vim",
+    "part": "interactive-files",
+    "module": "m02",
+    "body": "Nano is a modeless editor: type to edit, Ctrl+O writes the file and Ctrl+X exits. In Vim, i enters insert mode and Esc returns to normal mode. :wq writes and exits. Check the file after saving and use :q! in Vim to discard unintended changes. The virtual terminal supports basic open/save work and a deterministic batch form for automated checking. cat settings.env printf '%s\\n' reviewed | nano notes-draft.txt printf '%s\\n' READY | vim -es -c 'read /dev/stdin' -c '1delete' -c wq status.txt printf '%s\\n' MODE=review | nano settings.env"
+  },
+  {
+    "route": "m02/interactive-files/s3",
+    "title": "Links: ln & ln -s",
+    "part": "interactive-files",
+    "module": "m02",
+    "body": "A hard link adds a pathname for an existing inode on the same filesystem. Both names address the same bytes, and removing one name leaves the other usable. A symbolic link stores another path. A relative target is interpreted from the link’s directory. Removing or moving the target can leave the symbolic link dangling. cat current ln -s notes.txt current-note stat -c %h notes-alias cat current"
+  },
+  {
+    "route": "m02/interactive-files/s4",
+    "title": "Archive: tar & gzip",
+    "part": "interactive-files",
+    "module": "m02",
+    "body": "Tar bundles multiple paths and their metadata into one archive. Use tar -czf to create a gzip-compressed archive and tar -tzf to list it before extracting. Gzip compresses a byte stream. -k keeps the original file. Extract untrusted archives in an isolated destination and review entries before writing them. cat notes.txt.gz tar -czf project.tar.gz projects gzip -k notes.txt gzip -dc notes.txt.gz > recovered.txt"
+  },
+  {
+    "route": "m01/interactive-users/s1",
+    "title": "Account files",
+    "part": "interactive-users",
+    "module": "m01",
+    "body": "/etc/passwd records names, UID, primary GID, home and login shell. /etc/group maps group names to GIDs and lists supplementary members. NSS can also look up accounts from external directories. /etc/shadow stores password-aging data and password hashes or lock markers. Ordinary readers should use getent passwd or passwd -S for the account fields they actually need. getent passwd dev getent passwd mei stat -c %a /etc/shadow getent group dev"
+  },
+  {
+    "route": "m01/interactive-users/s2",
+    "title": "sudo & sudoers",
+    "part": "interactive-users",
+    "module": "m01",
+    "body": "Sudo evaluates policy before running a command. Keep administration commands narrow and review the exact user, target identity and command in the policy. Use visudo to edit in production and visudo -c to validate. For isolated drop-ins use -f to check a named file as well as reviewing how the main file includes it. sudo visudo -c -f /etc/sudoers.d/40-lab sudo visudo -c sudo id -u sudo visudo -c -f /etc/sudoers.d/40-lab"
+  },
+  {
+    "route": "m01/interactive-users/s3",
+    "title": "Password aging: chage",
+    "part": "interactive-users",
+    "module": "m01",
+    "body": "Use chage -l to inspect local password aging, -M for the maximum age and -W for the warning period. chage -d 0 sets the last change date to force a password change on the next eligible login. An absolute account expiry date controls the account independently. sudo chage -M 60 mei sudo chage -M 90 mei sudo chage -W 7 mei sudo chage -M 60 -W 14 mei"
+  },
+  {
+    "route": "m01/interactive-users/s4",
+    "title": "Service accounts & nologin",
+    "part": "interactive-users",
+    "module": "m01",
+    "body": "Give a daemon its own account to isolate files and privileges. An account can own application files and run a supervised process while using nologin as its login shell. Check the account with getent passwd. Choose a home only if the application needs one. A shell that blocks logins does not remove ownership or stop a service. getent passwd collector sudo useradd -r -s /usr/sbin/nologin reports sudo useradd -r -d /opt/metrics -s /usr/sbin/nologin metrics sudo usermod -s /usr/sbin/nologin collector"
+  },
+  {
+    "route": "m01/interactive-groups/s1",
+    "title": "Group files, id & groups",
+    "part": "interactive-groups",
+    "module": "m01",
+    "body": "/etc/group stores each group’s name, numeric identifier and supplementary member list. A user’s primary GID comes from the passwd record and can be absent from the group member list. groups lists names and id also reports numeric IDs. With a username argument they query the account database. With no username they inspect the running session credentials. groups Mei getent group dev id mei groups mei"
+  },
+  {
+    "route": "m01/interactive-groups/s2",
+    "title": "gpasswd & newgrp",
+    "part": "interactive-groups",
+    "module": "m01",
+    "body": "gpasswd -a USER GROUP adds supplementary membership and -d removes it. An already running process keeps its credentials when the account database changes. Open a new login or use newgrp GROUP to start a shell whose effective group is the selected group. Verify it with id -gn. newgrp dev sudo gpasswd -a alex dev sudo gpasswd -d mei dev id -gn"
+  },
+  {
+    "route": "m03/interactive-permissions/s1",
+    "title": "How Linux checks access",
+    "part": "interactive-permissions",
+    "module": "m03",
+    "body": "For a regular file, read, write and execute refer to its contents. For a directory, read lists names, write changes entries and execute allows traversal to a known name. The path must be traversable down to the file. Use namei -l to inspect path components separately. Changing a readable file cannot fix a directory that blocks traversal. sudo -u mei cat /srv/docs/readme sudo namei -l /srv/docs/readme sudo chmod 710 /srv/docs sudo -u mei cat /srv/docs/readme"
+  },
+  {
+    "route": "m03/interactive-permissions/s2",
+    "title": "umask",
+    "part": "interactive-permissions",
+    "module": "m03",
+    "body": "A process’s umask clears permission bits when files and directories are created. Ordinary files usually start from a requested mode of 666 and directories from 777. With mask 027 a normally created file has mode 640 and a directory has mode 750. Changing the mask has no effect on existing files. touch new.profile umask 027 umask 027; mkdir drafts umask 077; touch new.profile"
+  },
+  {
+    "route": "m03/interactive-permissions/s3",
+    "title": "Special bits: SUID, SGID, sticky",
+    "part": "interactive-permissions",
+    "module": "m03",
+    "body": "The leading octal mode digit selects special bits. Setuid on a supported executable changes effective UID. Setgid on a directory lets new entries inherit its owning group. The sticky bit on a writable shared directory limits removal and rename to authorized owners. The long listing may show uppercase S or T if the corresponding execute bit is clear. stat /usr/local/bin/demo-tool sudo chmod 2770 /srv/docs mkdir scratch; chmod 1777 scratch sudo chmod 0755 /usr/local/bin/demo-tool"
+  },
+  {
+    "route": "m03/interactive-permissions/s4",
+    "title": "ACLs: setfacl & getfacl",
+    "part": "interactive-permissions",
+    "module": "m03",
+    "body": "POSIX ACLs let you grant access to a named user or group. setfacl -m u:mei:r-- FILE grants read access to Mei. Path traversal permissions still apply. The ACL mask limits effective rights for named users and groups and for the owning group. Read the requested entry and mask with getfacl before widening permissions. setfacl -m u:mei:r-- memo setfacl -m u:mei:r-- memo getfacl memo getfacl memo"
+  },
+  {
+    "route": "m04/interactive-processes/s1",
+    "title": "Process states & the PID tree",
+    "part": "interactive-processes",
+    "module": "m04",
+    "body": "A PID names a running or recently exited process. Its PPID identifies its parent. Process states include running R, sleeping S, uninterruptible wait D, stopped T and zombie Z. A zombie already exited and is waiting for its parent to collect its status. Its parent relation matters when investigating reaping. A new process may reuse a PID later. kill -TERM 3891 ps -p 3120 -o pid,ppid,stat ps -p 3891 -o pid,stat,comm ps -p 3891 -o pid,ppid,stat"
+  },
+  {
+    "route": "m04/interactive-processes/s2",
+    "title": "/proc & htop",
+    "part": "interactive-processes",
+    "module": "m04",
+    "body": "/proc/PID/status exposes fields such as Name, State and PPid. It is generated from kernel state and disappears when the process is gone. htop is an interactive process viewer that can sort by resource use or display a tree. Installation is separate on many systems. The simulator displays a snapshot. cat /proc/9999/comm cat /proc/3120/status htop cat /proc/3120/comm"
+  },
+  {
+    "route": "m04/interactive-processes/s3",
+    "title": "pgrep & pkill",
+    "part": "interactive-processes",
+    "module": "m04",
+    "body": "pgrep lists matching PIDs. The -x flag matches a process name exactly. -a displays arguments, while -f changes matching to the full command line. pkill signals the matching processes. Preview the same selection with pgrep first to avoid signalling an adjacent workload. pgrep -x backup.sh pgrep -ax python pkill -TERM -x sleep pgrep -af backup.sh"
+  },
+  {
+    "route": "m04/interactive-processes/s4",
+    "title": "nohup & disown",
+    "part": "interactive-processes",
+    "module": "m04",
+    "body": "nohup arranges for a process to ignore SIGHUP. When output is still a terminal it normally goes to nohup.out. Use & to start the command in the background. disown removes a job from Bash’s job table without stopping it. For managed long-running production work prefer a supervisor that can report status and restart failures. ls nohup.out nohup sleep 300 & disown %1 ls nohup.out"
+  },
+  {
+    "route": "m04/interactive-processes/s5",
+    "title": "Troubleshoot a runaway process",
+    "part": "interactive-processes",
+    "module": "m04",
+    "body": "Start with a CPU-ranked snapshot and verify the target’s PID and command. A CPU percentage is an observation over a sampling interval, so compare the same workload before and after. A positive nice value lowers scheduling weight under contention. Prefer a graceful stop and verify that the exact process went away before escalating. kill -TERM 2930 ps aux --sort=-%cpu renice -n 10 -p 3120 kill -TERM 3120"
+  },
+  {
+    "route": "m08/interactive-services/s1",
+    "title": "List units & targets",
+    "part": "interactive-services",
+    "module": "m08",
+    "body": "systemctl list-units reports loaded units. Use --type=service or --type=target to narrow the list. list-unit-files reports installed unit files and enablement. Targets group units for an operational state. get-default reads the configured boot target and does not change it. systemctl list-units --type=target systemctl list-units --type=target systemctl get-default systemctl --failed --type=service"
+  },
+  {
+    "route": "m08/interactive-services/s2",
+    "title": "Restart policies",
+    "part": "interactive-services",
+    "module": "m08",
+    "body": "Restart=on-failure requests another start after a qualifying failure. Clean exit and explicit administrative stops have different semantics. RestartSec= can give the dependency or resource time to recover. Rate limits still apply. Inspect the effective Restart property after changing a unit and use the journal to diagnose repeated failures. sudo systemctl daemon-reload systemctl show -p Restart myapp sudo systemctl daemon-reload systemctl show -p Restart myapp"
+  },
+  {
+    "route": "m08/interactive-services/s3",
+    "title": "Dependencies & ordering",
+    "part": "interactive-services",
+    "module": "m08",
+    "body": "After= sets order when both units are in the transaction. Wants= adds a weak dependency and Requires= adds a stronger dependency. Ordering does not by itself pull in the other unit. Inspect effective relationships with systemctl show -p After and systemctl list-dependencies. Network consumers that require an online network typically combine Wants and After for network-online.target. systemctl show -p Requires nginx systemctl show -p After myapp systemctl list-dependencies myapp systemctl show -p Requires myapp"
+  },
+  {
+    "route": "m08/interactive-services/s4",
+    "title": "Edit a unit safely",
+    "part": "interactive-services",
+    "module": "m08",
+    "body": "sudo systemctl edit NAME opens an administrator drop-in. A successful edit reloads unit definitions. Use systemctl cat NAME to show the main file and all loaded drop-in paths. ProtectSystem=full makes system directories read-only for the service. NoNewPrivileges=yes prevents privilege gains through exec. Check requirements before applying hardening and restart affected services at the appropriate time. systemctl cat nginx systemctl show -p NoNewPrivileges myapp systemctl show -p ProtectSystem myapp systemctl cat myapp"
+  },
+  {
+    "route": "m05/interactive-packages/s1",
+    "title": "Repositories & trust",
+    "part": "interactive-packages",
+    "module": "m05",
+    "body": "APT reads repositories from /etc/apt/sources.list and sources under /etc/apt/sources.list.d/. Ubuntu 24.04 uses the deb822 ubuntu.sources file by default. RHEL 9 uses DNF repositories. APT verifies signed repository metadata and the hashes it publishes. A scoped Signed-By keyring controls whose signature can authorize a source. Review the publisher and key before trusting new repositories. cat /etc/os-release > apt-trust.txt grep Signed-By /etc/apt/sources.list.d/ubuntu.sources cat /etc/apt/sources.list.d/ubuntu.sources grep Signed-By /etc/apt/sources.list.d/ubuntu.sources > apt-trust.txt"
+  },
+  {
+    "route": "m05/interactive-packages/s2",
+    "title": "Holds & version pinning",
+    "part": "interactive-packages",
+    "module": "m05",
+    "body": "apt-mark hold keeps a package at its installed version in routine upgrades. Use showhold to review holds and unhold after the compatibility issue is resolved. APT preferences assign priorities to candidate versions. Inspect the selected version with apt-cache policy and document a removal date for temporary pins. sudo apt-mark hold curl sudo apt-mark hold curl apt-cache policy curl apt-mark showhold"
+  },
+  {
+    "route": "m05/interactive-packages/s3",
+    "title": "Patch management",
+    "part": "interactive-packages",
+    "module": "m05",
+    "body": "Define maintenance windows that account for service restarts and rollback. On Ubuntu, unattended-upgrades can select approved security origins. Inspect configured policy and preview before changing the host. Check pending security updates, report the expected package changes, and verify service health after the maintenance window. A dry run should leave installed versions unchanged. systemctl is-active nginx sudo unattended-upgrade --dry-run apt list --upgradable > upgrade-plan.txt systemctl is-active nginx"
+  },
+  {
+    "route": "m05/interactive-packages/s4",
+    "title": "pip & npm",
+    "part": "interactive-packages",
+    "module": "m05",
+    "body": "Use a Python virtual environment to isolate pip dependencies from the system interpreter. pip show inspects what is already installed. Modern distro Python can protect the base environment from direct writes. Node projects use package.json and usually commit a lockfile. Inspect locally installed versions with npm ls --depth=0; use npm ci in a build to reproduce a compatible lockfile. npm pkg get dependencies python3 -m venv .venv python3 -m pip show requests npm ls --depth=0"
+  },
+  {
+    "route": "m06/interactive-disks/s1",
+    "title": "Disk basics & naming",
+    "part": "interactive-disks",
+    "module": "m06",
+    "body": "sda commonly names a SCSI-style disk, including many SATA devices. vda is a common virtio-block name. NVMe devices use names such as nvme0n1. A partition on sda is named sda1, while an NVMe namespace uses a separator such as nvme0n1p1. Names can change across boots. Read the full device tree and use stable identifiers for persistent configuration. lsblk /dev/nvme0n11 lsblk -o NAME,TYPE /dev/nvme0n1 lsblk -d -o NAME,TYPE /dev/vda /dev/sda lsblk -o NAME,TYPE /dev/nvme0n1p1"
+  },
+  {
+    "route": "m06/interactive-disks/s2",
+    "title": "MBR vs GPT",
+    "part": "interactive-disks",
+    "module": "m06",
+    "body": "MBR stores primary entries in the first sector and permits four primary slots. An extended entry can contain logical partitions. The familiar 2 TiB addressing limit assumes 512-byte logical sectors. GPT uses primary and backup metadata and can hold more partition entries. Confirm firmware and interoperability constraints, then inspect the current table before choosing whether to change it. sudo parted -s /dev/sda mklabel gpt lsblk -d -o NAME,PTTYPE /dev/vda lsblk -d -o NAME,PTTYPE /dev/sda /dev/vda sudo parted -s /dev/sdb mklabel gpt"
+  },
+  {
+    "route": "m06/interactive-disks/s3",
+    "title": "partprobe & udev",
+    "part": "interactive-disks",
+    "module": "m06",
+    "body": "partprobe asks the kernel to reread the partition table. It cannot make an unsafe layout change to a busy device safe. Diagnose a reread failure before continuing. Udev processes device events and can populate links and properties asynchronously. udevadm settle waits for queued events and udevadm info shows attributes on a particular device. udevadm settle sudo partprobe /dev/sdb udevadm info --query=property --name=/dev/sdb1 udevadm settle"
+  },
+  {
+    "route": "m06/interactive-filesystems/s1",
+    "title": "tmpfs & special filesystems",
+    "part": "interactive-filesystems",
+    "module": "m06",
+    "body": "procfs exposes process and kernel information. sysfs exposes device and kernel objects. Neither is an ordinary disk volume. tmpfs stores files in virtual memory and can use swap. /run is commonly a tmpfs for runtime data. A temporary mount does not persist through reboot. sudo umount /mnt/scratch findmnt /sys sudo mount -t tmpfs -o size=16m tmpfs /mnt/scratch sudo umount /mnt/scratch"
+  },
+  {
+    "route": "m06/interactive-filesystems/s2",
+    "title": "ext4 vs XFS & inodes",
+    "part": "interactive-filesystems",
+    "module": "m06",
+    "body": "Ext4 and XFS both track metadata through inodes. A file can fail to be created when no free inodes remain even if free data blocks are available. df -i reports inode usage for mounted filesystems. Use lsblk -f to identify the filesystem type. tune2fs -l reads ext metadata and does not apply to XFS. sudo tune2fs -l /dev/sda1 df -i / lsblk -f /dev/sdb1 sudo tune2fs -l /dev/sda2"
+  },
+  {
+    "route": "m06/interactive-filesystems/s3",
+    "title": "Resize: resize2fs & xfs_growfs",
+    "part": "interactive-filesystems",
+    "module": "m06",
+    "body": "Verify the device is already larger before growing its filesystem. resize2fs operates on an ext filesystem’s device; ext4 can often grow mounted. Shrinking ext4 is an offline operation with separate checks. Use xfs_growfs on a mounted XFS filesystem. XFS does not support shrinking. Compare the device size and the mounted size after growth. sudo xfs_growfs /dev/sdb1 sudo resize2fs /dev/sdb1 sudo xfs_growfs /mnt/data df -h /mnt/data"
   }
 ]

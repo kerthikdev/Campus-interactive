@@ -2,24 +2,6 @@
 // [short label, section title, one-line summary]. course.js turns these into lessons
 // whose steps are the sections, so the structure is in place before the content.
 export const OUTLINES = {
-  disks: [
-    ['Overview', 'Disks, partitions and devices', 'How Linux names disks (/dev/sda, /dev/nvme0n1) and splits them into partitions.'],
-    ['lsblk', 'lsblk: list block devices', 'See every disk, partition, size and mount point as a tree.'],
-    ['fdisk', 'fdisk: partition MBR/GPT disks', 'Create, delete and inspect partitions interactively.'],
-    ['parted', 'parted: large disks and scripting', 'Partition GPT disks over 2 TB and script partitioning.'],
-    ['blkid', 'blkid: UUIDs and types', 'Find each filesystem’s UUID and type for reliable mounting.'],
-    ['Recap', 'Recap', 'lsblk to look, fdisk/parted to partition, blkid to identify.'],
-  ],
-  filesystems: [
-    ['Overview', 'What a filesystem is', 'ext4, xfs and friends: how files are organised on a partition.'],
-    ['mkfs', 'mkfs: create a filesystem', 'Format a partition as ext4 or xfs before you can store files on it.'],
-    ['df', 'df: free space per filesystem', 'Check how full each mounted filesystem is.'],
-    ['du', 'du: what is using the space', 'Measure directory sizes and find the space hogs.'],
-    ['mount', 'mount and /etc/fstab', 'Attach a filesystem to the tree, now and at every boot.'],
-    ['umount', 'umount: detach safely', 'Unmount cleanly and handle “target is busy”.'],
-    ['fsck', 'fsck: check and repair', 'Repair a damaged filesystem — only while unmounted.'],
-    ['Recap', 'Recap', 'mkfs to create, df and du to measure, mount/umount to attach, fsck to repair.'],
-  ],
   lvm: [
     ['Why LVM', 'Why LVM?', 'Flexible storage: resize and span disks without repartitioning.'],
     ['PV', 'Physical volumes', 'pvcreate turns disks or partitions into LVM building blocks.'],

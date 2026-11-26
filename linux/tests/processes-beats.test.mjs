@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import foundations from '../src/lessons/ch01-foundations.js';
 import chapters from '../src/lessons/ch03-processes.js';
 import { validateFoundationLesson } from '../scripts/validate-foundations.mjs';
-import { SECTIONS } from '../src/sections.js';
+import { LEGACY_SECTIONS as SECTIONS } from '../src/sections.js';
+import { migrateLearnLink } from '../src/lesson-order.js';
 import processLabs from '../src/practice-data/processes.json' with { type: 'json' };
 import { processPractice } from '../src/lessons/_process-management.js';
 
@@ -63,7 +64,7 @@ test('Practice provides all seven lesson labs in order with commands from their 
   assert.equal(labs.length, processes.steps.length);
   for (const [i, lab] of labs.entries()) {
     assert.equal(lab.id, 'learn-processes-' + (i + 1));
-    assert.equal(lab.learnLink, '#/processes/' + (i + 1));
+    assert.equal(lab.learnLink, migrateLearnLink('#/processes/' + (i + 1)));
     assert.deepEqual(lab.solution, processPractice[i].steps.flat().map(({ command }) => command));
     assert.equal(lab.goals.length, processes.steps[i].reveal.length);
   }

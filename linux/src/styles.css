@@ -590,13 +590,13 @@ h1 { margin: 2px 0 4px; font-size: 27px; line-height: 1.2; font-weight: 800; let
   display: flex; gap: 12px; margin: 4px 0 14px; padding: 12px;
   border-radius: 9px; border: 1px solid var(--violet-line); background: var(--violet);
 }
-.callout p { margin: 2px 0 0; font-size: 11px; line-height: 1.6; }
-.service-state-table {
+.callout :is(p, .callout__text) { margin: 2px 0 0; font-size: 11px; line-height: 1.6; }
+:is(.service-state-table, .package-tool-table, .disk-tool-table, .filesystem-table) {
   width: 100%; margin-top: 5px; border-collapse: collapse;
   text-align: left; font-size: 11px; line-height: 1.5;
 }
-.service-state-table :is(th, td) { padding: 4px 6px; border-bottom: 1px solid var(--violet-line); }
-.service-state-table tr:last-child td { border-bottom: 0; }
+:is(.service-state-table, .package-tool-table, .disk-tool-table, .filesystem-table) :is(th, td) { padding: 4px 6px; border-bottom: 1px solid var(--violet-line); }
+:is(.service-state-table, .package-tool-table, .disk-tool-table, .filesystem-table) tr:last-child td { border-bottom: 0; }
 .callout .eyebrow { font-size: 9px; color: var(--muted); }
 .callout__icon { width: 26px; height: 26px; flex-shrink: 0; display: grid; place-items: center; border: 1.5px solid var(--edge); border-radius: 7px; background: var(--sheet); }
 .callout--tip { background: color-mix(in srgb, var(--green) 45%, var(--card)); border-color: var(--green-2); }
@@ -611,10 +611,10 @@ h1 { margin: 2px 0 4px; font-size: 27px; line-height: 1.2; font-weight: 800; let
 .op--mod { background: var(--orange); color: var(--amber-ink); }
 .guide__nav { display: flex; gap: 8px; margin-top: 12px; }
 .guide__nav .btn--primary { flex: 1; }
-.main--canvas:has([data-metric="service"]) .guide__nav .btn--primary {
+.main--canvas:has(:is([data-metric="service"], [data-metric="package"])) .guide__nav .btn--primary {
   min-width: 0; white-space: normal; text-align: left;
 }
-.main--canvas:has([data-metric="service"]) .guide__nav .btn--primary svg { flex-shrink: 0; }
+.main--canvas:has(:is([data-metric="service"], [data-metric="package"])) .guide__nav .btn--primary svg { flex-shrink: 0; }
 .hints { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 10px; font-size: 9.5px; color: var(--muted); }
 .hints kbd { padding: 0 4px; }
 .learn-card { padding: 14px 16px; flex-shrink: 0; }
@@ -1015,5 +1015,43 @@ h1 { margin: 2px 0 4px; font-size: 27px; line-height: 1.2; font-weight: 800; let
     grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row;
   }
 }
+.stage--landscape .metrics:has([data-metric="package"]) {
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, .9fr) minmax(80px, .85fr) minmax(55px, .6fr);
+}
+@media (max-width: 699px) {
+  .stage--landscape .metrics:has([data-metric="package"]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row;
+  }
+}
+.stage--landscape .metrics:has([data-metric="device"]) {
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, .7fr) minmax(58px, .6fr);
+}
+@media (max-width: 699px) {
+  .stage--landscape .metrics:has([data-metric="device"]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row;
+  }
+}
+.stage--landscape .metrics:has([data-metric="use"]) {
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(42px, .58fr) minmax(60px, .7fr);
+}
+.stage--landscape .metrics:has([data-metric="purpose"]) {
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.55fr) minmax(60px, .55fr);
+}
+.callout:has(.filesystem-table) {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 8px;
+}
+.callout:has(.filesystem-table) > div { display: contents; }
+.callout__text:has(> .filesystem-table) { grid-column: 1 / -1; min-width: 0; overflow-x: auto; }
+.filesystem-table :is(th, td) { font-size: 10px; padding-inline: 2px; }
+.filesystem-table :is(th, code) { white-space: nowrap; }
+@media (max-width: 699px) {
+  .stage--landscape .metrics:has([data-metric="use"]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row;
+  }
+}
+.main--canvas:has(:is([data-metric="purpose"], [data-metric="use"])) .guide__nav .btn--primary {
+  min-width: 0; white-space: normal; text-align: left;
+}
+.main--canvas:has(:is([data-metric="purpose"], [data-metric="use"])) .guide__nav .btn--primary svg { flex-shrink: 0; }
 /* a stopped node: the ✕ replaces its icon */
 .node.is-down .node__deco > .node__icon { opacity: 0; }

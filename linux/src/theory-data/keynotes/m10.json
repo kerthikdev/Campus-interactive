@@ -1,0 +1,34 @@
+{
+  "m10/p1/s1": {
+    "keyNotes": [
+      "Create a compressed tar archive with -czvf and preview its contents with -tzvf.",
+      "Use tar -C to choose where extracted paths are written.",
+      "Use rsync archive mode for file metadata and check the effect of --delete before syncing."
+    ],
+    "takeaway": "Inspect an archive’s paths with tar -tzvf before choosing where to extract it."
+  },
+  "m10/p2/s1": {
+    "keyNotes": [
+      "A full backup captures the whole set, while incremental backups build on earlier backups.",
+      "rsync --link-dest references a previous snapshot and hard-links unchanged files.",
+      "Use find -mtime as a retention filter only after checking which paths it matches."
+    ],
+    "takeaway": "Keep the prior snapshot available when using rsync --link-dest to avoid copying unchanged files."
+  },
+  "m10/p3/s1": {
+    "keyNotes": [
+      "Copy-on-write snapshots preserve the old blocks as the source changes.",
+      "lvcreate -L 2G -s reserves 2 GB for the snapshot in the example.",
+      "Mount the snapshot read-only for backup and check application consistency before relying on it."
+    ],
+    "takeaway": "Use an appropriately sized LVM snapshot as a stable backup source while keeping application consistency in mind."
+  },
+  "m10/p4/s1": {
+    "keyNotes": [
+      "scp transfers backup files over SSH, with uppercase -P selecting a port.",
+      "Use sftp -b with a batch file to automate a sequence of transfers.",
+      "Choose a dedicated SSH key for unattended offsite backup access."
+    ],
+    "takeaway": "Use a scoped SSH identity for unattended backups and verify the destination path before transferring the archive."
+  }
+}

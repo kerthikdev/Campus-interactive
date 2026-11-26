@@ -91,7 +91,7 @@
       "code": 2,
       "message": "No output."
     },
-    "learnLink": "#/users/2",
+    "learnLink": "#/users/3",
     "fixtures": {},
     "checks": [
       {
@@ -253,7 +253,8 @@
       "getent passwd bob"
     ],
     "source": "c1-theory",
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/users/2"
   },
   {
     "id": "c1-lab-passwords",
@@ -347,7 +348,7 @@
       "code": 1,
       "message": "passwd: Permission denied."
     },
-    "learnLink": "#/users/5",
+    "learnLink": "#/users/7",
     "fixtures": {
       "accounts": {
         "alice": {
@@ -472,7 +473,8 @@
       "sudo passwd -S alice"
     ],
     "source": "c1-theory",
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/users/5"
   },
   {
     "id": "l_1_guide-fixture-dea7f1b88d71",
@@ -575,7 +577,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/users/2",
+    "learnLink": "#/users/3",
     "fixtures": {},
     "checks": [
       {
@@ -624,7 +626,8 @@
       "lesson": "l_1_guide",
       "markdownLine": 124
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/users/2"
   },
   {
     "id": "l_1_guide-b589aec0dfc9",
@@ -652,7 +655,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/users/2",
+    "learnLink": "#/users/3",
     "fixtures": {},
     "checks": [
       {
@@ -701,7 +704,8 @@
       "lesson": "l_1_guide",
       "markdownLine": 130
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/users/2"
   },
   {
     "id": "l_1_guide-6ea95d6edcca",
@@ -729,7 +733,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/users/2",
+    "learnLink": "#/users/3",
     "fixtures": {},
     "checks": [
       {
@@ -788,7 +792,8 @@
       "lesson": "l_1_guide",
       "markdownLine": 138
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/users/2"
   },
   {
     "id": "l_1_guide-fixture-d8bfafedf22f",
@@ -818,7 +823,7 @@
       "id developer1"
     ],
     "commonMistake": null,
-    "learnLink": "#/users/2",
+    "learnLink": "#/users/3",
     "fixtures": {
       "files": {},
       "accounts": {
@@ -858,7 +863,8 @@
       "lesson": "l_1_guide",
       "markdownLine": 158
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/users/2"
   },
   {
     "id": "l_1_guide-fixture-a94d6d28f1da",
@@ -888,7 +894,7 @@
       "getent passwd developer1"
     ],
     "commonMistake": null,
-    "learnLink": "#/users/2",
+    "learnLink": "#/users/3",
     "fixtures": {
       "files": {},
       "accounts": {
@@ -928,7 +934,8 @@
       "lesson": "l_1_guide",
       "markdownLine": 159
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/users/2"
   },
   {
     "id": "l_1_guide-fixture-20ede1d1316a",
@@ -958,7 +965,7 @@
       "ls -ld /home/developer1"
     ],
     "commonMistake": null,
-    "learnLink": "#/users/2",
+    "learnLink": "#/users/3",
     "fixtures": {
       "files": {},
       "accounts": {
@@ -998,7 +1005,8 @@
       "lesson": "l_1_guide",
       "markdownLine": 160
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/users/2"
   },
   {
     "id": "l_1_guide-fixture-1af066b05209",
@@ -1026,7 +1034,7 @@
     "expectedOutput": "passwd: password updated successfully\n[Simulated password set. No password was collected.]",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/users/2",
+    "learnLink": "#/users/3",
     "fixtures": {
       "files": {},
       "accounts": {
@@ -1084,7 +1092,8 @@
       "lesson": "l_1_guide",
       "markdownLine": 166
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/users/2"
   },
   {
     "id": "l_1_guide-c6434e6f5b57",
@@ -1112,7 +1121,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/users/2",
+    "learnLink": "#/users/3",
     "fixtures": {},
     "checks": [
       {
@@ -1171,7 +1180,8 @@
       "lesson": "l_1_guide",
       "markdownLine": 190
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/users/2"
   },
   {
     "id": "l_1_guide-fixture-a6662aae871c",
@@ -1201,7 +1211,7 @@
       "id appadmin"
     ],
     "commonMistake": null,
-    "learnLink": "#/users/2",
+    "learnLink": "#/users/3",
     "fixtures": {
       "files": {},
       "accounts": {
@@ -1240,7 +1250,8 @@
       "lesson": "l_1_guide",
       "markdownLine": 196
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/users/2"
   },
   {
     "id": "l_1_guide-9c4938724580",
@@ -1268,7 +1279,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/users/2",
+    "learnLink": "#/users/3",
     "fixtures": {},
     "checks": [
       {
@@ -1336,7 +1347,8 @@
       "lesson": "l_1_guide",
       "markdownLine": 210
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/users/2"
   },
   {
     "id": "l_1_guide-fixture-80242d7252f6",
@@ -1366,7 +1378,7 @@
       "getent passwd deployer"
     ],
     "commonMistake": null,
-    "learnLink": "#/users/2",
+    "learnLink": "#/users/3",
     "fixtures": {
       "files": {},
       "accounts": {
@@ -1405,7 +1417,8 @@
       "lesson": "l_1_guide",
       "markdownLine": 216
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/users/2"
   },
   {
     "id": "l_1_guide-81203ffbe342",
@@ -1433,7 +1446,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/users/2",
+    "learnLink": "#/users/3",
     "fixtures": {},
     "checks": [
       {
@@ -1482,7 +1495,8 @@
       "lesson": "l_1_guide",
       "markdownLine": 225
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/users/2"
   },
   {
     "id": "l_1_guide-fixture-783b525351f9",
@@ -1510,7 +1524,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/users/4",
+    "learnLink": "#/users/6",
     "fixtures": {
       "files": {},
       "accounts": {
@@ -1566,7 +1580,8 @@
       "lesson": "l_1_guide",
       "markdownLine": 245
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/users/4"
   },
   {
     "id": "l_1_guide-fixture-43b3cf0bdf0c",
@@ -1594,7 +1609,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/users/4",
+    "learnLink": "#/users/6",
     "fixtures": {
       "files": {},
       "accounts": {
@@ -1651,7 +1666,8 @@
       "lesson": "l_1_guide",
       "markdownLine": 251
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/users/4"
   },
   {
     "id": "l_1_guide-fixture-2c0c18c7dc0e",
@@ -1679,7 +1695,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/users/4",
+    "learnLink": "#/users/6",
     "fixtures": {
       "files": {},
       "accounts": {
@@ -1749,7 +1765,8 @@
       "lesson": "l_1_guide",
       "markdownLine": 257
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/users/4"
   },
   {
     "id": "l_1_guide-fixture-bf046cfad616",
@@ -1777,7 +1794,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/users/4",
+    "learnLink": "#/users/6",
     "fixtures": {
       "files": {},
       "accounts": {
@@ -1833,7 +1850,8 @@
       "lesson": "l_1_guide",
       "markdownLine": 263
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/users/4"
   },
   {
     "id": "l_1_guide-fixture-77bc30b4711d",
@@ -1861,7 +1879,7 @@
     "expectedOutput": "passwd: password changed.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/users/5",
+    "learnLink": "#/users/7",
     "fixtures": {
       "files": {},
       "accounts": {
@@ -1918,7 +1936,8 @@
       "lesson": "l_1_guide",
       "markdownLine": 274
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/users/5"
   },
   {
     "id": "l_1_guide-fixture-0ecf13bc5dc1",
@@ -1946,7 +1965,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/users/4",
+    "learnLink": "#/users/6",
     "fixtures": {
       "files": {},
       "accounts": {
@@ -2003,7 +2022,8 @@
       "lesson": "l_1_guide",
       "markdownLine": 280
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/users/4"
   },
   {
     "id": "l_1_guide-fixture-4029a9df5e91",
@@ -2031,7 +2051,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/users/4",
+    "learnLink": "#/users/6",
     "fixtures": {
       "files": {},
       "accounts": {
@@ -2088,7 +2108,8 @@
       "lesson": "l_1_guide",
       "markdownLine": 290
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/users/4"
   },
   {
     "id": "l_1_guide-fixture-03fc83a6be0e",
@@ -2118,7 +2139,7 @@
       "sudo passwd -S developer1"
     ],
     "commonMistake": null,
-    "learnLink": "#/users/5",
+    "learnLink": "#/users/7",
     "fixtures": {
       "files": {},
       "accounts": {
@@ -2158,7 +2179,8 @@
       "lesson": "l_1_guide",
       "markdownLine": 296
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/users/5"
   },
   {
     "id": "l_1_guide-fixture-c55ebc9a8352",
@@ -2186,7 +2208,7 @@
     "expectedOutput": "Last password change\t\t: Nov 22, 2026\nAccount expires\t\t\t: never\nMinimum number of days between password change\t: 0\nMaximum number of days between password change\t: 99999",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/users/5",
+    "learnLink": "#/users/7",
     "fixtures": {
       "files": {},
       "accounts": {
@@ -2226,7 +2248,8 @@
       "lesson": "l_1_guide",
       "markdownLine": 297
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/users/5"
   },
   {
     "id": "l_1_guide-fixture-924736e38925",
@@ -2254,7 +2277,7 @@
     "expectedOutput": "passwd: password changed.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/users/5",
+    "learnLink": "#/users/7",
     "fixtures": {
       "files": {},
       "accounts": {
@@ -2312,7 +2335,8 @@
       "lesson": "l_1_guide",
       "markdownLine": 303
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/users/5"
   },
   {
     "id": "l_1_guide-fixture-9fb76a9bcc7f",
@@ -2340,7 +2364,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/users/6",
+    "learnLink": "#/users/9",
     "fixtures": {
       "files": {},
       "accounts": {
@@ -2396,7 +2420,8 @@
       "lesson": "l_1_guide",
       "markdownLine": 313
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/users/6"
   },
   {
     "id": "l_1_guide-fixture-069731373d41",
@@ -2424,7 +2449,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/users/6",
+    "learnLink": "#/users/9",
     "fixtures": {
       "files": {},
       "accounts": {
@@ -2485,7 +2510,8 @@
       "lesson": "l_1_guide",
       "markdownLine": 319
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/users/6"
   },
   {
     "id": "l_1_guide-fixture-37ec57b89fe8",
@@ -3182,7 +3208,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/users/5",
+    "learnLink": "#/users/7",
     "fixtures": {
       "files": {},
       "accounts": {
@@ -3246,7 +3272,8 @@
       "lesson": "l_1_guide",
       "markdownLine": 694
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/users/5"
   },
   {
     "id": "l_1_guide-fixture-f35ea5f14871",
@@ -3274,7 +3301,7 @@
     "expectedOutput": "passwd: password expiry information changed.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/users/5",
+    "learnLink": "#/users/7",
     "fixtures": {
       "files": {},
       "accounts": {
@@ -3338,7 +3365,8 @@
       "lesson": "l_1_guide",
       "markdownLine": 700
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/users/5"
   },
   {
     "id": "l_1_guide-fixture-bdbfa7d03b03",
@@ -3366,7 +3394,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/users/5",
+    "learnLink": "#/users/7",
     "fixtures": {
       "files": {},
       "accounts": {
@@ -3433,7 +3461,8 @@
       "lesson": "l_1_guide",
       "markdownLine": 710
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/users/5"
   },
   {
     "id": "l_1_guide-fixture-bad44912c99e",
@@ -3461,7 +3490,7 @@
     "expectedOutput": "Last password change\t\t: Nov 22, 2026\nAccount expires\t\t\t: never\nMinimum number of days between password change\t: 0\nMaximum number of days between password change\t: 99999",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/users/5",
+    "learnLink": "#/users/7",
     "fixtures": {
       "files": {},
       "accounts": {
@@ -3506,7 +3535,8 @@
       "lesson": "l_1_guide",
       "markdownLine": 728
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/users/5"
   },
   {
     "id": "l_1_guide-c0f709dd29b3",
@@ -3666,7 +3696,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/users/4",
+    "learnLink": "#/users/6",
     "fixtures": {
       "files": {},
       "accounts": {
@@ -3730,7 +3760,8 @@
       "lesson": "l_1_guide",
       "markdownLine": 918
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/users/4"
   },
   {
     "id": "l_1_guide-97ebd2c2c8fc",
@@ -3868,7 +3899,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/users/2",
+    "learnLink": "#/users/3",
     "fixtures": {},
     "checks": [
       {
@@ -3927,7 +3958,8 @@
       "lesson": "l_1_guide",
       "markdownLine": 1090
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/users/2"
   },
   {
     "id": "l_1_guide-fixture-2b6c4f113bad",
@@ -4032,7 +4064,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/users/2",
+    "learnLink": "#/users/3",
     "fixtures": {},
     "checks": [
       {
@@ -4081,7 +4113,8 @@
       "lesson": "l_1_guide",
       "markdownLine": 1191
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/users/2"
   },
   {
     "id": "l_1_guide-fixture-820a39e0bf8a",
@@ -4459,7 +4492,7 @@
       "sudo find /srv -xdev -uid 1500 -print"
     ],
     "commonMistake": null,
-    "learnLink": "#/users/6",
+    "learnLink": "#/users/9",
     "fixtures": {},
     "checks": [
       {
@@ -4486,7 +4519,8 @@
       "lesson": "l_1_guide",
       "markdownLine": 1388
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/users/6"
   },
   {
     "id": "ptask_1_1",
@@ -4718,7 +4752,7 @@
       "code": 1,
       "message": "passwd: Permission denied."
     },
-    "learnLink": "#/users/5",
+    "learnLink": "#/users/7",
     "fixtures": {
       "accounts": {
         "alice": {
@@ -4871,7 +4905,8 @@
         "text": "Configure account expiration.",
         "checked": true
       }
-    ]
+    ],
+    "learnLinkBeforeTopics": "#/users/5"
   },
   {
     "id": "ptask_1_3",
@@ -5155,7 +5190,7 @@
       "code": 1,
       "message": "id: ‘tester1’: no such user"
     },
-    "learnLink": "#/users/2",
+    "learnLink": "#/users/3",
     "fixtures": {},
     "checks": [
       {
@@ -5565,7 +5600,8 @@
         "text": "Explain the difference between useradd, usermod and userdel.",
         "checked": false
       }
-    ]
+    ],
+    "learnLinkBeforeTopics": "#/users/2"
   },
   {
     "id": "asgn_1_2",
@@ -5709,7 +5745,7 @@
       "code": 1,
       "message": "cat: /etc/shadow: Permission denied"
     },
-    "learnLink": "#/users/5",
+    "learnLink": "#/users/7",
     "fixtures": {
       "accounts": {
         "developer1": {
@@ -5990,7 +6026,8 @@
         "text": "Verify sudo permissions.",
         "checked": true
       }
-    ]
+    ],
+    "learnLinkBeforeTopics": "#/users/5"
   },
   {
     "id": "asgn_1_3",
@@ -6036,5 +6073,2504 @@
     ],
     "goals": [],
     "learnLink": "#/users/1"
+  },
+  {
+    "id": "audit-users-home-skeleton",
+    "section": "users",
+    "title": "Create a service account with a custom home",
+    "level": "Beginner",
+    "scenario": "An application needs an account with a custom home, a supplementary group and no interactive shell.",
+    "goals": [
+      "Inspect the defaults and create the account.",
+      "Verify the directory skeleton and group membership.",
+      "Confirm that an interactive login is denied."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "UID_MIN 1000\nSYS_UID_MIN 100"
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": ".  ..  .bashrc  .profile"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "uid=1001(build) gid=1002(build) groups=1002(build),1001(builders)"
+      },
+      {
+        "goal": 2,
+        "exitCode": 1,
+        "output": "This account is currently not available."
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the grep operation and inspect its exit status.",
+        "grep …\nsudo groupadd …\nsudo useradd -m -d -s -G …",
+        "grep UID_MIN /etc/login.defs\nsudo groupadd builders\nsudo useradd -m -d /home/build -s /usr/sbin/nologin -G builders build"
+      ],
+      [
+        "Choose the directory or file to inspect. Options control which details are shown.",
+        "ls -a …\nid …",
+        "ls -a /home/build\nid build"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the su operation and inspect its exit status.",
+        "sudo su …",
+        "sudo su - build 2>&1"
+      ]
+    ],
+    "expectedOutput": "This account is currently not available.",
+    "verify": [
+      "ls -a /home/build",
+      "id build"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/users/10",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "grep UID_MIN /etc/login.defs",
+                "code": 0,
+                "contains": "1000"
+              },
+              {
+                "command": "sudo groupadd builders",
+                "code": 0
+              },
+              {
+                "command": "sudo useradd -m -d /home/build -s /usr/sbin/nologin -G builders build",
+                "code": 0
+              }
+            ]
+          },
+          {
+            "kind": "file",
+            "path": "/home/build",
+            "fields": {
+              "type": "dir",
+              "mode": "rwxr-x---",
+              "owner": "build",
+              "group": "build"
+            }
+          },
+          {
+            "kind": "file",
+            "path": "/home/build/.profile",
+            "fields": {
+              "type": "file",
+              "content": "# Default login profile\n",
+              "mode": "rw-r--r--",
+              "owner": "build",
+              "group": "build"
+            }
+          },
+          {
+            "kind": "file",
+            "path": "/home/build/.bashrc",
+            "fields": {
+              "type": "file",
+              "content": "# User Bash settings\n",
+              "mode": "rw-r--r--",
+              "owner": "build",
+              "group": "build"
+            }
+          },
+          {
+            "kind": "state",
+            "path": [
+              "accounts",
+              "build"
+            ],
+            "value": {
+              "uid": 1001,
+              "group": "build",
+              "groups": [
+                "builders"
+              ],
+              "home": "/home/build",
+              "shell": "/usr/sbin/nologin"
+            }
+          },
+          {
+            "kind": "state",
+            "path": [
+              "groups",
+              "builders"
+            ],
+            "value": 1001
+          },
+          {
+            "kind": "state",
+            "path": [
+              "groups",
+              "build"
+            ],
+            "value": 1002
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "ls -a /home/build",
+                "code": 0,
+                "contains": ".profile"
+              },
+              {
+                "command": "id build",
+                "code": 0,
+                "contains": "(builders)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo su - build 2>&1",
+                "code": 1,
+                "contains": "account is currently not available"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "grep UID_MIN /etc/login.defs",
+      "sudo groupadd builders",
+      "sudo useradd -m -d /home/build -s /usr/sbin/nologin -G builders build",
+      "ls -a /home/build",
+      "id build",
+      "sudo su - build 2>&1"
+    ],
+    "source": "learn",
+    "manual": [],
+    "learnLinkBeforeTopics": "#/users/2"
+  },
+  {
+    "id": "audit-users-logins-and-policy",
+    "section": "users",
+    "title": "Observe sessions and validate sudoers",
+    "level": "Beginner",
+    "scenario": "Distinguish past login activity from the current session and verify an existing policy file.",
+    "goals": [
+      "Identify active and historical sessions.",
+      "Validate the virtual sudoers file and inspect your policy."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "alex     pts/0        2026-11-25 08:00 (192.0.2.12)"
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": " 09:41:02 up 12 days,  3:07,  1 user,  load average: 0.21, 0.34, 0.30\nUSER     TTY      FROM             LOGIN@   IDLE   WHAT\nalex     pts/0    192.0.2.12       08:00    0.00s  -bash"
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "alex     pts/0        192.0.2.12       Wed Nov 25 08:00   still logged in\nalex     pts/0        192.0.2.12       Tue Nov 24 08:00 - 08:27  (00:27)"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "/etc/sudoers: parsed OK"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "User alex may run the following commands on web01:\n    (ALL : ALL) ALL"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the who operation and inspect its exit status.",
+        "who\nw\nlast",
+        "who\nw\nlast"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the visudo operation and inspect its exit status.",
+        "sudo visudo -c …\nsudo -l -l …",
+        "sudo visudo -c\nsudo -l"
+      ]
+    ],
+    "expectedOutput": "User alex may run the following commands on web01:\n    (ALL : ALL) ALL",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/users/4",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "who",
+                "code": 0,
+                "contains": "pts/0"
+              },
+              {
+                "command": "w",
+                "code": 0,
+                "contains": "load average"
+              },
+              {
+                "command": "last",
+                "code": 0,
+                "contains": "still logged in"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo visudo -c",
+                "code": 0,
+                "contains": "parsed OK"
+              },
+              {
+                "command": "sudo -l",
+                "code": 0,
+                "contains": "(ALL : ALL)"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "who",
+      "w",
+      "last",
+      "sudo visudo -c",
+      "sudo -l"
+    ],
+    "source": "learn",
+    "manual": [],
+    "learnLinkBeforeTopics": "#/users/3"
+  },
+  {
+    "id": "guided-users-lookup-account",
+    "section": "users",
+    "title": "Inspect a local account record",
+    "level": "Beginner",
+    "kind": "guided",
+    "track": "guided",
+    "brief": "Guided · Find Alex’s account and its home directory.",
+    "scenario": "Find Alex’s account and its home directory.",
+    "goals": [
+      "Read Alex’s UID, home path and shell."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "alex:x:1000:1000:Alex:/home/alex:/bin/bash"
+      }
+    ],
+    "hints": [
+      [
+        "Look up a single user record in the passwd database.",
+        "getent …",
+        "getent passwd alex"
+      ]
+    ],
+    "expectedOutput": "Read Alex’s UID, home path and shell.",
+    "verify": [],
+    "commonMistake": {
+      "command": "cd /no-such-directory",
+      "code": 1,
+      "message": "cd: /no-such-directory: No such file or directory",
+      "unmetGoals": [
+        "Read Alex’s UID, home path and shell."
+      ]
+    },
+    "whyItWorks": "getent follows the configured name-service databases.",
+    "learnLink": "#/users/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "getent",
+          "grep"
+        ],
+        "contains": [
+          "alex:x:1000:",
+          "/home/alex:/bin/bash"
+        ]
+      }
+    ],
+    "solution": [
+      "getent passwd alex"
+    ],
+    "source": "workplace"
+  },
+  {
+    "id": "guided-users-single-command-as",
+    "section": "users",
+    "title": "Run one command as Priya",
+    "level": "Beginner",
+    "kind": "guided",
+    "track": "guided",
+    "brief": "Guided · Verify the effective user in a single elevated command.",
+    "scenario": "Verify the effective user in a single elevated command.",
+    "goals": [
+      "Show Priya’s effective identity and leave the session as Alex."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "priya"
+      }
+    ],
+    "hints": [
+      [
+        "Select the target user for a single command.",
+        "sudo -u priya whoami",
+        "sudo -u priya whoami"
+      ]
+    ],
+    "expectedOutput": "Show Priya’s effective identity and leave the session as Alex.",
+    "verify": [],
+    "commonMistake": {
+      "command": "whoami",
+      "code": 0,
+      "message": "alex",
+      "unmetGoals": [
+        "Show Priya’s effective identity and leave the session as Alex."
+      ]
+    },
+    "whyItWorks": "The invoking shell remains Alex while the selected program runs as Priya.",
+    "learnLink": "#/users/4",
+    "fixtures": {
+      "groups": {
+        "dev": 2300,
+        "docker": 2301
+      },
+      "accounts": {
+        "priya": {
+          "uid": 1001,
+          "group": "priya",
+          "home": "/home/priya",
+          "shell": "/bin/bash",
+          "groups": [
+            "dev"
+          ],
+          "createHome": true,
+          "password": true
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "observed",
+            "tools": [
+              "whoami",
+              "id"
+            ],
+            "contains": [
+              "priya"
+            ]
+          },
+          {
+            "kind": "state",
+            "path": [
+              "user"
+            ],
+            "value": "alex"
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo -u priya whoami"
+    ],
+    "source": "workplace",
+    "learnLinkBeforeTopics": "#/users/3"
+  },
+  {
+    "id": "independent-users-rename-account-home",
+    "section": "users",
+    "title": "Reconcile a corrected login name",
+    "level": "Intermediate",
+    "kind": "independent",
+    "track": "independent",
+    "brief": "Independent · Rename Priya to priyap and move her home to match.",
+    "scenario": "Rename Priya to priyap and move her home to match.",
+    "goals": [
+      "Move the account and home without changing its UID."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Change the login and then move its home to the corrected path.",
+        "sudo usermod …\nsudo usermod …",
+        "sudo usermod -l priyap priya\nsudo usermod -d /home/priyap -m priyap"
+      ]
+    ],
+    "expectedOutput": "Move the account and home without changing its UID.",
+    "verify": [],
+    "commonMistake": {
+      "command": "sudo usermod -l root priya",
+      "code": 9,
+      "message": "usermod: user 'root' already exists or is invalid",
+      "unmetGoals": [
+        "Move the account and home without changing its UID."
+      ]
+    },
+    "whyItWorks": "A login rename and moving its home are separate changes.",
+    "learnLink": "#/users/6",
+    "fixtures": {
+      "groups": {
+        "dev": 2300,
+        "docker": 2301
+      },
+      "accounts": {
+        "priya": {
+          "uid": 1001,
+          "group": "priya",
+          "home": "/home/priya",
+          "shell": "/bin/bash",
+          "groups": [
+            "dev"
+          ],
+          "createHome": true,
+          "password": true
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "state",
+            "path": [
+              "accounts",
+              "priya"
+            ],
+            "absent": true
+          },
+          {
+            "kind": "state",
+            "path": [
+              "accounts",
+              "priyap",
+              "uid"
+            ],
+            "value": 1001
+          },
+          {
+            "kind": "file",
+            "path": "/home/priya",
+            "absent": true
+          },
+          {
+            "kind": "file",
+            "path": "/home/priyap",
+            "fields": {
+              "type": "dir"
+            },
+            "contains": []
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo usermod -l priyap priya",
+      "sudo usermod -d /home/priyap -m priyap"
+    ],
+    "source": "workplace",
+    "learnLinkBeforeTopics": "#/users/4"
+  },
+  {
+    "id": "independent-users-expire-interactive-login",
+    "section": "users",
+    "title": "Set a separation date for a temporary login",
+    "level": "Intermediate",
+    "kind": "independent",
+    "track": "independent",
+    "brief": "Independent · Priya has an access end date. Retain her home and record the new account expiration.",
+    "scenario": "Priya has an access end date. Retain her home and record the new account expiration.",
+    "goals": [
+      "Set the account expiration to 2026-12-15.",
+      "Verify the account expiration in the local policy output."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "Last password change\t\t: Nov 22, 2026\nAccount expires\t\t\t: 2026-12-15\nMinimum number of days between password change\t: 0\nMaximum number of days between password change\t: 99999"
+      }
+    ],
+    "hints": [
+      [
+        "Set the account expiration field without deleting the login.",
+        "sudo usermod …",
+        "sudo usermod -e 2026-12-15 priya"
+      ],
+      [
+        "Inspect the password aging report for account expiration.",
+        "sudo chage …",
+        "sudo chage -l priya"
+      ]
+    ],
+    "expectedOutput": "Verify the account expiration in the local policy output.",
+    "verify": [],
+    "commonMistake": {
+      "command": "sudo passwd -l priya",
+      "code": 0,
+      "message": "passwd: password changed.",
+      "unmetGoals": [
+        "Set the account expiration to 2026-12-15.",
+        "Verify the account expiration in the local policy output."
+      ]
+    },
+    "whyItWorks": "Account expiration controls the login without removing files or changing the password aging policy.",
+    "learnLink": "#/users/11",
+    "fixtures": {
+      "groups": {
+        "dev": 2300,
+        "docker": 2301
+      },
+      "accounts": {
+        "priya": {
+          "uid": 1001,
+          "group": "priya",
+          "home": "/home/priya",
+          "shell": "/bin/bash",
+          "groups": [
+            "dev"
+          ],
+          "createHome": true,
+          "password": true
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "state",
+            "path": [
+              "accounts",
+              "priya",
+              "expires"
+            ],
+            "value": "2026-12-15"
+          },
+          {
+            "kind": "file",
+            "path": "/home/priya",
+            "fields": {
+              "owner": "priya",
+              "type": "dir"
+            },
+            "contains": []
+          }
+        ]
+      },
+      {
+        "kind": "observed",
+        "tools": [
+          "chage"
+        ],
+        "contains": [
+          "2026-12-15"
+        ]
+      }
+    ],
+    "solution": [
+      "sudo usermod -e 2026-12-15 priya",
+      "sudo chage -l priya"
+    ],
+    "source": "workplace",
+    "learnLinkBeforeTopics": "#/users/7"
+  },
+  {
+    "id": "work-users-onboard-priya",
+    "section": "users",
+    "title": "Onboard Priya to the platform team",
+    "level": "Beginner",
+    "kind": "task",
+    "track": "independent",
+    "brief": "Access request · Create Priya with a home, team access and a first-login password reset.",
+    "scenario": "Create Priya with a home, team access and a first-login password reset.",
+    "goals": [
+      "Create Priya with a Bash login and a home.",
+      "Add Priya to dev and docker and expire the temporary password."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "passwd: password updated successfully\n[Simulated password set. No password was collected.]"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "passwd: password expiry information changed."
+      }
+    ],
+    "hints": [
+      [
+        "Select the home creation and shell options.",
+        "sudo useradd …",
+        "sudo useradd -m -s /bin/bash priya"
+      ],
+      [
+        "Append supplementary memberships and expire the password after setting it.",
+        "sudo usermod …\nsudo passwd …\nsudo passwd …",
+        "sudo usermod -aG dev,docker priya\nsudo passwd priya\nsudo passwd -e priya"
+      ]
+    ],
+    "expectedOutput": "Add Priya to dev and docker and expire the temporary password.",
+    "verify": [],
+    "commonMistake": {
+      "command": "sudo usermod -aG dev,docker priya",
+      "code": 6,
+      "message": "usermod: user 'priya' does not exist",
+      "unmetGoals": [
+        "Create Priya with a Bash login and a home.",
+        "Add Priya to dev and docker and expire the temporary password."
+      ]
+    },
+    "whyItWorks": "A login account and its membership are recorded separately. Force a password change after setting the initial virtual password.",
+    "learnLink": "#/users/3",
+    "fixtures": {
+      "groups": {
+        "dev": 2300,
+        "docker": 2301
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "state",
+            "path": [
+              "accounts",
+              "priya",
+              "shell"
+            ],
+            "value": "/bin/bash"
+          },
+          {
+            "kind": "file",
+            "path": "/home/priya",
+            "fields": {
+              "type": "dir",
+              "owner": "priya"
+            },
+            "contains": []
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "state",
+            "path": [
+              "accounts",
+              "priya",
+              "groups"
+            ],
+            "includes": [
+              "dev",
+              "docker"
+            ]
+          },
+          {
+            "kind": "state",
+            "path": [
+              "accounts",
+              "priya",
+              "expired"
+            ],
+            "value": true
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo useradd -m -s /bin/bash priya",
+      "sudo usermod -aG dev,docker priya",
+      "sudo passwd priya",
+      "sudo passwd -e priya"
+    ],
+    "source": "workplace",
+    "learnLinkBeforeTopics": "#/users/2"
+  },
+  {
+    "id": "work-users-aging-policy",
+    "section": "users",
+    "title": "Apply password aging to an account",
+    "level": "Beginner",
+    "kind": "task",
+    "track": "independent",
+    "brief": "Audit · Limit Priya’s password validity to 90 days and warn 14 days before expiration.",
+    "scenario": "Limit Priya’s password validity to 90 days and warn 14 days before expiration.",
+    "goals": [
+      "Set the maximum age and warning period."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Last password change\t\t: Nov 22, 2026\nAccount expires\t\t\t: never\nMinimum number of days between password change\t: 0\nMaximum number of days between password change\t: 90"
+      }
+    ],
+    "hints": [
+      [
+        "Use the password aging tool and inspect the resulting policy.",
+        "sudo chage …\nsudo chage …",
+        "sudo chage -M 90 -W 14 priya\nsudo chage -l priya"
+      ]
+    ],
+    "expectedOutput": "Set the maximum age and warning period.",
+    "verify": [],
+    "commonMistake": {
+      "command": "sudo chage -M 90 priya",
+      "code": 0,
+      "message": "",
+      "unmetGoals": [
+        "Set the maximum age and warning period."
+      ]
+    },
+    "whyItWorks": "Account lifetime and password lifetime are tracked separately.",
+    "learnLink": "#/users/8",
+    "fixtures": {
+      "groups": {
+        "dev": 2300,
+        "docker": 2301
+      },
+      "accounts": {
+        "priya": {
+          "uid": 1001,
+          "group": "priya",
+          "home": "/home/priya",
+          "shell": "/bin/bash",
+          "groups": [
+            "dev"
+          ],
+          "createHome": true,
+          "password": true
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "state",
+            "path": [
+              "accounts",
+              "priya",
+              "max"
+            ],
+            "value": "90"
+          },
+          {
+            "kind": "state",
+            "path": [
+              "accounts",
+              "priya",
+              "warn"
+            ],
+            "value": "14"
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo chage -M 90 -W 14 priya",
+      "sudo chage -l priya"
+    ],
+    "source": "workplace",
+    "learnLinkBeforeTopics": "#/users/5"
+  },
+  {
+    "id": "work-users-restore-login",
+    "section": "users",
+    "title": "Unlock a valid login",
+    "level": "Intermediate",
+    "kind": "task",
+    "track": "troubleshooting",
+    "brief": "Incident · The user has a valid enrolled password but a password lock prevents sign-in.",
+    "scenario": "The user has a valid enrolled password but a password lock prevents sign-in.",
+    "goals": [
+      "Unlock Priya and verify password status."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "priya P 11/22/2026 0 99999 7 -1"
+      }
+    ],
+    "hints": [
+      [
+        "Verify before enabling any alternate access.",
+        "sudo usermod …\nsudo passwd …",
+        "sudo usermod -U priya\nsudo passwd -S priya"
+      ]
+    ],
+    "expectedOutput": "Unlock Priya and verify password status.",
+    "verify": [],
+    "commonMistake": {
+      "command": "sudo passwd -S missing",
+      "code": 6,
+      "message": "passwd: user 'missing' does not exist",
+      "unmetGoals": [
+        "Unlock Priya and verify password status."
+      ]
+    },
+    "whyItWorks": "Removing the lock preserves a previously set password.",
+    "learnLink": "#/users/7",
+    "fixtures": {
+      "groups": {
+        "dev": 2300,
+        "docker": 2301
+      },
+      "accounts": {
+        "priya": {
+          "uid": 1001,
+          "group": "priya",
+          "home": "/home/priya",
+          "shell": "/bin/bash",
+          "groups": [
+            "dev"
+          ],
+          "createHome": true,
+          "password": true,
+          "locked": true
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "state",
+            "path": [
+              "accounts",
+              "priya",
+              "locked"
+            ],
+            "value": false
+          },
+          {
+            "kind": "observed",
+            "tools": [
+              "passwd"
+            ],
+            "contains": [
+              "priya P"
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo usermod -U priya",
+      "sudo passwd -S priya"
+    ],
+    "source": "workplace",
+    "learnLinkBeforeTopics": "#/users/5"
+  },
+  {
+    "id": "work-users-offboard-priya",
+    "section": "users",
+    "title": "Archive and remove a departing employee",
+    "level": "Intermediate",
+    "kind": "task",
+    "track": "troubleshooting",
+    "brief": "Offboarding · Lock Priya, terminate her remaining worker, archive her home and remove her account.",
+    "scenario": "Lock Priya, terminate her remaining worker, archive her home and remove her account.",
+    "goals": [
+      "Lock the account and record its status.",
+      "Stop the worker and archive the home.",
+      "Remove the login and its home."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "priya L 11/22/2026 0 99999 7 -1"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Check password status while the account still exists.",
+        "sudo usermod …\nsudo passwd …",
+        "sudo usermod -L priya\nsudo passwd -S priya"
+      ],
+      [
+        "End the remaining work before making a copy outside that home.",
+        "sudo kill …\nsudo tar …",
+        "sudo kill -TERM 4501\nsudo tar -czf /home/alex/priya-home.tar.gz /home/priya"
+      ],
+      [
+        "Use the removal option that includes the home directory.",
+        "sudo userdel …",
+        "sudo userdel -r priya"
+      ]
+    ],
+    "expectedOutput": "Remove the login and its home.",
+    "verify": [],
+    "commonMistake": {
+      "command": "sudo userdel -r priya",
+      "code": 8,
+      "message": "userdel: user priya is currently used by process 4501",
+      "unmetGoals": [
+        "Lock the account and record its status.",
+        "Stop the worker and archive the home.",
+        "Remove the login and its home."
+      ]
+    },
+    "whyItWorks": "Check access and activity before removing an account. Archiving preserves data for the retention period.",
+    "learnLink": "#/users/9",
+    "fixtures": {
+      "groups": {
+        "dev": 2300,
+        "docker": 2301
+      },
+      "accounts": {
+        "priya": {
+          "uid": 1001,
+          "group": "priya",
+          "home": "/home/priya",
+          "shell": "/bin/bash",
+          "groups": [
+            "dev"
+          ],
+          "createHome": true,
+          "password": true
+        }
+      },
+      "files": {
+        "/home/priya/handoff.txt": [
+          "Migration notes\n",
+          "priya"
+        ]
+      },
+      "processes": {
+        "4501": {
+          "name": "priya-worker",
+          "user": "priya",
+          "ppid": 1
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "passwd"
+        ],
+        "contains": [
+          "priya L"
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "state",
+            "path": [
+              "processes",
+              "4501"
+            ],
+            "absent": true
+          },
+          {
+            "kind": "file",
+            "path": "/home/alex/priya-home.tar.gz",
+            "fields": {
+              "type": "file"
+            },
+            "contains": []
+          },
+          {
+            "kind": "any",
+            "checks": [
+              {
+                "kind": "state",
+                "path": [
+                  "archives",
+                  "/home/alex/priya-home.tar.gz",
+                  "/home/priya",
+                  "children",
+                  "handoff.txt",
+                  "content"
+                ],
+                "value": "Migration notes\n"
+              },
+              {
+                "kind": "state",
+                "path": [
+                  "archives",
+                  "/home/alex/priya-home.tar.gz",
+                  "home/priya",
+                  "children",
+                  "handoff.txt",
+                  "content"
+                ],
+                "value": "Migration notes\n"
+              },
+              {
+                "kind": "state",
+                "path": [
+                  "archives",
+                  "/home/alex/priya-home.tar.gz",
+                  "priya",
+                  "children",
+                  "handoff.txt",
+                  "content"
+                ],
+                "value": "Migration notes\n"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "state",
+            "path": [
+              "accounts",
+              "priya"
+            ],
+            "absent": true
+          },
+          {
+            "kind": "file",
+            "path": "/home/priya",
+            "absent": true
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo usermod -L priya",
+      "sudo passwd -S priya",
+      "sudo kill -TERM 4501",
+      "sudo tar -czf /home/alex/priya-home.tar.gz /home/priya",
+      "sudo userdel -r priya"
+    ],
+    "source": "workplace",
+    "learnLinkBeforeTopics": "#/users/6"
+  },
+  {
+    "id": "checkpoint-users",
+    "section": "users",
+    "title": "Checkpoint · Prepare access for a service and its owner",
+    "level": "Intermediate",
+    "kind": "checkpoint",
+    "track": "checkpoint",
+    "brief": "Checkpoint · Provision a developer and a least-privilege application identity.",
+    "scenario": "Provision a developer and a least-privilege application identity.",
+    "goals": [
+      "Create Priya with a Bash login and a home.",
+      "Add Priya to dev and docker and expire the temporary password.",
+      "Set the maximum age and warning period.",
+      "Create appsvc with a nologin shell.",
+      "Create a private app directory owned by appsvc."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "passwd: password updated successfully\n[Simulated password set. No password was collected.]"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "passwd: password expiry information changed."
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": "Last password change\t\t: password must be changed\nAccount expires\t\t\t: never\nMinimum number of days between password change\t: 0\nMaximum number of days between password change\t: 90"
+      },
+      {
+        "goal": 3,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 4,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 4,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 4,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Select the home creation and shell options.",
+        "sudo useradd …",
+        "sudo useradd -m -s /bin/bash priya"
+      ],
+      [
+        "Append supplementary memberships and expire the password after setting it.",
+        "sudo usermod …\nsudo passwd …\nsudo passwd …",
+        "sudo usermod -aG dev,docker priya\nsudo passwd priya\nsudo passwd -e priya"
+      ],
+      [
+        "Use the password aging tool and inspect the resulting policy.",
+        "sudo chage …\nsudo chage …",
+        "sudo chage -M 90 -W 14 priya\nsudo chage -l priya"
+      ],
+      [
+        "Use a system account with a deliberate noninteractive shell.",
+        "sudo useradd …",
+        "sudo useradd -r -s /usr/sbin/nologin -d /opt/myapp appsvc"
+      ],
+      [
+        "Prepare the directory and transfer ownership to the service identity.",
+        "sudo mkdir …\nsudo chown …\nsudo chmod …",
+        "sudo mkdir -p /opt/myapp\nsudo chown appsvc:appsvc /opt/myapp\nsudo chmod 750 /opt/myapp"
+      ]
+    ],
+    "expectedOutput": "Create a private app directory owned by appsvc.",
+    "verify": [],
+    "commonMistake": {
+      "command": "sudo usermod -aG dev priya",
+      "code": 6,
+      "message": "usermod: user 'priya' does not exist",
+      "unmetGoals": [
+        "Create Priya with a Bash login and a home.",
+        "Add Priya to dev and docker and expire the temporary password.",
+        "Set the maximum age and warning period.",
+        "Create appsvc with a nologin shell.",
+        "Create a private app directory owned by appsvc."
+      ]
+    },
+    "whyItWorks": "Human accounts, service accounts, password aging and interactive shells are independent settings.",
+    "learnLink": "#/users/11",
+    "fixtures": {
+      "groups": {
+        "dev": 2300,
+        "docker": 2301
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "state",
+            "path": [
+              "accounts",
+              "priya",
+              "shell"
+            ],
+            "value": "/bin/bash"
+          },
+          {
+            "kind": "file",
+            "path": "/home/priya",
+            "fields": {
+              "type": "dir",
+              "owner": "priya"
+            },
+            "contains": []
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "state",
+            "path": [
+              "accounts",
+              "priya",
+              "groups"
+            ],
+            "includes": [
+              "dev",
+              "docker"
+            ]
+          },
+          {
+            "kind": "state",
+            "path": [
+              "accounts",
+              "priya",
+              "expired"
+            ],
+            "value": true
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "state",
+            "path": [
+              "accounts",
+              "priya",
+              "max"
+            ],
+            "value": "90"
+          },
+          {
+            "kind": "state",
+            "path": [
+              "accounts",
+              "priya",
+              "warn"
+            ],
+            "value": "14"
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "state",
+            "path": [
+              "accounts",
+              "appsvc",
+              "shell"
+            ],
+            "value": "/usr/sbin/nologin"
+          },
+          {
+            "kind": "state",
+            "path": [
+              "accounts",
+              "appsvc",
+              "home"
+            ],
+            "value": "/opt/myapp"
+          }
+        ]
+      },
+      {
+        "kind": "file",
+        "path": "/opt/myapp",
+        "fields": {
+          "owner": "appsvc",
+          "mode": "rwxr-x---"
+        },
+        "contains": []
+      }
+    ],
+    "solution": [
+      "sudo useradd -m -s /bin/bash priya",
+      "sudo usermod -aG dev,docker priya",
+      "sudo passwd priya",
+      "sudo passwd -e priya",
+      "sudo chage -M 90 -W 14 priya",
+      "sudo chage -l priya",
+      "sudo useradd -r -s /usr/sbin/nologin -d /opt/myapp appsvc",
+      "sudo mkdir -p /opt/myapp",
+      "sudo chown appsvc:appsvc /opt/myapp",
+      "sudo chmod 750 /opt/myapp"
+    ],
+    "source": "workplace",
+    "learnLinkBeforeTopics": "#/users/7"
+  },
+  {
+    "id": "topic-users-account-files-guided",
+    "section": "users",
+    "title": "Look up the home and login shell for Mei.",
+    "level": "Beginner",
+    "kind": "guided",
+    "track": "guided",
+    "brief": "Guided practice · Look up the home and login shell for Mei.",
+    "scenario": "Look up the home and login shell for Mei.",
+    "goals": [
+      "Look up the home and login shell for Mei."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "mei:x:1201:1201::/home/mei:/bin/bash"
+      }
+    ],
+    "hints": [
+      [
+        "Query the account database by username.",
+        "getent …",
+        "getent passwd mei"
+      ]
+    ],
+    "expectedOutput": "Look up the home and login shell for Mei.",
+    "verify": [],
+    "commonMistake": {
+      "command": "getent group mei",
+      "code": 0,
+      "message": "mei:x:1201:",
+      "unmetGoals": [
+        "Look up the home and login shell for Mei."
+      ]
+    },
+    "whyItWorks": "/etc/passwd records names, UID, primary GID, home and login shell. /etc/group maps group names to GIDs and lists supplementary members. NSS can also look up accounts from external directories. /etc/shadow stores password-aging data and password hashes or lock markers. Ordinary readers should use getent passwd or passwd -S for the account fields they actually need.",
+    "learnLink": "#/users/2",
+    "fixtures": {
+      "groups": {
+        "dev": 2300
+      },
+      "accounts": {
+        "mei": {
+          "uid": 1201,
+          "group": "mei",
+          "home": "/home/mei",
+          "shell": "/bin/bash",
+          "groups": [
+            "dev"
+          ],
+          "password": true
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "getent"
+        ],
+        "contains": [
+          "/home/mei:/bin/bash"
+        ]
+      }
+    ],
+    "solution": [
+      "getent passwd mei"
+    ],
+    "source": "subtopic",
+    "learnTopic": "account-files"
+  },
+  {
+    "id": "topic-users-account-files-independent",
+    "section": "users",
+    "title": "Read the permissions on the protected shadow database.",
+    "level": "Intermediate",
+    "kind": "independent",
+    "track": "independent",
+    "brief": "Independent practice · Read the permissions on the protected shadow database.",
+    "scenario": "Read the permissions on the protected shadow database.",
+    "goals": [
+      "Read the permissions on the protected shadow database."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "640"
+      }
+    ],
+    "hints": [
+      [
+        "Inspect metadata without reading password records.",
+        "stat …",
+        "stat -c %a /etc/shadow"
+      ]
+    ],
+    "expectedOutput": "Read the permissions on the protected shadow database.",
+    "verify": [],
+    "commonMistake": {
+      "command": "stat -c %a /etc/passwd",
+      "code": 0,
+      "message": "644",
+      "unmetGoals": [
+        "Read the permissions on the protected shadow database."
+      ]
+    },
+    "whyItWorks": "/etc/passwd records names, UID, primary GID, home and login shell. /etc/group maps group names to GIDs and lists supplementary members. NSS can also look up accounts from external directories. /etc/shadow stores password-aging data and password hashes or lock markers. Ordinary readers should use getent passwd or passwd -S for the account fields they actually need.",
+    "learnLink": "#/users/2",
+    "fixtures": {
+      "groups": {
+        "dev": 2300
+      },
+      "accounts": {
+        "mei": {
+          "uid": 1201,
+          "group": "mei",
+          "home": "/home/mei",
+          "shell": "/bin/bash",
+          "groups": [
+            "dev"
+          ],
+          "password": true
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "stat"
+        ],
+        "contains": [
+          "640"
+        ]
+      }
+    ],
+    "solution": [
+      "stat -c %a /etc/shadow"
+    ],
+    "source": "subtopic",
+    "learnTopic": "account-files"
+  },
+  {
+    "id": "topic-users-account-files-troubleshooting",
+    "section": "users",
+    "title": "Find the owning identity and numeric GID for the dev group.",
+    "level": "Intermediate",
+    "kind": "troubleshooting",
+    "track": "troubleshooting",
+    "brief": "Troubleshooting · Find the owning identity and numeric GID for the dev group.",
+    "scenario": "Find the owning identity and numeric GID for the dev group.",
+    "goals": [
+      "Find the owning identity and numeric GID for the dev group."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "dev:x:2300:mei"
+      }
+    ],
+    "hints": [
+      [
+        "Use the group database instead of searching passwd for the group name.",
+        "getent …",
+        "getent group dev"
+      ]
+    ],
+    "expectedOutput": "Find the owning identity and numeric GID for the dev group.",
+    "verify": [],
+    "commonMistake": {
+      "command": "getent passwd dev",
+      "code": 2,
+      "message": "",
+      "unmetGoals": [
+        "Find the owning identity and numeric GID for the dev group."
+      ]
+    },
+    "whyItWorks": "/etc/passwd records names, UID, primary GID, home and login shell. /etc/group maps group names to GIDs and lists supplementary members. NSS can also look up accounts from external directories. /etc/shadow stores password-aging data and password hashes or lock markers. Ordinary readers should use getent passwd or passwd -S for the account fields they actually need.",
+    "learnLink": "#/users/2",
+    "fixtures": {
+      "groups": {
+        "dev": 2300
+      },
+      "accounts": {
+        "mei": {
+          "uid": 1201,
+          "group": "mei",
+          "home": "/home/mei",
+          "shell": "/bin/bash",
+          "groups": [
+            "dev"
+          ],
+          "password": true
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "getent"
+        ],
+        "contains": [
+          "dev:x:2300:mei"
+        ]
+      }
+    ],
+    "solution": [
+      "getent group dev"
+    ],
+    "source": "subtopic",
+    "learnTopic": "account-files"
+  },
+  {
+    "id": "topic-users-sudoers-guided",
+    "section": "users",
+    "title": "Validate the main sudoers file.",
+    "level": "Beginner",
+    "kind": "guided",
+    "track": "guided",
+    "brief": "Guided practice · Validate the main sudoers file.",
+    "scenario": "Validate the main sudoers file.",
+    "goals": [
+      "Validate the main sudoers file."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "/etc/sudoers: parsed OK"
+      }
+    ],
+    "hints": [
+      [
+        "Run the verifier as root in check mode.",
+        "sudo visudo …",
+        "sudo visudo -c"
+      ]
+    ],
+    "expectedOutput": "Validate the main sudoers file.",
+    "verify": [],
+    "commonMistake": {
+      "command": "visudo -c",
+      "code": 1,
+      "message": "visudo: Permission denied.",
+      "unmetGoals": [
+        "Validate the main sudoers file."
+      ]
+    },
+    "whyItWorks": "Sudo evaluates policy before running a command. Keep administration commands narrow and review the exact user, target identity and command in the policy. Use visudo to edit in production and visudo -c to validate. For isolated drop-ins use -f to check a named file as well as reviewing how the main file includes it.",
+    "learnLink": "#/users/5",
+    "fixtures": {
+      "files": {
+        "/etc/sudoers": [
+          "root ALL=(ALL) ALL\n",
+          "root",
+          "r--r-----"
+        ],
+        "/etc/sudoers.d/40-lab": [
+          "allow everybody\n",
+          "root",
+          "r--r-----"
+        ]
+      }
+    },
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "visudo"
+        ],
+        "contains": [
+          "/etc/sudoers: parsed OK"
+        ]
+      }
+    ],
+    "solution": [
+      "sudo visudo -c"
+    ],
+    "source": "subtopic",
+    "learnTopic": "sudoers"
+  },
+  {
+    "id": "topic-users-sudoers-independent",
+    "section": "users",
+    "title": "Confirm the root account retains its numeric UID.",
+    "level": "Intermediate",
+    "kind": "independent",
+    "track": "independent",
+    "brief": "Independent practice · Confirm the root account retains its numeric UID.",
+    "scenario": "Confirm the root account retains its numeric UID.",
+    "goals": [
+      "Confirm the root account retains its numeric UID."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "0"
+      }
+    ],
+    "hints": [
+      [
+        "Use sudo for just the identity check.",
+        "sudo id …",
+        "sudo id -u"
+      ]
+    ],
+    "expectedOutput": "Confirm the root account retains its numeric UID.",
+    "verify": [],
+    "commonMistake": {
+      "command": "id -u",
+      "code": 0,
+      "message": "1000",
+      "unmetGoals": [
+        "Confirm the root account retains its numeric UID."
+      ]
+    },
+    "whyItWorks": "Sudo evaluates policy before running a command. Keep administration commands narrow and review the exact user, target identity and command in the policy. Use visudo to edit in production and visudo -c to validate. For isolated drop-ins use -f to check a named file as well as reviewing how the main file includes it.",
+    "learnLink": "#/users/5",
+    "fixtures": {
+      "files": {
+        "/etc/sudoers": [
+          "root ALL=(ALL) ALL\n",
+          "root",
+          "r--r-----"
+        ],
+        "/etc/sudoers.d/40-lab": [
+          "allow everybody\n",
+          "root",
+          "r--r-----"
+        ]
+      }
+    },
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "id"
+        ],
+        "contains": [
+          "0"
+        ],
+        "excludes": [
+          "1000"
+        ]
+      }
+    ],
+    "solution": [
+      "sudo id -u"
+    ],
+    "source": "subtopic",
+    "learnTopic": "sudoers"
+  },
+  {
+    "id": "topic-users-sudoers-troubleshooting",
+    "section": "users",
+    "title": "Repair and validate the drop-in for the simulated operator.",
+    "level": "Intermediate",
+    "kind": "troubleshooting",
+    "track": "troubleshooting",
+    "brief": "Troubleshooting · Repair and validate the drop-in for the simulated operator.",
+    "scenario": "Repair and validate the drop-in for the simulated operator.",
+    "goals": [
+      "Repair and validate the drop-in for the simulated operator."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "mei ALL=(root) /usr/bin/id"
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "/etc/sudoers.d/40-lab: parsed OK"
+      }
+    ],
+    "hints": [
+      [
+        "Use one command path in the rule and check the exact drop-in.",
+        "printf …\nsudo visudo …",
+        "printf '%s\\n' 'mei ALL=(root) /usr/bin/id' | sudo tee /etc/sudoers.d/40-lab\nsudo visudo -c -f /etc/sudoers.d/40-lab"
+      ]
+    ],
+    "expectedOutput": "Repair and validate the drop-in for the simulated operator.",
+    "verify": [],
+    "commonMistake": {
+      "command": "sudo visudo -c -f /etc/sudoers.d/40-lab",
+      "code": 1,
+      "message": "/etc/sudoers.d/40-lab:1: syntax error",
+      "unmetGoals": [
+        "Repair and validate the drop-in for the simulated operator."
+      ]
+    },
+    "whyItWorks": "Sudo evaluates policy before running a command. Keep administration commands narrow and review the exact user, target identity and command in the policy. Use visudo to edit in production and visudo -c to validate. For isolated drop-ins use -f to check a named file as well as reviewing how the main file includes it.",
+    "learnLink": "#/users/5",
+    "fixtures": {
+      "files": {
+        "/etc/sudoers": [
+          "root ALL=(ALL) ALL\n",
+          "root",
+          "r--r-----"
+        ],
+        "/etc/sudoers.d/40-lab": [
+          "allow everybody\n",
+          "root",
+          "r--r-----"
+        ]
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "file",
+            "path": "/etc/sudoers.d/40-lab",
+            "fields": {},
+            "contains": [
+              "/usr/bin/id"
+            ]
+          },
+          {
+            "kind": "observed",
+            "tools": [
+              "visudo"
+            ],
+            "contains": [
+              "/etc/sudoers.d/40-lab: parsed OK"
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "printf '%s\\n' 'mei ALL=(root) /usr/bin/id' | sudo tee /etc/sudoers.d/40-lab",
+      "sudo visudo -c -f /etc/sudoers.d/40-lab"
+    ],
+    "source": "subtopic",
+    "learnTopic": "sudoers"
+  },
+  {
+    "id": "topic-users-aging-guided",
+    "section": "users",
+    "title": "Set Mei’s password maximum age to 90 days.",
+    "level": "Beginner",
+    "kind": "guided",
+    "track": "guided",
+    "brief": "Guided practice · Set Mei’s password maximum age to 90 days.",
+    "scenario": "Set Mei’s password maximum age to 90 days.",
+    "goals": [
+      "Set Mei’s password maximum age to 90 days."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Use the maximum-age flag.",
+        "sudo chage …",
+        "sudo chage -M 90 mei"
+      ]
+    ],
+    "expectedOutput": "Set Mei’s password maximum age to 90 days.",
+    "verify": [],
+    "commonMistake": {
+      "command": "sudo chage -l mei",
+      "code": 0,
+      "message": "Last password change\t\t: Nov 22, 2026\nAccount expires\t\t\t: never\nMinimum number of days between password change\t: 0\nMaximum number of days between password change\t: 99999",
+      "unmetGoals": [
+        "Set Mei’s password maximum age to 90 days."
+      ]
+    },
+    "whyItWorks": "Use chage -l to inspect local password aging, -M for the maximum age and -W for the warning period. chage -d 0 sets the last change date to force a password change on the next eligible login. An absolute account expiry date controls the account independently.",
+    "learnLink": "#/users/8",
+    "fixtures": {
+      "groups": {
+        "dev": 2300
+      },
+      "accounts": {
+        "mei": {
+          "uid": 1201,
+          "group": "mei",
+          "home": "/home/mei",
+          "shell": "/bin/bash",
+          "groups": [
+            "dev"
+          ],
+          "password": true
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "state",
+        "path": [
+          "accounts",
+          "mei",
+          "max"
+        ],
+        "value": "90"
+      }
+    ],
+    "solution": [
+      "sudo chage -M 90 mei"
+    ],
+    "source": "subtopic",
+    "learnTopic": "aging"
+  },
+  {
+    "id": "topic-users-aging-independent",
+    "section": "users",
+    "title": "Give Mei seven days of advance warning.",
+    "level": "Intermediate",
+    "kind": "independent",
+    "track": "independent",
+    "brief": "Independent practice · Give Mei seven days of advance warning.",
+    "scenario": "Give Mei seven days of advance warning.",
+    "goals": [
+      "Give Mei seven days of advance warning."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Set the warning value without changing account expiry.",
+        "sudo chage …",
+        "sudo chage -W 7 mei"
+      ]
+    ],
+    "expectedOutput": "Give Mei seven days of advance warning.",
+    "verify": [],
+    "commonMistake": {
+      "command": "sudo chage -M 7 mei",
+      "code": 0,
+      "message": "",
+      "unmetGoals": [
+        "Give Mei seven days of advance warning."
+      ]
+    },
+    "whyItWorks": "Use chage -l to inspect local password aging, -M for the maximum age and -W for the warning period. chage -d 0 sets the last change date to force a password change on the next eligible login. An absolute account expiry date controls the account independently.",
+    "learnLink": "#/users/8",
+    "fixtures": {
+      "groups": {
+        "dev": 2300
+      },
+      "accounts": {
+        "mei": {
+          "uid": 1201,
+          "group": "mei",
+          "home": "/home/mei",
+          "shell": "/bin/bash",
+          "groups": [
+            "dev"
+          ],
+          "password": true
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "state",
+        "path": [
+          "accounts",
+          "mei",
+          "warn"
+        ],
+        "value": "7"
+      }
+    ],
+    "solution": [
+      "sudo chage -W 7 mei"
+    ],
+    "source": "subtopic",
+    "learnTopic": "aging"
+  },
+  {
+    "id": "topic-users-aging-troubleshooting",
+    "section": "users",
+    "title": "Correct the policy to 60 days with 14 days of warning.",
+    "level": "Intermediate",
+    "kind": "troubleshooting",
+    "track": "troubleshooting",
+    "brief": "Troubleshooting · Correct the policy to 60 days with 14 days of warning.",
+    "scenario": "Correct the policy to 60 days with 14 days of warning.",
+    "goals": [
+      "Correct the policy to 60 days with 14 days of warning."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Set the two password policy fields together.",
+        "sudo chage …",
+        "sudo chage -M 60 -W 14 mei"
+      ]
+    ],
+    "expectedOutput": "Correct the policy to 60 days with 14 days of warning.",
+    "verify": [],
+    "commonMistake": {
+      "command": "sudo chage -M 60 mei",
+      "code": 0,
+      "message": "",
+      "unmetGoals": [
+        "Correct the policy to 60 days with 14 days of warning."
+      ]
+    },
+    "whyItWorks": "Use chage -l to inspect local password aging, -M for the maximum age and -W for the warning period. chage -d 0 sets the last change date to force a password change on the next eligible login. An absolute account expiry date controls the account independently.",
+    "learnLink": "#/users/8",
+    "fixtures": {
+      "groups": {
+        "dev": 2300
+      },
+      "accounts": {
+        "mei": {
+          "uid": 1201,
+          "group": "mei",
+          "home": "/home/mei",
+          "shell": "/bin/bash",
+          "groups": [
+            "dev"
+          ],
+          "password": true
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "state",
+            "path": [
+              "accounts",
+              "mei",
+              "max"
+            ],
+            "value": "60"
+          },
+          {
+            "kind": "state",
+            "path": [
+              "accounts",
+              "mei",
+              "warn"
+            ],
+            "value": "14"
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo chage -M 60 -W 14 mei"
+    ],
+    "source": "subtopic",
+    "learnTopic": "aging"
+  },
+  {
+    "id": "topic-users-service-accounts-guided",
+    "section": "users",
+    "title": "Create a service user with a noninteractive shell.",
+    "level": "Beginner",
+    "kind": "guided",
+    "track": "guided",
+    "brief": "Guided practice · Create a service user with a noninteractive shell.",
+    "scenario": "Create a service user with a noninteractive shell.",
+    "goals": [
+      "Create a service user with a noninteractive shell."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Select a system account and give it nologin.",
+        "sudo useradd …",
+        "sudo useradd -r -s /usr/sbin/nologin reports"
+      ]
+    ],
+    "expectedOutput": "Create a service user with a noninteractive shell.",
+    "verify": [],
+    "commonMistake": {
+      "command": "sudo useradd reports",
+      "code": 0,
+      "message": "",
+      "unmetGoals": [
+        "Create a service user with a noninteractive shell."
+      ]
+    },
+    "whyItWorks": "Give a daemon its own account to isolate files and privileges. An account can own application files and run a supervised process while using nologin as its login shell. Check the account with getent passwd. Choose a home only if the application needs one. A shell that blocks logins does not remove ownership or stop a service.",
+    "learnLink": "#/users/10",
+    "fixtures": {
+      "accounts": {
+        "collector": {
+          "uid": 1201,
+          "group": "collector",
+          "home": "/home/mei",
+          "shell": "/bin/bash",
+          "groups": [
+            "dev"
+          ],
+          "password": true
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "state",
+        "path": [
+          "accounts",
+          "reports",
+          "shell"
+        ],
+        "value": "/usr/sbin/nologin"
+      }
+    ],
+    "solution": [
+      "sudo useradd -r -s /usr/sbin/nologin reports"
+    ],
+    "source": "subtopic",
+    "learnTopic": "service-accounts"
+  },
+  {
+    "id": "topic-users-service-accounts-independent",
+    "section": "users",
+    "title": "Create the metrics user with /opt/metrics as its declared home.",
+    "level": "Intermediate",
+    "kind": "independent",
+    "track": "independent",
+    "brief": "Independent practice · Create the metrics user with /opt/metrics as its declared home.",
+    "scenario": "Create the metrics user with /opt/metrics as its declared home.",
+    "goals": [
+      "Create the metrics user with /opt/metrics as its declared home."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Use the custom home and shell options.",
+        "sudo useradd …",
+        "sudo useradd -r -d /opt/metrics -s /usr/sbin/nologin metrics"
+      ]
+    ],
+    "expectedOutput": "Create the metrics user with /opt/metrics as its declared home.",
+    "verify": [],
+    "commonMistake": {
+      "command": "sudo useradd -r metrics",
+      "code": 0,
+      "message": "",
+      "unmetGoals": [
+        "Create the metrics user with /opt/metrics as its declared home."
+      ]
+    },
+    "whyItWorks": "Give a daemon its own account to isolate files and privileges. An account can own application files and run a supervised process while using nologin as its login shell. Check the account with getent passwd. Choose a home only if the application needs one. A shell that blocks logins does not remove ownership or stop a service.",
+    "learnLink": "#/users/10",
+    "fixtures": {
+      "accounts": {
+        "collector": {
+          "uid": 1201,
+          "group": "collector",
+          "home": "/home/mei",
+          "shell": "/bin/bash",
+          "groups": [
+            "dev"
+          ],
+          "password": true
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "state",
+            "path": [
+              "accounts",
+              "metrics",
+              "home"
+            ],
+            "value": "/opt/metrics"
+          },
+          {
+            "kind": "state",
+            "path": [
+              "accounts",
+              "metrics",
+              "shell"
+            ],
+            "value": "/usr/sbin/nologin"
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo useradd -r -d /opt/metrics -s /usr/sbin/nologin metrics"
+    ],
+    "source": "subtopic",
+    "learnTopic": "service-accounts"
+  },
+  {
+    "id": "topic-users-service-accounts-troubleshooting",
+    "section": "users",
+    "title": "Remove interactive shell access from the existing app account.",
+    "level": "Intermediate",
+    "kind": "troubleshooting",
+    "track": "troubleshooting",
+    "brief": "Troubleshooting · Remove interactive shell access from the existing app account.",
+    "scenario": "Remove interactive shell access from the existing app account.",
+    "goals": [
+      "Remove interactive shell access from the existing app account."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Modify the shell of the existing service identity.",
+        "sudo usermod …",
+        "sudo usermod -s /usr/sbin/nologin collector"
+      ]
+    ],
+    "expectedOutput": "Remove interactive shell access from the existing app account.",
+    "verify": [],
+    "commonMistake": {
+      "command": "getent passwd collector",
+      "code": 0,
+      "message": "collector:x:1201:1201::/home/mei:/bin/bash",
+      "unmetGoals": [
+        "Remove interactive shell access from the existing app account."
+      ]
+    },
+    "whyItWorks": "Give a daemon its own account to isolate files and privileges. An account can own application files and run a supervised process while using nologin as its login shell. Check the account with getent passwd. Choose a home only if the application needs one. A shell that blocks logins does not remove ownership or stop a service.",
+    "learnLink": "#/users/10",
+    "fixtures": {
+      "accounts": {
+        "collector": {
+          "uid": 1201,
+          "group": "collector",
+          "home": "/home/mei",
+          "shell": "/bin/bash",
+          "groups": [
+            "dev"
+          ],
+          "password": true
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "state",
+        "path": [
+          "accounts",
+          "collector",
+          "shell"
+        ],
+        "value": "/usr/sbin/nologin"
+      }
+    ],
+    "solution": [
+      "sudo usermod -s /usr/sbin/nologin collector"
+    ],
+    "source": "subtopic",
+    "learnTopic": "service-accounts"
+  },
+  {
+    "id": "bridge-users-effective-mei",
+    "section": "users",
+    "title": "Run a single verification as Mei",
+    "level": "Intermediate",
+    "kind": "independent",
+    "track": "independent",
+    "brief": "Run a single verification as Mei",
+    "scenario": "Run a single verification as Mei",
+    "goals": [
+      "Run a single verification as Mei"
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "mei"
+      }
+    ],
+    "hints": [
+      [
+        "Scope the identity switch to one command and return to Alex.",
+        "sudo -u mei id …",
+        "sudo -u mei id -un"
+      ]
+    ],
+    "expectedOutput": "Run a single verification as Mei",
+    "verify": [],
+    "commonMistake": {
+      "command": "id -un",
+      "code": 0,
+      "message": "alex",
+      "unmetGoals": [
+        "Run a single verification as Mei"
+      ]
+    },
+    "whyItWorks": "Scope the identity switch to one command and return to Alex.",
+    "learnLink": "#/users/4",
+    "fixtures": {
+      "groups": {
+        "oldops": 2300
+      },
+      "accounts": {
+        "mei": {
+          "uid": 1201,
+          "group": "mei",
+          "home": "/home/mei",
+          "shell": "/bin/bash",
+          "groups": [],
+          "password": true
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "state",
+            "path": [
+              "user"
+            ],
+            "value": "alex"
+          },
+          {
+            "kind": "observed",
+            "tools": [
+              "id"
+            ],
+            "contains": [
+              "mei"
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo -u mei id -un"
+    ],
+    "source": "subtopic-bridge"
+  },
+  {
+    "id": "bridge-users-recap-account",
+    "section": "users",
+    "title": "Hand off an archived account snapshot",
+    "level": "Intermediate",
+    "kind": "independent",
+    "track": "independent",
+    "brief": "Hand off an archived account snapshot",
+    "scenario": "Hand off an archived account snapshot",
+    "goals": [
+      "Hand off an archived account snapshot"
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Document Mei’s local identity and lock its password.",
+        "getent …\nsudo usermod …",
+        "getent passwd mei > account.txt\nsudo usermod -L mei"
+      ]
+    ],
+    "expectedOutput": "Hand off an archived account snapshot",
+    "verify": [],
+    "commonMistake": {
+      "command": "getent passwd mei",
+      "code": 0,
+      "message": "mei:x:1201:1201::/home/mei:/bin/bash",
+      "unmetGoals": [
+        "Hand off an archived account snapshot"
+      ]
+    },
+    "whyItWorks": "Document Mei’s local identity and lock its password.",
+    "learnLink": "#/users/11",
+    "fixtures": {
+      "groups": {
+        "oldops": 2300
+      },
+      "accounts": {
+        "mei": {
+          "uid": 1201,
+          "group": "mei",
+          "home": "/home/mei",
+          "shell": "/bin/bash",
+          "groups": [],
+          "password": true
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "file",
+            "path": "/home/alex/account.txt",
+            "fields": {},
+            "contains": [
+              "mei:x:1201:"
+            ]
+          },
+          {
+            "kind": "state",
+            "path": [
+              "accounts",
+              "mei",
+              "locked"
+            ],
+            "value": true
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "getent passwd mei > account.txt",
+      "sudo usermod -L mei"
+    ],
+    "source": "subtopic-bridge"
   }
 ]

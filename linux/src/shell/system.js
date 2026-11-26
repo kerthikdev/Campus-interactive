@@ -3,7 +3,7 @@ import { installServiceCommands } from './services.js';
 import { installPackageCommands } from './packages.js';
 
 // A finite virtual machine model. External resources exist only when a fixture declares them.
-export function installSystemCommands({ S, fixtures, commands, node, path, seed, dir, file, makeFile, canWrite, ok, fail }) {
+export function installSystemCommands({ S, fixtures, commands, node, path, seed, dir, file, makeFile, canRead, canTraverse, canWrite, ok, fail }) {
   const map = (entries) => Object.assign(Object.create(null), entries);
   S.archives = map({});
   S.cron = map({});
@@ -12,6 +12,19 @@ export function installSystemCommands({ S, fixtures, commands, node, path, seed,
   installProcessCommands({ S, fixtures, commands, node, path, seed, makeFile, canWrite, ok, fail });
   const services = installServiceCommands({ S, fixtures, commands, node, seed, file, ok, fail });
   installPackageCommands({ S, fixtures, commands, node, path, seed, dir, file, ok, fail, services });
+  function textEditor(tool, args, stdin) {
+    const target = args.at(-1);
+    if (!target || target.startsWith('-')) return fail(tool + ': supply a filename');
+    const current = node(target);
+    if (current && current.type !== 'file') return fail(tool + ': ' + target + ': Not a regular file');
+    if (!canTraverse(path(target)) || current && !canRead(current)) return fail(tool + ': ' + target + ': Permission denied');
+    const batch = tool === 'nano' ? args.length === 1 :
+      args.slice(0, -1).join(' ') === '-es -c read /dev/stdin -c 1delete -c wq';
+    if (stdin === null && args.length === 1) return { ...ok(current?.content ?? ''), editor: { tool, target } };
+    if (!batch || stdin === null) return fail(tool + ': the lab supports basic editing and its documented batch form');
+    const result = commands.tee([target], stdin);
+    return result.code ? result : ok();
+  }
   const endpoints = map(fixtures.endpoints ?? {
     localhost: { address: '127.0.0.1', body: 'OK' },
     '127.0.0.1': { address: '127.0.0.1', body: 'OK' },
@@ -62,6 +75,14 @@ export function installSystemCommands({ S, fixtures, commands, node, path, seed,
       if (!endpoint) return fail(`curl: (6) Could not resolve host: ${address.replace(/^https?:\/\//, '').split('/')[0]}`, 6);
       if (endpoint.unit && !S.units[endpoint.unit]?.active) return fail(`curl: (7) Failed to connect to ${address} port 80`, 7);
       const headers = args.some((arg) => /^-[A-Za-z]*I/.test(arg) || arg === '--head');
+      if (endpoint.document) {
+        const document = node(endpoint.document);
+        if (document?.type !== 'file') return headers ? ok('HTTP/1.1 404 Not Found') :
+          args.some((arg) => /^-[A-Za-z]*f/.test(arg) || arg === '--fail') ? fail('curl: (22) The requested URL returned error: 404', 22) : ok('404 Not Found');
+        if (!document.mode.slice(6).includes('r') && document.owner !== 'www-data') return headers ? ok('HTTP/1.1 403 Forbidden') :
+          args.some((arg) => /^-[A-Za-z]*f/.test(arg) || arg === '--fail') ? fail('curl: (22) The requested URL returned error: 403', 22) : ok('403 Forbidden');
+        return ok(headers ? 'HTTP/1.1 200 OK\nContent-Type: text/html' : document.content.trimEnd());
+      }
       return ok(headers ? 'HTTP/1.1 200 OK\nContent-Type: text/plain' : endpoint.body);
     },
     crontab: ([arg], stdin) => {
@@ -73,6 +94,36 @@ export function installSystemCommands({ S, fixtures, commands, node, path, seed,
       if (text.split('\n').some((line) => !/^\s*(?:$|#|[\w_]+=|@\w+\s+|[\d*\/,\-]+(?:\s+[\d*\/,\-]+){4}\s+\S)/.test(line))) return fail('crontab: bad schedule; errors in crontab file, can’t install.');
       S.cron[S.user] = text;
       return ok();
+    },
+    nano: (args, stdin) => textEditor('nano', args, stdin),
+    vim: (args, stdin) => textEditor('vim', args, stdin),
+    python3: ([moduleFlag, name, target, ...extra]) => {
+      if (moduleFlag !== '-m') return fail('python3: this lab supports -m venv and -m pip', 2);
+      if (name === 'pip') return commands.pip([target, ...extra]);
+      if (name !== 'venv' || !target || extra.length || target.startsWith('-')) return fail('Usage: python3 -m venv DIRECTORY', 2);
+      const result = commands.mkdir(['-p', target + '/bin']);
+      if (result.code) return result;
+      seed(path(target + '/pyvenv.cfg'), file('include-system-site-packages = false\n', 'rw-r--r--', S.user));
+      return ok();
+    },
+    pip: ([verb, name]) => {
+      if (verb !== 'show' || !name) return fail('Usage: pip show PACKAGE in this lab', 2);
+      const version = fixtures.languagePackages?.python?.[name];
+      return version ? ok('Name: ' + name + '\nVersion: ' + version) : fail('WARNING: Package(s) not found: ' + name);
+    },
+    npm: ([verb, subverb, field]) => {
+      const config = node('package.json')?.content;
+      if (!config) return fail('npm error code ENOENT\nnpm error Could not read package.json');
+      let project;
+      try { project = JSON.parse(config); } catch { return fail('npm error code EJSONPARSE'); }
+      if (verb === 'pkg' && subverb === 'get' && Object.hasOwn(project, field)) return ok(JSON.stringify(project[field], null, 2));
+      if (verb !== 'ls' || subverb !== '--depth=0') return fail('This lab supports npm pkg get FIELD and npm ls --depth=0', 2);
+      const dependencies = Object.keys(project.dependencies ?? {}).map(name => {
+        const installed = node('node_modules/' + name + '/package.json')?.content;
+        return installed ? name + '@' + JSON.parse(installed).version : 'UNMET DEPENDENCY ' + name;
+      });
+      const out = [(project.name ?? '') + '@' + (project.version ?? ''), ...dependencies].join('\n');
+      return dependencies.some(name => name.startsWith('UNMET')) ? { ...fail('npm error code ELSPROBLEMS'), out } : ok(out);
     },
     tar: (args) => {
       const key = args.find((arg) => /^-?[ctxzvf]+$/.test(arg));
@@ -87,7 +138,7 @@ export function installSystemCommands({ S, fixtures, commands, node, path, seed,
         if (missing) return fail(`tar: ${missing}: Cannot stat: No such file or directory`, 2);
         if (!targets.length) return fail('tar: Cowardly refusing to create an empty archive', 2);
         S.archives[absolute] = Object.fromEntries(targets.map((target) => [target, structuredClone(locate(target))]));
-        seed(absolute, file('', 'rw-r--r--', S.user));
+        seed(absolute, { ...file('', 'rw-r--r--', S.user), ...(key.includes('z') && { compressed: true }) });
         return ok(key.includes('v') ? targets.join('\n') : '');
       }
       const archive = S.archives[absolute];
@@ -105,7 +156,8 @@ export function installSystemCommands({ S, fixtures, commands, node, path, seed,
       return fail('tar: you must specify one of -c, -t, -x', 2);
     },
     gzip: (args) => {
-      const decompress = args.includes('-d'), keep = args.includes('-k'), toOutput = args.includes('-c');
+      const flags = args.filter(arg => /^-[dkc]+$/.test(arg)).join('');
+      const decompress = flags.includes('d'), keep = flags.includes('k'), toOutput = flags.includes('c');
       const name = args.find((arg) => !arg.startsWith('-')), entry = node(name);
       if (entry?.type !== 'file') return fail(`gzip: ${name}: No such file or directory`);
       const target = decompress ? name.replace(/\.gz$/, '') : name + '.gz';

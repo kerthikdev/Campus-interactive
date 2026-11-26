@@ -1,4 +1,18 @@
-// Only the syntax used by the simulation. No evaluation or command substitution.
+// Only the syntax used by the simulation. No host-shell evaluation.
+function substitutionEnd(line, start) {
+  let quote, escaped = false;
+  for (let i = start + 2; i < line.length; i++) {
+    const ch = line[i];
+    if (escaped) { escaped = false; continue; }
+    if (ch === '\\' && quote !== "'") { escaped = true; continue; }
+    if (quote !== "'" && line.startsWith('$(', i)) { i = substitutionEnd(line, i); continue; }
+    if (quote) { if (ch === quote) quote = undefined; continue; }
+    if (ch === '"' || ch === "'") { quote = ch; continue; }
+    if (ch === ')') return i;
+  }
+  throw new SyntaxError('Unterminated command substitution');
+}
+
 function scan(line, separators, keep) {
   const parts = [];
   let quote, escaped = false, start = 0;
@@ -6,10 +20,12 @@ function scan(line, separators, keep) {
     const ch = line[i];
     if (escaped) { escaped = false; continue; }
     if (ch === '\\' && quote !== "'") { escaped = true; continue; }
+    if (quote !== "'" && line.startsWith('$(', i)) { i = substitutionEnd(line, i); continue; }
     if (quote) { if (ch === quote) quote = undefined; continue; }
     if (ch === '"' || ch === "'") { quote = ch; continue; }
     if (ch === '#' && (i === 0 || /\s/.test(line[i - 1]))) { line = line.slice(0, i); break; }
-    const separator = separators.find((item) => line.startsWith(item, i));
+    const separator = separators.find((item) => line.startsWith(item, i) &&
+      (!/^2[><]/.test(item) || i === 0 || /[\s|;&]/.test(line[i - 1])));
     if (!separator) continue;
     parts.push(line.slice(start, i));
     if (keep) parts.push(separator);
@@ -21,15 +37,34 @@ function scan(line, separators, keep) {
 }
 
 export const splitShell = (line, ...separators) => scan(line, separators, separators.includes('>'));
+export const shellOperators = (line, ...operators) => scan(line, operators, true);
 
-export function shellWords(line, expand = (part) => part) {
+export function shellWords(line, expand = (part) => part, glob, substitute) {
   const words = [];
-  let word = '', part = '', quote, active = false, escaped = false;
-  const write = () => { word += quote === "'" ? part : expand(part); part = ''; };
-  const flush = () => { if (active) { write(); words.push(word); } word = ''; active = false; };
-  for (const ch of line) {
-    if (escaped) { word += ch; escaped = false; active = true; continue; }
+  let word = '', pattern = '', part = '', quote, active = false, escaped = false, wildcard = false;
+  const literal = (value) => value.replace(/[\\*?[\]]/g, '\\$&');
+  const write = () => {
+    const value = quote === "'" ? part : expand(part);
+    word += value;
+    pattern += quote ? literal(value) : value;
+    if (!quote && /[*?[]/.test(value)) wildcard = true;
+    part = '';
+  };
+  const flush = () => {
+    if (active) { write(); words.push(...(glob && wildcard ? glob(pattern, word) : [word])); }
+    word = ''; pattern = ''; active = false; wildcard = false;
+  };
+  for (let index = 0; index < line.length; index++) {
+    const ch = line[index];
+    if (escaped) { word += ch; pattern += literal(ch); escaped = false; active = true; continue; }
     if (ch === '\\' && quote !== "'") { write(); escaped = true; continue; }
+    if (substitute && quote !== "'" && line.startsWith('$(', index)) {
+      const end = substitutionEnd(line, index);
+      write();
+      const value = substitute(line.slice(index + 2, end));
+      word += value; pattern += literal(value);
+      active = true; index = end; continue;
+    }
     if (quote) {
       if (ch === quote) { write(); quote = undefined; }
       else part += ch;

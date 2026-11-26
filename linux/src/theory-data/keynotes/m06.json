@@ -1,0 +1,702 @@
+{
+  "m06/overview/s1": {
+    "keyNotes": [
+      "Beginner → Intermediate → Advanced → Production DevOps / Cloud / SRE.",
+      "Mounting, unmounting and /etc/fstab.",
+      "Inode exhaustion, deleted files and I/O bottlenecks."
+    ],
+    "takeaway": "Beginner → Intermediate → Advanced → Production DevOps / Cloud / SRE."
+  },
+  "m06/p1/s1": {
+    "keyNotes": [
+      "Conceptual model: actual storage stacks can combine partitions, RAID, LVM, encryption and other device-mapper layers in different orders.",
+      "A filesystem can be created directly on a disk, partition, logical volume, or RAID device.",
+      "Linux Virtual Filesystem (VFS) — Common filesystem interface for applications."
+    ],
+    "takeaway": "Conceptual model: actual storage stacks can combine partitions, RAID, LVM, encryption and other device-mapper layers in different orders."
+  },
+  "m06/p1/s2": {
+    "keyNotes": [
+      "The path /dev/sda identifies a whole disk, while /dev/sda1 names its first partition.",
+      "NVMe uses a p separator, as in /dev/nvme0n1p1.",
+      "Use the device tree to distinguish /dev/vdb from a software RAID device such as /dev/md0."
+    ],
+    "takeaway": "The path /dev/sda identifies a whole disk, while /dev/sda1 names its first partition."
+  },
+  "m06/p2/s1": {
+    "keyNotes": [
+      "The first rule of storage administration is to identify the correct device before changing it.",
+      "nvme0n1 is a disk containing mounted partitions.",
+      "nvme1n1 is another disk, shown without partitions."
+    ],
+    "takeaway": "The first rule of storage administration is to identify the correct device before changing it.",
+    "remember": "lsblk -f"
+  },
+  "m06/p2/s2": {
+    "keyNotes": [
+      "UUID identifies a filesystem, while PARTUUID identifies a partition.",
+      "sudo blkid reports identifiers and filesystem signatures.",
+      "blkid — sudo blkid."
+    ],
+    "takeaway": "UUID identifies a filesystem, while PARTUUID identifies a partition.",
+    "remember": "sudo blkid"
+  },
+  "m06/p2/s3": {
+    "keyNotes": [
+      "Use sudo fdisk -l to list information without editing partition tables.",
+      "The fdisk listing includes disk geometry and partition ranges.",
+      "Use the fdisk table to verify which physical device owns each partition."
+    ],
+    "takeaway": "Use sudo fdisk -l to list information without editing partition tables."
+  },
+  "m06/p2/s4": {
+    "keyNotes": [
+      "Use findmnt for a view of mounted filesystems.",
+      "Use findmnt -T /var/log to find the volume responsible for a path.",
+      "The -T option is useful when /var/log is a directory inside a larger mounted filesystem."
+    ],
+    "takeaway": "Use findmnt for a view of mounted filesystems."
+  },
+  "m06/p2/s5": {
+    "keyNotes": [
+      "Do not use wipefs -a casually: it removes signatures and can make existing storage inaccessible.",
+      "Read-only inspection — sudo wipefs -n /dev/nvme1n1.",
+      "Read-only inspection — wipefs -a."
+    ],
+    "takeaway": "Do not use wipefs -a casually: it removes signatures and can make existing storage inaccessible."
+  },
+  "m06/p3/s1": {
+    "keyNotes": [
+      "A partition table describes how a disk is divided into partitions.",
+      "Two important formats are MBR and GPT.",
+      "Recommendation: Use GPT for most new Linux data disks unless compatibility requirements dictate otherwise."
+    ],
+    "takeaway": "A partition table describes how a disk is divided into partitions."
+  },
+  "m06/p4/s1": {
+    "keyNotes": [
+      "fdisk is an interactive partition-table utility.",
+      "Use sudo fdisk -l /dev/nvme1n1 to inspect the selected disk before opening the editor.",
+      "Inspect the exact disk with fdisk -l before making any change to its partition table."
+    ],
+    "takeaway": "fdisk is an interactive partition-table utility."
+  },
+  "m06/p4/s2": {
+    "keyNotes": [
+      "Enter g to create a GPT partition table, only if the disk is intentionally disposable.",
+      "Enter n to create a partition.",
+      "Accept or specify partition boundaries."
+    ],
+    "takeaway": "Enter g to create a GPT partition table, only if the disk is intentionally disposable.",
+    "remember": "lsblk -f"
+  },
+  "m06/p5/s1": {
+    "keyNotes": [
+      "parted is useful for scripted or interactive partition operations.",
+      "The mklabel command is destructive to existing partition metadata.",
+      "fdisk — Familiar interactive partition editing."
+    ],
+    "takeaway": "parted is useful for scripted or interactive partition operations.",
+    "remember": "lsblk /dev/nvme1n1"
+  },
+  "m06/p6/s1": {
+    "keyNotes": [
+      "A filesystem organizes data into files, directories, metadata, and allocation structures.",
+      "Two common Linux filesystems are ext4 and XFS.",
+      "Mature, general-purpose journaling filesystem widely used on Linux."
+    ],
+    "takeaway": "A filesystem organizes data into files, directories, metadata, and allocation structures."
+  },
+  "m06/p6/s2": {
+    "keyNotes": [
+      "XFS is a journaling filesystem used for large or concurrent workloads.",
+      "A mounted XFS filesystem supports online growth.",
+      "Choose the initial XFS size knowing that ordinary administration tools do not support shrinking it."
+    ],
+    "takeaway": "XFS is a journaling filesystem used for large or concurrent workloads."
+  },
+  "m06/p6/s3": {
+    "keyNotes": [
+      "Performance depends on workload, hardware, filesystem configuration, and access patterns.",
+      "XFS is not universally faster than ext4.",
+      "Repair tool — e2fsck · xfs_repair."
+    ],
+    "takeaway": "Performance depends on workload, hardware, filesystem configuration, and access patterns."
+  },
+  "m06/p6/s4": {
+    "keyNotes": [
+      "sudo mkfs.ext4 /dev/nvme1n1p1 creates an ext4 filesystem on the selected block device.",
+      "On a disposable partition — sudo mkfs.ext4 /dev/nvme1n1p1.",
+      "Existing data can be destroyed when mkfs.ext4 formats the target."
+    ],
+    "takeaway": "sudo mkfs.ext4 /dev/nvme1n1p1 creates an ext4 filesystem on the selected block device."
+  },
+  "m06/p6/s5": {
+    "keyNotes": [
+      "Choose one filesystem.",
+      "Do not execute both commands on a partition containing data you want to keep.",
+      "sudo mkfs.xfs /dev/nvme1n1p1 creates an XFS filesystem on the selected block device."
+    ],
+    "takeaway": "Do not execute both commands on a partition containing data you want to keep."
+  },
+  "m06/p6/s6": {
+    "keyNotes": [
+      "sudo tune2fs -l /dev/nvme1n1p1 reads or adjusts ext filesystem settings.",
+      "Inspect ext4 — sudo tune2fs -l /dev/nvme1n1p1.",
+      "Inspect XFS after mounting — xfs_info /data."
+    ],
+    "takeaway": "sudo tune2fs -l /dev/nvme1n1p1 reads or adjusts ext filesystem settings.",
+    "remember": "sudo tune2fs -l /dev/nvme1n1p1"
+  },
+  "m06/p6/s7": {
+    "keyNotes": [
+      "Journaling records selected filesystem metadata changes.",
+      "Filesystem recovery can replay the journal after certain crashes.",
+      "An application’s newest writes can still be lost even when the journal restores filesystem consistency."
+    ],
+    "takeaway": "Journaling records selected filesystem metadata changes."
+  },
+  "m06/p7/s1": {
+    "keyNotes": [
+      "A filesystem must normally be mounted into the directory tree before applications can access its files.",
+      "sudo mkdir -p /data creates directories.",
+      "Create a mount point — sudo mkdir -p /data."
+    ],
+    "takeaway": "A filesystem must normally be mounted into the directory tree before applications can access its files.",
+    "remember": "sudo mkdir -p /data"
+  },
+  "m06/p7/s2": {
+    "keyNotes": [
+      "findmnt /data reports the selected mount.",
+      "df -h /data reports usage of mounted filesystems.",
+      "Assuming the disposable partition already contains a valid filesystem — sudo mount /dev/nvme1n1p1 /data."
+    ],
+    "takeaway": "findmnt /data reports the selected mount.",
+    "remember": "findmnt /data"
+  },
+  "m06/p7/s3": {
+    "keyNotes": [
+      "The command is umount, not unmount.",
+      "Do not force an unmount while applications are actively writing important data.",
+      "Unmount — sudo umount /data."
+    ],
+    "takeaway": "The command is umount, not unmount.",
+    "remember": "sudo umount /data"
+  },
+  "m06/p7/s4": {
+    "keyNotes": [
+      "A manually attached mount may disappear after reboot.",
+      "Add a persistent mount to /etc/fstab when that is the system’s intended configuration path.",
+      "A systemd mount unit is another way to declare a persistent filesystem mount."
+    ],
+    "takeaway": "A manually attached mount may disappear after reboot."
+  },
+  "m06/p8/s1": {
+    "keyNotes": [
+      "/etc/fstab describes filesystems that may be mounted automatically or through system utilities.",
+      "The UUID above is illustrative.",
+      "Use the real UUID from your own filesystem."
+    ],
+    "takeaway": "/etc/fstab describes filesystems that may be mounted automatically or through system utilities."
+  },
+  "m06/p8/s2": {
+    "keyNotes": [
+      "For an already-mounted filesystem, unmount it safely before testing a fresh mount.",
+      "Avoid using an unreviewed mount -a on production systems because it may affect multiple configured mounts.",
+      "sudo blkid /dev/nvme1n1p1 reports identifiers and filesystem signatures."
+    ],
+    "takeaway": "For an already-mounted filesystem, unmount it safely before testing a fresh mount.",
+    "remember": "sudo blkid /dev/nvme1n1p1"
+  },
+  "m06/p8/s3": {
+    "keyNotes": [
+      "Production warning: An incorrect /etc/fstab entry can cause boot delays, emergency mode, or unavailable application storage.",
+      "noexec is a defense-in-depth control, not a complete guarantee that readable code cannot be interpreted or executed through other mechanisms.",
+      "ro — Read-only."
+    ],
+    "takeaway": "Production warning: An incorrect /etc/fstab entry can cause boot delays, emergency mode, or unavailable application storage."
+  },
+  "m06/p9/s1": {
+    "keyNotes": [
+      "Imagine an application initially needs 20 GiB of storage.",
+      "Six months later, it needs 100 GiB.",
+      "With LVM, you can potentially add capacity to a volume group and expand a logical volume without rebuilding the application filesystem."
+    ],
+    "takeaway": "Imagine an application initially needs 20 GiB of storage."
+  },
+  "m06/p9/s2": {
+    "keyNotes": [
+      "The physical volumes on /dev/sdb and /dev/sdc contribute extents to vgdata.",
+      "vgdata allocates storage to the lvapp and lvlogs logical volumes.",
+      "The diagram mounts the filesystems on lvapp and lvlogs at /app and /logs."
+    ],
+    "takeaway": "The physical volumes on /dev/sdb and /dev/sdc contribute extents to vgdata."
+  },
+  "m06/p9/s3": {
+    "keyNotes": [
+      "Physical Volume — PV · Disk or partition initialized for LVM.",
+      "Volume Group — VG · Storage pool formed from PVs.",
+      "Logical Volume — LV · Allocated virtual block device from a VG."
+    ],
+    "takeaway": "Physical Volume — PV · Disk or partition initialized for LVM."
+  },
+  "m06/p9/s4": {
+    "keyNotes": [
+      "lsblk -f lists block devices and their relationships.",
+      "Inspect existing LVM storage — sudo pvs.",
+      "Inspect the relationship to block devices — lsblk -f."
+    ],
+    "takeaway": "lsblk -f lists block devices and their relationships.",
+    "remember": "lsblk -f"
+  },
+  "m06/p9/s5": {
+    "keyNotes": [
+      "Assume /dev/sdb is a verified, unused lab disk.",
+      "The following commands destroy or replace existing storage metadata on the selected device.",
+      "sudo mkfs.ext4 /dev/vgdata/lvapp creates an ext4 filesystem on the selected block device."
+    ],
+    "takeaway": "Assume /dev/sdb is a verified, unused lab disk."
+  },
+  "m06/p9/s6": {
+    "keyNotes": [
+      "Suppose the logical volume needs an additional 2 GiB, and vgdata has enough free extents.",
+      "The -r option requests filesystem resizing through LVM's supported resize tooling.",
+      "The XFS filesystem must be mounted for xfs_growfs."
+    ],
+    "takeaway": "Suppose the logical volume needs an additional 2 GiB, and vgdata has enough free extents.",
+    "remember": "df -h /mnt/lvm-lab"
+  },
+  "m06/p9/s7": {
+    "keyNotes": [
+      "The volume group now has capacity from both physical volumes.",
+      "Failure of a disk containing required extents can make the logical volume unusable.",
+      "If a second verified empty disk is available — sudo pvcreate /dev/sdc."
+    ],
+    "takeaway": "The volume group now has capacity from both physical volumes.",
+    "remember": "sudo pvcreate /dev/sdc"
+  },
+  "m06/p9/s8": {
+    "keyNotes": [
+      "For ext4, a safe procedure generally requires stopping applications, unmounting, checking the filesystem, shrinking the filesystem, and then shrinking the logical volume.",
+      "For XFS, normal in-place shrinking is not supported.",
+      "Never reduce the LV below the size of its filesystem."
+    ],
+    "takeaway": "For ext4, a safe procedure generally requires stopping applications, unmounting, checking the filesystem, shrinking the filesystem, and then shrinking the logical volume."
+  },
+  "m06/p10/s1": {
+    "keyNotes": [
+      "LVM snapshots capture a logical volume's state at a particular point in time using supported snapshot mechanisms.",
+      "Snapshots are useful for short-term recovery, testing, and creating a consistent source for backups.",
+      "The snapshot's allocated space stores changed blocks."
+    ],
+    "takeaway": "LVM snapshots capture a logical volume's state at a particular point in time using supported snapshot mechanisms.",
+    "remember": "sudo lvcreate \\"
+  },
+  "m06/p10/s2": {
+    "keyNotes": [
+      "Snapshots can increase I/O overhead and consume storage.",
+      "A snapshot is not an independent off-host backup.",
+      "Classic snapshots can become invalid when their copy-on-write space fills."
+    ],
+    "takeaway": "Snapshots can increase I/O overhead and consume storage."
+  },
+  "m06/p11/s1": {
+    "keyNotes": [
+      "RAID combines multiple storage devices to improve availability, performance, or both, depending on the level.",
+      "RAID 0 provides no disk fault tolerance.",
+      "A1 — A2."
+    ],
+    "takeaway": "RAID combines multiple storage devices to improve availability, performance, or both, depending on the level."
+  },
+  "m06/p11/s2": {
+    "keyNotes": [
+      "RAID 1 mirrors the same blocks across both disks.",
+      "In a healthy two-disk RAID 1 array, either disk can fail without immediately losing access.",
+      "Treat a degraded RAID 1 mirror as a repair state because the second copy is unavailable."
+    ],
+    "takeaway": "RAID 1 mirrors the same blocks across both disks."
+  },
+  "m06/p11/s3": {
+    "keyNotes": [
+      "The formulas are simplified and exclude metadata and implementation overhead.",
+      "RAID 0 — 2 · N × S · None.",
+      "RAID 1 — 2 · Commonly S for a two-disk mirror · One disk in a two-disk mirror."
+    ],
+    "takeaway": "The formulas are simplified and exclude metadata and implementation overhead."
+  },
+  "m06/p11/s4": {
+    "keyNotes": [
+      "RAID 1 can be modeled as a full mirror of the selected disks; RAID 10 as paired mirrors.",
+      "The formula is (N - 1) × S, excluding metadata and implementation overhead.",
+      "Raw capacity — 400 GiB."
+    ],
+    "takeaway": "RAID 1 can be modeled as a full mirror of the selected disks; RAID 10 as paired mirrors."
+  },
+  "m06/p11/s5": {
+    "keyNotes": [
+      "RAID can protect against some disk failures.",
+      "A deletion or application corruption affects the RAID array’s live data.",
+      "Keep a separate recoverable backup even when RAID provides redundancy."
+    ],
+    "takeaway": "RAID can protect against some disk failures."
+  },
+  "m06/p12/s1": {
+    "keyNotes": [
+      "mdadm administers software RAID in Linux.",
+      "Read /proc/mdstat for a summary of the active software RAID arrays.",
+      "Use sudo mdadm --detail /dev/md0 to inspect one array and its members."
+    ],
+    "takeaway": "mdadm administers software RAID in Linux."
+  },
+  "m06/p12/s2": {
+    "keyNotes": [
+      "Assume /dev/sdb and /dev/sdc are two verified empty lab disks.",
+      "sudo mkfs.ext4 /dev/md0 creates an ext4 filesystem on the selected block device.",
+      "sudo mkdir -p /mnt/raid-lab creates directories."
+    ],
+    "takeaway": "Assume /dev/sdb and /dev/sdc are two verified empty lab disks."
+  },
+  "m06/p12/s3": {
+    "keyNotes": [
+      "Monitor RAID health — cat /proc/mdstat.",
+      "Monitor RAID health — Important states include clean, degraded, recovering, and resyncing.",
+      "Monitor RAID health — A degraded array may continue operating, but its protection against further disk failures is reduced."
+    ],
+    "takeaway": "Monitor RAID health — cat /proc/mdstat.",
+    "remember": "cat /proc/mdstat"
+  },
+  "m06/p12/s4": {
+    "keyNotes": [
+      "A production RAID configuration needs persistent assembly metadata, monitoring, alerting, and a documented disk-replacement procedure.",
+      "For cloud deployments, also consider whether application-level replication, managed storage, or database replication provides a better reliability model than host-managed RAID.",
+      "Production RAID considerations — Do not deliberately fail a member of a production array merely to practice recovery."
+    ],
+    "takeaway": "A production RAID configuration needs persistent assembly metadata, monitoring, alerting, and a documented disk-replacement procedure."
+  },
+  "m06/p13/s1": {
+    "keyNotes": [
+      "df — How much space is used and available on mounted filesystems?",
+      "du — How much storage is attributed to files and directories?",
+      "lsblk — Which block devices exist, and how are they organized?"
+    ],
+    "takeaway": "df -h reports usage of mounted filesystems.",
+    "remember": "df -h"
+  },
+  "m06/p13/s2": {
+    "keyNotes": [
+      "Be cautious when running large recursive scans on busy production storage because they can generate significant metadata I/O.",
+      "-x keeps du on the same filesystem.",
+      "sudo du -sh /var/log reports file and directory space usage."
+    ],
+    "takeaway": "Be cautious when running large recursive scans on busy production storage because they can generate significant metadata I/O.",
+    "remember": "sudo du -sh /var/log"
+  },
+  "m06/p13/s3": {
+    "keyNotes": [
+      "lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS lists block devices and their relationships.",
+      "lsblk — lsblk -f.",
+      "Show block device sizes — lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS."
+    ],
+    "takeaway": "lsblk -f lists block devices and their relationships.",
+    "remember": "lsblk -f"
+  },
+  "m06/p13/s4": {
+    "keyNotes": [
+      "Suppose df reports that a filesystem is 95% full, but du cannot account for that usage.",
+      "Deleted files still held open by processes.",
+      "Filesystem metadata and reserved blocks."
+    ],
+    "takeaway": "Suppose df reports that a filesystem is 95% full, but du cannot account for that usage.",
+    "remember": "sudo lsof +L1"
+  },
+  "m06/p14/s1": {
+    "keyNotes": [
+      "A disk can have 80% free space but still be overloaded by I/O requests.",
+      "IOPS — Input/output operations per second · Important for random I/O.",
+      "Utilization — Device activity over time · Useful but not sufficient alone."
+    ],
+    "takeaway": "A disk can have 80% free space but still be overloaded by I/O requests."
+  },
+  "m06/p14/s2": {
+    "keyNotes": [
+      "r/s — read operations per second.",
+      "w/s — write operations per second.",
+      "rkB/s and wkB/s — throughput.",
+      "r_await and w_await — average read/write request latency."
+    ],
+    "takeaway": "r/s — read operations per second.",
+    "remember": "sudo apt install sysstat"
+  },
+  "m06/p14/s3": {
+    "keyNotes": [
+      "Use sudo iotop -o to focus on processes currently generating I/O.",
+      "Correlate iotop output with the process and device measurements from the same time window.",
+      "Complement iotop with pidstat, sar, blktrace, or eBPF when a per-process snapshot lacks enough detail."
+    ],
+    "takeaway": "Use sudo iotop -o to focus on processes currently generating I/O."
+  },
+  "m06/p14/s4": {
+    "keyNotes": [
+      "A filesystem can run out of available inodes even when free disk capacity remains.",
+      "A directory containing millions of small files can exhaust available inodes.",
+      "XFS allocates inode structures differently, so its behavior is not identical."
+    ],
+    "takeaway": "A filesystem can run out of available inodes even when free disk capacity remains.",
+    "remember": "df -i"
+  },
+  "m06/p14/s5": {
+    "keyNotes": [
+      "For a rapidly growing filesystem, alerting at 80% may be too late.",
+      "Filesystem usage — 80% · 90%.",
+      "I/O latency — Above workload baseline · Sustained SLO violation."
+    ],
+    "takeaway": "For a rapidly growing filesystem, alerting at 80% may be too late."
+  },
+  "m06/p15/s1": {
+    "keyNotes": [
+      "Amazon Elastic Block Store (EBS) provides persistent block storage for EC2 instances.",
+      "An EBS volume appears to Linux as a block device.",
+      "You can partition, format, mount, and monitor it using familiar Linux tools."
+    ],
+    "takeaway": "Amazon Elastic Block Store (EBS) provides persistent block storage for EC2 instances."
+  },
+  "m06/p15/s2": {
+    "keyNotes": [
+      "Performance capabilities, availability, and pricing should be checked against current AWS documentation when selecting a volume.",
+      "gp3 — General-purpose SSD with configurable performance.",
+      "gp2 — Older general-purpose SSD."
+    ],
+    "takeaway": "Performance capabilities, availability, and pricing should be checked against current AWS documentation when selecting a volume."
+  },
+  "m06/p15/s3": {
+    "keyNotes": [
+      "For persistent use, configure an appropriate UUID-based /etc/fstab entry.",
+      "For Nitro-based EC2 instances, EBS volumes commonly appear as NVMe devices.",
+      "Do not assume the Linux device name will exactly match the device name entered in the AWS console."
+    ],
+    "takeaway": "For persistent use, configure an appropriate UUID-based /etc/fstab entry.",
+    "remember": "lsblk -f"
+  },
+  "m06/p15/s4": {
+    "keyNotes": [
+      "Suppose an EBS volume is increased from 20 GiB to 40 GiB in AWS.",
+      "Expand the Linux partition, logical volume, and/or filesystem as applicable.",
+      "The Linux filesystem may still report its original size."
+    ],
+    "takeaway": "Suppose an EBS volume is increased from 20 GiB to 40 GiB in AWS.",
+    "remember": "df -h"
+  },
+  "m06/p15/s5": {
+    "keyNotes": [
+      "EBS snapshots are point-in-time backups of EBS volume data managed by AWS.",
+      "Appropriate retention policies.",
+      "EBS snapshots and backups — Databases and active applications may require additional coordination."
+    ],
+    "takeaway": "EBS snapshots are point-in-time backups of EBS volume data managed by AWS."
+  },
+  "m06/p15/s6": {
+    "keyNotes": [
+      "EBS provides persistent block storage with its lifecycle governed by its settings.",
+      "EC2 instance store is tied to the instance and can lose data when the instance is stopped or terminated.",
+      "Choose EBS for data that must persist beyond the instance-store lifecycle."
+    ],
+    "takeaway": "EBS provides persistent block storage with its lifecycle governed by its settings."
+  },
+  "m06/p16/s1": {
+    "keyNotes": [
+      "Avoid deleting arbitrary files from /var/lib or database directories.",
+      "Potential root causes include full filesystem capacity, inode exhaustion, uncontrolled logs, temporary files, or unexpected application data growth.",
+      "df -h reports usage of mounted filesystems."
+    ],
+    "takeaway": "Avoid deleting arbitrary files from /var/lib or database directories.",
+    "remember": "df -h"
+  },
+  "m06/p16/s2": {
+    "keyNotes": [
+      "Possible causes include filesystem errors, storage device problems, or an intentionally read-only mount.",
+      "Do not immediately remount read-write without understanding why the filesystem became read-only.",
+      "findmnt -T /data -o TARGET,SOURCE,FSTYPE,OPTIONS reports the selected mount."
+    ],
+    "takeaway": "Possible causes include filesystem errors, storage device problems, or an intentionally read-only mount.",
+    "remember": "findmnt -T /data -o TARGET,SOURCE,FSTYPE,OPTIONS"
+  },
+  "m06/p16/s3": {
+    "keyNotes": [
+      "Incorrect /etc/fstab entry.",
+      "Filesystem not mounted.",
+      "Wrong mount point."
+    ],
+    "takeaway": "Application started before the mount became available.",
+    "remember": "lsblk -f"
+  },
+  "m06/p16/s4": {
+    "keyNotes": [
+      "Symptoms include slow database queries, delayed API responses, or processes stuck in I/O waits.",
+      "Potential causes include exhausted provisioned IOPS, throughput limits, excessive random I/O, or application-level write amplification.",
+      "Inspect — iostat -xz 1."
+    ],
+    "takeaway": "Symptoms include slow database queries, delayed API responses, or processes stuck in I/O waits.",
+    "remember": "iostat -xz 1"
+  },
+  "m06/p16/s5": {
+    "keyNotes": [
+      "If the block device is larger than the filesystem, determine whether the layout uses partitions or LVM.",
+      "Do not format the volume again: formatting would destroy existing filesystem contents.",
+      "Compare — df -h."
+    ],
+    "takeaway": "If the block device is larger than the filesystem, determine whether the layout uses partitions or LVM.",
+    "remember": "df -h"
+  },
+  "m06/p16/s6": {
+    "keyNotes": [
+      "Potential symptoms include mount failures, kernel I/O errors, and filesystem metadata errors.",
+      "The recovery approach depends on the filesystem.",
+      "For ext4, e2fsck is normally run on an unmounted filesystem."
+    ],
+    "takeaway": "Potential symptoms include mount failures, kernel I/O errors, and filesystem metadata errors."
+  },
+  "m06/p17/s1": {
+    "keyNotes": [
+      "Eight practical labs, with 40 tasks in total.",
+      "Use a disposable Linux VM or test EC2 instance.",
+      "For partitioning, LVM, and RAID exercises, attach separate empty disks or use carefully isolated loopback devices."
+    ],
+    "takeaway": "Eight practical labs, with 40 tasks in total."
+  },
+  "m06/p17/s2": {
+    "keyNotes": [
+      "Inspect its existing signatures and partitions.",
+      "Create a GPT partition table.",
+      "Create a partition using fdisk or parted."
+    ],
+    "takeaway": "Inspect its existing signatures and partitions."
+  },
+  "m06/p17/s3": {
+    "keyNotes": [
+      "Create an ext4 filesystem on a lab partition.",
+      "Create a mount point.",
+      "Mount and verify the filesystem."
+    ],
+    "takeaway": "Create an ext4 filesystem on a lab partition."
+  },
+  "m06/p17/s4": {
+    "keyNotes": [
+      "Initialize a disposable PV.",
+      "Create a VG and LV.",
+      "Format and mount the LV."
+    ],
+    "takeaway": "Initialize a disposable PV."
+  },
+  "m06/p17/s5": {
+    "keyNotes": [
+      "Create a test RAID 1 array.",
+      "Create and mount a filesystem.",
+      "Lab 5 · RAID — Identify two disposable disks."
+    ],
+    "takeaway": "Create a test RAID 1 array."
+  },
+  "m06/p17/s6": {
+    "keyNotes": [
+      "Use df for mounted capacity, du for directory usage, and lsblk to identify the underlying device.",
+      "Check inode usage when writes fail despite available data blocks.",
+      "Use iostat to compare disk activity with the capacity symptoms seen in the exercise."
+    ],
+    "takeaway": "Use df for mounted capacity, du for directory usage, and lsblk to identify the underlying device."
+  },
+  "m06/p17/s7": {
+    "keyNotes": [
+      "Create and attach a disposable EBS volume.",
+      "Identify the Linux device.",
+      "Format and mount it."
+    ],
+    "takeaway": "Create and attach a disposable EBS volume."
+  },
+  "m06/p17/s8": {
+    "keyNotes": [
+      "Diagnose an unmounted filesystem.",
+      "Investigate a full filesystem.",
+      "Review filesystem-related kernel logs."
+    ],
+    "takeaway": "Document root cause, recovery and prevention."
+  },
+  "m06/p18/s1": {
+    "keyNotes": [
+      "What is the difference between a disk, partition and filesystem?",
+      "What is the difference between MBR and GPT?",
+      "What is the purpose of /etc/fstab?"
+    ],
+    "takeaway": "Be ready to explain a disk, partition and filesystem and MBR and GPT with an example."
+  },
+  "m06/p19/s1": {
+    "keyNotes": [
+      "Disk discovery — lsblk, blkid, fdisk -l.",
+      "Partitioning — fdisk, parted, partprobe.",
+      "Filesystem creation — mkfs.ext4, mkfs.xfs."
+    ],
+    "takeaway": "Disk discovery — lsblk, blkid, fdisk -l."
+  },
+  "m06/p20/s1": {
+    "keyNotes": [
+      "Format, mount, and persist ext4/XFS filesystems.",
+      "Explain RAID 0, 1, 5, 6, and 10, including failure risks.",
+      "Monitor capacity, inodes, throughput, and I/O latency."
+    ],
+    "takeaway": "Format, mount, and persist ext4/XFS filesystems."
+  },
+  "m06/interactive-disks/s1": {
+    "keyNotes": [
+      "sda commonly names a SCSI-style disk, including many SATA devices. vda is a common virtio-block name.",
+      "NVMe devices use names such as nvme0n1.",
+      "A partition on sda is named sda1, while an NVMe namespace uses a separator such as nvme0n1p1."
+    ],
+    "takeaway": "sda commonly names a SCSI-style disk, including many SATA devices. vda is a common virtio-block name.",
+    "remember": "lsblk -o NAME,TYPE /dev/nvme0n1"
+  },
+  "m06/interactive-disks/s2": {
+    "keyNotes": [
+      "The familiar 2 TiB addressing limit assumes 512-byte logical sectors.",
+      "MBR stores primary entries in the first sector and permits four primary slots.",
+      "An extended entry can contain logical partitions."
+    ],
+    "takeaway": "The familiar 2 TiB addressing limit assumes 512-byte logical sectors.",
+    "remember": "lsblk -d -o NAME,PTTYPE /dev/vda"
+  },
+  "m06/interactive-disks/s3": {
+    "keyNotes": [
+      "partprobe asks the kernel to reread the partition table.",
+      "udevadm info --query=property --name=/dev/sdb1 queries or controls device-event processing.",
+      "partprobe & udev — sudo partprobe /dev/sdb."
+    ],
+    "takeaway": "partprobe asks the kernel to reread the partition table.",
+    "remember": "udevadm info --query=property --name=/dev/sdb1"
+  },
+  "m06/interactive-filesystems/s1": {
+    "keyNotes": [
+      "tmpfs stores files in virtual memory and can use swap. /run is commonly a tmpfs for runtime data.",
+      "/sys sysfs sysfs rw,nosuid,nodev.",
+      "procfs exposes process and kernel information. sysfs exposes device and kernel objects."
+    ],
+    "takeaway": "tmpfs stores files in virtual memory and can use swap. /run is commonly a tmpfs for runtime data.",
+    "remember": "findmnt /proc"
+  },
+  "m06/interactive-filesystems/s2": {
+    "keyNotes": [
+      "Filesystem Inodes IUsed IFree IUse% Mounted on.",
+      "/dev/sda2 3211198 105 3211093 1% /.",
+      "NAME FSTYPE FSVER LABEL UUID FSAVAIL FSUSE% MOUNTPOINTS.",
+      "Block count: 12844795."
+    ],
+    "takeaway": "Filesystem Inodes IUsed IFree IUse% Mounted on.",
+    "remember": "df -i /"
+  },
+  "m06/interactive-filesystems/s3": {
+    "keyNotes": [
+      "The filesystem on /dev/sdb1 is now 5242619 (4k) blocks long.",
+      "data blocks changed from 1048576 to 5242619.",
+      "Filesystem Size Used Avail Use% Mounted on.",
+      "/dev/sdb1 20G 16M 19G 1% /mnt/data."
+    ],
+    "takeaway": "The filesystem on /dev/sdb1 is now 5242619 (4k) blocks long.",
+    "remember": "sudo resize2fs /dev/sdb1"
+  }
+}

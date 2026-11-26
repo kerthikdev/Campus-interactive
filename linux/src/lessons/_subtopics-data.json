@@ -1,0 +1,2233 @@
+{
+  "everything-files": {
+    "title": "Everything is a file",
+    "subject": "File interfaces",
+    "body": [
+      "Linux represents ordinary files, devices and many kernel interfaces as paths. Which path you open matters: a regular file stores bytes, while a device or virtual interface can produce or consume them.",
+      "Use <code>/dev/null</code> to discard output and <code>/proc</code> to read live system information where it is available. Device files and virtual files can behave differently from regular files."
+    ],
+    "theory": "m02/interactive-basics/s1",
+    "frames": [
+      {
+        "label": "Pitfall",
+        "caption": "The command finishes and the repair goal is still open.",
+        "lines": [
+          "$ cat /dev/null"
+        ],
+        "code": 0,
+        "command": "cat /dev/null",
+        "working": false
+      },
+      {
+        "label": "Try it",
+        "caption": "Discard the message and print the kernel name.",
+        "lines": [
+          "$ echo discard > /dev/null; uname -s",
+          "Linux"
+        ],
+        "code": 0,
+        "command": "echo discard > /dev/null; uname -s",
+        "working": true
+      },
+      {
+        "label": "Verify",
+        "caption": "Identify the file type of the null device.",
+        "lines": [
+          "$ stat -c %F /dev/null",
+          "character special file"
+        ],
+        "code": 0,
+        "command": "stat -c %F /dev/null",
+        "working": true
+      },
+      {
+        "label": "Repair",
+        "caption": "Recover the hostname from the configuration file.",
+        "lines": [
+          "$ cat /etc/hostname",
+          "web01"
+        ],
+        "code": 0,
+        "command": "cat /etc/hostname",
+        "working": true
+      }
+    ]
+  },
+  "privileges": {
+    "title": "Users & privileges",
+    "subject": "Effective user",
+    "body": [
+      "Your shell commonly uses <code>$</code> for a regular prompt and <code>#</code> for a root prompt, but the prompt is configurable. Check the effective UID with <code>id -u</code>. UID 0 is root.",
+      "<code>sudo</code> attempts an authorized command as another user, root by default. Run the smallest necessary command and return to ordinary privileges for everything else."
+    ],
+    "theory": "m01/interactive-basics/s2",
+    "frames": [
+      {
+        "label": "Pitfall",
+        "caption": "The command exits before reaching the repair goal.",
+        "lines": [
+          "$ cat /root/maintenance.txt",
+          "! cat: /root/maintenance.txt: Permission denied"
+        ],
+        "code": 1,
+        "command": "cat /root/maintenance.txt",
+        "working": false
+      },
+      {
+        "label": "Try it",
+        "caption": "Confirm that your shell runs with UID 1000.",
+        "lines": [
+          "$ id -u",
+          "1000"
+        ],
+        "code": 0,
+        "command": "id -u",
+        "working": true
+      },
+      {
+        "label": "Verify",
+        "caption": "Verify a one-command elevation without switching the shell.",
+        "lines": [
+          "$ sudo id -u",
+          "0"
+        ],
+        "code": 0,
+        "command": "sudo id -u",
+        "working": true
+      },
+      {
+        "label": "Repair",
+        "caption": "Read a protected maintenance marker as root.",
+        "lines": [
+          "$ sudo cat /root/maintenance.txt",
+          "maintenance approved"
+        ],
+        "code": 0,
+        "command": "sudo cat /root/maintenance.txt",
+        "working": true
+      }
+    ]
+  },
+  "pipes": {
+    "title": "Pipes & redirection",
+    "subject": "Data streams",
+    "body": [
+      "A pipe connects the standard output of one program to the standard input of the next. Redirection connects a stream to a file: <code>&gt;</code> replaces it, <code>&gt;&gt;</code> appends, <code>&lt;</code> reads it and <code>2&gt;</code> captures standard error.",
+      "Operators are applied left to right, so <code>&gt;output 2&gt;&amp;1</code> sends both streams to the file. Check the intended destination before overwriting it."
+    ],
+    "theory": "m02/interactive-commands/s1",
+    "frames": [
+      {
+        "label": "Pitfall",
+        "caption": "The command exits before reaching the repair goal.",
+        "lines": [
+          "$ ls absent.txt",
+          "! ls: cannot access 'absent.txt': No such file or directory"
+        ],
+        "code": 2,
+        "command": "ls absent.txt",
+        "working": false
+      },
+      {
+        "label": "Try it",
+        "caption": "Pipe the log into a filter and save both error lines.",
+        "lines": [
+          "$ cat events.log | grep ERROR > errors.txt"
+        ],
+        "code": 0,
+        "command": "cat events.log | grep ERROR > errors.txt",
+        "working": true
+      },
+      {
+        "label": "Verify",
+        "caption": "Append a marker to the existing todo file.",
+        "lines": [
+          "$ echo Reviewed >> todo.txt"
+        ],
+        "code": 0,
+        "command": "echo Reviewed >> todo.txt",
+        "working": true
+      },
+      {
+        "label": "Repair",
+        "caption": "Capture only the missing-path diagnostic.",
+        "lines": [
+          "$ ls absent.txt 2> failure.txt"
+        ],
+        "code": 2,
+        "command": "ls absent.txt 2> failure.txt",
+        "working": true
+      }
+    ]
+  },
+  "wildcards": {
+    "title": "Wildcards & quoting",
+    "subject": "Path expansion",
+    "body": [
+      "Bash expands unquoted <code>*</code>, <code>?</code> and bracket patterns into matching pathnames before launching a command. Hidden names need an explicit leading dot unless shell options say otherwise.",
+      "Quote a filename with spaces to pass one argument. Quoting a glob makes it literal. Verify the matches with a read-only command before using any wildcard to make changes."
+    ],
+    "theory": "m02/interactive-commands/s2",
+    "frames": [
+      {
+        "label": "Pitfall",
+        "caption": "The command finishes and the repair goal is still open.",
+        "lines": [
+          "$ cat *.log > merged.txt"
+        ],
+        "code": 0,
+        "command": "cat *.log > merged.txt",
+        "working": false
+      },
+      {
+        "label": "Try it",
+        "caption": "Expand the single-letter log names and read their contents.",
+        "lines": [
+          "$ cat ?.log",
+          "alpha",
+          "beta"
+        ],
+        "code": 0,
+        "command": "cat ?.log",
+        "working": true
+      },
+      {
+        "label": "Verify",
+        "caption": "Save the result of reading the one filename with spaces.",
+        "lines": [
+          "$ cat \"daily report.txt\" > summary.txt"
+        ],
+        "code": 0,
+        "command": "cat \"daily report.txt\" > summary.txt",
+        "working": true
+      },
+      {
+        "label": "Repair",
+        "caption": "Recover the combined contents of just a.log and b.log.",
+        "lines": [
+          "$ cat [ab].log > merged.txt"
+        ],
+        "code": 0,
+        "command": "cat [ab].log > merged.txt",
+        "working": true
+      }
+    ]
+  },
+  "viewing": {
+    "title": "Viewing files",
+    "subject": "File views",
+    "body": [
+      "<code>head</code> reads from the start and <code>tail</code> from the end. Use <code>-n</code> to choose the number of lines. Interactive <code>less</code> can page or search a large file without editing it.",
+      "In a real terminal use <kbd>/</kbd> to search in less and <kbd>q</kbd> to exit. The virtual lab returns the file text for inspection rather than running the full-screen pager."
+    ],
+    "theory": "m02/interactive-commands/s3",
+    "frames": [
+      {
+        "label": "Pitfall",
+        "caption": "The command finishes and the repair goal is still open.",
+        "lines": [
+          "$ tail -n 2 events.log",
+          "ERROR network",
+          "READY"
+        ],
+        "code": 0,
+        "command": "tail -n 2 events.log",
+        "working": false
+      },
+      {
+        "label": "Try it",
+        "caption": "Display the first two lines of the log.",
+        "lines": [
+          "$ head -n 2 events.log",
+          "BOOT",
+          "INFO started"
+        ],
+        "code": 0,
+        "command": "head -n 2 events.log",
+        "working": true
+      },
+      {
+        "label": "Verify",
+        "caption": "Save only the last two log lines to the handoff file.",
+        "lines": [
+          "$ tail -n 2 events.log > handoff.txt"
+        ],
+        "code": 0,
+        "command": "tail -n 2 events.log > handoff.txt",
+        "working": true
+      },
+      {
+        "label": "Repair",
+        "caption": "Open the whole log in the pager to locate both the first and last markers.",
+        "lines": [
+          "$ less events.log",
+          "BOOT",
+          "INFO started",
+          "ERROR disk",
+          "ERROR network",
+          "READY"
+        ],
+        "code": 0,
+        "command": "less events.log",
+        "working": true
+      }
+    ]
+  },
+  "chaining": {
+    "title": "Chaining & shortcuts",
+    "subject": "Shell control",
+    "body": [
+      "<code>&amp;&amp;</code> runs the next command only after success, <code>||</code> only after failure, and <code>;</code> regardless of the earlier exit status. The shell evaluates these operators using exit codes.",
+      "Create interactive shortcuts with <code>alias</code>. In a real Bash session, Tab completes names, Ctrl+C interrupts the foreground command, Ctrl+D sends end-of-input, and Ctrl+L clears the display."
+    ],
+    "theory": "m02/interactive-commands/s4",
+    "frames": [
+      {
+        "label": "Pitfall",
+        "caption": "The command exits before reaching the repair goal.",
+        "lines": [
+          "$ ls missing.txt && echo Missing > fallback.txt",
+          "! ls: cannot access 'missing.txt': No such file or directory"
+        ],
+        "code": 2,
+        "command": "ls missing.txt && echo Missing > fallback.txt",
+        "working": false
+      },
+      {
+        "label": "Try it",
+        "caption": "Create the release directory, then record its location only after entering it.",
+        "lines": [
+          "$ mkdir build && cd build && pwd",
+          "/home/alex/build"
+        ],
+        "code": 0,
+        "command": "mkdir build && cd build && pwd",
+        "working": true
+      },
+      {
+        "label": "Verify",
+        "caption": "Create a shortcut called summary that displays the end of the log.",
+        "lines": [
+          "$ alias summary='tail -n 2 events.log'",
+          "$ summary",
+          "ERROR network",
+          "READY"
+        ],
+        "code": 0,
+        "command": "summary",
+        "working": true
+      },
+      {
+        "label": "Repair",
+        "caption": "Keep the missing-file fallback notice in fallback.txt.",
+        "lines": [
+          "$ ls missing.txt || echo Missing > fallback.txt",
+          "! ls: cannot access 'missing.txt': No such file or directory"
+        ],
+        "code": 0,
+        "command": "ls missing.txt || echo Missing > fallback.txt",
+        "working": true
+      }
+    ]
+  },
+  "inspect": {
+    "title": "Inspect: ls, stat & file",
+    "subject": "File metadata",
+    "body": [
+      "<code>ls -l</code> lists modes, owners and size. <code>stat</code> exposes exact metadata such as an inode and timestamps. <code>file</code> examines contents so a filename extension need not match the actual type.",
+      "Filesystem flags add another control. <code>lsattr</code> shows flags such as immutable and append-only on supported filesystems. Use <code>chattr</code> only on the intended file and with the appropriate privileges."
+    ],
+    "theory": "m02/interactive-files/s1",
+    "frames": [
+      {
+        "label": "Pitfall",
+        "caption": "The command finishes and the repair goal is still open.",
+        "lines": [
+          "$ chmod 444 owned.txt"
+        ],
+        "code": 0,
+        "command": "chmod 444 owned.txt",
+        "working": false
+      },
+      {
+        "label": "Try it",
+        "caption": "Read the file type of run.txt despite its suffix.",
+        "lines": [
+          "$ file run.txt",
+          "run.txt: script, ASCII text executable"
+        ],
+        "code": 0,
+        "command": "file run.txt",
+        "working": true
+      },
+      {
+        "label": "Verify",
+        "caption": "Record directory listing and numeric permissions for owned.txt.",
+        "lines": [
+          "$ ls -l owned.txt",
+          "$ stat -c %a owned.txt",
+          "644"
+        ],
+        "code": 0,
+        "command": "stat -c %a owned.txt",
+        "working": true
+      },
+      {
+        "label": "Repair",
+        "caption": "Set immutable on owned.txt and inspect its flags.",
+        "lines": [
+          "$ sudo chattr +i owned.txt",
+          "$ lsattr owned.txt",
+          "----i---------e------- owned.txt"
+        ],
+        "code": 0,
+        "command": "lsattr owned.txt",
+        "working": true
+      }
+    ]
+  },
+  "editing": {
+    "title": "Editing: nano & Vim",
+    "subject": "Editor buffer",
+    "body": [
+      "Nano is a modeless editor: type to edit, Ctrl+O writes the file and Ctrl+X exits. In Vim, <kbd>i</kbd> enters insert mode and <kbd>Esc</kbd> returns to normal mode. <code>:wq</code> writes and exits.",
+      "Check the file after saving and use <code>:q!</code> in Vim to discard unintended changes. The virtual terminal supports basic open/save work and a deterministic batch form for automated checking."
+    ],
+    "theory": "m02/interactive-files/s2",
+    "frames": [
+      {
+        "label": "Pitfall",
+        "caption": "The command finishes and the repair goal is still open.",
+        "lines": [
+          "$ cat settings.env",
+          "MODE=old"
+        ],
+        "code": 0,
+        "command": "cat settings.env",
+        "working": false
+      },
+      {
+        "label": "Try it",
+        "caption": "Use Nano to save a review note.",
+        "lines": [
+          "$ printf '%s\\n' reviewed | nano notes-draft.txt"
+        ],
+        "code": 0,
+        "command": "printf '%s\\n' reviewed | nano notes-draft.txt",
+        "working": true
+      },
+      {
+        "label": "Verify",
+        "caption": "Write the ready marker to a new file through Vim.",
+        "lines": [
+          "$ printf '%s\\n' READY | vim -es -c 'read /dev/stdin' -c '1delete' -c wq status.txt"
+        ],
+        "code": 0,
+        "command": "printf '%s\\n' READY | vim -es -c 'read /dev/stdin' -c '1delete' -c wq status.txt",
+        "working": true
+      },
+      {
+        "label": "Repair",
+        "caption": "Replace the outdated setting and confirm the saved contents.",
+        "lines": [
+          "$ printf '%s\\n' MODE=review | nano settings.env"
+        ],
+        "code": 0,
+        "command": "printf '%s\\n' MODE=review | nano settings.env",
+        "working": true
+      }
+    ]
+  },
+  "links": {
+    "title": "Links: ln & ln -s",
+    "subject": "Links & inodes",
+    "body": [
+      "A hard link adds a pathname for an existing inode on the same filesystem. Both names address the same bytes, and removing one name leaves the other usable.",
+      "A symbolic link stores another path. A relative target is interpreted from the link’s directory. Removing or moving the target can leave the symbolic link dangling."
+    ],
+    "theory": "m02/interactive-files/s3",
+    "frames": [
+      {
+        "label": "Pitfall",
+        "caption": "The command exits before reaching the repair goal.",
+        "lines": [
+          "$ cat current",
+          "! cat: /home/alex/missing.txt: No such file or directory"
+        ],
+        "code": 1,
+        "command": "cat current",
+        "working": false
+      },
+      {
+        "label": "Try it",
+        "caption": "Make a symbolic link to the release note.",
+        "lines": [
+          "$ ln -s notes.txt current-note"
+        ],
+        "code": 0,
+        "command": "ln -s notes.txt current-note",
+        "working": true
+      },
+      {
+        "label": "Verify",
+        "caption": "Create one more hard-link name for the original note.",
+        "lines": [
+          "$ ln notes.txt notes-alias",
+          "$ stat -c %h notes-alias",
+          "2"
+        ],
+        "code": 0,
+        "command": "stat -c %h notes-alias",
+        "working": true
+      },
+      {
+        "label": "Repair",
+        "caption": "Repair the dangling current link and confirm it opens the note.",
+        "lines": [
+          "$ ln -sfn notes.txt current",
+          "$ cat current",
+          "buy milk",
+          "deploy at 5pm",
+          "call the bank"
+        ],
+        "code": 0,
+        "command": "cat current",
+        "working": true
+      }
+    ]
+  },
+  "archive": {
+    "title": "Archive: tar & gzip",
+    "subject": "Archive contents",
+    "body": [
+      "Tar bundles multiple paths and their metadata into one archive. Use <code>tar -czf</code> to create a gzip-compressed archive and <code>tar -tzf</code> to list it before extracting.",
+      "Gzip compresses a byte stream. <code>-k</code> keeps the original file. Extract untrusted archives in an isolated destination and review entries before writing them."
+    ],
+    "theory": "m02/interactive-files/s4",
+    "frames": [
+      {
+        "label": "Pitfall",
+        "caption": "The command exits before reaching the repair goal.",
+        "lines": [
+          "$ cat notes.txt.gz",
+          "! cat: notes.txt.gz: No such file or directory"
+        ],
+        "code": 1,
+        "command": "cat notes.txt.gz",
+        "working": false
+      },
+      {
+        "label": "Try it",
+        "caption": "Create a compressed tar archive of the project tree.",
+        "lines": [
+          "$ tar -czf project.tar.gz projects"
+        ],
+        "code": 0,
+        "command": "tar -czf project.tar.gz projects",
+        "working": true
+      },
+      {
+        "label": "Verify",
+        "caption": "Compress notes.txt and keep the original.",
+        "lines": [
+          "$ gzip -k notes.txt"
+        ],
+        "code": 0,
+        "command": "gzip -k notes.txt",
+        "working": true
+      },
+      {
+        "label": "Repair",
+        "caption": "Recover the notes from a compressed copy without deleting the copy.",
+        "lines": [
+          "$ gzip -k notes.txt",
+          "$ gzip -dc notes.txt.gz > recovered.txt"
+        ],
+        "code": 0,
+        "command": "gzip -dc notes.txt.gz > recovered.txt",
+        "working": true
+      }
+    ]
+  },
+  "account-files": {
+    "title": "Account files",
+    "subject": "Account records",
+    "body": [
+      "<code>/etc/passwd</code> records names, UID, primary GID, home and login shell. <code>/etc/group</code> maps group names to GIDs and lists supplementary members. NSS can also look up accounts from external directories.",
+      "<code>/etc/shadow</code> stores password-aging data and password hashes or lock markers. Ordinary readers should use <code>getent passwd</code> or <code>passwd -S</code> for the account fields they actually need."
+    ],
+    "theory": "m01/interactive-users/s1",
+    "frames": [
+      {
+        "label": "Pitfall",
+        "caption": "The command exits before reaching the repair goal.",
+        "lines": [
+          "$ getent passwd dev"
+        ],
+        "code": 2,
+        "command": "getent passwd dev",
+        "working": false
+      },
+      {
+        "label": "Try it",
+        "caption": "Look up the home and login shell for Mei.",
+        "lines": [
+          "$ getent passwd mei",
+          "mei:x:1201:1201::/home/mei:/bin/bash"
+        ],
+        "code": 0,
+        "command": "getent passwd mei",
+        "working": true
+      },
+      {
+        "label": "Verify",
+        "caption": "Read the permissions on the protected shadow database.",
+        "lines": [
+          "$ stat -c %a /etc/shadow",
+          "640"
+        ],
+        "code": 0,
+        "command": "stat -c %a /etc/shadow",
+        "working": true
+      },
+      {
+        "label": "Repair",
+        "caption": "Find the owning identity and numeric GID for the dev group.",
+        "lines": [
+          "$ getent group dev",
+          "dev:x:2300:mei"
+        ],
+        "code": 0,
+        "command": "getent group dev",
+        "working": true
+      }
+    ]
+  },
+  "sudoers": {
+    "title": "sudo & sudoers",
+    "subject": "Privilege policy",
+    "body": [
+      "Sudo evaluates policy before running a command. Keep administration commands narrow and review the exact user, target identity and command in the policy.",
+      "Use <code>visudo</code> to edit in production and <code>visudo -c</code> to validate. For isolated drop-ins use <code>-f</code> to check a named file as well as reviewing how the main file includes it."
+    ],
+    "theory": "m01/interactive-users/s2",
+    "frames": [
+      {
+        "label": "Pitfall",
+        "caption": "The command exits before reaching the repair goal.",
+        "lines": [
+          "$ sudo visudo -c -f /etc/sudoers.d/40-lab",
+          "! /etc/sudoers.d/40-lab:1: syntax error"
+        ],
+        "code": 1,
+        "command": "sudo visudo -c -f /etc/sudoers.d/40-lab",
+        "working": false
+      },
+      {
+        "label": "Try it",
+        "caption": "Validate the main sudoers file.",
+        "lines": [
+          "$ sudo visudo -c",
+          "/etc/sudoers: parsed OK"
+        ],
+        "code": 0,
+        "command": "sudo visudo -c",
+        "working": true
+      },
+      {
+        "label": "Verify",
+        "caption": "Confirm the root account retains its numeric UID.",
+        "lines": [
+          "$ sudo id -u",
+          "0"
+        ],
+        "code": 0,
+        "command": "sudo id -u",
+        "working": true
+      },
+      {
+        "label": "Repair",
+        "caption": "Repair and validate the drop-in for the simulated operator.",
+        "lines": [
+          "$ printf '%s\\n' 'mei ALL=(root) /usr/bin/id' | sudo tee /etc/sudoers.d/40-lab",
+          "$ sudo visudo -c -f /etc/sudoers.d/40-lab",
+          "/etc/sudoers.d/40-lab: parsed OK"
+        ],
+        "code": 0,
+        "command": "sudo visudo -c -f /etc/sudoers.d/40-lab",
+        "working": true
+      }
+    ]
+  },
+  "aging": {
+    "title": "Password aging: chage",
+    "subject": "Password aging",
+    "body": [
+      "Use <code>chage -l</code> to inspect local password aging, <code>-M</code> for the maximum age and <code>-W</code> for the warning period.",
+      "<code>chage -d 0</code> sets the last change date to force a password change on the next eligible login. An absolute account expiry date controls the account independently."
+    ],
+    "theory": "m01/interactive-users/s3",
+    "frames": [
+      {
+        "label": "Pitfall",
+        "caption": "The command finishes and the repair goal is still open.",
+        "lines": [
+          "$ sudo chage -M 60 mei"
+        ],
+        "code": 0,
+        "command": "sudo chage -M 60 mei",
+        "working": false
+      },
+      {
+        "label": "Try it",
+        "caption": "Set Mei’s password maximum age to 90 days.",
+        "lines": [
+          "$ sudo chage -M 90 mei"
+        ],
+        "code": 0,
+        "command": "sudo chage -M 90 mei",
+        "working": true
+      },
+      {
+        "label": "Verify",
+        "caption": "Give Mei seven days of advance warning.",
+        "lines": [
+          "$ sudo chage -W 7 mei"
+        ],
+        "code": 0,
+        "command": "sudo chage -W 7 mei",
+        "working": true
+      },
+      {
+        "label": "Repair",
+        "caption": "Correct the policy to 60 days with 14 days of warning.",
+        "lines": [
+          "$ sudo chage -M 60 -W 14 mei"
+        ],
+        "code": 0,
+        "command": "sudo chage -M 60 -W 14 mei",
+        "working": true
+      }
+    ]
+  },
+  "service-accounts": {
+    "title": "Service accounts & nologin",
+    "subject": "Service identity",
+    "body": [
+      "Give a daemon its own account to isolate files and privileges. An account can own application files and run a supervised process while using <code>nologin</code> as its login shell.",
+      "Check the account with <code>getent passwd</code>. Choose a home only if the application needs one. A shell that blocks logins does not remove ownership or stop a service."
+    ],
+    "theory": "m01/interactive-users/s4",
+    "frames": [
+      {
+        "label": "Pitfall",
+        "caption": "The command finishes and the repair goal is still open.",
+        "lines": [
+          "$ getent passwd collector",
+          "collector:x:1201:1201::/home/mei:/bin/bash"
+        ],
+        "code": 0,
+        "command": "getent passwd collector",
+        "working": false
+      },
+      {
+        "label": "Try it",
+        "caption": "Create a service user with a noninteractive shell.",
+        "lines": [
+          "$ sudo useradd -r -s /usr/sbin/nologin reports"
+        ],
+        "code": 0,
+        "command": "sudo useradd -r -s /usr/sbin/nologin reports",
+        "working": true
+      },
+      {
+        "label": "Verify",
+        "caption": "Create the metrics user with /opt/metrics as its declared home.",
+        "lines": [
+          "$ sudo useradd -r -d /opt/metrics -s /usr/sbin/nologin metrics"
+        ],
+        "code": 0,
+        "command": "sudo useradd -r -d /opt/metrics -s /usr/sbin/nologin metrics",
+        "working": true
+      },
+      {
+        "label": "Repair",
+        "caption": "Remove interactive shell access from the existing app account.",
+        "lines": [
+          "$ sudo usermod -s /usr/sbin/nologin collector"
+        ],
+        "code": 0,
+        "command": "sudo usermod -s /usr/sbin/nologin collector",
+        "working": true
+      }
+    ]
+  },
+  "group-files": {
+    "title": "Group files, id & groups",
+    "subject": "Group credentials",
+    "body": [
+      "<code>/etc/group</code> stores each group’s name, numeric identifier and supplementary member list. A user’s primary GID comes from the passwd record and can be absent from the group member list.",
+      "<code>groups</code> lists names and <code>id</code> also reports numeric IDs. With a username argument they query the account database. With no username they inspect the running session credentials."
+    ],
+    "theory": "m01/interactive-groups/s1",
+    "frames": [
+      {
+        "label": "Pitfall",
+        "caption": "The command exits before reaching the repair goal.",
+        "lines": [
+          "$ groups Mei",
+          "! groups: ‘Mei’: no such user"
+        ],
+        "code": 1,
+        "command": "groups Mei",
+        "working": false
+      },
+      {
+        "label": "Try it",
+        "caption": "Read the dev group entry from the group database.",
+        "lines": [
+          "$ getent group dev",
+          "dev:x:2300:mei"
+        ],
+        "code": 0,
+        "command": "getent group dev",
+        "working": true
+      },
+      {
+        "label": "Verify",
+        "caption": "Identify Mei’s group membership by numeric ID and name.",
+        "lines": [
+          "$ id mei",
+          "uid=1201(mei) gid=1201(mei) groups=1201(mei),2300(dev)"
+        ],
+        "code": 0,
+        "command": "id mei",
+        "working": true
+      },
+      {
+        "label": "Repair",
+        "caption": "Verify dev membership for Mei using the correct spelling.",
+        "lines": [
+          "$ groups mei",
+          "mei : mei dev"
+        ],
+        "code": 0,
+        "command": "groups mei",
+        "working": true
+      }
+    ]
+  },
+  "newgrp": {
+    "title": "gpasswd & newgrp",
+    "subject": "Group changes",
+    "body": [
+      "<code>gpasswd -a USER GROUP</code> adds supplementary membership and <code>-d</code> removes it. An already running process keeps its credentials when the account database changes.",
+      "Open a new login or use <code>newgrp GROUP</code> to start a shell whose effective group is the selected group. Verify it with <code>id -gn</code>."
+    ],
+    "theory": "m01/interactive-groups/s2",
+    "frames": [
+      {
+        "label": "Pitfall",
+        "caption": "The command exits before reaching the repair goal.",
+        "lines": [
+          "$ newgrp dev",
+          "! newgrp: dev: permission denied"
+        ],
+        "code": 1,
+        "command": "newgrp dev",
+        "working": false
+      },
+      {
+        "label": "Try it",
+        "caption": "Give Alex supplementary access to dev.",
+        "lines": [
+          "$ sudo gpasswd -a alex dev",
+          "Adding user alex to group dev"
+        ],
+        "code": 0,
+        "command": "sudo gpasswd -a alex dev",
+        "working": true
+      },
+      {
+        "label": "Verify",
+        "caption": "Remove Mei from dev and leave the group itself in place.",
+        "lines": [
+          "$ sudo gpasswd -d mei dev",
+          "Removing user mei from group dev"
+        ],
+        "code": 0,
+        "command": "sudo gpasswd -d mei dev",
+        "working": true
+      },
+      {
+        "label": "Repair",
+        "caption": "Give Alex dev access and enter a shell with dev as the current group.",
+        "lines": [
+          "$ sudo gpasswd -a alex dev",
+          "$ newgrp dev",
+          "$ id -gn",
+          "dev"
+        ],
+        "code": 0,
+        "command": "id -gn",
+        "working": true
+      }
+    ]
+  },
+  "access-checks": {
+    "title": "How Linux checks access",
+    "subject": "Path traversal",
+    "body": [
+      "For a regular file, read, write and execute refer to its contents. For a directory, read lists names, write changes entries and execute allows traversal to a known name.",
+      "The path must be traversable down to the file. Use <code>namei -l</code> to inspect path components separately. Changing a readable file cannot fix a directory that blocks traversal."
+    ],
+    "theory": "m03/interactive-permissions/s1",
+    "frames": [
+      {
+        "label": "Pitfall",
+        "caption": "The command exits before reaching the repair goal.",
+        "lines": [
+          "$ sudo -u mei cat /srv/docs/readme",
+          "! cat: /srv/docs/readme: Permission denied"
+        ],
+        "code": 1,
+        "command": "sudo -u mei cat /srv/docs/readme",
+        "working": false
+      },
+      {
+        "label": "Try it",
+        "caption": "Inspect the permissions of each component of /srv/docs/readme.",
+        "lines": [
+          "$ sudo namei -l /srv/docs/readme",
+          "f: /srv/docs/readme",
+          "drwxr-xr-x root root /",
+          "drwxr-xr-x root root srv",
+          "drwx------ root dev docs",
+          "-rw-r----- root dev readme"
+        ],
+        "code": 0,
+        "command": "sudo namei -l /srv/docs/readme",
+        "working": true
+      },
+      {
+        "label": "Verify",
+        "caption": "Grant the dev group traversal without listing names.",
+        "lines": [
+          "$ sudo chmod 710 /srv/docs"
+        ],
+        "code": 0,
+        "command": "sudo chmod 710 /srv/docs",
+        "working": true
+      },
+      {
+        "label": "Repair",
+        "caption": "Restore Mei’s read access to the protected path.",
+        "lines": [
+          "$ sudo chmod 710 /srv/docs",
+          "$ sudo -u mei cat /srv/docs/readme",
+          "Release note"
+        ],
+        "code": 0,
+        "command": "sudo -u mei cat /srv/docs/readme",
+        "working": true
+      }
+    ]
+  },
+  "umask": {
+    "title": "umask",
+    "subject": "Creation mask",
+    "body": [
+      "A process’s <code>umask</code> clears permission bits when files and directories are created. Ordinary files usually start from a requested mode of 666 and directories from 777.",
+      "With mask 027 a normally created file has mode 640 and a directory has mode 750. Changing the mask has no effect on existing files."
+    ],
+    "theory": "m03/interactive-permissions/s2",
+    "frames": [
+      {
+        "label": "Pitfall",
+        "caption": "The command finishes and the repair goal is still open.",
+        "lines": [
+          "$ touch new.profile"
+        ],
+        "code": 0,
+        "command": "touch new.profile",
+        "working": false
+      },
+      {
+        "label": "Try it",
+        "caption": "Set the current shell’s creation mask to 027.",
+        "lines": [
+          "$ umask 027"
+        ],
+        "code": 0,
+        "command": "umask 027",
+        "working": true
+      },
+      {
+        "label": "Verify",
+        "caption": "Create a directory under mask 027 and verify mode 750.",
+        "lines": [
+          "$ umask 027; mkdir drafts"
+        ],
+        "code": 0,
+        "command": "umask 027; mkdir drafts",
+        "working": true
+      },
+      {
+        "label": "Repair",
+        "caption": "Make a fresh private profile file with mode 600 and retain mask 077.",
+        "lines": [
+          "$ umask 077; touch new.profile"
+        ],
+        "code": 0,
+        "command": "umask 077; touch new.profile",
+        "working": true
+      }
+    ]
+  },
+  "special-bits": {
+    "title": "Special bits: SUID, SGID, sticky",
+    "subject": "Special mode bits",
+    "body": [
+      "The leading octal mode digit selects special bits. Setuid on a supported executable changes effective UID. Setgid on a directory lets new entries inherit its owning group.",
+      "The sticky bit on a writable shared directory limits removal and rename to authorized owners. The long listing may show uppercase <code>S</code> or <code>T</code> if the corresponding execute bit is clear."
+    ],
+    "theory": "m03/interactive-permissions/s3",
+    "frames": [
+      {
+        "label": "Pitfall",
+        "caption": "The command finishes and the repair goal is still open.",
+        "lines": [
+          "$ stat /usr/local/bin/demo-tool",
+          "  File: /usr/local/bin/demo-tool",
+          "  Size: 15    Inode: 10000",
+          "Access: (4755/-rwsr-xr-x)  Uid: (0/root)  Gid: (0/root)"
+        ],
+        "code": 0,
+        "command": "stat /usr/local/bin/demo-tool",
+        "working": false
+      },
+      {
+        "label": "Try it",
+        "caption": "Add setgid to the shared directory while restoring full group access.",
+        "lines": [
+          "$ sudo chmod 2770 /srv/docs"
+        ],
+        "code": 0,
+        "command": "sudo chmod 2770 /srv/docs",
+        "working": true
+      },
+      {
+        "label": "Verify",
+        "caption": "Create a scratch directory whose mode includes the sticky bit.",
+        "lines": [
+          "$ mkdir scratch; chmod 1777 scratch"
+        ],
+        "code": 0,
+        "command": "mkdir scratch; chmod 1777 scratch",
+        "working": true
+      },
+      {
+        "label": "Repair",
+        "caption": "Remove setuid from the inert demo fixture while retaining executable mode.",
+        "lines": [
+          "$ sudo chmod 0755 /usr/local/bin/demo-tool"
+        ],
+        "code": 0,
+        "command": "sudo chmod 0755 /usr/local/bin/demo-tool",
+        "working": true
+      }
+    ]
+  },
+  "acls": {
+    "title": "ACLs: setfacl & getfacl",
+    "subject": "Named ACL entries",
+    "body": [
+      "POSIX ACLs let you grant access to a named user or group. <code>setfacl -m u:mei:r-- FILE</code> grants read access to Mei. Path traversal permissions still apply.",
+      "The ACL mask limits effective rights for named users and groups and for the owning group. Read the requested entry and mask with <code>getfacl</code> before widening permissions."
+    ],
+    "theory": "m03/interactive-permissions/s4",
+    "frames": [
+      {
+        "label": "Pitfall",
+        "caption": "The command finishes and the repair goal is still open.",
+        "lines": [
+          "$ setfacl -m u:mei:r-- memo"
+        ],
+        "code": 0,
+        "command": "setfacl -m u:mei:r-- memo",
+        "working": false
+      },
+      {
+        "label": "Try it",
+        "caption": "Grant Mei read-only ACL access to memo.",
+        "lines": [
+          "$ setfacl -m u:mei:r-- memo"
+        ],
+        "code": 0,
+        "command": "setfacl -m u:mei:r-- memo",
+        "working": true
+      },
+      {
+        "label": "Verify",
+        "caption": "Grant read access to the dev group and inspect the ACL.",
+        "lines": [
+          "$ getfacl memo",
+          "# file: memo",
+          "# owner: alex",
+          "# group: alex",
+          "user::rw-",
+          "group::---"
+        ],
+        "code": 0,
+        "command": "getfacl memo",
+        "working": true
+      },
+      {
+        "label": "Repair",
+        "caption": "Remove the extra named ACL permission from memo.",
+        "lines": [
+          "$ getfacl memo",
+          "# file: memo",
+          "# owner: alex",
+          "# group: alex",
+          "user::rw-",
+          "group::---"
+        ],
+        "code": 0,
+        "command": "getfacl memo",
+        "working": true
+      }
+    ]
+  },
+  "pid-tree": {
+    "title": "Process states & the PID tree",
+    "subject": "Process hierarchy",
+    "body": [
+      "A PID names a running or recently exited process. Its PPID identifies its parent. Process states include running <code>R</code>, sleeping <code>S</code>, uninterruptible wait <code>D</code>, stopped <code>T</code> and zombie <code>Z</code>.",
+      "A zombie already exited and is waiting for its parent to collect its status. Its parent relation matters when investigating reaping. A new process may reuse a PID later."
+    ],
+    "theory": "m04/interactive-processes/s1",
+    "frames": [
+      {
+        "label": "Pitfall",
+        "caption": "The command finishes and the repair goal is still open.",
+        "lines": [
+          "$ kill -TERM 3891"
+        ],
+        "code": 0,
+        "command": "kill -TERM 3891",
+        "working": false
+      },
+      {
+        "label": "Try it",
+        "caption": "Show the running worker’s PID, PPID and state.",
+        "lines": [
+          "$ ps -p 3120 -o pid,ppid,stat",
+          "PID   PPID  STAT",
+          "3120  2817  R"
+        ],
+        "code": 0,
+        "command": "ps -p 3120 -o pid,ppid,stat",
+        "working": true
+      },
+      {
+        "label": "Verify",
+        "caption": "Identify the known unreaped process in state Z.",
+        "lines": [
+          "$ ps -p 3891 -o pid,stat,comm",
+          "PID   STAT  COMMAND",
+          "3891  Z     report-worker"
+        ],
+        "code": 0,
+        "command": "ps -p 3891 -o pid,stat,comm",
+        "working": true
+      },
+      {
+        "label": "Repair",
+        "caption": "Find the zombie’s parent without signalling the child.",
+        "lines": [
+          "$ ps -p 3891 -o pid,ppid,stat",
+          "PID   PPID  STAT",
+          "3891  2817  Z"
+        ],
+        "code": 0,
+        "command": "ps -p 3891 -o pid,ppid,stat",
+        "working": true
+      }
+    ]
+  },
+  "proc-htop": {
+    "title": "/proc & htop",
+    "subject": "Live process data",
+    "body": [
+      "<code>/proc/PID/status</code> exposes fields such as Name, State and PPid. It is generated from kernel state and disappears when the process is gone.",
+      "<code>htop</code> is an interactive process viewer that can sort by resource use or display a tree. Installation is separate on many systems. The simulator displays a snapshot."
+    ],
+    "theory": "m04/interactive-processes/s2",
+    "frames": [
+      {
+        "label": "Pitfall",
+        "caption": "The command exits before reaching the repair goal.",
+        "lines": [
+          "$ cat /proc/9999/comm",
+          "! cat: /proc/9999/comm: No such file or directory"
+        ],
+        "code": 1,
+        "command": "cat /proc/9999/comm",
+        "working": false
+      },
+      {
+        "label": "Try it",
+        "caption": "Read the Python process’s status file.",
+        "lines": [
+          "$ cat /proc/3120/status",
+          "Name:\tpython",
+          "State:\tR (running)",
+          "Pid:\t3120",
+          "PPid:\t2817"
+        ],
+        "code": 0,
+        "command": "cat /proc/3120/status",
+        "working": true
+      },
+      {
+        "label": "Verify",
+        "caption": "Inspect a snapshot of running processes with htop.",
+        "lines": [
+          "$ htop",
+          "top - 10:42:00 up 2 days, 1 user, load average: 1.21, 0.98, 0.71",
+          "Tasks: 6 total, 1 running, 5 sleeping, 0 stopped, 0 zombie",
+          "%Cpu(s): 48.0 us, 0.0 sy, 0.0 ni, 52.0 id, 0.0 wa, 0.0 hi, 0.0 si, 0.0 st",
+          "MiB Mem :  8192.0 total, 5780.0 free, 2412.0 used, 0.0 buff/cache",
+          "MiB Swap:     0.0 total,    0.0 free,    0.0 used."
+        ],
+        "code": 0,
+        "command": "htop",
+        "working": true
+      },
+      {
+        "label": "Repair",
+        "caption": "Recover the live command name after trying a stale PID.",
+        "lines": [
+          "$ cat /proc/3120/comm",
+          "python"
+        ],
+        "code": 0,
+        "command": "cat /proc/3120/comm",
+        "working": true
+      }
+    ]
+  },
+  "pids-signals": {
+    "title": "pgrep & pkill",
+    "subject": "Process selection",
+    "body": [
+      "<code>pgrep</code> lists matching PIDs. The <code>-x</code> flag matches a process name exactly. <code>-a</code> displays arguments, while <code>-f</code> changes matching to the full command line.",
+      "<code>pkill</code> signals the matching processes. Preview the same selection with pgrep first to avoid signalling an adjacent workload."
+    ],
+    "theory": "m04/interactive-processes/s3",
+    "frames": [
+      {
+        "label": "Pitfall",
+        "caption": "The command exits before reaching the repair goal.",
+        "lines": [
+          "$ pgrep -x backup.sh"
+        ],
+        "code": 1,
+        "command": "pgrep -x backup.sh",
+        "working": false
+      },
+      {
+        "label": "Try it",
+        "caption": "List the PID and command line for Python using an exact name match.",
+        "lines": [
+          "$ pgrep -ax python",
+          "3120 python train.py"
+        ],
+        "code": 0,
+        "command": "pgrep -ax python",
+        "working": true
+      },
+      {
+        "label": "Verify",
+        "caption": "Terminate only the lab sleep process by exact name.",
+        "lines": [
+          "$ pkill -TERM -x sleep"
+        ],
+        "code": 0,
+        "command": "pkill -TERM -x sleep",
+        "working": true
+      },
+      {
+        "label": "Repair",
+        "caption": "Find the intended backup by an argument in its full command line.",
+        "lines": [
+          "$ pgrep -af backup.sh",
+          "3301 /bin/bash backup.sh"
+        ],
+        "code": 0,
+        "command": "pgrep -af backup.sh",
+        "working": true
+      }
+    ]
+  },
+  "detach": {
+    "title": "nohup & disown",
+    "subject": "Background lifetime",
+    "body": [
+      "<code>nohup</code> arranges for a process to ignore SIGHUP. When output is still a terminal it normally goes to <code>nohup.out</code>. Use <code>&amp;</code> to start the command in the background.",
+      "<code>disown</code> removes a job from Bash’s job table without stopping it. For managed long-running production work prefer a supervisor that can report status and restart failures."
+    ],
+    "theory": "m04/interactive-processes/s4",
+    "frames": [
+      {
+        "label": "Pitfall",
+        "caption": "The command exits before reaching the repair goal.",
+        "lines": [
+          "$ ls nohup.out",
+          "! ls: cannot access 'nohup.out': No such file or directory"
+        ],
+        "code": 2,
+        "command": "ls nohup.out",
+        "working": false
+      },
+      {
+        "label": "Try it",
+        "caption": "Start a background worker with SIGHUP ignored.",
+        "lines": [
+          "$ nohup sleep 300 &",
+          "[1] 3302",
+          "! nohup: ignoring input and appending output to 'nohup.out'"
+        ],
+        "code": 0,
+        "command": "nohup sleep 300 &",
+        "working": true
+      },
+      {
+        "label": "Verify",
+        "caption": "Disown the background job without stopping its process.",
+        "lines": [
+          "$ sleep 180 &",
+          "$ disown %1"
+        ],
+        "code": 0,
+        "command": "disown %1",
+        "working": true
+      },
+      {
+        "label": "Repair",
+        "caption": "Start the staged worker detached and verify nohup.out exists.",
+        "lines": [
+          "$ nohup sleep 90 &",
+          "$ ls nohup.out",
+          "nohup.out"
+        ],
+        "code": 0,
+        "command": "ls nohup.out",
+        "working": true
+      }
+    ]
+  },
+  "runaway": {
+    "title": "Troubleshoot a runaway process",
+    "subject": "CPU incident",
+    "body": [
+      "Start with a CPU-ranked snapshot and verify the target’s PID and command. A CPU percentage is an observation over a sampling interval, so compare the same workload before and after.",
+      "A positive nice value lowers scheduling weight under contention. Prefer a graceful stop and verify that the exact process went away before escalating."
+    ],
+    "theory": "m04/interactive-processes/s5",
+    "frames": [
+      {
+        "label": "Pitfall",
+        "caption": "The command finishes and the repair goal is still open.",
+        "lines": [
+          "$ kill -TERM 2930"
+        ],
+        "code": 0,
+        "command": "kill -TERM 2930",
+        "working": false
+      },
+      {
+        "label": "Try it",
+        "caption": "Identify the CPU-heavy Python job with a ranked process snapshot.",
+        "lines": [
+          "$ ps aux --sort=-%cpu",
+          "USER  PID   %CPU  %MEM  VSZ     RSS     TTY    STAT  START  TIME  COMMAND",
+          "alex  3120  92.0  6.1   724000  511705  pts/0  R     10:00  0:00  python train.py",
+          "alex  3301  4.2   9.2   864000  771752  pts/0  S     10:00  0:00  /bin/bash backup.sh",
+          "alex  2321  3.4   0.2   0       0       pts/0  S     10:00  0:00  gzip -c report.log",
+          "root  1     0.0   0.0   0       0       ?      Ss    10:00  0:00  /sbin/init"
+        ],
+        "code": 0,
+        "command": "ps aux --sort=-%cpu",
+        "working": true
+      },
+      {
+        "label": "Verify",
+        "caption": "Lower the Python worker’s CPU priority without stopping it.",
+        "lines": [
+          "$ renice -n 10 -p 3120",
+          "3120 (process ID) old priority 0, new priority 10"
+        ],
+        "code": 0,
+        "command": "renice -n 10 -p 3120",
+        "working": true
+      },
+      {
+        "label": "Repair",
+        "caption": "Confirm and gracefully stop the actual runaway job.",
+        "lines": [
+          "$ ps -p 3120 -o pid,comm",
+          "$ kill -TERM 3120"
+        ],
+        "code": 0,
+        "command": "kill -TERM 3120",
+        "working": true
+      }
+    ]
+  },
+  "unit-targets": {
+    "title": "List units & targets",
+    "subject": "systemd targets",
+    "body": [
+      "<code>systemctl list-units</code> reports loaded units. Use <code>--type=service</code> or <code>--type=target</code> to narrow the list. <code>list-unit-files</code> reports installed unit files and enablement.",
+      "Targets group units for an operational state. <code>get-default</code> reads the configured boot target and does not change it."
+    ],
+    "theory": "m08/interactive-services/s1",
+    "frames": [
+      {
+        "label": "Pitfall",
+        "caption": "The command finishes and the repair goal is still open.",
+        "lines": [
+          "$ systemctl list-units --type=target",
+          "UNIT            LOAD   ACTIVE SUB     DESCRIPTION",
+          "basic.target    loaded active active basic.target",
+          "multi-user.target loaded active active multi-user.target"
+        ],
+        "code": 0,
+        "command": "systemctl list-units --type=target",
+        "working": false
+      },
+      {
+        "label": "Try it",
+        "caption": "List loaded targets and identify multi-user.target.",
+        "lines": [
+          "$ systemctl list-units --type=target",
+          "UNIT            LOAD   ACTIVE SUB     DESCRIPTION",
+          "basic.target    loaded active active basic.target",
+          "multi-user.target loaded active active multi-user.target"
+        ],
+        "code": 0,
+        "command": "systemctl list-units --type=target",
+        "working": true
+      },
+      {
+        "label": "Verify",
+        "caption": "Read the configured default target.",
+        "lines": [
+          "$ systemctl get-default",
+          "multi-user.target"
+        ],
+        "code": 0,
+        "command": "systemctl get-default",
+        "working": true
+      },
+      {
+        "label": "Repair",
+        "caption": "List failed services only and identify the failed unit.",
+        "lines": [
+          "$ systemctl --failed --type=service",
+          "UNIT            LOAD   ACTIVE SUB     DESCRIPTION",
+          "nginx.service   loaded failed failed A high performance web server"
+        ],
+        "code": 0,
+        "command": "systemctl --failed --type=service",
+        "working": true
+      }
+    ]
+  },
+  "restart-policy": {
+    "title": "Restart policies",
+    "subject": "Restart policy",
+    "body": [
+      "<code>Restart=on-failure</code> requests another start after a qualifying failure. Clean exit and explicit administrative stops have different semantics. <code>RestartSec=</code> can give the dependency or resource time to recover.",
+      "Rate limits still apply. Inspect the effective <code>Restart</code> property after changing a unit and use the journal to diagnose repeated failures."
+    ],
+    "theory": "m08/interactive-services/s2",
+    "frames": [
+      {
+        "label": "Pitfall",
+        "caption": "The command finishes and the repair goal is still open.",
+        "lines": [
+          "$ sudo systemctl daemon-reload"
+        ],
+        "code": 0,
+        "command": "sudo systemctl daemon-reload",
+        "working": false
+      },
+      {
+        "label": "Try it",
+        "caption": "Set the application restart policy to on-failure and inspect the loaded value.",
+        "lines": [
+          "$ sudo systemctl daemon-reload",
+          "$ sudo mkdir -p /etc/systemd/system/myapp.service.d",
+          "$ printf '%s\\n' '[Service]' 'Restart=on-failure' | sudo tee /etc/systemd/system/myapp.service.d/override.conf",
+          "$ sudo systemctl daemon-reload",
+          "$ systemctl show -p Restart myapp",
+          "Restart=on-failure"
+        ],
+        "code": 0,
+        "command": "systemctl show -p Restart myapp",
+        "working": true
+      },
+      {
+        "label": "Verify",
+        "caption": "Disable automatic restarts for the demonstration unit.",
+        "lines": [
+          "$ sudo cp myapp.service /etc/systemd/system/myapp.service",
+          "$ sudo systemctl daemon-reload",
+          "$ sudo mkdir -p /etc/systemd/system/myapp.service.d",
+          "$ printf '%s\\n' '[Service]' 'Restart=no' | sudo tee /etc/systemd/system/myapp.service.d/override.conf",
+          "$ sudo systemctl daemon-reload"
+        ],
+        "code": 0,
+        "command": "sudo systemctl daemon-reload",
+        "working": true
+      },
+      {
+        "label": "Repair",
+        "caption": "Fix the intended policy without editing the packaged unit.",
+        "lines": [
+          "$ sudo systemctl daemon-reload",
+          "$ sudo mkdir -p /etc/systemd/system/myapp.service.d",
+          "$ printf '%s\\n' '[Service]' 'Restart=on-failure' | sudo tee /etc/systemd/system/myapp.service.d/override.conf",
+          "$ sudo systemctl daemon-reload",
+          "$ systemctl show -p Restart myapp",
+          "Restart=on-failure"
+        ],
+        "code": 0,
+        "command": "systemctl show -p Restart myapp",
+        "working": true
+      }
+    ]
+  },
+  "dependencies": {
+    "title": "Dependencies & ordering",
+    "subject": "Unit links",
+    "body": [
+      "<code>After=</code> sets order when both units are in the transaction. <code>Wants=</code> adds a weak dependency and <code>Requires=</code> adds a stronger dependency. Ordering does not by itself pull in the other unit.",
+      "Inspect effective relationships with <code>systemctl show -p After</code> and <code>systemctl list-dependencies</code>. Network consumers that require an online network typically combine Wants and After for <code>network-online.target</code>."
+    ],
+    "theory": "m08/interactive-services/s3",
+    "frames": [
+      {
+        "label": "Pitfall",
+        "caption": "The command finishes and the repair goal is still open.",
+        "lines": [
+          "$ systemctl show -p Requires nginx",
+          "Requires="
+        ],
+        "code": 0,
+        "command": "systemctl show -p Requires nginx",
+        "working": false
+      },
+      {
+        "label": "Try it",
+        "caption": "Declare that the application starts after the network-online target.",
+        "lines": [
+          "$ sudo systemctl daemon-reload",
+          "$ sudo mkdir -p /etc/systemd/system/myapp.service.d",
+          "$ printf '%s\\n' '[Unit]' 'After=network-online.target' | sudo tee /etc/systemd/system/myapp.service.d/override.conf",
+          "$ sudo systemctl daemon-reload",
+          "$ systemctl show -p After myapp",
+          "After=network-online.target"
+        ],
+        "code": 0,
+        "command": "systemctl show -p After myapp",
+        "working": true
+      },
+      {
+        "label": "Verify",
+        "caption": "Pull in the network-online target as a weak dependency.",
+        "lines": [
+          "$ sudo mkdir -p /etc/systemd/system/myapp.service.d",
+          "$ printf '%s\\n' '[Unit]' 'Wants=network-online.target' | sudo tee /etc/systemd/system/myapp.service.d/override.conf",
+          "$ sudo systemctl daemon-reload",
+          "$ systemctl list-dependencies myapp",
+          "myapp.service",
+          "network-online.target"
+        ],
+        "code": 0,
+        "command": "systemctl list-dependencies myapp",
+        "working": true
+      },
+      {
+        "label": "Repair",
+        "caption": "Add a required local unit without confusing it with an ordering rule.",
+        "lines": [
+          "$ sudo systemctl daemon-reload",
+          "$ sudo mkdir -p /etc/systemd/system/myapp.service.d",
+          "$ printf '%s\\n' '[Unit]' 'Requires=nginx.service' | sudo tee /etc/systemd/system/myapp.service.d/override.conf",
+          "$ sudo systemctl daemon-reload",
+          "$ systemctl show -p Requires myapp",
+          "Requires=nginx.service"
+        ],
+        "code": 0,
+        "command": "systemctl show -p Requires myapp",
+        "working": true
+      }
+    ]
+  },
+  "edit-unit": {
+    "title": "Edit a unit safely",
+    "subject": "Drop-in overrides",
+    "body": [
+      "<code>sudo systemctl edit NAME</code> opens an administrator drop-in. A successful edit reloads unit definitions. Use <code>systemctl cat NAME</code> to show the main file and all loaded drop-in paths.",
+      "<code>ProtectSystem=full</code> makes system directories read-only for the service. <code>NoNewPrivileges=yes</code> prevents privilege gains through exec. Check requirements before applying hardening and restart affected services at the appropriate time."
+    ],
+    "theory": "m08/interactive-services/s4",
+    "frames": [
+      {
+        "label": "Pitfall",
+        "caption": "The command finishes and the repair goal is still open.",
+        "lines": [
+          "$ systemctl cat nginx",
+          "# /lib/systemd/system/nginx.service",
+          "[Unit]",
+          "Description=A high performance web server",
+          "",
+          "[Service]"
+        ],
+        "code": 0,
+        "command": "systemctl cat nginx",
+        "working": false
+      },
+      {
+        "label": "Try it",
+        "caption": "Open the unit drop-in and set NoNewPrivileges to yes.",
+        "lines": [
+          "$ sudo systemctl daemon-reload",
+          "$ sudo mkdir -p /etc/systemd/system/myapp.service.d",
+          "$ printf '%s\\n' '[Service]' 'NoNewPrivileges=yes' | sudo tee /etc/systemd/system/myapp.service.d/override.conf",
+          "$ sudo systemctl daemon-reload",
+          "$ systemctl show -p NoNewPrivileges myapp",
+          "NoNewPrivileges=yes"
+        ],
+        "code": 0,
+        "command": "systemctl show -p NoNewPrivileges myapp",
+        "working": true
+      },
+      {
+        "label": "Verify",
+        "caption": "Apply filesystem hardening through a drop-in.",
+        "lines": [
+          "$ sudo systemctl daemon-reload",
+          "$ sudo mkdir -p /etc/systemd/system/myapp.service.d",
+          "$ printf '%s\\n' '[Service]' 'ProtectSystem=full' | sudo tee /etc/systemd/system/myapp.service.d/override.conf",
+          "$ sudo systemctl daemon-reload",
+          "$ systemctl show -p ProtectSystem myapp",
+          "ProtectSystem=full"
+        ],
+        "code": 0,
+        "command": "systemctl show -p ProtectSystem myapp",
+        "working": true
+      },
+      {
+        "label": "Repair",
+        "caption": "Verify the exact drop-in path after writing the hardening change.",
+        "lines": [
+          "$ systemctl cat myapp",
+          "# /etc/systemd/system/myapp.service",
+          "[Unit]",
+          "Description=My App",
+          "After=network.target",
+          ""
+        ],
+        "code": 0,
+        "command": "systemctl cat myapp",
+        "working": true
+      }
+    ]
+  },
+  "repo-trust": {
+    "title": "Repositories & trust",
+    "subject": "Package trust",
+    "body": [
+      "APT reads repositories from <code>/etc/apt/sources.list</code> and sources under <code>/etc/apt/sources.list.d/</code>. Ubuntu 24.04 uses the deb822 <code>ubuntu.sources</code> file by default. RHEL 9 uses DNF repositories.",
+      "APT verifies signed repository metadata and the hashes it publishes. A scoped <code>Signed-By</code> keyring controls whose signature can authorize a source. Review the publisher and key before trusting new repositories."
+    ],
+    "theory": "m05/interactive-packages/s1",
+    "frames": [
+      {
+        "label": "Pitfall",
+        "caption": "The command finishes and the repair goal is still open.",
+        "lines": [
+          "$ cat /etc/os-release > apt-trust.txt"
+        ],
+        "code": 0,
+        "command": "cat /etc/os-release > apt-trust.txt",
+        "working": false
+      },
+      {
+        "label": "Try it",
+        "caption": "Read the keyring selected by the Ubuntu source.",
+        "lines": [
+          "$ grep Signed-By /etc/apt/sources.list.d/ubuntu.sources",
+          "Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg"
+        ],
+        "code": 0,
+        "command": "grep Signed-By /etc/apt/sources.list.d/ubuntu.sources",
+        "working": true
+      },
+      {
+        "label": "Verify",
+        "caption": "Confirm the repository suite and keyring in the source configuration.",
+        "lines": [
+          "$ cat /etc/apt/sources.list.d/ubuntu.sources",
+          "Types: deb",
+          "URIs: http://archive.ubuntu.com/ubuntu/",
+          "Suites: noble noble-updates",
+          "Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg"
+        ],
+        "code": 0,
+        "command": "cat /etc/apt/sources.list.d/ubuntu.sources",
+        "working": true
+      },
+      {
+        "label": "Repair",
+        "caption": "Record the trusted keyring path without changing the repository.",
+        "lines": [
+          "$ grep Signed-By /etc/apt/sources.list.d/ubuntu.sources > apt-trust.txt"
+        ],
+        "code": 0,
+        "command": "grep Signed-By /etc/apt/sources.list.d/ubuntu.sources > apt-trust.txt",
+        "working": true
+      }
+    ]
+  },
+  "holds": {
+    "title": "Holds & version pinning",
+    "subject": "Version policy",
+    "body": [
+      "<code>apt-mark hold</code> keeps a package at its installed version in routine upgrades. Use <code>showhold</code> to review holds and <code>unhold</code> after the compatibility issue is resolved.",
+      "APT preferences assign priorities to candidate versions. Inspect the selected version with <code>apt-cache policy</code> and document a removal date for temporary pins."
+    ],
+    "theory": "m05/interactive-packages/s2",
+    "frames": [
+      {
+        "label": "Pitfall",
+        "caption": "The command finishes and the repair goal is still open.",
+        "lines": [
+          "$ sudo apt-mark hold curl",
+          "curl set on hold."
+        ],
+        "code": 0,
+        "command": "sudo apt-mark hold curl",
+        "working": false
+      },
+      {
+        "label": "Try it",
+        "caption": "Hold curl at the installed version.",
+        "lines": [
+          "$ sudo apt-mark hold curl",
+          "curl set on hold."
+        ],
+        "code": 0,
+        "command": "sudo apt-mark hold curl",
+        "working": true
+      },
+      {
+        "label": "Verify",
+        "caption": "Pin curl to the installed base version and verify the candidate.",
+        "lines": [
+          "$ sudo mkdir -p /etc/apt/preferences.d",
+          "$ printf '%s\\n' 'Package: curl' 'Pin: version 8.5.0-2ubuntu10' 'Pin-Priority: 900' | sudo tee /etc/apt/preferences.d/70-curl",
+          "$ apt-cache policy curl",
+          "curl:",
+          "  Installed: 8.5.0-2ubuntu10",
+          "  Candidate: 8.5.0-2ubuntu10"
+        ],
+        "code": 0,
+        "command": "apt-cache policy curl",
+        "working": true
+      },
+      {
+        "label": "Repair",
+        "caption": "Remove the temporary curl hold and verify it is cleared.",
+        "lines": [
+          "$ sudo apt-mark hold curl",
+          "$ sudo apt-mark unhold curl",
+          "$ apt-mark showhold"
+        ],
+        "code": 0,
+        "command": "apt-mark showhold",
+        "working": true
+      }
+    ]
+  },
+  "patching": {
+    "title": "Patch management",
+    "subject": "Security updates",
+    "body": [
+      "Define maintenance windows that account for service restarts and rollback. On Ubuntu, unattended-upgrades can select approved security origins. Inspect configured policy and preview before changing the host.",
+      "Check pending security updates, report the expected package changes, and verify service health after the maintenance window. A dry run should leave installed versions unchanged."
+    ],
+    "theory": "m05/interactive-packages/s3",
+    "frames": [
+      {
+        "label": "Pitfall",
+        "caption": "The command finishes and the repair goal is still open.",
+        "lines": [
+          "$ systemctl is-active nginx",
+          "active"
+        ],
+        "code": 0,
+        "command": "systemctl is-active nginx",
+        "working": false
+      },
+      {
+        "label": "Try it",
+        "caption": "Preview the security upgrade without installing packages.",
+        "lines": [
+          "$ sudo unattended-upgrade --dry-run",
+          "Packages that will be upgraded: openssl"
+        ],
+        "code": 0,
+        "command": "sudo unattended-upgrade --dry-run",
+        "working": true
+      },
+      {
+        "label": "Verify",
+        "caption": "Record the pending upgrade inventory in a change ticket.",
+        "lines": [
+          "$ apt list --upgradable > upgrade-plan.txt"
+        ],
+        "code": 0,
+        "command": "apt list --upgradable > upgrade-plan.txt",
+        "working": true
+      },
+      {
+        "label": "Repair",
+        "caption": "Verify nginx stays active while previewing approved patches.",
+        "lines": [
+          "$ sudo unattended-upgrade --dry-run",
+          "$ systemctl is-active nginx",
+          "active"
+        ],
+        "code": 0,
+        "command": "systemctl is-active nginx",
+        "working": true
+      }
+    ]
+  },
+  "language-pkgs": {
+    "title": "pip & npm",
+    "subject": "Project packages",
+    "body": [
+      "Use a Python virtual environment to isolate pip dependencies from the system interpreter. <code>pip show</code> inspects what is already installed. Modern distro Python can protect the base environment from direct writes.",
+      "Node projects use <code>package.json</code> and usually commit a lockfile. Inspect locally installed versions with <code>npm ls --depth=0</code>; use <code>npm ci</code> in a build to reproduce a compatible lockfile."
+    ],
+    "theory": "m05/interactive-packages/s4",
+    "frames": [
+      {
+        "label": "Pitfall",
+        "caption": "The command finishes and the repair goal is still open.",
+        "lines": [
+          "$ npm pkg get dependencies",
+          "{",
+          "  \"chalk\": \"^5.3.0\"",
+          "}"
+        ],
+        "code": 0,
+        "command": "npm pkg get dependencies",
+        "working": false
+      },
+      {
+        "label": "Try it",
+        "caption": "Create an isolated Python environment in .venv.",
+        "lines": [
+          "$ python3 -m venv .venv"
+        ],
+        "code": 0,
+        "command": "python3 -m venv .venv",
+        "working": true
+      },
+      {
+        "label": "Verify",
+        "caption": "Identify the installed Python requests version.",
+        "lines": [
+          "$ python3 -m pip show requests",
+          "Name: requests",
+          "Version: 2.32.3"
+        ],
+        "code": 0,
+        "command": "python3 -m pip show requests",
+        "working": true
+      },
+      {
+        "label": "Repair",
+        "caption": "Check the Node project’s actual installed top-level version.",
+        "lines": [
+          "$ npm ls --depth=0",
+          "dashboard@1.0.0",
+          "chalk@5.3.0"
+        ],
+        "code": 0,
+        "command": "npm ls --depth=0",
+        "working": true
+      }
+    ]
+  },
+  "device-names": {
+    "title": "Disk basics & naming",
+    "subject": "Device names",
+    "body": [
+      "<code>sda</code> commonly names a SCSI-style disk, including many SATA devices. <code>vda</code> is a common virtio-block name. NVMe devices use names such as <code>nvme0n1</code>.",
+      "A partition on sda is named <code>sda1</code>, while an NVMe namespace uses a separator such as <code>nvme0n1p1</code>. Names can change across boots. Read the full device tree and use stable identifiers for persistent configuration."
+    ],
+    "theory": "m06/interactive-disks/s1",
+    "frames": [
+      {
+        "label": "Pitfall",
+        "caption": "The command exits before reaching the repair goal.",
+        "lines": [
+          "$ lsblk /dev/nvme0n11",
+          "! lsblk: /dev/nvme0n11: not a block device"
+        ],
+        "code": 32,
+        "command": "lsblk /dev/nvme0n11",
+        "working": false
+      },
+      {
+        "label": "Try it",
+        "caption": "List the NVMe namespace and its first partition.",
+        "lines": [
+          "$ lsblk -o NAME,TYPE /dev/nvme0n1",
+          "NAME         TYPE",
+          "nvme0n1      disk",
+          "└─nvme0n1p1  part"
+        ],
+        "code": 0,
+        "command": "lsblk -o NAME,TYPE /dev/nvme0n1",
+        "working": true
+      },
+      {
+        "label": "Verify",
+        "caption": "Distinguish the virtio disk from the SATA-style disk.",
+        "lines": [
+          "$ lsblk -d -o NAME,TYPE /dev/vda /dev/sda",
+          "NAME  TYPE",
+          "sda   disk",
+          "vda   disk"
+        ],
+        "code": 0,
+        "command": "lsblk -d -o NAME,TYPE /dev/vda /dev/sda",
+        "working": true
+      },
+      {
+        "label": "Repair",
+        "caption": "Identify the real first NVMe partition using its separator.",
+        "lines": [
+          "$ lsblk -o NAME,TYPE /dev/nvme0n1p1",
+          "NAME       TYPE",
+          "nvme0n1p1  part"
+        ],
+        "code": 0,
+        "command": "lsblk -o NAME,TYPE /dev/nvme0n1p1",
+        "working": true
+      }
+    ]
+  },
+  "tables": {
+    "title": "MBR vs GPT",
+    "subject": "Partition format",
+    "body": [
+      "MBR stores primary entries in the first sector and permits four primary slots. An extended entry can contain logical partitions. The familiar 2 TiB addressing limit assumes 512-byte logical sectors.",
+      "GPT uses primary and backup metadata and can hold more partition entries. Confirm firmware and interoperability constraints, then inspect the current table before choosing whether to change it."
+    ],
+    "theory": "m06/interactive-disks/s2",
+    "frames": [
+      {
+        "label": "Pitfall",
+        "caption": "The command exits before reaching the repair goal.",
+        "lines": [
+          "$ sudo parted -s /dev/sda mklabel gpt",
+          "! parted: cannot change /dev/sda while it has mounted partitions or is read-only"
+        ],
+        "code": 1,
+        "command": "sudo parted -s /dev/sda mklabel gpt",
+        "working": false
+      },
+      {
+        "label": "Try it",
+        "caption": "Identify the MBR-style table on vda.",
+        "lines": [
+          "$ lsblk -d -o NAME,PTTYPE /dev/vda",
+          "NAME  PTTYPE",
+          "vda   dos"
+        ],
+        "code": 0,
+        "command": "lsblk -d -o NAME,PTTYPE /dev/vda",
+        "working": true
+      },
+      {
+        "label": "Verify",
+        "caption": "Compare the root and spare disk table types.",
+        "lines": [
+          "$ lsblk -d -o NAME,PTTYPE /dev/sda /dev/vda",
+          "NAME  PTTYPE",
+          "sda   gpt",
+          "vda   dos"
+        ],
+        "code": 0,
+        "command": "lsblk -d -o NAME,PTTYPE /dev/sda /dev/vda",
+        "working": true
+      },
+      {
+        "label": "Repair",
+        "caption": "Initialize only the empty lab spare with GPT.",
+        "lines": [
+          "$ sudo parted -s /dev/sdb mklabel gpt"
+        ],
+        "code": 0,
+        "command": "sudo parted -s /dev/sdb mklabel gpt",
+        "working": true
+      }
+    ]
+  },
+  "reread": {
+    "title": "partprobe & udev",
+    "subject": "Device refresh",
+    "body": [
+      "<code>partprobe</code> asks the kernel to reread the partition table. It cannot make an unsafe layout change to a busy device safe. Diagnose a reread failure before continuing.",
+      "Udev processes device events and can populate links and properties asynchronously. <code>udevadm settle</code> waits for queued events and <code>udevadm info</code> shows attributes on a particular device."
+    ],
+    "theory": "m06/interactive-disks/s3",
+    "frames": [
+      {
+        "label": "Pitfall",
+        "caption": "The command finishes and the repair goal is still open.",
+        "lines": [
+          "$ udevadm settle"
+        ],
+        "code": 0,
+        "command": "udevadm settle",
+        "working": false
+      },
+      {
+        "label": "Try it",
+        "caption": "Ask the kernel to reread the spare disk’s partition table.",
+        "lines": [
+          "$ sudo partprobe /dev/sdb"
+        ],
+        "code": 0,
+        "command": "sudo partprobe /dev/sdb",
+        "working": true
+      },
+      {
+        "label": "Verify",
+        "caption": "Read udev’s partition properties for sdb1.",
+        "lines": [
+          "$ udevadm info --query=property --name=/dev/sdb1",
+          "DEVNAME=/dev/sdb1",
+          "DEVTYPE=partition"
+        ],
+        "code": 0,
+        "command": "udevadm info --query=property --name=/dev/sdb1",
+        "working": true
+      },
+      {
+        "label": "Repair",
+        "caption": "Refresh sdb and wait for the queued udev event.",
+        "lines": [
+          "$ sudo partprobe /dev/sdb",
+          "$ udevadm settle"
+        ],
+        "code": 0,
+        "command": "udevadm settle",
+        "working": true
+      }
+    ]
+  },
+  "special-fs": {
+    "title": "tmpfs & special filesystems",
+    "subject": "Virtual mounts",
+    "body": [
+      "<code>procfs</code> exposes process and kernel information. <code>sysfs</code> exposes device and kernel objects. Neither is an ordinary disk volume.",
+      "<code>tmpfs</code> stores files in virtual memory and can use swap. <code>/run</code> is commonly a tmpfs for runtime data. A temporary mount does not persist through reboot."
+    ],
+    "theory": "m06/interactive-filesystems/s1",
+    "frames": [
+      {
+        "label": "Pitfall",
+        "caption": "The command exits before reaching the repair goal.",
+        "lines": [
+          "$ sudo umount /mnt/scratch",
+          "! umount: /mnt/scratch: not mounted or protected"
+        ],
+        "code": 32,
+        "command": "sudo umount /mnt/scratch",
+        "working": false
+      },
+      {
+        "label": "Try it",
+        "caption": "Identify the mounted filesystem types for /proc and /sys.",
+        "lines": [
+          "$ findmnt /proc",
+          "$ findmnt /sys",
+          "TARGET  SOURCE  FSTYPE  OPTIONS",
+          "/sys    sysfs   sysfs   rw,nosuid,nodev"
+        ],
+        "code": 0,
+        "command": "findmnt /sys",
+        "working": true
+      },
+      {
+        "label": "Verify",
+        "caption": "Mount a 16 MiB tmpfs at /mnt/scratch.",
+        "lines": [
+          "$ sudo mount -t tmpfs -o size=16m tmpfs /mnt/scratch"
+        ],
+        "code": 0,
+        "command": "sudo mount -t tmpfs -o size=16m tmpfs /mnt/scratch",
+        "working": true
+      },
+      {
+        "label": "Repair",
+        "caption": "Write temporary data and verify that unmounting discards it.",
+        "lines": [
+          "$ sudo mount -t tmpfs -o size=16m tmpfs /mnt/scratch",
+          "$ findmnt /mnt/scratch",
+          "$ echo session > /mnt/scratch/session.txt",
+          "$ cat /mnt/scratch/session.txt",
+          "$ sudo umount /mnt/scratch"
+        ],
+        "code": 0,
+        "command": "sudo umount /mnt/scratch",
+        "working": true
+      }
+    ]
+  },
+  "inodes-xfs": {
+    "title": "ext4 vs XFS & inodes",
+    "subject": "Filesystem metadata",
+    "body": [
+      "Ext4 and XFS both track metadata through inodes. A file can fail to be created when no free inodes remain even if free data blocks are available.",
+      "<code>df -i</code> reports inode usage for mounted filesystems. Use <code>lsblk -f</code> to identify the filesystem type. <code>tune2fs -l</code> reads ext metadata and does not apply to XFS."
+    ],
+    "theory": "m06/interactive-filesystems/s2",
+    "frames": [
+      {
+        "label": "Pitfall",
+        "caption": "The command exits before reaching the repair goal.",
+        "lines": [
+          "$ sudo tune2fs -l /dev/sda1",
+          "! tune2fs: this lab lists an existing ext filesystem with -l"
+        ],
+        "code": 1,
+        "command": "sudo tune2fs -l /dev/sda1",
+        "working": false
+      },
+      {
+        "label": "Try it",
+        "caption": "Confirm the root filesystem inode inventory.",
+        "lines": [
+          "$ df -i /",
+          "Filesystem  Inodes   IUsed  IFree    IUse%  Mounted on",
+          "/dev/sda2   3211198  105    3211093  1%     /"
+        ],
+        "code": 0,
+        "command": "df -i /",
+        "working": true
+      },
+      {
+        "label": "Verify",
+        "caption": "Identify the spare partition as XFS.",
+        "lines": [
+          "$ lsblk -f /dev/sdb1",
+          "NAME  FSTYPE  FSVER  LABEL  UUID                                  FSAVAIL  FSUSE%  MOUNTPOINTS",
+          "sdb1  xfs     5      datax  1b2c4709-d2f0-423f-a8c7-51659f802001"
+        ],
+        "code": 0,
+        "command": "lsblk -f /dev/sdb1",
+        "working": true
+      },
+      {
+        "label": "Repair",
+        "caption": "Inspect metadata on the ext4 root using the ext tools.",
+        "lines": [
+          "$ sudo tune2fs -l /dev/sda2",
+          "Filesystem volume name:   rootfs",
+          "Filesystem UUID:          3f2c3510-53de-45f3-8c2f-316587d7d221",
+          "Filesystem state:         clean",
+          "Block count:              12844795",
+          "Block size:               4096"
+        ],
+        "code": 0,
+        "command": "sudo tune2fs -l /dev/sda2",
+        "working": true
+      }
+    ]
+  },
+  "resize": {
+    "title": "Resize: resize2fs & xfs_growfs",
+    "subject": "Filesystem growth",
+    "body": [
+      "Verify the device is already larger before growing its filesystem. <code>resize2fs</code> operates on an ext filesystem’s device; ext4 can often grow mounted. Shrinking ext4 is an offline operation with separate checks.",
+      "Use <code>xfs_growfs</code> on a mounted XFS filesystem. XFS does not support shrinking. Compare the device size and the mounted size after growth."
+    ],
+    "theory": "m06/interactive-filesystems/s3",
+    "frames": [
+      {
+        "label": "Pitfall",
+        "caption": "The command exits before reaching the repair goal.",
+        "lines": [
+          "$ sudo xfs_growfs /dev/sdb1",
+          "! xfs_growfs: specify a mounted XFS filesystem"
+        ],
+        "code": 1,
+        "command": "sudo xfs_growfs /dev/sdb1",
+        "working": false
+      },
+      {
+        "label": "Try it",
+        "caption": "Grow the ext4 data partition’s filesystem to its device size.",
+        "lines": [
+          "$ sudo resize2fs /dev/sdb1",
+          "The filesystem on /dev/sdb1 is now 5242619 (4k) blocks long."
+        ],
+        "code": 0,
+        "command": "sudo resize2fs /dev/sdb1",
+        "working": true
+      },
+      {
+        "label": "Verify",
+        "caption": "Mount the XFS data volume and grow it online.",
+        "lines": [
+          "$ sudo mkdir -p /mnt/data",
+          "$ sudo mount /dev/sdb1 /mnt/data",
+          "$ sudo xfs_growfs /mnt/data",
+          "data blocks changed from 1048576 to 5242619"
+        ],
+        "code": 0,
+        "command": "sudo xfs_growfs /mnt/data",
+        "working": true
+      },
+      {
+        "label": "Repair",
+        "caption": "Grow ext4 and confirm the mounted data volume is still available.",
+        "lines": [
+          "$ sudo resize2fs /dev/sdb1",
+          "$ sudo mkdir -p /mnt/data",
+          "$ sudo mount /dev/sdb1 /mnt/data",
+          "$ df -h /mnt/data",
+          "Filesystem  Size  Used  Avail  Use%  Mounted on",
+          "/dev/sdb1   20G   16M   19G    1%    /mnt/data"
+        ],
+        "code": 0,
+        "command": "df -h /mnt/data",
+        "working": true
+      }
+    ]
+  }
+}

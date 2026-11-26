@@ -6,47 +6,51 @@
     "level": "Beginner",
     "scenario": "uname --release fails with exit 1. The program rejects the option before asking the kernel. uname -r is the correct command for the running kernel release.",
     "goals": [
-      "Run uname --release",
-      "Run uname -r",
-      "Run uname -o"
+      "Check the rejected option.",
+      "Run uname -o",
+      "Run uname -r"
     ],
     "steps": [
       {
         "goal": 0,
-        "exitCode": 0,
-        "output": "Linux"
+        "exitCode": 1,
+        "output": "uname: unrecognized option '--release'\nTry 'uname --help' for more information."
       },
       {
         "goal": 1,
         "exitCode": 0,
-        "output": "6.8.0-45-generic"
+        "output": "GNU/Linux"
       },
       {
         "goal": 2,
         "exitCode": 0,
-        "output": "Linux"
+        "output": "6.8.0-45-generic"
       }
     ],
     "hints": [
       [
         "Identify the lab object this goal refers to, then choose the uname operation and inspect its exit status.",
         "uname --release …",
-        "uname --release"
-      ],
-      [
-        "Identify the lab object this goal refers to, then choose the uname operation and inspect its exit status.",
-        "uname -r …",
-        "uname -r"
+        "uname --release 2>&1"
       ],
       [
         "Identify the lab object this goal refers to, then choose the uname operation and inspect its exit status.",
         "uname -o …",
         "uname -o"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the uname operation and inspect its exit status.",
+        "uname -r …",
+        "uname -r"
       ]
     ],
-    "expectedOutput": "Linux",
+    "expectedOutput": "6.8.0-45-generic",
     "verify": [],
-    "commonMistake": null,
+    "commonMistake": {
+      "command": "uname --release",
+      "code": 1,
+      "message": "uname: unrecognized option '--release'\nTry 'uname --help' for more information."
+    },
     "learnLink": "#/basics/1",
     "fixtures": {},
     "checks": [
@@ -57,7 +61,22 @@
             "kind": "event",
             "commands": [
               {
-                "command": "uname --release",
+                "command": "uname --release 2>&1",
+                "code": 1,
+                "contains": "unrecognized option"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "uname -o",
                 "code": 0
               }
             ]
@@ -77,26 +96,12 @@
             ]
           }
         ]
-      },
-      {
-        "kind": "all",
-        "checks": [
-          {
-            "kind": "event",
-            "commands": [
-              {
-                "command": "uname -o",
-                "code": 0
-              }
-            ]
-          }
-        ]
       }
     ],
     "solution": [
-      "uname --release",
-      "uname -r",
-      "uname -o"
+      "uname --release 2>&1",
+      "uname -o",
+      "uname -r"
     ],
     "source": "learn",
     "manual": []
@@ -108,26 +113,37 @@
     "level": "Beginner",
     "scenario": "nproc counts the CPUs available to this process. If it succeeds, Bash runs free -h and pipes its output to grep Mem.",
     "goals": [
-      "Run nproc --count",
+      "Check the rejected option.",
+      "Run nproc",
       "Run nproc && free -h | grep Mem"
     ],
     "steps": [
       {
         "goal": 0,
-        "exitCode": 0,
-        "output": "4"
+        "exitCode": 1,
+        "output": "nproc: unrecognized option '--count'\nTry 'nproc --help' for more information."
       },
       {
         "goal": 1,
         "exitCode": 0,
-        "output": "Mem:           7.7Gi       2.1Gi       3.0Gi        52Mi       2.6Gi       5.3Gi"
+        "output": "4"
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": "4\nMem:           7.7Gi       2.1Gi       3.0Gi        52Mi       2.6Gi       5.3Gi"
       }
     ],
     "hints": [
       [
         "Identify the lab object this goal refers to, then choose the nproc operation and inspect its exit status.",
         "nproc --count …",
-        "nproc --count"
+        "nproc --count 2>&1"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the nproc operation and inspect its exit status.",
+        "nproc",
+        "nproc"
       ],
       [
         "Identify the lab object this goal refers to, then choose the nproc operation and inspect its exit status.",
@@ -135,9 +151,13 @@
         "nproc && free -h | grep Mem"
       ]
     ],
-    "expectedOutput": "Mem:           7.7Gi       2.1Gi       3.0Gi        52Mi       2.6Gi       5.3Gi",
+    "expectedOutput": "4\nMem:           7.7Gi       2.1Gi       3.0Gi        52Mi       2.6Gi       5.3Gi",
     "verify": [],
-    "commonMistake": null,
+    "commonMistake": {
+      "command": "nproc --count",
+      "code": 1,
+      "message": "nproc: unrecognized option '--count'\nTry 'nproc --help' for more information."
+    },
     "learnLink": "#/basics/2",
     "fixtures": {},
     "checks": [
@@ -148,7 +168,22 @@
             "kind": "event",
             "commands": [
               {
-                "command": "nproc --count",
+                "command": "nproc --count 2>&1",
+                "code": 1,
+                "contains": "unrecognized option"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "nproc",
                 "code": 0
               }
             ]
@@ -171,7 +206,8 @@
       }
     ],
     "solution": [
-      "nproc --count",
+      "nproc --count 2>&1",
+      "nproc",
       "nproc && free -h | grep Mem"
     ],
     "source": "learn",
@@ -368,7 +404,7 @@
     "expectedOutput": "Linux",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/basics/6",
+    "learnLink": "#/basics/8",
     "fixtures": {},
     "checks": [
       {
@@ -390,6 +426,2278 @@
       "uname -smr"
     ],
     "source": "learn",
+    "manual": [],
+    "learnLinkBeforeTopics": "#/basics/6"
+  },
+  {
+    "id": "audit-basics-identity",
+    "section": "basics",
+    "title": "Identify the host and your effective user",
+    "level": "Beginner",
+    "scenario": "Start a diagnostic session by confirming whose privileges you have and which host you are on.",
+    "goals": [
+      "Read the machine name and ordinary account.",
+      "Compare ordinary and elevated user IDs.",
+      "Resolve the valid kernel flag."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "web01"
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "alex"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "1000"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "0"
+      },
+      {
+        "goal": 2,
+        "exitCode": 1,
+        "output": "uname: unrecognized option '--release'\nTry 'uname --help' for more information."
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": "6.8.0-45-generic"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the hostname operation and inspect its exit status.",
+        "hostname\nwhoami",
+        "hostname\nwhoami"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the id operation and inspect its exit status.",
+        "id -u …\nsudo id -u …",
+        "id -u\nsudo id -u"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the uname operation and inspect its exit status.",
+        "uname --release …\nuname -r …",
+        "uname --release 2>&1\nuname -r"
+      ]
+    ],
+    "expectedOutput": "6.8.0-45-generic",
+    "verify": [
+      "id -u",
+      "sudo id -u"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/basics/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "hostname",
+                "code": 0,
+                "contains": "web01"
+              },
+              {
+                "command": "whoami",
+                "code": 0,
+                "contains": "alex"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "id -u",
+                "code": 0,
+                "contains": "1000"
+              },
+              {
+                "command": "sudo id -u",
+                "code": 0,
+                "contains": "0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "uname --release 2>&1",
+                "code": 1,
+                "contains": "unrecognized option"
+              },
+              {
+                "command": "uname -r",
+                "code": 0,
+                "contains": "6.8.0-45-generic"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "hostname",
+      "whoami",
+      "id -u",
+      "sudo id -u",
+      "uname --release 2>&1",
+      "uname -r"
+    ],
+    "source": "learn",
     "manual": []
+  },
+  {
+    "id": "audit-basics-files-and-licenses",
+    "section": "basics",
+    "title": "Identify Linux components and case-sensitive names",
+    "level": "Beginner",
+    "scenario": "The kernel copyright and a local note use distinct paths. Identify the kernel separately from its distribution.",
+    "goals": [
+      "Read the distribution and kernel.",
+      "Inspect the supplied kernel licensing note.",
+      "Look up two differently capitalized files."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "PRETTY_NAME=\"Ubuntu 24.04.1 LTS\""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Linux"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "License: GPL-2.0-only WITH Linux-syscall-note"
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": "buy milk\ndeploy at 5pm\ncall the bank"
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": "Separate file"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the head operation and inspect its exit status.",
+        "head -1 …\nuname -s …",
+        "head -1 /etc/os-release\nuname -s"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the cat operation and inspect its exit status.",
+        "cat …",
+        "cat /usr/share/doc/kernel-lab/copyright"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the cat operation and inspect its exit status.",
+        "cat …\ncat …",
+        "cat notes.txt\ncat Notes.txt"
+      ]
+    ],
+    "expectedOutput": "Separate file",
+    "verify": [
+      "cat /usr/share/doc/kernel-lab/copyright",
+      "cat notes.txt",
+      "cat Notes.txt"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/basics/5",
+    "fixtures": {
+      "files": {
+        "/home/alex/Notes.txt": "Separate file\n",
+        "/usr/share/doc/kernel-lab/copyright": [
+          "License: GPL-2.0-only WITH Linux-syscall-note\n",
+          "root"
+        ]
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "head -1 /etc/os-release",
+                "code": 0,
+                "contains": "Ubuntu 24.04"
+              },
+              {
+                "command": "uname -s",
+                "code": 0,
+                "contains": "Linux"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "cat /usr/share/doc/kernel-lab/copyright",
+                "code": 0,
+                "contains": "GPL-2.0-only"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "cat notes.txt",
+                "code": 0,
+                "contains": "deploy at 5pm"
+              },
+              {
+                "command": "cat Notes.txt",
+                "code": 0,
+                "contains": "Separate file"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "head -1 /etc/os-release",
+      "uname -s",
+      "cat /usr/share/doc/kernel-lab/copyright",
+      "cat notes.txt",
+      "cat Notes.txt"
+    ],
+    "source": "learn",
+    "manual": []
+  },
+  {
+    "id": "audit-basics-trace",
+    "section": "basics",
+    "title": "Trace a directory listing",
+    "level": "Beginner",
+    "scenario": "Follow a restricted virtual syscall trace during an ordinary directory lookup.",
+    "goals": [
+      "Select the open, read and write calls and inspect their order."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "group  gshadow  hostname  login.defs  os-release  passwd  shadow  skel  sudoers\nopenat(AT_FDCWD, \"/etc\", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 3\ngetdents64(3, /* 11 entries */, 32768) = 288\nwrite(1, \"group  gshadow  hostname  login.defs  os-release  passwd  shadow  skel  sudoers\\n\", 80) = 80\n+++ exited with 0 +++"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the strace operation and inspect its exit status.",
+        "strace -e …",
+        "strace -e trace=openat,getdents64,write ls /etc 2>&1"
+      ]
+    ],
+    "expectedOutput": "group  gshadow  hostname  login.defs  os-release  passwd  shadow  skel  sudoers\nopenat(AT_FDCWD, \"/etc\", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 3\ngetdents64(3, /* 11 entries */, 32768) = 288\nwrite(1, \"group  gshadow  hostname  login.defs  os-release  passwd  shadow  skel  sudoers\\n\", 80) = 80\n+++ exited with 0 +++",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/basics/4",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "strace -e trace=openat,getdents64,write ls /etc 2>&1",
+                "code": 0,
+                "contains": "getdents64(3,"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "strace -e trace=openat,getdents64,write ls /etc 2>&1"
+    ],
+    "source": "learn",
+    "manual": []
+  },
+  {
+    "id": "guided-basics-running-release",
+    "section": "basics",
+    "title": "Read only the kernel release",
+    "level": "Beginner",
+    "kind": "guided",
+    "track": "guided",
+    "brief": "Guided · Find the version loaded on this machine.",
+    "scenario": "Find the version loaded on this machine.",
+    "goals": [
+      "Display the running kernel release."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "6.8.0-45-generic"
+      }
+    ],
+    "hints": [
+      [
+        "Look for the kernel-release field.",
+        "uname …",
+        "uname -r"
+      ]
+    ],
+    "expectedOutput": "Display the running kernel release.",
+    "verify": [],
+    "commonMistake": {
+      "command": "uname --release",
+      "code": 1,
+      "message": "uname: unrecognized option '--release'\nTry 'uname --help' for more information.",
+      "unmetGoals": [
+        "Display the running kernel release."
+      ]
+    },
+    "whyItWorks": "The running kernel’s release can differ from installed package versions.",
+    "learnLink": "#/basics/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "uname"
+        ],
+        "contains": [
+          "6.8.0-45-generic"
+        ]
+      }
+    ],
+    "solution": [
+      "uname -r"
+    ],
+    "source": "workplace"
+  },
+  {
+    "id": "guided-basics-shell-pid",
+    "section": "basics",
+    "title": "Identify the current shell process",
+    "level": "Beginner",
+    "kind": "guided",
+    "track": "guided",
+    "brief": "Guided · A Bash prompt is open. Read its process ID.",
+    "scenario": "A Bash prompt is open. Read its process ID.",
+    "goals": [
+      "Show the shell PID 2817."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "2817"
+      }
+    ],
+    "hints": [
+      [
+        "Use the shell-special variable for the current PID.",
+        "echo …",
+        "echo $$"
+      ]
+    ],
+    "expectedOutput": "Show the shell PID 2817.",
+    "verify": [],
+    "commonMistake": {
+      "command": "cd /no-such-directory",
+      "code": 1,
+      "message": "cd: /no-such-directory: No such file or directory",
+      "unmetGoals": [
+        "Show the shell PID 2817."
+      ]
+    },
+    "whyItWorks": "Bash exposes its own PID through a special expansion.",
+    "learnLink": "#/basics/3",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "echo"
+        ],
+        "contains": [
+          "2817"
+        ]
+      }
+    ],
+    "solution": [
+      "echo $$"
+    ],
+    "source": "workplace"
+  },
+  {
+    "id": "guided-basics-syscall-trace",
+    "section": "basics",
+    "title": "Find directory reads in a syscall trace",
+    "level": "Beginner",
+    "kind": "guided",
+    "track": "guided",
+    "brief": "Guided · Observe the call used to read a directory’s entries.",
+    "scenario": "Observe the call used to read a directory’s entries.",
+    "goals": [
+      "Show getdents64 and the traced program’s exit."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "group  gshadow  hostname  login.defs  os-release  passwd  shadow  skel  sudoers\ngetdents64(3, /* 11 entries */, 32768) = 288\n+++ exited with 0 +++"
+      }
+    ],
+    "hints": [
+      [
+        "Select directory reads in the syscall filter.",
+        "strace …",
+        "strace -e trace=getdents64 ls /etc"
+      ]
+    ],
+    "expectedOutput": "Show getdents64 and the traced program’s exit.",
+    "verify": [],
+    "commonMistake": {
+      "command": "cd /no-such-directory",
+      "code": 1,
+      "message": "cd: /no-such-directory: No such file or directory",
+      "unmetGoals": [
+        "Show getdents64 and the traced program’s exit."
+      ]
+    },
+    "whyItWorks": "Each program asks the kernel for entries using a system call.",
+    "learnLink": "#/basics/4",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "strace"
+        ],
+        "contains": [
+          "getdents64",
+          "exited with 0"
+        ]
+      }
+    ],
+    "solution": [
+      "strace -e trace=getdents64 ls /etc"
+    ],
+    "source": "workplace"
+  },
+  {
+    "id": "independent-basics-cpu-memory",
+    "section": "basics",
+    "title": "Prepare a CPU and memory inventory",
+    "level": "Intermediate",
+    "kind": "independent",
+    "track": "independent",
+    "brief": "Independent · The infrastructure team needs CPU count and usable memory.",
+    "scenario": "The infrastructure team needs CPU count and usable memory.",
+    "goals": [
+      "Read the number of available CPU cores.",
+      "Read the physical memory row."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "4"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "Mem:           7.7Gi       2.1Gi       3.0Gi        52Mi       2.6Gi       5.3Gi"
+      }
+    ],
+    "hints": [
+      [
+        "Read the processing-unit count without parsing uname.",
+        "nproc",
+        "nproc"
+      ],
+      [
+        "Select the row containing total and available memory.",
+        "free …",
+        "free -h | grep Mem"
+      ]
+    ],
+    "expectedOutput": "Read the physical memory row.",
+    "verify": [],
+    "commonMistake": {
+      "command": "cd /no-such-directory",
+      "code": 1,
+      "message": "cd: /no-such-directory: No such file or directory",
+      "unmetGoals": [
+        "Read the number of available CPU cores.",
+        "Read the physical memory row."
+      ]
+    },
+    "whyItWorks": "CPU capacity and memory capacity answer different scheduling questions.",
+    "learnLink": "#/basics/2",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "nproc"
+        ],
+        "contains": [
+          "4"
+        ]
+      },
+      {
+        "kind": "observed",
+        "tools": [
+          "free"
+        ],
+        "contains": [
+          "Mem:",
+          "7.7Gi"
+        ]
+      }
+    ],
+    "solution": [
+      "nproc",
+      "free -h | grep Mem"
+    ],
+    "source": "workplace"
+  },
+  {
+    "id": "independent-basics-os-report",
+    "section": "basics",
+    "title": "Save host and distro details in a report",
+    "level": "Intermediate",
+    "kind": "independent",
+    "track": "independent",
+    "brief": "Independent · Create os-inventory.txt containing the release name and the current login shell.",
+    "scenario": "Create os-inventory.txt containing the release name and the current login shell.",
+    "goals": [
+      "Write the operating system and shell to os-inventory.txt."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Read the release information and append the shell path.",
+        "head …\nprintenv …",
+        "head -1 /etc/os-release > os-inventory.txt\nprintenv SHELL >> os-inventory.txt"
+      ]
+    ],
+    "expectedOutput": "Write the operating system and shell to os-inventory.txt.",
+    "verify": [],
+    "commonMistake": {
+      "command": "cd /no-such-directory",
+      "code": 1,
+      "message": "cd: /no-such-directory: No such file or directory",
+      "unmetGoals": [
+        "Write the operating system and shell to os-inventory.txt."
+      ]
+    },
+    "whyItWorks": "Saving probe output makes the inventory reproducible.",
+    "learnLink": "#/basics/5",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "file",
+        "path": "/home/alex/os-inventory.txt",
+        "fields": {},
+        "contains": [
+          "Ubuntu 24.04",
+          "/bin/bash"
+        ]
+      }
+    ],
+    "solution": [
+      "head -1 /etc/os-release > os-inventory.txt",
+      "printenv SHELL >> os-inventory.txt"
+    ],
+    "source": "workplace"
+  },
+  {
+    "id": "work-basics-shift-handoff",
+    "section": "basics",
+    "title": "Identify the training host",
+    "level": "Beginner",
+    "kind": "task",
+    "track": "independent",
+    "brief": "Handoff · Confirm the machine and account before starting maintenance.",
+    "scenario": "Confirm the machine and account before starting maintenance.",
+    "goals": [
+      "Confirm that you are connected to web01.",
+      "Verify the effective user and numeric ID.",
+      "Identify the distribution and running kernel."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "web01"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "alex"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "1000"
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": "PRETTY_NAME=\"Ubuntu 24.04.1 LTS\""
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": "6.8.0-45-generic"
+      }
+    ],
+    "hints": [
+      [
+        "The shell can show the local machine name.",
+        "hostname",
+        "hostname"
+      ],
+      [
+        "Compare the account name with the kernel’s user ID.",
+        "whoami\nid …",
+        "whoami\nid -u"
+      ],
+      [
+        "One answer is a settings file, the other comes from the kernel.",
+        "head …\nuname …",
+        "head -1 /etc/os-release\nuname -r"
+      ]
+    ],
+    "expectedOutput": "Identify the distribution and running kernel.",
+    "verify": [],
+    "commonMistake": {
+      "command": "uname -s",
+      "code": 0,
+      "message": "Linux",
+      "unmetGoals": [
+        "Confirm that you are connected to web01.",
+        "Verify the effective user and numeric ID.",
+        "Identify the distribution and running kernel."
+      ]
+    },
+    "whyItWorks": "Hostnames and numeric identity make handoffs unambiguous.",
+    "learnLink": "#/basics/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "hostname",
+          "uname"
+        ],
+        "contains": [
+          "web01"
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "observed",
+            "tools": [
+              "whoami",
+              "id"
+            ],
+            "contains": [
+              "alex"
+            ]
+          },
+          {
+            "kind": "observed",
+            "tools": [
+              "id"
+            ],
+            "contains": [
+              "1000"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "observed",
+            "tools": [
+              "head",
+              "cat",
+              "grep"
+            ],
+            "contains": [
+              "Ubuntu 24.04"
+            ]
+          },
+          {
+            "kind": "observed",
+            "tools": [
+              "uname"
+            ],
+            "contains": [
+              "6.8.0-45-generic"
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "hostname",
+      "whoami",
+      "id -u",
+      "head -1 /etc/os-release",
+      "uname -r"
+    ],
+    "source": "workplace"
+  },
+  {
+    "id": "work-basics-ticket-build-info",
+    "section": "basics",
+    "title": "Collect platform metadata",
+    "level": "Beginner",
+    "kind": "task",
+    "track": "independent",
+    "brief": "Inventory · Record the OS family and login shell for tooling selection.",
+    "scenario": "Record the OS family and login shell for tooling selection.",
+    "goals": [
+      "Identify the distribution and running kernel.",
+      "Identify the login shell."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "PRETTY_NAME=\"Ubuntu 24.04.1 LTS\""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "6.8.0-45-generic"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "/bin/bash"
+      }
+    ],
+    "hints": [
+      [
+        "One answer is a settings file, the other comes from the kernel.",
+        "head …\nuname …",
+        "head -1 /etc/os-release\nuname -r"
+      ],
+      [
+        "Read the environment value set for the local session.",
+        "printenv …",
+        "printenv SHELL"
+      ]
+    ],
+    "expectedOutput": "Identify the login shell.",
+    "verify": [],
+    "commonMistake": {
+      "command": "cat /etc/lsb-release",
+      "code": 1,
+      "message": "cat: /etc/lsb-release: No such file or directory",
+      "unmetGoals": [
+        "Identify the distribution and running kernel.",
+        "Identify the login shell."
+      ]
+    },
+    "whyItWorks": "The distribution guides package selection, while the shell controls interactive behavior.",
+    "learnLink": "#/basics/5",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "observed",
+            "tools": [
+              "head",
+              "cat",
+              "grep"
+            ],
+            "contains": [
+              "Ubuntu 24.04"
+            ]
+          },
+          {
+            "kind": "observed",
+            "tools": [
+              "uname"
+            ],
+            "contains": [
+              "6.8.0-45-generic"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "observed",
+        "tools": [
+          "printenv",
+          "echo",
+          "env"
+        ],
+        "contains": [
+          "/bin/bash"
+        ]
+      }
+    ],
+    "solution": [
+      "head -1 /etc/os-release",
+      "uname -r",
+      "printenv SHELL"
+    ],
+    "source": "workplace"
+  },
+  {
+    "id": "work-basics-kernel-flag",
+    "section": "basics",
+    "title": "Recover from a bad kernel lookup",
+    "level": "Intermediate",
+    "kind": "task",
+    "track": "troubleshooting",
+    "brief": "Triage · A script passed a nonexistent kernel option. Capture the valid kernel release.",
+    "scenario": "A script passed a nonexistent kernel option. Capture the valid kernel release.",
+    "goals": [
+      "Inspect help and collect the kernel release."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Usage: uname [OPTION]...\nPrint certain system information.\n  -r, --kernel-release  print the kernel release"
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "6.8.0-45-generic"
+      }
+    ],
+    "hints": [
+      [
+        "Find the flag named kernel-release.",
+        "uname …\nuname …",
+        "uname --help\nuname -r"
+      ]
+    ],
+    "expectedOutput": "Inspect help and collect the kernel release.",
+    "verify": [],
+    "commonMistake": {
+      "command": "uname --release",
+      "code": 1,
+      "message": "uname: unrecognized option '--release'\nTry 'uname --help' for more information.",
+      "unmetGoals": [
+        "Inspect help and collect the kernel release."
+      ]
+    },
+    "whyItWorks": "The option help documents the supported flag for a running kernel.",
+    "learnLink": "#/basics/2",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "observed",
+            "tools": [
+              "uname"
+            ],
+            "contains": [
+              "kernel-release"
+            ]
+          },
+          {
+            "kind": "observed",
+            "tools": [
+              "uname"
+            ],
+            "contains": [
+              "6.8.0-45-generic"
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "uname --help",
+      "uname -r"
+    ],
+    "source": "workplace"
+  },
+  {
+    "id": "work-basics-case-mismatch",
+    "section": "basics",
+    "title": "Resolve a case-sensitive filename",
+    "level": "Intermediate",
+    "kind": "task",
+    "track": "troubleshooting",
+    "brief": "Triage · An inventory job references the wrong capitalization.",
+    "scenario": "An inventory job references the wrong capitalization.",
+    "goals": [
+      "Read the separate handoff file named Notes.txt."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Notes.txt  notes.txt  projects"
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Shift owner: Alex"
+      }
+    ],
+    "hints": [
+      [
+        "Compare file names before choosing the input.",
+        "ls\ncat …",
+        "ls\ncat Notes.txt"
+      ]
+    ],
+    "expectedOutput": "Read the separate handoff file named Notes.txt.",
+    "verify": [],
+    "commonMistake": {
+      "command": "cat NOTES.TXT",
+      "code": 1,
+      "message": "cat: NOTES.TXT: No such file or directory",
+      "unmetGoals": [
+        "Read the separate handoff file named Notes.txt."
+      ]
+    },
+    "whyItWorks": "Matching exact path spelling prevents reading a different file or missing the intended one.",
+    "learnLink": "#/basics/5",
+    "fixtures": {
+      "files": {
+        "/home/alex/Notes.txt": "Shift owner: Alex\n"
+      }
+    },
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "cat",
+          "head",
+          "less"
+        ],
+        "contains": [
+          "Shift owner: Alex"
+        ]
+      }
+    ],
+    "solution": [
+      "ls",
+      "cat Notes.txt"
+    ],
+    "source": "workplace"
+  },
+  {
+    "id": "checkpoint-basics",
+    "section": "basics",
+    "title": "Checkpoint · Document this Linux machine",
+    "level": "Intermediate",
+    "kind": "checkpoint",
+    "track": "checkpoint",
+    "brief": "Checkpoint · Hand off the current virtual host to another operator.",
+    "scenario": "Hand off the current virtual host to another operator.",
+    "goals": [
+      "Verify the effective user and numeric ID.",
+      "Identify the distribution and running kernel.",
+      "Identify the login shell.",
+      "Verify the machine name.",
+      "Save host-note.txt with the handoff note."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "alex"
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "1000"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "PRETTY_NAME=\"Ubuntu 24.04.1 LTS\""
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "6.8.0-45-generic"
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": "/bin/bash"
+      },
+      {
+        "goal": 3,
+        "exitCode": 0,
+        "output": "web01"
+      },
+      {
+        "goal": 4,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Compare the account name with the kernel’s user ID.",
+        "whoami\nid …",
+        "whoami\nid -u"
+      ],
+      [
+        "One answer is a settings file, the other comes from the kernel.",
+        "head …\nuname …",
+        "head -1 /etc/os-release\nuname -r"
+      ],
+      [
+        "Read the environment value set for the local session.",
+        "printenv …",
+        "printenv SHELL"
+      ],
+      [
+        "Inspect the local hostname field.",
+        "hostname",
+        "hostname"
+      ],
+      [
+        "Create a short text file containing the requested summary.",
+        "printf …",
+        "printf '%s\\n' 'web01 · Ubuntu 24.04 · alex · bash' > /home/alex/host-note.txt"
+      ]
+    ],
+    "expectedOutput": "Save host-note.txt with the handoff note.",
+    "verify": [],
+    "commonMistake": {
+      "command": "uname --release",
+      "code": 1,
+      "message": "uname: unrecognized option '--release'\nTry 'uname --help' for more information.",
+      "unmetGoals": [
+        "Verify the effective user and numeric ID.",
+        "Identify the distribution and running kernel.",
+        "Identify the login shell.",
+        "Verify the machine name.",
+        "Save host-note.txt with the handoff note."
+      ]
+    },
+    "whyItWorks": "The hostname, account, kernel, distribution and shell are separate parts of the handoff.",
+    "learnLink": "#/basics/8",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "observed",
+            "tools": [
+              "whoami",
+              "id"
+            ],
+            "contains": [
+              "alex"
+            ]
+          },
+          {
+            "kind": "observed",
+            "tools": [
+              "id"
+            ],
+            "contains": [
+              "1000"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "observed",
+            "tools": [
+              "head",
+              "cat",
+              "grep"
+            ],
+            "contains": [
+              "Ubuntu 24.04"
+            ]
+          },
+          {
+            "kind": "observed",
+            "tools": [
+              "uname"
+            ],
+            "contains": [
+              "6.8.0-45-generic"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "observed",
+        "tools": [
+          "printenv",
+          "echo",
+          "env"
+        ],
+        "contains": [
+          "/bin/bash"
+        ]
+      },
+      {
+        "kind": "observed",
+        "tools": [
+          "hostname",
+          "uname"
+        ],
+        "contains": [
+          "web01"
+        ]
+      },
+      {
+        "kind": "file",
+        "path": "/home/alex/host-note.txt",
+        "fields": {
+          "content": "web01 · Ubuntu 24.04 · alex · bash\n"
+        },
+        "contains": []
+      }
+    ],
+    "solution": [
+      "whoami",
+      "id -u",
+      "head -1 /etc/os-release",
+      "uname -r",
+      "printenv SHELL",
+      "hostname",
+      "printf '%s\\n' 'web01 · Ubuntu 24.04 · alex · bash' > /home/alex/host-note.txt"
+    ],
+    "source": "workplace",
+    "learnLinkBeforeTopics": "#/basics/6"
+  },
+  {
+    "id": "capstone-onboard-server",
+    "section": "basics",
+    "title": "Onboard a new Linux server",
+    "level": "Advanced",
+    "kind": "capstone",
+    "track": "project",
+    "brief": "Project · Prepare a newly provisioned Ubuntu host for the platform team and assemble the handoff.",
+    "scenario": "Prepare a newly provisioned Ubuntu host for the platform team and assemble the handoff.",
+    "goals": [
+      "Set the virtual hostname to web01 and verify it.",
+      "Create the platform group (GID 2300).",
+      "Create operator with the requested home and shell.",
+      "Grant operator sudo and platform access.",
+      "Set /home/operator/.ssh to mode 700 and owner operator:operator.",
+      "Refresh packages and install Git and tree.",
+      "Record both disks and their mount points.",
+      "Finish with a durable inventory and least-privilege handoff."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "web01"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 3,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 4,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 4,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 4,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 5,
+        "exitCode": 0,
+        "output": "Hit:1 http://archive.ubuntu.com/ubuntu noble InRelease\nGet:2 http://archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]\nIgn:3 http://archive.ubuntu.com/ubuntu noble-updates/main Translation-en\nReading package lists... Done\nAll packages are up to date."
+      },
+      {
+        "goal": 5,
+        "exitCode": 0,
+        "output": "Reading package lists... Done\nBuilding dependency tree... Done\nThe following NEW packages will be installed:\n  tree git\n0 upgraded, 2 newly installed, 0 to remove and 0 not upgraded.\nNeed to get 120 kB of archives.\nSetting up tree (1.0-1) ...\nSetting up git (1.0-1) ..."
+      },
+      {
+        "goal": 6,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 7,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Use the system hostname tool and read the stored value.",
+        "sudo hostnamectl …\nhostname",
+        "sudo hostnamectl set-hostname web01\nhostname"
+      ],
+      [
+        "Use a local group record with the assigned numeric ID.",
+        "sudo groupadd …",
+        "sudo groupadd -g 2300 platform"
+      ],
+      [
+        "Use the home and shell options when provisioning the account.",
+        "sudo useradd …",
+        "sudo useradd -m -s /bin/bash operator"
+      ],
+      [
+        "Append the required supplementary group membership.",
+        "sudo usermod …",
+        "sudo usermod -aG sudo,platform operator"
+      ],
+      [
+        "Create the path and apply its owner and group before the mode.",
+        "sudo mkdir …\nsudo chown …\nsudo chmod …",
+        "sudo mkdir -p /home/operator/.ssh\nsudo chown operator:operator /home/operator/.ssh\nsudo chmod 700 /home/operator/.ssh"
+      ],
+      [
+        "Use the local package index and install both baseline tools.",
+        "sudo apt …\nsudo apt …",
+        "sudo apt update\nsudo apt install git tree"
+      ],
+      [
+        "Choose disk, size and mount point columns for a handoff artifact.",
+        "lsblk …",
+        "lsblk -o NAME,SIZE,MOUNTPOINT > disk-inventory.txt"
+      ],
+      [
+        "Record the approved host, administrator, group and baseline tools.",
+        "printf …",
+        "printf '%s\\n' 'web01 — admin: operator — team: platform — tools: git, tree' > /home/alex/handoff.txt"
+      ]
+    ],
+    "expectedOutput": "Finish with a durable inventory and least-privilege handoff.",
+    "verify": [],
+    "commonMistake": {
+      "command": "hostnamectl set-hostname web01",
+      "code": 1,
+      "message": "Could not set hostname: Access denied",
+      "unmetGoals": [
+        "Set the virtual hostname to web01 and verify it.",
+        "Create the platform group (GID 2300).",
+        "Create operator with the requested home and shell.",
+        "Grant operator sudo and platform access.",
+        "Set /home/operator/.ssh to mode 700 and owner operator:operator.",
+        "Refresh packages and install Git and tree.",
+        "Record both disks and their mount points.",
+        "Finish with a durable inventory and least-privilege handoff."
+      ]
+    },
+    "whyItWorks": "A real team would publish the inventory in configuration management and enroll the host in patching and monitoring.",
+    "learnLink": "#/basics/8",
+    "fixtures": {
+      "blockDisks": {
+        "sda": {
+          "sectors": 104857600,
+          "minor": 0,
+          "table": "gpt",
+          "id": "6ff4f895-5a0e-452e-8b4a-95807a6e0000",
+          "partitions": {
+            "1": {
+              "start": 2048,
+              "end": 2099199,
+              "type": "EFI System",
+              "mount": "/boot",
+              "fs": {
+                "type": "vfat",
+                "version": "FAT32",
+                "label": "BOOT",
+                "uuid": "C1A2-B3C4",
+                "blockSize": 512,
+                "available": "864M",
+                "use": "14%"
+              }
+            },
+            "2": {
+              "start": 2099200,
+              "end": 104857566,
+              "type": "Linux filesystem",
+              "mount": "/",
+              "fs": {
+                "type": "ext4",
+                "version": "1.0",
+                "label": "rootfs",
+                "uuid": "3f2c3510-53de-45f3-8c2f-316587d7d221",
+                "blockSize": 4096,
+                "available": "33.8G",
+                "use": "24%"
+              }
+            }
+          }
+        },
+        "sdb": {
+          "sectors": 41943040,
+          "minor": 16,
+          "id": "76710759-e2c1-43e9-832f-c0a2211b0000",
+          "partitions": {}
+        }
+      },
+      "packageManager": {},
+      "files": {
+        "/etc/hostname": [
+          "template\n",
+          "root"
+        ]
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "file",
+            "path": "/etc/hostname",
+            "fields": {
+              "content": "web01\n"
+            },
+            "contains": []
+          },
+          {
+            "kind": "observed",
+            "tools": [
+              "hostname",
+              "hostnamectl"
+            ],
+            "contains": [
+              "web01"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "state",
+        "path": [
+          "groups",
+          "platform"
+        ],
+        "value": 2300
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "state",
+            "path": [
+              "accounts",
+              "operator",
+              "shell"
+            ],
+            "value": "/bin/bash"
+          },
+          {
+            "kind": "file",
+            "path": "/home/operator",
+            "fields": {
+              "type": "dir",
+              "owner": "operator"
+            },
+            "contains": []
+          }
+        ]
+      },
+      {
+        "kind": "state",
+        "path": [
+          "accounts",
+          "operator",
+          "groups"
+        ],
+        "includes": [
+          "sudo",
+          "platform"
+        ]
+      },
+      {
+        "kind": "file",
+        "path": "/home/operator/.ssh",
+        "fields": {
+          "type": "dir",
+          "owner": "operator",
+          "group": "operator",
+          "mode": "rwx------"
+        },
+        "contains": []
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "state",
+            "path": [
+              "packageIndex"
+            ],
+            "value": true
+          },
+          {
+            "kind": "state",
+            "path": [
+              "packages",
+              "git"
+            ],
+            "present": true
+          },
+          {
+            "kind": "state",
+            "path": [
+              "packages",
+              "tree"
+            ],
+            "present": true
+          }
+        ]
+      },
+      {
+        "kind": "file",
+        "path": "/home/alex/disk-inventory.txt",
+        "fields": {},
+        "contains": [
+          "sda2",
+          "sdb",
+          "/"
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "file",
+            "path": "/home/alex/handoff.txt",
+            "fields": {},
+            "contains": [
+              "web01 — admin: operator — team: platform — tools: git, tree"
+            ]
+          },
+          {
+            "kind": "file",
+            "path": "/etc/hostname",
+            "fields": {
+              "content": "web01\n"
+            },
+            "contains": []
+          },
+          {
+            "kind": "state",
+            "path": [
+              "accounts",
+              "operator",
+              "groups"
+            ],
+            "includes": [
+              "sudo",
+              "platform"
+            ]
+          },
+          {
+            "kind": "file",
+            "path": "/home/operator/.ssh",
+            "fields": {
+              "mode": "rwx------",
+              "owner": "operator"
+            },
+            "contains": []
+          },
+          {
+            "kind": "state",
+            "path": [
+              "packages",
+              "git"
+            ],
+            "present": true
+          },
+          {
+            "kind": "state",
+            "path": [
+              "packages",
+              "tree"
+            ],
+            "present": true
+          },
+          {
+            "kind": "file",
+            "path": "/home/alex/disk-inventory.txt",
+            "fields": {},
+            "contains": [
+              "sda2",
+              "sdb"
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo hostnamectl set-hostname web01",
+      "hostname",
+      "sudo groupadd -g 2300 platform",
+      "sudo useradd -m -s /bin/bash operator",
+      "sudo usermod -aG sudo,platform operator",
+      "sudo mkdir -p /home/operator/.ssh",
+      "sudo chown operator:operator /home/operator/.ssh",
+      "sudo chmod 700 /home/operator/.ssh",
+      "sudo apt update",
+      "sudo apt install git tree",
+      "lsblk -o NAME,SIZE,MOUNTPOINT > disk-inventory.txt",
+      "printf '%s\\n' 'web01 — admin: operator — team: platform — tools: git, tree' > /home/alex/handoff.txt"
+    ],
+    "source": "workplace",
+    "learnLinkBeforeTopics": "#/basics/6"
+  },
+  {
+    "id": "topic-basics-everything-files-guided",
+    "section": "basics",
+    "title": "Discard the message and print the kernel name.",
+    "level": "Beginner",
+    "kind": "guided",
+    "track": "guided",
+    "brief": "Guided practice · Discard the message and print the kernel name.",
+    "scenario": "Discard the message and print the kernel name.",
+    "goals": [
+      "Discard the message and print the kernel name."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Linux"
+      }
+    ],
+    "hints": [
+      [
+        "Send standard output to the null device before asking for the kernel name.",
+        "echo …",
+        "echo discard > /dev/null; uname -s"
+      ]
+    ],
+    "expectedOutput": "Discard the message and print the kernel name.",
+    "verify": [],
+    "commonMistake": {
+      "command": "echo discard",
+      "code": 0,
+      "message": "discard",
+      "unmetGoals": [
+        "Discard the message and print the kernel name."
+      ]
+    },
+    "whyItWorks": "Linux represents ordinary files, devices and many kernel interfaces as paths. Which path you open matters: a regular file stores bytes, while a device or virtual interface can produce or consume them. Use /dev/null to discard output and /proc to read live system information where it is available. Device files and virtual files can behave differently from regular files.",
+    "learnLink": "#/basics/6",
+    "fixtures": {
+      "blockDisks": {
+        "sda": {
+          "sectors": 104857600,
+          "minor": 0,
+          "table": "gpt",
+          "id": "6ff4f895-5a0e-452e-8b4a-95807a6e0000",
+          "partitions": {
+            "1": {
+              "start": 2048,
+              "end": 2099199,
+              "type": "EFI System",
+              "mount": "/boot",
+              "fs": {
+                "type": "vfat",
+                "version": "FAT32",
+                "label": "BOOT",
+                "uuid": "C1A2-B3C4",
+                "blockSize": 512,
+                "available": "864M",
+                "use": "14%"
+              }
+            },
+            "2": {
+              "start": 2099200,
+              "end": 104857566,
+              "type": "Linux filesystem",
+              "mount": "/",
+              "fs": {
+                "type": "ext4",
+                "version": "1.0",
+                "label": "rootfs",
+                "uuid": "3f2c3510-53de-45f3-8c2f-316587d7d221",
+                "blockSize": 4096,
+                "available": "33.8G",
+                "use": "24%"
+              }
+            }
+          }
+        },
+        "sdb": {
+          "sectors": 41943040,
+          "minor": 16,
+          "id": "76710759-e2c1-43e9-832f-c0a2211b0000",
+          "partitions": {
+            "1": {
+              "start": 2048,
+              "end": 41943006,
+              "type": "Linux filesystem",
+              "label": "data"
+            }
+          },
+          "table": "gpt"
+        }
+      },
+      "filesystemLab": {}
+    },
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "uname"
+        ],
+        "contains": [
+          "Linux"
+        ]
+      }
+    ],
+    "solution": [
+      "echo discard > /dev/null; uname -s"
+    ],
+    "source": "subtopic",
+    "learnTopic": "everything-files"
+  },
+  {
+    "id": "topic-basics-everything-files-independent",
+    "section": "basics",
+    "title": "Identify the file type of the null device.",
+    "level": "Intermediate",
+    "kind": "independent",
+    "track": "independent",
+    "brief": "Independent practice · Identify the file type of the null device.",
+    "scenario": "Identify the file type of the null device.",
+    "goals": [
+      "Identify the file type of the null device."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "character special file"
+      }
+    ],
+    "hints": [
+      [
+        "Inspect its metadata without reading it.",
+        "stat …",
+        "stat -c %F /dev/null"
+      ]
+    ],
+    "expectedOutput": "Identify the file type of the null device.",
+    "verify": [],
+    "commonMistake": {
+      "command": "stat -c %F notes.txt",
+      "code": 0,
+      "message": "regular file",
+      "unmetGoals": [
+        "Identify the file type of the null device."
+      ]
+    },
+    "whyItWorks": "Linux represents ordinary files, devices and many kernel interfaces as paths. Which path you open matters: a regular file stores bytes, while a device or virtual interface can produce or consume them. Use /dev/null to discard output and /proc to read live system information where it is available. Device files and virtual files can behave differently from regular files.",
+    "learnLink": "#/basics/6",
+    "fixtures": {
+      "blockDisks": {
+        "sda": {
+          "sectors": 104857600,
+          "minor": 0,
+          "table": "gpt",
+          "id": "6ff4f895-5a0e-452e-8b4a-95807a6e0000",
+          "partitions": {
+            "1": {
+              "start": 2048,
+              "end": 2099199,
+              "type": "EFI System",
+              "mount": "/boot",
+              "fs": {
+                "type": "vfat",
+                "version": "FAT32",
+                "label": "BOOT",
+                "uuid": "C1A2-B3C4",
+                "blockSize": 512,
+                "available": "864M",
+                "use": "14%"
+              }
+            },
+            "2": {
+              "start": 2099200,
+              "end": 104857566,
+              "type": "Linux filesystem",
+              "mount": "/",
+              "fs": {
+                "type": "ext4",
+                "version": "1.0",
+                "label": "rootfs",
+                "uuid": "3f2c3510-53de-45f3-8c2f-316587d7d221",
+                "blockSize": 4096,
+                "available": "33.8G",
+                "use": "24%"
+              }
+            }
+          }
+        },
+        "sdb": {
+          "sectors": 41943040,
+          "minor": 16,
+          "id": "76710759-e2c1-43e9-832f-c0a2211b0000",
+          "partitions": {
+            "1": {
+              "start": 2048,
+              "end": 41943006,
+              "type": "Linux filesystem",
+              "label": "data"
+            }
+          },
+          "table": "gpt"
+        }
+      },
+      "filesystemLab": {}
+    },
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "stat"
+        ],
+        "contains": [
+          "character special file"
+        ]
+      }
+    ],
+    "solution": [
+      "stat -c %F /dev/null"
+    ],
+    "source": "subtopic",
+    "learnTopic": "everything-files"
+  },
+  {
+    "id": "topic-basics-everything-files-troubleshooting",
+    "section": "basics",
+    "title": "Recover the hostname from the configuration file.",
+    "level": "Intermediate",
+    "kind": "troubleshooting",
+    "track": "troubleshooting",
+    "brief": "Troubleshooting · Recover the hostname from the configuration file.",
+    "scenario": "Recover the hostname from the configuration file.",
+    "goals": [
+      "Recover the hostname from the configuration file."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "web01"
+      }
+    ],
+    "hints": [
+      [
+        "Read the regular file beneath /etc instead of the discard device.",
+        "cat …",
+        "cat /etc/hostname"
+      ]
+    ],
+    "expectedOutput": "Recover the hostname from the configuration file.",
+    "verify": [],
+    "commonMistake": {
+      "command": "cat /dev/null",
+      "code": 0,
+      "message": "",
+      "unmetGoals": [
+        "Recover the hostname from the configuration file."
+      ]
+    },
+    "whyItWorks": "Linux represents ordinary files, devices and many kernel interfaces as paths. Which path you open matters: a regular file stores bytes, while a device or virtual interface can produce or consume them. Use /dev/null to discard output and /proc to read live system information where it is available. Device files and virtual files can behave differently from regular files.",
+    "learnLink": "#/basics/6",
+    "fixtures": {
+      "blockDisks": {
+        "sda": {
+          "sectors": 104857600,
+          "minor": 0,
+          "table": "gpt",
+          "id": "6ff4f895-5a0e-452e-8b4a-95807a6e0000",
+          "partitions": {
+            "1": {
+              "start": 2048,
+              "end": 2099199,
+              "type": "EFI System",
+              "mount": "/boot",
+              "fs": {
+                "type": "vfat",
+                "version": "FAT32",
+                "label": "BOOT",
+                "uuid": "C1A2-B3C4",
+                "blockSize": 512,
+                "available": "864M",
+                "use": "14%"
+              }
+            },
+            "2": {
+              "start": 2099200,
+              "end": 104857566,
+              "type": "Linux filesystem",
+              "mount": "/",
+              "fs": {
+                "type": "ext4",
+                "version": "1.0",
+                "label": "rootfs",
+                "uuid": "3f2c3510-53de-45f3-8c2f-316587d7d221",
+                "blockSize": 4096,
+                "available": "33.8G",
+                "use": "24%"
+              }
+            }
+          }
+        },
+        "sdb": {
+          "sectors": 41943040,
+          "minor": 16,
+          "id": "76710759-e2c1-43e9-832f-c0a2211b0000",
+          "partitions": {
+            "1": {
+              "start": 2048,
+              "end": 41943006,
+              "type": "Linux filesystem",
+              "label": "data"
+            }
+          },
+          "table": "gpt"
+        }
+      },
+      "filesystemLab": {}
+    },
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "cat",
+          "head"
+        ],
+        "contains": [
+          "web01"
+        ]
+      }
+    ],
+    "solution": [
+      "cat /etc/hostname"
+    ],
+    "source": "subtopic",
+    "learnTopic": "everything-files"
+  },
+  {
+    "id": "topic-basics-privileges-guided",
+    "section": "basics",
+    "title": "Confirm that your shell runs with UID 1000.",
+    "level": "Beginner",
+    "kind": "guided",
+    "track": "guided",
+    "brief": "Guided practice · Confirm that your shell runs with UID 1000.",
+    "scenario": "Confirm that your shell runs with UID 1000.",
+    "goals": [
+      "Confirm that your shell runs with UID 1000."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "1000"
+      }
+    ],
+    "hints": [
+      [
+        "Ask id for just the effective numeric UID.",
+        "id …",
+        "id -u"
+      ]
+    ],
+    "expectedOutput": "Confirm that your shell runs with UID 1000.",
+    "verify": [],
+    "commonMistake": {
+      "command": "whoami",
+      "code": 0,
+      "message": "alex",
+      "unmetGoals": [
+        "Confirm that your shell runs with UID 1000."
+      ]
+    },
+    "whyItWorks": "Your shell commonly uses $ for a regular prompt and # for a root prompt, but the prompt is configurable. Check the effective UID with id -u. UID 0 is root. sudo attempts an authorized command as another user, root by default. Run the smallest necessary command and return to ordinary privileges for everything else.",
+    "learnLink": "#/basics/7",
+    "fixtures": {
+      "files": {
+        "/root/maintenance.txt": [
+          "maintenance approved\n",
+          "root",
+          "rw-------"
+        ]
+      }
+    },
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "id"
+        ],
+        "contains": [
+          "1000"
+        ]
+      }
+    ],
+    "solution": [
+      "id -u"
+    ],
+    "source": "subtopic",
+    "learnTopic": "privileges"
+  },
+  {
+    "id": "topic-basics-privileges-independent",
+    "section": "basics",
+    "title": "Verify a one-command elevation without switching the shell.",
+    "level": "Intermediate",
+    "kind": "independent",
+    "track": "independent",
+    "brief": "Independent practice · Verify a one-command elevation without switching the shell.",
+    "scenario": "Verify a one-command elevation without switching the shell.",
+    "goals": [
+      "Verify a one-command elevation without switching the shell."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "0"
+      }
+    ],
+    "hints": [
+      [
+        "Ask the same identity question through sudo.",
+        "sudo id …",
+        "sudo id -u"
+      ]
+    ],
+    "expectedOutput": "Verify a one-command elevation without switching the shell.",
+    "verify": [],
+    "commonMistake": {
+      "command": "id -u",
+      "code": 0,
+      "message": "1000",
+      "unmetGoals": [
+        "Verify a one-command elevation without switching the shell."
+      ]
+    },
+    "whyItWorks": "Your shell commonly uses $ for a regular prompt and # for a root prompt, but the prompt is configurable. Check the effective UID with id -u. UID 0 is root. sudo attempts an authorized command as another user, root by default. Run the smallest necessary command and return to ordinary privileges for everything else.",
+    "learnLink": "#/basics/7",
+    "fixtures": {
+      "files": {
+        "/root/maintenance.txt": [
+          "maintenance approved\n",
+          "root",
+          "rw-------"
+        ]
+      }
+    },
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "id"
+        ],
+        "contains": [
+          "0"
+        ],
+        "excludes": [
+          "1000"
+        ]
+      }
+    ],
+    "solution": [
+      "sudo id -u"
+    ],
+    "source": "subtopic",
+    "learnTopic": "privileges"
+  },
+  {
+    "id": "topic-basics-privileges-troubleshooting",
+    "section": "basics",
+    "title": "Read a protected maintenance marker as root.",
+    "level": "Intermediate",
+    "kind": "troubleshooting",
+    "track": "troubleshooting",
+    "brief": "Troubleshooting · Read a protected maintenance marker as root.",
+    "scenario": "Read a protected maintenance marker as root.",
+    "goals": [
+      "Read a protected maintenance marker as root."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "maintenance approved"
+      }
+    ],
+    "hints": [
+      [
+        "Leave the file permissions intact and elevate the reader.",
+        "sudo cat …",
+        "sudo cat /root/maintenance.txt"
+      ]
+    ],
+    "expectedOutput": "Read a protected maintenance marker as root.",
+    "verify": [],
+    "commonMistake": {
+      "command": "cat /root/maintenance.txt",
+      "code": 1,
+      "message": "cat: /root/maintenance.txt: Permission denied",
+      "unmetGoals": [
+        "Read a protected maintenance marker as root."
+      ]
+    },
+    "whyItWorks": "Your shell commonly uses $ for a regular prompt and # for a root prompt, but the prompt is configurable. Check the effective UID with id -u. UID 0 is root. sudo attempts an authorized command as another user, root by default. Run the smallest necessary command and return to ordinary privileges for everything else.",
+    "learnLink": "#/basics/7",
+    "fixtures": {
+      "files": {
+        "/root/maintenance.txt": [
+          "maintenance approved\n",
+          "root",
+          "rw-------"
+        ]
+      }
+    },
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "cat",
+          "head"
+        ],
+        "contains": [
+          "maintenance approved"
+        ]
+      }
+    ],
+    "solution": [
+      "sudo cat /root/maintenance.txt"
+    ],
+    "source": "subtopic",
+    "learnTopic": "privileges"
+  },
+  {
+    "id": "bridge-basics-shell-environment",
+    "section": "basics",
+    "title": "Record the shell’s working environment",
+    "level": "Intermediate",
+    "kind": "independent",
+    "track": "independent",
+    "brief": "Record the shell’s working environment",
+    "scenario": "Record the shell’s working environment",
+    "goals": [
+      "Record the shell’s working environment"
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "/bin/bash"
+      }
+    ],
+    "hints": [
+      [
+        "Save the current directory and check the named shell variable.",
+        "pwd …\nprintenv …",
+        "pwd > current-dir.txt\nprintenv SHELL"
+      ]
+    ],
+    "expectedOutput": "Record the shell’s working environment",
+    "verify": [],
+    "commonMistake": {
+      "command": "uname -r",
+      "code": 0,
+      "message": "6.8.0-45-generic",
+      "unmetGoals": [
+        "Record the shell’s working environment"
+      ]
+    },
+    "whyItWorks": "Save the current directory and check the named shell variable.",
+    "learnLink": "#/basics/3",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "file",
+            "path": "/home/alex/current-dir.txt",
+            "fields": {},
+            "contains": [
+              "/home/alex"
+            ]
+          },
+          {
+            "kind": "observed",
+            "tools": [
+              "printenv"
+            ],
+            "contains": [
+              "/bin/bash"
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "pwd > current-dir.txt",
+      "printenv SHELL"
+    ],
+    "source": "subtopic-bridge"
+  },
+  {
+    "id": "bridge-basics-kernel-cpu",
+    "section": "basics",
+    "title": "Read CPU availability through the kernel",
+    "level": "Intermediate",
+    "kind": "independent",
+    "track": "independent",
+    "brief": "Read CPU availability through the kernel",
+    "scenario": "Read CPU availability through the kernel",
+    "goals": [
+      "Read CPU availability through the kernel"
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "4"
+      }
+    ],
+    "hints": [
+      [
+        "Ask an ordinary program for the number of CPUs available to it.",
+        "nproc",
+        "nproc"
+      ]
+    ],
+    "expectedOutput": "Read CPU availability through the kernel",
+    "verify": [],
+    "commonMistake": {
+      "command": "uname -s",
+      "code": 0,
+      "message": "Linux",
+      "unmetGoals": [
+        "Read CPU availability through the kernel"
+      ]
+    },
+    "whyItWorks": "Ask an ordinary program for the number of CPUs available to it.",
+    "learnLink": "#/basics/4",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "nproc"
+        ],
+        "contains": [
+          "4"
+        ]
+      }
+    ],
+    "solution": [
+      "nproc"
+    ],
+    "source": "subtopic-bridge"
   }
 ]

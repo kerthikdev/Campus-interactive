@@ -351,7 +351,7 @@
       "code": 1,
       "message": "Failed to reload nginx.service: Access denied"
     },
-    "learnLink": "#/services/3",
+    "learnLink": "#/services/4",
     "fixtures": {
       "systemd": {}
     },
@@ -425,7 +425,8 @@
       "systemctl show nginx -p MainPID --value"
     ],
     "source": "learn",
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/services/3"
   },
   {
     "id": "learn-services-5",
@@ -494,7 +495,7 @@
       "code": 1,
       "message": "nginx.service is not active, cannot reload."
     },
-    "learnLink": "#/services/3",
+    "learnLink": "#/services/4",
     "fixtures": {
       "systemd": {},
       "services": {
@@ -584,7 +585,8 @@
       "systemctl show nginx -p MainPID --value"
     ],
     "source": "learn",
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/services/3"
   },
   {
     "id": "learn-services-6",
@@ -647,7 +649,7 @@
       "code": 1,
       "message": "Failed to enable nginx.service: Access denied"
     },
-    "learnLink": "#/services/4",
+    "learnLink": "#/services/5",
     "fixtures": {
       "systemd": {},
       "services": {
@@ -737,7 +739,8 @@
       "systemctl is-active nginx"
     ],
     "source": "learn",
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/services/4"
   },
   {
     "id": "learn-services-7",
@@ -808,7 +811,7 @@
       "code": 1,
       "message": "Failed to mask nginx.service: Access denied"
     },
-    "learnLink": "#/services/4",
+    "learnLink": "#/services/5",
     "fixtures": {
       "systemd": {},
       "services": {
@@ -914,7 +917,8 @@
       "systemctl is-active nginx"
     ],
     "source": "learn",
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/services/4"
   },
   {
     "id": "learn-services-8",
@@ -972,7 +976,7 @@
       "code": 1,
       "message": "No journal files were opened due to insufficient permissions. Use sudo or ask for systemd-journal access."
     },
-    "learnLink": "#/services/5",
+    "learnLink": "#/services/6",
     "fixtures": {
       "systemd": {
         "restrictJournal": true,
@@ -1077,7 +1081,8 @@
       "sudo journalctl -u nginx --since \"10 min ago\" -p err -b -o short-iso"
     ],
     "source": "learn",
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/services/5"
   },
   {
     "id": "learn-services-9",
@@ -1123,7 +1128,7 @@
       "code": 2,
       "message": "journalctl: invalid or unsupported options"
     },
-    "learnLink": "#/services/5",
+    "learnLink": "#/services/6",
     "fixtures": {
       "systemd": {
         "restrictJournal": true,
@@ -1213,7 +1218,8 @@
       "sudo journalctl -u nginx -b --no-pager"
     ],
     "source": "learn",
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/services/5"
   },
   {
     "id": "learn-services-10",
@@ -1291,7 +1297,7 @@
       "code": 1,
       "message": "Unit myapp.service could not be found."
     },
-    "learnLink": "#/services/6",
+    "learnLink": "#/services/7",
     "fixtures": {
       "systemd": {},
       "files": {
@@ -1334,8 +1340,8 @@
               "type": "file",
               "content": "[Unit]\nDescription=My App\nAfter=network.target\n\n[Service]\nExecStart=/usr/bin/python3 /opt/myapp/app.py\nRestart=on-failure\nUser=alex\n\n[Install]\nWantedBy=multi-user.target\n",
               "mode": "rw-r--r--",
-              "owner": "alex",
-              "group": "alex"
+              "owner": "root",
+              "group": "root"
             }
           },
           {
@@ -1427,7 +1433,8 @@
       "systemctl is-enabled myapp"
     ],
     "source": "learn",
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/services/6"
   },
   {
     "id": "learn-services-11",
@@ -1493,7 +1500,7 @@
       "code": 1,
       "message": "Unit myapp.service could not be found."
     },
-    "learnLink": "#/services/6",
+    "learnLink": "#/services/7",
     "fixtures": {
       "systemd": {},
       "files": {
@@ -1537,8 +1544,8 @@
               "type": "file",
               "content": "[Unit]\nDescription=My App\nAfter=network.target\n\n[Service]\nExecStart=/usr/bin/python3 /opt/myapp/app.py\nRestart=on-failure\nUser=alex\n\n[Install]\nWantedBy=multi-user.target\n",
               "mode": "rw-r--r--",
-              "owner": "alex",
-              "group": "alex"
+              "owner": "root",
+              "group": "root"
             }
           }
         ]
@@ -1596,7 +1603,8 @@
       "systemctl status myapp"
     ],
     "source": "learn",
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/services/6"
   },
   {
     "id": "learn-services-12",
@@ -1685,7 +1693,7 @@
       "code": 1,
       "message": "Job for nginx.service failed because the control process exited with error code.\nSee 'systemctl status nginx.service' and 'journalctl -xeu nginx.service' for details."
     },
-    "learnLink": "#/services/7",
+    "learnLink": "#/services/11",
     "fixtures": {
       "systemd": {
         "portHolder": "test-web",
@@ -1877,7 +1885,8 @@
       "curl -I localhost"
     ],
     "source": "learn",
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/services/7"
   },
   {
     "id": "l_8_guide-8f6dea7fe831",
@@ -1962,7 +1971,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/services/3",
+    "learnLink": "#/services/4",
     "fixtures": {},
     "checks": [
       {
@@ -2004,7 +2013,8 @@
       "lesson": "l_8_guide",
       "markdownLine": 112
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/services/3"
   },
   {
     "id": "l_8_guide-85bea6219617",
@@ -2159,7 +2169,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/services/3",
+    "learnLink": "#/services/4",
     "fixtures": {},
     "checks": [
       {
@@ -2201,7 +2211,8 @@
       "lesson": "l_8_guide",
       "markdownLine": 134
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/services/3"
   },
   {
     "id": "l_8_guide-deb7334407f8",
@@ -2299,7 +2310,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/services/4",
+    "learnLink": "#/services/5",
     "fixtures": {},
     "checks": [
       {
@@ -2379,7 +2390,8 @@
       "lesson": "l_8_guide",
       "markdownLine": 161
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/services/4"
   },
   {
     "id": "l_8_guide-9d1fd5d312f1",
@@ -2407,7 +2419,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/services/4",
+    "learnLink": "#/services/5",
     "fixtures": {},
     "checks": [
       {
@@ -2449,7 +2461,8 @@
       "lesson": "l_8_guide",
       "markdownLine": 171
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/services/4"
   },
   {
     "id": "l_8_guide-73ae76b38314",
@@ -2477,7 +2490,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/services/4",
+    "learnLink": "#/services/5",
     "fixtures": {},
     "checks": [
       {
@@ -2557,7 +2570,8 @@
       "lesson": "l_8_guide",
       "markdownLine": 181
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/services/4"
   },
   {
     "id": "l_8_guide-eb3aed83e1ec",
@@ -2585,7 +2599,7 @@
     "expectedOutput": "The command completes without printing output.",
     "verify": [],
     "commonMistake": null,
-    "learnLink": "#/services/4",
+    "learnLink": "#/services/5",
     "fixtures": {},
     "checks": [
       {
@@ -2627,7 +2641,8 @@
       "lesson": "l_8_guide",
       "markdownLine": 187
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/services/4"
   },
   {
     "id": "l_8_guide-4f2918ef88d9",
@@ -2961,7 +2976,7 @@
       "sudo journalctl -u nginx.service"
     ],
     "commonMistake": null,
-    "learnLink": "#/services/5",
+    "learnLink": "#/services/6",
     "fixtures": {},
     "checks": [
       {
@@ -2988,7 +3003,8 @@
       "lesson": "l_8_guide",
       "markdownLine": 453
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/services/5"
   },
   {
     "id": "l_8_guide-26d987f7fcb7",
@@ -3018,7 +3034,7 @@
       "sudo journalctl -u nginx.service -n 50"
     ],
     "commonMistake": null,
-    "learnLink": "#/services/5",
+    "learnLink": "#/services/6",
     "fixtures": {},
     "checks": [
       {
@@ -3045,7 +3061,8 @@
       "lesson": "l_8_guide",
       "markdownLine": 459
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/services/5"
   },
   {
     "id": "l_8_guide-02ea0750fd35",
@@ -3075,7 +3092,7 @@
       "sudo journalctl -u nginx.service -f"
     ],
     "commonMistake": null,
-    "learnLink": "#/services/5",
+    "learnLink": "#/services/6",
     "fixtures": {},
     "checks": [
       {
@@ -3102,7 +3119,8 @@
       "lesson": "l_8_guide",
       "markdownLine": 465
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/services/5"
   },
   {
     "id": "l_8_guide-bc73d14fb6ef",
@@ -3132,7 +3150,7 @@
       "journalctl -b"
     ],
     "commonMistake": null,
-    "learnLink": "#/services/5",
+    "learnLink": "#/services/6",
     "fixtures": {},
     "checks": [
       {
@@ -3159,7 +3177,8 @@
       "lesson": "l_8_guide",
       "markdownLine": 471
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/services/5"
   },
   {
     "id": "l_8_guide-249e43c1818b",
@@ -3189,7 +3208,7 @@
       "journalctl -b -1"
     ],
     "commonMistake": null,
-    "learnLink": "#/services/5",
+    "learnLink": "#/services/6",
     "fixtures": {},
     "checks": [
       {
@@ -3216,7 +3235,8 @@
       "lesson": "l_8_guide",
       "markdownLine": 477
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/services/5"
   },
   {
     "id": "l_8_guide-eb51c08620cd",
@@ -3246,7 +3266,7 @@
       "journalctl -u nginx --since \"1 hour ago\""
     ],
     "commonMistake": null,
-    "learnLink": "#/services/5",
+    "learnLink": "#/services/6",
     "fixtures": {},
     "checks": [
       {
@@ -3273,7 +3293,8 @@
       "lesson": "l_8_guide",
       "markdownLine": 483
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/services/5"
   },
   {
     "id": "l_8_guide-927b949704f9",
@@ -3303,7 +3324,7 @@
       "journalctl -u nginx --since \"2026-11-13 10:00:00\" --until \"2026-11-13 11:00:00\""
     ],
     "commonMistake": null,
-    "learnLink": "#/services/5",
+    "learnLink": "#/services/6",
     "fixtures": {},
     "checks": [
       {
@@ -3330,7 +3351,8 @@
       "lesson": "l_8_guide",
       "markdownLine": 487
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/services/5"
   },
   {
     "id": "l_8_guide-8ef5bde94143",
@@ -3360,7 +3382,7 @@
       "journalctl -p err -b"
     ],
     "commonMistake": null,
-    "learnLink": "#/services/5",
+    "learnLink": "#/services/6",
     "fixtures": {},
     "checks": [
       {
@@ -3387,7 +3409,8 @@
       "lesson": "l_8_guide",
       "markdownLine": 495
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/services/5"
   },
   {
     "id": "l_8_guide-35805e359cd4",
@@ -3417,7 +3440,7 @@
       "journalctl --disk-usage"
     ],
     "commonMistake": null,
-    "learnLink": "#/services/5",
+    "learnLink": "#/services/6",
     "fixtures": {},
     "checks": [
       {
@@ -3444,7 +3467,8 @@
       "lesson": "l_8_guide",
       "markdownLine": 516
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/services/5"
   },
   {
     "id": "l_8_guide-0f9e09b1e853",
@@ -3884,7 +3908,7 @@
       "sudo journalctl -u myapp -n 30 --no-pager"
     ],
     "commonMistake": null,
-    "learnLink": "#/services/5",
+    "learnLink": "#/services/6",
     "fixtures": {},
     "checks": [
       {
@@ -3911,7 +3935,8 @@
       "lesson": "l_8_guide",
       "markdownLine": 729
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/services/5"
   },
   {
     "id": "l_8_guide-60cb316ebe0b",
@@ -3941,7 +3966,7 @@
       "sudo journalctl -u myapp -f"
     ],
     "commonMistake": null,
-    "learnLink": "#/services/5",
+    "learnLink": "#/services/6",
     "fixtures": {},
     "checks": [
       {
@@ -3968,7 +3993,8 @@
       "lesson": "l_8_guide",
       "markdownLine": 735
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/services/5"
   },
   {
     "id": "l_8_guide-b30f0fb95752",
@@ -3998,7 +4024,7 @@
       "sudo journalctl -u myapp -n 40 --no-pager"
     ],
     "commonMistake": null,
-    "learnLink": "#/services/5",
+    "learnLink": "#/services/6",
     "fixtures": {},
     "checks": [
       {
@@ -4025,7 +4051,8 @@
       "lesson": "l_8_guide",
       "markdownLine": 778
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/services/5"
   },
   {
     "id": "l_8_guide-f378d312f299",
@@ -4151,7 +4178,7 @@
       "sudo journalctl -u myapp -n 100 --no-pager"
     ],
     "commonMistake": null,
-    "learnLink": "#/services/5",
+    "learnLink": "#/services/6",
     "fixtures": {},
     "checks": [
       {
@@ -4178,7 +4205,8 @@
       "lesson": "l_8_guide",
       "markdownLine": 988
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/services/5"
   },
   {
     "id": "l_8_guide-fixture-072554d0b9fe",
@@ -4275,7 +4303,7 @@
       "sudo journalctl -b -u myapp"
     ],
     "commonMistake": null,
-    "learnLink": "#/services/5",
+    "learnLink": "#/services/6",
     "fixtures": {},
     "checks": [
       {
@@ -4302,7 +4330,8 @@
       "lesson": "l_8_guide",
       "markdownLine": 1048
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/services/5"
   },
   {
     "id": "l_8_guide-e4be6749896a",
@@ -4482,7 +4511,7 @@
       "sudo journalctl -u myapp --since \"1 hour ago\""
     ],
     "commonMistake": null,
-    "learnLink": "#/services/5",
+    "learnLink": "#/services/6",
     "fixtures": {},
     "checks": [
       {
@@ -4524,7 +4553,8 @@
       "lesson": "l_8_guide",
       "markdownLine": 1094
     },
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/services/5"
   },
   {
     "id": "ptask_8_1",
@@ -5480,5 +5510,2798 @@
     ],
     "goals": [],
     "learnLink": "#/services/1"
+  },
+  {
+    "id": "audit-services-boot-target",
+    "section": "services",
+    "title": "Inspect boot defaults and the timer queue",
+    "level": "Beginner",
+    "scenario": "Find the boot target and inspect scheduled units and failures before planning maintenance.",
+    "goals": [
+      "Read the default target.",
+      "Read the timer list and inspect failed units."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "multi-user.target"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "NEXT  LEFT  LAST  PASSED  UNIT  ACTIVATES\n\n0 timers listed."
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "UNIT            LOAD   ACTIVE SUB     DESCRIPTION"
+      }
+    ],
+    "hints": [
+      [
+        "Check which unit and which lifecycle action this goal calls for.",
+        "systemctl …",
+        "systemctl get-default"
+      ],
+      [
+        "Check which unit and which lifecycle action this goal calls for.",
+        "systemctl …\nsystemctl --failed …",
+        "systemctl list-timers\nsystemctl --failed"
+      ]
+    ],
+    "expectedOutput": "UNIT            LOAD   ACTIVE SUB     DESCRIPTION",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/services/5",
+    "fixtures": {
+      "systemd": {}
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "systemctl get-default",
+                "code": 0,
+                "contains": "multi-user.target"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "systemctl list-timers",
+                "code": 0,
+                "contains": "timers listed"
+              },
+              {
+                "command": "systemctl --failed",
+                "code": 0,
+                "contains": "UNIT"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "systemctl get-default",
+      "systemctl list-timers",
+      "systemctl --failed"
+    ],
+    "source": "learn",
+    "manual": [],
+    "learnLinkBeforeTopics": "#/services/4"
+  },
+  {
+    "id": "guided-services-manager-pid",
+    "section": "services",
+    "title": "Confirm which process manages units",
+    "level": "Beginner",
+    "kind": "guided",
+    "track": "guided",
+    "brief": "Guided · Verify what runs as PID 1 on the training host.",
+    "scenario": "Verify what runs as PID 1 on the training host.",
+    "goals": [
+      "Show systemd as PID 1."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "PID  COMMAND\n1    systemd"
+      }
+    ],
+    "hints": [
+      [
+        "Request one PID and include the command name.",
+        "ps …",
+        "ps -p 1 -o pid,comm"
+      ]
+    ],
+    "expectedOutput": "Show systemd as PID 1.",
+    "verify": [],
+    "commonMistake": {
+      "command": "cd /no-such-directory",
+      "code": 1,
+      "message": "cd: /no-such-directory: No such file or directory",
+      "unmetGoals": [
+        "Show systemd as PID 1."
+      ]
+    },
+    "whyItWorks": "PID 1 on this host is systemd, which manages system units.",
+    "learnLink": "#/services/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "ps"
+        ],
+        "contains": [
+          "1",
+          "systemd"
+        ]
+      }
+    ],
+    "solution": [
+      "ps -p 1 -o pid,comm"
+    ],
+    "source": "workplace"
+  },
+  {
+    "id": "independent-services-safe-reload",
+    "section": "services",
+    "title": "Apply a verified nginx reload",
+    "level": "Intermediate",
+    "kind": "independent",
+    "track": "independent",
+    "brief": "Independent · Test the nginx configuration, then reload the active service.",
+    "scenario": "Test the nginx configuration, then reload the active service.",
+    "goals": [
+      "Verify configuration and observe nginx record a reload."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "nginx: the configuration file /etc/nginx/nginx.conf syntax is ok\nnginx: configuration file /etc/nginx/nginx.conf test is successful"
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Nov 25 09:00:00 web01 systemd[1]: Started nginx.service.\nNov 25 09:41:00 web01 systemd[1]: Reloaded nginx.service."
+      }
+    ],
+    "hints": [
+      [
+        "Use a syntax check and require success before reloading.",
+        "sudo nginx …\nsudo journalctl …",
+        "sudo nginx -t && sudo systemctl reload nginx\nsudo journalctl -u nginx -n 5"
+      ]
+    ],
+    "expectedOutput": "Verify configuration and observe nginx record a reload.",
+    "verify": [],
+    "commonMistake": {
+      "command": "cd /no-such-directory",
+      "code": 1,
+      "message": "cd: /no-such-directory: No such file or directory",
+      "unmetGoals": [
+        "Verify configuration and observe nginx record a reload."
+      ]
+    },
+    "whyItWorks": "A validated reload updates the service without a full stop/start.",
+    "learnLink": "#/services/4",
+    "fixtures": {
+      "systemd": {}
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "observed",
+            "tools": [
+              "nginx"
+            ],
+            "contains": [
+              "test is successful"
+            ]
+          },
+          {
+            "kind": "observed",
+            "tools": [
+              "journalctl"
+            ],
+            "contains": [
+              "Reloaded nginx.service"
+            ]
+          },
+          {
+            "kind": "state",
+            "path": [
+              "units",
+              "nginx.service",
+              "active"
+            ],
+            "value": true
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo nginx -t && sudo systemctl reload nginx",
+      "sudo journalctl -u nginx -n 5"
+    ],
+    "source": "workplace",
+    "learnLinkBeforeTopics": "#/services/3"
+  },
+  {
+    "id": "work-services-enable-web",
+    "section": "services",
+    "title": "Make nginx start now and on boot",
+    "level": "Beginner",
+    "kind": "task",
+    "track": "independent",
+    "brief": "Change · The web service is stopped and disabled after staging.",
+    "scenario": "The web service is stopped and disabled after staging.",
+    "goals": [
+      "Leave nginx active and enabled."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Set the boot policy and the current runtime state.",
+        "sudo systemctl …",
+        "sudo systemctl enable --now nginx"
+      ]
+    ],
+    "expectedOutput": "Leave nginx active and enabled.",
+    "verify": [],
+    "commonMistake": {
+      "command": "sudo systemctl enable nginx",
+      "code": 0,
+      "message": "",
+      "unmetGoals": [
+        "Leave nginx active and enabled."
+      ]
+    },
+    "whyItWorks": "Enablement and runtime are independent. Both must be confirmed.",
+    "learnLink": "#/services/5",
+    "fixtures": {
+      "systemd": {},
+      "services": {
+        "nginx.service": {
+          "active": false,
+          "enabled": false
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "state",
+            "path": [
+              "units",
+              "nginx.service",
+              "active"
+            ],
+            "value": true
+          },
+          {
+            "kind": "state",
+            "path": [
+              "units",
+              "nginx.service",
+              "enabled"
+            ],
+            "value": true
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo systemctl enable --now nginx"
+    ],
+    "source": "workplace",
+    "learnLinkBeforeTopics": "#/services/4"
+  },
+  {
+    "id": "work-services-app-unit",
+    "section": "services",
+    "title": "Load a supervised application unit",
+    "level": "Beginner",
+    "kind": "task",
+    "track": "independent",
+    "brief": "Deploy prep · Install the application’s unit with a restart-on-failure policy.",
+    "scenario": "Install the application’s unit with a restart-on-failure policy.",
+    "goals": [
+      "Install the supplied unit and start it."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Copy the reviewed unit to the administrator directory and reload systemd.",
+        "sudo cp …\nsudo systemctl …\nsudo systemctl …",
+        "sudo cp myapp.service /etc/systemd/system/myapp.service\nsudo systemctl daemon-reload\nsudo systemctl enable --now myapp"
+      ]
+    ],
+    "expectedOutput": "Install the supplied unit and start it.",
+    "verify": [],
+    "commonMistake": {
+      "command": "sudo systemctl start myapp",
+      "code": 1,
+      "message": "Unit myapp.service could not be found.",
+      "unmetGoals": [
+        "Install the supplied unit and start it."
+      ]
+    },
+    "whyItWorks": "Reload the manager after writing a definition so the loaded unit matches the file.",
+    "learnLink": "#/services/7",
+    "fixtures": {
+      "systemd": {},
+      "files": {
+        "/etc/systemd/system": [
+          null,
+          "root"
+        ],
+        "/home/alex/myapp.service": "[Unit]\nDescription=My App\nAfter=network.target\n\n[Service]\nExecStart=/usr/bin/python3 /opt/myapp/app.py\nRestart=on-failure\nUser=alex\n\n[Install]\nWantedBy=multi-user.target\n",
+        "/usr/bin/python3": [
+          "",
+          "root",
+          "rwxr-xr-x"
+        ],
+        "/opt/myapp/app.py": [
+          "print(\"My App started\")\n",
+          "root"
+        ]
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "file",
+            "path": "/etc/systemd/system/myapp.service",
+            "fields": {},
+            "contains": [
+              "Restart=on-failure"
+            ]
+          },
+          {
+            "kind": "state",
+            "path": [
+              "units",
+              "myapp.service",
+              "active"
+            ],
+            "value": true
+          },
+          {
+            "kind": "state",
+            "path": [
+              "units",
+              "myapp.service",
+              "enabled"
+            ],
+            "value": true
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo cp myapp.service /etc/systemd/system/myapp.service",
+      "sudo systemctl daemon-reload",
+      "sudo systemctl enable --now myapp"
+    ],
+    "source": "workplace",
+    "learnLinkBeforeTopics": "#/services/6"
+  },
+  {
+    "id": "work-services-port-in-use",
+    "section": "services",
+    "title": "Restore nginx after a port conflict",
+    "level": "Intermediate",
+    "kind": "task",
+    "track": "troubleshooting",
+    "brief": "Incident · The nginx startup attempt failed and a test listener owns its port.",
+    "scenario": "The nginx startup attempt failed and a test listener owns its port.",
+    "goals": [
+      "Collect the port conflict evidence and restore nginx."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Nov 25 09:12:00 web01 systemd[1]: Reloaded nginx.service.\nNov 25 09:34:00 web01 systemd[1]: Starting nginx.service - A high performance web server...\nNov 25 09:34:01 web01 nginx[720]: bind() to 0.0.0.0:80 failed (98: Address already in use)\nNov 25 09:34:02 web01 systemd[1]: Failed to start nginx.service - A high performance web server."
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "nginx: the configuration file /etc/nginx/nginx.conf syntax is ok\nnginx: configuration file /etc/nginx/nginx.conf test is successful"
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Read the failed service’s journal before applying a repair.",
+        "sudo journalctl …\nsudo systemctl …\nsudo nginx …\nsudo systemctl …",
+        "sudo journalctl -u nginx -n 4\nsudo systemctl stop test-web\nsudo nginx -t\nsudo systemctl enable --now nginx"
+      ]
+    ],
+    "expectedOutput": "Collect the port conflict evidence and restore nginx.",
+    "verify": [],
+    "commonMistake": {
+      "command": "sudo systemctl start nginx",
+      "code": 1,
+      "message": "Job for nginx.service failed because the control process exited with error code.\nSee 'systemctl status nginx.service' and 'journalctl -xeu nginx.service' for details.",
+      "unmetGoals": [
+        "Collect the port conflict evidence and restore nginx."
+      ]
+    },
+    "whyItWorks": "Stop the confirmed conflicting service, test nginx’s configuration, and restore its runtime.",
+    "learnLink": "#/services/11",
+    "fixtures": {
+      "systemd": {
+        "portHolder": "test-web",
+        "restrictJournal": true,
+        "entries": [
+          {
+            "unit": "nginx.service",
+            "time": "2026-11-24T18:44:00Z",
+            "message": "Stopped nginx.service.",
+            "priority": 6,
+            "source": "systemd[1]",
+            "boot": -1
+          },
+          {
+            "unit": "nginx.service",
+            "time": "2026-11-25T09:12:00Z",
+            "message": "Reloaded nginx.service.",
+            "priority": 6,
+            "source": "systemd[1]",
+            "boot": 0
+          },
+          {
+            "unit": "nginx.service",
+            "time": "2026-11-25T09:34:00Z",
+            "message": "Starting nginx.service - A high performance web server...",
+            "priority": 6,
+            "source": "systemd[1]",
+            "boot": 0
+          },
+          {
+            "unit": "nginx.service",
+            "time": "2026-11-25T09:34:01Z",
+            "message": "bind() to 0.0.0.0:80 failed (98: Address already in use)",
+            "priority": 3,
+            "source": "nginx[720]",
+            "boot": 0
+          },
+          {
+            "unit": "nginx.service",
+            "time": "2026-11-25T09:34:02Z",
+            "message": "Failed to start nginx.service - A high performance web server.",
+            "priority": 3,
+            "source": "systemd[1]",
+            "boot": 0
+          }
+        ]
+      },
+      "services": {
+        "nginx.service": {
+          "active": false,
+          "enabled": false,
+          "failed": true
+        },
+        "test-web.service": {
+          "active": true,
+          "enabled": false
+        }
+      },
+      "endpoints": {
+        "localhost": {
+          "address": "127.0.0.1",
+          "unit": "nginx.service",
+          "body": "OK"
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "observed",
+            "tools": [
+              "journalctl"
+            ],
+            "contains": [
+              "Address already in use"
+            ]
+          },
+          {
+            "kind": "state",
+            "path": [
+              "units",
+              "test-web.service",
+              "active"
+            ],
+            "value": false
+          },
+          {
+            "kind": "state",
+            "path": [
+              "units",
+              "nginx.service",
+              "active"
+            ],
+            "value": true
+          },
+          {
+            "kind": "state",
+            "path": [
+              "units",
+              "nginx.service",
+              "enabled"
+            ],
+            "value": true
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo journalctl -u nginx -n 4",
+      "sudo systemctl stop test-web",
+      "sudo nginx -t",
+      "sudo systemctl enable --now nginx"
+    ],
+    "source": "workplace",
+    "learnLinkBeforeTopics": "#/services/7"
+  },
+  {
+    "id": "work-services-on-call-journal",
+    "section": "services",
+    "title": "Triage a failed service in three commands",
+    "level": "Intermediate",
+    "kind": "task",
+    "track": "troubleshooting",
+    "brief": "On-call · Confirm the nginx failure, its journal cause, and whether systemd still lists it as failed.",
+    "scenario": "Confirm the nginx failure, its journal cause, and whether systemd still lists it as failed.",
+    "goals": [
+      "Capture failed status, the bind error and the failed-unit list in the first three submissions."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 3,
+        "output": "× nginx.service - A high performance web server\n     Loaded: loaded (/lib/systemd/system/nginx.service; disabled; preset: enabled)\n     Active: failed (Result: exit-code) since 2026-11-25 09:00:00 UTC\nNov 25 09:34:01 web01 nginx[720]: bind() to 0.0.0.0:80 failed (98: Address already in use)\nNov 25 09:34:02 web01 systemd[1]: Failed to start nginx.service - A high performance web server."
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Nov 25 09:12:00 web01 systemd[1]: Reloaded nginx.service.\nNov 25 09:34:00 web01 systemd[1]: Starting nginx.service - A high performance web server...\nNov 25 09:34:01 web01 nginx[720]: bind() to 0.0.0.0:80 failed (98: Address already in use)\nNov 25 09:34:02 web01 systemd[1]: Failed to start nginx.service - A high performance web server."
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "UNIT            LOAD   ACTIVE SUB     DESCRIPTION\nnginx.service   loaded failed failed A high performance web server"
+      }
+    ],
+    "hints": [
+      [
+        "Use read-only service state and journal queries.",
+        "systemctl …\nsudo journalctl …\nsystemctl …",
+        "systemctl status nginx\nsudo journalctl -u nginx -n 4\nsystemctl --failed"
+      ]
+    ],
+    "expectedOutput": "Capture failed status, the bind error and the failed-unit list in the first three submissions.",
+    "verify": [],
+    "commonMistake": {
+      "command": "systemctl is-active missing",
+      "code": 4,
+      "message": "inactive",
+      "unmetGoals": [
+        "Capture failed status, the bind error and the failed-unit list in the first three submissions."
+      ]
+    },
+    "whyItWorks": "Checking status, then logs, then the failure inventory gives a reproducible initial triage.",
+    "learnLink": "#/services/6",
+    "fixtures": {
+      "systemd": {
+        "portHolder": "test-web",
+        "restrictJournal": true,
+        "entries": [
+          {
+            "unit": "nginx.service",
+            "time": "2026-11-24T18:44:00Z",
+            "message": "Stopped nginx.service.",
+            "priority": 6,
+            "source": "systemd[1]",
+            "boot": -1
+          },
+          {
+            "unit": "nginx.service",
+            "time": "2026-11-25T09:12:00Z",
+            "message": "Reloaded nginx.service.",
+            "priority": 6,
+            "source": "systemd[1]",
+            "boot": 0
+          },
+          {
+            "unit": "nginx.service",
+            "time": "2026-11-25T09:34:00Z",
+            "message": "Starting nginx.service - A high performance web server...",
+            "priority": 6,
+            "source": "systemd[1]",
+            "boot": 0
+          },
+          {
+            "unit": "nginx.service",
+            "time": "2026-11-25T09:34:01Z",
+            "message": "bind() to 0.0.0.0:80 failed (98: Address already in use)",
+            "priority": 3,
+            "source": "nginx[720]",
+            "boot": 0
+          },
+          {
+            "unit": "nginx.service",
+            "time": "2026-11-25T09:34:02Z",
+            "message": "Failed to start nginx.service - A high performance web server.",
+            "priority": 3,
+            "source": "systemd[1]",
+            "boot": 0
+          }
+        ]
+      },
+      "services": {
+        "nginx.service": {
+          "active": false,
+          "enabled": false,
+          "failed": true
+        },
+        "test-web.service": {
+          "active": true,
+          "enabled": false
+        }
+      },
+      "endpoints": {
+        "localhost": {
+          "address": "127.0.0.1",
+          "unit": "nginx.service",
+          "body": "OK"
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "observed",
+            "tools": [
+              "systemctl"
+            ],
+            "contains": [
+              "failed"
+            ],
+            "code": 3,
+            "within": 3
+          },
+          {
+            "kind": "observed",
+            "tools": [
+              "journalctl"
+            ],
+            "contains": [
+              "Address already in use"
+            ],
+            "within": 3
+          },
+          {
+            "kind": "observed",
+            "tools": [
+              "systemctl"
+            ],
+            "contains": [
+              "nginx.service",
+              "failed"
+            ],
+            "within": 3
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "systemctl status nginx",
+      "sudo journalctl -u nginx -n 4",
+      "systemctl --failed"
+    ],
+    "source": "workplace",
+    "budget": 3,
+    "learnLinkBeforeTopics": "#/services/5"
+  },
+  {
+    "id": "work-services-least-privilege-app",
+    "section": "services",
+    "title": "Prepare an application under a noninteractive identity",
+    "level": "Beginner",
+    "kind": "task",
+    "track": "independent",
+    "brief": "Deploy prep · Run the reviewed Python app as appsvc with a protected config and a restart policy.",
+    "scenario": "Run the reviewed Python app as appsvc with a protected config and a restart policy.",
+    "goals": [
+      "Create appsvc with nologin and assign it ownership of /opt/myapp.",
+      "Give appsvc private mode 600 on /opt/myapp/config.env.",
+      "Install the supplied unit and enable it immediately."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Create the service identity before changing application ownership.",
+        "sudo useradd …\nsudo chown …",
+        "sudo useradd -r -s /usr/sbin/nologin -d /opt/myapp appsvc\nsudo chown appsvc:appsvc /opt/myapp"
+      ],
+      [
+        "Change the file owner and use owner-only read and write.",
+        "sudo chown …\nsudo chmod …",
+        "sudo chown appsvc:appsvc /opt/myapp/config.env\nsudo chmod 600 /opt/myapp/config.env"
+      ],
+      [
+        "Use the reviewed unit, reload systemd, and confirm both service states.",
+        "sudo cp …\nsudo systemctl …\nsudo systemctl …",
+        "sudo cp appsvc.service /etc/systemd/system/myapp.service\nsudo systemctl daemon-reload\nsudo systemctl enable --now myapp"
+      ]
+    ],
+    "expectedOutput": "Install the supplied unit and enable it immediately.",
+    "verify": [],
+    "commonMistake": {
+      "command": "sudo systemctl start myapp",
+      "code": 1,
+      "message": "Unit myapp.service could not be found.",
+      "unmetGoals": [
+        "Create appsvc with nologin and assign it ownership of /opt/myapp.",
+        "Give appsvc private mode 600 on /opt/myapp/config.env.",
+        "Install the supplied unit and enable it immediately."
+      ]
+    },
+    "whyItWorks": "A dedicated identity, protected application directory, and service unit limit the scope of a malfunctioning process.",
+    "learnLink": "#/services/7",
+    "fixtures": {
+      "systemd": {},
+      "files": {
+        "/etc/systemd/system": [
+          null,
+          "root"
+        ],
+        "/home/alex/myapp.service": "[Unit]\nDescription=My App\nAfter=network.target\n\n[Service]\nExecStart=/usr/bin/python3 /opt/myapp/app.py\nRestart=on-failure\nUser=alex\n\n[Install]\nWantedBy=multi-user.target\n",
+        "/usr/bin/python3": [
+          "",
+          "root",
+          "rwxr-xr-x"
+        ],
+        "/opt/myapp/app.py": [
+          "print(\"My App started\")\n",
+          "root"
+        ],
+        "/home/alex/appsvc.service": "[Unit]\nDescription=My App\nAfter=network.target\n\n[Service]\nExecStart=/usr/bin/python3 /opt/myapp/app.py\nRestart=on-failure\nUser=appsvc\n\n[Install]\nWantedBy=multi-user.target\n",
+        "/opt/myapp/config.env": [
+          "APP_PORT=8080\n",
+          "root"
+        ]
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "state",
+            "path": [
+              "accounts",
+              "appsvc",
+              "shell"
+            ],
+            "value": "/usr/sbin/nologin"
+          },
+          {
+            "kind": "file",
+            "path": "/opt/myapp",
+            "fields": {
+              "owner": "appsvc",
+              "group": "appsvc"
+            },
+            "contains": []
+          }
+        ]
+      },
+      {
+        "kind": "file",
+        "path": "/opt/myapp/config.env",
+        "fields": {
+          "owner": "appsvc",
+          "mode": "rw-------"
+        },
+        "contains": []
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "file",
+            "path": "/etc/systemd/system/myapp.service",
+            "fields": {
+              "owner": "root"
+            },
+            "contains": [
+              "User=appsvc",
+              "Restart=on-failure"
+            ]
+          },
+          {
+            "kind": "state",
+            "path": [
+              "units",
+              "myapp.service",
+              "active"
+            ],
+            "value": true
+          },
+          {
+            "kind": "state",
+            "path": [
+              "units",
+              "myapp.service",
+              "enabled"
+            ],
+            "value": true
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo useradd -r -s /usr/sbin/nologin -d /opt/myapp appsvc",
+      "sudo chown appsvc:appsvc /opt/myapp",
+      "sudo chown appsvc:appsvc /opt/myapp/config.env",
+      "sudo chmod 600 /opt/myapp/config.env",
+      "sudo cp appsvc.service /etc/systemd/system/myapp.service",
+      "sudo systemctl daemon-reload",
+      "sudo systemctl enable --now myapp"
+    ],
+    "source": "workplace",
+    "learnLinkBeforeTopics": "#/services/6"
+  },
+  {
+    "id": "checkpoint-services",
+    "section": "services",
+    "title": "Checkpoint · Recover and hand off nginx",
+    "level": "Intermediate",
+    "kind": "checkpoint",
+    "track": "checkpoint",
+    "brief": "Checkpoint · Diagnose nginx, restore HTTP and demonstrate a validated reload.",
+    "scenario": "Diagnose nginx, restore HTTP and demonstrate a validated reload.",
+    "goals": [
+      "Read the conflict from the service journal.",
+      "Stop the test listener.",
+      "Leave nginx active and enabled.",
+      "Validate nginx and reload it without a full restart.",
+      "Save a successful HTTP response header."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Nov 25 09:12:00 web01 systemd[1]: Reloaded nginx.service.\nNov 25 09:34:00 web01 systemd[1]: Starting nginx.service - A high performance web server...\nNov 25 09:34:01 web01 nginx[720]: bind() to 0.0.0.0:80 failed (98: Address already in use)\nNov 25 09:34:02 web01 systemd[1]: Failed to start nginx.service - A high performance web server."
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 3,
+        "exitCode": 0,
+        "output": "nginx: the configuration file /etc/nginx/nginx.conf syntax is ok\nnginx: configuration file /etc/nginx/nginx.conf test is successful"
+      },
+      {
+        "goal": 4,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Read the recent entries for nginx.",
+        "sudo journalctl …",
+        "sudo journalctl -u nginx -n 4"
+      ],
+      [
+        "Stop the confirmed port owner and preserve other services.",
+        "sudo systemctl …",
+        "sudo systemctl stop test-web"
+      ],
+      [
+        "Set the boot policy and the current runtime state.",
+        "sudo systemctl …",
+        "sudo systemctl enable --now nginx"
+      ],
+      [
+        "Check the configuration before requesting a reload.",
+        "sudo nginx …",
+        "sudo nginx -t && sudo systemctl reload nginx"
+      ],
+      [
+        "Verify localhost through the restored service.",
+        "curl …",
+        "curl -I http://localhost > http-check.txt"
+      ]
+    ],
+    "expectedOutput": "Save a successful HTTP response header.",
+    "verify": [],
+    "commonMistake": {
+      "command": "sudo systemctl start nginx",
+      "code": 1,
+      "message": "Job for nginx.service failed because the control process exited with error code.\nSee 'systemctl status nginx.service' and 'journalctl -xeu nginx.service' for details.",
+      "unmetGoals": [
+        "Read the conflict from the service journal.",
+        "Stop the test listener.",
+        "Leave nginx active and enabled.",
+        "Validate nginx and reload it without a full restart.",
+        "Save a successful HTTP response header."
+      ]
+    },
+    "whyItWorks": "Status tells you whether a unit runs. Journal evidence explains failures, and a real HTTP request confirms recovery.",
+    "learnLink": "#/services/11",
+    "fixtures": {
+      "systemd": {
+        "portHolder": "test-web",
+        "restrictJournal": true,
+        "entries": [
+          {
+            "unit": "nginx.service",
+            "time": "2026-11-24T18:44:00Z",
+            "message": "Stopped nginx.service.",
+            "priority": 6,
+            "source": "systemd[1]",
+            "boot": -1
+          },
+          {
+            "unit": "nginx.service",
+            "time": "2026-11-25T09:12:00Z",
+            "message": "Reloaded nginx.service.",
+            "priority": 6,
+            "source": "systemd[1]",
+            "boot": 0
+          },
+          {
+            "unit": "nginx.service",
+            "time": "2026-11-25T09:34:00Z",
+            "message": "Starting nginx.service - A high performance web server...",
+            "priority": 6,
+            "source": "systemd[1]",
+            "boot": 0
+          },
+          {
+            "unit": "nginx.service",
+            "time": "2026-11-25T09:34:01Z",
+            "message": "bind() to 0.0.0.0:80 failed (98: Address already in use)",
+            "priority": 3,
+            "source": "nginx[720]",
+            "boot": 0
+          },
+          {
+            "unit": "nginx.service",
+            "time": "2026-11-25T09:34:02Z",
+            "message": "Failed to start nginx.service - A high performance web server.",
+            "priority": 3,
+            "source": "systemd[1]",
+            "boot": 0
+          }
+        ]
+      },
+      "services": {
+        "nginx.service": {
+          "active": false,
+          "enabled": false,
+          "failed": true
+        },
+        "test-web.service": {
+          "active": true,
+          "enabled": false
+        }
+      },
+      "endpoints": {
+        "localhost": {
+          "address": "127.0.0.1",
+          "unit": "nginx.service",
+          "body": "OK"
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "journalctl"
+        ],
+        "contains": [
+          "Address already in use"
+        ]
+      },
+      {
+        "kind": "state",
+        "path": [
+          "units",
+          "test-web.service",
+          "active"
+        ],
+        "value": false
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "state",
+            "path": [
+              "units",
+              "nginx.service",
+              "active"
+            ],
+            "value": true
+          },
+          {
+            "kind": "state",
+            "path": [
+              "units",
+              "nginx.service",
+              "enabled"
+            ],
+            "value": true
+          }
+        ]
+      },
+      {
+        "kind": "observed",
+        "tools": [
+          "nginx"
+        ],
+        "contains": [
+          "test is successful"
+        ]
+      },
+      {
+        "kind": "file",
+        "path": "/home/alex/http-check.txt",
+        "fields": {},
+        "contains": [
+          "200 OK"
+        ]
+      }
+    ],
+    "solution": [
+      "sudo journalctl -u nginx -n 4",
+      "sudo systemctl stop test-web",
+      "sudo systemctl enable --now nginx",
+      "sudo nginx -t && sudo systemctl reload nginx",
+      "curl -I http://localhost > http-check.txt"
+    ],
+    "source": "workplace",
+    "learnLinkBeforeTopics": "#/services/7"
+  },
+  {
+    "id": "capstone-web-server",
+    "section": "services",
+    "title": "Stand up a web server end to end",
+    "level": "Advanced",
+    "kind": "capstone",
+    "track": "project",
+    "brief": "Project · Install nginx, serve a real file from the sandbox, recover from a bad configuration and leave a health check.",
+    "scenario": "Install nginx, serve a real file from the sandbox, recover from a bad configuration and leave a health check.",
+    "goals": [
+      "Refresh the package index and install nginx.",
+      "Publish the status page with owner root and mode 644.",
+      "Load the site configuration and enable nginx.",
+      "Verify the page through HTTP and read the nginx journal.",
+      "Reproduce a broken configuration and collect the failure.",
+      "Restore the valid configuration and recover nginx.",
+      "Create an executable health check that returns the status page."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Hit:1 http://archive.ubuntu.com/ubuntu noble InRelease\nGet:2 http://archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]\nIgn:3 http://archive.ubuntu.com/ubuntu noble-updates/main Translation-en\nReading package lists... Done\nAll packages are up to date."
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Reading package lists... Done\nBuilding dependency tree... Done\nThe following additional packages will be installed:\n  nginx-common\nThe following NEW packages will be installed:\n  nginx-common nginx\n0 upgraded, 2 newly installed, 0 to remove and 0 not upgraded.\nNeed to get 565 kB of archives.\nDo you want to continue? [Y/n] Y\nSetting up nginx-common (1.24.0-2ubuntu7) ...\nSetting up nginx (1.24.0-2ubuntu7) ..."
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "<h1>LearnHub status</h1>"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": "events {}\nhttp { server { listen 80; root /var/www/html; } }"
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": "nginx: the configuration file /etc/nginx/nginx.conf syntax is ok\nnginx: configuration file /etc/nginx/nginx.conf test is successful"
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 3,
+        "exitCode": 0,
+        "output": "<h1>LearnHub status</h1>"
+      },
+      {
+        "goal": 3,
+        "exitCode": 0,
+        "output": "Nov 25 09:41:00 web01 systemd[1]: Enabled nginx.service.\nNov 25 09:41:00 web01 systemd[1]: Enabled nginx.service."
+      },
+      {
+        "goal": 4,
+        "exitCode": 0,
+        "output": "events {}\nhttp {"
+      },
+      {
+        "goal": 4,
+        "exitCode": 1,
+        "output": "Job for nginx.service failed because the control process exited with error code.\nSee 'systemctl status nginx.service' and 'journalctl -xeu nginx.service' for details."
+      },
+      {
+        "goal": 4,
+        "exitCode": 0,
+        "output": "Nov 25 09:41:00 web01 systemd[1]: Enabled nginx.service.\nNov 25 09:41:00 web01 systemd[1]: Enabled nginx.service.\nNov 25 09:41:00 web01 nginx[720]: unexpected end of file, expecting \"}\" in /etc/nginx/nginx.conf"
+      },
+      {
+        "goal": 5,
+        "exitCode": 0,
+        "output": "events {}\nhttp { server { listen 80; root /var/www/html; } }"
+      },
+      {
+        "goal": 5,
+        "exitCode": 0,
+        "output": "nginx: the configuration file /etc/nginx/nginx.conf syntax is ok\nnginx: configuration file /etc/nginx/nginx.conf test is successful"
+      },
+      {
+        "goal": 5,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 6,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 6,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 6,
+        "exitCode": 0,
+        "output": "<h1>LearnHub status</h1>"
+      }
+    ],
+    "hints": [
+      [
+        "Use the Debian-family package manager.",
+        "sudo apt …\nsudo apt …",
+        "sudo apt update\nsudo apt install nginx"
+      ],
+      [
+        "Write the HTML file under the document root, then set its mode.",
+        "sudo mkdir …\nprintf …\nsudo chmod …",
+        "sudo mkdir -p /var/www/html\nprintf '%s\\n' '<h1>LearnHub status</h1>' | sudo tee /var/www/html/index.html\nsudo chmod 644 /var/www/html/index.html"
+      ],
+      [
+        "Validate nginx before activating it.",
+        "printf …\nsudo nginx …\nsudo systemctl …",
+        "printf '%s\\n' 'events {}\nhttp { server { listen 80; root /var/www/html; } }' | sudo tee /etc/nginx/nginx.conf\nsudo nginx -t\nsudo systemctl enable --now nginx"
+      ],
+      [
+        "Check the response that a client receives, then check the service log.",
+        "curl …\nsudo journalctl …",
+        "curl -fsS http://localhost/\nsudo journalctl -u nginx -n 5"
+      ],
+      [
+        "Change the virtual file, test it, and inspect the failed unit’s journal.",
+        "printf …\nsudo systemctl …\nsudo journalctl …",
+        "printf '%s\\n' 'events {}\nhttp {' | sudo tee /etc/nginx/nginx.conf\nsudo systemctl restart nginx\nsudo journalctl -u nginx -n 5"
+      ],
+      [
+        "Fix the syntax, verify, and restart the unit.",
+        "printf …\nsudo nginx …\nsudo systemctl …",
+        "printf '%s\\n' 'events {}\nhttp { server { listen 80; root /var/www/html; } }' | sudo tee /etc/nginx/nginx.conf\nsudo nginx -t\nsudo systemctl restart nginx"
+      ],
+      [
+        "Use a Bash shebang and make the HTTP request fail on a bad status.",
+        "printf …\nchmod …\n./healthcheck.sh",
+        "printf '%s\\n' '#!/bin/bash\ncurl -fsS http://localhost/' > /home/alex/healthcheck.sh\nchmod 750 healthcheck.sh\n./healthcheck.sh"
+      ]
+    ],
+    "expectedOutput": "Create an executable health check that returns the status page.",
+    "verify": [],
+    "commonMistake": {
+      "command": "sudo systemctl start nginx",
+      "code": 1,
+      "message": "Unit nginx.service could not be found.",
+      "unmetGoals": [
+        "Refresh the package index and install nginx.",
+        "Publish the status page with owner root and mode 644.",
+        "Load the site configuration and enable nginx.",
+        "Verify the page through HTTP and read the nginx journal.",
+        "Reproduce a broken configuration and collect the failure.",
+        "Restore the valid configuration and recover nginx.",
+        "Create an executable health check that returns the status page."
+      ]
+    },
+    "whyItWorks": "A real team would deploy through version control, run smoke tests in CI, and configure HTTPS and monitoring.",
+    "learnLink": "#/services/11",
+    "fixtures": {
+      "packageManager": {},
+      "systemd": {
+        "checkNginxConfig": true
+      },
+      "endpoints": {
+        "localhost": {
+          "address": "127.0.0.1",
+          "unit": "nginx.service",
+          "document": "/var/www/html/index.html"
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "state",
+        "path": [
+          "packages",
+          "nginx"
+        ],
+        "present": true
+      },
+      {
+        "kind": "file",
+        "path": "/var/www/html/index.html",
+        "fields": {
+          "owner": "root",
+          "mode": "rw-r--r--"
+        },
+        "contains": [
+          "<h1>LearnHub status</h1>"
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "file",
+            "path": "/etc/nginx/nginx.conf",
+            "fields": {},
+            "contains": [
+              "root /var/www/html;"
+            ]
+          },
+          {
+            "kind": "observed",
+            "tools": [
+              "nginx"
+            ],
+            "contains": [
+              "test is successful"
+            ]
+          },
+          {
+            "kind": "state",
+            "path": [
+              "units",
+              "nginx.service",
+              "active"
+            ],
+            "value": true
+          },
+          {
+            "kind": "state",
+            "path": [
+              "units",
+              "nginx.service",
+              "enabled"
+            ],
+            "value": true
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "observed",
+            "tools": [
+              "curl"
+            ],
+            "contains": [
+              "<h1>LearnHub status</h1>"
+            ]
+          },
+          {
+            "kind": "observed",
+            "tools": [
+              "journalctl"
+            ],
+            "contains": [
+              "nginx"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "state",
+            "path": [
+              "units",
+              "nginx.service",
+              "failed"
+            ],
+            "value": true
+          },
+          {
+            "kind": "observed",
+            "tools": [
+              "journalctl"
+            ],
+            "contains": [
+              "unexpected end of file"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "file",
+            "path": "/etc/nginx/nginx.conf",
+            "fields": {
+              "content": "events {}\nhttp { server { listen 80; root /var/www/html; } }\n"
+            },
+            "contains": []
+          },
+          {
+            "kind": "state",
+            "path": [
+              "units",
+              "nginx.service",
+              "active"
+            ],
+            "value": true
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "file",
+            "path": "/home/alex/healthcheck.sh",
+            "fields": {
+              "mode": "rwxr-x---"
+            },
+            "contains": [
+              "#!/bin/bash",
+              "curl"
+            ]
+          },
+          {
+            "kind": "observed",
+            "tools": [
+              "./healthcheck.sh"
+            ],
+            "contains": [
+              "<h1>LearnHub status</h1>"
+            ]
+          },
+          {
+            "kind": "file",
+            "path": "/var/www/html/index.html",
+            "fields": {
+              "mode": "rw-r--r--"
+            },
+            "contains": [
+              "<h1>LearnHub status</h1>"
+            ]
+          },
+          {
+            "kind": "state",
+            "path": [
+              "units",
+              "nginx.service",
+              "active"
+            ],
+            "value": true
+          },
+          {
+            "kind": "state",
+            "path": [
+              "units",
+              "nginx.service",
+              "enabled"
+            ],
+            "value": true
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo apt update",
+      "sudo apt install nginx",
+      "sudo mkdir -p /var/www/html",
+      "printf '%s\\n' '<h1>LearnHub status</h1>' | sudo tee /var/www/html/index.html",
+      "sudo chmod 644 /var/www/html/index.html",
+      "printf '%s\\n' 'events {}\nhttp { server { listen 80; root /var/www/html; } }' | sudo tee /etc/nginx/nginx.conf",
+      "sudo nginx -t",
+      "sudo systemctl enable --now nginx",
+      "curl -fsS http://localhost/",
+      "sudo journalctl -u nginx -n 5",
+      "printf '%s\\n' 'events {}\nhttp {' | sudo tee /etc/nginx/nginx.conf",
+      "sudo systemctl restart nginx",
+      "sudo journalctl -u nginx -n 5",
+      "printf '%s\\n' 'events {}\nhttp { server { listen 80; root /var/www/html; } }' | sudo tee /etc/nginx/nginx.conf",
+      "sudo nginx -t",
+      "sudo systemctl restart nginx",
+      "printf '%s\\n' '#!/bin/bash\ncurl -fsS http://localhost/' > /home/alex/healthcheck.sh",
+      "chmod 750 healthcheck.sh",
+      "./healthcheck.sh"
+    ],
+    "source": "workplace",
+    "learnLinkBeforeTopics": "#/services/7"
+  },
+  {
+    "id": "topic-services-unit-targets-guided",
+    "section": "services",
+    "title": "List loaded targets and identify multi-user.target.",
+    "level": "Beginner",
+    "kind": "guided",
+    "track": "guided",
+    "brief": "Guided practice · List loaded targets and identify multi-user.target.",
+    "scenario": "List loaded targets and identify multi-user.target.",
+    "goals": [
+      "List loaded targets and identify multi-user.target."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "UNIT            LOAD   ACTIVE SUB     DESCRIPTION\nbasic.target    loaded active active basic.target\nmulti-user.target loaded active active multi-user.target"
+      }
+    ],
+    "hints": [
+      [
+        "Filter loaded units by target type.",
+        "systemctl …",
+        "systemctl list-units --type=target"
+      ]
+    ],
+    "expectedOutput": "List loaded targets and identify multi-user.target.",
+    "verify": [],
+    "commonMistake": {
+      "command": "systemctl list-units --type=service",
+      "code": 0,
+      "message": "UNIT            LOAD   ACTIVE SUB     DESCRIPTION\ncron.service    loaded active running Regular background program processing daemon\nnginx.service   loaded active running A high performance web server\nssh.service     loaded active running OpenBSD Secure Shell server\nsshd.service    loaded active running OpenBSD Secure Shell server",
+      "unmetGoals": [
+        "List loaded targets and identify multi-user.target."
+      ]
+    },
+    "whyItWorks": "systemctl list-units reports loaded units. Use --type=service or --type=target to narrow the list. list-unit-files reports installed unit files and enablement. Targets group units for an operational state. get-default reads the configured boot target and does not change it.",
+    "learnLink": "#/services/3",
+    "fixtures": {
+      "systemd": {
+        "targets": [
+          "multi-user.target",
+          "basic.target"
+        ]
+      },
+      "files": {
+        "/etc/systemd/system": [
+          null,
+          "root"
+        ],
+        "/home/alex/myapp.service": "[Unit]\nDescription=My App\nAfter=network.target\n\n[Service]\nExecStart=/usr/bin/python3 /opt/myapp/app.py\nRestart=on-failure\nUser=alex\n\n[Install]\nWantedBy=multi-user.target\n",
+        "/usr/bin/python3": [
+          "",
+          "root",
+          "rwxr-xr-x"
+        ],
+        "/opt/myapp/app.py": [
+          "print(\"My App started\")\n",
+          "root"
+        ]
+      }
+    },
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "systemctl"
+        ],
+        "contains": [
+          "multi-user.target"
+        ]
+      }
+    ],
+    "solution": [
+      "systemctl list-units --type=target"
+    ],
+    "source": "subtopic",
+    "learnTopic": "unit-targets"
+  },
+  {
+    "id": "topic-services-unit-targets-independent",
+    "section": "services",
+    "title": "Read the configured default target.",
+    "level": "Intermediate",
+    "kind": "independent",
+    "track": "independent",
+    "brief": "Independent practice · Read the configured default target.",
+    "scenario": "Read the configured default target.",
+    "goals": [
+      "Read the configured default target."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "multi-user.target"
+      }
+    ],
+    "hints": [
+      [
+        "Ask systemctl for the boot default rather than the active list.",
+        "systemctl …",
+        "systemctl get-default"
+      ]
+    ],
+    "expectedOutput": "Read the configured default target.",
+    "verify": [],
+    "commonMistake": {
+      "command": "systemctl get-defaults",
+      "code": 1,
+      "message": "Unit .service could not be found.",
+      "unmetGoals": [
+        "Read the configured default target."
+      ]
+    },
+    "whyItWorks": "systemctl list-units reports loaded units. Use --type=service or --type=target to narrow the list. list-unit-files reports installed unit files and enablement. Targets group units for an operational state. get-default reads the configured boot target and does not change it.",
+    "learnLink": "#/services/3",
+    "fixtures": {
+      "systemd": {
+        "targets": [
+          "multi-user.target",
+          "basic.target"
+        ]
+      },
+      "files": {
+        "/etc/systemd/system": [
+          null,
+          "root"
+        ],
+        "/home/alex/myapp.service": "[Unit]\nDescription=My App\nAfter=network.target\n\n[Service]\nExecStart=/usr/bin/python3 /opt/myapp/app.py\nRestart=on-failure\nUser=alex\n\n[Install]\nWantedBy=multi-user.target\n",
+        "/usr/bin/python3": [
+          "",
+          "root",
+          "rwxr-xr-x"
+        ],
+        "/opt/myapp/app.py": [
+          "print(\"My App started\")\n",
+          "root"
+        ]
+      }
+    },
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "systemctl"
+        ],
+        "contains": [
+          "multi-user.target"
+        ]
+      }
+    ],
+    "solution": [
+      "systemctl get-default"
+    ],
+    "source": "subtopic",
+    "learnTopic": "unit-targets"
+  },
+  {
+    "id": "topic-services-unit-targets-troubleshooting",
+    "section": "services",
+    "title": "List failed services only and identify the failed unit.",
+    "level": "Intermediate",
+    "kind": "troubleshooting",
+    "track": "troubleshooting",
+    "brief": "Troubleshooting · List failed services only and identify the failed unit.",
+    "scenario": "List failed services only and identify the failed unit.",
+    "goals": [
+      "List failed services only and identify the failed unit."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "UNIT            LOAD   ACTIVE SUB     DESCRIPTION\nnginx.service   loaded failed failed A high performance web server"
+      }
+    ],
+    "hints": [
+      [
+        "Use the failure filter and limit the rows to service units.",
+        "systemctl …",
+        "systemctl --failed --type=service"
+      ]
+    ],
+    "expectedOutput": "List failed services only and identify the failed unit.",
+    "verify": [],
+    "commonMistake": {
+      "command": "systemctl list-units --type=target",
+      "code": 0,
+      "message": "UNIT            LOAD   ACTIVE SUB     DESCRIPTION\nbasic.target    loaded active active basic.target\nmulti-user.target loaded active active multi-user.target",
+      "unmetGoals": [
+        "List failed services only and identify the failed unit."
+      ]
+    },
+    "whyItWorks": "systemctl list-units reports loaded units. Use --type=service or --type=target to narrow the list. list-unit-files reports installed unit files and enablement. Targets group units for an operational state. get-default reads the configured boot target and does not change it.",
+    "learnLink": "#/services/3",
+    "fixtures": {
+      "systemd": {
+        "targets": [
+          "multi-user.target",
+          "basic.target"
+        ]
+      },
+      "services": {
+        "nginx.service": {
+          "active": false,
+          "enabled": false,
+          "failed": true
+        },
+        "test-web.service": {
+          "active": true,
+          "enabled": false
+        }
+      },
+      "endpoints": {
+        "localhost": {
+          "address": "127.0.0.1",
+          "unit": "nginx.service",
+          "body": "OK"
+        }
+      }
+    },
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "systemctl"
+        ],
+        "contains": [
+          "nginx.service",
+          "failed"
+        ]
+      }
+    ],
+    "solution": [
+      "systemctl --failed --type=service"
+    ],
+    "source": "subtopic",
+    "learnTopic": "unit-targets"
+  },
+  {
+    "id": "topic-services-restart-policy-guided",
+    "section": "services",
+    "title": "Set the application restart policy to on-failure and inspect the loaded value.",
+    "level": "Beginner",
+    "kind": "guided",
+    "track": "guided",
+    "brief": "Guided practice · Set the application restart policy to on-failure and inspect the loaded value.",
+    "scenario": "Set the application restart policy to on-failure and inspect the loaded value.",
+    "goals": [
+      "Set the application restart policy to on-failure and inspect the loaded value."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "[Service]\nRestart=on-failure"
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Restart=on-failure"
+      }
+    ],
+    "hints": [
+      [
+        "Write the Service override, reload, then query Restart.",
+        "sudo cp …\nsudo systemctl …\nsudo mkdir …\nprintf …\nsudo systemctl …\nsystemctl …",
+        "sudo cp myapp.service /etc/systemd/system/myapp.service\nsudo systemctl daemon-reload\nsudo mkdir -p /etc/systemd/system/myapp.service.d\nprintf '%s\\n' '[Service]' 'Restart=on-failure' | sudo tee /etc/systemd/system/myapp.service.d/override.conf\nsudo systemctl daemon-reload\nsystemctl show -p Restart myapp"
+      ]
+    ],
+    "expectedOutput": "Set the application restart policy to on-failure and inspect the loaded value.",
+    "verify": [],
+    "commonMistake": {
+      "command": "systemctl show -p Restart nginx",
+      "code": 0,
+      "message": "Restart=no",
+      "unmetGoals": [
+        "Set the application restart policy to on-failure and inspect the loaded value."
+      ]
+    },
+    "whyItWorks": "Restart=on-failure requests another start after a qualifying failure. Clean exit and explicit administrative stops have different semantics. RestartSec= can give the dependency or resource time to recover. Rate limits still apply. Inspect the effective Restart property after changing a unit and use the journal to diagnose repeated failures.",
+    "learnLink": "#/services/8",
+    "fixtures": {
+      "systemd": {
+        "targets": [
+          "multi-user.target",
+          "basic.target"
+        ]
+      },
+      "files": {
+        "/etc/systemd/system": [
+          null,
+          "root"
+        ],
+        "/home/alex/myapp.service": "[Unit]\nDescription=My App\nAfter=network.target\n\n[Service]\nExecStart=/usr/bin/python3 /opt/myapp/app.py\nRestart=on-failure\nUser=alex\n\n[Install]\nWantedBy=multi-user.target\n",
+        "/usr/bin/python3": [
+          "",
+          "root",
+          "rwxr-xr-x"
+        ],
+        "/opt/myapp/app.py": [
+          "print(\"My App started\")\n",
+          "root"
+        ]
+      }
+    },
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "systemctl"
+        ],
+        "contains": [
+          "Restart=on-failure"
+        ]
+      }
+    ],
+    "solution": [
+      "sudo cp myapp.service /etc/systemd/system/myapp.service",
+      "sudo systemctl daemon-reload",
+      "sudo mkdir -p /etc/systemd/system/myapp.service.d",
+      "printf '%s\\n' '[Service]' 'Restart=on-failure' | sudo tee /etc/systemd/system/myapp.service.d/override.conf",
+      "sudo systemctl daemon-reload",
+      "systemctl show -p Restart myapp"
+    ],
+    "source": "subtopic",
+    "learnTopic": "restart-policy"
+  },
+  {
+    "id": "topic-services-restart-policy-independent",
+    "section": "services",
+    "title": "Disable automatic restarts for the demonstration unit.",
+    "level": "Intermediate",
+    "kind": "independent",
+    "track": "independent",
+    "brief": "Independent practice · Disable automatic restarts for the demonstration unit.",
+    "scenario": "Disable automatic restarts for the demonstration unit.",
+    "goals": [
+      "Disable automatic restarts for the demonstration unit."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "[Service]\nRestart=no"
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Set Restart=no in a drop-in and reload unit definitions.",
+        "sudo cp …\nsudo systemctl …\nsudo mkdir …\nprintf …\nsudo systemctl …",
+        "sudo cp myapp.service /etc/systemd/system/myapp.service\nsudo systemctl daemon-reload\nsudo mkdir -p /etc/systemd/system/myapp.service.d\nprintf '%s\\n' '[Service]' 'Restart=no' | sudo tee /etc/systemd/system/myapp.service.d/override.conf\nsudo systemctl daemon-reload"
+      ]
+    ],
+    "expectedOutput": "Disable automatic restarts for the demonstration unit.",
+    "verify": [],
+    "commonMistake": {
+      "command": "sudo systemctl stop nginx",
+      "code": 0,
+      "message": "",
+      "unmetGoals": [
+        "Disable automatic restarts for the demonstration unit."
+      ]
+    },
+    "whyItWorks": "Restart=on-failure requests another start after a qualifying failure. Clean exit and explicit administrative stops have different semantics. RestartSec= can give the dependency or resource time to recover. Rate limits still apply. Inspect the effective Restart property after changing a unit and use the journal to diagnose repeated failures.",
+    "learnLink": "#/services/8",
+    "fixtures": {
+      "systemd": {
+        "targets": [
+          "multi-user.target",
+          "basic.target"
+        ]
+      },
+      "files": {
+        "/etc/systemd/system": [
+          null,
+          "root"
+        ],
+        "/home/alex/myapp.service": "[Unit]\nDescription=My App\nAfter=network.target\n\n[Service]\nExecStart=/usr/bin/python3 /opt/myapp/app.py\nRestart=on-failure\nUser=alex\n\n[Install]\nWantedBy=multi-user.target\n",
+        "/usr/bin/python3": [
+          "",
+          "root",
+          "rwxr-xr-x"
+        ],
+        "/opt/myapp/app.py": [
+          "print(\"My App started\")\n",
+          "root"
+        ]
+      }
+    },
+    "checks": [
+      {
+        "kind": "file",
+        "path": "/etc/systemd/system/myapp.service.d/override.conf",
+        "fields": {},
+        "contains": [
+          "Restart=no"
+        ]
+      }
+    ],
+    "solution": [
+      "sudo cp myapp.service /etc/systemd/system/myapp.service",
+      "sudo systemctl daemon-reload",
+      "sudo mkdir -p /etc/systemd/system/myapp.service.d",
+      "printf '%s\\n' '[Service]' 'Restart=no' | sudo tee /etc/systemd/system/myapp.service.d/override.conf",
+      "sudo systemctl daemon-reload"
+    ],
+    "source": "subtopic",
+    "learnTopic": "restart-policy"
+  },
+  {
+    "id": "topic-services-restart-policy-troubleshooting",
+    "section": "services",
+    "title": "Fix the intended policy without editing the packaged unit.",
+    "level": "Intermediate",
+    "kind": "troubleshooting",
+    "track": "troubleshooting",
+    "brief": "Troubleshooting · Fix the intended policy without editing the packaged unit.",
+    "scenario": "Fix the intended policy without editing the packaged unit.",
+    "goals": [
+      "Fix the intended policy without editing the packaged unit."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "[Service]\nRestart=on-failure"
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Restart=on-failure"
+      }
+    ],
+    "hints": [
+      [
+        "Put the policy in an administrator drop-in and reload systemd.",
+        "sudo cp …\nsudo systemctl …\nsudo mkdir …\nprintf …\nsudo systemctl …\nsystemctl …",
+        "sudo cp myapp.service /etc/systemd/system/myapp.service\nsudo systemctl daemon-reload\nsudo mkdir -p /etc/systemd/system/myapp.service.d\nprintf '%s\\n' '[Service]' 'Restart=on-failure' | sudo tee /etc/systemd/system/myapp.service.d/override.conf\nsudo systemctl daemon-reload\nsystemctl show -p Restart myapp"
+      ]
+    ],
+    "expectedOutput": "Fix the intended policy without editing the packaged unit.",
+    "verify": [],
+    "commonMistake": {
+      "command": "sudo systemctl daemon-reload",
+      "code": 0,
+      "message": "",
+      "unmetGoals": [
+        "Fix the intended policy without editing the packaged unit."
+      ]
+    },
+    "whyItWorks": "Restart=on-failure requests another start after a qualifying failure. Clean exit and explicit administrative stops have different semantics. RestartSec= can give the dependency or resource time to recover. Rate limits still apply. Inspect the effective Restart property after changing a unit and use the journal to diagnose repeated failures.",
+    "learnLink": "#/services/8",
+    "fixtures": {
+      "systemd": {
+        "targets": [
+          "multi-user.target",
+          "basic.target"
+        ]
+      },
+      "files": {
+        "/etc/systemd/system": [
+          null,
+          "root"
+        ],
+        "/home/alex/myapp.service": "[Unit]\nDescription=My App\nAfter=network.target\n\n[Service]\nExecStart=/usr/bin/python3 /opt/myapp/app.py\nRestart=on-failure\nUser=alex\n\n[Install]\nWantedBy=multi-user.target\n",
+        "/usr/bin/python3": [
+          "",
+          "root",
+          "rwxr-xr-x"
+        ],
+        "/opt/myapp/app.py": [
+          "print(\"My App started\")\n",
+          "root"
+        ]
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "file",
+            "path": "/etc/systemd/system/myapp.service.d/override.conf",
+            "fields": {},
+            "contains": [
+              "Restart=on-failure"
+            ]
+          },
+          {
+            "kind": "observed",
+            "tools": [
+              "systemctl"
+            ],
+            "contains": [
+              "Restart=on-failure"
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo cp myapp.service /etc/systemd/system/myapp.service",
+      "sudo systemctl daemon-reload",
+      "sudo mkdir -p /etc/systemd/system/myapp.service.d",
+      "printf '%s\\n' '[Service]' 'Restart=on-failure' | sudo tee /etc/systemd/system/myapp.service.d/override.conf",
+      "sudo systemctl daemon-reload",
+      "systemctl show -p Restart myapp"
+    ],
+    "source": "subtopic",
+    "learnTopic": "restart-policy"
+  },
+  {
+    "id": "topic-services-dependencies-guided",
+    "section": "services",
+    "title": "Declare that the application starts after the network-online target.",
+    "level": "Beginner",
+    "kind": "guided",
+    "track": "guided",
+    "brief": "Guided practice · Declare that the application starts after the network-online target.",
+    "scenario": "Declare that the application starts after the network-online target.",
+    "goals": [
+      "Declare that the application starts after the network-online target."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "[Unit]\nAfter=network-online.target"
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "After=network-online.target"
+      }
+    ],
+    "hints": [
+      [
+        "Set After in the Unit section and view its effective value.",
+        "sudo cp …\nsudo systemctl …\nsudo mkdir …\nprintf …\nsudo systemctl …\nsystemctl …",
+        "sudo cp myapp.service /etc/systemd/system/myapp.service\nsudo systemctl daemon-reload\nsudo mkdir -p /etc/systemd/system/myapp.service.d\nprintf '%s\\n' '[Unit]' 'After=network-online.target' | sudo tee /etc/systemd/system/myapp.service.d/override.conf\nsudo systemctl daemon-reload\nsystemctl show -p After myapp"
+      ]
+    ],
+    "expectedOutput": "Declare that the application starts after the network-online target.",
+    "verify": [],
+    "commonMistake": {
+      "command": "systemctl show -p After nginx",
+      "code": 0,
+      "message": "After=",
+      "unmetGoals": [
+        "Declare that the application starts after the network-online target."
+      ]
+    },
+    "whyItWorks": "After= sets order when both units are in the transaction. Wants= adds a weak dependency and Requires= adds a stronger dependency. Ordering does not by itself pull in the other unit. Inspect effective relationships with systemctl show -p After and systemctl list-dependencies. Network consumers that require an online network typically combine Wants and After for network-online.target.",
+    "learnLink": "#/services/9",
+    "fixtures": {
+      "systemd": {
+        "targets": [
+          "multi-user.target",
+          "basic.target"
+        ]
+      },
+      "files": {
+        "/etc/systemd/system": [
+          null,
+          "root"
+        ],
+        "/home/alex/myapp.service": "[Unit]\nDescription=My App\nAfter=network.target\n\n[Service]\nExecStart=/usr/bin/python3 /opt/myapp/app.py\nRestart=on-failure\nUser=alex\n\n[Install]\nWantedBy=multi-user.target\n",
+        "/usr/bin/python3": [
+          "",
+          "root",
+          "rwxr-xr-x"
+        ],
+        "/opt/myapp/app.py": [
+          "print(\"My App started\")\n",
+          "root"
+        ]
+      }
+    },
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "systemctl"
+        ],
+        "contains": [
+          "After=network-online.target"
+        ]
+      }
+    ],
+    "solution": [
+      "sudo cp myapp.service /etc/systemd/system/myapp.service",
+      "sudo systemctl daemon-reload",
+      "sudo mkdir -p /etc/systemd/system/myapp.service.d",
+      "printf '%s\\n' '[Unit]' 'After=network-online.target' | sudo tee /etc/systemd/system/myapp.service.d/override.conf",
+      "sudo systemctl daemon-reload",
+      "systemctl show -p After myapp"
+    ],
+    "source": "subtopic",
+    "learnTopic": "dependencies"
+  },
+  {
+    "id": "topic-services-dependencies-independent",
+    "section": "services",
+    "title": "Pull in the network-online target as a weak dependency.",
+    "level": "Intermediate",
+    "kind": "independent",
+    "track": "independent",
+    "brief": "Independent practice · Pull in the network-online target as a weak dependency.",
+    "scenario": "Pull in the network-online target as a weak dependency.",
+    "goals": [
+      "Pull in the network-online target as a weak dependency."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "[Unit]\nWants=network-online.target"
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "myapp.service\nnetwork-online.target"
+      }
+    ],
+    "hints": [
+      [
+        "Use Wants and inspect the dependency list.",
+        "sudo cp …\nsudo systemctl …\nsudo mkdir …\nprintf …\nsudo systemctl …\nsystemctl …",
+        "sudo cp myapp.service /etc/systemd/system/myapp.service\nsudo systemctl daemon-reload\nsudo mkdir -p /etc/systemd/system/myapp.service.d\nprintf '%s\\n' '[Unit]' 'Wants=network-online.target' | sudo tee /etc/systemd/system/myapp.service.d/override.conf\nsudo systemctl daemon-reload\nsystemctl list-dependencies myapp"
+      ]
+    ],
+    "expectedOutput": "Pull in the network-online target as a weak dependency.",
+    "verify": [],
+    "commonMistake": {
+      "command": "systemctl list-dependencies nginx",
+      "code": 0,
+      "message": "nginx.service",
+      "unmetGoals": [
+        "Pull in the network-online target as a weak dependency."
+      ]
+    },
+    "whyItWorks": "After= sets order when both units are in the transaction. Wants= adds a weak dependency and Requires= adds a stronger dependency. Ordering does not by itself pull in the other unit. Inspect effective relationships with systemctl show -p After and systemctl list-dependencies. Network consumers that require an online network typically combine Wants and After for network-online.target.",
+    "learnLink": "#/services/9",
+    "fixtures": {
+      "systemd": {
+        "targets": [
+          "multi-user.target",
+          "basic.target"
+        ]
+      },
+      "files": {
+        "/etc/systemd/system": [
+          null,
+          "root"
+        ],
+        "/home/alex/myapp.service": "[Unit]\nDescription=My App\nAfter=network.target\n\n[Service]\nExecStart=/usr/bin/python3 /opt/myapp/app.py\nRestart=on-failure\nUser=alex\n\n[Install]\nWantedBy=multi-user.target\n",
+        "/usr/bin/python3": [
+          "",
+          "root",
+          "rwxr-xr-x"
+        ],
+        "/opt/myapp/app.py": [
+          "print(\"My App started\")\n",
+          "root"
+        ]
+      }
+    },
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "systemctl"
+        ],
+        "contains": [
+          "myapp.service",
+          "network-online.target"
+        ]
+      }
+    ],
+    "solution": [
+      "sudo cp myapp.service /etc/systemd/system/myapp.service",
+      "sudo systemctl daemon-reload",
+      "sudo mkdir -p /etc/systemd/system/myapp.service.d",
+      "printf '%s\\n' '[Unit]' 'Wants=network-online.target' | sudo tee /etc/systemd/system/myapp.service.d/override.conf",
+      "sudo systemctl daemon-reload",
+      "systemctl list-dependencies myapp"
+    ],
+    "source": "subtopic",
+    "learnTopic": "dependencies"
+  },
+  {
+    "id": "topic-services-dependencies-troubleshooting",
+    "section": "services",
+    "title": "Add a required local unit without confusing it with an ordering rule.",
+    "level": "Intermediate",
+    "kind": "troubleshooting",
+    "track": "troubleshooting",
+    "brief": "Troubleshooting · Add a required local unit without confusing it with an ordering rule.",
+    "scenario": "Add a required local unit without confusing it with an ordering rule.",
+    "goals": [
+      "Add a required local unit without confusing it with an ordering rule."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "[Unit]\nRequires=nginx.service"
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Requires=nginx.service"
+      }
+    ],
+    "hints": [
+      [
+        "Set Requires in Unit and inspect it independently.",
+        "sudo cp …\nsudo systemctl …\nsudo mkdir …\nprintf …\nsudo systemctl …\nsystemctl …",
+        "sudo cp myapp.service /etc/systemd/system/myapp.service\nsudo systemctl daemon-reload\nsudo mkdir -p /etc/systemd/system/myapp.service.d\nprintf '%s\\n' '[Unit]' 'Requires=nginx.service' | sudo tee /etc/systemd/system/myapp.service.d/override.conf\nsudo systemctl daemon-reload\nsystemctl show -p Requires myapp"
+      ]
+    ],
+    "expectedOutput": "Add a required local unit without confusing it with an ordering rule.",
+    "verify": [],
+    "commonMistake": {
+      "command": "systemctl show -p Requires nginx",
+      "code": 0,
+      "message": "Requires=",
+      "unmetGoals": [
+        "Add a required local unit without confusing it with an ordering rule."
+      ]
+    },
+    "whyItWorks": "After= sets order when both units are in the transaction. Wants= adds a weak dependency and Requires= adds a stronger dependency. Ordering does not by itself pull in the other unit. Inspect effective relationships with systemctl show -p After and systemctl list-dependencies. Network consumers that require an online network typically combine Wants and After for network-online.target.",
+    "learnLink": "#/services/9",
+    "fixtures": {
+      "systemd": {
+        "targets": [
+          "multi-user.target",
+          "basic.target"
+        ]
+      },
+      "files": {
+        "/etc/systemd/system": [
+          null,
+          "root"
+        ],
+        "/home/alex/myapp.service": "[Unit]\nDescription=My App\nAfter=network.target\n\n[Service]\nExecStart=/usr/bin/python3 /opt/myapp/app.py\nRestart=on-failure\nUser=alex\n\n[Install]\nWantedBy=multi-user.target\n",
+        "/usr/bin/python3": [
+          "",
+          "root",
+          "rwxr-xr-x"
+        ],
+        "/opt/myapp/app.py": [
+          "print(\"My App started\")\n",
+          "root"
+        ]
+      }
+    },
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "systemctl"
+        ],
+        "contains": [
+          "Requires=nginx.service"
+        ]
+      }
+    ],
+    "solution": [
+      "sudo cp myapp.service /etc/systemd/system/myapp.service",
+      "sudo systemctl daemon-reload",
+      "sudo mkdir -p /etc/systemd/system/myapp.service.d",
+      "printf '%s\\n' '[Unit]' 'Requires=nginx.service' | sudo tee /etc/systemd/system/myapp.service.d/override.conf",
+      "sudo systemctl daemon-reload",
+      "systemctl show -p Requires myapp"
+    ],
+    "source": "subtopic",
+    "learnTopic": "dependencies"
+  },
+  {
+    "id": "topic-services-edit-unit-guided",
+    "section": "services",
+    "title": "Open the unit drop-in and set NoNewPrivileges to yes.",
+    "level": "Beginner",
+    "kind": "guided",
+    "track": "guided",
+    "brief": "Guided practice · Open the unit drop-in and set NoNewPrivileges to yes.",
+    "scenario": "Open the unit drop-in and set NoNewPrivileges to yes.",
+    "goals": [
+      "Open the unit drop-in and set NoNewPrivileges to yes."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "[Service]\nNoNewPrivileges=yes"
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "NoNewPrivileges=yes"
+      }
+    ],
+    "hints": [
+      [
+        "Use systemctl edit interactively, or write the drop-in and reload.",
+        "sudo cp …\nsudo systemctl …\nsudo mkdir …\nprintf …\nsudo systemctl …\nsystemctl …",
+        "sudo cp myapp.service /etc/systemd/system/myapp.service\nsudo systemctl daemon-reload\nsudo mkdir -p /etc/systemd/system/myapp.service.d\nprintf '%s\\n' '[Service]' 'NoNewPrivileges=yes' | sudo tee /etc/systemd/system/myapp.service.d/override.conf\nsudo systemctl daemon-reload\nsystemctl show -p NoNewPrivileges myapp"
+      ]
+    ],
+    "expectedOutput": "Open the unit drop-in and set NoNewPrivileges to yes.",
+    "verify": [],
+    "commonMistake": {
+      "command": "systemctl cat nginx",
+      "code": 0,
+      "message": "# /lib/systemd/system/nginx.service\n[Unit]\nDescription=A high performance web server\n\n[Service]\nExecStart=/usr/sbin/nginx\nExecReload=/usr/sbin/nginx -s reload\n\n[Install]\nWantedBy=multi-user.target",
+      "unmetGoals": [
+        "Open the unit drop-in and set NoNewPrivileges to yes."
+      ]
+    },
+    "whyItWorks": "sudo systemctl edit NAME opens an administrator drop-in. A successful edit reloads unit definitions. Use systemctl cat NAME to show the main file and all loaded drop-in paths. ProtectSystem=full makes system directories read-only for the service. NoNewPrivileges=yes prevents privilege gains through exec. Check requirements before applying hardening and restart affected services at the appropriate time.",
+    "learnLink": "#/services/10",
+    "fixtures": {
+      "systemd": {
+        "targets": [
+          "multi-user.target",
+          "basic.target"
+        ]
+      },
+      "files": {
+        "/etc/systemd/system": [
+          null,
+          "root"
+        ],
+        "/home/alex/myapp.service": "[Unit]\nDescription=My App\nAfter=network.target\n\n[Service]\nExecStart=/usr/bin/python3 /opt/myapp/app.py\nRestart=on-failure\nUser=alex\n\n[Install]\nWantedBy=multi-user.target\n",
+        "/usr/bin/python3": [
+          "",
+          "root",
+          "rwxr-xr-x"
+        ],
+        "/opt/myapp/app.py": [
+          "print(\"My App started\")\n",
+          "root"
+        ]
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "file",
+            "path": "/etc/systemd/system/myapp.service.d/override.conf",
+            "fields": {},
+            "contains": [
+              "NoNewPrivileges=yes"
+            ]
+          },
+          {
+            "kind": "observed",
+            "tools": [
+              "systemctl"
+            ],
+            "contains": [
+              "NoNewPrivileges=yes"
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo cp myapp.service /etc/systemd/system/myapp.service",
+      "sudo systemctl daemon-reload",
+      "sudo mkdir -p /etc/systemd/system/myapp.service.d",
+      "printf '%s\\n' '[Service]' 'NoNewPrivileges=yes' | sudo tee /etc/systemd/system/myapp.service.d/override.conf",
+      "sudo systemctl daemon-reload",
+      "systemctl show -p NoNewPrivileges myapp"
+    ],
+    "source": "subtopic",
+    "learnTopic": "edit-unit"
+  },
+  {
+    "id": "topic-services-edit-unit-independent",
+    "section": "services",
+    "title": "Apply filesystem hardening through a drop-in.",
+    "level": "Intermediate",
+    "kind": "independent",
+    "track": "independent",
+    "brief": "Independent practice · Apply filesystem hardening through a drop-in.",
+    "scenario": "Apply filesystem hardening through a drop-in.",
+    "goals": [
+      "Apply filesystem hardening through a drop-in."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "[Service]\nProtectSystem=full"
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "ProtectSystem=full"
+      }
+    ],
+    "hints": [
+      [
+        "Set ProtectSystem to full and verify the effective property.",
+        "sudo cp …\nsudo systemctl …\nsudo mkdir …\nprintf …\nsudo systemctl …\nsystemctl …",
+        "sudo cp myapp.service /etc/systemd/system/myapp.service\nsudo systemctl daemon-reload\nsudo mkdir -p /etc/systemd/system/myapp.service.d\nprintf '%s\\n' '[Service]' 'ProtectSystem=full' | sudo tee /etc/systemd/system/myapp.service.d/override.conf\nsudo systemctl daemon-reload\nsystemctl show -p ProtectSystem myapp"
+      ]
+    ],
+    "expectedOutput": "Apply filesystem hardening through a drop-in.",
+    "verify": [],
+    "commonMistake": {
+      "command": "systemctl show -p ProtectSystem nginx",
+      "code": 0,
+      "message": "ProtectSystem=no",
+      "unmetGoals": [
+        "Apply filesystem hardening through a drop-in."
+      ]
+    },
+    "whyItWorks": "sudo systemctl edit NAME opens an administrator drop-in. A successful edit reloads unit definitions. Use systemctl cat NAME to show the main file and all loaded drop-in paths. ProtectSystem=full makes system directories read-only for the service. NoNewPrivileges=yes prevents privilege gains through exec. Check requirements before applying hardening and restart affected services at the appropriate time.",
+    "learnLink": "#/services/10",
+    "fixtures": {
+      "systemd": {
+        "targets": [
+          "multi-user.target",
+          "basic.target"
+        ]
+      },
+      "files": {
+        "/etc/systemd/system": [
+          null,
+          "root"
+        ],
+        "/home/alex/myapp.service": "[Unit]\nDescription=My App\nAfter=network.target\n\n[Service]\nExecStart=/usr/bin/python3 /opt/myapp/app.py\nRestart=on-failure\nUser=alex\n\n[Install]\nWantedBy=multi-user.target\n",
+        "/usr/bin/python3": [
+          "",
+          "root",
+          "rwxr-xr-x"
+        ],
+        "/opt/myapp/app.py": [
+          "print(\"My App started\")\n",
+          "root"
+        ]
+      }
+    },
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "systemctl"
+        ],
+        "contains": [
+          "ProtectSystem=full"
+        ]
+      }
+    ],
+    "solution": [
+      "sudo cp myapp.service /etc/systemd/system/myapp.service",
+      "sudo systemctl daemon-reload",
+      "sudo mkdir -p /etc/systemd/system/myapp.service.d",
+      "printf '%s\\n' '[Service]' 'ProtectSystem=full' | sudo tee /etc/systemd/system/myapp.service.d/override.conf",
+      "sudo systemctl daemon-reload",
+      "systemctl show -p ProtectSystem myapp"
+    ],
+    "source": "subtopic",
+    "learnTopic": "edit-unit"
+  },
+  {
+    "id": "topic-services-edit-unit-troubleshooting",
+    "section": "services",
+    "title": "Verify the exact drop-in path after writing the hardening change.",
+    "level": "Intermediate",
+    "kind": "troubleshooting",
+    "track": "troubleshooting",
+    "brief": "Troubleshooting · Verify the exact drop-in path after writing the hardening change.",
+    "scenario": "Verify the exact drop-in path after writing the hardening change.",
+    "goals": [
+      "Verify the exact drop-in path after writing the hardening change."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "[Service]\nNoNewPrivileges=yes"
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "# /etc/systemd/system/myapp.service\n[Unit]\nDescription=My App\nAfter=network.target\n\n[Service]\nExecStart=/usr/bin/python3 /opt/myapp/app.py\nRestart=on-failure\nUser=alex\n\n[Install]\nWantedBy=multi-user.target\n\n# /etc/systemd/system/myapp.service.d/override.conf\n[Service]\nNoNewPrivileges=yes"
+      }
+    ],
+    "hints": [
+      [
+        "Show the merged source listing and check its administrator path.",
+        "sudo cp …\nsudo systemctl …\nsudo mkdir …\nprintf …\nsudo systemctl …\nsystemctl …",
+        "sudo cp myapp.service /etc/systemd/system/myapp.service\nsudo systemctl daemon-reload\nsudo mkdir -p /etc/systemd/system/myapp.service.d\nprintf '%s\\n' '[Service]' 'NoNewPrivileges=yes' | sudo tee /etc/systemd/system/myapp.service.d/override.conf\nsudo systemctl daemon-reload\nsystemctl cat myapp"
+      ]
+    ],
+    "expectedOutput": "Verify the exact drop-in path after writing the hardening change.",
+    "verify": [],
+    "commonMistake": {
+      "command": "systemctl cat nginx",
+      "code": 0,
+      "message": "# /lib/systemd/system/nginx.service\n[Unit]\nDescription=A high performance web server\n\n[Service]\nExecStart=/usr/sbin/nginx\nExecReload=/usr/sbin/nginx -s reload\n\n[Install]\nWantedBy=multi-user.target",
+      "unmetGoals": [
+        "Verify the exact drop-in path after writing the hardening change."
+      ]
+    },
+    "whyItWorks": "sudo systemctl edit NAME opens an administrator drop-in. A successful edit reloads unit definitions. Use systemctl cat NAME to show the main file and all loaded drop-in paths. ProtectSystem=full makes system directories read-only for the service. NoNewPrivileges=yes prevents privilege gains through exec. Check requirements before applying hardening and restart affected services at the appropriate time.",
+    "learnLink": "#/services/10",
+    "fixtures": {
+      "systemd": {
+        "targets": [
+          "multi-user.target",
+          "basic.target"
+        ]
+      },
+      "files": {
+        "/etc/systemd/system": [
+          null,
+          "root"
+        ],
+        "/home/alex/myapp.service": "[Unit]\nDescription=My App\nAfter=network.target\n\n[Service]\nExecStart=/usr/bin/python3 /opt/myapp/app.py\nRestart=on-failure\nUser=alex\n\n[Install]\nWantedBy=multi-user.target\n",
+        "/usr/bin/python3": [
+          "",
+          "root",
+          "rwxr-xr-x"
+        ],
+        "/opt/myapp/app.py": [
+          "print(\"My App started\")\n",
+          "root"
+        ]
+      }
+    },
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "systemctl"
+        ],
+        "contains": [
+          "/etc/systemd/system/myapp.service.d/override.conf",
+          "NoNewPrivileges=yes"
+        ]
+      }
+    ],
+    "solution": [
+      "sudo cp myapp.service /etc/systemd/system/myapp.service",
+      "sudo systemctl daemon-reload",
+      "sudo mkdir -p /etc/systemd/system/myapp.service.d",
+      "printf '%s\\n' '[Service]' 'NoNewPrivileges=yes' | sudo tee /etc/systemd/system/myapp.service.d/override.conf",
+      "sudo systemctl daemon-reload",
+      "systemctl cat myapp"
+    ],
+    "source": "subtopic",
+    "learnTopic": "edit-unit"
   }
 ]

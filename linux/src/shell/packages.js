@@ -40,7 +40,16 @@ export function installPackageCommands({ S, fixtures, commands, node, path, seed
   const automatic = new Set(profile?.automatic ?? []);
   const history = [];
   const metadata = (name) => has(catalog, name) ? catalog[name] : {};
-  const candidate = (name) => fixtures.versions?.[name] ?? (profile && metadata(name).version) ?? defaultPackages[name] ?? '1.0-1';
+  const repoVersion = (name) => fixtures.versions?.[name] ?? (profile && metadata(name).version) ?? defaultPackages[name] ?? '1.0-1';
+  const candidate = (name) => {
+    const folder = node('/etc/apt/preferences.d');
+    const pinned = Object.values(folder?.children ?? {}).flatMap(entry => (entry.content ?? '').split(/\n\s*\n/))
+      .map(stanza => /^Package:\s*([\w.+-]+)\s*\nPin:\s*version\s+(\S+)\s*\nPin-Priority:\s*(\d+)\s*$/m.exec(stanza))
+      .filter(match => match?.[1] === name && Number(match[3]) > 500 &&
+        [repoVersion(name), S.packages[name]].includes(match[2]))
+      .sort((a, b) => Number(b[3]) - Number(a[3]));
+    return pinned[0]?.[2] ?? repoVersion(name);
+  };
   const needs = (name) => profile ? metadata(name).needs ?? [] : [];
   const arch = (name) => metadata(name).arch ?? (rpmHost ? 'x86_64' : 'amd64');
   const description = (name) => metadata(name).summary ?? name + ' package';
@@ -146,6 +155,15 @@ export function installPackageCommands({ S, fixtures, commands, node, path, seed
     for (const name of direct) automatic.delete(name);
     if (plan.some(([name]) => name === 'nginx')) registerNginx();
   }
+  function includeDependents(targets) {
+    const removal = new Set(targets);
+    for (const target of removal) {
+      for (const name of installedNames()) {
+        if (needs(name).includes(target)) removal.add(name);
+      }
+    }
+    return [...removal];
+  }
   const aptSummary = (updated, added, removed, held = 0) =>
     `${updated} upgraded, ${added} newly installed, ${removed} to remove and ${held} not upgraded.`;
 
@@ -203,6 +221,10 @@ export function installPackageCommands({ S, fixtures, commands, node, path, seed
     if (!isAptRead(operation) && !args.includes('-s') && !args.includes('--simulate') && S.user !== 'root') {
       return lock(operation === 'update' ? '/var/lib/apt/lists/lock' : '/var/lib/dpkg/lock-frontend');
     }
+    if (!isAptRead(operation) && !args.includes('-s') && !args.includes('--simulate') && profile?.lockPid) {
+      const target = operation === 'update' ? '/var/lib/apt/lists/lock' : '/var/lib/dpkg/lock-frontend';
+      return fail(`E: Could not get lock ${target}. It is held by process ${profile.lockPid} (apt)`, 100);
+    }
     if ((args.includes('-s') || args.includes('--simulate')) && operation !== 'install') return fail('E: Only install simulation is supported in this lab', 100);
     const [name] = names;
     switch (operation) {
@@ -212,6 +234,7 @@ export function installPackageCommands({ S, fixtures, commands, node, path, seed
         return ok([
           'Hit:1 http://archive.ubuntu.com/ubuntu noble InRelease',
           'Get:2 http://archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]',
+          'Ign:3 http://archive.ubuntu.com/ubuntu noble-updates/main Translation-en',
           'Reading package lists... Done',
           count ? `${count} package${count === 1 ? ' can' : 's can'} be upgraded. Run 'apt list --upgradable' to see ${count === 1 ? 'it' : 'them'}.` : 'All packages are up to date.',
         ].join('\n'));
@@ -249,9 +272,17 @@ export function installPackageCommands({ S, fixtures, commands, node, path, seed
         const targets = operation === 'autoremove' ? orphaned() : names;
         const invalid = targets.find((entry) => !repo.has(entry) && !S.packages[entry] && !S.packageStatus[entry]);
         if (invalid) return unknown(invalid);
-        const present = targets.filter((entry) => S.packages[entry] || S.packageStatus[entry]);
-        const removed = present.map((entry) => `Removing ${entry} (${S.packages[entry] ?? S.packageStatus[entry].version}) ...`);
-        present.forEach((entry) => uninstall(entry, operation === 'purge' || args.includes('--purge')));
+        const purge = operation === 'purge' || args.includes('--purge');
+        const present = includeDependents(targets).reverse().filter((entry) => S.packages[entry] || S.packageStatus[entry]);
+        const removed = present.flatMap((entry) => {
+          const version = S.packages[entry] ?? S.packageStatus[entry].version;
+          return [
+            ...(S.packages[entry] ? [`Removing ${entry} (${version}) ...`] : []),
+            ...(purge && files(entry).some(([, , kind]) => kind === 'config') ?
+              [`Purging configuration files for ${entry} (${version}) ...`] : []),
+          ];
+        });
+        present.forEach((entry) => uninstall(entry, purge));
         return ok([...removed, aptSummary(0, 0, present.length)].join('\n'));
       }
       case 'clean': case 'autoclean': {
@@ -268,7 +299,7 @@ export function installPackageCommands({ S, fixtures, commands, node, path, seed
 
   const localArchive = (name, suffix) => name?.endsWith(suffix) && node(name)?.type === 'file' &&
     has(profile?.archives ?? {}, path(name)) ? profile.archives[path(name)] : null;
-  function dpkg([flag, value]) {
+  function dpkg([flag, value, ...other]) {
     if (rpmHost) return fail('dpkg: command not found', 127);
     if (flag === '--version') return ok('Debian dpkg package management program version 1.22.6 (amd64).');
     if (flag === '-S') {
@@ -281,7 +312,9 @@ export function installPackageCommands({ S, fixtures, commands, node, path, seed
     }
     if (flag === '-l') {
       const entries = [...new Set([...Object.keys(S.packages), ...Object.keys(S.packageStatus)])].sort();
-      const rows = entries.filter((name) => !value || (value.includes('*') ? name.includes(value.replaceAll('*', '')) : name === value)).map((name) =>
+      const patterns = [value, ...other].filter(Boolean).map((pattern) => new RegExp('^' + pattern.split('*')
+        .map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('.*') + '$'));
+      const rows = entries.filter((name) => !patterns.length || patterns.some((pattern) => pattern.test(name))).map((name) =>
         `${statusOf(name)}  ${name.padEnd(16)} ${(S.packages[name] ?? S.packageStatus[name].version).padEnd(20)} ${arch(name)}`);
       return rows.length ? ok(['Desired=Unknown/Install/Remove/Purge/Hold', '||/ Name             Version              Architecture', ...rows].join('\n')) :
         fail(`dpkg-query: no packages found matching ${value ?? '*'}`);
@@ -326,7 +359,7 @@ export function installPackageCommands({ S, fixtures, commands, node, path, seed
         if (S.user !== 'root') return fail('Error: This command has to be run with superuser privileges.');
         if (action === 'install' && !repo.has(name) || action === 'remove' && !S.packages[name]) return noMatch();
         if (action === 'remove') {
-          uninstall(name);
+          includeDependents([name]).reverse().forEach((entry) => uninstall(entry));
           orphaned().forEach((entry) => uninstall(entry));
           history.push(args.join(' '));
           return ok('Removed:\n  ' + name + '\nComplete!');
@@ -372,6 +405,12 @@ export function installPackageCommands({ S, fixtures, commands, node, path, seed
   const priorWhich = commands.which;
   const nginx = commands.nginx, htop = commands.htop;
   Object.assign(commands, {
+    'unattended-upgrade': (args) => {
+      if (rpmHost || !profile?.securityPackages) return fail('unattended-upgrade: command not found', 127);
+      if (!args.includes('--dry-run') || args.some(arg => !['--dry-run', '--debug'].includes(arg))) return fail('Use --dry-run to preview the security patch window', 2);
+      const selected = updates().filter(name => profile.securityPackages.includes(name) && !S.packageHolds[name]);
+      return ok(selected.length ? 'Packages that will be upgraded: ' + selected.join(' ') : 'No packages found that can be upgraded unattended.');
+    },
     apt, 'apt-get': apt, dpkg, dnf, rpm,
     'apt-cache': ([action, name]) => {
       if (rpmHost) return fail('apt-cache: command not found', 127);
@@ -392,6 +431,7 @@ export function installPackageCommands({ S, fixtures, commands, node, path, seed
       const absolute = S.env.PATH.split(':').map((directory) => directory + '/' + name)
         .find((entry) => node(entry)?.type === 'file' && /[xs]/.test(node(entry).mode));
       if (absolute) return ok(absolute);
+      if (['dnf', 'rpm'].includes(name) && !rpmHost || rpmHost && ['apt', 'apt-get', 'apt-cache', 'apt-mark', 'dpkg'].includes(name)) return fail('');
       if (profile && repo.has(name)) return fail('');
       return priorWhich([name]);
     },

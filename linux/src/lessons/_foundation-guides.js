@@ -1,3 +1,5 @@
+import { DISK_GUIDES } from './_disk-guides.js';
+import { PACKAGE_GUIDES } from './_package-guides.js';
 import { SERVICE_GUIDES } from './_service-guides.js';
 import { PROCESS_GUIDES } from './_process-guides.js';
 
@@ -168,6 +170,8 @@ const CAROL_WRITE = "sudo -u carol bash -c 'echo note >> /srv/project/report.txt
 export const FOUNDATION_GUIDES = {
   processes: PROCESS_GUIDES,
   services: SERVICE_GUIDES,
+  packages: PACKAGE_GUIDES,
+  disks: DISK_GUIDES,
   basics: {
     Overview: {
       commandGuide: {

@@ -573,7 +573,7 @@
       "ls"
     ],
     "commonMistake": null,
-    "learnLink": "#/commands/6",
+    "learnLink": "#/commands/9",
     "fixtures": {},
     "checks": [
       {
@@ -625,7 +625,8 @@
       "history 3"
     ],
     "source": "learn",
-    "manual": []
+    "manual": [],
+    "learnLinkBeforeTopics": "#/commands/6"
   },
   {
     "id": "learn-commands-7",
@@ -690,7 +691,7 @@
       "cat notes.txt"
     ],
     "commonMistake": null,
-    "learnLink": "#/commands/7",
+    "learnLink": "#/commands/11",
     "fixtures": {},
     "checks": [
       {
@@ -757,6 +758,2461 @@
       "cat notes.txt"
     ],
     "source": "learn",
+    "manual": [],
+    "learnLinkBeforeTopics": "#/commands/7"
+  },
+  {
+    "id": "audit-commands-wildcards",
+    "section": "commands",
+    "title": "Preview a recursive tree and wildcard matches",
+    "level": "Beginner",
+    "scenario": "A deployment directory contains both ordinary and hidden files. Preview names before using them as command operands.",
+    "goals": [
+      "List the contents recursively.",
+      "Match one-character filenames and a character class.",
+      "Show how a quoted pattern differs."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "projects:\na.log  app.py  b.log  config\n\nprojects/config:\nsettings"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "projects/a.log\nprojects/b.log"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "projects/a.log\nprojects/b.log"
+      },
+      {
+        "goal": 2,
+        "exitCode": 2,
+        "output": "ls: cannot access 'projects/?.log': No such file or directory"
+      }
+    ],
+    "hints": [
+      [
+        "Choose the directory or file to inspect. Options control which details are shown.",
+        "ls -R …",
+        "ls -R projects"
+      ],
+      [
+        "Choose the directory or file to inspect. Options control which details are shown.",
+        "ls …\nls …",
+        "ls projects/?.log\nls projects/[ab].log"
+      ],
+      [
+        "Choose the directory or file to inspect. Options control which details are shown.",
+        "ls …",
+        "ls 'projects/?.log' 2>&1"
+      ]
+    ],
+    "expectedOutput": "ls: cannot access 'projects/?.log': No such file or directory",
+    "verify": [
+      "ls projects/?.log",
+      "ls projects/[ab].log",
+      "ls 'projects/?.log' 2>&1"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/commands/6",
+    "fixtures": {
+      "files": {
+        "/home/alex/projects/config/settings": "PORT=8080\n",
+        "/home/alex/projects/a.log": "",
+        "/home/alex/projects/b.log": "",
+        "/home/alex/projects/.private.log": ""
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "ls -R projects",
+                "code": 0,
+                "contains": "projects/config:"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "ls projects/?.log",
+                "code": 0,
+                "contains": "projects/a.log"
+              },
+              {
+                "command": "ls projects/[ab].log",
+                "code": 0,
+                "contains": "projects/b.log"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "ls 'projects/?.log' 2>&1",
+                "code": 2,
+                "contains": "No such file"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "ls -R projects",
+      "ls projects/?.log",
+      "ls projects/[ab].log",
+      "ls 'projects/?.log' 2>&1"
+    ],
+    "source": "learn",
+    "manual": [],
+    "learnLinkBeforeTopics": "#/commands/2"
+  },
+  {
+    "id": "audit-commands-paths",
+    "section": "commands",
+    "title": "Read the current directory and environment",
+    "level": "Beginner",
+    "scenario": "Confirm which path Bash uses before launching a command.",
+    "goals": [
+      "Check the current directory and change to the current directory explicitly.",
+      "Read HOME and the command search path."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "/home/alex"
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "/home/alex"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "/home/alex"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "/usr/local/bin:/usr/bin:/bin"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the pwd operation and inspect its exit status.",
+        "pwd\ncd …\npwd",
+        "pwd\ncd .\npwd"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the echo operation and inspect its exit status.",
+        "echo …\necho …",
+        "echo \"$HOME\"\necho \"$PATH\""
+      ]
+    ],
+    "expectedOutput": "/usr/local/bin:/usr/bin:/bin",
+    "verify": [
+      "pwd",
+      "pwd"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/commands/3",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "pwd",
+                "code": 0,
+                "contains": "/home/alex"
+              },
+              {
+                "command": "cd .",
+                "code": 0
+              },
+              {
+                "command": "pwd",
+                "code": 0,
+                "contains": "/home/alex"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "echo \"$HOME\"",
+                "code": 0,
+                "contains": "/home/alex"
+              },
+              {
+                "command": "echo \"$PATH\"",
+                "code": 0,
+                "contains": "/usr/bin"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "pwd",
+      "cd .",
+      "pwd",
+      "echo \"$HOME\"",
+      "echo \"$PATH\""
+    ],
+    "source": "learn",
     "manual": []
+  },
+  {
+    "id": "audit-commands-streams",
+    "section": "commands",
+    "title": "Separate stdout, stderr and stdin",
+    "level": "Beginner",
+    "scenario": "You need a clean output file and a separate error report during an inventory.",
+    "goals": [
+      "Read a pager excerpt and select the first and last lines.",
+      "Read a file on stdin and keep a separate error log.",
+      "Combine stdout and stderr in one report."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "buy milk\ndeploy at 5pm\ncall the bank"
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "buy milk"
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "call the bank"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "buy milk"
+      },
+      {
+        "goal": 1,
+        "exitCode": 2,
+        "output": ""
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "ls: cannot access 'absent': No such file or directory"
+      },
+      {
+        "goal": 2,
+        "exitCode": 2,
+        "output": ""
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": "ls: cannot access 'absent': No such file or directory"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the less operation and inspect its exit status.",
+        "less …\nhead -n …\ntail -n …",
+        "less notes.txt\nhead -n 1 notes.txt\ntail -n 1 notes.txt"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the cat operation and inspect its exit status.",
+        "cat -1 …\nls …\ncat …",
+        "cat < notes.txt | head -1\nls absent 2> errors.txt\ncat errors.txt"
+      ],
+      [
+        "Choose the directory or file to inspect. Options control which details are shown.",
+        "ls …\ncat …",
+        "ls absent > report.txt 2>&1\ncat report.txt"
+      ]
+    ],
+    "expectedOutput": "ls: cannot access 'absent': No such file or directory",
+    "verify": [
+      "cat errors.txt",
+      "ls absent > report.txt 2>&1",
+      "cat report.txt"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/commands/4",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "less notes.txt",
+                "code": 0,
+                "contains": "buy milk"
+              },
+              {
+                "command": "head -n 1 notes.txt",
+                "code": 0,
+                "contains": "buy milk"
+              },
+              {
+                "command": "tail -n 1 notes.txt",
+                "code": 0,
+                "contains": "call the bank"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "cat < notes.txt | head -1",
+                "code": 0,
+                "contains": "buy milk"
+              },
+              {
+                "command": "ls absent 2> errors.txt",
+                "code": 2
+              },
+              {
+                "command": "cat errors.txt",
+                "code": 0,
+                "contains": "cannot access"
+              }
+            ]
+          },
+          {
+            "kind": "file",
+            "path": "/home/alex/errors.txt",
+            "fields": {
+              "type": "file",
+              "content": "ls: cannot access 'absent': No such file or directory\n",
+              "mode": "rw-r--r--",
+              "owner": "alex",
+              "group": "alex"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "ls absent > report.txt 2>&1",
+                "code": 2
+              },
+              {
+                "command": "cat report.txt",
+                "code": 0,
+                "contains": "cannot access"
+              }
+            ]
+          },
+          {
+            "kind": "file",
+            "path": "/home/alex/report.txt",
+            "fields": {
+              "type": "file",
+              "content": "ls: cannot access 'absent': No such file or directory\n",
+              "mode": "rw-r--r--",
+              "owner": "alex",
+              "group": "alex"
+            }
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "less notes.txt",
+      "head -n 1 notes.txt",
+      "tail -n 1 notes.txt",
+      "cat < notes.txt | head -1",
+      "ls absent 2> errors.txt",
+      "cat errors.txt",
+      "ls absent > report.txt 2>&1",
+      "cat report.txt"
+    ],
+    "source": "learn",
+    "manual": []
+  },
+  {
+    "id": "audit-commands-help",
+    "section": "commands",
+    "title": "Look up a command and resolve an alias",
+    "level": "Beginner",
+    "scenario": "Choose a help source before using a new flag in a directory inventory.",
+    "goals": [
+      "Read the synopsis and quick flag summary.",
+      "Find a command by name and description.",
+      "Compare an external command with a shell alias."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "LS(1)\nNAME\n    ls - list directory contents\nSYNOPSIS\n    ls [OPTION]... [FILE]...\nOPTIONS\n  -a, --all                  do not ignore entries starting with .\n  -h, --human-readable       with -l, print sizes in powers of 1024"
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Usage: ls [OPTION]... [FILE]...\nList information about the FILEs.\n  -a, --all                  do not ignore entries starting with .\n  -h, --human-readable       with -l, print sizes in powers of 1024\n  -l                         use a long listing format\n  -R, --recursive            list subdirectories recursively"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "ls (1) - list directory contents"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "ls (1) - list directory contents\npwd (1) - print the name of the current working directory"
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": "/usr/bin/ls"
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": "ll is aliased to 'ls -l'"
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": "-rw-r--r-- 1 alex  alex     37 Nov 25 09:00 notes.txt"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the man operation and inspect its exit status.",
+        "man …\nls --help …",
+        "man ls\nls --help"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the whatis operation and inspect its exit status.",
+        "whatis …\napropos …",
+        "whatis ls\napropos directory"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the which operation and inspect its exit status.",
+        "which …\nalias …\ntype …\nll …",
+        "which ls\nalias ll='ls -l'\ntype ll\nll notes.txt"
+      ]
+    ],
+    "expectedOutput": "-rw-r--r-- 1 alex  alex     37 Nov 25 09:00 notes.txt",
+    "verify": [
+      "ls --help"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/commands/8",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "man ls",
+                "code": 0,
+                "contains": "SYNOPSIS"
+              },
+              {
+                "command": "ls --help",
+                "code": 0,
+                "contains": "--recursive"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "whatis ls",
+                "code": 0,
+                "contains": "list directory contents"
+              },
+              {
+                "command": "apropos directory",
+                "code": 0,
+                "contains": "ls (1)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "which ls",
+                "code": 0,
+                "contains": "/usr/bin/ls"
+              },
+              {
+                "command": "alias ll='ls -l'",
+                "code": 0
+              },
+              {
+                "command": "type ll",
+                "code": 0,
+                "contains": "aliased to"
+              },
+              {
+                "command": "ll notes.txt",
+                "code": 0,
+                "contains": "notes.txt"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "man ls",
+      "ls --help",
+      "whatis ls",
+      "apropos directory",
+      "which ls",
+      "alias ll='ls -l'",
+      "type ll",
+      "ll notes.txt"
+    ],
+    "source": "learn",
+    "manual": [],
+    "learnLinkBeforeTopics": "#/commands/5"
+  },
+  {
+    "id": "audit-commands-status",
+    "section": "commands",
+    "title": "Use exit status, history and command substitution",
+    "level": "Beginner",
+    "scenario": "Build a small diagnostic command sequence and recover cleanly from an expected nonzero exit.",
+    "goals": [
+      "Check success and failure gating.",
+      "Quote a host message with command substitution.",
+      "Recall the last command, then inspect history."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "recovered"
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "ready"
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "1"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "connected as alex on web01"
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": "/home/alex"
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": "/home/alex"
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": "    1  false || echo recovered\n    2  true && echo ready\n    3  false; echo $?\n    4  echo \"connected as $(whoami) on $(hostname)\"\n    5  pwd\n    6  pwd\n    7  history"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the false operation and inspect its exit status.",
+        "false …\ntrue …\nfalse; …",
+        "false || echo recovered\ntrue && echo ready\nfalse; echo $?"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the echo operation and inspect its exit status.",
+        "echo …",
+        "echo \"connected as $(whoami) on $(hostname)\""
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the pwd operation and inspect its exit status.",
+        "pwd\n!!\nhistory",
+        "pwd\n!!\nhistory"
+      ]
+    ],
+    "expectedOutput": "    1  false || echo recovered\n    2  true && echo ready\n    3  false; echo $?\n    4  echo \"connected as $(whoami) on $(hostname)\"\n    5  pwd\n    6  pwd\n    7  history",
+    "verify": [
+      "pwd"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/commands/9",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "false || echo recovered",
+                "code": 0,
+                "contains": "recovered"
+              },
+              {
+                "command": "true && echo ready",
+                "code": 0,
+                "contains": "ready"
+              },
+              {
+                "command": "false; echo $?",
+                "code": 0,
+                "contains": "1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "echo \"connected as $(whoami) on $(hostname)\"",
+                "code": 0,
+                "contains": "connected as alex on web01"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "pwd",
+                "code": 0,
+                "contains": "/home/alex"
+              },
+              {
+                "command": "!!",
+                "code": 0,
+                "contains": "/home/alex"
+              },
+              {
+                "command": "history",
+                "code": 0,
+                "contains": "pwd"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "false || echo recovered",
+      "true && echo ready",
+      "false; echo $?",
+      "echo \"connected as $(whoami) on $(hostname)\"",
+      "pwd",
+      "!!",
+      "history"
+    ],
+    "source": "learn",
+    "manual": [],
+    "learnLinkBeforeTopics": "#/commands/6"
+  },
+  {
+    "id": "audit-commands-host-status",
+    "section": "commands",
+    "title": "Collect a short host status report",
+    "level": "Beginner",
+    "scenario": "Read the virtual clock, uptime, kernel and account before investigating a ticket.",
+    "goals": [
+      "Identify the host, login and running kernel.",
+      "Check the date and the load averages."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "web01"
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "alex"
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "6.8.0-45-generic"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "2026-11-25"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": " 09:41:02 up 12 days,  3:07,  1 user,  load average: 0.21, 0.34, 0.30"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the hostname operation and inspect its exit status.",
+        "hostname\nwhoami\nuname -r …",
+        "hostname\nwhoami\nuname -r"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the date operation and inspect its exit status.",
+        "date …\nuptime",
+        "date +%F\nuptime"
+      ]
+    ],
+    "expectedOutput": " 09:41:02 up 12 days,  3:07,  1 user,  load average: 0.21, 0.34, 0.30",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/commands/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "hostname",
+                "code": 0,
+                "contains": "web01"
+              },
+              {
+                "command": "whoami",
+                "code": 0,
+                "contains": "alex"
+              },
+              {
+                "command": "uname -r",
+                "code": 0,
+                "contains": "generic"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "date +%F",
+                "code": 0,
+                "contains": "2026-11-25"
+              },
+              {
+                "command": "uptime",
+                "code": 0,
+                "contains": "load average"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "hostname",
+      "whoami",
+      "uname -r",
+      "date +%F",
+      "uptime"
+    ],
+    "source": "learn",
+    "manual": []
+  },
+  {
+    "id": "guided-commands-hidden-files",
+    "section": "commands",
+    "title": "Include hidden entries",
+    "level": "Beginner",
+    "kind": "guided",
+    "track": "guided",
+    "brief": "Guided · Read the files a plain directory listing omits.",
+    "scenario": "Read the files a plain directory listing omits.",
+    "goals": [
+      "List the home folder including .bashrc."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ".  ..  .bashrc  notes.txt  projects"
+      }
+    ],
+    "hints": [
+      [
+        "Choose the listing flag which includes dotfiles.",
+        "ls …",
+        "ls -a"
+      ]
+    ],
+    "expectedOutput": "List the home folder including .bashrc.",
+    "verify": [],
+    "commonMistake": {
+      "command": "cd /no-such-directory",
+      "code": 1,
+      "message": "cd: /no-such-directory: No such file or directory",
+      "unmetGoals": [
+        "List the home folder including .bashrc."
+      ]
+    },
+    "whyItWorks": "Names starting with a dot are hidden by convention.",
+    "learnLink": "#/commands/2",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "ls"
+        ],
+        "contains": [
+          ".bashrc"
+        ]
+      }
+    ],
+    "solution": [
+      "ls -a"
+    ],
+    "source": "workplace"
+  },
+  {
+    "id": "guided-commands-manual-search",
+    "section": "commands",
+    "title": "Find a manual by description",
+    "level": "Beginner",
+    "kind": "guided",
+    "track": "guided",
+    "brief": "Guided · Look up the shipping directory-listing tool by its purpose.",
+    "scenario": "Look up the shipping directory-listing tool by its purpose.",
+    "goals": [
+      "Find ls using a search for directory."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "ls (1) - list directory contents\npwd (1) - print the name of the current working directory"
+      }
+    ],
+    "hints": [
+      [
+        "Search manual descriptions using a keyword.",
+        "apropos …",
+        "apropos directory"
+      ]
+    ],
+    "expectedOutput": "Find ls using a search for directory.",
+    "verify": [],
+    "commonMistake": {
+      "command": "cd /no-such-directory",
+      "code": 1,
+      "message": "cd: /no-such-directory: No such file or directory",
+      "unmetGoals": [
+        "Find ls using a search for directory."
+      ]
+    },
+    "whyItWorks": "The manual index supports a keyword search separately from exact command lookup.",
+    "learnLink": "#/commands/8",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "apropos"
+        ],
+        "contains": [
+          "ls (1)"
+        ]
+      }
+    ],
+    "solution": [
+      "apropos directory"
+    ],
+    "source": "workplace",
+    "learnLinkBeforeTopics": "#/commands/5"
+  },
+  {
+    "id": "guided-commands-last-status",
+    "section": "commands",
+    "title": "Read the status of a failed command",
+    "level": "Beginner",
+    "kind": "guided",
+    "track": "guided",
+    "brief": "Guided · Produce and inspect a normal nonzero shell status.",
+    "scenario": "Produce and inspect a normal nonzero shell status.",
+    "goals": [
+      "Show status 1 after a controlled failure."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "1"
+      }
+    ],
+    "hints": [
+      [
+        "Print the special status variable immediately after failure.",
+        "false; …",
+        "false; echo $?"
+      ]
+    ],
+    "expectedOutput": "Show status 1 after a controlled failure.",
+    "verify": [],
+    "commonMistake": {
+      "command": "cd /no-such-directory",
+      "code": 1,
+      "message": "cd: /no-such-directory: No such file or directory",
+      "unmetGoals": [
+        "Show status 1 after a controlled failure."
+      ]
+    },
+    "whyItWorks": "Status expansion reports the immediately preceding result.",
+    "learnLink": "#/commands/9",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "echo"
+        ],
+        "contains": [
+          "1"
+        ]
+      }
+    ],
+    "solution": [
+      "false; echo $?"
+    ],
+    "source": "workplace",
+    "learnLinkBeforeTopics": "#/commands/6"
+  },
+  {
+    "id": "independent-commands-two-log-names",
+    "section": "commands",
+    "title": "Extract just the single-letter log names",
+    "level": "Intermediate",
+    "kind": "independent",
+    "track": "independent",
+    "brief": "Independent · Retain a list of the two indexed logs. Leave the long and hidden names out.",
+    "scenario": "Retain a list of the two indexed logs. Leave the long and hidden names out.",
+    "goals": [
+      "Write only the short log paths to selected.txt."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Use a filename pattern for exactly one character before the suffix.",
+        "ls …",
+        "ls ?.log > selected.txt"
+      ]
+    ],
+    "expectedOutput": "Write only the short log paths to selected.txt.",
+    "verify": [],
+    "commonMistake": {
+      "command": "cd /no-such-directory",
+      "code": 1,
+      "message": "cd: /no-such-directory: No such file or directory",
+      "unmetGoals": [
+        "Write only the short log paths to selected.txt."
+      ]
+    },
+    "whyItWorks": "A one-character glob limits matches without whitelisting exact filenames.",
+    "learnLink": "#/commands/2",
+    "fixtures": {
+      "files": {
+        "/home/alex/a.log": "",
+        "/home/alex/b.log": "",
+        "/home/alex/long.log": "",
+        "/home/alex/.old.log": ""
+      }
+    },
+    "checks": [
+      {
+        "kind": "file",
+        "path": "/home/alex/selected.txt",
+        "fields": {
+          "content": "a.log\nb.log\n"
+        },
+        "contains": []
+      }
+    ],
+    "solution": [
+      "ls ?.log > selected.txt"
+    ],
+    "source": "workplace"
+  },
+  {
+    "id": "independent-commands-conditional-report",
+    "section": "commands",
+    "title": "Record a release fallback",
+    "level": "Intermediate",
+    "kind": "independent",
+    "track": "independent",
+    "brief": "Independent · A readiness probe should write the fallback report only when the approval file is missing.",
+    "scenario": "A readiness probe should write the fallback report only when the approval file is missing.",
+    "goals": [
+      "Write NOT READY to readiness.txt."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "ls: cannot access 'approved': No such file or directory"
+      }
+    ],
+    "hints": [
+      [
+        "On failure, run a reporting fallback.",
+        "ls …",
+        "ls approved || echo NOT READY > readiness.txt"
+      ]
+    ],
+    "expectedOutput": "Write NOT READY to readiness.txt.",
+    "verify": [],
+    "commonMistake": {
+      "command": "ls approved",
+      "code": 2,
+      "message": "ls: cannot access 'approved': No such file or directory",
+      "unmetGoals": [
+        "Write NOT READY to readiness.txt."
+      ]
+    },
+    "whyItWorks": "Conditional lists let a shell react to an unsuccessful exit.",
+    "learnLink": "#/commands/9",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "file",
+        "path": "/home/alex/readiness.txt",
+        "fields": {
+          "content": "NOT READY\n"
+        },
+        "contains": []
+      }
+    ],
+    "solution": [
+      "ls approved || echo NOT READY > readiness.txt"
+    ],
+    "source": "workplace",
+    "learnLinkBeforeTopics": "#/commands/6"
+  },
+  {
+    "id": "work-commands-release-worktree",
+    "section": "commands",
+    "title": "Select the right release directory",
+    "level": "Beginner",
+    "kind": "task",
+    "track": "independent",
+    "brief": "Release · Move to the latest release and leave the session there.",
+    "scenario": "Move to the latest release and leave the session there.",
+    "goals": [
+      "Finish in /srv/releases/current."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "/srv/releases/current"
+      }
+    ],
+    "hints": [
+      [
+        "Choose a destination and confirm your location.",
+        "cd …\npwd",
+        "cd /srv/releases/current\npwd"
+      ]
+    ],
+    "expectedOutput": "Finish in /srv/releases/current.",
+    "verify": [],
+    "commonMistake": {
+      "command": "cd /srv/releases/previous",
+      "code": 0,
+      "message": "",
+      "unmetGoals": [
+        "Finish in /srv/releases/current."
+      ]
+    },
+    "whyItWorks": "Checking the absolute working directory prevents writing to the previous release.",
+    "learnLink": "#/commands/3",
+    "fixtures": {
+      "files": {
+        "/srv/releases/current": [
+          null,
+          "root",
+          "rwxr-xr-x"
+        ],
+        "/srv/releases/previous": [
+          null,
+          "root",
+          "rwxr-xr-x"
+        ]
+      }
+    },
+    "checks": [
+      {
+        "kind": "state",
+        "path": [
+          "cwd"
+        ],
+        "value": "/srv/releases/current"
+      }
+    ],
+    "solution": [
+      "cd /srv/releases/current",
+      "pwd"
+    ],
+    "source": "workplace"
+  },
+  {
+    "id": "work-commands-retain-summary",
+    "section": "commands",
+    "title": "Extract a clean deployment summary",
+    "level": "Beginner",
+    "kind": "task",
+    "track": "independent",
+    "brief": "Reporting · Save the last log line in a handoff file.",
+    "scenario": "Save the last log line in a handoff file.",
+    "goals": [
+      "Save the final release status in handoff.txt."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Read only the last line, then redirect its output.",
+        "tail …",
+        "tail -n 1 deploy.log > handoff.txt"
+      ]
+    ],
+    "expectedOutput": "Save the final release status in handoff.txt.",
+    "verify": [],
+    "commonMistake": {
+      "command": "cat deploy.log > handoff.txt",
+      "code": 0,
+      "message": "",
+      "unmetGoals": [
+        "Save the final release status in handoff.txt."
+      ]
+    },
+    "whyItWorks": "A stream redirected to a file can be read by the next operator.",
+    "learnLink": "#/commands/4",
+    "fixtures": {
+      "files": {
+        "/home/alex/deploy.log": "Starting\nREADY release-12\n"
+      }
+    },
+    "checks": [
+      {
+        "kind": "file",
+        "path": "/home/alex/handoff.txt",
+        "fields": {
+          "content": "READY release-12\n"
+        },
+        "contains": []
+      }
+    ],
+    "solution": [
+      "tail -n 1 deploy.log > handoff.txt"
+    ],
+    "source": "workplace"
+  },
+  {
+    "id": "work-commands-missing-stderr",
+    "section": "commands",
+    "title": "Capture the reason for a missing file",
+    "level": "Intermediate",
+    "kind": "task",
+    "track": "troubleshooting",
+    "brief": "Triage · A deployment check fails, but its standard output log is empty.",
+    "scenario": "A deployment check fails, but its standard output log is empty.",
+    "goals": [
+      "Write the missing-path diagnostic to deploy.err."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 2,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Redirect the error stream rather than the normal output stream.",
+        "ls …",
+        "ls missing.release 2> deploy.err"
+      ]
+    ],
+    "expectedOutput": "Write the missing-path diagnostic to deploy.err.",
+    "verify": [],
+    "commonMistake": {
+      "command": "ls missing.release",
+      "code": 2,
+      "message": "ls: cannot access 'missing.release': No such file or directory",
+      "unmetGoals": [
+        "Write the missing-path diagnostic to deploy.err."
+      ]
+    },
+    "whyItWorks": "The error originates on stderr. Keeping it makes the failure diagnosable.",
+    "learnLink": "#/commands/5",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "file",
+        "path": "/home/alex/deploy.err",
+        "fields": {},
+        "contains": [
+          "missing.release",
+          "No such file"
+        ]
+      }
+    ],
+    "solution": [
+      "ls missing.release 2> deploy.err"
+    ],
+    "source": "workplace",
+    "learnLinkBeforeTopics": "#/commands/4"
+  },
+  {
+    "id": "work-commands-quote-spaces",
+    "section": "commands",
+    "title": "Read a report whose name contains spaces",
+    "level": "Intermediate",
+    "kind": "task",
+    "track": "troubleshooting",
+    "brief": "Triage · The reporter sees two missing files instead of one report.",
+    "scenario": "The reporter sees two missing files instead of one report.",
+    "goals": [
+      "Extract the approved release line into approved.txt."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Keep the original filename together as one operand.",
+        "grep …",
+        "grep APPROVED \"release notes.txt\" > approved.txt"
+      ]
+    ],
+    "expectedOutput": "Extract the approved release line into approved.txt.",
+    "verify": [],
+    "commonMistake": {
+      "command": "cat release notes.txt",
+      "code": 1,
+      "message": "cat: release: No such file or directory",
+      "unmetGoals": [
+        "Extract the approved release line into approved.txt."
+      ]
+    },
+    "whyItWorks": "Quoting preserves the pathname as a single argument.",
+    "learnLink": "#/commands/6",
+    "fixtures": {
+      "files": {
+        "/home/alex/release notes.txt": "PENDING build-40\nAPPROVED build-42\n"
+      }
+    },
+    "checks": [
+      {
+        "kind": "file",
+        "path": "/home/alex/approved.txt",
+        "fields": {
+          "content": "APPROVED build-42\n"
+        },
+        "contains": []
+      }
+    ],
+    "solution": [
+      "grep APPROVED \"release notes.txt\" > approved.txt"
+    ],
+    "source": "workplace",
+    "learnLinkBeforeTopics": "#/commands/2"
+  },
+  {
+    "id": "checkpoint-commands",
+    "section": "commands",
+    "title": "Checkpoint · Prepare a release handoff",
+    "level": "Intermediate",
+    "kind": "checkpoint",
+    "track": "checkpoint",
+    "brief": "Checkpoint · Find a release, extract the approved line and separate errors from results.",
+    "scenario": "Find a release, extract the approved line and separate errors from results.",
+    "goals": [
+      "Enter the current release worktree.",
+      "Save only the approved line.",
+      "Save the missing-path error to a separate file.",
+      "Read the recursive option before using it.",
+      "Capture a command status after a known failure."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 2,
+        "exitCode": 2,
+        "output": ""
+      },
+      {
+        "goal": 3,
+        "exitCode": 0,
+        "output": "Usage: ls [OPTION]... [FILE]...\nList information about the FILEs.\n  -a, --all                  do not ignore entries starting with .\n  -h, --human-readable       with -l, print sizes in powers of 1024\n  -l                         use a long listing format\n  -R, --recursive            list subdirectories recursively"
+      },
+      {
+        "goal": 4,
+        "exitCode": 0,
+        "output": "1"
+      }
+    ],
+    "hints": [
+      [
+        "Use the full worktree path.",
+        "cd …",
+        "cd /srv/releases/current"
+      ],
+      [
+        "Quote the input filename as one operand.",
+        "grep …",
+        "grep APPROVED \"release notes.txt\" > /home/alex/approved.txt"
+      ],
+      [
+        "Redirect the diagnostic stream.",
+        "ls …",
+        "ls missing.release 2> /home/alex/deploy.err"
+      ],
+      [
+        "Find the flag in quick help or the manual.",
+        "ls …",
+        "ls --help"
+      ],
+      [
+        "Use the status variable before running anything else.",
+        "false; …",
+        "false; echo $?"
+      ]
+    ],
+    "expectedOutput": "Capture a command status after a known failure.",
+    "verify": [],
+    "commonMistake": {
+      "command": "cat release notes.txt",
+      "code": 1,
+      "message": "cat: release: No such file or directory",
+      "unmetGoals": [
+        "Enter the current release worktree.",
+        "Save only the approved line.",
+        "Save the missing-path error to a separate file.",
+        "Read the recursive option before using it.",
+        "Capture a command status after a known failure."
+      ]
+    },
+    "whyItWorks": "Capture normal output and errors independently. Check command results before sharing the handoff.",
+    "learnLink": "#/commands/11",
+    "fixtures": {
+      "files": {
+        "/srv/releases/current/release notes.txt": [
+          "PENDING build-40\nAPPROVED build-42\n",
+          "root"
+        ]
+      }
+    },
+    "checks": [
+      {
+        "kind": "state",
+        "path": [
+          "cwd"
+        ],
+        "value": "/srv/releases/current"
+      },
+      {
+        "kind": "file",
+        "path": "/home/alex/approved.txt",
+        "fields": {
+          "content": "APPROVED build-42\n"
+        },
+        "contains": []
+      },
+      {
+        "kind": "file",
+        "path": "/home/alex/deploy.err",
+        "fields": {},
+        "contains": [
+          "missing.release"
+        ]
+      },
+      {
+        "kind": "observed",
+        "tools": [
+          "ls",
+          "man"
+        ],
+        "contains": [
+          "--recursive"
+        ]
+      },
+      {
+        "kind": "observed",
+        "tools": [
+          "echo"
+        ],
+        "contains": [
+          "1"
+        ]
+      }
+    ],
+    "solution": [
+      "cd /srv/releases/current",
+      "grep APPROVED \"release notes.txt\" > /home/alex/approved.txt",
+      "ls missing.release 2> /home/alex/deploy.err",
+      "ls --help",
+      "false; echo $?"
+    ],
+    "source": "workplace",
+    "learnLinkBeforeTopics": "#/commands/7"
+  },
+  {
+    "id": "topic-commands-pipes-guided",
+    "section": "commands",
+    "title": "Pipe the log into a filter and save both error lines.",
+    "level": "Beginner",
+    "kind": "guided",
+    "track": "guided",
+    "brief": "Guided practice · Pipe the log into a filter and save both error lines.",
+    "scenario": "Pipe the log into a filter and save both error lines.",
+    "goals": [
+      "Pipe the log into a filter and save both error lines."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Use a pipe to grep and a redirection to the output file.",
+        "cat …",
+        "cat events.log | grep ERROR > errors.txt"
+      ]
+    ],
+    "expectedOutput": "Pipe the log into a filter and save both error lines.",
+    "verify": [],
+    "commonMistake": {
+      "command": "cat events.log > errors.txt",
+      "code": 0,
+      "message": "",
+      "unmetGoals": [
+        "Pipe the log into a filter and save both error lines."
+      ]
+    },
+    "whyItWorks": "A pipe connects the standard output of one program to the standard input of the next. Redirection connects a stream to a file: > replaces it, >> appends, < reads it and 2> captures standard error. Operators are applied left to right, so >output 2>&1 sends both streams to the file. Check the intended destination before overwriting it.",
+    "learnLink": "#/commands/5",
+    "fixtures": {
+      "files": {
+        "/home/alex/events.log": "BOOT\nINFO started\nERROR disk\nERROR network\nREADY\n",
+        "/home/alex/daily report.txt": "Deployment approved\n",
+        "/home/alex/a.log": "alpha\n",
+        "/home/alex/b.log": "beta\n",
+        "/home/alex/todo.txt": "Keep this file\n"
+      }
+    },
+    "checks": [
+      {
+        "kind": "file",
+        "path": "/home/alex/errors.txt",
+        "fields": {
+          "type": "file",
+          "content": "ERROR disk\nERROR network\n"
+        },
+        "contains": []
+      }
+    ],
+    "solution": [
+      "cat events.log | grep ERROR > errors.txt"
+    ],
+    "source": "subtopic",
+    "learnTopic": "pipes"
+  },
+  {
+    "id": "topic-commands-pipes-independent",
+    "section": "commands",
+    "title": "Append a marker to the existing todo file.",
+    "level": "Intermediate",
+    "kind": "independent",
+    "track": "independent",
+    "brief": "Independent practice · Append a marker to the existing todo file.",
+    "scenario": "Append a marker to the existing todo file.",
+    "goals": [
+      "Append a marker to the existing todo file."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Keep the old line by choosing the append operator.",
+        "echo …",
+        "echo Reviewed >> todo.txt"
+      ]
+    ],
+    "expectedOutput": "Append a marker to the existing todo file.",
+    "verify": [],
+    "commonMistake": {
+      "command": "echo Reviewed > todo.txt",
+      "code": 0,
+      "message": "",
+      "unmetGoals": [
+        "Append a marker to the existing todo file."
+      ]
+    },
+    "whyItWorks": "A pipe connects the standard output of one program to the standard input of the next. Redirection connects a stream to a file: > replaces it, >> appends, < reads it and 2> captures standard error. Operators are applied left to right, so >output 2>&1 sends both streams to the file. Check the intended destination before overwriting it.",
+    "learnLink": "#/commands/5",
+    "fixtures": {
+      "files": {
+        "/home/alex/events.log": "BOOT\nINFO started\nERROR disk\nERROR network\nREADY\n",
+        "/home/alex/daily report.txt": "Deployment approved\n",
+        "/home/alex/a.log": "alpha\n",
+        "/home/alex/b.log": "beta\n",
+        "/home/alex/todo.txt": "Keep this file\n"
+      }
+    },
+    "checks": [
+      {
+        "kind": "file",
+        "path": "/home/alex/todo.txt",
+        "fields": {
+          "type": "file",
+          "content": "Keep this file\nReviewed\n"
+        },
+        "contains": []
+      }
+    ],
+    "solution": [
+      "echo Reviewed >> todo.txt"
+    ],
+    "source": "subtopic",
+    "learnTopic": "pipes"
+  },
+  {
+    "id": "topic-commands-pipes-troubleshooting",
+    "section": "commands",
+    "title": "Capture only the missing-path diagnostic.",
+    "level": "Intermediate",
+    "kind": "troubleshooting",
+    "track": "troubleshooting",
+    "brief": "Troubleshooting · Capture only the missing-path diagnostic.",
+    "scenario": "Capture only the missing-path diagnostic.",
+    "goals": [
+      "Capture only the missing-path diagnostic."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 2,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Separate stderr from normal output.",
+        "ls …",
+        "ls absent.txt 2> failure.txt"
+      ]
+    ],
+    "expectedOutput": "Capture only the missing-path diagnostic.",
+    "verify": [],
+    "commonMistake": {
+      "command": "ls absent.txt",
+      "code": 2,
+      "message": "ls: cannot access 'absent.txt': No such file or directory",
+      "unmetGoals": [
+        "Capture only the missing-path diagnostic."
+      ]
+    },
+    "whyItWorks": "A pipe connects the standard output of one program to the standard input of the next. Redirection connects a stream to a file: > replaces it, >> appends, < reads it and 2> captures standard error. Operators are applied left to right, so >output 2>&1 sends both streams to the file. Check the intended destination before overwriting it.",
+    "learnLink": "#/commands/5",
+    "fixtures": {
+      "files": {
+        "/home/alex/events.log": "BOOT\nINFO started\nERROR disk\nERROR network\nREADY\n",
+        "/home/alex/daily report.txt": "Deployment approved\n",
+        "/home/alex/a.log": "alpha\n",
+        "/home/alex/b.log": "beta\n",
+        "/home/alex/todo.txt": "Keep this file\n"
+      }
+    },
+    "checks": [
+      {
+        "kind": "file",
+        "path": "/home/alex/failure.txt",
+        "fields": {},
+        "contains": [
+          "No such file"
+        ]
+      }
+    ],
+    "solution": [
+      "ls absent.txt 2> failure.txt"
+    ],
+    "source": "subtopic",
+    "learnTopic": "pipes"
+  },
+  {
+    "id": "topic-commands-wildcards-guided",
+    "section": "commands",
+    "title": "Expand the single-letter log names and read their contents.",
+    "level": "Beginner",
+    "kind": "guided",
+    "track": "guided",
+    "brief": "Guided practice · Expand the single-letter log names and read their contents.",
+    "scenario": "Expand the single-letter log names and read their contents.",
+    "goals": [
+      "Expand the single-letter log names and read their contents."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "alpha\nbeta"
+      }
+    ],
+    "hints": [
+      [
+        "Use ? before the .log suffix without surrounding quotes.",
+        "cat …",
+        "cat ?.log"
+      ]
+    ],
+    "expectedOutput": "Expand the single-letter log names and read their contents.",
+    "verify": [],
+    "commonMistake": {
+      "command": "cat '?.log'",
+      "code": 1,
+      "message": "cat: ?.log: No such file or directory",
+      "unmetGoals": [
+        "Expand the single-letter log names and read their contents."
+      ]
+    },
+    "whyItWorks": "Bash expands unquoted *, ? and bracket patterns into matching pathnames before launching a command. Hidden names need an explicit leading dot unless shell options say otherwise. Quote a filename with spaces to pass one argument. Quoting a glob makes it literal. Verify the matches with a read-only command before using any wildcard to make changes.",
+    "learnLink": "#/commands/6",
+    "fixtures": {
+      "files": {
+        "/home/alex/events.log": "BOOT\nINFO started\nERROR disk\nERROR network\nREADY\n",
+        "/home/alex/daily report.txt": "Deployment approved\n",
+        "/home/alex/a.log": "alpha\n",
+        "/home/alex/b.log": "beta\n",
+        "/home/alex/todo.txt": "Keep this file\n"
+      }
+    },
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "cat"
+        ],
+        "contains": [
+          "alpha",
+          "beta"
+        ]
+      }
+    ],
+    "solution": [
+      "cat ?.log"
+    ],
+    "source": "subtopic",
+    "learnTopic": "wildcards"
+  },
+  {
+    "id": "topic-commands-wildcards-independent",
+    "section": "commands",
+    "title": "Save the result of reading the one filename with spaces.",
+    "level": "Intermediate",
+    "kind": "independent",
+    "track": "independent",
+    "brief": "Independent practice · Save the result of reading the one filename with spaces.",
+    "scenario": "Save the result of reading the one filename with spaces.",
+    "goals": [
+      "Save the result of reading the one filename with spaces."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Treat the whole pathname as one argument.",
+        "cat …",
+        "cat \"daily report.txt\" > summary.txt"
+      ]
+    ],
+    "expectedOutput": "Save the result of reading the one filename with spaces.",
+    "verify": [],
+    "commonMistake": {
+      "command": "cat daily report.txt",
+      "code": 1,
+      "message": "cat: daily: No such file or directory",
+      "unmetGoals": [
+        "Save the result of reading the one filename with spaces."
+      ]
+    },
+    "whyItWorks": "Bash expands unquoted *, ? and bracket patterns into matching pathnames before launching a command. Hidden names need an explicit leading dot unless shell options say otherwise. Quote a filename with spaces to pass one argument. Quoting a glob makes it literal. Verify the matches with a read-only command before using any wildcard to make changes.",
+    "learnLink": "#/commands/6",
+    "fixtures": {
+      "files": {
+        "/home/alex/events.log": "BOOT\nINFO started\nERROR disk\nERROR network\nREADY\n",
+        "/home/alex/daily report.txt": "Deployment approved\n",
+        "/home/alex/a.log": "alpha\n",
+        "/home/alex/b.log": "beta\n",
+        "/home/alex/todo.txt": "Keep this file\n"
+      }
+    },
+    "checks": [
+      {
+        "kind": "file",
+        "path": "/home/alex/summary.txt",
+        "fields": {
+          "type": "file",
+          "content": "Deployment approved\n"
+        },
+        "contains": []
+      }
+    ],
+    "solution": [
+      "cat \"daily report.txt\" > summary.txt"
+    ],
+    "source": "subtopic",
+    "learnTopic": "wildcards"
+  },
+  {
+    "id": "topic-commands-wildcards-troubleshooting",
+    "section": "commands",
+    "title": "Recover the combined contents of just a.log and b.log.",
+    "level": "Intermediate",
+    "kind": "troubleshooting",
+    "track": "troubleshooting",
+    "brief": "Troubleshooting · Recover the combined contents of just a.log and b.log.",
+    "scenario": "Recover the combined contents of just a.log and b.log.",
+    "goals": [
+      "Recover the combined contents of just a.log and b.log."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Limit the shell pattern to the two desired first letters.",
+        "cat …",
+        "cat [ab].log > merged.txt"
+      ]
+    ],
+    "expectedOutput": "Recover the combined contents of just a.log and b.log.",
+    "verify": [],
+    "commonMistake": {
+      "command": "cat *.log > merged.txt",
+      "code": 0,
+      "message": "",
+      "unmetGoals": [
+        "Recover the combined contents of just a.log and b.log."
+      ]
+    },
+    "whyItWorks": "Bash expands unquoted *, ? and bracket patterns into matching pathnames before launching a command. Hidden names need an explicit leading dot unless shell options say otherwise. Quote a filename with spaces to pass one argument. Quoting a glob makes it literal. Verify the matches with a read-only command before using any wildcard to make changes.",
+    "learnLink": "#/commands/6",
+    "fixtures": {
+      "files": {
+        "/home/alex/events.log": "BOOT\nINFO started\nERROR disk\nERROR network\nREADY\n",
+        "/home/alex/daily report.txt": "Deployment approved\n",
+        "/home/alex/a.log": "alpha\n",
+        "/home/alex/b.log": "beta\n",
+        "/home/alex/todo.txt": "Keep this file\n"
+      }
+    },
+    "checks": [
+      {
+        "kind": "file",
+        "path": "/home/alex/merged.txt",
+        "fields": {
+          "type": "file",
+          "content": "alpha\nbeta\n"
+        },
+        "contains": []
+      }
+    ],
+    "solution": [
+      "cat [ab].log > merged.txt"
+    ],
+    "source": "subtopic",
+    "learnTopic": "wildcards"
+  },
+  {
+    "id": "topic-commands-viewing-guided",
+    "section": "commands",
+    "title": "Display the first two lines of the log.",
+    "level": "Beginner",
+    "kind": "guided",
+    "track": "guided",
+    "brief": "Guided practice · Display the first two lines of the log.",
+    "scenario": "Display the first two lines of the log.",
+    "goals": [
+      "Display the first two lines of the log."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "BOOT\nINFO started"
+      }
+    ],
+    "hints": [
+      [
+        "Use head and specify the line count.",
+        "head …",
+        "head -n 2 events.log"
+      ]
+    ],
+    "expectedOutput": "Display the first two lines of the log.",
+    "verify": [],
+    "commonMistake": {
+      "command": "head -n 1 events.log",
+      "code": 0,
+      "message": "BOOT",
+      "unmetGoals": [
+        "Display the first two lines of the log."
+      ]
+    },
+    "whyItWorks": "head reads from the start and tail from the end. Use -n to choose the number of lines. Interactive less can page or search a large file without editing it. In a real terminal use / to search in less and q to exit. The virtual lab returns the file text for inspection rather than running the full-screen pager.",
+    "learnLink": "#/commands/7",
+    "fixtures": {
+      "files": {
+        "/home/alex/events.log": "BOOT\nINFO started\nERROR disk\nERROR network\nREADY\n",
+        "/home/alex/daily report.txt": "Deployment approved\n",
+        "/home/alex/a.log": "alpha\n",
+        "/home/alex/b.log": "beta\n",
+        "/home/alex/todo.txt": "Keep this file\n"
+      }
+    },
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "head"
+        ],
+        "contains": [
+          "BOOT\nINFO started"
+        ]
+      }
+    ],
+    "solution": [
+      "head -n 2 events.log"
+    ],
+    "source": "subtopic",
+    "learnTopic": "viewing"
+  },
+  {
+    "id": "topic-commands-viewing-independent",
+    "section": "commands",
+    "title": "Save only the last two log lines to the handoff file.",
+    "level": "Intermediate",
+    "kind": "independent",
+    "track": "independent",
+    "brief": "Independent practice · Save only the last two log lines to the handoff file.",
+    "scenario": "Save only the last two log lines to the handoff file.",
+    "goals": [
+      "Save only the last two log lines to the handoff file."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Read the end of the file into a new document.",
+        "tail …",
+        "tail -n 2 events.log > handoff.txt"
+      ]
+    ],
+    "expectedOutput": "Save only the last two log lines to the handoff file.",
+    "verify": [],
+    "commonMistake": {
+      "command": "head -n 2 events.log > handoff.txt",
+      "code": 0,
+      "message": "",
+      "unmetGoals": [
+        "Save only the last two log lines to the handoff file."
+      ]
+    },
+    "whyItWorks": "head reads from the start and tail from the end. Use -n to choose the number of lines. Interactive less can page or search a large file without editing it. In a real terminal use / to search in less and q to exit. The virtual lab returns the file text for inspection rather than running the full-screen pager.",
+    "learnLink": "#/commands/7",
+    "fixtures": {
+      "files": {
+        "/home/alex/events.log": "BOOT\nINFO started\nERROR disk\nERROR network\nREADY\n",
+        "/home/alex/daily report.txt": "Deployment approved\n",
+        "/home/alex/a.log": "alpha\n",
+        "/home/alex/b.log": "beta\n",
+        "/home/alex/todo.txt": "Keep this file\n"
+      }
+    },
+    "checks": [
+      {
+        "kind": "file",
+        "path": "/home/alex/handoff.txt",
+        "fields": {
+          "type": "file",
+          "content": "ERROR network\nREADY\n"
+        },
+        "contains": []
+      }
+    ],
+    "solution": [
+      "tail -n 2 events.log > handoff.txt"
+    ],
+    "source": "subtopic",
+    "learnTopic": "viewing"
+  },
+  {
+    "id": "topic-commands-viewing-troubleshooting",
+    "section": "commands",
+    "title": "Open the whole log in the pager to locate both the first and last markers.",
+    "level": "Intermediate",
+    "kind": "troubleshooting",
+    "track": "troubleshooting",
+    "brief": "Troubleshooting · Open the whole log in the pager to locate both the first and last markers.",
+    "scenario": "Open the whole log in the pager to locate both the first and last markers.",
+    "goals": [
+      "Open the whole log in the pager to locate both the first and last markers."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "BOOT\nINFO started\nERROR disk\nERROR network\nREADY"
+      }
+    ],
+    "hints": [
+      [
+        "Use the reader intended for navigating the file.",
+        "less …",
+        "less events.log"
+      ]
+    ],
+    "expectedOutput": "Open the whole log in the pager to locate both the first and last markers.",
+    "verify": [],
+    "commonMistake": {
+      "command": "tail -n 2 events.log",
+      "code": 0,
+      "message": "ERROR network\nREADY",
+      "unmetGoals": [
+        "Open the whole log in the pager to locate both the first and last markers."
+      ]
+    },
+    "whyItWorks": "head reads from the start and tail from the end. Use -n to choose the number of lines. Interactive less can page or search a large file without editing it. In a real terminal use / to search in less and q to exit. The virtual lab returns the file text for inspection rather than running the full-screen pager.",
+    "learnLink": "#/commands/7",
+    "fixtures": {
+      "files": {
+        "/home/alex/events.log": "BOOT\nINFO started\nERROR disk\nERROR network\nREADY\n",
+        "/home/alex/daily report.txt": "Deployment approved\n",
+        "/home/alex/a.log": "alpha\n",
+        "/home/alex/b.log": "beta\n",
+        "/home/alex/todo.txt": "Keep this file\n"
+      }
+    },
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "less"
+        ],
+        "contains": [
+          "BOOT",
+          "READY"
+        ]
+      }
+    ],
+    "solution": [
+      "less events.log"
+    ],
+    "source": "subtopic",
+    "learnTopic": "viewing"
+  },
+  {
+    "id": "topic-commands-chaining-guided",
+    "section": "commands",
+    "title": "Create the release directory, then record its location only after entering it.",
+    "level": "Beginner",
+    "kind": "guided",
+    "track": "guided",
+    "brief": "Guided practice · Create the release directory, then record its location only after entering it.",
+    "scenario": "Create the release directory, then record its location only after entering it.",
+    "goals": [
+      "Create the release directory, then record its location only after entering it."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "/home/alex/build"
+      }
+    ],
+    "hints": [
+      [
+        "Guard each later command with &&.",
+        "mkdir …",
+        "mkdir build && cd build && pwd"
+      ]
+    ],
+    "expectedOutput": "Create the release directory, then record its location only after entering it.",
+    "verify": [],
+    "commonMistake": {
+      "command": "mkdir build; pwd",
+      "code": 0,
+      "message": "/home/alex",
+      "unmetGoals": [
+        "Create the release directory, then record its location only after entering it."
+      ]
+    },
+    "whyItWorks": "&& runs the next command only after success, || only after failure, and ; regardless of the earlier exit status. The shell evaluates these operators using exit codes. Create interactive shortcuts with alias. In a real Bash session, Tab completes names, Ctrl+C interrupts the foreground command, Ctrl+D sends end-of-input, and Ctrl+L clears the display.",
+    "learnLink": "#/commands/10",
+    "fixtures": {
+      "files": {
+        "/home/alex/events.log": "BOOT\nINFO started\nERROR disk\nERROR network\nREADY\n",
+        "/home/alex/daily report.txt": "Deployment approved\n",
+        "/home/alex/a.log": "alpha\n",
+        "/home/alex/b.log": "beta\n",
+        "/home/alex/todo.txt": "Keep this file\n"
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "state",
+            "path": [
+              "cwd"
+            ],
+            "value": "/home/alex/build"
+          },
+          {
+            "kind": "observed",
+            "tools": [
+              "pwd"
+            ],
+            "contains": [
+              "/build"
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "mkdir build && cd build && pwd"
+    ],
+    "source": "subtopic",
+    "learnTopic": "chaining"
+  },
+  {
+    "id": "topic-commands-chaining-independent",
+    "section": "commands",
+    "title": "Create a shortcut called summary that displays the end of the log.",
+    "level": "Intermediate",
+    "kind": "independent",
+    "track": "independent",
+    "brief": "Independent practice · Create a shortcut called summary that displays the end of the log.",
+    "scenario": "Create a shortcut called summary that displays the end of the log.",
+    "goals": [
+      "Create a shortcut called summary that displays the end of the log."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "ERROR network\nREADY"
+      }
+    ],
+    "hints": [
+      [
+        "Save a command with arguments as an alias and then invoke it.",
+        "alias …\nsummary",
+        "alias summary='tail -n 2 events.log'\nsummary"
+      ]
+    ],
+    "expectedOutput": "Create a shortcut called summary that displays the end of the log.",
+    "verify": [],
+    "commonMistake": {
+      "command": "tail -n 2 events.log",
+      "code": 0,
+      "message": "ERROR network\nREADY",
+      "unmetGoals": [
+        "Create a shortcut called summary that displays the end of the log."
+      ]
+    },
+    "whyItWorks": "&& runs the next command only after success, || only after failure, and ; regardless of the earlier exit status. The shell evaluates these operators using exit codes. Create interactive shortcuts with alias. In a real Bash session, Tab completes names, Ctrl+C interrupts the foreground command, Ctrl+D sends end-of-input, and Ctrl+L clears the display.",
+    "learnLink": "#/commands/10",
+    "fixtures": {
+      "files": {
+        "/home/alex/events.log": "BOOT\nINFO started\nERROR disk\nERROR network\nREADY\n",
+        "/home/alex/daily report.txt": "Deployment approved\n",
+        "/home/alex/a.log": "alpha\n",
+        "/home/alex/b.log": "beta\n",
+        "/home/alex/todo.txt": "Keep this file\n"
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "state",
+            "path": [
+              "aliases",
+              "summary"
+            ],
+            "value": "tail -n 2 events.log"
+          },
+          {
+            "kind": "observed",
+            "tools": [
+              "tail"
+            ],
+            "contains": [
+              "READY"
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "alias summary='tail -n 2 events.log'",
+      "summary"
+    ],
+    "source": "subtopic",
+    "learnTopic": "chaining"
+  },
+  {
+    "id": "topic-commands-chaining-troubleshooting",
+    "section": "commands",
+    "title": "Keep the missing-file fallback notice in fallback.txt.",
+    "level": "Intermediate",
+    "kind": "troubleshooting",
+    "track": "troubleshooting",
+    "brief": "Troubleshooting · Keep the missing-file fallback notice in fallback.txt.",
+    "scenario": "Keep the missing-file fallback notice in fallback.txt.",
+    "goals": [
+      "Keep the missing-file fallback notice in fallback.txt."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "ls: cannot access 'missing.txt': No such file or directory"
+      }
+    ],
+    "hints": [
+      [
+        "Run the fallback on failure rather than success.",
+        "ls …",
+        "ls missing.txt || echo Missing > fallback.txt"
+      ]
+    ],
+    "expectedOutput": "Keep the missing-file fallback notice in fallback.txt.",
+    "verify": [],
+    "commonMistake": {
+      "command": "ls missing.txt && echo Missing > fallback.txt",
+      "code": 2,
+      "message": "ls: cannot access 'missing.txt': No such file or directory",
+      "unmetGoals": [
+        "Keep the missing-file fallback notice in fallback.txt."
+      ]
+    },
+    "whyItWorks": "&& runs the next command only after success, || only after failure, and ; regardless of the earlier exit status. The shell evaluates these operators using exit codes. Create interactive shortcuts with alias. In a real Bash session, Tab completes names, Ctrl+C interrupts the foreground command, Ctrl+D sends end-of-input, and Ctrl+L clears the display.",
+    "learnLink": "#/commands/10",
+    "fixtures": {
+      "files": {
+        "/home/alex/events.log": "BOOT\nINFO started\nERROR disk\nERROR network\nREADY\n",
+        "/home/alex/daily report.txt": "Deployment approved\n",
+        "/home/alex/a.log": "alpha\n",
+        "/home/alex/b.log": "beta\n",
+        "/home/alex/todo.txt": "Keep this file\n"
+      }
+    },
+    "checks": [
+      {
+        "kind": "file",
+        "path": "/home/alex/fallback.txt",
+        "fields": {
+          "type": "file",
+          "content": "Missing\n"
+        },
+        "contains": []
+      }
+    ],
+    "solution": [
+      "ls missing.txt || echo Missing > fallback.txt"
+    ],
+    "source": "subtopic",
+    "learnTopic": "chaining"
+  },
+  {
+    "id": "bridge-commands-manual-shape",
+    "section": "commands",
+    "title": "Read the usage for ls",
+    "level": "Intermediate",
+    "kind": "independent",
+    "track": "independent",
+    "brief": "Read the usage for ls",
+    "scenario": "Read the usage for ls",
+    "goals": [
+      "Read the usage for ls"
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Usage: ls [OPTION]... [FILE]...\nList information about the FILEs.\n  -a, --all                  do not ignore entries starting with .\n  -h, --human-readable       with -l, print sizes in powers of 1024\n  -l                         use a long listing format\n  -R, --recursive            list subdirectories recursively"
+      }
+    ],
+    "hints": [
+      [
+        "Find the synopsis and a valid listing option.",
+        "ls …",
+        "ls --help"
+      ]
+    ],
+    "expectedOutput": "Read the usage for ls",
+    "verify": [],
+    "commonMistake": {
+      "command": "ls -a",
+      "code": 0,
+      "message": ".  ..  .bashrc  notes.txt  projects",
+      "unmetGoals": [
+        "Read the usage for ls"
+      ]
+    },
+    "whyItWorks": "Find the synopsis and a valid listing option.",
+    "learnLink": "#/commands/8",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "observed",
+        "tools": [
+          "ls"
+        ],
+        "contains": [
+          "Usage:",
+          "--all"
+        ]
+      }
+    ],
+    "solution": [
+      "ls --help"
+    ],
+    "source": "subtopic-bridge"
+  },
+  {
+    "id": "bridge-commands-recap-handoff",
+    "section": "commands",
+    "title": "Write a short Bash handoff report",
+    "level": "Intermediate",
+    "kind": "independent",
+    "track": "independent",
+    "brief": "Write a short Bash handoff report",
+    "scenario": "Write a short Bash handoff report",
+    "goals": [
+      "Write a short Bash handoff report"
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Combine navigation, input selection and redirection.",
+        "cd …\nhead …",
+        "cd projects\nhead -n 1 app.py > handoff.txt"
+      ]
+    ],
+    "expectedOutput": "Write a short Bash handoff report",
+    "verify": [],
+    "commonMistake": {
+      "command": "pwd",
+      "code": 0,
+      "message": "/home/alex",
+      "unmetGoals": [
+        "Write a short Bash handoff report"
+      ]
+    },
+    "whyItWorks": "Combine navigation, input selection and redirection.",
+    "learnLink": "#/commands/11",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "state",
+            "path": [
+              "cwd"
+            ],
+            "value": "/home/alex/projects"
+          },
+          {
+            "kind": "file",
+            "path": "/home/alex/projects/handoff.txt",
+            "fields": {},
+            "contains": [
+              "hello from app.py"
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "cd projects",
+      "head -n 1 app.py > handoff.txt"
+    ],
+    "source": "subtopic-bridge"
   }
 ]

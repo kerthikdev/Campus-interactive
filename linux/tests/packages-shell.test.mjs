@@ -47,7 +47,7 @@ test('remove preserves conffiles, purge clears them, and autoremove keeps user d
   assert.equal(shell.run('sudo apt autoremove').code, 0);
   assert.match(shell.run('dpkg -l nginx-common').out, /rc\s+nginx-common/);
   assert.equal(shell.run('sudo apt purge nginx-common').code, 0);
-  assert.equal(shell.run('ls /etc/nginx').code, 1);
+  assert.equal(shell.run('ls /etc/nginx').code, 2);
   assert.equal(shell.run('dpkg -l nginx').code, 1);
   assert.equal(shell.state.packages['nginx-common'], undefined);
   assert.equal(shell.run('cat /var/www/html/student.html').out, 'My page');
@@ -93,4 +93,18 @@ test('dnf resolves dependencies while rpm queries ownership and checks local dep
   assert.equal(shell.run('systemctl is-active nginx').code, 3);
   assert.equal(shell.run('sudo dnf remove nginx').code, 0);
   assert.equal(shell.run('which nginx').code, 1);
+});
+
+test('a preview preserves the package database and autoclean drops only obsolete archives', () => {
+  const shell = ubuntu({ packageManager: { index: true, cached: { nginx: '1.24.0-2ubuntu7', htop: '3.2.2-1' } } });
+  assert.match(shell.run('apt -s install nginx').out, /Inst nginx-common/);
+  assert.equal(shell.run('which nginx').code, 1);
+  assert.equal(shell.run('sudo apt autoclean').code, 0);
+  assert.equal(shell.run('ls /var/cache/apt/archives').out, 'nginx_1.24.0-2ubuntu7_amd64.deb');
+  const install = shell.run('sudo apt install -y nginx');
+  assert.equal(install.code, 0);
+  assert.doesNotMatch(install.out, /Do you want to continue/);
+  assert.equal(shell.run('sudo apt clean').code, 0);
+  assert.equal(shell.run('ls /var/cache/apt/archives').out, '');
+  assert.equal(shell.run('which nginx').out, '/usr/sbin/nginx');
 });

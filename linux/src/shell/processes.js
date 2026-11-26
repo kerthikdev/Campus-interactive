@@ -195,6 +195,7 @@ export function installProcessCommands({ S, fixtures, commands, path, node, seed
     }
     if (!background) return detached ? { out: '', err: "nohup: ignoring input and appending output to 'nohup.out'", code: 0 } : ok();
     const pid = nextPid++;
+    S.lastBackgroundPid = pid;
     const ppid = entries().find(([, p]) => p.user === S.user && comm(p) === 'bash')?.[0] ?? 1;
     S.processes[pid] = { name: 'sleep ' + amount, user: S.user, ppid: Number(ppid), tty: 'pts/0', nice, ...(detached && { ignoreHup: true }) };
     const id = S.jobs.push(pid);
@@ -203,6 +204,14 @@ export function installProcessCommands({ S, fixtures, commands, path, node, seed
 
   Object.assign(commands, {
     ps: inspect, top, htop: (args) => args.length ? fail('htop: interactive controls are outside the simulation') : top([]),
+    ulimit: ([flag]) => !flag || flag === '-f' ? ok('unlimited') : flag === '-n' ? ok('1024') : flag === '-a' ?
+      ok('open files                          (-n) 1024\nmax user processes                  (-u) 4096\nfile size                   (blocks, -f) unlimited') : fail('ulimit: unsupported option', 2),
+    disown: ([target]) => {
+      const entry = job(target);
+      if (!entry) return fail(`bash: disown: ${target ?? 'current'}: no such job`);
+      S.jobs[entry.id - 1] = null;
+      return ok();
+    },
     pgrep: (args) => {
       let result;
       try { result = select(args); } catch { return fail('pgrep: invalid pattern', 2); }

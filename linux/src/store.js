@@ -1,3 +1,5 @@
+import { migrateStep } from './lesson-order.js';
+
 // Tiny localStorage wrapper — every access is guarded because storage can be
 // unavailable (private windows, blocked site data).
 const PREFIX = 'lx:';
@@ -21,11 +23,15 @@ export const store = {
 // progress: { [lessonId]: highest step index reached }
 export const progress = {
   all() {
-    const { filesWithOverview, groupsWithRecap, ...reached } = store.get('progress', {});
+    const { filesWithOverview, groupsWithRecap, expandedTopics, ...reached } = store.get('progress', {});
+    if (expandedTopics) return reached;
     if (filesWithOverview !== undefined) reached.files = filesWithOverview;
     else if (Number.isInteger(reached.files)) reached.files += 1;
     if (groupsWithRecap !== undefined) reached.groups = groupsWithRecap;
     else if (reached.groups === 5) reached.groups = 6;
+    for (const [id, step] of Object.entries(reached)) {
+      if (Number.isInteger(step)) reached[id] = migrateStep(id, step);
+    }
     return reached;
   },
   reached(id) {
@@ -35,17 +41,7 @@ export const progress = {
     const p = this.all();
     if ((p[id] ?? -1) < step) {
       p[id] = step;
-      // The legacy files lesson started at mkdir. Store the new index under a versioned key.
-      if (Object.hasOwn(p, 'files')) {
-        p.filesWithOverview = p.files;
-        delete p.files;
-      }
-      // Old step 5 combined groupdel with the recap.
-      if (Object.hasOwn(p, 'groups')) {
-        p.groupsWithRecap = p.groups;
-        delete p.groups;
-      }
-      store.set('progress', p);
+      store.set('progress', { ...p, expandedTopics: true });
     }
   },
   reset() {

@@ -4,7 +4,7 @@ import { store, progress } from './store.js';
 import { CHAPTERS, LESSONS, lessonById, resolveStep } from './course.js';
 import { Stage } from './stage.js';
 import { renderLabs } from './labs.js';
-import { theoryModuleFor } from './theory-map.js';
+import { theoryRouteFor } from './theory-map.js';
 import { renderPlayground, stopPlayground } from './playground.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -133,7 +133,7 @@ $('#app').innerHTML = `
           <details class="card learn-card" id="learn-checklist">
             <summary class="eyebrow">You’ll learn</summary>
             <ul class="checklist" id="learn-list"></ul>
-            <a class="btn btn--sm learn-practice" id="learn-practice" href="#/practice">Practice this section</a>
+            <a class="btn btn--sm learn-practice" id="learn-practice" href="#/practice">Practice this step</a>
             <a class="btn btn--sm learn-practice" id="learn-theory" href="#/practice/theory" hidden>Read theory</a>
           </details>
         </div>
@@ -163,7 +163,7 @@ const beatControls = $('#beat-controls');
 stage.onBeat = (index, total, caption) => {
   const step = stage.currentStep;
   const frame = stage.activeFrame;
-  renderMetrics(state.lesson, { ...step.metrics, ...frame?.metrics });
+  renderMetrics(step.metricDefinitions ?? state.lesson.metrics, { ...step.metrics, ...frame?.metrics });
   renderTranscript(frame?.panels ?? step.panels);
   const box = $('#beat');
   box.hidden = !caption;
@@ -284,8 +284,8 @@ function renderLessonHead() {
   $('#legend').innerHTML = l.legend.map((g) => `<span class="legend__item"><i class="dot dot--${g.kind}"></i>${esc(g.label)}</span>`).join('');
 }
 
-function renderMetrics(lesson, metrics) {
-  $('#metrics').innerHTML = lesson.metrics.map((m) => {
+function renderMetrics(definitions, metrics) {
+  $('#metrics').innerHTML = definitions.map((m) => {
     const raw = metrics[m.id];
     const v = raw == null ? { v: '—' } : typeof raw === 'object' ? raw : { v: raw };
     return `<div class="metric ${v.tone ? 'metric--' + v.tone : ''}" data-metric="${esc(m.id)}"><span class="metric__label">${icon(m.icon, 11)} ${esc(m.label)}</span><span class="metric__value" title="${esc(v.v)}">${esc(v.v)}</span></div>`;
@@ -328,11 +328,11 @@ function renderStep() {
   if (!l) return;
   const i = state.step;
   const s = resolveStep(l, i);
-  $('#learn-practice').href = `#/practice/${l.id}`;
-  const module = theoryModuleFor(l.id);
+  $('#learn-practice').href = `#/practice/${l.id}?step=${i + 1}`;
+  const route = theoryRouteFor(l.id, s);
   const theory = $('#learn-theory');
-  theory.hidden = !module;
-  if (module) theory.href = `#/practice/theory/${module}`;
+  theory.hidden = !route;
+  if (route) theory.href = route;
   const labels = s.beatLabels ?? [];
   const hasBeatControls = labels.length > 0;
   $('#stage-card').classList.toggle('stage--story', hasBeatControls);
@@ -354,7 +354,7 @@ function renderStep() {
   let body = s.body.map((p) => `<p>${p}</p>`).join('');
   if (s.callout) {
     const c = CALLOUTS[s.callout.type] || CALLOUTS.key;
-    body += `<div class="callout callout--${s.callout.type}"><span class="callout__icon">${icon(c.icon, 15)}</span><div><span class="eyebrow">${c.label}</span><p>${s.callout.text}</p></div></div>`;
+    body += `<div class="callout callout--${s.callout.type}"><span class="callout__icon">${icon(c.icon, 15)}</span><div><span class="eyebrow">${c.label}</span><div class="callout__text">${s.callout.text}</div></div></div>`;
   }
   if (s.changes?.length) {
     body += `<span class="eyebrow changes__title">What changed</span><ul class="changes">${s.changes.map((c) => `<li><b class="op op--${{ '+': 'add', '-': 'rem', '~': 'mod', '!': 'rem', '=': 'add' }[c.op] || 'mod'}">${esc(c.op)}</b>${esc(c.text)}</li>`).join('')}</ul>`;
@@ -502,7 +502,10 @@ function renderOther(view) {
         </section>`).join('')}</div>`;
     return;
   }
-  if (view === 'practice') renderLabs(box, location.hash.split('/').slice(2));
+  if (view === 'practice') {
+    const [path, query] = location.hash.split('?');
+    renderLabs(box, path.split('/').slice(2), new URLSearchParams(query));
+  }
   else if (view === 'play') renderPlayground(box);
 }
 
@@ -595,7 +598,8 @@ function route() {
   }
   const practiceRoute = /^#\/practice(?:\/[\w-]+){0,2}$/;
   const theoryRoute = /^#\/practice\/theory(?:\/m\d{2}(?:\/[\w-]+\/s\d+)?)?$/;
-  if (practiceRoute.test(location.hash) || theoryRoute.test(location.hash)) {
+  const practicePath = location.hash.split('?')[0];
+  if (practiceRoute.test(practicePath) || theoryRoute.test(practicePath)) {
     setView('practice');
     renderTree();
     return;

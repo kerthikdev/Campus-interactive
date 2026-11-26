@@ -1,10 +1,12 @@
+import { orderedSteps, topicOrder } from './lesson-order.js';
+
 // The 30 sections of the Linux course, in order. Each section is one topic (one lesson).
 // items = the sub-topics shown under it in the sidebar: [label, step index (0-based)].
 // Rules (enforced by tests/sections.test.mjs):
 //   - every item points at a real step, in ascending order, no two items on the same step
 //   - every step between the overview (0) and the recap (last) has exactly one item
 // Labels for outline topics mirror the section titles in outlines.js.
-export const SECTIONS = [
+export const LEGACY_SECTIONS = [
   ['basics', 'Linux Basics', [
     ['The kernel', 1], ['The shell', 2], ['System calls', 3], ['Distributions', 4]]],
   ['commands', 'Linux Commands', [
@@ -26,7 +28,8 @@ export const SECTIONS = [
   ['disks', 'Disk Management', [
     ['lsblk', 1], ['fdisk', 2], ['parted', 3], ['blkid', 4]]],
   ['filesystems', 'File System Management', [
-    ['mkfs', 1], ['df', 2], ['du', 3], ['mount & fstab', 4], ['umount', 5], ['fsck', 6]]],
+    ['The / tree', 1], ['System directories', 2], ['Config & data', 3], ['Virtual & runtime', 4],
+    ['mkfs', 5], ['df', 6], ['du', 7], ['mount & fstab', 8], ['umount', 9], ['fsck', 10]]],
   ['lvm', 'LVM Management', [
     ['Physical volumes', 1], ['Volume groups', 2], ['Logical volumes', 3], ['Extending volumes', 4], ['Snapshots', 5]]],
   ['networking', 'Networking', [
@@ -66,3 +69,12 @@ export const SECTIONS = [
   ['automation', 'Linux Automation', [
     ['Bash automation', 1], ['Ansible basics', 2], ['Inventory & ad-hoc', 3], ['Playbooks', 4]]],
 ];
+
+export const SECTIONS = LEGACY_SECTIONS.map(([section, title, items]) => {
+  if (!topicOrder[section]) return [section, title, items];
+  const original = new Map(items.map(([label, index]) => [index, label]));
+  const additions = new Map(topicOrder[section].map(([, id, label]) => [id, label]));
+  const order = orderedSteps(section);
+  return [section, title, order.slice(1).map((id, index) =>
+    [index === order.length - 2 ? 'Recap' : original.get(id) ?? additions.get(id), index + 1])];
+});

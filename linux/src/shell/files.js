@@ -1,4 +1,4 @@
-export function installFileCommands({ commands, node, path, seed, S, canWrite, ok, fail }) {
+export function installFileCommands({ commands, node, path, seed, S, canWrite, canTraverse, makeFile, ok, fail }) {
   const dereference = (entry) => entry?.type === 'link' ? node(entry.targetPath) : entry;
   const originalCat = commands.cat;
   Object.assign(commands, {
@@ -79,11 +79,34 @@ export function installFileCommands({ commands, node, path, seed, S, canWrite, o
       }
       return ok(lines.join('\n'));
     },
+    tee: (args, input) => {
+      const names = args.filter((arg) => arg !== '-a');
+      if (names.length !== 1 || input == null) return fail('tee: use piped input and one output file');
+      const name = path(names[0]), parentName = name.slice(0, name.lastIndexOf('/')) || '/';
+      const parent = node(parentName), entry = node(name), append = args.includes('-a');
+      if (parent?.type !== 'dir') return fail(`tee: ${name}: No such file or directory`);
+      if (entry?.type === 'dir') return fail(`tee: ${name}: Is a directory`);
+      if (!canTraverse(name) || !canWrite(entry ?? parent, append)) return fail(`tee: ${name}: Permission denied`);
+      const content = input.endsWith('\n') ? input : input + '\n';
+      if (entry) entry.content = (append ? entry.content : '') + content;
+      else seed(name, makeFile(content, parent));
+      return ok(input);
+    },
     printf: ([format = '', ...args]) => {
-      if (!/^(?:[^%]|%%|%s|%d)*$/.test(format)) return fail('printf: unsupported format', 2);
-      let index = 0;
-      return ok(format.replace(/%[%sd]/g, (match) => match === '%%' ? '%' : args[index++] ?? (match === '%d' ? '0' : ''))
-        .replace(/\\n/g, '\n').replace(/\\t/g, '\t').replace(/\n$/, ''));
+      if (!/^(?:[^%]|%%|%s|%d|%b)*$/.test(format)) return fail('printf: unsupported format', 2);
+      const decode = value => value.replace(/\\([ntr\\])/g, (_, key) =>
+        ({ n: '\n', t: '\t', r: '\r', '\\': '\\' })[key]);
+      const count = (format.match(/%[%sdb]/g) ?? []).filter((item) => item !== '%%').length;
+      const repeats = count ? Math.max(1, Math.ceil(args.length / count)) : 1;
+      let index = 0, out = '';
+      for (let i = 0; i < repeats; i++) {
+        out += decode(format).replace(/%[%sdb]/g, (match) => {
+          if (match === '%%') return '%';
+          const value = args[index++] ?? (match === '%d' ? '0' : '');
+          return match === '%b' ? decode(value) : value;
+        });
+      }
+      return ok(out.replace(/\n$/, ''));
     },
   });
 }

@@ -83,6 +83,18 @@
 .lab-dialog form > div { display: flex; gap: 8px; justify-content: end; }
 .lab-workspace .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .learn-card .learn-practice { margin: 8px 0 3px; align-self: start; }
+.lab-list-heading { flex-wrap: wrap; border-top: 0; }
+.lab-track + .lab-track { margin-top: 18px; }
+.lab-track h3 { font-size: 13px; margin-bottom: 6px; }
+.lab-track h3 .lab-count { margin-inline-start: 5px; }
+.lab-track .lab-library { margin-top: 0; }
+.lab-architecture { border-left: 2px solid var(--line-strong); padding-inline-start: 8px; }
+.lab-goals a { text-decoration: underline; text-underline-offset: 2px; }
+.lab-goals [aria-current="step"] > span:nth-child(2) { font-weight: 700; }
+.lab-timer time { font-variant-numeric: tabular-nums; font-weight: 700; }
+.lab-review { grid-column: 1 / -1; padding: 10px 12px; }
+.lab-review h3 { font-size: 13px; }
+.lab-review p { line-height: 1.5; margin: 4px 0 0; font-size: 12px; }
 
 @media (max-width: 1120px) {
   .lab-layout { grid-template-columns: minmax(160px, 195px) minmax(0, 1fr); }
