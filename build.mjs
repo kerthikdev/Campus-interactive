@@ -19,7 +19,8 @@ const apps = ['dashboard', 'linux', 'networking', 'system-design', ...generated]
 
 for (const app of apps) {
   console.log(`\n📦 Building [${app}]...`);
-  const appDir = resolve(root, app);
+  // Build CI/CD from the same source as the local V2 course.
+  const appDir = app === 'cicd' ? resolve(root, 'interactive', app) : resolve(root, app);
   const result = spawnSync(npx, ['vite', 'build'], { cwd: appDir, stdio: 'inherit' });
   if (result.status !== 0) {
     console.error(`❌ Build failed for ${app} with exit code ${result.status}`);
