@@ -1,3 +1,4 @@
+import {avatarRoleFor} from '../lib/avatarIdentity';
 import React from 'react';
 import {
   User as UserIcon, Mail, Calendar, Flame, Zap, Award, BookOpen,
@@ -27,18 +28,19 @@ export function ProfilePage() {
   return (
     <div className="space-y-6 max-w-5xl animate-fade-in">
       {/* Header Profile Hero Card */}
-      <div className="bg-gradient-to-r from-primary-700 via-indigo-700 to-primary-900 rounded-3xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
+      <div className="bg-gradient-to-r from-primary-700 via-indigo-700 to-primary-900 rounded-2xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
         <div className="relative z-10 flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
           <Avatar
             src={user.avatar}
+            role={avatarRoleFor(user)}
             name={user.name}
             size="xl"
-            className="w-24 h-24 ring-4 ring-white/20 shadow-xl"
+            className="w-24 h-24 ring-4 ring-white/20 shadow-sm"
           />
 
           <div className="flex-1 min-w-0">
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1">
-              <h1 className="text-2xl sm:text-3xl font-extrabold">{user.name}</h1>
+              <h1 className="text-2xl sm:text-3xl font-semibold">{user.name}</h1>
               <Badge variant="purple" className="capitalize bg-white/20 text-white border-none text-xs">
                 {user.role}
               </Badge>

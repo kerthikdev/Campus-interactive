@@ -101,7 +101,7 @@ export function SandboxPage() {
   return (
     <div className="space-y-6 animate-fade-in max-w-7xl mx-auto pb-10">
       {/* Top Hero VM Banner */}
-      <div className="relative rounded-3xl bg-gradient-to-r from-gray-900 via-primary-950 to-indigo-950 p-6 sm:p-8 text-white shadow-2xl border border-primary-900/50 overflow-hidden">
+      <div className="relative rounded-2xl bg-gradient-to-r from-gray-900 via-primary-950 to-indigo-950 p-6 sm:p-8 text-white shadow-lg border border-primary-900/50 overflow-hidden">
         <div className="absolute right-0 top-0 translate-x-12 -translate-y-8 w-64 h-64 rounded-full bg-primary-500/10 blur-3xl pointer-events-none" />
 
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative z-10">
@@ -118,7 +118,7 @@ export function SandboxPage() {
                 Cloud VM IP: 10.0.4.15
               </Badge>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">
               Interactive Ubuntu Linux Cloud Sandbox
             </h1>
             <p className="text-sm text-gray-300 mt-1 max-w-2xl leading-relaxed">
@@ -132,7 +132,7 @@ export function SandboxPage() {
               <div className="flex items-center justify-center gap-1 sm:gap-1.5 text-[10px] sm:text-xs text-gray-400 font-bold uppercase mb-0.5">
                 <Cpu className="w-3 sm:w-3.5 h-3 sm:h-3.5 text-primary-400" /> CPU
               </div>
-              <div className="text-sm sm:text-lg font-black text-emerald-400">12.5%</div>
+              <div className="text-sm sm:text-lg font-semibold text-emerald-400">12.5%</div>
               <span className="text-[10px] text-gray-500 font-mono">4 vCPUs</span>
             </div>
 
@@ -140,7 +140,7 @@ export function SandboxPage() {
               <div className="flex items-center justify-center gap-1 sm:gap-1.5 text-[10px] sm:text-xs text-gray-400 font-bold uppercase mb-0.5">
                 <Activity className="w-3 sm:w-3.5 h-3 sm:h-3.5 text-indigo-400" /> RAM
               </div>
-              <div className="text-sm sm:text-lg font-black text-indigo-300">1.8 GB</div>
+              <div className="text-sm sm:text-lg font-semibold text-indigo-300">1.8 GB</div>
               <span className="text-[10px] text-gray-500 font-mono">/ 8.0 GB</span>
             </div>
 
@@ -148,7 +148,7 @@ export function SandboxPage() {
               <div className="flex items-center justify-center gap-1 sm:gap-1.5 text-[10px] sm:text-xs text-gray-400 font-bold uppercase mb-0.5">
                 <HardDrive className="w-3 sm:w-3.5 h-3 sm:h-3.5 text-amber-400" /> Disk
               </div>
-              <div className="text-sm sm:text-lg font-black text-amber-300">32%</div>
+              <div className="text-sm sm:text-lg font-semibold text-amber-300">32%</div>
               <span className="text-[10px] text-gray-500 font-mono">12.5 / 40G</span>
             </div>
           </div>
@@ -162,7 +162,7 @@ export function SandboxPage() {
           <UbuntuTerminal
             initialCommand={injectedCommand}
             heightClass="h-[420px] sm:h-[500px] lg:h-[560px]"
-            className="w-full shadow-2xl"
+            className="w-full shadow-lg"
           />
 
           {/* Terminal Footer Tips */}
@@ -217,7 +217,7 @@ export function SandboxPage() {
               <Card className="border border-gray-200 dark:border-gray-800 shadow-sm rounded-2xl">
                 <CardHeader className="pb-3 border-b border-gray-100 dark:border-gray-800">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-sm font-extrabold text-gray-900 dark:text-white flex items-center gap-2">
+                    <h3 className="text-sm font-semibold text-gray-900 dark:text-white flex items-center gap-2">
                       <Sparkles className="w-4 h-4 text-amber-500" />
                       Guided Hands-On Labs
                     </h3>
@@ -268,7 +268,7 @@ export function SandboxPage() {
                           <button
                             type="button"
                             onClick={() => handleRunCommand(cmd)}
-                            className="p-1 rounded bg-gray-800 hover:bg-emerald-600 hover:text-white text-gray-300 transition-colors flex items-center gap-1 text-[10px] font-sans flex-shrink-0"
+                            className="p-1 rounded bg-gray-800 hover:bg-primary-600 hover:text-white text-gray-300 transition-colors flex items-center gap-1 text-[10px] font-sans flex-shrink-0"
                             title="Run command in terminal"
                           >
                             <Play className="w-3 h-3 fill-current" />
@@ -298,7 +298,7 @@ export function SandboxPage() {
             <Card className="border border-gray-200 dark:border-gray-800 shadow-sm rounded-2xl overflow-hidden">
               <CardHeader className="p-4 pb-3 border-b border-gray-100 dark:border-gray-800">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-xs font-extrabold uppercase tracking-wider text-gray-900 dark:text-white flex items-center gap-1.5">
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-900 dark:text-white flex items-center gap-1.5">
                     <Layers className="w-4 h-4 text-primary-600" /> Process Table (ps)
                   </h3>
                   <span className="text-[10px] font-mono text-gray-400">Live VM</span>
@@ -339,7 +339,7 @@ export function SandboxPage() {
             <Card className="border border-gray-200 dark:border-gray-800 shadow-sm rounded-2xl overflow-hidden">
               <CardHeader className="p-4 pb-3 border-b border-gray-100 dark:border-gray-800">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-xs font-extrabold uppercase tracking-wider text-gray-900 dark:text-white flex items-center gap-1.5">
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-900 dark:text-white flex items-center gap-1.5">
                     <Server className="w-4 h-4 text-emerald-600" /> Systemd Units
                   </h3>
                   <span className="text-[10px] font-mono text-gray-400">systemctl</span>
@@ -370,7 +370,7 @@ export function SandboxPage() {
                       ) : (
                         <button
                           onClick={() => handleRunCommand(`sudo systemctl start ${svc.name}`)}
-                          className="px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-semibold transition-colors"
+                          className="px-2.5 py-1 rounded bg-primary-600 hover:bg-primary-700 text-white text-[10px] font-semibold transition-colors"
                         >
                           Start
                         </button>

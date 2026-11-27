@@ -1,0 +1,34 @@
+{
+  "m16/p1/s1": {
+    "keyNotes": [
+      "Use #!/usr/bin/env bash when the script requires Bash resolved through PATH.",
+      "set -euo pipefail changes error handling for failed commands, unset variables, and pipelines.",
+      "Check positional arguments such as $1 before using them under set -u."
+    ],
+    "takeaway": "Verify input arguments and error-handling assumptions before running a Bash automation script unattended."
+  },
+  "m16/p2/s1": {
+    "keyNotes": [
+      "Declare function variables with local to avoid changing the calling shell’s variables.",
+      "Use read -r in a while loop to avoid treating backslashes as escapes.",
+      "Return a nonzero status such as return 1 when a function cannot complete its work."
+    ],
+    "takeaway": "Use local variables and explicit function return statuses so other script steps can rely on the result."
+  },
+  "m16/p3/s1": {
+    "keyNotes": [
+      "Use trap to register cleanup on EXIT, INT, or TERM.",
+      "Keep cleanup scoped to files the script created, such as its own lock file.",
+      "Use predictable exit status and logging for health checks and backup rotation."
+    ],
+    "takeaway": "Give unattended Bash automation scoped cleanup and a result that downstream monitoring can interpret."
+  },
+  "m16/p4/s1": {
+    "keyNotes": [
+      "Use chmod +x to allow direct invocation as ./script.sh.",
+      "Use bash script.sh to run the file through Bash without needing the execute bit.",
+      "source runs in the current shell, while a parenthesized subshell isolates its working-directory changes."
+    ],
+    "takeaway": "Choose direct execution, an interpreter, sourcing, or a subshell according to which shell should retain side effects."
+  }
+}

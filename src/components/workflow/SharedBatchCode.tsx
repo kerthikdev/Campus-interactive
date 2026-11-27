@@ -1,0 +1,4 @@
+import React,{useState} from 'react';
+import {Copy,KeyRound} from 'lucide-react';
+import {Button} from '../ui/Button';
+export function SharedBatchCode({value}:{value:{code:string;expiresAt?:string}}){const [notice,setNotice]=useState('');return <section className="shared-batch-code"><KeyRound size={25}/><div><h3>One code for trainers and students</h3><p>Share this code with both. After signup, each person enters it on the batch connection screen. Trainers always need admin approval.</p><code>{value.code}</code>{value.expiresAt&&<small>Expires {new Date(value.expiresAt).toLocaleString()}</small>}<Button variant="outline" onClick={async()=>{try{await navigator.clipboard.writeText(value.code);setNotice('Batch code copied.');}catch{setNotice('Select the code above and copy it manually.');}}}><Copy size={15}/>Copy shared batch code</Button>{notice&&<p role="status">{notice}</p>}</div></section>;}

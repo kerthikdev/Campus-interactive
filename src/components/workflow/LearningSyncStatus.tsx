@@ -1,0 +1,5 @@
+import React,{useEffect,useState} from 'react';
+import {useAuth} from '../../context/AuthContext';
+import {hasPendingProgress,flushPendingProgress} from '../../lib/userProgress';
+import {Button} from '../ui/Button';
+export function LearningSyncStatus(){const {user}=useAuth();const uid=user?.id||'';const [pending,setPending]=useState(()=>hasPendingProgress(uid));const [busy,setBusy]=useState(false);useEffect(()=>{const update=()=>setPending(hasPendingProgress(uid));const retry=()=>{if(uid)void flushPendingProgress(uid);};window.addEventListener('oriviancampus:progress-sync',update);window.addEventListener('online',retry);update();return()=>{window.removeEventListener('oriviancampus:progress-sync',update);window.removeEventListener('online',retry);};},[uid]);if(!pending)return null;return <div className="v4-sync-notice" role="status"><span>Learning changes are saved in this browser and waiting to sync. Reports update after sync succeeds.</span><Button size="sm" variant="outline" isLoading={busy} onClick={async()=>{setBusy(true);try{await flushPendingProgress(uid);}finally{setBusy(false);}}}>Retry sync</Button></div>;}

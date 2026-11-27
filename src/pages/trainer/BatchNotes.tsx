@@ -1,0 +1,21 @@
+import React,{useState} from 'react';
+import {Plus,Lock,Users,Search} from 'lucide-react';
+import {Button} from '../../components/ui/Button';
+import {MarkdownViewer} from '../../components/ui/MarkdownViewer';
+import {Badge,Empty} from '../management/shared';
+import {when} from './shared';
+const sections:Record<string,{kind:string;title:string;description:string;action:string}>={
+ followups:{kind:'followup',title:'Mentoring follow-ups',description:'Keep a private support plan, next action and outcome for each student.',action:'Add follow-up'},
+ announcements:{kind:'announcement',title:'Batch announcements',description:'Save a private draft or publish a message to students enrolled in this batch.',action:'Write announcement'},
+ resources:{kind:'resource',title:'Private teaching resources',description:'Organize your preparation notes and useful links. These notes stay private to you.',action:'Add resource'},
+};
+export function BatchNotes({batch:b,tab,onAction}:{batch:any;tab:string;onAction:(action:any)=>void}){
+ const section=sections[tab];const [query,setQuery]=useState(''),[status,setStatus]=useState('all');
+ const rows=b.records.filter((record:any)=>record.kind===section.kind&&(status==='all'||record.status===status)&&(record.title+' '+record.body+' '+(b.students.find((student:any)=>student.id===record.student_id)?.name||'')).toLowerCase().includes(query.trim().toLowerCase())).sort((a:any,c:any)=>Date.parse(c.updatedAt)-Date.parse(a.updatedAt));
+ const closed=tab==='announcements'&&['completed','canceled'].includes(b.status);
+ return <section className="mp-panel batch-notes"><header className="tp-panel-heading"><div><h2 className="tp-section-title">{section.title}</h2><p className="tp-definition">{section.description}</p></div><Button disabled={closed} onClick={()=>onAction({kind:section.kind})}><Plus size={15}/>{section.action}</Button></header>
+  <div className="batch-record-filters"><label className="trainer-batch-search"><Search size={17}/><span className="sr-only">Search {section.title.toLowerCase()}</span><input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder={tab==='followups'?'Find a student or follow-up':'Find by title or content'}/></label>{tab!=='resources'&&<label className="mp-field"><span>Status</span><select value={status} onChange={e=>setStatus(e.target.value)}><option value="all">All records</option>{(tab==='followups'?['open','resolved']:['draft','published']).map(value=><option key={value} value={value}>{value==='draft'?'Private drafts':value==='published'?'Published to batch':value==='open'?'Open follow-ups':'Resolved'}</option>)}</select></label>}</div>
+  {!rows.length&&<Empty title={query||status!=='all'?'No records match your filters.':'No '+(tab==='followups'?'follow-ups':tab==='resources'?'resources':'announcements')+' yet.'}>{query||status!=='all'?<button className="mp-inline-link" onClick={()=>{setQuery('');setStatus('all');}}>Clear filters</button>:closed?'Teaching history is preserved. This batch is closed for new announcements.':section.description}</Empty>}
+  <div className="batch-note-list">{rows.map((record:any)=><article key={record.id}><header><div><h3>{record.title}</h3><p>{record.kind==='followup'?(b.students.find((student:any)=>student.id===record.student_id)?.name||'Batch student')+' · ':''}{when(record.updatedAt,b.timezone)}{record.due_at?' · Due '+when(record.due_at,b.timezone):''}</p></div><Badge>{record.status}</Badge></header><span className="batch-visibility">{record.kind==='announcement'&&record.status==='published'?<><Users size={13}/>Visible to enrolled students</>:<><Lock size={13}/>Private teaching note</>}</span><details><summary>Read {tab==='announcements'?'message':'notes'}</summary><MarkdownViewer content={record.body||'No additional notes.'} compactTitle/>{record.kind==='followup'&&<dl className="batch-followup-details"><dt>Planned action</dt><dd>{record.fields?.plannedAction}</dd>{record.fields?.outcome&&<><dt>Outcome</dt><dd>{record.fields.outcome}</dd></>}</dl>}</details>{record.canEdit!==false&&<Button variant="outline" size="sm" disabled={closed} onClick={()=>onAction({kind:record.kind,record})}>{tab==='followups'?'Update support plan':record.status==='published'?'Edit published message':'Edit draft'}</Button>}</article>)}</div>
+ </section>;
+}

@@ -1,0 +1,23 @@
+import {syllabusLessons} from './syllabusDelivery';
+
+export const batchFeaturePermissions:Record<string,string[]>={overview:['batch.read'],students:['students.read'],invitations:['invites.write'],curriculum:['batch.read'],sessions:['batch.read'],assessments:['work.create','work.review'],projects:['work.create','work.review'],reviews:['work.review'],tasks:['work.create','work.review'],blogs:['posts.write'],leaves:['leaves.review'],followups:['followups.write'],announcements:['posts.write'],resources:['lesson.prepare'],reports:['students.read','work.review']};
+export const batchFeatures=[{tab:'overview',label:'Batch overview'},{tab:'students',label:'Student profiles'},{tab:'invitations',label:'Invite students'},{tab:'curriculum',label:'Curriculum & lesson plans'},{tab:'sessions',label:'Classes & attendance'},{tab:'assessments',label:'Assignments'},{tab:'tasks',label:'Tasks & verification'},{tab:'projects',label:'Projects & milestones'},{tab:'reviews',label:'Submission reviews'},{tab:'blogs',label:'Learning posts'},{tab:'leaves',label:'Leave approvals'},{tab:'followups',label:'Mentoring follow-ups'},{tab:'announcements',label:'Announcements'},{tab:'resources',label:'Private resources'},{tab:'reports',label:'Batch reports'}];
+export const batchSections=[{id:'overview',label:'Overview',tabs:['overview']},{id:'teaching',label:'Teaching',tabs:['sessions','curriculum','resources']},{id:'students',label:'Students',tabs:['students','invitations']},{id:'work',label:'Work',tabs:['assessments','tasks','projects','reviews']},{id:'updates',label:'Updates',tabs:['announcements','blogs']},{id:'support',label:'Support',tabs:['leaves','followups']},{id:'reports',label:'Reports',tabs:['reports']}];
+export function batchFeatureAllowed(tab:string,permissions?:string[]){return Boolean(batchFeaturePermissions[tab])&&(!permissions||batchFeaturePermissions[tab].some(permission=>permissions.includes(permission)));}
+export function resolveBatchTab(tab:string,permissions?:string[]){return batchFeatureAllowed(tab,permissions)?tab:batchFeatures.find(feature=>batchFeatureAllowed(feature.tab,permissions))?.tab||'';}
+export function batchTabSearch(tab:string,changes:Record<string,string>={}){return new URLSearchParams({tab,...changes});}
+export function batchCourseLabel(batch:any){const courses=batch.courses||[];return courses.length>1?courses.slice(0,2).map((course:any)=>course.title).join(' · ')+(courses.length>2?' +'+(courses.length-2)+' more':''):batch.courseTitle;}
+export function batchClassRows(sessions:any[],filter:string,query='',now=new Date()){
+ const words=query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+ return sessions.filter(session=>words.every(word=>(session.topic+' '+session.trainerName).toLowerCase().includes(word))&&(filter==='all'||filter==='upcoming'?filter==='all'||session.status==='scheduled'&&Date.parse(session.endsAt)>now.getTime():filter==='unconfirmed'?session.status==='scheduled'&&Date.parse(session.endsAt)<=now.getTime():session.status===filter)).sort((a,b)=>filter==='upcoming'?Date.parse(a.startsAt)-Date.parse(b.startsAt):Date.parse(b.startsAt)-Date.parse(a.startsAt));
+}
+export function batchOverviewModel(batch:any,work:any,control:any,now=new Date()){
+ const learners=(batch.students||[]).filter((student:any)=>student.enrollmentStatus==='enrolled');
+ const lessons=new Set(syllabusLessons(batch).map((row:any)=>row.lessonId));
+ const taught=new Set((batch.records||[]).filter((record:any)=>record.kind==='delivery'&&record.status==='taught'&&lessons.has(record.lesson_id)).map((record:any)=>record.lesson_id));
+ const sessions=batch.sessions||[];const scheduled=sessions.filter((session:any)=>session.status==='scheduled'&&Date.parse(session.endsAt)>now.getTime()).sort((a:any,b:any)=>Date.parse(a.startsAt)-Date.parse(b.startsAt));
+ const missed=sessions.filter((session:any)=>session.status==='scheduled'&&Date.parse(session.endsAt)<=now.getTime());
+ const attempts=(work?.attempts||[]).filter((attempt:any)=>attempt.batchId===batch.id&&['received','under_review'].includes(attempt.status)).sort((a:any,b:any)=>Date.parse(a.receivedAt)-Date.parse(b.receivedAt));
+ const items=(work?.items||[]).filter((item:any)=>item.batchIds?.includes(batch.id));
+ return {learners,lessons:lessons.size,taught:taught.size,next:scheduled[0],scheduled,missed,pendingReviews:work?attempts.length:null,pendingLeaves:control?(control.leaves||[]).filter((leave:any)=>leave.status==='pending').length:null,items,attendanceMissing:learners.reduce((sum:number,student:any)=>sum+(student.attendance?.missing||0),0),openFollowups:(batch.records||[]).filter((record:any)=>record.kind==='followup'&&record.status==='open'),completedClasses:sessions.filter((session:any)=>session.status==='completed').length};
+}

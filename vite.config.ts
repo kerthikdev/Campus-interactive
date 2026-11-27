@@ -4,6 +4,7 @@ import path from 'path'
 
 export default defineConfig({
   plugins: [react()],
+  build: {manifest: true},
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
@@ -12,12 +13,26 @@ export default defineConfig({
   server: {
     host: '0.0.0.0',
     port: 5173,
+    fs: {
+      // API data and encryption keys are not frontend assets.
+      deny: ['.env', '.env.*', '*.{crt,pem,key}', '**/.git/**', '**/backend/**', '**/appsail/**', '**/tmp/**'],
+    },
     proxy: {
       '/api': {
-        target: 'http://127.0.0.1:8000',
+        target: process.env.VITE_API_PROXY_TARGET || 'http://127.0.0.1:8000',
         changeOrigin: true,
+        xfwd: true,
         secure: false,
         ws: true,
+        configure(proxy) {
+          proxy.on('error', (_error, _request, response) => {
+            // A local upstream failure must be a JSON service error, not an empty 500.
+            if ('writeHead' in response && !response.headersSent && !response.writableEnded) {
+              response.writeHead(503, {'Content-Type': 'application/json', 'Cache-Control': 'no-store'});
+              response.end(JSON.stringify({detail: 'The local API connection is unavailable. Restart the app with npm run dev from the project folder.'}));
+            }
+          });
+        },
       },
     },
   },

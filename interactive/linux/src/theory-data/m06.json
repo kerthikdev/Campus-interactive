@@ -1,0 +1,1031 @@
+{
+  "pages": {
+    "m06/overview/s1": {
+      "markdown": "# Linux Administration Masterclass — Module 6: Disk & Storage Management\n\nBeginner → Intermediate → Advanced → Production DevOps / Cloud / SRE\n\nLinux Disk & Storage Management involves discovering disks, creating partitions, formatting filesystems, mounting storage, managing logical volumes, designing RAID arrays, monitoring capacity, and recovering from storage failures.\n\nIn production, storage mistakes can cause **permanent data loss, application outages, database corruption, and failed deployments**. For this module, perform destructive exercises only on disposable disks or test volumes, never on your operating system's root disk.\n\n## Complete syllabus\n\n1. Linux storage fundamentals and architecture\n2. Block devices, partitions, filesystems and mount points\n3. Disk discovery with lsblk, blkid and fdisk\n4. Partition tables: MBR vs GPT\n5. Partition management using fdisk and parted\n6. Filesystems: ext4, XFS, inode and journaling concepts\n7. Creating and inspecting filesystems\n8. Mounting, unmounting and /etc/fstab\n9. LVM: PV, VG, LV and storage expansion\n10. LVM snapshots and recovery considerations\n11. RAID levels, mdadm and fault tolerance\n12. Storage monitoring: df, du, lsblk, iostat\n13. Inode exhaustion, deleted files and I/O bottlenecks\n14. AWS EBS storage management\n15. Production troubleshooting and incident response\n16. Hands-on labs, interviews and final capstone\n",
+      "html": "<h3 id=\"theory-linux-administration-masterclass-module-6-disk-storage-management\">Linux Administration Masterclass — Module 6: Disk &amp; Storage Management</h3><p>Beginner → Intermediate → Advanced → Production DevOps / Cloud / SRE</p>\n<p>Linux Disk &amp; Storage Management involves discovering disks, creating partitions, formatting filesystems, mounting storage, managing logical volumes, designing RAID arrays, monitoring capacity, and recovering from storage failures.</p>\n<p>In production, storage mistakes can cause <strong>permanent data loss, application outages, database corruption, and failed deployments</strong>. For this module, perform destructive exercises only on disposable disks or test volumes, never on your operating system&#39;s root disk.</p>\n<h4 id=\"theory-complete-syllabus\">Complete syllabus</h4><ol>\n<li>Linux storage fundamentals and architecture</li>\n<li>Block devices, partitions, filesystems and mount points</li>\n<li>Disk discovery with lsblk, blkid and fdisk</li>\n<li>Partition tables: MBR vs GPT</li>\n<li>Partition management using fdisk and parted</li>\n<li>Filesystems: ext4, XFS, inode and journaling concepts</li>\n<li>Creating and inspecting filesystems</li>\n<li>Mounting, unmounting and /etc/fstab</li>\n<li>LVM: PV, VG, LV and storage expansion</li>\n<li>LVM snapshots and recovery considerations</li>\n<li>RAID levels, mdadm and fault tolerance</li>\n<li>Storage monitoring: df, du, lsblk, iostat</li>\n<li>Inode exhaustion, deleted files and I/O bottlenecks</li>\n<li>AWS EBS storage management</li>\n<li>Production troubleshooting and incident response</li>\n<li>Hands-on labs, interviews and final capstone</li>\n</ol>\n",
+      "headings": [
+        {
+          "id": "theory-linux-administration-masterclass-module-6-disk-storage-management",
+          "label": "Linux Administration Masterclass — Module 6: Disk & Storage Management",
+          "depth": 1
+        },
+        {
+          "id": "theory-complete-syllabus",
+          "label": "Complete syllabus",
+          "depth": 2
+        }
+      ]
+    },
+    "m06/p1/s1": {
+      "markdown": "## 1. Linux storage fundamentals\n\nBefore learning commands, understand the layers between an application and a physical or virtual disk.\n\n| Storage layer | Role or example |\n| --- | --- |\n| Application | Database, web server and application files |\n| Linux Virtual Filesystem (VFS) | Common filesystem interface for applications |\n| Filesystem | ext4, XFS, Btrfs and others |\n| Volume / partition layer | LVM logical volume, partition or RAID device |\n| Linux block layer | I/O scheduling and block-device operations |\n| Storage device | EBS volume, NVMe SSD, SATA disk or virtual disk |\n\nConceptual model: actual storage stacks can combine partitions, RAID, LVM, encryption and other device-mapper layers in different orders.\n\n### 1.1 Disk vs partition vs filesystem vs mount point\n\n| Concept        | Explanation                                          | Example             |\n| -------------- | ---------------------------------------------------- | ------------------- |\n| Disk           | Physical or virtual block device                     | `/dev/nvme1n1`      |\n| Partition      | Defined region of a disk                             | `/dev/nvme1n1p1`    |\n| Filesystem     | Structure organizing files and directories           | XFS, ext4           |\n| Mount point    | Directory where a filesystem becomes accessible      | `/data`             |\n| Logical volume | Virtual block device provided by LVM                 | `/dev/vgdata/lvapp` |\n| RAID array     | Storage device combining multiple underlying devices | `/dev/md0`          |\n\nA filesystem can be created directly on a disk, partition, logical volume, or RAID device. Partitioning is common but not always required.\n",
+      "html": "<h3 id=\"theory-1-linux-storage-fundamentals\">1. Linux storage fundamentals</h3><p>Before learning commands, understand the layers between an application and a physical or virtual disk.</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Storage layer</th>\n<th>Role or example</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Application</td>\n<td>Database, web server and application files</td>\n</tr>\n<tr>\n<td>Linux Virtual Filesystem (VFS)</td>\n<td>Common filesystem interface for applications</td>\n</tr>\n<tr>\n<td>Filesystem</td>\n<td>ext4, XFS, Btrfs and others</td>\n</tr>\n<tr>\n<td>Volume / partition layer</td>\n<td>LVM logical volume, partition or RAID device</td>\n</tr>\n<tr>\n<td>Linux block layer</td>\n<td>I/O scheduling and block-device operations</td>\n</tr>\n<tr>\n<td>Storage device</td>\n<td>EBS volume, NVMe SSD, SATA disk or virtual disk</td>\n</tr>\n</tbody></table>\n</div>\n<p>Conceptual model: actual storage stacks can combine partitions, RAID, LVM, encryption and other device-mapper layers in different orders.</p>\n<h4 id=\"theory-1-1-disk-vs-partition-vs-filesystem-vs-mount-point\">1.1 Disk vs partition vs filesystem vs mount point</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Concept</th>\n<th>Explanation</th>\n<th>Example</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Disk</td>\n<td>Physical or virtual block device</td>\n<td><code>/dev/nvme1n1</code></td>\n</tr>\n<tr>\n<td>Partition</td>\n<td>Defined region of a disk</td>\n<td><code>/dev/nvme1n1p1</code></td>\n</tr>\n<tr>\n<td>Filesystem</td>\n<td>Structure organizing files and directories</td>\n<td>XFS, ext4</td>\n</tr>\n<tr>\n<td>Mount point</td>\n<td>Directory where a filesystem becomes accessible</td>\n<td><code>/data</code></td>\n</tr>\n<tr>\n<td>Logical volume</td>\n<td>Virtual block device provided by LVM</td>\n<td><code>/dev/vgdata/lvapp</code></td>\n</tr>\n<tr>\n<td>RAID array</td>\n<td>Storage device combining multiple underlying devices</td>\n<td><code>/dev/md0</code></td>\n</tr>\n</tbody></table>\n</div>\n<p>A filesystem can be created directly on a disk, partition, logical volume, or RAID device. Partitioning is common but not always required.</p>\n",
+      "headings": [
+        {
+          "id": "theory-1-linux-storage-fundamentals",
+          "label": "1. Linux storage fundamentals",
+          "depth": 2
+        },
+        {
+          "id": "theory-1-1-disk-vs-partition-vs-filesystem-vs-mount-point",
+          "label": "1.1 Disk vs partition vs filesystem vs mount point",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p1/s2": {
+      "markdown": "### 1.2 Linux device naming\n\nCommon examples:\n\n```text\n/dev/sda          SATA/SCSI-style disk\n/dev/sda1         First partition\n/dev/nvme0n1      NVMe namespace\n/dev/nvme0n1p1    First NVMe partition\n/dev/vdb          Virtio block device\n/dev/md0          Software RAID device\n/dev/mapper/...   Device-mapper device\n```\n\nDevice names can change between boots or attachment events. For persistent mounts, UUIDs and other stable identifiers are generally preferable.\n",
+      "html": "<h3 id=\"theory-1-2-linux-device-naming\">1.2 Linux device naming</h3><p>Common examples:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/dev/sda          SATA/SCSI-style disk\n/dev/sda1         First partition\n/dev/nvme0n1      NVMe namespace\n/dev/nvme0n1p1    First NVMe partition\n/dev/vdb          Virtio block device\n/dev/md0          Software RAID device\n/dev/mapper/...   Device-mapper device\n</code></pre></figure>\n<p>Device names can change between boots or attachment events. For persistent mounts, UUIDs and other stable identifiers are generally preferable.</p>\n",
+      "headings": [
+        {
+          "id": "theory-1-2-linux-device-naming",
+          "label": "1.2 Linux device naming",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p2/s1": {
+      "markdown": "## 2. Discover disks and storage devices\n\nThe first rule of storage administration is to identify the correct device before changing it.\n\n### 2.1 `lsblk`\n\n```bash\nlsblk\n```\n\nIllustrative output:\n\n```text\nNAME         MAJ:MIN RM SIZE RO TYPE MOUNTPOINTS\nnvme0n1      259:0    0  30G  0 disk\n├─nvme0n1p1  259:1    0  29G  0 part /\n└─nvme0n1p2  259:2    0   1G  0 part /boot\nnvme1n1      259:3    0  20G  0 disk\n```\n\nInterpretation:\n\n- `nvme0n1` is a disk containing mounted partitions.\n- `nvme1n1` is another disk, shown without partitions.\n- `TYPE` identifies disks, partitions, LVM devices, and other block-device types.\n- `MOUNTPOINTS` identifies current mount locations.\n\nUseful commands:\n\n```bash\nlsblk -f\nlsblk -o NAME,SIZE,TYPE,FSTYPE,UUID,MOUNTPOINTS\nlsblk -p\n```\n\n`lsblk -f` shows filesystem types and UUIDs where available.\n",
+      "html": "<h3 id=\"theory-2-discover-disks-and-storage-devices\">2. Discover disks and storage devices</h3><p>The first rule of storage administration is to identify the correct device before changing it.</p>\n<h4 id=\"theory-2-1-lsblk\">2.1 <code>lsblk</code></h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsblk\n</code></pre></figure>\n<p>Illustrative output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>NAME         MAJ:MIN RM SIZE RO TYPE MOUNTPOINTS\nnvme0n1      259:0    0  30G  0 disk\n├─nvme0n1p1  259:1    0  29G  0 part /\n└─nvme0n1p2  259:2    0   1G  0 part /boot\nnvme1n1      259:3    0  20G  0 disk\n</code></pre></figure>\n<p>Interpretation:</p>\n<ul>\n<li><code>nvme0n1</code> is a disk containing mounted partitions.</li>\n<li><code>nvme1n1</code> is another disk, shown without partitions.</li>\n<li><code>TYPE</code> identifies disks, partitions, LVM devices, and other block-device types.</li>\n<li><code>MOUNTPOINTS</code> identifies current mount locations.</li>\n</ul>\n<p>Useful commands:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsblk -f\nlsblk -o NAME,SIZE,TYPE,FSTYPE,UUID,MOUNTPOINTS\nlsblk -p\n</code></pre></figure>\n<p><code>lsblk -f</code> shows filesystem types and UUIDs where available.</p>\n",
+      "headings": [
+        {
+          "id": "theory-2-discover-disks-and-storage-devices",
+          "label": "2. Discover disks and storage devices",
+          "depth": 2
+        },
+        {
+          "id": "theory-2-1-lsblk",
+          "label": "2.1 lsblk",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p2/s2": {
+      "markdown": "### 2.2 `blkid`\n\n```bash\nsudo blkid\n```\n\nExample:\n\n```text\n/dev/nvme1n1p1: UUID=\"...\" TYPE=\"xfs\" PARTUUID=\"...\"\n```\n\n`UUID` identifies a filesystem, while `PARTUUID` identifies a partition. They are not interchangeable concepts.\n",
+      "html": "<h3 id=\"theory-2-2-blkid\">2.2 <code>blkid</code></h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo blkid\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/dev/nvme1n1p1: UUID=&quot;...&quot; TYPE=&quot;xfs&quot; PARTUUID=&quot;...&quot;\n</code></pre></figure>\n<p><code>UUID</code> identifies a filesystem, while <code>PARTUUID</code> identifies a partition. They are not interchangeable concepts.</p>\n",
+      "headings": [
+        {
+          "id": "theory-2-2-blkid",
+          "label": "2.2 blkid",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p2/s3": {
+      "markdown": "### 2.3 `fdisk -l`\n\n```bash\nsudo fdisk -l\n```\n\nShows disk geometry, partition tables and partition information.\n",
+      "html": "<h3 id=\"theory-2-3-fdisk-l\">2.3 <code>fdisk -l</code></h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo fdisk -l\n</code></pre></figure>\n<p>Shows disk geometry, partition tables and partition information.</p>\n",
+      "headings": [
+        {
+          "id": "theory-2-3-fdisk-l",
+          "label": "2.3 fdisk -l",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p2/s4": {
+      "markdown": "### 2.4 `findmnt`\n\n```bash\nfindmnt\n```\n\nInspect the filesystem containing a specific path:\n\n```bash\nfindmnt -T /var/log\n```\n\nThis is particularly useful when diagnosing which mounted volume contains an application's data.\n",
+      "html": "<h3 id=\"theory-2-4-findmnt\">2.4 <code>findmnt</code></h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>findmnt\n</code></pre></figure>\n<p>Inspect the filesystem containing a specific path:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>findmnt -T /var/log\n</code></pre></figure>\n<p>This is particularly useful when diagnosing which mounted volume contains an application&#39;s data.</p>\n",
+      "headings": [
+        {
+          "id": "theory-2-4-findmnt",
+          "label": "2.4 findmnt",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p2/s5": {
+      "markdown": "### 2.5 `wipefs` — inspect signatures\n\nRead-only inspection:\n\n```bash\nsudo wipefs -n /dev/nvme1n1\n```\n\nThis displays recognized filesystem, RAID, or partition-table signatures without erasing them.\n\nDo not use `wipefs -a` casually: it removes signatures and can make existing storage inaccessible.\n",
+      "html": "<h3 id=\"theory-2-5-wipefs-inspect-signatures\">2.5 <code>wipefs</code> — inspect signatures</h3><p>Read-only inspection:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo wipefs -n /dev/nvme1n1\n</code></pre></figure>\n<p>This displays recognized filesystem, RAID, or partition-table signatures without erasing them.</p>\n<p>Do not use <code>wipefs -a</code> casually: it removes signatures and can make existing storage inaccessible.</p>\n",
+      "headings": [
+        {
+          "id": "theory-2-5-wipefs-inspect-signatures",
+          "label": "2.5 wipefs — inspect signatures",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p3/s1": {
+      "markdown": "## 3. Partition tables — MBR vs GPT\n\nA partition table describes how a disk is divided into partitions.\n\nTwo important formats are MBR and GPT.\n\n| Feature                 | MBR                                                 | GPT                                   |\n| ----------------------- | --------------------------------------------------- | ------------------------------------- |\n| Partitioning scheme     | Legacy                                              | Modern                                |\n| Large disks             | Commonly limited around 2 TiB with 512-byte sectors | Supports much larger disks            |\n| Partition entries       | Typically four primary entries                      | Usually many more                     |\n| Metadata redundancy     | Limited                                             | Primary and backup GPT headers/tables |\n| Integrity checks        | No comparable GPT CRC design                        | CRC-protected metadata                |\n| Common boot association | Legacy BIOS                                         | UEFI, though other combinations exist |\n\n**Recommendation:** Use GPT for most new Linux data disks unless compatibility requirements dictate otherwise.\n\n### 3.1 What happens when creating a partition?\n\nPartitioning modifies disk metadata that describes regions of a block device.\n\nIt does not automatically create a filesystem.\n\nTypical sequence:\n\n```text\nDisk\n  ↓\nPartition table\n  ↓\nPartition\n  ↓\nFilesystem\n  ↓\nMount point\n```\n\nIf the disk is already in use, changing partition metadata can damage data or prevent the system from booting.\n",
+      "html": "<h3 id=\"theory-3-partition-tables-mbr-vs-gpt\">3. Partition tables — MBR vs GPT</h3><p>A partition table describes how a disk is divided into partitions.</p>\n<p>Two important formats are MBR and GPT.</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Feature</th>\n<th>MBR</th>\n<th>GPT</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Partitioning scheme</td>\n<td>Legacy</td>\n<td>Modern</td>\n</tr>\n<tr>\n<td>Large disks</td>\n<td>Commonly limited around 2 TiB with 512-byte sectors</td>\n<td>Supports much larger disks</td>\n</tr>\n<tr>\n<td>Partition entries</td>\n<td>Typically four primary entries</td>\n<td>Usually many more</td>\n</tr>\n<tr>\n<td>Metadata redundancy</td>\n<td>Limited</td>\n<td>Primary and backup GPT headers/tables</td>\n</tr>\n<tr>\n<td>Integrity checks</td>\n<td>No comparable GPT CRC design</td>\n<td>CRC-protected metadata</td>\n</tr>\n<tr>\n<td>Common boot association</td>\n<td>Legacy BIOS</td>\n<td>UEFI, though other combinations exist</td>\n</tr>\n</tbody></table>\n</div>\n<p><strong>Recommendation:</strong> Use GPT for most new Linux data disks unless compatibility requirements dictate otherwise.</p>\n<h4 id=\"theory-3-1-what-happens-when-creating-a-partition\">3.1 What happens when creating a partition?</h4><p>Partitioning modifies disk metadata that describes regions of a block device.</p>\n<p>It does not automatically create a filesystem.</p>\n<p>Typical sequence:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Disk\n  ↓\nPartition table\n  ↓\nPartition\n  ↓\nFilesystem\n  ↓\nMount point\n</code></pre></figure>\n<p>If the disk is already in use, changing partition metadata can damage data or prevent the system from booting.</p>\n",
+      "headings": [
+        {
+          "id": "theory-3-partition-tables-mbr-vs-gpt",
+          "label": "3. Partition tables — MBR vs GPT",
+          "depth": 2
+        },
+        {
+          "id": "theory-3-1-what-happens-when-creating-a-partition",
+          "label": "3.1 What happens when creating a partition?",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p4/s1": {
+      "markdown": "## 4. Partition management with `fdisk`\n\n`fdisk` is an interactive partition-management utility.\n\n### 4.1 Inspect a disk\n\n```bash\nsudo fdisk -l /dev/nvme1n1\n```\n",
+      "html": "<h3 id=\"theory-4-partition-management-with-fdisk\">4. Partition management with <code>fdisk</code></h3><p><code>fdisk</code> is an interactive partition-management utility.</p>\n<h4 id=\"theory-4-1-inspect-a-disk\">4.1 Inspect a disk</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo fdisk -l /dev/nvme1n1\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-4-partition-management-with-fdisk",
+          "label": "4. Partition management with fdisk",
+          "depth": 2
+        },
+        {
+          "id": "theory-4-1-inspect-a-disk",
+          "label": "4.1 Inspect a disk",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p4/s2": {
+      "markdown": "### 4.2 Create a partition — disposable disk only\n\n**Warning:** The following workflow modifies a disk. Use it only on a verified empty lab disk.\n\n```text\nsudo fdisk /dev/nvme1n1\n```\n\nTypical interactive choices:\n\n| Key | Function                             |\n| --- | ------------------------------------ |\n| `p` | Print partition table                |\n| `g` | Create GPT partition table           |\n| `n` | Create new partition                 |\n| `d` | Delete partition                     |\n| `t` | Change partition type                |\n| `w` | Write changes to disk                |\n| `q` | Quit without writing pending changes |\n\nExample workflow for an empty disk:\n\n1. Enter `p` to inspect.\n2. Enter `g` to create a GPT partition table, only if the disk is intentionally disposable.\n3. Enter `n` to create a partition.\n4. Accept or specify partition boundaries.\n5. Enter `p` to review.\n6. Enter `w` to commit.\n\nThe `g` action replaces the existing partition table. Never run it on a disk containing data you need.\n\nAfter writing, verify:\n\n```bash\nlsblk -f\n```\n\nIf the kernel cannot reread the partition table because the disk is busy, investigate before proceeding. Do not force changes on a mounted production disk.\n",
+      "html": "<h3 id=\"theory-4-2-create-a-partition-disposable-disk-only\">4.2 Create a partition — disposable disk only</h3><p><strong>Warning:</strong> The following workflow modifies a disk. Use it only on a verified empty lab disk.</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo fdisk /dev/nvme1n1\n</code></pre></figure>\n<p>Typical interactive choices:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Key</th>\n<th>Function</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>p</code></td>\n<td>Print partition table</td>\n</tr>\n<tr>\n<td><code>g</code></td>\n<td>Create GPT partition table</td>\n</tr>\n<tr>\n<td><code>n</code></td>\n<td>Create new partition</td>\n</tr>\n<tr>\n<td><code>d</code></td>\n<td>Delete partition</td>\n</tr>\n<tr>\n<td><code>t</code></td>\n<td>Change partition type</td>\n</tr>\n<tr>\n<td><code>w</code></td>\n<td>Write changes to disk</td>\n</tr>\n<tr>\n<td><code>q</code></td>\n<td>Quit without writing pending changes</td>\n</tr>\n</tbody></table>\n</div>\n<p>Example workflow for an empty disk:</p>\n<ol>\n<li>Enter <code>p</code> to inspect.</li>\n<li>Enter <code>g</code> to create a GPT partition table, only if the disk is intentionally disposable.</li>\n<li>Enter <code>n</code> to create a partition.</li>\n<li>Accept or specify partition boundaries.</li>\n<li>Enter <code>p</code> to review.</li>\n<li>Enter <code>w</code> to commit.</li>\n</ol>\n<p>The <code>g</code> action replaces the existing partition table. Never run it on a disk containing data you need.</p>\n<p>After writing, verify:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsblk -f\n</code></pre></figure>\n<p>If the kernel cannot reread the partition table because the disk is busy, investigate before proceeding. Do not force changes on a mounted production disk.</p>\n",
+      "headings": [
+        {
+          "id": "theory-4-2-create-a-partition-disposable-disk-only",
+          "label": "4.2 Create a partition — disposable disk only",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p5/s1": {
+      "markdown": "## 5. Partition management with `parted`\n\n`parted` is useful for scripted or interactive partition operations.\n\nInspect:\n\n```bash\nsudo parted /dev/nvme1n1 print\n```\n\nFor an empty disposable lab disk, create GPT metadata and a partition:\n\n```text\nsudo parted -s /dev/nvme1n1 mklabel gpt\nsudo parted -s -a optimal /dev/nvme1n1 mkpart primary 1MiB 100%\n```\n\nVerify:\n\n```bash\nlsblk /dev/nvme1n1\n```\n\nThe resulting partition will typically be:\n\n```text\n/dev/nvme1n1p1\n```\n\nThe `mklabel` command is destructive to existing partition metadata.\n\n### `fdisk` vs `parted`\n\n| Tool        | Strength                                 |\n| ----------- | ---------------------------------------- |\n| `fdisk`     | Familiar interactive partition editing   |\n| `parted`    | Convenient scripted partition operations |\n| `lsblk`     | Safe discovery and verification          |\n| `blkid`     | Filesystem identity and metadata         |\n| `wipefs -n` | Non-destructive signature inspection     |\n",
+      "html": "<h3 id=\"theory-5-partition-management-with-parted\">5. Partition management with <code>parted</code></h3><p><code>parted</code> is useful for scripted or interactive partition operations.</p>\n<p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo parted /dev/nvme1n1 print\n</code></pre></figure>\n<p>For an empty disposable lab disk, create GPT metadata and a partition:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo parted -s /dev/nvme1n1 mklabel gpt\nsudo parted -s -a optimal /dev/nvme1n1 mkpart primary 1MiB 100%\n</code></pre></figure>\n<p>Verify:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsblk /dev/nvme1n1\n</code></pre></figure>\n<p>The resulting partition will typically be:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/dev/nvme1n1p1\n</code></pre></figure>\n<p>The <code>mklabel</code> command is destructive to existing partition metadata.</p>\n<h4 id=\"theory-fdisk-vs-parted\"><code>fdisk</code> vs <code>parted</code></h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Tool</th>\n<th>Strength</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>fdisk</code></td>\n<td>Familiar interactive partition editing</td>\n</tr>\n<tr>\n<td><code>parted</code></td>\n<td>Convenient scripted partition operations</td>\n</tr>\n<tr>\n<td><code>lsblk</code></td>\n<td>Safe discovery and verification</td>\n</tr>\n<tr>\n<td><code>blkid</code></td>\n<td>Filesystem identity and metadata</td>\n</tr>\n<tr>\n<td><code>wipefs -n</code></td>\n<td>Non-destructive signature inspection</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-5-partition-management-with-parted",
+          "label": "5. Partition management with parted",
+          "depth": 2
+        },
+        {
+          "id": "theory-fdisk-vs-parted",
+          "label": "fdisk vs parted",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p6/s1": {
+      "markdown": "## 6. Linux filesystems — ext4 and XFS\n\nA filesystem organizes data into files, directories, metadata, and allocation structures.\n\nTwo common Linux filesystems are ext4 and XFS.\n\n### ext4\n\nMature, general-purpose journaling filesystem widely used on Linux.\n\nSupports online growth and offline shrinking with appropriate tools.\n",
+      "html": "<h3 id=\"theory-6-linux-filesystems-ext4-and-xfs\">6. Linux filesystems — ext4 and XFS</h3><p>A filesystem organizes data into files, directories, metadata, and allocation structures.</p>\n<p>Two common Linux filesystems are ext4 and XFS.</p>\n<h4 id=\"theory-ext4\">ext4</h4><p>Mature, general-purpose journaling filesystem widely used on Linux.</p>\n<p>Supports online growth and offline shrinking with appropriate tools.</p>\n",
+      "headings": [
+        {
+          "id": "theory-6-linux-filesystems-ext4-and-xfs",
+          "label": "6. Linux filesystems — ext4 and XFS",
+          "depth": 2
+        },
+        {
+          "id": "theory-ext4",
+          "label": "ext4",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p6/s2": {
+      "markdown": "### XFS\n\nHigh-performance journaling filesystem suited to many large filesystems and concurrent workloads.\n\nSupports online growth but not supported shrinking in normal Linux administration.\n",
+      "html": "<h3 id=\"theory-xfs\">XFS</h3><p>High-performance journaling filesystem suited to many large filesystems and concurrent workloads.</p>\n<p>Supports online growth but not supported shrinking in normal Linux administration.</p>\n",
+      "headings": [
+        {
+          "id": "theory-xfs",
+          "label": "XFS",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p6/s3": {
+      "markdown": "### 6.1 ext4 vs XFS\n\n| Feature                   | ext4              | XFS                     |\n| ------------------------- | ----------------- | ----------------------- |\n| Journaling                | Yes               | Yes                     |\n| Online expansion          | Yes               | Yes                     |\n| Shrinking                 | Supported offline | Not generally supported |\n| General-purpose workloads | Excellent         | Excellent               |\n| Large-scale parallel I/O  | Good              | Often advantageous      |\n| Repair tool               | `e2fsck`          | `xfs_repair`            |\n| Common growth tool        | `resize2fs`       | `xfs_growfs`            |\n\nPerformance depends on workload, hardware, filesystem configuration, and access patterns. XFS is not universally faster than ext4.\n",
+      "html": "<h3 id=\"theory-6-1-ext4-vs-xfs\">6.1 ext4 vs XFS</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Feature</th>\n<th>ext4</th>\n<th>XFS</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Journaling</td>\n<td>Yes</td>\n<td>Yes</td>\n</tr>\n<tr>\n<td>Online expansion</td>\n<td>Yes</td>\n<td>Yes</td>\n</tr>\n<tr>\n<td>Shrinking</td>\n<td>Supported offline</td>\n<td>Not generally supported</td>\n</tr>\n<tr>\n<td>General-purpose workloads</td>\n<td>Excellent</td>\n<td>Excellent</td>\n</tr>\n<tr>\n<td>Large-scale parallel I/O</td>\n<td>Good</td>\n<td>Often advantageous</td>\n</tr>\n<tr>\n<td>Repair tool</td>\n<td><code>e2fsck</code></td>\n<td><code>xfs_repair</code></td>\n</tr>\n<tr>\n<td>Common growth tool</td>\n<td><code>resize2fs</code></td>\n<td><code>xfs_growfs</code></td>\n</tr>\n</tbody></table>\n</div>\n<p>Performance depends on workload, hardware, filesystem configuration, and access patterns. XFS is not universally faster than ext4.</p>\n",
+      "headings": [
+        {
+          "id": "theory-6-1-ext4-vs-xfs",
+          "label": "6.1 ext4 vs XFS",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p6/s4": {
+      "markdown": "### 6.2 Create an ext4 filesystem\n\nOn a disposable partition:\n\n```text\nsudo mkfs.ext4 /dev/nvme1n1p1\n```\n",
+      "html": "<h3 id=\"theory-6-2-create-an-ext4-filesystem\">6.2 Create an ext4 filesystem</h3><p>On a disposable partition:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo mkfs.ext4 /dev/nvme1n1p1\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-6-2-create-an-ext4-filesystem",
+          "label": "6.2 Create an ext4 filesystem",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p6/s5": {
+      "markdown": "### 6.3 Create an XFS filesystem\n\nAlternatively, on that same disposable partition:\n\n```text\nsudo mkfs.xfs /dev/nvme1n1p1\n```\n\nChoose **one** filesystem. Do not execute both commands on a partition containing data you want to keep.\n",
+      "html": "<h3 id=\"theory-6-3-create-an-xfs-filesystem\">6.3 Create an XFS filesystem</h3><p>Alternatively, on that same disposable partition:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo mkfs.xfs /dev/nvme1n1p1\n</code></pre></figure>\n<p>Choose <strong>one</strong> filesystem. Do not execute both commands on a partition containing data you want to keep.</p>\n",
+      "headings": [
+        {
+          "id": "theory-6-3-create-an-xfs-filesystem",
+          "label": "6.3 Create an XFS filesystem",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p6/s6": {
+      "markdown": "### 6.4 Filesystem metadata\n\nInspect ext4:\n\n```bash\nsudo tune2fs -l /dev/nvme1n1p1\n```\n\nInspect XFS after mounting:\n\n```bash\nxfs_info /data\n```\n",
+      "html": "<h3 id=\"theory-6-4-filesystem-metadata\">6.4 Filesystem metadata</h3><p>Inspect ext4:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo tune2fs -l /dev/nvme1n1p1\n</code></pre></figure>\n<p>Inspect XFS after mounting:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>xfs_info /data\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-6-4-filesystem-metadata",
+          "label": "6.4 Filesystem metadata",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p6/s7": {
+      "markdown": "### 6.5 What is journaling?\n\nJournaling records selected filesystem metadata changes so that the filesystem can recover its structural consistency more efficiently after certain crashes.\n\nIt does **not** guarantee that the latest application data was committed or that databases will be consistent without their own durability mechanisms.\n\nJournaling is not a backup system.\n",
+      "html": "<h3 id=\"theory-6-5-what-is-journaling\">6.5 What is journaling?</h3><p>Journaling records selected filesystem metadata changes so that the filesystem can recover its structural consistency more efficiently after certain crashes.</p>\n<p>It does <strong>not</strong> guarantee that the latest application data was committed or that databases will be consistent without their own durability mechanisms.</p>\n<p>Journaling is not a backup system.</p>\n",
+      "headings": [
+        {
+          "id": "theory-6-5-what-is-journaling",
+          "label": "6.5 What is journaling?",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p7/s1": {
+      "markdown": "## 7. Mounting and unmounting\n\nA filesystem must normally be mounted into the directory tree before applications can access its files.\n\n### 7.1 Create a mount point\n\n```bash\nsudo mkdir -p /data\n```\n",
+      "html": "<h3 id=\"theory-7-mounting-and-unmounting\">7. Mounting and unmounting</h3><p>A filesystem must normally be mounted into the directory tree before applications can access its files.</p>\n<h4 id=\"theory-7-1-create-a-mount-point\">7.1 Create a mount point</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo mkdir -p /data\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-7-mounting-and-unmounting",
+          "label": "7. Mounting and unmounting",
+          "depth": 2
+        },
+        {
+          "id": "theory-7-1-create-a-mount-point",
+          "label": "7.1 Create a mount point",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p7/s2": {
+      "markdown": "### 7.2 Mount a filesystem\n\nAssuming the disposable partition already contains a valid filesystem:\n\n```text\nsudo mount /dev/nvme1n1p1 /data\n```\n\nVerify:\n\n```bash\nfindmnt /data\ndf -h /data\n```\n",
+      "html": "<h3 id=\"theory-7-2-mount-a-filesystem\">7.2 Mount a filesystem</h3><p>Assuming the disposable partition already contains a valid filesystem:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo mount /dev/nvme1n1p1 /data\n</code></pre></figure>\n<p>Verify:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>findmnt /data\ndf -h /data\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-7-2-mount-a-filesystem",
+          "label": "7.2 Mount a filesystem",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p7/s3": {
+      "markdown": "### 7.3 Unmount\n\n```text\nsudo umount /data\n```\n\nThe command is `umount`, not `unmount`.\n\nIf the filesystem is busy, investigate:\n\n```bash\nsudo fuser -vm /data\n```\n\nOr:\n\n```bash\nsudo lsof +f -- /data\n```\n\nDo not force an unmount while applications are actively writing important data.\n",
+      "html": "<h3 id=\"theory-7-3-unmount\">7.3 Unmount</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo umount /data\n</code></pre></figure>\n<p>The command is <code>umount</code>, not <code>unmount</code>.</p>\n<p>If the filesystem is busy, investigate:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo fuser -vm /data\n</code></pre></figure>\n<p>Or:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo lsof +f -- /data\n</code></pre></figure>\n<p>Do not force an unmount while applications are actively writing important data.</p>\n",
+      "headings": [
+        {
+          "id": "theory-7-3-unmount",
+          "label": "7.3 Unmount",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p7/s4": {
+      "markdown": "### 7.4 Temporary vs persistent mounting\n\nA manual mount may not survive a reboot.\n\nPersistent mounts are commonly configured through `/etc/fstab` or systemd mount units.\n",
+      "html": "<h3 id=\"theory-7-4-temporary-vs-persistent-mounting\">7.4 Temporary vs persistent mounting</h3><p>A manual mount may not survive a reboot.</p>\n<p>Persistent mounts are commonly configured through <code>/etc/fstab</code> or systemd mount units.</p>\n",
+      "headings": [
+        {
+          "id": "theory-7-4-temporary-vs-persistent-mounting",
+          "label": "7.4 Temporary vs persistent mounting",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p8/s1": {
+      "markdown": "## 8. `/etc/fstab` — persistent mounts\n\n`/etc/fstab` describes filesystems that may be mounted automatically or through system utilities.\n\nExample:\n\n```text\nUUID=11111111-2222-3333-4444-555555555555 /data xfs defaults,nofail 0 0\n```\n\nThe UUID above is illustrative. Use the real UUID from your own filesystem.\n\n### 8.1 Understand the six fields\n\n| Field       | Meaning                          |\n| ----------- | -------------------------------- |\n| Device      | UUID, label or device path       |\n| Mount point | Directory where mounted          |\n| Filesystem  | `ext4`, `xfs`, etc.              |\n| Options     | `defaults`, `nofail`, and others |\n| Dump        | Legacy dump backup setting       |\n| Pass        | Filesystem check order/setting   |\n\nFor ext4 root filesystems, the last field is commonly `1`. For additional ext4 filesystems, it may be `2`. XFS filesystems typically use `0` because `fsck.xfs` does not perform a conventional boot-time check.\n",
+      "html": "<h3 id=\"theory-8-etc-fstab-persistent-mounts\">8. <code>/etc/fstab</code> — persistent mounts</h3><p><code>/etc/fstab</code> describes filesystems that may be mounted automatically or through system utilities.</p>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>UUID=11111111-2222-3333-4444-555555555555 /data xfs defaults,nofail 0 0\n</code></pre></figure>\n<p>The UUID above is illustrative. Use the real UUID from your own filesystem.</p>\n<h4 id=\"theory-8-1-understand-the-six-fields\">8.1 Understand the six fields</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Field</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Device</td>\n<td>UUID, label or device path</td>\n</tr>\n<tr>\n<td>Mount point</td>\n<td>Directory where mounted</td>\n</tr>\n<tr>\n<td>Filesystem</td>\n<td><code>ext4</code>, <code>xfs</code>, etc.</td>\n</tr>\n<tr>\n<td>Options</td>\n<td><code>defaults</code>, <code>nofail</code>, and others</td>\n</tr>\n<tr>\n<td>Dump</td>\n<td>Legacy dump backup setting</td>\n</tr>\n<tr>\n<td>Pass</td>\n<td>Filesystem check order/setting</td>\n</tr>\n</tbody></table>\n</div>\n<p>For ext4 root filesystems, the last field is commonly <code>1</code>. For additional ext4 filesystems, it may be <code>2</code>. XFS filesystems typically use <code>0</code> because <code>fsck.xfs</code> does not perform a conventional boot-time check.</p>\n",
+      "headings": [
+        {
+          "id": "theory-8-etc-fstab-persistent-mounts",
+          "label": "8. /etc/fstab — persistent mounts",
+          "depth": 2
+        },
+        {
+          "id": "theory-8-1-understand-the-six-fields",
+          "label": "8.1 Understand the six fields",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p8/s2": {
+      "markdown": "### 8.2 Safe configuration procedure\n\nFind the UUID:\n\n```bash\nsudo blkid /dev/nvme1n1p1\n```\n\nBack up fstab:\n\n```bash\nsudo cp -a /etc/fstab /etc/fstab.bak\n```\n\nEdit:\n\n```text\nsudoedit /etc/fstab\n```\n\nAfter editing:\n\n```bash\nsudo systemctl daemon-reload\nsudo findmnt --verify\n```\n\nThen test the new mount entry with:\n\n```text\nsudo mount /data\n```\n\nVerify:\n\n```bash\nfindmnt /data\n```\n\nFor an already-mounted filesystem, unmount it safely before testing a fresh mount. Avoid using an unreviewed `mount -a` on production systems because it may affect multiple configured mounts.\n",
+      "html": "<h3 id=\"theory-8-2-safe-configuration-procedure\">8.2 Safe configuration procedure</h3><p>Find the UUID:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo blkid /dev/nvme1n1p1\n</code></pre></figure>\n<p>Back up fstab:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo cp -a /etc/fstab /etc/fstab.bak\n</code></pre></figure>\n<p>Edit:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudoedit /etc/fstab\n</code></pre></figure>\n<p>After editing:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl daemon-reload\nsudo findmnt --verify\n</code></pre></figure>\n<p>Then test the new mount entry with:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo mount /data\n</code></pre></figure>\n<p>Verify:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>findmnt /data\n</code></pre></figure>\n<p>For an already-mounted filesystem, unmount it safely before testing a fresh mount. Avoid using an unreviewed <code>mount -a</code> on production systems because it may affect multiple configured mounts.</p>\n",
+      "headings": [
+        {
+          "id": "theory-8-2-safe-configuration-procedure",
+          "label": "8.2 Safe configuration procedure",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p8/s3": {
+      "markdown": "### 8.3 Important mount options\n\n| Option    | Meaning                                                    |\n| --------- | ---------------------------------------------------------- |\n| `ro`      | Read-only                                                  |\n| `rw`      | Read-write                                                 |\n| `noexec`  | Restrict direct execution from filesystem                  |\n| `nosuid`  | Ignore setuid/setgid effects                               |\n| `nodev`   | Do not interpret device files as devices                   |\n| `nofail`  | Avoid treating absence of mount as a fatal boot dependency |\n| `noatime` | Disable normal access-time updates                         |\n| `discard` | Request discard/TRIM behavior where supported              |\n\n`noexec` is a defense-in-depth control, not a complete guarantee that readable code cannot be interpreted or executed through other mechanisms.\n\n**Production warning:** An incorrect `/etc/fstab` entry can cause boot delays, emergency mode, or unavailable application storage. For optional cloud data volumes, `nofail` and suitable systemd timeout options may be appropriate, but an application that requires the volume must not start before its storage is available.\n",
+      "html": "<h3 id=\"theory-8-3-important-mount-options\">8.3 Important mount options</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Option</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>ro</code></td>\n<td>Read-only</td>\n</tr>\n<tr>\n<td><code>rw</code></td>\n<td>Read-write</td>\n</tr>\n<tr>\n<td><code>noexec</code></td>\n<td>Restrict direct execution from filesystem</td>\n</tr>\n<tr>\n<td><code>nosuid</code></td>\n<td>Ignore setuid/setgid effects</td>\n</tr>\n<tr>\n<td><code>nodev</code></td>\n<td>Do not interpret device files as devices</td>\n</tr>\n<tr>\n<td><code>nofail</code></td>\n<td>Avoid treating absence of mount as a fatal boot dependency</td>\n</tr>\n<tr>\n<td><code>noatime</code></td>\n<td>Disable normal access-time updates</td>\n</tr>\n<tr>\n<td><code>discard</code></td>\n<td>Request discard/TRIM behavior where supported</td>\n</tr>\n</tbody></table>\n</div>\n<p><code>noexec</code> is a defense-in-depth control, not a complete guarantee that readable code cannot be interpreted or executed through other mechanisms.</p>\n<p><strong>Production warning:</strong> An incorrect <code>/etc/fstab</code> entry can cause boot delays, emergency mode, or unavailable application storage. For optional cloud data volumes, <code>nofail</code> and suitable systemd timeout options may be appropriate, but an application that requires the volume must not start before its storage is available.</p>\n",
+      "headings": [
+        {
+          "id": "theory-8-3-important-mount-options",
+          "label": "8.3 Important mount options",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p9/s1": {
+      "markdown": "## 9. LVM — Logical Volume Manager\n\nLVM provides a flexible storage abstraction that allows administrators to allocate, expand, and manage logical storage without depending directly on fixed partition boundaries.\n\n### 9.1 Why use LVM?\n\nImagine an application initially needs 20 GiB of storage. Six months later, it needs 100 GiB.\n\nWith LVM, you can potentially add capacity to a volume group and expand a logical volume without rebuilding the application filesystem.\n\nLVM also supports snapshots, multiple physical volumes, and other storage layouts.\n",
+      "html": "<h3 id=\"theory-9-lvm-logical-volume-manager\">9. LVM — Logical Volume Manager</h3><p>LVM provides a flexible storage abstraction that allows administrators to allocate, expand, and manage logical storage without depending directly on fixed partition boundaries.</p>\n<h4 id=\"theory-9-1-why-use-lvm\">9.1 Why use LVM?</h4><p>Imagine an application initially needs 20 GiB of storage. Six months later, it needs 100 GiB.</p>\n<p>With LVM, you can potentially add capacity to a volume group and expand a logical volume without rebuilding the application filesystem.</p>\n<p>LVM also supports snapshots, multiple physical volumes, and other storage layouts.</p>\n",
+      "headings": [
+        {
+          "id": "theory-9-lvm-logical-volume-manager",
+          "label": "9. LVM — Logical Volume Manager",
+          "depth": 2
+        },
+        {
+          "id": "theory-9-1-why-use-lvm",
+          "label": "9.1 Why use LVM?",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p9/s2": {
+      "markdown": "### 9.2 LVM architecture\n\n```text\nLab disk /dev/sdb -> PV 1 --+\n                           +-> VG vgdata -> LV lvapp -> filesystem /app\nLab disk /dev/sdc -> PV 2 --+             -> LV lvlogs -> filesystem /logs\n```\n\nThe physical volumes contribute storage extents to the volume group; logical volumes allocate from that pool.\n",
+      "html": "<h3 id=\"theory-9-2-lvm-architecture\">9.2 LVM architecture</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Lab disk /dev/sdb -&gt; PV 1 --+\n                           +-&gt; VG vgdata -&gt; LV lvapp -&gt; filesystem /app\nLab disk /dev/sdc -&gt; PV 2 --+             -&gt; LV lvlogs -&gt; filesystem /logs\n</code></pre></figure>\n<p>The physical volumes contribute storage extents to the volume group; logical volumes allocate from that pool.</p>\n",
+      "headings": [
+        {
+          "id": "theory-9-2-lvm-architecture",
+          "label": "9.2 LVM architecture",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p9/s3": {
+      "markdown": "### 9.3 The three LVM components\n\n| Component       | Abbreviation | Purpose                                  |\n| --------------- | ------------ | ---------------------------------------- |\n| Physical Volume | PV           | Disk or partition initialized for LVM    |\n| Volume Group    | VG           | Storage pool formed from PVs             |\n| Logical Volume  | LV           | Allocated virtual block device from a VG |\n",
+      "html": "<h3 id=\"theory-9-3-the-three-lvm-components\">9.3 The three LVM components</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Component</th>\n<th>Abbreviation</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Physical Volume</td>\n<td>PV</td>\n<td>Disk or partition initialized for LVM</td>\n</tr>\n<tr>\n<td>Volume Group</td>\n<td>VG</td>\n<td>Storage pool formed from PVs</td>\n</tr>\n<tr>\n<td>Logical Volume</td>\n<td>LV</td>\n<td>Allocated virtual block device from a VG</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-9-3-the-three-lvm-components",
+          "label": "9.3 The three LVM components",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p9/s4": {
+      "markdown": "### 9.4 Inspect existing LVM storage\n\n```bash\nsudo pvs\nsudo vgs\nsudo lvs\n```\n\nDetailed views:\n\n```bash\nsudo pvdisplay\nsudo vgdisplay\nsudo lvdisplay\n```\n\nInspect the relationship to block devices:\n\n```bash\nlsblk -f\n```\n",
+      "html": "<h3 id=\"theory-9-4-inspect-existing-lvm-storage\">9.4 Inspect existing LVM storage</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo pvs\nsudo vgs\nsudo lvs\n</code></pre></figure>\n<p>Detailed views:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo pvdisplay\nsudo vgdisplay\nsudo lvdisplay\n</code></pre></figure>\n<p>Inspect the relationship to block devices:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsblk -f\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-9-4-inspect-existing-lvm-storage",
+          "label": "9.4 Inspect existing LVM storage",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p9/s5": {
+      "markdown": "### 9.5 Create an LVM volume — disposable lab disk only\n\nAssume `/dev/sdb` is a verified, unused lab disk. The following commands destroy or replace existing storage metadata on the selected device.\n\nInitialize the physical volume:\n\n```text\nsudo pvcreate /dev/sdb\n```\n\nCreate a volume group:\n\n```text\nsudo vgcreate vgdata /dev/sdb\n```\n\nCreate a 5 GiB logical volume:\n\n```text\nsudo lvcreate -L 5G -n lvapp vgdata\n```\n\nVerify:\n\n```bash\nsudo pvs\nsudo vgs\nsudo lvs\n```\n\nCreate an ext4 filesystem:\n\n```text\nsudo mkfs.ext4 /dev/vgdata/lvapp\n```\n\nMount:\n\n```text\nsudo mkdir -p /mnt/lvm-lab\nsudo mount /dev/vgdata/lvapp /mnt/lvm-lab\n```\n\nVerify:\n\n```bash\nfindmnt /mnt/lvm-lab\ndf -h /mnt/lvm-lab\n```\n",
+      "html": "<h3 id=\"theory-9-5-create-an-lvm-volume-disposable-lab-disk-only\">9.5 Create an LVM volume — disposable lab disk only</h3><p>Assume <code>/dev/sdb</code> is a verified, unused lab disk. The following commands destroy or replace existing storage metadata on the selected device.</p>\n<p>Initialize the physical volume:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo pvcreate /dev/sdb\n</code></pre></figure>\n<p>Create a volume group:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo vgcreate vgdata /dev/sdb\n</code></pre></figure>\n<p>Create a 5 GiB logical volume:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo lvcreate -L 5G -n lvapp vgdata\n</code></pre></figure>\n<p>Verify:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo pvs\nsudo vgs\nsudo lvs\n</code></pre></figure>\n<p>Create an ext4 filesystem:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo mkfs.ext4 /dev/vgdata/lvapp\n</code></pre></figure>\n<p>Mount:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo mkdir -p /mnt/lvm-lab\nsudo mount /dev/vgdata/lvapp /mnt/lvm-lab\n</code></pre></figure>\n<p>Verify:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>findmnt /mnt/lvm-lab\ndf -h /mnt/lvm-lab\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-9-5-create-an-lvm-volume-disposable-lab-disk-only",
+          "label": "9.5 Create an LVM volume — disposable lab disk only",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p9/s6": {
+      "markdown": "### 9.6 Expand a logical volume\n\nSuppose the logical volume needs an additional 2 GiB, and `vgdata` has enough free extents.\n\nCheck:\n\n```bash\nsudo vgs\nsudo lvs\n```\n\nFor ext4, expand the LV and filesystem together:\n\n```text\nsudo lvextend -r -L +2G /dev/vgdata/lvapp\n```\n\nThe `-r` option requests filesystem resizing through LVM's supported resize tooling.\n\nVerify:\n\n```bash\ndf -h /mnt/lvm-lab\nsudo lvs\n```\n\nFor XFS, a common approach is:\n\n```text\nsudo lvextend -L +2G /dev/vgdata/lvapp\nsudo xfs_growfs /mnt/lvm-lab\n```\n\nThe XFS filesystem must be mounted for `xfs_growfs`.\n",
+      "html": "<h3 id=\"theory-9-6-expand-a-logical-volume\">9.6 Expand a logical volume</h3><p>Suppose the logical volume needs an additional 2 GiB, and <code>vgdata</code> has enough free extents.</p>\n<p>Check:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo vgs\nsudo lvs\n</code></pre></figure>\n<p>For ext4, expand the LV and filesystem together:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo lvextend -r -L +2G /dev/vgdata/lvapp\n</code></pre></figure>\n<p>The <code>-r</code> option requests filesystem resizing through LVM&#39;s supported resize tooling.</p>\n<p>Verify:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>df -h /mnt/lvm-lab\nsudo lvs\n</code></pre></figure>\n<p>For XFS, a common approach is:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo lvextend -L +2G /dev/vgdata/lvapp\nsudo xfs_growfs /mnt/lvm-lab\n</code></pre></figure>\n<p>The XFS filesystem must be mounted for <code>xfs_growfs</code>.</p>\n",
+      "headings": [
+        {
+          "id": "theory-9-6-expand-a-logical-volume",
+          "label": "9.6 Expand a logical volume",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p9/s7": {
+      "markdown": "### 9.7 Add another physical volume\n\nIf a second verified empty disk is available:\n\n```text\nsudo pvcreate /dev/sdc\nsudo vgextend vgdata /dev/sdc\n```\n\nVerify:\n\n```bash\nsudo vgs\nsudo pvs\n```\n\nThe volume group now has capacity from both physical volumes.\n\n**Important:** Spanning a logical volume across multiple disks does not automatically provide redundancy. Failure of a disk containing required extents can make the logical volume unusable.\n",
+      "html": "<h3 id=\"theory-9-7-add-another-physical-volume\">9.7 Add another physical volume</h3><p>If a second verified empty disk is available:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo pvcreate /dev/sdc\nsudo vgextend vgdata /dev/sdc\n</code></pre></figure>\n<p>Verify:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo vgs\nsudo pvs\n</code></pre></figure>\n<p>The volume group now has capacity from both physical volumes.</p>\n<p><strong>Important:</strong> Spanning a logical volume across multiple disks does not automatically provide redundancy. Failure of a disk containing required extents can make the logical volume unusable.</p>\n",
+      "headings": [
+        {
+          "id": "theory-9-7-add-another-physical-volume",
+          "label": "9.7 Add another physical volume",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p9/s8": {
+      "markdown": "### 9.8 Shrinking LVM storage\n\nShrinking is riskier than expansion.\n\nFor ext4, a safe procedure generally requires stopping applications, unmounting, checking the filesystem, shrinking the filesystem, and then shrinking the logical volume.\n\nFor XFS, normal in-place shrinking is not supported.\n\nNever reduce the LV below the size of its filesystem. This can permanently destroy data.\n",
+      "html": "<h3 id=\"theory-9-8-shrinking-lvm-storage\">9.8 Shrinking LVM storage</h3><p>Shrinking is riskier than expansion.</p>\n<p>For ext4, a safe procedure generally requires stopping applications, unmounting, checking the filesystem, shrinking the filesystem, and then shrinking the logical volume.</p>\n<p>For XFS, normal in-place shrinking is not supported.</p>\n<p>Never reduce the LV below the size of its filesystem. This can permanently destroy data.</p>\n",
+      "headings": [
+        {
+          "id": "theory-9-8-shrinking-lvm-storage",
+          "label": "9.8 Shrinking LVM storage",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p10/s1": {
+      "markdown": "## 10. LVM snapshots\n\nLVM snapshots capture a logical volume's state at a particular point in time using supported snapshot mechanisms.\n\nSnapshots are useful for short-term recovery, testing, and creating a consistent source for backups.\n\n### 10.1 Example classic LVM snapshot\n\nFor a traditional thick logical volume:\n\n```text\nsudo lvcreate \\\n  -L 2G \\\n  -s \\\n  -n lvapp_snap \\\n  /dev/vgdata/lvapp\n```\n\nThe snapshot's allocated space stores changed blocks. Its capacity must be planned according to expected changes during the snapshot's lifetime.\n\nThin-provisioned LVM snapshots behave differently.\n",
+      "html": "<h3 id=\"theory-10-lvm-snapshots\">10. LVM snapshots</h3><p>LVM snapshots capture a logical volume&#39;s state at a particular point in time using supported snapshot mechanisms.</p>\n<p>Snapshots are useful for short-term recovery, testing, and creating a consistent source for backups.</p>\n<h4 id=\"theory-10-1-example-classic-lvm-snapshot\">10.1 Example classic LVM snapshot</h4><p>For a traditional thick logical volume:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo lvcreate \\\n  -L 2G \\\n  -s \\\n  -n lvapp_snap \\\n  /dev/vgdata/lvapp\n</code></pre></figure>\n<p>The snapshot&#39;s allocated space stores changed blocks. Its capacity must be planned according to expected changes during the snapshot&#39;s lifetime.</p>\n<p>Thin-provisioned LVM snapshots behave differently.</p>\n",
+      "headings": [
+        {
+          "id": "theory-10-lvm-snapshots",
+          "label": "10. LVM snapshots",
+          "depth": 2
+        },
+        {
+          "id": "theory-10-1-example-classic-lvm-snapshot",
+          "label": "10.1 Example classic LVM snapshot",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p10/s2": {
+      "markdown": "### 10.2 Important limitations\n\n- A snapshot is not an independent off-host backup.\n- Classic snapshots can become invalid when their copy-on-write space fills.\n- Snapshots may be crash-consistent rather than application-consistent.\n- Databases may require flushing, quiescing, or database-native backup procedures.\n- Snapshots can increase I/O overhead and consume storage.\n\n**Production recommendation:** Use snapshots as part of a backup strategy, not as the entire strategy. Maintain independently recoverable backups and test restoration.\n",
+      "html": "<h3 id=\"theory-10-2-important-limitations\">10.2 Important limitations</h3><ul>\n<li>A snapshot is not an independent off-host backup.</li>\n<li>Classic snapshots can become invalid when their copy-on-write space fills.</li>\n<li>Snapshots may be crash-consistent rather than application-consistent.</li>\n<li>Databases may require flushing, quiescing, or database-native backup procedures.</li>\n<li>Snapshots can increase I/O overhead and consume storage.</li>\n</ul>\n<p><strong>Production recommendation:</strong> Use snapshots as part of a backup strategy, not as the entire strategy. Maintain independently recoverable backups and test restoration.</p>\n",
+      "headings": [
+        {
+          "id": "theory-10-2-important-limitations",
+          "label": "10.2 Important limitations",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p11/s1": {
+      "markdown": "## 11. RAID — Redundant Array of Independent Disks\n\nRAID combines multiple storage devices to improve availability, performance, or both, depending on the level.\n\nIt is commonly implemented using hardware controllers, Linux `mdadm`, or other storage systems.\n\n### 11.1 RAID 0 — striping\n\n| Disk 1 | Disk 2 |\n| --- | --- |\n| A1 | A2 |\n| B1 | B2 |\n| C1 | C2 |\n\nRAID 0 provides no disk fault tolerance. Failure of either disk can destroy access to the striped dataset.\n",
+      "html": "<h3 id=\"theory-11-raid-redundant-array-of-independent-disks\">11. RAID — Redundant Array of Independent Disks</h3><p>RAID combines multiple storage devices to improve availability, performance, or both, depending on the level.</p>\n<p>It is commonly implemented using hardware controllers, Linux <code>mdadm</code>, or other storage systems.</p>\n<h4 id=\"theory-11-1-raid-0-striping\">11.1 RAID 0 — striping</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Disk 1</th>\n<th>Disk 2</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>A1</td>\n<td>A2</td>\n</tr>\n<tr>\n<td>B1</td>\n<td>B2</td>\n</tr>\n<tr>\n<td>C1</td>\n<td>C2</td>\n</tr>\n</tbody></table>\n</div>\n<p>RAID 0 provides no disk fault tolerance. Failure of either disk can destroy access to the striped dataset.</p>\n",
+      "headings": [
+        {
+          "id": "theory-11-raid-redundant-array-of-independent-disks",
+          "label": "11. RAID — Redundant Array of Independent Disks",
+          "depth": 2
+        },
+        {
+          "id": "theory-11-1-raid-0-striping",
+          "label": "11.1 RAID 0 — striping",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p11/s2": {
+      "markdown": "### 11.2 RAID 1 — mirroring\n\n| Disk 1 | Disk 2 |\n| --- | --- |\n| A | A |\n| B | B |\n| C | C |\n\nIn a healthy two-disk RAID 1 array, either disk can fail without immediately losing access to the mirrored data.\n",
+      "html": "<h3 id=\"theory-11-2-raid-1-mirroring\">11.2 RAID 1 — mirroring</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Disk 1</th>\n<th>Disk 2</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>A</td>\n<td>A</td>\n</tr>\n<tr>\n<td>B</td>\n<td>B</td>\n</tr>\n<tr>\n<td>C</td>\n<td>C</td>\n</tr>\n</tbody></table>\n</div>\n<p>In a healthy two-disk RAID 1 array, either disk can fail without immediately losing access to the mirrored data.</p>\n",
+      "headings": [
+        {
+          "id": "theory-11-2-raid-1-mirroring",
+          "label": "11.2 RAID 1 — mirroring",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p11/s3": {
+      "markdown": "### 11.3 RAID level comparison\n\n| RAID    | Minimum disks | Usable capacity with equal-sized disks | Fault tolerance                        |\n| ------- | ------------- | -------------------------------------- | -------------------------------------- |\n| RAID 0  | 2             | `N × S`                       | None                                   |\n| RAID 1  | 2             | Commonly `S` for a two-disk mirror | One disk in a two-disk mirror          |\n| RAID 5  | 3             | `(N-1)× S`                    | One disk                               |\n| RAID 6  | 4             | `(N-2)× S`                    | Two disks                              |\n| RAID 10 | 4             | Commonly `(N/2)× S`           | Depends on which mirrored members fail |\n\nHere `N` is the number of disks and `S` is the capacity of each equal-sized disk. The formulas are simplified and exclude metadata and implementation overhead.\n",
+      "html": "<h3 id=\"theory-11-3-raid-level-comparison\">11.3 RAID level comparison</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>RAID</th>\n<th>Minimum disks</th>\n<th>Usable capacity with equal-sized disks</th>\n<th>Fault tolerance</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>RAID 0</td>\n<td>2</td>\n<td><code>N × S</code></td>\n<td>None</td>\n</tr>\n<tr>\n<td>RAID 1</td>\n<td>2</td>\n<td>Commonly <code>S</code> for a two-disk mirror</td>\n<td>One disk in a two-disk mirror</td>\n</tr>\n<tr>\n<td>RAID 5</td>\n<td>3</td>\n<td><code>(N-1)× S</code></td>\n<td>One disk</td>\n</tr>\n<tr>\n<td>RAID 6</td>\n<td>4</td>\n<td><code>(N-2)× S</code></td>\n<td>Two disks</td>\n</tr>\n<tr>\n<td>RAID 10</td>\n<td>4</td>\n<td>Commonly <code>(N/2)× S</code></td>\n<td>Depends on which mirrored members fail</td>\n</tr>\n</tbody></table>\n</div>\n<p>Here <code>N</code> is the number of disks and <code>S</code> is the capacity of each equal-sized disk. The formulas are simplified and exclude metadata and implementation overhead.</p>\n",
+      "headings": [
+        {
+          "id": "theory-11-3-raid-level-comparison",
+          "label": "11.3 RAID level comparison",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p11/s4": {
+      "markdown": "### 11.4 RAID capacity example\n\nFor RAID 5 using four equal-sized 100 GiB disks:\n\n| Measurement | Simplified capacity |\n| --- | --- |\n| Raw capacity | 400 GiB |\n| RAID 5 usable capacity | 300 GiB |\n\nThe formula is `(N - 1) × S`, excluding metadata and implementation overhead. RAID 1 can be modeled as a full mirror of the selected disks; RAID 10 as paired mirrors. Actual layouts and usable capacity may vary.\n",
+      "html": "<h3 id=\"theory-11-4-raid-capacity-example\">11.4 RAID capacity example</h3><p>For RAID 5 using four equal-sized 100 GiB disks:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Measurement</th>\n<th>Simplified capacity</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Raw capacity</td>\n<td>400 GiB</td>\n</tr>\n<tr>\n<td>RAID 5 usable capacity</td>\n<td>300 GiB</td>\n</tr>\n</tbody></table>\n</div>\n<p>The formula is <code>(N - 1) × S</code>, excluding metadata and implementation overhead. RAID 1 can be modeled as a full mirror of the selected disks; RAID 10 as paired mirrors. Actual layouts and usable capacity may vary.</p>\n",
+      "headings": [
+        {
+          "id": "theory-11-4-raid-capacity-example",
+          "label": "11.4 RAID capacity example",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p11/s5": {
+      "markdown": "### 11.5 RAID is not backup\n\nRAID may protect against certain disk failures, but it does not protect against accidental deletion, ransomware, application corruption, or all multi-disk failures.\n\nFor example, deleting a file from a RAID 1 array deletes it from the mirrored filesystem as well.\n\nYou still need independent backups.\n",
+      "html": "<h3 id=\"theory-11-5-raid-is-not-backup\">11.5 RAID is not backup</h3><p>RAID may protect against certain disk failures, but it does not protect against accidental deletion, ransomware, application corruption, or all multi-disk failures.</p>\n<p>For example, deleting a file from a RAID 1 array deletes it from the mirrored filesystem as well.</p>\n<p>You still need independent backups.</p>\n",
+      "headings": [
+        {
+          "id": "theory-11-5-raid-is-not-backup",
+          "label": "11.5 RAID is not backup",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p12/s1": {
+      "markdown": "## 12. Linux software RAID with `mdadm`\n\n`mdadm` manages Linux MD software RAID arrays.\n\n### 12.1 Inspect RAID status\n\n```bash\ncat /proc/mdstat\n```\n\nInspect an array:\n\n```bash\nsudo mdadm --detail /dev/md0\n```\n",
+      "html": "<h3 id=\"theory-12-linux-software-raid-with-mdadm\">12. Linux software RAID with <code>mdadm</code></h3><p><code>mdadm</code> manages Linux MD software RAID arrays.</p>\n<h4 id=\"theory-12-1-inspect-raid-status\">12.1 Inspect RAID status</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /proc/mdstat\n</code></pre></figure>\n<p>Inspect an array:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo mdadm --detail /dev/md0\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-12-linux-software-raid-with-mdadm",
+          "label": "12. Linux software RAID with mdadm",
+          "depth": 2
+        },
+        {
+          "id": "theory-12-1-inspect-raid-status",
+          "label": "12.1 Inspect RAID status",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p12/s2": {
+      "markdown": "### 12.2 Create RAID 1 — disposable disks only\n\nAssume `/dev/sdb` and `/dev/sdc` are two verified empty lab disks.\n\n```text\nsudo mdadm --create /dev/md0 \\\n  --level=1 \\\n  --raid-devices=2 \\\n  /dev/sdb /dev/sdc\n```\n\nThis destroys existing data or storage metadata on the selected devices.\n\nVerify:\n\n```bash\ncat /proc/mdstat\nsudo mdadm --detail /dev/md0\n```\n\nFormat the new array:\n\n```text\nsudo mkfs.ext4 /dev/md0\n```\n\nMount:\n\n```text\nsudo mkdir -p /mnt/raid-lab\nsudo mount /dev/md0 /mnt/raid-lab\n```\n\nVerify:\n\n```bash\ndf -h /mnt/raid-lab\n```\n",
+      "html": "<h3 id=\"theory-12-2-create-raid-1-disposable-disks-only\">12.2 Create RAID 1 — disposable disks only</h3><p>Assume <code>/dev/sdb</code> and <code>/dev/sdc</code> are two verified empty lab disks.</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo mdadm --create /dev/md0 \\\n  --level=1 \\\n  --raid-devices=2 \\\n  /dev/sdb /dev/sdc\n</code></pre></figure>\n<p>This destroys existing data or storage metadata on the selected devices.</p>\n<p>Verify:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /proc/mdstat\nsudo mdadm --detail /dev/md0\n</code></pre></figure>\n<p>Format the new array:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo mkfs.ext4 /dev/md0\n</code></pre></figure>\n<p>Mount:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo mkdir -p /mnt/raid-lab\nsudo mount /dev/md0 /mnt/raid-lab\n</code></pre></figure>\n<p>Verify:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>df -h /mnt/raid-lab\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-12-2-create-raid-1-disposable-disks-only",
+          "label": "12.2 Create RAID 1 — disposable disks only",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p12/s3": {
+      "markdown": "### 12.3 Monitor RAID health\n\n```bash\ncat /proc/mdstat\n```\n\n```bash\nsudo mdadm --detail /dev/md0\n```\n\nImportant states include clean, degraded, recovering, and resyncing.\n\nA degraded array may continue operating, but its protection against further disk failures is reduced.\n",
+      "html": "<h3 id=\"theory-12-3-monitor-raid-health\">12.3 Monitor RAID health</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /proc/mdstat\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo mdadm --detail /dev/md0\n</code></pre></figure>\n<p>Important states include clean, degraded, recovering, and resyncing.</p>\n<p>A degraded array may continue operating, but its protection against further disk failures is reduced.</p>\n",
+      "headings": [
+        {
+          "id": "theory-12-3-monitor-raid-health",
+          "label": "12.3 Monitor RAID health",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p12/s4": {
+      "markdown": "### 12.4 Production RAID considerations\n\nA production RAID configuration needs persistent assembly metadata, monitoring, alerting, and a documented disk-replacement procedure.\n\nDo not deliberately fail a member of a production array merely to practice recovery.\n\nFor cloud deployments, also consider whether application-level replication, managed storage, or database replication provides a better reliability model than host-managed RAID.\n",
+      "html": "<h3 id=\"theory-12-4-production-raid-considerations\">12.4 Production RAID considerations</h3><p>A production RAID configuration needs persistent assembly metadata, monitoring, alerting, and a documented disk-replacement procedure.</p>\n<p>Do not deliberately fail a member of a production array merely to practice recovery.</p>\n<p>For cloud deployments, also consider whether application-level replication, managed storage, or database replication provides a better reliability model than host-managed RAID.</p>\n",
+      "headings": [
+        {
+          "id": "theory-12-4-production-raid-considerations",
+          "label": "12.4 Production RAID considerations",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p13/s1": {
+      "markdown": "## 13. Storage monitoring: `df`, `du`, and `lsblk`\n\nThese three commands answer different questions.\n\n| Command | Main question                                                |\n| ------- | ------------------------------------------------------------ |\n| `df`    | How much space is used and available on mounted filesystems? |\n| `du`    | How much storage is attributed to files and directories?     |\n| `lsblk` | Which block devices exist, and how are they organized?       |\n\n### 13.1 `df`\n\n```bash\ndf -h\n```\n\nIllustrative output:\n\n```text\nFilesystem      Size  Used Avail Use% Mounted on\n/dev/nvme0n1p1   30G   22G  8.0G  74% /\n/dev/nvme1n1p1  100G   40G   60G  40% /data\n```\n\nCheck a specific mount:\n\n```bash\ndf -h /data\n```\n\nCheck inode usage:\n\n```bash\ndf -i\n```\n",
+      "html": "<h3 id=\"theory-13-storage-monitoring-df-du-and-lsblk\">13. Storage monitoring: <code>df</code>, <code>du</code>, and <code>lsblk</code></h3><p>These three commands answer different questions.</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Command</th>\n<th>Main question</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>df</code></td>\n<td>How much space is used and available on mounted filesystems?</td>\n</tr>\n<tr>\n<td><code>du</code></td>\n<td>How much storage is attributed to files and directories?</td>\n</tr>\n<tr>\n<td><code>lsblk</code></td>\n<td>Which block devices exist, and how are they organized?</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-13-1-df\">13.1 <code>df</code></h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>df -h\n</code></pre></figure>\n<p>Illustrative output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Filesystem      Size  Used Avail Use% Mounted on\n/dev/nvme0n1p1   30G   22G  8.0G  74% /\n/dev/nvme1n1p1  100G   40G   60G  40% /data\n</code></pre></figure>\n<p>Check a specific mount:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>df -h /data\n</code></pre></figure>\n<p>Check inode usage:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>df -i\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-13-storage-monitoring-df-du-and-lsblk",
+          "label": "13. Storage monitoring: df, du, and lsblk",
+          "depth": 2
+        },
+        {
+          "id": "theory-13-1-df",
+          "label": "13.1 df",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p13/s2": {
+      "markdown": "### 13.2 `du`\n\nCheck directory usage:\n\n```bash\nsudo du -sh /var/log\n```\n\nInspect immediate children:\n\n```bash\nsudo du -h --max-depth=1 /var/log\n```\n\nFind large directories:\n\n```bash\nsudo du -x -h --max-depth=1 /var | sort -h\n```\n\n`-x` keeps `du` on the same filesystem.\n\nBe cautious when running large recursive scans on busy production storage because they can generate significant metadata I/O.\n",
+      "html": "<h3 id=\"theory-13-2-du\">13.2 <code>du</code></h3><p>Check directory usage:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo du -sh /var/log\n</code></pre></figure>\n<p>Inspect immediate children:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo du -h --max-depth=1 /var/log\n</code></pre></figure>\n<p>Find large directories:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo du -x -h --max-depth=1 /var | sort -h\n</code></pre></figure>\n<p><code>-x</code> keeps <code>du</code> on the same filesystem.</p>\n<p>Be cautious when running large recursive scans on busy production storage because they can generate significant metadata I/O.</p>\n",
+      "headings": [
+        {
+          "id": "theory-13-2-du",
+          "label": "13.2 du",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p13/s3": {
+      "markdown": "### 13.3 `lsblk`\n\n```bash\nlsblk -f\n```\n\nShow block device sizes:\n\n```bash\nlsblk -o NAME,SIZE,TYPE,MOUNTPOINTS\n```\n",
+      "html": "<h3 id=\"theory-13-3-lsblk\">13.3 <code>lsblk</code></h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsblk -f\n</code></pre></figure>\n<p>Show block device sizes:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-13-3-lsblk",
+          "label": "13.3 lsblk",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p13/s4": {
+      "markdown": "### 13.4 `df` vs `du` mismatch\n\nSuppose `df` reports that a filesystem is 95% full, but `du` cannot account for that usage.\n\nPotential causes include:\n\n- Deleted files still held open by processes.\n- Filesystem metadata and reserved blocks.\n- Files hidden beneath active mount points.\n- Differences in filesystem accounting.\n- Snapshots or filesystem-specific allocation behavior.\n\nInspect deleted-but-open files:\n\n```bash\nsudo lsof +L1\n```\n\nIf a large deleted log file remains open, the disk space may not be released until the process closes the file descriptor.\n\nRestarting the service may resolve that specific situation, but first consider service availability and whether a safer log-reopen mechanism exists.\n",
+      "html": "<h3 id=\"theory-13-4-df-vs-du-mismatch\">13.4 <code>df</code> vs <code>du</code> mismatch</h3><p>Suppose <code>df</code> reports that a filesystem is 95% full, but <code>du</code> cannot account for that usage.</p>\n<p>Potential causes include:</p>\n<ul>\n<li>Deleted files still held open by processes.</li>\n<li>Filesystem metadata and reserved blocks.</li>\n<li>Files hidden beneath active mount points.</li>\n<li>Differences in filesystem accounting.</li>\n<li>Snapshots or filesystem-specific allocation behavior.</li>\n</ul>\n<p>Inspect deleted-but-open files:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo lsof +L1\n</code></pre></figure>\n<p>If a large deleted log file remains open, the disk space may not be released until the process closes the file descriptor.</p>\n<p>Restarting the service may resolve that specific situation, but first consider service availability and whether a safer log-reopen mechanism exists.</p>\n",
+      "headings": [
+        {
+          "id": "theory-13-4-df-vs-du-mismatch",
+          "label": "13.4 df vs du mismatch",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p14/s1": {
+      "markdown": "## 14. Advanced storage monitoring and performance\n\nCapacity and performance are separate concerns.\n\nA disk can have 80% free space but still be overloaded by I/O requests.\n\n### 14.1 Important storage metrics\n\n| Metric             | Meaning                            | Why it matters                  |\n| ------------------ | ---------------------------------- | ------------------------------- |\n| IOPS               | Input/output operations per second | Important for random I/O        |\n| Throughput         | Data transferred per second        | Important for sequential I/O    |\n| Latency            | Time to complete an I/O request    | Directly affects response times |\n| Queue depth        | Outstanding I/O requests           | Helps identify congestion       |\n| Utilization        | Device activity over time          | Useful but not sufficient alone |\n| Free capacity      | Available storage space            | Prevents allocation failures    |\n| Inode availability | Available file metadata entries    | Prevents file creation failures |\n",
+      "html": "<h3 id=\"theory-14-advanced-storage-monitoring-and-performance\">14. Advanced storage monitoring and performance</h3><p>Capacity and performance are separate concerns.</p>\n<p>A disk can have 80% free space but still be overloaded by I/O requests.</p>\n<h4 id=\"theory-14-1-important-storage-metrics\">14.1 Important storage metrics</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Metric</th>\n<th>Meaning</th>\n<th>Why it matters</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>IOPS</td>\n<td>Input/output operations per second</td>\n<td>Important for random I/O</td>\n</tr>\n<tr>\n<td>Throughput</td>\n<td>Data transferred per second</td>\n<td>Important for sequential I/O</td>\n</tr>\n<tr>\n<td>Latency</td>\n<td>Time to complete an I/O request</td>\n<td>Directly affects response times</td>\n</tr>\n<tr>\n<td>Queue depth</td>\n<td>Outstanding I/O requests</td>\n<td>Helps identify congestion</td>\n</tr>\n<tr>\n<td>Utilization</td>\n<td>Device activity over time</td>\n<td>Useful but not sufficient alone</td>\n</tr>\n<tr>\n<td>Free capacity</td>\n<td>Available storage space</td>\n<td>Prevents allocation failures</td>\n</tr>\n<tr>\n<td>Inode availability</td>\n<td>Available file metadata entries</td>\n<td>Prevents file creation failures</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-14-advanced-storage-monitoring-and-performance",
+          "label": "14. Advanced storage monitoring and performance",
+          "depth": 2
+        },
+        {
+          "id": "theory-14-1-important-storage-metrics",
+          "label": "14.1 Important storage metrics",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p14/s2": {
+      "markdown": "### 14.2 `iostat`\n\nInstall on Ubuntu:\n\n```bash\nsudo apt install sysstat\n```\n\nOn Amazon Linux 2023:\n\n```bash\nsudo dnf install sysstat\n```\n\nMonitor devices:\n\n```bash\niostat -xz 1\n```\n\nImportant fields may include:\n\n- `r/s` — read operations per second.\n- `w/s` — write operations per second.\n- `rkB/s` and `wkB/s` — throughput.\n- `r_await` and `w_await` — average read/write request latency.\n- `aqu-sz` — average queue size.\n- `%util` — proportion of time the device reported activity.\n\nThe exact fields depend on the installed `sysstat` version.\n\n**Important:** `%util` approaching 100% does not universally prove saturation, especially with modern parallel NVMe devices.\n",
+      "html": "<h3 id=\"theory-14-2-iostat\">14.2 <code>iostat</code></h3><p>Install on Ubuntu:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apt install sysstat\n</code></pre></figure>\n<p>On Amazon Linux 2023:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dnf install sysstat\n</code></pre></figure>\n<p>Monitor devices:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>iostat -xz 1\n</code></pre></figure>\n<p>Important fields may include:</p>\n<ul>\n<li><code>r/s</code> — read operations per second.</li>\n<li><code>w/s</code> — write operations per second.</li>\n<li><code>rkB/s</code> and <code>wkB/s</code> — throughput.</li>\n<li><code>r_await</code> and <code>w_await</code> — average read/write request latency.</li>\n<li><code>aqu-sz</code> — average queue size.</li>\n<li><code>%util</code> — proportion of time the device reported activity.</li>\n</ul>\n<p>The exact fields depend on the installed <code>sysstat</code> version.</p>\n<p><strong>Important:</strong> <code>%util</code> approaching 100% does not universally prove saturation, especially with modern parallel NVMe devices.</p>\n",
+      "headings": [
+        {
+          "id": "theory-14-2-iostat",
+          "label": "14.2 iostat",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p14/s3": {
+      "markdown": "### 14.3 `iotop`\n\nWhere installed and supported:\n\n```bash\nsudo iotop -o\n```\n\nThis can help identify processes generating I/O.\n\nFor deeper investigation, Linux tools such as `pidstat`, `sar`, `blktrace`, and eBPF-based tracing can provide additional information.\n",
+      "html": "<h3 id=\"theory-14-3-iotop\">14.3 <code>iotop</code></h3><p>Where installed and supported:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo iotop -o\n</code></pre></figure>\n<p>This can help identify processes generating I/O.</p>\n<p>For deeper investigation, Linux tools such as <code>pidstat</code>, <code>sar</code>, <code>blktrace</code>, and eBPF-based tracing can provide additional information.</p>\n",
+      "headings": [
+        {
+          "id": "theory-14-3-iotop",
+          "label": "14.3 iotop",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p14/s4": {
+      "markdown": "### 14.4 Inode exhaustion\n\nA filesystem can run out of available inodes even when free disk capacity remains.\n\nCheck:\n\n```bash\ndf -i\n```\n\nThis is especially relevant to filesystems with a fixed inode population, such as ext4.\n\nA directory containing millions of small files can exhaust available inodes.\n\nXFS allocates inode structures differently, so its behavior is not identical.\n",
+      "html": "<h3 id=\"theory-14-4-inode-exhaustion\">14.4 Inode exhaustion</h3><p>A filesystem can run out of available inodes even when free disk capacity remains.</p>\n<p>Check:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>df -i\n</code></pre></figure>\n<p>This is especially relevant to filesystems with a fixed inode population, such as ext4.</p>\n<p>A directory containing millions of small files can exhaust available inodes.</p>\n<p>XFS allocates inode structures differently, so its behavior is not identical.</p>\n",
+      "headings": [
+        {
+          "id": "theory-14-4-inode-exhaustion",
+          "label": "14.4 Inode exhaustion",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p14/s5": {
+      "markdown": "### 14.5 Monitoring thresholds\n\nFor an illustrative production policy:\n\n| Metric             | Warning                 | Critical                |\n| ------------------ | ----------------------- | ----------------------- |\n| Filesystem usage   | 80%                     | 90%                     |\n| Inode usage        | 80%                     | 90%                     |\n| Available capacity | Forecast-based          | Imminent exhaustion     |\n| I/O latency        | Above workload baseline | Sustained SLO violation |\n\nThese are starting points, not universal thresholds.\n\nFor a rapidly growing filesystem, alerting at 80% may be too late. Capacity forecasts and time-to-full alerts are often more useful.\n",
+      "html": "<h3 id=\"theory-14-5-monitoring-thresholds\">14.5 Monitoring thresholds</h3><p>For an illustrative production policy:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Metric</th>\n<th>Warning</th>\n<th>Critical</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Filesystem usage</td>\n<td>80%</td>\n<td>90%</td>\n</tr>\n<tr>\n<td>Inode usage</td>\n<td>80%</td>\n<td>90%</td>\n</tr>\n<tr>\n<td>Available capacity</td>\n<td>Forecast-based</td>\n<td>Imminent exhaustion</td>\n</tr>\n<tr>\n<td>I/O latency</td>\n<td>Above workload baseline</td>\n<td>Sustained SLO violation</td>\n</tr>\n</tbody></table>\n</div>\n<p>These are starting points, not universal thresholds.</p>\n<p>For a rapidly growing filesystem, alerting at 80% may be too late. Capacity forecasts and time-to-full alerts are often more useful.</p>\n",
+      "headings": [
+        {
+          "id": "theory-14-5-monitoring-thresholds",
+          "label": "14.5 Monitoring thresholds",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p15/s1": {
+      "markdown": "## 15. AWS EBS — Cloud storage management\n\nAmazon Elastic Block Store (EBS) provides persistent block storage for EC2 instances.\n\nAn EBS volume appears to Linux as a block device. You can partition, format, mount, and monitor it using familiar Linux tools.\n\n### 15.1 AWS storage architecture\n\n| Cloud storage layer | Purpose |\n| --- | --- |\n| Amazon EC2 instance | Linux operating system |\n| Attached EBS volume | Persistent network-attached block storage |\n| Linux block device | For example, /dev/nvme1n1 |\n| Filesystem mounted at /data | Application reads and writes files |\n",
+      "html": "<h3 id=\"theory-15-aws-ebs-cloud-storage-management\">15. AWS EBS — Cloud storage management</h3><p>Amazon Elastic Block Store (EBS) provides persistent block storage for EC2 instances.</p>\n<p>An EBS volume appears to Linux as a block device. You can partition, format, mount, and monitor it using familiar Linux tools.</p>\n<h4 id=\"theory-15-1-aws-storage-architecture\">15.1 AWS storage architecture</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Cloud storage layer</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Amazon EC2 instance</td>\n<td>Linux operating system</td>\n</tr>\n<tr>\n<td>Attached EBS volume</td>\n<td>Persistent network-attached block storage</td>\n</tr>\n<tr>\n<td>Linux block device</td>\n<td>For example, /dev/nvme1n1</td>\n</tr>\n<tr>\n<td>Filesystem mounted at /data</td>\n<td>Application reads and writes files</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-15-aws-ebs-cloud-storage-management",
+          "label": "15. AWS EBS — Cloud storage management",
+          "depth": 2
+        },
+        {
+          "id": "theory-15-1-aws-storage-architecture",
+          "label": "15.1 AWS storage architecture",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p15/s2": {
+      "markdown": "### 15.2 EBS volume types\n\nCommon EBS types include:\n\n| Type  | General purpose                                   |\n| ----- | ------------------------------------------------- |\n| `gp3` | General-purpose SSD with configurable performance |\n| `gp2` | Older general-purpose SSD                         |\n| `io2` | Provisioned IOPS SSD for demanding workloads      |\n| `st1` | Throughput-optimized HDD                          |\n| `sc1` | Cold HDD for infrequently accessed workloads      |\n\nPerformance capabilities, availability, and pricing should be checked against current AWS documentation when selecting a volume.\n",
+      "html": "<h3 id=\"theory-15-2-ebs-volume-types\">15.2 EBS volume types</h3><p>Common EBS types include:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Type</th>\n<th>General purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>gp3</code></td>\n<td>General-purpose SSD with configurable performance</td>\n</tr>\n<tr>\n<td><code>gp2</code></td>\n<td>Older general-purpose SSD</td>\n</tr>\n<tr>\n<td><code>io2</code></td>\n<td>Provisioned IOPS SSD for demanding workloads</td>\n</tr>\n<tr>\n<td><code>st1</code></td>\n<td>Throughput-optimized HDD</td>\n</tr>\n<tr>\n<td><code>sc1</code></td>\n<td>Cold HDD for infrequently accessed workloads</td>\n</tr>\n</tbody></table>\n</div>\n<p>Performance capabilities, availability, and pricing should be checked against current AWS documentation when selecting a volume.</p>\n",
+      "headings": [
+        {
+          "id": "theory-15-2-ebs-volume-types",
+          "label": "15.2 EBS volume types",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p15/s3": {
+      "markdown": "### 15.3 Attach and discover a new EBS volume\n\nAfter attaching a new volume through AWS, inspect:\n\n```bash\nlsblk\n```\n\nFor Nitro-based EC2 instances, EBS volumes commonly appear as NVMe devices.\n\nDo not assume the Linux device name will exactly match the device name entered in the AWS console.\n\nInspect:\n\n```bash\nlsblk -f\nsudo blkid\n```\n\nFor a new, empty volume, create a filesystem only after verifying that the device contains no data you need.\n\nExample:\n\n```text\nsudo mkfs.xfs /dev/nvme1n1\n```\n\nThis example formats the whole device without a partition.\n\nMount:\n\n```text\nsudo mkdir -p /data\nsudo mount /dev/nvme1n1 /data\n```\n\nVerify:\n\n```bash\ndf -h /data\n```\n\nFor persistent use, configure an appropriate UUID-based `/etc/fstab` entry.\n",
+      "html": "<h3 id=\"theory-15-3-attach-and-discover-a-new-ebs-volume\">15.3 Attach and discover a new EBS volume</h3><p>After attaching a new volume through AWS, inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsblk\n</code></pre></figure>\n<p>For Nitro-based EC2 instances, EBS volumes commonly appear as NVMe devices.</p>\n<p>Do not assume the Linux device name will exactly match the device name entered in the AWS console.</p>\n<p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsblk -f\nsudo blkid\n</code></pre></figure>\n<p>For a new, empty volume, create a filesystem only after verifying that the device contains no data you need.</p>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo mkfs.xfs /dev/nvme1n1\n</code></pre></figure>\n<p>This example formats the whole device without a partition.</p>\n<p>Mount:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo mkdir -p /data\nsudo mount /dev/nvme1n1 /data\n</code></pre></figure>\n<p>Verify:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>df -h /data\n</code></pre></figure>\n<p>For persistent use, configure an appropriate UUID-based <code>/etc/fstab</code> entry.</p>\n",
+      "headings": [
+        {
+          "id": "theory-15-3-attach-and-discover-a-new-ebs-volume",
+          "label": "15.3 Attach and discover a new EBS volume",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p15/s4": {
+      "markdown": "### 15.4 Expand an EBS volume\n\nSuppose an EBS volume is increased from 20 GiB to 40 GiB in AWS.\n\nThe Linux filesystem may still report its original size.\n\nThere are two distinct operations:\n\n1. Increase the underlying EBS volume capacity.\n2. Expand the Linux partition, logical volume, and/or filesystem as applicable.\n\nInspect:\n\n```bash\nlsblk\ndf -h\n```\n\nFor a filesystem directly on an enlarged XFS device:\n\n```text\nsudo xfs_growfs /data\n```\n\nFor ext4 directly on the enlarged device:\n\n```text\nsudo resize2fs /dev/nvme1n1\n```\n\nIf a partition is involved, the partition must first be extended using an appropriate tool such as `growpart`, after verifying the layout.\n\nIf LVM is involved, the PV and LV may also require expansion.\n\n**Never blindly run a filesystem resize command without identifying the actual storage stack.**\n",
+      "html": "<h3 id=\"theory-15-4-expand-an-ebs-volume\">15.4 Expand an EBS volume</h3><p>Suppose an EBS volume is increased from 20 GiB to 40 GiB in AWS.</p>\n<p>The Linux filesystem may still report its original size.</p>\n<p>There are two distinct operations:</p>\n<ol>\n<li>Increase the underlying EBS volume capacity.</li>\n<li>Expand the Linux partition, logical volume, and/or filesystem as applicable.</li>\n</ol>\n<p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsblk\ndf -h\n</code></pre></figure>\n<p>For a filesystem directly on an enlarged XFS device:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo xfs_growfs /data\n</code></pre></figure>\n<p>For ext4 directly on the enlarged device:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo resize2fs /dev/nvme1n1\n</code></pre></figure>\n<p>If a partition is involved, the partition must first be extended using an appropriate tool such as <code>growpart</code>, after verifying the layout.</p>\n<p>If LVM is involved, the PV and LV may also require expansion.</p>\n<p><strong>Never blindly run a filesystem resize command without identifying the actual storage stack.</strong></p>\n",
+      "headings": [
+        {
+          "id": "theory-15-4-expand-an-ebs-volume",
+          "label": "15.4 Expand an EBS volume",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p15/s5": {
+      "markdown": "### 15.5 EBS snapshots and backups\n\nEBS snapshots are point-in-time backups of EBS volume data managed by AWS.\n\nThey are useful for recovery, migration, and automated backup workflows.\n\nHowever, an EBS snapshot is not automatically application-consistent. Databases and active applications may require additional coordination.\n\nA robust backup plan includes:\n\n- Scheduled backups.\n- Appropriate retention policies.\n- Encryption and access control.\n- Cross-account or cross-Region copies when required.\n- Periodic restoration testing.\n- Defined recovery point and recovery time objectives.\n",
+      "html": "<h3 id=\"theory-15-5-ebs-snapshots-and-backups\">15.5 EBS snapshots and backups</h3><p>EBS snapshots are point-in-time backups of EBS volume data managed by AWS.</p>\n<p>They are useful for recovery, migration, and automated backup workflows.</p>\n<p>However, an EBS snapshot is not automatically application-consistent. Databases and active applications may require additional coordination.</p>\n<p>A robust backup plan includes:</p>\n<ul>\n<li>Scheduled backups.</li>\n<li>Appropriate retention policies.</li>\n<li>Encryption and access control.</li>\n<li>Cross-account or cross-Region copies when required.</li>\n<li>Periodic restoration testing.</li>\n<li>Defined recovery point and recovery time objectives.</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-15-5-ebs-snapshots-and-backups",
+          "label": "15.5 EBS snapshots and backups",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p15/s6": {
+      "markdown": "### 15.6 EBS vs instance store\n\n| EBS                                                               | EC2 instance store                                                   |\n| ----------------------------------------------------------------- | -------------------------------------------------------------------- |\n| Persistent block storage independent of normal instance lifecycle | Ephemeral storage tied to instance hardware/lifecycle                |\n| Supports EBS snapshots                                            | No native EBS snapshot capability for instance-store data            |\n| Can generally be detached/reattached within supported constraints | Cannot be treated as detachable persistent storage                   |\n| Common for OS, application and database volumes                   | Useful for temporary data, caches and high-performance scratch space |\n\nInstance-store data can be lost when the underlying instance is stopped, terminated, or its hardware fails, depending on the instance type and lifecycle event.\n",
+      "html": "<h3 id=\"theory-15-6-ebs-vs-instance-store\">15.6 EBS vs instance store</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>EBS</th>\n<th>EC2 instance store</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Persistent block storage independent of normal instance lifecycle</td>\n<td>Ephemeral storage tied to instance hardware/lifecycle</td>\n</tr>\n<tr>\n<td>Supports EBS snapshots</td>\n<td>No native EBS snapshot capability for instance-store data</td>\n</tr>\n<tr>\n<td>Can generally be detached/reattached within supported constraints</td>\n<td>Cannot be treated as detachable persistent storage</td>\n</tr>\n<tr>\n<td>Common for OS, application and database volumes</td>\n<td>Useful for temporary data, caches and high-performance scratch space</td>\n</tr>\n</tbody></table>\n</div>\n<p>Instance-store data can be lost when the underlying instance is stopped, terminated, or its hardware fails, depending on the instance type and lifecycle event.</p>\n",
+      "headings": [
+        {
+          "id": "theory-15-6-ebs-vs-instance-store",
+          "label": "15.6 EBS vs instance store",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p16/s1": {
+      "markdown": "## 16. Production storage troubleshooting\n\n### Scenario 1 — `No space left on device`\n\nApplication error:\n\n```text\nNo space left on device\n```\n\nDiagnose:\n\n```bash\ndf -h\ndf -i\nlsblk -f\n```\n\nFind large directories:\n\n```bash\nsudo du -x -h --max-depth=1 /var | sort -h\n```\n\nCheck deleted-but-open files:\n\n```bash\nsudo lsof +L1\n```\n\nPotential root causes include full filesystem capacity, inode exhaustion, uncontrolled logs, temporary files, or unexpected application data growth.\n\nAvoid deleting arbitrary files from `/var/lib` or database directories.\n",
+      "html": "<h3 id=\"theory-16-production-storage-troubleshooting\">16. Production storage troubleshooting</h3><h4 id=\"theory-scenario-1-no-space-left-on-device\">Scenario 1 — <code>No space left on device</code></h4><p>Application error:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>No space left on device\n</code></pre></figure>\n<p>Diagnose:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>df -h\ndf -i\nlsblk -f\n</code></pre></figure>\n<p>Find large directories:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo du -x -h --max-depth=1 /var | sort -h\n</code></pre></figure>\n<p>Check deleted-but-open files:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo lsof +L1\n</code></pre></figure>\n<p>Potential root causes include full filesystem capacity, inode exhaustion, uncontrolled logs, temporary files, or unexpected application data growth.</p>\n<p>Avoid deleting arbitrary files from <code>/var/lib</code> or database directories.</p>\n",
+      "headings": [
+        {
+          "id": "theory-16-production-storage-troubleshooting",
+          "label": "16. Production storage troubleshooting",
+          "depth": 2
+        },
+        {
+          "id": "theory-scenario-1-no-space-left-on-device",
+          "label": "Scenario 1 — No space left on device",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p16/s2": {
+      "markdown": "### Scenario 2 — Filesystem becomes read-only\n\nSymptom:\n\n```text\nRead-only file system\n```\n\nCheck:\n\n```bash\nfindmnt -T /data -o TARGET,SOURCE,FSTYPE,OPTIONS\n```\n\nInspect kernel logs:\n\n```bash\nsudo journalctl -k -n 100 --no-pager\n```\n\nPossible causes include filesystem errors, storage device problems, or an intentionally read-only mount.\n\nDo not immediately remount read-write without understanding why the filesystem became read-only.\n",
+      "html": "<h3 id=\"theory-scenario-2-filesystem-becomes-read-only\">Scenario 2 — Filesystem becomes read-only</h3><p>Symptom:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Read-only file system\n</code></pre></figure>\n<p>Check:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>findmnt -T /data -o TARGET,SOURCE,FSTYPE,OPTIONS\n</code></pre></figure>\n<p>Inspect kernel logs:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -k -n 100 --no-pager\n</code></pre></figure>\n<p>Possible causes include filesystem errors, storage device problems, or an intentionally read-only mount.</p>\n<p>Do not immediately remount read-write without understanding why the filesystem became read-only.</p>\n",
+      "headings": [
+        {
+          "id": "theory-scenario-2-filesystem-becomes-read-only",
+          "label": "Scenario 2 — Filesystem becomes read-only",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p16/s3": {
+      "markdown": "### Scenario 3 — Disk exists but application cannot access data\n\nCheck:\n\n```bash\nlsblk -f\nfindmnt /data\nnamei -l /data\n```\n\nPossible causes:\n\n- Filesystem not mounted.\n- Wrong mount point.\n- Incorrect file permissions.\n- Application started before the mount became available.\n- Incorrect `/etc/fstab` entry.\n\nFor systemd services that require a mount, consider:\n\n```ini\n[Unit]\nRequiresMountsFor=/data\n```\n\nThis establishes mount-related dependencies for the service.\n",
+      "html": "<h3 id=\"theory-scenario-3-disk-exists-but-application-cannot-access-data\">Scenario 3 — Disk exists but application cannot access data</h3><p>Check:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsblk -f\nfindmnt /data\nnamei -l /data\n</code></pre></figure>\n<p>Possible causes:</p>\n<ul>\n<li>Filesystem not mounted.</li>\n<li>Wrong mount point.</li>\n<li>Incorrect file permissions.</li>\n<li>Application started before the mount became available.</li>\n<li>Incorrect <code>/etc/fstab</code> entry.</li>\n</ul>\n<p>For systemd services that require a mount, consider:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>ini</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>[Unit]\nRequiresMountsFor=/data\n</code></pre></figure>\n<p>This establishes mount-related dependencies for the service.</p>\n",
+      "headings": [
+        {
+          "id": "theory-scenario-3-disk-exists-but-application-cannot-access-data",
+          "label": "Scenario 3 — Disk exists but application cannot access data",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p16/s4": {
+      "markdown": "### Scenario 4 — High disk latency\n\nSymptoms include slow database queries, delayed API responses, or processes stuck in I/O waits.\n\nInspect:\n\n```bash\niostat -xz 1\nvmstat 1\n```\n\nThen correlate with application metrics, storage metrics, and cloud-provider volume performance.\n\nPotential causes include exhausted provisioned IOPS, throughput limits, excessive random I/O, or application-level write amplification.\n",
+      "html": "<h3 id=\"theory-scenario-4-high-disk-latency\">Scenario 4 — High disk latency</h3><p>Symptoms include slow database queries, delayed API responses, or processes stuck in I/O waits.</p>\n<p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>iostat -xz 1\nvmstat 1\n</code></pre></figure>\n<p>Then correlate with application metrics, storage metrics, and cloud-provider volume performance.</p>\n<p>Potential causes include exhausted provisioned IOPS, throughput limits, excessive random I/O, or application-level write amplification.</p>\n",
+      "headings": [
+        {
+          "id": "theory-scenario-4-high-disk-latency",
+          "label": "Scenario 4 — High disk latency",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p16/s5": {
+      "markdown": "### Scenario 5 — EBS volume expanded but filesystem remains small\n\nCompare:\n\n```bash\nlsblk\ndf -h\n```\n\nIf the block device is larger than the filesystem, determine whether the layout uses partitions or LVM.\n\nThen grow the correct layers in order.\n\nDo not format the volume again: formatting would destroy existing filesystem contents.\n",
+      "html": "<h3 id=\"theory-scenario-5-ebs-volume-expanded-but-filesystem-remains-small\">Scenario 5 — EBS volume expanded but filesystem remains small</h3><p>Compare:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsblk\ndf -h\n</code></pre></figure>\n<p>If the block device is larger than the filesystem, determine whether the layout uses partitions or LVM.</p>\n<p>Then grow the correct layers in order.</p>\n<p>Do not format the volume again: formatting would destroy existing filesystem contents.</p>\n",
+      "headings": [
+        {
+          "id": "theory-scenario-5-ebs-volume-expanded-but-filesystem-remains-small",
+          "label": "Scenario 5 — EBS volume expanded but filesystem remains small",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p16/s6": {
+      "markdown": "### Scenario 6 — Filesystem corruption\n\nPotential symptoms include mount failures, kernel I/O errors, and filesystem metadata errors.\n\nThe recovery approach depends on the filesystem.\n\nFor ext4, `e2fsck` is normally run on an unmounted filesystem.\n\nFor XFS, `xfs_repair` is normally run on an unmounted filesystem, and repair options must be chosen carefully.\n\nBefore repair, preserve recoverable data or create an appropriate snapshot where possible. Filesystem repair can involve data loss, particularly when metadata is badly damaged.\n",
+      "html": "<h3 id=\"theory-scenario-6-filesystem-corruption\">Scenario 6 — Filesystem corruption</h3><p>Potential symptoms include mount failures, kernel I/O errors, and filesystem metadata errors.</p>\n<p>The recovery approach depends on the filesystem.</p>\n<p>For ext4, <code>e2fsck</code> is normally run on an unmounted filesystem.</p>\n<p>For XFS, <code>xfs_repair</code> is normally run on an unmounted filesystem, and repair options must be chosen carefully.</p>\n<p>Before repair, preserve recoverable data or create an appropriate snapshot where possible. Filesystem repair can involve data loss, particularly when metadata is badly damaged.</p>\n",
+      "headings": [
+        {
+          "id": "theory-scenario-6-filesystem-corruption",
+          "label": "Scenario 6 — Filesystem corruption",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p17/s1": {
+      "markdown": "## 17. Hands-on practical labs\n\nUse a disposable Linux VM or test EC2 instance. For partitioning, LVM, and RAID exercises, attach separate empty disks or use carefully isolated loopback devices. Never experiment on the root disk.\n\n**Storage management lab tracker**\n\nEight practical labs, with 40 tasks in total.\n\n### Lab 1 · Disk discovery\n\n- Inspect disks with lsblk\n\n- Identify root and data devices\n\n- Inspect filesystem UUIDs with blkid\n\n- View mounted filesystems with findmnt\n\n- Explain disk vs partition vs filesystem\n",
+      "html": "<h3 id=\"theory-17-hands-on-practical-labs\">17. Hands-on practical labs</h3><p>Use a disposable Linux VM or test EC2 instance. For partitioning, LVM, and RAID exercises, attach separate empty disks or use carefully isolated loopback devices. Never experiment on the root disk.</p>\n<p><strong>Storage management lab tracker</strong></p>\n<p>Eight practical labs, with 40 tasks in total.</p>\n<h4 id=\"theory-lab-1-disk-discovery\">Lab 1 · Disk discovery</h4><ul>\n<li><p>Inspect disks with lsblk</p>\n</li>\n<li><p>Identify root and data devices</p>\n</li>\n<li><p>Inspect filesystem UUIDs with blkid</p>\n</li>\n<li><p>View mounted filesystems with findmnt</p>\n</li>\n<li><p>Explain disk vs partition vs filesystem</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-17-hands-on-practical-labs",
+          "label": "17. Hands-on practical labs",
+          "depth": 2
+        },
+        {
+          "id": "theory-lab-1-disk-discovery",
+          "label": "Lab 1 · Disk discovery",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p17/s2": {
+      "markdown": "### Lab 2 · Partition management\n\n- Attach a disposable test disk\n\n- Inspect its existing signatures and partitions\n\n- Create a GPT partition table\n\n- Create a partition using fdisk or parted\n\n- Verify the resulting partition layout\n",
+      "html": "<h3 id=\"theory-lab-2-partition-management\">Lab 2 · Partition management</h3><ul>\n<li><p>Attach a disposable test disk</p>\n</li>\n<li><p>Inspect its existing signatures and partitions</p>\n</li>\n<li><p>Create a GPT partition table</p>\n</li>\n<li><p>Create a partition using fdisk or parted</p>\n</li>\n<li><p>Verify the resulting partition layout</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-lab-2-partition-management",
+          "label": "Lab 2 · Partition management",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p17/s3": {
+      "markdown": "### Lab 3 · Filesystems and mounts\n\n- Create an ext4 filesystem on a lab partition\n\n- Create a mount point\n\n- Mount and verify the filesystem\n\n- Inspect UUID and mount options\n\n- Configure and safely test an fstab entry\n",
+      "html": "<h3 id=\"theory-lab-3-filesystems-and-mounts\">Lab 3 · Filesystems and mounts</h3><ul>\n<li><p>Create an ext4 filesystem on a lab partition</p>\n</li>\n<li><p>Create a mount point</p>\n</li>\n<li><p>Mount and verify the filesystem</p>\n</li>\n<li><p>Inspect UUID and mount options</p>\n</li>\n<li><p>Configure and safely test an fstab entry</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-lab-3-filesystems-and-mounts",
+          "label": "Lab 3 · Filesystems and mounts",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p17/s4": {
+      "markdown": "### Lab 4 · LVM\n\n- Initialize a disposable PV\n\n- Create a VG and LV\n\n- Format and mount the LV\n\n- Expand the LV and filesystem\n\n- Verify capacity and clean up safely\n",
+      "html": "<h3 id=\"theory-lab-4-lvm\">Lab 4 · LVM</h3><ul>\n<li><p>Initialize a disposable PV</p>\n</li>\n<li><p>Create a VG and LV</p>\n</li>\n<li><p>Format and mount the LV</p>\n</li>\n<li><p>Expand the LV and filesystem</p>\n</li>\n<li><p>Verify capacity and clean up safely</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-lab-4-lvm",
+          "label": "Lab 4 · LVM",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p17/s5": {
+      "markdown": "### Lab 5 · RAID\n\n- Identify two disposable disks\n\n- Create a test RAID 1 array\n\n- Inspect array synchronization\n\n- Create and mount a filesystem\n\n- Explain degraded state and recovery planning\n",
+      "html": "<h3 id=\"theory-lab-5-raid\">Lab 5 · RAID</h3><ul>\n<li><p>Identify two disposable disks</p>\n</li>\n<li><p>Create a test RAID 1 array</p>\n</li>\n<li><p>Inspect array synchronization</p>\n</li>\n<li><p>Create and mount a filesystem</p>\n</li>\n<li><p>Explain degraded state and recovery planning</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-lab-5-raid",
+          "label": "Lab 5 · RAID",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p17/s6": {
+      "markdown": "### Lab 6 · Monitoring\n\n- Compare df, du and lsblk\n\n- Inspect inode usage\n\n- Install and use iostat\n\n- Identify large directories\n\n- Investigate a simulated capacity problem\n",
+      "html": "<h3 id=\"theory-lab-6-monitoring\">Lab 6 · Monitoring</h3><ul>\n<li><p>Compare df, du and lsblk</p>\n</li>\n<li><p>Inspect inode usage</p>\n</li>\n<li><p>Install and use iostat</p>\n</li>\n<li><p>Identify large directories</p>\n</li>\n<li><p>Investigate a simulated capacity problem</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-lab-6-monitoring",
+          "label": "Lab 6 · Monitoring",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p17/s7": {
+      "markdown": "### Lab 7 · AWS EBS\n\n- Create and attach a disposable EBS volume\n\n- Identify the Linux device\n\n- Format and mount it\n\n- Expand volume capacity and grow the filesystem\n\n- Create a snapshot and verify recovery steps\n",
+      "html": "<h3 id=\"theory-lab-7-aws-ebs\">Lab 7 · AWS EBS</h3><ul>\n<li><p>Create and attach a disposable EBS volume</p>\n</li>\n<li><p>Identify the Linux device</p>\n</li>\n<li><p>Format and mount it</p>\n</li>\n<li><p>Expand volume capacity and grow the filesystem</p>\n</li>\n<li><p>Create a snapshot and verify recovery steps</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-lab-7-aws-ebs",
+          "label": "Lab 7 · AWS EBS",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p17/s8": {
+      "markdown": "### Lab 8 · Incident response\n\n- Diagnose an unmounted filesystem\n\n- Investigate a full filesystem\n\n- Inspect I/O latency\n\n- Review filesystem-related kernel logs\n\n- Document root cause, recovery and prevention\n\n \n",
+      "html": "<h3 id=\"theory-lab-8-incident-response\">Lab 8 · Incident response</h3><ul>\n<li><p>Diagnose an unmounted filesystem</p>\n</li>\n<li><p>Investigate a full filesystem</p>\n</li>\n<li><p>Inspect I/O latency</p>\n</li>\n<li><p>Review filesystem-related kernel logs</p>\n</li>\n<li><p>Document root cause, recovery and prevention</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-lab-8-incident-response",
+          "label": "Lab 8 · Incident response",
+          "depth": 3
+        }
+      ]
+    },
+    "m06/p18/s1": {
+      "markdown": "## 18. Storage management interview questions\n\nTry answering each question before checking the relevant section.\n\n- What is the difference between a disk, partition and filesystem?\n\n- What is the difference between MBR and GPT?\n\n- What is the difference between ext4 and XFS?\n\n- What is the purpose of /etc/fstab?\n\n- Why use UUID instead of /dev/sdb in fstab?\n\n- What are PV, VG and LV in LVM?\n\n- Can an XFS filesystem be shrunk?\n\n- What is the difference between RAID 0 and RAID 1?\n\n- Why is RAID not a backup?\n\n- What is the difference between df and du?\n\n- Why can df show full space while du shows less usage?\n\n- What is inode exhaustion?\n\n- How do you expand an EBS-backed filesystem?\n\n- What is the difference between IOPS and throughput?\n\n- What should you do when a filesystem becomes read-only unexpectedly?\n",
+      "html": "<h3 id=\"theory-18-storage-management-interview-questions\">18. Storage management interview questions</h3><p>Try answering each question before checking the relevant section.</p>\n<ul>\n<li><p>What is the difference between a disk, partition and filesystem?</p>\n</li>\n<li><p>What is the difference between MBR and GPT?</p>\n</li>\n<li><p>What is the difference between ext4 and XFS?</p>\n</li>\n<li><p>What is the purpose of /etc/fstab?</p>\n</li>\n<li><p>Why use UUID instead of /dev/sdb in fstab?</p>\n</li>\n<li><p>What are PV, VG and LV in LVM?</p>\n</li>\n<li><p>Can an XFS filesystem be shrunk?</p>\n</li>\n<li><p>What is the difference between RAID 0 and RAID 1?</p>\n</li>\n<li><p>Why is RAID not a backup?</p>\n</li>\n<li><p>What is the difference between df and du?</p>\n</li>\n<li><p>Why can df show full space while du shows less usage?</p>\n</li>\n<li><p>What is inode exhaustion?</p>\n</li>\n<li><p>How do you expand an EBS-backed filesystem?</p>\n</li>\n<li><p>What is the difference between IOPS and throughput?</p>\n</li>\n<li><p>What should you do when a filesystem becomes read-only unexpectedly?</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-18-storage-management-interview-questions",
+          "label": "18. Storage management interview questions",
+          "depth": 2
+        }
+      ]
+    },
+    "m06/p19/s1": {
+      "markdown": "## 19. Essential command reference\n\n| Category              | Commands                                                            |\n| --------------------- | ------------------------------------------------------------------- |\n| Disk discovery        | `lsblk`, `blkid`, `fdisk -l`                                        |\n| Partitioning          | `fdisk`, `parted`, `partprobe`                                      |\n| Filesystem creation   | `mkfs.ext4`, `mkfs.xfs`                                             |\n| Filesystem inspection | `tune2fs`, `xfs_info`, `file -s`                                    |\n| Mounting              | `mount`, `umount`, `findmnt`                                        |\n| Storage usage         | `df`, `du`, `ncdu`                                                  |\n| LVM                   | `pvs`, `vgs`, `lvs`, `pvcreate`, `vgcreate`, `lvcreate`, `lvextend` |\n| RAID                  | `mdadm`, `/proc/mdstat`                                             |\n| Performance           | `iostat`, `iotop`, `vmstat`, `pidstat`                              |\n| Open files            | `lsof`, `fuser`                                                     |\n| Filesystem repair     | `e2fsck`, `xfs_repair`                                              |\n| Logs                  | `journalctl -k`, `dmesg`                                            |\n",
+      "html": "<h3 id=\"theory-19-essential-command-reference\">19. Essential command reference</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Category</th>\n<th>Commands</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Disk discovery</td>\n<td><code>lsblk</code>, <code>blkid</code>, <code>fdisk -l</code></td>\n</tr>\n<tr>\n<td>Partitioning</td>\n<td><code>fdisk</code>, <code>parted</code>, <code>partprobe</code></td>\n</tr>\n<tr>\n<td>Filesystem creation</td>\n<td><code>mkfs.ext4</code>, <code>mkfs.xfs</code></td>\n</tr>\n<tr>\n<td>Filesystem inspection</td>\n<td><code>tune2fs</code>, <code>xfs_info</code>, <code>file -s</code></td>\n</tr>\n<tr>\n<td>Mounting</td>\n<td><code>mount</code>, <code>umount</code>, <code>findmnt</code></td>\n</tr>\n<tr>\n<td>Storage usage</td>\n<td><code>df</code>, <code>du</code>, <code>ncdu</code></td>\n</tr>\n<tr>\n<td>LVM</td>\n<td><code>pvs</code>, <code>vgs</code>, <code>lvs</code>, <code>pvcreate</code>, <code>vgcreate</code>, <code>lvcreate</code>, <code>lvextend</code></td>\n</tr>\n<tr>\n<td>RAID</td>\n<td><code>mdadm</code>, <code>/proc/mdstat</code></td>\n</tr>\n<tr>\n<td>Performance</td>\n<td><code>iostat</code>, <code>iotop</code>, <code>vmstat</code>, <code>pidstat</code></td>\n</tr>\n<tr>\n<td>Open files</td>\n<td><code>lsof</code>, <code>fuser</code></td>\n</tr>\n<tr>\n<td>Filesystem repair</td>\n<td><code>e2fsck</code>, <code>xfs_repair</code></td>\n</tr>\n<tr>\n<td>Logs</td>\n<td><code>journalctl -k</code>, <code>dmesg</code></td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-19-essential-command-reference",
+          "label": "19. Essential command reference",
+          "depth": 2
+        }
+      ]
+    },
+    "m06/p20/s1": {
+      "markdown": "## 20. Final capstone — Production-style EC2 storage architecture\n\nDesign a Linux application server with separate operating-system, application-data, and backup responsibilities.\n\n| Capstone component | Responsibility |\n| --- | --- |\n| AWS EC2 Linux instance | Ubuntu or Amazon Linux 2023 |\n| Root EBS volume | OS, packages and services |\n| Data EBS volume | Application data on ext4/XFS |\n| Monitoring | Capacity, IOPS and latency |\n| Backup | EBS snapshots and restore tests |\n\nYour capstone should demonstrate correct device discovery, persistent mounts, filesystem growth, storage monitoring, backup creation, and a tested recovery procedure.\n\nFor an advanced version, introduce LVM on the data volume and automate capacity monitoring using CloudWatch or Prometheus.\n\n### Production readiness checklist\n\nBy the end of this module, you should be able to:\n\n- Identify block devices and distinguish them from partitions, filesystems, and mount points.\n- Create and inspect GPT partitions safely.\n- Format, mount, and persist ext4/XFS filesystems.\n- Create and expand LVM storage.\n- Explain RAID 0, 1, 5, 6, and 10, including failure risks.\n- Monitor capacity, inodes, throughput, and I/O latency.\n- Diagnose full filesystems, failed mounts, and slow storage.\n- Expand EBS-backed filesystems without reformatting them.\n- Design backup and recovery procedures for production workloads.\n\n**Key engineering principle:** Storage availability, durability, performance, and recoverability are different properties. A good production design must address all four.\n\n**Next module: Linux Network Management** — `ip`, `ss`, `ping`, `traceroute`, `dig`, `nslookup`, DNS configuration, routing tables, network interfaces, TCP/UDP troubleshooting, firewalls, and production networking diagnostics.\n",
+      "html": "<h3 id=\"theory-20-final-capstone-production-style-ec2-storage-architecture\">20. Final capstone — Production-style EC2 storage architecture</h3><p>Design a Linux application server with separate operating-system, application-data, and backup responsibilities.</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Capstone component</th>\n<th>Responsibility</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>AWS EC2 Linux instance</td>\n<td>Ubuntu or Amazon Linux 2023</td>\n</tr>\n<tr>\n<td>Root EBS volume</td>\n<td>OS, packages and services</td>\n</tr>\n<tr>\n<td>Data EBS volume</td>\n<td>Application data on ext4/XFS</td>\n</tr>\n<tr>\n<td>Monitoring</td>\n<td>Capacity, IOPS and latency</td>\n</tr>\n<tr>\n<td>Backup</td>\n<td>EBS snapshots and restore tests</td>\n</tr>\n</tbody></table>\n</div>\n<p>Your capstone should demonstrate correct device discovery, persistent mounts, filesystem growth, storage monitoring, backup creation, and a tested recovery procedure.</p>\n<p>For an advanced version, introduce LVM on the data volume and automate capacity monitoring using CloudWatch or Prometheus.</p>\n<h4 id=\"theory-production-readiness-checklist\">Production readiness checklist</h4><p>By the end of this module, you should be able to:</p>\n<ul>\n<li>Identify block devices and distinguish them from partitions, filesystems, and mount points.</li>\n<li>Create and inspect GPT partitions safely.</li>\n<li>Format, mount, and persist ext4/XFS filesystems.</li>\n<li>Create and expand LVM storage.</li>\n<li>Explain RAID 0, 1, 5, 6, and 10, including failure risks.</li>\n<li>Monitor capacity, inodes, throughput, and I/O latency.</li>\n<li>Diagnose full filesystems, failed mounts, and slow storage.</li>\n<li>Expand EBS-backed filesystems without reformatting them.</li>\n<li>Design backup and recovery procedures for production workloads.</li>\n</ul>\n<p><strong>Key engineering principle:</strong> Storage availability, durability, performance, and recoverability are different properties. A good production design must address all four.</p>\n<p><strong>Next module: Linux Network Management</strong> — <code>ip</code>, <code>ss</code>, <code>ping</code>, <code>traceroute</code>, <code>dig</code>, <code>nslookup</code>, DNS configuration, routing tables, network interfaces, TCP/UDP troubleshooting, firewalls, and production networking diagnostics.</p>\n",
+      "headings": [
+        {
+          "id": "theory-20-final-capstone-production-style-ec2-storage-architecture",
+          "label": "20. Final capstone — Production-style EC2 storage architecture",
+          "depth": 2
+        },
+        {
+          "id": "theory-production-readiness-checklist",
+          "label": "Production readiness checklist",
+          "depth": 3
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "l_6_guide",
+      "routes": [
+        "m06/overview/s1",
+        "m06/p1/s1",
+        "m06/p1/s2",
+        "m06/p2/s1",
+        "m06/p2/s2",
+        "m06/p2/s3",
+        "m06/p2/s4",
+        "m06/p2/s5",
+        "m06/p3/s1",
+        "m06/p4/s1",
+        "m06/p4/s2",
+        "m06/p5/s1",
+        "m06/p6/s1",
+        "m06/p6/s2",
+        "m06/p6/s3",
+        "m06/p6/s4",
+        "m06/p6/s5",
+        "m06/p6/s6",
+        "m06/p6/s7",
+        "m06/p7/s1",
+        "m06/p7/s2",
+        "m06/p7/s3",
+        "m06/p7/s4",
+        "m06/p8/s1",
+        "m06/p8/s2",
+        "m06/p8/s3",
+        "m06/p9/s1",
+        "m06/p9/s2",
+        "m06/p9/s3",
+        "m06/p9/s4",
+        "m06/p9/s5",
+        "m06/p9/s6",
+        "m06/p9/s7",
+        "m06/p9/s8",
+        "m06/p10/s1",
+        "m06/p10/s2",
+        "m06/p11/s1",
+        "m06/p11/s2",
+        "m06/p11/s3",
+        "m06/p11/s4",
+        "m06/p11/s5",
+        "m06/p12/s1",
+        "m06/p12/s2",
+        "m06/p12/s3",
+        "m06/p12/s4",
+        "m06/p13/s1",
+        "m06/p13/s2",
+        "m06/p13/s3",
+        "m06/p13/s4",
+        "m06/p14/s1",
+        "m06/p14/s2",
+        "m06/p14/s3",
+        "m06/p14/s4",
+        "m06/p14/s5",
+        "m06/p15/s1",
+        "m06/p15/s2",
+        "m06/p15/s3",
+        "m06/p15/s4",
+        "m06/p15/s5",
+        "m06/p15/s6",
+        "m06/p16/s1",
+        "m06/p16/s2",
+        "m06/p16/s3",
+        "m06/p16/s4",
+        "m06/p16/s5",
+        "m06/p16/s6",
+        "m06/p17/s1",
+        "m06/p17/s2",
+        "m06/p17/s3",
+        "m06/p17/s4",
+        "m06/p17/s5",
+        "m06/p17/s6",
+        "m06/p17/s7",
+        "m06/p17/s8",
+        "m06/p18/s1",
+        "m06/p19/s1",
+        "m06/p20/s1"
+      ],
+      "characters": 41835
+    }
+  ]
+}

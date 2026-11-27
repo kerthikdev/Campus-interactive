@@ -1,0 +1,115 @@
+[
+  {
+    "id": "devops",
+    "title": "DevOps",
+    "tagline": "From your first command to reliable delivery.",
+    "description": "Build, automate, deploy and operate software. Follow the complete 20-track journey from Linux and networking to Kubernetes, cloud infrastructure and SRE practices.",
+    "tone": "indigo",
+    "guideModules": [
+      {
+        "id": "devops-certification-guide",
+        "title": "Official Certification Guide",
+        "path": "/certifications"
+      },
+      {
+        "id": "why-linux-mapping",
+        "title": "Why Linux – DevOps Foundation Mapping",
+        "path": "/why-linux"
+      }
+    ],
+    "trackIds": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c16",
+      "c17",
+      "c18",
+      "c19",
+      "c20"
+    ],
+    "learningAreas": [
+      "Linux & networking",
+      "Automation & CI/CD",
+      "Containers & Kubernetes",
+      "Infrastructure as code",
+      "Observability & reliability"
+    ],
+    "status": "available"
+  },
+  {
+    "id": "cloud",
+    "title": "Cloud",
+    "tagline": "Build infrastructure with confidence.",
+    "description": "A dedicated course for designing, deploying and operating cloud infrastructure, with a focus on identity, networking, resilience and cost.",
+    "tone": "sky",
+    "trackIds": [],
+    "learningAreas": [
+      "Cloud foundations",
+      "Identity & network architecture",
+      "Compute, storage & databases",
+      "Resilient cloud workloads",
+      "Cloud security & cost management"
+    ],
+    "status": "planned"
+  },
+  {
+    "id": "system-design",
+    "title": "System Design",
+    "tagline": "Turn requirements into thoughtful architecture.",
+    "description": "Learn to reason about scale, data and tradeoffs. Develop a structured approach to designing systems and explaining the decisions behind them.",
+    "tone": "amber",
+    "trackIds": [],
+    "learningAreas": [
+      "Requirements & capacity planning",
+      "APIs, data models & storage",
+      "Caching, queues & load balancing",
+      "Distributed systems",
+      "Architecture case studies"
+    ],
+    "status": "planned"
+  },
+  {
+    "id": "sre",
+    "title": "SRE",
+    "tagline": "Make reliability a measurable practice.",
+    "description": "A dedicated Site Reliability Engineering course connecting service objectives, observability, incident response and sustainable operations.",
+    "tone": "emerald",
+    "trackIds": [],
+    "learningAreas": [
+      "SLIs, SLOs & error budgets",
+      "Observability & alerting",
+      "Incident response & reviews",
+      "Capacity & resilience engineering",
+      "Toil reduction & automation"
+    ],
+    "status": "planned"
+  },
+  {
+    "id": "ai",
+    "title": "AI",
+    "tagline": "Understand models. Build useful applications.",
+    "description": "Explore the foundations of AI and the engineering practices needed to build, evaluate and operate useful AI applications.",
+    "tone": "violet",
+    "trackIds": [],
+    "learningAreas": [
+      "Python, data & AI foundations",
+      "Machine learning fundamentals",
+      "Generative AI & language models",
+      "Retrieval & application development",
+      "Evaluation, safety & model operations"
+    ],
+    "status": "planned"
+  }
+]

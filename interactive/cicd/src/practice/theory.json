@@ -1,0 +1,1457 @@
+[
+  {
+    "id": "concepts",
+    "title": "CI/CD Concepts",
+    "topics": [
+      {
+        "id": "overview",
+        "title": "Overview",
+        "minutes": 1,
+        "step": 1,
+        "body": [
+          "Without automation a release is a ritual: build on your laptop, zip it, email it to Ops, wait for a maintenance window, copy it over by hand and hope.",
+          "Every manual step is a place for a typo, a forgotten file or a different version. “It works on my machine” becomes a production outage at 6 pm on a Friday."
+        ],
+        "keyNotes": [
+          "CI/CD replaces the hand-offs with a pipeline: the same automated steps run for every change, so releasing becomes boring and safe.",
+          "Hand-built artifact, no record of what is running",
+          "Releases are rare, big and risky"
+        ],
+        "takeaways": [
+          "CI/CD replaces the hand-offs with a pipeline: the same automated steps run for every change, so releasing becomes boring and safe."
+        ],
+        "example": [
+          "$ scp app-final.zip ops@prod:/tmp/",
+          "$ ssh ops@prod \"sudo systemctl restart app\"",
+          "! Error: Cannot find module 'config.prod.json'",
+          "# Nobody knows which commit this zip was built from."
+        ]
+      },
+      {
+        "id": "ci",
+        "title": "CI",
+        "minutes": 1,
+        "step": 2,
+        "body": [
+          "Continuous integration means developers merge to the shared branch many times a day, and every push automatically builds the code and runs the tests.",
+          "A broken change is caught within minutes, while the author still remembers it, instead of weeks later when five branches collide."
+        ],
+        "keyNotes": [
+          "The rule of CI: if the main branch is red, fixing it is everyone’s first job. A green main is the team’s shared promise.",
+          "Every push builds and tests automatically",
+          "Merge conflicts surface in small pieces"
+        ],
+        "takeaways": [
+          "The rule of CI: if the main branch is red, fixing it is everyone’s first job. A green main is the team’s shared promise."
+        ],
+        "example": [
+          "$ git push origin feature/login",
+          "# Example check after the fix",
+          "✔ build         41s",
+          "✔ unit tests    214 passed (1m 02s)",
+          "✔ lint          0 problems"
+        ]
+      },
+      {
+        "id": "delivery",
+        "title": "Delivery",
+        "minutes": 1,
+        "step": 3,
+        "body": [
+          "Continuous delivery goes one step further: every change that passes CI is packaged and deployed to a staging environment, so the build is always releasable.",
+          "Production release is a business decision, one click on a button, not an engineering project. The artifact that gets promoted is the one that was tested."
+        ],
+        "keyNotes": [
+          "Delivery = always ready to release. A human still chooses the moment, usually through an approval gate.",
+          "A tested artifact exists for every green commit",
+          "Production release needs one approval"
+        ],
+        "takeaways": [
+          "Delivery = always ready to release. A human still chooses the moment, usually through an approval gate."
+        ]
+      },
+      {
+        "id": "deployment",
+        "title": "Deployment",
+        "minutes": 1,
+        "step": 4,
+        "body": [
+          "Continuous deployment removes the last human gate: every change that passes all automated checks goes to production on its own, sometimes dozens of times a day.",
+          "That is only safe with strong tests, small changes, monitoring that notices trouble and a fast way to undo. The pipeline becomes the safety net."
+        ],
+        "keyNotes": [
+          "Do not remove approvals until the tests and monitoring deserve your trust. Delivery first, deployment when the team is ready.",
+          "No manual gate between green and live",
+          "Monitoring watches every release"
+        ],
+        "takeaways": [
+          "Do not remove approvals until the tests and monitoring deserve your trust. Delivery first, deployment when the team is ready."
+        ]
+      },
+      {
+        "id": "benefits",
+        "title": "Benefits",
+        "minutes": 1,
+        "step": 5,
+        "body": [
+          "Teams that ship small changes often find problems sooner, recover faster and spend less time on release weekends. DORA originally tracked four software delivery metrics that became a common starting point.",
+          "The animation shows the four historical measures with illustrative team targets. The current DORA model also tracks deployment rework rate, the share of deployments that were unplanned responses to production incidents."
+        ],
+        "keyNotes": [
+          "Compare the same service over time and use the four shown here to discuss throughput and instability together.",
+          "Frequency and lead time measure throughput",
+          "Failure and recovery measure instability"
+        ],
+        "takeaways": [
+          "Compare the same service over time and use the four shown here to discuss throughput and instability together."
+        ]
+      },
+      {
+        "id": "recap",
+        "title": "Recap",
+        "minutes": 1,
+        "step": 6,
+        "body": [
+          "CI builds and tests every change. Continuous delivery keeps a tested artifact always ready. Continuous deployment ships it automatically.",
+          "Next you will open the pipeline itself and see its parts: triggers, stages, jobs, runners and artifacts."
+        ],
+        "keyNotes": [
+          "Commit → build → test → release → deploy. Automate it once, run it for every change.",
+          "Delivery prepares a release, then deployment puts it in production."
+        ],
+        "takeaways": [
+          "Commit → build → test → release → deploy. Automate it once, run it for every change."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pipelines",
+    "title": "Pipeline Anatomy",
+    "topics": [
+      {
+        "id": "overview",
+        "title": "Overview",
+        "minutes": 1,
+        "step": 1,
+        "body": [
+          "A pipeline is the delivery process written down as code: an ordered set of automated steps that takes a commit and turns it into something running.",
+          "It lives in the repository (a YAML file or a Jenkinsfile), so it is versioned, reviewed and changed like any other code."
+        ],
+        "keyNotes": [
+          "Pipeline as code: the definition of how you build and ship lives next to the code it builds.",
+          "One definition, run the same way for every change"
+        ],
+        "takeaways": [
+          "Pipeline as code: the definition of how you build and ship lives next to the code it builds."
+        ],
+        "example": [
+          "$ ls .github/workflows",
+          "ci.yml",
+          "# Deploy consumes the tested package"
+        ]
+      },
+      {
+        "id": "triggers",
+        "title": "Triggers",
+        "minutes": 1,
+        "step": 2,
+        "body": [
+          "A trigger is the event that starts a run: a push to a branch, a pull request, a schedule (cron), a tag for a release, or a person pressing run.",
+          "Choose triggers on purpose. Pull requests run the fast checks; main also deploys; a nightly schedule runs the slow suites; a tag publishes a release."
+        ],
+        "keyNotes": [
+          "Filter triggers by branch or path (for example only when src/** changes) so a docs typo does not start a 20-minute build.",
+          "PRs run checks, main deploys, tags release"
+        ],
+        "takeaways": [
+          "Filter triggers by branch or path (for example only when src/** changes) so a docs typo does not start a 20-minute build."
+        ],
+        "example": [
+          "$ gh run list --workflow ci.yml --limit 1",
+          "# Example run: main · push · queued"
+        ]
+      },
+      {
+        "id": "stages-jobs",
+        "title": "Stages · jobs",
+        "minutes": 1,
+        "step": 3,
+        "body": [
+          "A stage is a phase (build, test, deploy). Stages run in order. A stage holds jobs, and jobs in the same stage run in parallel. A job is a list of steps: commands and actions.",
+          "By default, a failed required job stops later stages. With enough available runners, the other jobs in the same stage can still report their results."
+        ],
+        "keyNotes": [
+          "Order between stages, parallel inside a stage. Add parallel jobs to cut wall-clock time without changing the order.",
+          "Unit, lint and integration run side by side",
+          "Deploy skipped when any test job fails"
+        ],
+        "takeaways": [
+          "Order between stages, parallel inside a stage. Add parallel jobs to cut wall-clock time without changing the order."
+        ],
+        "example": [
+          "$ cat .gitlab-ci.yml",
+          "stages: [build, test, deploy]",
+          "✔ test:unit         214 passed",
+          "! test:lint: 3 problems",
+          "✔ test:integration  38 passed",
+          "⊘ deploy            skipped (a job in \"test\" failed)"
+        ]
+      },
+      {
+        "id": "runners",
+        "title": "Runners",
+        "minutes": 1,
+        "step": 4,
+        "body": [
+          "A runner (Jenkins calls it an agent) is the machine that actually executes a job. The CI server queues the work; the runner picks it up, runs the steps and reports the result.",
+          "Hosted runners are fresh virtual machines you do not maintain. Self-hosted runners live in your own network, which you need for private systems, special hardware or tighter cost control."
+        ],
+        "keyNotes": [
+          "Prefer ephemeral runners (a new one per job). A long-lived runner keeps files, credentials and tools from earlier jobs, and one bad job can poison the next.",
+          "Jobs choose a runner by label",
+          "Self-hosted runners need patching and isolation"
+        ],
+        "takeaways": [
+          "Prefer ephemeral runners (a new one per job). A long-lived runner keeps files, credentials and tools from earlier jobs, and one bad job can poison the next."
+        ],
+        "example": [
+          "$ cat .github/workflows/ci.yml",
+          "# Example queue wait: 8 s",
+          "# A runner matched the requested labels"
+        ]
+      },
+      {
+        "id": "artifacts",
+        "title": "Artifacts",
+        "minutes": 1,
+        "step": 5,
+        "body": [
+          "Each job runs on its own clean machine, so files do not carry over by themselves. An artifact is a build output you upload and let later jobs, or people, download.",
+          "Build once, then test and deploy that exact file. Rebuilding for every stage would mean you deploy something nobody tested."
+        ],
+        "keyNotes": [
+          "Build once, promote the same artifact. If production runs a different binary from the one that passed the tests, the tests prove nothing.",
+          "dist.tgz uploaded by build, downloaded by test and deploy"
+        ],
+        "takeaways": [
+          "Build once, promote the same artifact. If production runs a different binary from the one that passed the tests, the tests prove nothing."
+        ],
+        "example": [
+          "$ cat .github/workflows/ci.yml",
+          "# later job",
+          "- uses: actions/download-artifact@v4",
+          "  with: { name: dist }",
+          "# Example artifact download: dist (4.2 MB)"
+        ]
+      },
+      {
+        "id": "caching",
+        "title": "Caching",
+        "minutes": 1,
+        "step": 6,
+        "body": [
+          "Downloading the same dependencies on every run is slow. A cache stores them between runs under a key, usually a hash of the lock file.",
+          "With setup-node and cache: npm, a hit restores npm’s download cache. npm ci still installs from the lockfile into node_modules."
+        ],
+        "keyNotes": [
+          "A cache is an optimisation, never a source of truth. The build must still pass with an empty cache.",
+          "Install time 4 m 10 s → 38 s on a cache hit"
+        ],
+        "takeaways": [
+          "A cache is an optimisation, never a source of truth. The build must still pass with an empty cache."
+        ],
+        "example": [
+          "$ npm ci",
+          "added 812 packages in 38s",
+          "# Example cache key suffix: 9f2c…"
+        ]
+      },
+      {
+        "id": "recap",
+        "title": "Recap",
+        "minutes": 1,
+        "step": 7,
+        "body": [
+          "A trigger starts a run. The run walks through stages in order; each stage holds parallel jobs made of steps, executed on a runner. Jobs pass files on as artifacts and save time with caches.",
+          "Next: the same ideas written in real tools, starting with Jenkins."
+        ],
+        "keyNotes": [
+          "Trigger → stages → jobs → steps, on runners, linked by artifacts. Every CI tool is a variation on this shape.",
+          "The deploy job uses the tested package from this run."
+        ],
+        "takeaways": [
+          "Trigger → stages → jobs → steps, on runners, linked by artifacts. Every CI tool is a variation on this shape."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jenkins",
+    "title": "Jenkins",
+    "topics": [
+      {
+        "id": "overview",
+        "title": "Overview",
+        "minutes": 1,
+        "step": 1,
+        "body": [
+          "Jenkins has a controller that holds the configuration, schedules builds and shows the UI, and agents that do the real work. Plugins add almost everything else: Git, Docker, notifications, credentials.",
+          "It is open source and self-hosted, so you own the upgrades, the security and the capacity. In return you can connect it to almost anything."
+        ],
+        "keyNotes": [
+          "Do not run builds on the controller. A runaway build there can take down the scheduler and everyone’s jobs with it.",
+          "Controller schedules, agents execute",
+          "You maintain Jenkins and its plugins"
+        ],
+        "takeaways": [
+          "Do not run builds on the controller. A runaway build there can take down the scheduler and everyone’s jobs with it."
+        ],
+        "example": [
+          "$ curl -s localhost:8080/computer/api/json | jq \".computer[].displayName\"",
+          "\"Built-In Node\"",
+          "\"linux-agent-1\"",
+          "\"win-agent-1\""
+        ]
+      },
+      {
+        "id": "install",
+        "title": "Install",
+        "minutes": 1,
+        "step": 2,
+        "body": [
+          "The quickest way to try Jenkins is the official container. Mount a volume for /var/jenkins_home so jobs and settings survive a restart.",
+          "On first start Jenkins prints a one-time admin password. Paste it into the browser, accept the suggested plugins, create your admin user, and the dashboard is ready."
+        ],
+        "keyNotes": [
+          "Production Jenkins sits behind HTTPS and a reverse proxy, with backups of jenkins_home. The container is for learning.",
+          "jenkins_home volume keeps your data",
+          "Suggested plugins installed"
+        ],
+        "takeaways": [
+          "Production Jenkins sits behind HTTPS and a reverse proxy, with backups of jenkins_home. The container is for learning."
+        ],
+        "example": [
+          "$ curl -I http://localhost:8080/login",
+          "# Example response: HTTP/1.1 200 OK"
+        ]
+      },
+      {
+        "id": "jenkinsfile",
+        "title": "Jenkinsfile",
+        "minutes": 1,
+        "step": 3,
+        "body": [
+          "A Jenkinsfile in the root of your repository describes the pipeline. The declarative syntax gives it a fixed shape: pipeline, agent, stages, stage, steps.",
+          "Create a Multibranch Pipeline job pointing at the repo and Jenkins finds the Jenkinsfile on every branch and pull request by itself."
+        ],
+        "keyNotes": [
+          "Keep the pipeline in Git, not in the job’s web form. Changes get reviewed, versioned and can be rolled back with the code.",
+          "Build, Test, Deploy stages",
+          "Deploy only on the main branch"
+        ],
+        "takeaways": [
+          "Keep the pipeline in Git, not in the job’s web form. Changes get reviewed, versioned and can be rolled back with the code."
+        ],
+        "example": [
+          "$ cat Jenkinsfile",
+          "post { failure { echo \"build failed\" } }",
+          "# Alternate run: a failing test triggers this block"
+        ]
+      },
+      {
+        "id": "agents",
+        "title": "Agents",
+        "minutes": 1,
+        "step": 4,
+        "body": [
+          "An agent block says where a stage runs. agent any takes the first free machine; agent { label 'linux' } picks a machine by label; agent { docker { image 'node:20' } } runs inside a throwaway container.",
+          "Docker agents are the cleanest option: every build starts from the same image, so “it needs Node 18 on the build server” stops being a thing."
+        ],
+        "keyNotes": [
+          "Set the controller to zero executors so that builds can only run on agents.",
+          "Jobs land on a machine with the right label",
+          "Docker agent gives a clean, versioned toolchain"
+        ],
+        "takeaways": [
+          "Set the controller to zero executors so that builds can only run on agents."
+        ],
+        "example": [
+          "$ cat Jenkinsfile",
+          "# Example agent block: agent { label 'windows' }",
+          "# Use bat or powershell for Windows steps"
+        ]
+      },
+      {
+        "id": "credentials",
+        "title": "Credentials",
+        "minutes": 1,
+        "step": 5,
+        "body": [
+          "Never write a password or token in the Jenkinsfile. Store it in the Jenkins Credentials store (encrypted), give it an ID, and read it with withCredentials only for the steps that need it.",
+          "Jenkins masks the value in the console log as ****. Treat that as protection against accidental exposure. Review pipeline changes before granting access to credentials."
+        ],
+        "keyNotes": [
+          "Masking reduces accidental disclosure. Restrict edit rights and use isolated agents for jobs with sensitive credentials.",
+          "Secret kept in the encrypted store",
+          "Console log shows **** instead of the token"
+        ],
+        "takeaways": [
+          "Masking reduces accidental disclosure. Restrict edit rights and use isolated agents for jobs with sensitive credentials."
+        ],
+        "example": [
+          "$ cat Jenkinsfile",
+          "# Review edits before allowing jobs to use protected credentials"
+        ]
+      },
+      {
+        "id": "shared-libraries",
+        "title": "Shared libraries",
+        "minutes": 1,
+        "step": 6,
+        "body": [
+          "Thirty services with thirty copies of the same build steps means thirty places to fix. A shared library is a separate Git repository of Groovy code that every Jenkinsfile can import.",
+          "Put reusable steps in vars/, load the library with @Library, and each Jenkinsfile shrinks to a few lines. Publish a new version with a fix and update each caller to the reviewed version."
+        ],
+        "keyNotes": [
+          "Version the library (@Library('acme-pipeline@v2')) so a breaking change does not hit all projects at once.",
+          "30 copies of the build logic",
+          "One library, many short Jenkinsfiles"
+        ],
+        "takeaways": [
+          "Version the library (@Library('acme-pipeline@v2')) so a breaking change does not hit all projects at once."
+        ],
+        "example": [
+          "$ cat Jenkinsfile",
+          "@Library('acme-pipeline@v2.1') _",
+          "buildApp(nodeVersion: \"20\", deploy: true)",
+          "# Both repositories now use v2.1"
+        ]
+      },
+      {
+        "id": "recap",
+        "title": "Recap",
+        "minutes": 1,
+        "step": 7,
+        "body": [
+          "A Jenkinsfile in Git describes the stages; the controller schedules them on agents picked by label or Docker image; credentials stay in the store; a shared library removes duplication.",
+          "Next: the same pipeline in GitHub Actions, where the platform runs the runners for you."
+        ],
+        "keyNotes": [
+          "Jenkinsfile in Git, builds on agents, secrets in the store, common steps in a library.",
+          "The shared library keeps common build steps in one versioned place."
+        ],
+        "takeaways": [
+          "Jenkinsfile in Git, builds on agents, secrets in the store, common steps in a library."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "github-actions",
+    "title": "GitHub Actions",
+    "topics": [
+      {
+        "id": "overview",
+        "title": "Overview",
+        "minutes": 1,
+        "step": 1,
+        "body": [
+          "GitHub Actions turns repository events into automation. A YAML file in .github/workflows/ says: when this event happens, run these jobs on this runner.",
+          "There is nothing to install: GitHub provides the runners, shows the results on the pull request and keeps the logs."
+        ],
+        "keyNotes": [
+          "Event → workflow → job → steps. Everything else in Actions is detail on that chain.",
+          "No CI server to run or patch",
+          "Results appear right on the pull request"
+        ],
+        "takeaways": [
+          "Event → workflow → job → steps. Everything else in Actions is detail on that chain."
+        ],
+        "example": [
+          "$ gh run list --limit 2",
+          "completed  success  Add login page  CI  main  push  1m02s"
+        ]
+      },
+      {
+        "id": "workflow-file",
+        "title": "Workflow file",
+        "minutes": 1,
+        "step": 2,
+        "body": [
+          "A workflow has four building blocks. on lists the triggers. jobs names the jobs. runs-on picks the runner. steps are the commands (run) and reusable actions (uses) that make up each job.",
+          "Jobs run in parallel unless you chain them with needs, which is how you make deploy wait for test."
+        ],
+        "keyNotes": [
+          "Indentation is the structure in YAML. If the editor shows the file as valid but nothing runs, check that on: and jobs: are at column 0.",
+          "Triggers: push to main and every pull request",
+          "Job test on ubuntu-latest"
+        ],
+        "takeaways": [
+          "Indentation is the structure in YAML. If the editor shows the file as valid but nothing runs, check that on: and jobs: are at column 0."
+        ],
+        "example": [
+          "$ gh pr checks",
+          "# Example result: test · pass · 58s"
+        ]
+      },
+      {
+        "id": "actions",
+        "title": "Actions",
+        "minutes": 1,
+        "step": 3,
+        "body": [
+          "An action is a packaged step someone already wrote and tested. uses: actions/checkout@v4 downloads your code; actions/setup-node@v4 installs Node and can cache dependencies; actions/upload-artifact@v4 keeps outputs.",
+          "Pin the version after the @. A floating tag like @main means someone else’s change can break, or compromise, your build tomorrow."
+        ],
+        "keyNotes": [
+          "Third-party actions run with your job’s permissions. Review the action and pin it to a verified full commit SHA. Major version tags are convenient and can move.",
+          "checkout, setup-node and upload-artifact reused",
+          "Versions pinned instead of floating"
+        ],
+        "takeaways": [
+          "Third-party actions run with your job’s permissions. Review the action and pin it to a verified full commit SHA. Major version tags are convenient and can move."
+        ],
+        "example": [
+          "$ cat .github/workflows/ci.yml",
+          "# Pin example for checkout v4.1.1:",
+          "  - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11"
+        ]
+      },
+      {
+        "id": "secrets",
+        "title": "Secrets",
+        "minutes": 1,
+        "step": 4,
+        "body": [
+          "Secrets are encrypted values stored in repository or organisation settings. A workflow reads one with ${{ secrets.NAME }}; GitHub masks it in logs and does not give it to workflows from forks.",
+          "Environments add rules on top: a production environment can require a reviewer to approve before the job starts, and can hold its own secrets that other jobs never see."
+        ],
+        "keyNotes": [
+          "Secrets are not available to pull requests from forks, on purpose. Never work around that with pull_request_target unless you fully understand the risk.",
+          "DEPLOY_TOKEN held as an encrypted secret",
+          "Production deploy waits for a reviewer"
+        ],
+        "takeaways": [
+          "Secrets are not available to pull requests from forks, on purpose. Never work around that with pull_request_target unless you fully understand the risk."
+        ],
+        "example": [
+          "$ cat .github/workflows/ci.yml",
+          "on: pull_request",
+          "# Fork contribution: DEPLOY_TOKEN is not provided"
+        ]
+      },
+      {
+        "id": "matrix",
+        "title": "Matrix",
+        "minutes": 1,
+        "step": 5,
+        "body": [
+          "A matrix runs the same job many times with different values. List Node 18, 20 and 22 under strategy.matrix and GitHub starts three jobs in parallel, each with its own value in ${{ matrix.node }}.",
+          "It is how a library proves it works on every supported version and operating system without copy-pasting a job."
+        ],
+        "keyNotes": [
+          "Use fail-fast: false when you want to see every combination’s result instead of cancelling the rest at the first failure.",
+          "3 Node versions tested in parallel",
+          "One job definition instead of three"
+        ],
+        "takeaways": [
+          "Use fail-fast: false when you want to see every combination’s result instead of cancelling the rest at the first failure."
+        ],
+        "example": [
+          "$ cat .github/workflows/ci.yml",
+          "strategy:",
+          "  fail-fast: false",
+          "# Example results: 18 pass · 20 pass · 22 fail"
+        ]
+      },
+      {
+        "id": "reusable",
+        "title": "Reusable",
+        "minutes": 1,
+        "step": 6,
+        "body": [
+          "When ten repositories need the same CI, write it once. A reusable workflow declares on: workflow_call with inputs and secrets; other workflows call it with uses: org/repo/.github/workflows/ci.yml@v1.",
+          "Fix a step in the template and every caller gets the fix. Tag the template (@v1) so a change you are still testing cannot break everyone."
+        ],
+        "keyNotes": [
+          "Composite actions share steps inside a job; reusable workflows share whole jobs. Use the second when you want to standardise a pipeline.",
+          "Ten copies of the same CI file",
+          "One template, pinned by version"
+        ],
+        "takeaways": [
+          "Composite actions share steps inside a job; reusable workflows share whole jobs. Use the second when you want to standardise a pipeline."
+        ],
+        "example": [
+          "$ cat .github/workflows/node-ci.yml",
+          "on:",
+          "  workflow_call:",
+          "    inputs:",
+          "      node-version: { type: number, required: true }",
+          "# Both callers run the shared jobs"
+        ]
+      },
+      {
+        "id": "recap",
+        "title": "Recap",
+        "minutes": 1,
+        "step": 7,
+        "body": [
+          "An event starts a workflow; its jobs run on hosted runners; actions supply ready-made steps; secrets and environments guard credentials; matrices multiply a job; reusable workflows share a pipeline.",
+          "Next: GitLab CI, where the whole pipeline is one file with named stages."
+        ],
+        "keyNotes": [
+          "Small YAML in the repo, runners provided, results on the pull request.",
+          "The check result is reported back to the commit."
+        ],
+        "takeaways": [
+          "Small YAML in the repo, runners provided, results on the pull request."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gitlab-ci",
+    "title": "GitLab CI",
+    "topics": [
+      {
+        "id": "overview",
+        "title": "Overview",
+        "minutes": 1,
+        "step": 1,
+        "body": [
+          "GitLab bundles the repository, the CI system and the registry in one product. Commit a file named .gitlab-ci.yml to the root of the project and GitLab creates a pipeline for every push.",
+          "The file lists stages and the jobs inside them. GitLab hands each job to a runner and shows the whole pipeline as a graph on the merge request."
+        ],
+        "keyNotes": [
+          "One file at the repo root defines everything. No separate CI server to configure.",
+          "Pipeline created automatically on every push"
+        ],
+        "takeaways": [
+          "One file at the repo root defines everything. No separate CI server to configure."
+        ],
+        "example": [
+          "$ git push",
+          "# Example commit, project and run:",
+          "remote: View pipeline for 3f2a9c1:",
+          "remote:   https://gitlab.com/acme/web/-/pipelines/1042"
+        ]
+      },
+      {
+        "id": "stages",
+        "title": "Stages",
+        "minutes": 1,
+        "step": 2,
+        "body": [
+          "The top-level stages list sets the order, for example build, test, deploy. Each job names the stage it belongs to with stage: and holds a script of shell commands.",
+          "Jobs in one stage run in parallel; a stage starts only when the previous one succeeded. A required job failure usually blocks later stage-based jobs. needs can make eligibility depend on a specific job instead of the stage boundary."
+        ],
+        "keyNotes": [
+          "Use needs: to start a job as soon as the specific jobs it depends on finish, instead of waiting for the entire previous stage.",
+          "build → test → deploy",
+          "unit and lint run in parallel"
+        ],
+        "takeaways": [
+          "Use needs: to start a job as soon as the specific jobs it depends on finish, instead of waiting for the entire previous stage."
+        ],
+        "example": [
+          "$ cat .gitlab-ci.yml",
+          "stages: [build, test, deploy]",
+          "deploy: { stage: deploy, script: [./deploy.sh] }"
+        ]
+      },
+      {
+        "id": "runners",
+        "title": "Runners",
+        "minutes": 1,
+        "step": 3,
+        "body": [
+          "A runner is the program that picks up jobs. Shared runners are provided for all projects on the instance; project (or group) runners are machines you register for your own work.",
+          "The executor decides how a job runs: docker starts a container from the job’s image:, shell runs on the machine itself, and kubernetes starts a pod. Jobs choose runners with tags."
+        ],
+        "keyNotes": [
+          "The docker executor gives each job a clean container from the image you name, so builds are reproducible and cannot leave junk behind.",
+          "tags: [docker] selects a matching runner",
+          "image: node:20 sets the toolchain"
+        ],
+        "takeaways": [
+          "The docker executor gives each job a clean container from the image you name, so builds are reproducible and cannot leave junk behind."
+        ],
+        "example": [
+          "$ cat .gitlab-ci.yml",
+          "# Example job field:",
+          "  image: alpine:3.19"
+        ]
+      },
+      {
+        "id": "rules",
+        "title": "Rules",
+        "minutes": 1,
+        "step": 4,
+        "body": [
+          "rules: decides whether a job is added to a pipeline. Compare predefined variables such as $CI_COMMIT_BRANCH or $CI_PIPELINE_SOURCE; the first matching rule wins, and when: manual turns a job into a button.",
+          "Variables hold settings. Define non-secret ones in the YAML, and put secrets in Settings → CI/CD → Variables marked masked and protected so they only reach protected branches."
+        ],
+        "keyNotes": [
+          "A protected variable is only passed to pipelines on protected branches and tags. If a deploy job “cannot see” its token on a feature branch, that is the feature working.",
+          "test on every pipeline",
+          "deploy only on the default branch"
+        ],
+        "takeaways": [
+          "A protected variable is only passed to pipelines on protected branches and tags. If a deploy job “cannot see” its token on a feature branch, that is the feature working."
+        ],
+        "example": [
+          "$ cat .gitlab-ci.yml",
+          "deploy:",
+          "  stage: deploy",
+          "  script: ./deploy.sh",
+          "  rules:",
+          "    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH",
+          "    - when: never",
+          "# feature/login → pipeline has build + test only"
+        ]
+      },
+      {
+        "id": "environments",
+        "title": "Environments",
+        "minutes": 1,
+        "step": 5,
+        "body": [
+          "Add environment: to a deploy job and GitLab records every deployment: who, which commit, when. The Environments page lists what is running where and offers a one-click re-deploy of an earlier version.",
+          "Combine it with when: manual on production: staging deploys automatically, production waits for someone to press play. That is continuous delivery in a few lines."
+        ],
+        "keyNotes": [
+          "Environments turn “what is live right now?” from a Slack question into a page you can open.",
+          "staging deploys automatically",
+          "production needs a manual play"
+        ],
+        "takeaways": [
+          "Environments turn “what is live right now?” from a Slack question into a page you can open."
+        ],
+        "example": [
+          "$ cat .gitlab-ci.yml",
+          "deploy_prod:",
+          "  stage: deploy",
+          "  script: ./deploy.sh production",
+          "  environment: production",
+          "  when: manual"
+        ]
+      },
+      {
+        "id": "recap",
+        "title": "Recap",
+        "minutes": 1,
+        "step": 6,
+        "body": [
+          ".gitlab-ci.yml defines stages and jobs; runners execute them; rules choose when each job exists; environments track deployments and gate production.",
+          "Next: quality gates, the checks that decide whether a change is allowed to move forward."
+        ],
+        "keyNotes": [
+          "One file, many stages: build, test, deploy, with rules and environments on top.",
+          "Deploying to an environment records the deployment with the job."
+        ],
+        "takeaways": [
+          "One file, many stages: build, test, deploy, with rules and environments on top."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quality-gates",
+    "title": "Testing and Quality Gates",
+    "topics": [
+      {
+        "id": "overview",
+        "title": "Overview",
+        "minutes": 1,
+        "step": 1,
+        "body": [
+          "A bug found while coding costs minutes. The same bug found in production costs an incident. A quality gate is an automated check that a change must pass before it may continue.",
+          "Gates run on every pull request, in the order that fails fastest and cheapest first: quick tests, lint, scans. The merge button stays grey until all are green."
+        ],
+        "keyNotes": [
+          "Shift left: catch problems at the earliest, cheapest point. A gate is only useful if it blocks; a warning nobody reads is noise.",
+          "Merge blocked until tests, lint and scans pass"
+        ],
+        "takeaways": [
+          "Shift left: catch problems at the earliest, cheapest point. A gate is only useful if it blocks; a warning nobody reads is noise."
+        ]
+      },
+      {
+        "id": "unit-integration",
+        "title": "Unit · integration",
+        "minutes": 1,
+        "step": 2,
+        "body": [
+          "Follow the test pyramid. Many fast unit tests check single functions. Fewer integration tests check that parts work together, for example your code and a real database. A handful of slow end-to-end tests click through the whole app.",
+          "Order them fastest first so a broken change fails in seconds, not after a ten-minute browser run."
+        ],
+        "keyNotes": [
+          "Flaky tests, which fail at random, teach everyone to press “re-run”. Fix or quarantine them; a gate people do not trust stops being a gate.",
+          "Unit first, then integration, then end-to-end"
+        ],
+        "takeaways": [
+          "Flaky tests, which fail at random, teach everyone to press “re-run”. Fix or quarantine them; a gate people do not trust stops being a gate."
+        ],
+        "example": [
+          "$ npm run test:e2e",
+          "# Example: investigate a test that fails intermittently"
+        ]
+      },
+      {
+        "id": "lint",
+        "title": "Lint",
+        "minutes": 1,
+        "step": 3,
+        "body": [
+          "A linter (ESLint, Pylint, golangci-lint) reads your code without running it and flags likely bugs and risky patterns. A formatter (Prettier, Black, gofmt) fixes layout so reviews stop arguing about spaces.",
+          "Run both in CI in check mode: they report a problem and exit non-zero instead of changing files. Developers fix issues locally, ideally through a pre-commit hook."
+        ],
+        "keyNotes": [
+          "Keep the rules in the repository (.eslintrc, .prettierrc) so CI and every laptop agree on what “clean” means.",
+          "Style and obvious bugs caught in seconds"
+        ],
+        "takeaways": [
+          "Keep the rules in the repository (.eslintrc, .prettierrc) so CI and every laptop agree on what “clean” means."
+        ],
+        "example": [
+          "$ npx eslint . --max-warnings 0",
+          "# Exit status: 1",
+          "# Required check failed; push the fixes to run it again"
+        ]
+      },
+      {
+        "id": "sonarqube",
+        "title": "SonarQube",
+        "minutes": 1,
+        "step": 4,
+        "body": [
+          "SonarQube analyses code for bugs, vulnerabilities, code smells, duplication and test coverage, and keeps the history. CI runs sonar-scanner, uploads the result, then asks the server whether the quality gate passed.",
+          "A gate is a set of conditions, typically on new code only: no new bugs, coverage of at least 80%, duplication under 3%. That way legacy problems do not block today’s work, but new debt does."
+        ],
+        "keyNotes": [
+          "Gate on new code. “Clean as you code” stops the problem growing without demanding you fix ten years of history first.",
+          "Coverage on new code ≥ 80%",
+          "Pull request fails when the gate fails"
+        ],
+        "takeaways": [
+          "Gate on new code. “Clean as you code” stops the problem growing without demanding you fix ten years of history first."
+        ],
+        "example": [
+          "$ sonar-scanner -Dsonar.projectKey=web -Dsonar.host.url=https://sonar.acme.dev",
+          "INFO  QUALITY GATE STATUS: FAILED",
+          "  Coverage on New Code  71.0% (is less than 80%)",
+          "# the pipeline step exits non-zero with -Dsonar.qualitygate.wait=true"
+        ]
+      },
+      {
+        "id": "security-scans",
+        "title": "Security scans",
+        "minutes": 1,
+        "step": 5,
+        "body": [
+          "Three scans cover the usual leaks. Dependency scanning (npm audit, Dependabot) finds known vulnerable libraries. Secret scanning (gitleaks) finds keys committed by mistake. Image scanning (Trivy) checks the container’s operating system packages.",
+          "Make the gate explicit: fail the build on HIGH and CRITICAL findings, report lower ones, and keep a short, reviewed allow-list for accepted risks."
+        ],
+        "keyNotes": [
+          "A leaked secret is compromised the moment it is pushed. Rotate it first, then remove it from the code. Deleting the commit does not undo the exposure.",
+          "Build fails on HIGH or CRITICAL findings"
+        ],
+        "takeaways": [
+          "A leaked secret is compromised the moment it is pushed. Rotate it first, then remove it from the code. Deleting the commit does not undo the exposure."
+        ],
+        "example": [
+          "$ trivy image --severity HIGH,CRITICAL --exit-code 1 ghcr.io/acme/web:3f2a9c1",
+          "Total: 2 (HIGH: 2, CRITICAL: 0)   exit status 1",
+          "# Image tag is illustrative"
+        ]
+      },
+      {
+        "id": "recap",
+        "title": "Recap",
+        "minutes": 1,
+        "step": 6,
+        "body": [
+          "Run tests (fast first), lint, static analysis with a quality gate on new code, and security scans. Each one blocks the merge when it fails.",
+          "Next: containers, the usual packaging step between “tests passed” and “deployable”."
+        ],
+        "keyNotes": [
+          "Fail fast on tests, lint and scans. A green pipeline should mean a change is safe to merge.",
+          "When every required gate passes, the change is eligible to merge."
+        ],
+        "takeaways": [
+          "Fail fast on tests, lint and scans. A green pipeline should mean a change is safe to merge."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "containers-ci",
+    "title": "Containers in CI",
+    "topics": [
+      {
+        "id": "overview",
+        "title": "Overview",
+        "minutes": 1,
+        "step": 1,
+        "body": [
+          "A container image bundles your app with everything it needs to run. Build it once in CI and the same image runs on a laptop, in staging and in production.",
+          "The CI job turns a Dockerfile into an image, tags it with the commit, and pushes it to a registry. From then on deployments pull that image instead of rebuilding."
+        ],
+        "keyNotes": [
+          "The image is the artifact. If every environment runs the same image, “works in staging” means something.",
+          "One image per commit",
+          "Stored in a registry, pulled by deploys"
+        ],
+        "takeaways": [
+          "The image is the artifact. If every environment runs the same image, “works in staging” means something."
+        ],
+        "example": [
+          "$ docker push ghcr.io/acme/web:3f2a9c1",
+          "3f2a9c1: digest: sha256:9f2c1b… size: 1782",
+          "# Example tag and abbreviated digest"
+        ]
+      },
+      {
+        "id": "dockerfile",
+        "title": "Dockerfile",
+        "minutes": 1,
+        "step": 2,
+        "body": [
+          "A multi-stage Dockerfile compiles in one stage and copies only the result into a small final stage. The build tools, source and caches stay behind, so the image is smaller and has less to attack.",
+          "Use a specific base image tag, run as a non-root user, and keep a .dockerignore so node_modules and .git never enter the build."
+        ],
+        "keyNotes": [
+          "Pin the base image (node:20.11-alpine, not latest). A moving base makes today’s build differ from yesterday’s with no code change. Use a digest when you need exact reproduction.",
+          "Image 1.1 GB → 140 MB",
+          "Runs as a non-root user"
+        ],
+        "takeaways": [
+          "Pin the base image (node:20.11-alpine, not latest). A moving base makes today’s build differ from yesterday’s with no code change. Use a digest when you need exact reproduction."
+        ],
+        "example": [
+          "$ cat Dockerfile",
+          "FROM node:20.11-alpine",
+          "WORKDIR /app",
+          "COPY --from=build /app/dist ./dist",
+          "USER node",
+          "CMD [\"node\", \"dist/server.js\"]",
+          "# Example assumes a bundled dist/"
+        ]
+      },
+      {
+        "id": "build-in-ci",
+        "title": "Build in CI",
+        "minutes": 1,
+        "step": 3,
+        "body": [
+          "Log in to the registry with the job’s token, then build and push with Docker BuildKit. In GitHub Actions, docker/build-push-action does both and understands the cache.",
+          "Tag with the commit SHA, so you can always tell which code an image holds. Build on every push, but push to the registry only from the main branch or a release tag."
+        ],
+        "keyNotes": [
+          "Do not bake secrets into the image with ARG or ENV; they stay visible in the image history. Use BuildKit secret mounts for build-time credentials.",
+          "Image built on every push",
+          "Pushed only from main"
+        ],
+        "takeaways": [
+          "Do not bake secrets into the image with ARG or ENV; they stay visible in the image history. Use BuildKit secret mounts for build-time credentials."
+        ],
+        "example": [
+          "$ cat .github/workflows/image.yml",
+          "# Build step inputs:",
+          "  with:",
+          "    push: ${{ github.ref == 'refs/heads/main' }}",
+          "    tags: ghcr.io/acme/web:${{ github.sha }}"
+        ]
+      },
+      {
+        "id": "layer-cache",
+        "title": "Layer cache",
+        "minutes": 1,
+        "step": 4,
+        "body": [
+          "Each Dockerfile instruction becomes a layer. Docker reuses a layer when its instruction and inputs did not change, but once one layer changes, every layer after it is rebuilt.",
+          "So put slow, rarely changing steps first: copy package*.json and run npm ci before copying the rest of the source. Edit one file and only the last two layers rebuild."
+        ],
+        "keyNotes": [
+          "Order layers from least to most frequently changed. In CI, also export the cache (cache-to: type=gha) because every job starts on a fresh machine.",
+          "Build time 3m 40s → 40s after a source-only change"
+        ],
+        "takeaways": [
+          "Order layers from least to most frequently changed. In CI, also export the cache (cache-to: type=gha) because every job starts on a fresh machine."
+        ],
+        "example": [
+          "$ cat .github/workflows/image.yml",
+          "# Build step inputs:",
+          "    cache-from: type=gha",
+          "    cache-to: type=gha,mode=max"
+        ]
+      },
+      {
+        "id": "push-tag",
+        "title": "Push & tag",
+        "minutes": 1,
+        "step": 5,
+        "body": [
+          "A tag is a movable label; a digest (sha256:…) is the immutable fingerprint of the exact content. Tag every image with the commit SHA, and with the semantic version on a release.",
+          "Avoid deploying :latest: it changes meaning without notice and makes rollback guesswork. Use a commit tag to find the build and the digest to pin the deployment."
+        ],
+        "keyNotes": [
+          "A tag can be re-pointed to different content; a digest cannot. Production should reference what you tested, not a name someone can move.",
+          "Tags: 3f2a9c1 and 1.4.2",
+          "Deploy pins the digest"
+        ],
+        "takeaways": [
+          "A tag can be re-pointed to different content; a digest cannot. Production should reference what you tested, not a name someone can move."
+        ],
+        "example": [
+          "$ kubectl set image deployment/web \"web=$TESTED_IMAGE\"",
+          "# TESTED_IMAGE is the registry image plus its full sha256 digest"
+        ]
+      },
+      {
+        "id": "scan",
+        "title": "Scan",
+        "minutes": 1,
+        "step": 6,
+        "body": [
+          "Scan the image before pushing it to production repositories. Trivy lists known vulnerabilities in OS packages and language libraries and can exit non-zero when it finds severe ones.",
+          "Scan on every build and again on a schedule: a clean image today can have a published vulnerability tomorrow, with no code change at all."
+        ],
+        "keyNotes": [
+          "A smaller base image (alpine, distroless) has fewer packages and therefore fewer findings. It is the cheapest fix there is.",
+          "Build stops on HIGH or CRITICAL findings",
+          "Nightly rescan of what is already deployed"
+        ],
+        "takeaways": [
+          "A smaller base image (alpine, distroless) has fewer packages and therefore fewer findings. It is the cheapest fix there is."
+        ],
+        "example": [
+          "$ trivy image --severity HIGH,CRITICAL --exit-code 1 \"$TESTED_IMAGE\"",
+          "# Run this on a schedule using the saved full digest"
+        ]
+      },
+      {
+        "id": "recap",
+        "title": "Recap",
+        "minutes": 1,
+        "step": 7,
+        "body": [
+          "Write a small multi-stage Dockerfile, build it in CI, order layers to use the cache, scan it, then push it tagged by commit SHA and by version.",
+          "Next: managing those outputs as versioned artifacts and promoting them through environments."
+        ],
+        "keyNotes": [
+          "One image per commit, built once, scanned, tagged and stored in a registry.",
+          "A passing image is pushed and referenced by its digest for deployment."
+        ],
+        "takeaways": [
+          "One image per commit, built once, scanned, tagged and stored in a registry."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "artifacts",
+    "title": "Artifacts and Versioning",
+    "topics": [
+      {
+        "id": "overview",
+        "title": "Overview",
+        "minutes": 1,
+        "step": 1,
+        "body": [
+          "If every environment rebuilds from source, you ship something nobody tested: a new dependency, a different compiler, a changed base image. The bug that appears in production never existed in staging.",
+          "Build the artifact once, give it a version, store it, and deploy that exact file everywhere. Only configuration differs between environments, never the binary."
+        ],
+        "keyNotes": [
+          "Immutable artifact, external configuration. Same bytes in dev, staging and production.",
+          "One build, three environments",
+          "No per-environment rebuilds"
+        ],
+        "takeaways": [
+          "Immutable artifact, external configuration. Same bytes in dev, staging and production."
+        ],
+        "example": [
+          "$ sha256sum app-1.4.2.tgz",
+          "9f2c1b7e4a…  app-1.4.2.tgz",
+          "# dev, staging and production all run this exact file",
+          "# only APP_ENV and DATABASE_URL differ"
+        ]
+      },
+      {
+        "id": "semver",
+        "title": "SemVer",
+        "minutes": 1,
+        "step": 2,
+        "body": [
+          "MAJOR.MINOR.PATCH tells consumers what changed. A patch (1.4.3) fixes a bug, a minor (1.5.0) adds a feature without breaking anyone, and a major (2.0.0) may break existing users.",
+          "Pipelines can pick the number for you. With Conventional Commits, fix: means patch, feat: means minor, and feat!: or a BREAKING CHANGE: footer means major."
+        ],
+        "keyNotes": [
+          "Add the commit SHA as build metadata (1.4.2+3f2a9c1) so any running artifact can be traced back to exact source.",
+          "Version derived from commit messages",
+          "Release tagged in Git: v1.4.2"
+        ],
+        "takeaways": [
+          "Add the commit SHA as build metadata (1.4.2+3f2a9c1) so any running artifact can be traced back to exact source."
+        ],
+        "example": [
+          "$ git tag -a v2.0.0 -m \"Release 2.0.0\"",
+          "$ git push origin v2.0.0",
+          "feat!: drop v1 checkout API        → 2.0.0"
+        ]
+      },
+      {
+        "id": "repositories",
+        "title": "Repositories",
+        "minutes": 1,
+        "step": 3,
+        "body": [
+          "An artifact repository stores build outputs with their versions: Nexus, JFrog Artifactory, or the registry built into your platform (GitHub Packages, GitLab Package Registry, a container registry).",
+          "CI publishes to it; developers and deploy jobs pull from it. It also acts as a cache in front of public registries, so a left-pad style outage upstream does not stop your builds."
+        ],
+        "keyNotes": [
+          "Give CI a token that can publish and give everyone else read-only. And disable overwriting a released version: 1.4.2 must always mean the same bytes.",
+          "Releases are write-once",
+          "Proxy cache for public packages"
+        ],
+        "takeaways": [
+          "Give CI a token that can publish and give everyone else read-only. And disable overwriting a released version: 1.4.2 must always mean the same bytes."
+        ],
+        "example": [
+          "$ npm publish --registry https://npm.pkg.github.com",
+          "# Example: publishing 1.4.2 again",
+          "! That name and version are already published"
+        ]
+      },
+      {
+        "id": "images",
+        "title": "Images",
+        "minutes": 1,
+        "step": 4,
+        "body": [
+          "An image has a human-friendly tag and a content digest. Tag it with the commit SHA (traceable) and the release version (readable). Keep latest for convenience, never for deployment.",
+          "The deploy step should use the digest. It is computed from the content, so if the bytes change, the digest changes, and a tampered image fails to match."
+        ],
+        "keyNotes": [
+          "Tags describe, digests identify. Deploy by digest to be certain you run what you tested.",
+          "SHA and version tags on one image",
+          "Deploy references @sha256:…"
+        ],
+        "takeaways": [
+          "Tags describe, digests identify. Deploy by digest to be certain you run what you tested."
+        ],
+        "example": [
+          "$ kubectl set image deployment/web \"web=$TESTED_IMAGE\"",
+          "# TESTED_IMAGE contains the full digest from the tested image"
+        ]
+      },
+      {
+        "id": "promotion",
+        "title": "Promotion",
+        "minutes": 1,
+        "step": 5,
+        "body": [
+          "Promotion moves an artifact that already passed one environment’s checks to the next: dev → staging → production. The artifact does not change; the pipeline simply deploys it to the next place and runs the next set of tests.",
+          "Record what is promoted and who approved it. If production misbehaves, you know exactly which digest ran in staging and can redeploy the previous one."
+        ],
+        "keyNotes": [
+          "If your “promotion” step runs the build again, it is a rebuild, not a promotion. Check that the digest in production equals the digest that passed staging.",
+          "Same digest in all three environments",
+          "Production needs an approval"
+        ],
+        "takeaways": [
+          "If your “promotion” step runs the build again, it is a rebuild, not a promotion. Check that the digest in production equals the digest that passed staging."
+        ],
+        "example": [
+          "$ kubectl -n production get deploy web -o jsonpath=\"{.spec.template.spec.containers[0].image}\"",
+          "ghcr.io/acme/web@sha256:9f2c1b7e…",
+          "# Example digest abbreviated"
+        ]
+      },
+      {
+        "id": "recap",
+        "title": "Recap",
+        "minutes": 1,
+        "step": 6,
+        "body": [
+          "Build once, give the artifact a semantic version, store it in a repository, reference images by digest, and promote the same artifact through every environment.",
+          "Next: securing the pipeline itself, because it holds the keys to production."
+        ],
+        "keyNotes": [
+          "Immutable, versioned, promoted artifacts. Environments differ in configuration, not in code.",
+          "Every environment deploys the same artifact digest."
+        ],
+        "takeaways": [
+          "Immutable, versioned, promoted artifacts. Environments differ in configuration, not in code."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pipeline-security",
+    "title": "Pipeline Security",
+    "topics": [
+      {
+        "id": "overview",
+        "title": "Overview",
+        "minutes": 1,
+        "step": 1,
+        "body": [
+          "A pipeline can read your source, hold cloud credentials and push to production. Whoever controls it controls all of that, so attackers go after it instead of the app.",
+          "Each link is a way in: a key committed to the repo, a malicious dependency, a stolen CI token, a swapped image in the registry. This is called the software supply chain."
+        ],
+        "keyNotes": [
+          "Treat CI like production. Secure each link: source, dependencies, the pipeline itself, the registry, the deploy.",
+          "The registry and deployment gate link production to a verified artifact."
+        ],
+        "takeaways": [
+          "Treat CI like production. Secure each link: source, dependencies, the pipeline itself, the registry, the deploy."
+        ]
+      },
+      {
+        "id": "secrets",
+        "title": "Secrets",
+        "minutes": 1,
+        "step": 2,
+        "body": [
+          "Keep secrets in the platform’s secret store, never in the repository, and scan commits for them. Assume anything printed to a log is public.",
+          "Better still, use OIDC federation: the job proves who it is with a short-lived token and the cloud exchanges it for temporary credentials. There is no long-lived key to steal."
+        ],
+        "keyNotes": [
+          "If a secret ever reaches Git, rotate it immediately. Removing the commit does not help: forks, caches and clones may already have it.",
+          "Static access key stored in CI",
+          "Temporary credentials via OIDC, about 15 minutes"
+        ],
+        "takeaways": [
+          "If a secret ever reaches Git, rotate it immediately. Removing the commit does not help: forks, caches and clones may already have it."
+        ],
+        "example": [
+          "$ cat .github/workflows/release.yml",
+          "# Step excerpt, with illustrative account:",
+          "- uses: aws-actions/configure-aws-credentials@v4",
+          "  with: { role-to-assume: arn:aws:iam::123456789012:role/ci-deploy, aws-region: eu-west-1 }"
+        ]
+      },
+      {
+        "id": "least-privilege",
+        "title": "Least privilege",
+        "minutes": 1,
+        "step": 3,
+        "body": [
+          "Give the pipeline only the access it needs. In GitHub Actions set permissions: contents: read at the top and grant more per job. In Jenkins and GitLab, scope credentials to the folders and protected branches that need them.",
+          "Third-party actions and orbs run inside your job. Pin them to a full commit SHA, so a hijacked tag cannot change what runs, and let Dependabot propose updates you review."
+        ],
+        "keyNotes": [
+          "Never run untrusted pull-request code with secrets. Forks get a read-only token and no secrets on purpose; keep it that way.",
+          "Token is read-only by default",
+          "Actions pinned by commit SHA"
+        ],
+        "takeaways": [
+          "Never run untrusted pull-request code with secrets. Forks get a read-only token and no secrets on purpose; keep it that way."
+        ],
+        "example": [
+          "$ cat .github/workflows/ci.yml",
+          "permissions:",
+          "  contents: read",
+          "jobs:",
+          "  release:",
+          "    permissions: { contents: write }   # only this job"
+        ]
+      },
+      {
+        "id": "dependencies",
+        "title": "Dependencies",
+        "minutes": 1,
+        "step": 4,
+        "body": [
+          "Most of your code is other people’s code. Software composition analysis compares your dependency list with databases of known vulnerabilities and tells you which libraries need an update.",
+          "Commit the lock file, install with npm ci so the build uses exactly those versions, and turn on Dependabot or Renovate so updates arrive as small, tested pull requests."
+        ],
+        "keyNotes": [
+          "Small, frequent updates are easier and safer than one huge upgrade after two years. Let the pipeline test each one.",
+          "npm ci uses the exact lock file",
+          "Updates arrive as pull requests"
+        ],
+        "takeaways": [
+          "Small, frequent updates are easier and safer than one huge upgrade after two years. Let the pipeline test each one."
+        ],
+        "example": [
+          "$ npm audit --audit-level=high",
+          "1 high severity vulnerability — fix available via `npm audit fix`"
+        ]
+      },
+      {
+        "id": "signing-sbom",
+        "title": "Signing & SBOM",
+        "minutes": 1,
+        "step": 5,
+        "body": [
+          "A signature proves an artifact was built by your pipeline and not altered since. Sigstore’s cosign can sign keylessly using the pipeline’s own identity. Deploy only images whose signature verifies.",
+          "An SBOM (software bill of materials) lists every package inside the artifact. When a new vulnerability is announced you can answer “are we affected?” in seconds instead of days."
+        ],
+        "keyNotes": [
+          "Build produces: artifact, signature, SBOM. Deploy verifies the signature before it runs anything.",
+          "Image signed with cosign",
+          "SBOM stored with the release"
+        ],
+        "takeaways": [
+          "Build produces: artifact, signature, SBOM. Deploy verifies the signature before it runs anything."
+        ],
+        "example": [
+          "$ cosign verify \"$TESTED_IMAGE\" \\",
+          "  --certificate-identity \"$EXPECTED_WORKFLOW\" \\",
+          "  --certificate-oidc-issuer https://token.actions.githubusercontent.com",
+          "# EXPECTED_WORKFLOW is the trusted workflow identity"
+        ]
+      },
+      {
+        "id": "recap",
+        "title": "Recap",
+        "minutes": 1,
+        "step": 6,
+        "body": [
+          "Keep secrets out of code and short-lived, give pipelines least privilege with pinned actions, scan dependencies, and sign what you build with an SBOM so deploys can verify it.",
+          "Last topic: how to release the verified artifact without breaking users."
+        ],
+        "keyNotes": [
+          "Every link in the chain from source to production should be protected and verifiable.",
+          "The deployment gate verifies the expected signature before promoting the image."
+        ],
+        "takeaways": [
+          "Every link in the chain from source to production should be protected and verifiable."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "deployment-strategies",
+    "title": "Deployment Strategies",
+    "topics": [
+      {
+        "id": "overview",
+        "title": "Overview",
+        "minutes": 1,
+        "step": 1,
+        "body": [
+          "The simplest release stops the old version and starts the new one. It is easy, but users see an outage while it happens, and if the new version is broken, everyone finds out at once.",
+          "A deployment strategy controls how traffic moves from the old version to the new: gradually, with an instant switch, or to a small group first. The right choice depends on how much risk and extra capacity you can afford."
+        ],
+        "keyNotes": [
+          "Separate deploying from releasing: ship the code, then decide how many users get it and how fast.",
+          "Downtime during the swap",
+          "A choice of rollout shapes"
+        ],
+        "takeaways": [
+          "Separate deploying from releasing: ship the code, then decide how many users get it and how fast."
+        ],
+        "example": [
+          "$ sudo systemctl start app",
+          "# Example: 40 seconds before the replacement is ready"
+        ]
+      },
+      {
+        "id": "rolling",
+        "title": "Rolling",
+        "minutes": 1,
+        "step": 2,
+        "body": [
+          "A rolling update replaces instances a few at a time. New pods start, pass their readiness check and join the load balancer; old ones drain and stop. Capacity never drops to zero.",
+          "It is the default Deployment strategy in Kubernetes and uses the existing environment, with temporary capacity for surge pods. The trade-off is that for a while both versions serve traffic, so they must tolerate each other, for example database schema changes must be backward-compatible."
+        ],
+        "keyNotes": [
+          "Set maxUnavailable: 0 and maxSurge: 1 to keep full capacity while replacing one pod at a time. Add a readiness probe or traffic reaches pods that are not ready.",
+          "v1 and v2 run side by side during the roll",
+          "No downtime"
+        ],
+        "takeaways": [
+          "Set maxUnavailable: 0 and maxSurge: 1 to keep full capacity while replacing one pod at a time. Add a readiness probe or traffic reaches pods that are not ready."
+        ],
+        "example": [
+          "$ kubectl rollout status deploy/web",
+          "deployment \"web\" successfully rolled out"
+        ]
+      },
+      {
+        "id": "blue-green",
+        "title": "Blue-green",
+        "minutes": 1,
+        "step": 3,
+        "body": [
+          "Run two identical environments. Blue serves users on the current version. Deploy the new version to green, test it with real configuration while nobody uses it, then flip the router to green in one step.",
+          "Blue stays untouched, so rollback is flipping the router back. The cost is double the capacity during the release, and care with shared databases."
+        ],
+        "keyNotes": [
+          "Both colours usually share one database. Make schema changes backward-compatible and migrate in separate steps, or the instant switch is not reversible.",
+          "Instant switch, instant rollback",
+          "Needs double capacity during the release"
+        ],
+        "takeaways": [
+          "Both colours usually share one database. Make schema changes backward-compatible and migrate in separate steps, or the instant switch is not reversible."
+        ],
+        "example": [
+          "$ kubectl patch svc web -p '{\"spec\":{\"selector\":{\"app\":\"web\",\"color\":\"green\"}}}'",
+          "service/web patched"
+        ]
+      },
+      {
+        "id": "canary",
+        "title": "Canary",
+        "minutes": 1,
+        "step": 4,
+        "body": [
+          "Send the new version to a small slice of real users first: 5%, then 25%, then 100%. Watch error rate and latency between each step; if the numbers drift, stop and send everyone back to stable.",
+          "It catches problems that tests never do, with a small blast radius. Tools such as Argo Rollouts, Flagger or an ingress with weights automate the steps and the checks."
+        ],
+        "keyNotes": [
+          "A canary only helps if something is watching. Define the rollback condition (for example error rate above 1%) before you start.",
+          "5% of traffic to v2 first",
+          "Automatic stop when metrics degrade"
+        ],
+        "takeaways": [
+          "A canary only helps if something is watching. Define the rollback condition (for example error rate above 1%) before you start."
+        ]
+      },
+      {
+        "id": "rollback",
+        "title": "Rollback",
+        "minutes": 1,
+        "step": 5,
+        "body": [
+          "Plan the undo before the release. With Kubernetes, kubectl rollout undo returns to the previous ReplicaSet; with blue-green, flip the router; with an artifact repository, redeploy the previous digest.",
+          "A feature flag goes further: the new behaviour ships switched off and is turned on from a dashboard, then off again in seconds without any deployment. Deploy and release become two separate decisions."
+        ],
+        "keyNotes": [
+          "Practise rollback in staging. An untested rollback is a hope, not a plan. Also clean up old flags, or they pile up into hidden complexity.",
+          "Rollback in one command",
+          "Feature switched off without a deploy"
+        ],
+        "takeaways": [
+          "Practise rollback in staging. An untested rollback is a hope, not a plan. Also clean up old flags, or they pile up into hidden complexity."
+        ],
+        "example": [
+          "$ kubectl rollout undo deploy/web",
+          "deployment.apps/web rolled back",
+          "$ kubectl rollout status deployment/web"
+        ]
+      },
+      {
+        "id": "recap",
+        "title": "Recap",
+        "minutes": 1,
+        "step": 6,
+        "body": [
+          "Rolling replaces instances gradually; blue-green switches between two environments; canary exposes a small percentage first; rollbacks and feature flags let you undo fast.",
+          "Together with tested, versioned, signed artifacts, this is a complete delivery pipeline: you can ship often because shipping is safe."
+        ],
+        "keyNotes": [
+          "Gradual rollouts, watched metrics, instant rollback. That is what makes frequent releases safe.",
+          "The rollout retains a known-good version so the team can recover quickly."
+        ],
+        "takeaways": [
+          "Gradual rollouts, watched metrics, instant rollback. That is what makes frequent releases safe."
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,33 @@
+import React,{useEffect,useState} from 'react';
+import {useSearchParams} from 'react-router-dom';
+import {Plus,PenTool,Star} from 'lucide-react';
+import {useAuth} from '../../context/AuthContext';
+import {studioApi} from '../../lib/classroomStudio';
+import {emptyBoardPreferences,filterClassroomBoards} from '../../lib/classroomFeatures';
+import {useLiveResource} from '../../lib/useLiveResource';
+import {Button} from '../../components/ui/Button';
+import {Dialog,Field,Empty} from '../management/shared';
+import {ClassroomCollections} from './ClassroomCollections';
+import {ClassroomEditor} from './ClassroomEditor';
+export function PersonalCanvasHub({organizationId}:{organizationId?:string}){
+ const {user}=useAuth();const [params,setParams]=useSearchParams();const id=params.get('drawing')||'';
+ const [creating,setCreating]=useState(false),[rename,setRename]=useState<any>(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[query,setQuery]=useState(''),[collection,setCollection]=useState('all');
+ const list=useLiveResource<any>(user?.id+':studio:'+organizationId,signal=>studioApi('/personal-boards',organizationId,'GET',undefined,signal));
+ const detail=useLiveResource<any>(user?.id+':studio:'+organizationId+':'+id,signal=>id?studioApi('/personal-boards/'+id,organizationId,'GET',undefined,signal):Promise.resolve(null));
+ const libraryOrg=detail.data?.organizationId||organizationId||(list.data?.organizations?.length===1?list.data.organizations[0].id:'');
+ const workspace=(method='GET',body?:any)=>studioApi('/space?organization_id='+encodeURIComponent(libraryOrg),organizationId,method,body);
+ const space=useLiveResource<any>(user?.id+':studio-space:'+libraryOrg,()=>libraryOrg?workspace():Promise.resolve(null));
+ const prefs=space.data?.preferences||emptyBoardPreferences;
+ const navigate=(drawing:string)=>{const p=new URLSearchParams(params);p.set('space','personal');if(drawing)p.set('drawing',drawing);else p.delete('drawing');setParams(p);};
+ const refresh=()=>{list.refresh();detail.refresh();space.refresh();};
+ const send=(path:string,method='GET',body?:any)=>studioApi('/personal-boards'+path,organizationId,method,body);
+ const savePreferences=async(preferences:any)=>{setBusy(true);try{space.replace(await workspace('PUT',{revision:space.data?.revision||0,preferences}));}catch(e){setError((e as Error).message);space.refresh();throw e;}finally{setBusy(false);}};
+ useEffect(()=>{setCreating(false);setRename(null);setError('');},[user?.id,organizationId]);
+ const boards=filterClassroomBoards(list.data?.boards||[],prefs,collection).filter((b:any)=>b.title.toLowerCase().includes(query.toLowerCase()));
+ return <div className="classroom-workspace">{!id&&<><header className="classroom-hero"><div><p className="workspace-eyebrow"><PenTool size={17}/>Personal drawing studio</p><h1>Your ideas. Every drawing tool.</h1><p>Create private diagrams, practise after class, import drawings and build your own reusable library. Your trainer’s original boards stay separate.</p></div><Button onClick={()=>setCreating(true)}><Plus size={17}/>New personal drawing</Button></header><div className="classroom-list-toolbar"><label className="mp-field"><span>Find a drawing</span><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Drawing title"/></label><Button variant="outline" onClick={refresh}>Refresh drawings</Button></div>{space.data&&<ClassroomCollections preferences={prefs} filter={collection} setFilter={setCollection} save={savePreferences} busy={busy}/>}</>}
+ {(error||list.error||detail.error||space.error)&&<div role="alert" className="classroom-error"><p>{error||list.error||detail.error||space.error}</p><Button onClick={refresh} variant="outline">Retry</Button>{id&&<Button variant="ghost" onClick={()=>navigate('')}>My drawings</Button>}</div>}{(id?detail.loading:list.loading)&&<p role="status">Loading your drawing studio…</p>}
+ {id&&detail.data&&<ClassroomEditor key={user?.id+':'+detail.data.id} board={detail.data} send={send} workspace={workspace} back={()=>{navigate('');refresh();}} refresh={refresh} settings={revision=>setRename({...detail.data,revision})} duplicate={next=>{navigate(next);refresh();}}/>}
+ {!id&&list.data&&<>{!boards.length&&<Empty title="Start with a blank canvas.">Make your first personal drawing. It saves to your account.</Empty>}<div className="classroom-board-grid">{boards.map((board:any)=><article className="classroom-board-card" key={board.id}><button className="classroom-board-open" onClick={()=>navigate(board.id)}><div className="classroom-board-preview"><PenTool size={34}/><span>Private to you</span></div><div><small>{list.data.organizations.find((o:any)=>o.id===board.organizationId)?.name}</small><h2>{board.title}</h2><strong>Open full editor →</strong></div></button>{space.data&&<div className="classroom-card-organize"><button aria-label={'Favorite '+board.title} aria-pressed={Boolean(prefs.boards[board.id]?.favorite)} disabled={busy} onClick={()=>void savePreferences({...prefs,boards:{...prefs.boards,[board.id]:{...prefs.boards[board.id],favorite:!prefs.boards[board.id]?.favorite}}}).catch(()=>{})}><Star size={16}/></button><select aria-label={'Folder for '+board.title} value={prefs.boards[board.id]?.folder||''} onChange={e=>void savePreferences({...prefs,boards:{...prefs.boards,[board.id]:{...prefs.boards[board.id],folder:e.target.value}}}).catch(()=>{})}><option value="">Unfiled</option>{prefs.folders.map((f:string)=><option key={f}>{f}</option>)}</select></div>}</article>)}</div></>}
+ {(creating||rename)&&<Dialog title={rename?'Rename drawing':'New personal drawing'} onClose={()=>{if(!busy){setCreating(false);setRename(null);}}}><form className="mp-form" onSubmit={async e=>{e.preventDefault();setBusy(true);setError('');try{const f=new FormData(e.currentTarget),body={title:f.get('title'),organizationId:f.get('organization')||libraryOrg||undefined,...(rename?{revision:rename.revision}:{})};const value=await studioApi('/personal-boards'+(rename?'/'+rename.id+'/settings':''),organizationId,rename?'PUT':'POST',body);setCreating(false);setRename(null);navigate(value.id);refresh();}catch(e){setError((e as Error).message);}finally{setBusy(false);}}}><Field label="Drawing title" name="title" minLength={2} maxLength={200} defaultValue={rename?.title||''}/>{!rename&&list.data?.organizations.length>1&&<Field label="Organization workspace" name="organization"><option value="">Choose an organization</option>{list.data.organizations.map((o:any)=><option key={o.id} value={o.id}>{o.name}</option>)}</Field>}{error&&<p role="alert" className="work-error">{error}</p>}<Button type="submit" isLoading={busy}>{rename?'Save title':'Create drawing'}</Button></form></Dialog>}
+ </div>;
+}

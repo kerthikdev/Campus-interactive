@@ -1,0 +1,4764 @@
+{
+  "sections": [
+    {
+      "id": "basics",
+      "title": "Linux Basics",
+      "count": 27,
+      "counts": {
+        "learn": 8,
+        "workplace": 11,
+        "subtopic": 6,
+        "subtopic-bridge": 2
+      },
+      "briefs": {},
+      "guided": [],
+      "kinds": {
+        "guided": 5,
+        "independent": 6,
+        "task": 4,
+        "checkpoint": 1,
+        "capstone": 1,
+        "troubleshooting": 2
+      }
+    },
+    {
+      "id": "commands",
+      "title": "Linux Commands",
+      "count": 36,
+      "counts": {
+        "learn": 12,
+        "workplace": 10,
+        "subtopic": 12,
+        "subtopic-bridge": 2
+      },
+      "briefs": {},
+      "guided": [],
+      "kinds": {
+        "guided": 7,
+        "independent": 8,
+        "task": 4,
+        "checkpoint": 1,
+        "capstone": 0,
+        "troubleshooting": 4
+      }
+    },
+    {
+      "id": "files",
+      "title": "File and Directory Management",
+      "count": 102,
+      "counts": {
+        "c1-theory": 72,
+        "c1-task": 3,
+        "c1-assignment": 2,
+        "learn": 4,
+        "workplace": 8,
+        "subtopic": 12,
+        "subtopic-bridge": 1
+      },
+      "briefs": {
+        "c1-task": 1,
+        "c1-assignment": 1
+      },
+      "guided": [],
+      "kinds": {
+        "guided": 5,
+        "independent": 7,
+        "task": 4,
+        "checkpoint": 1,
+        "capstone": 0,
+        "troubleshooting": 4
+      }
+    },
+    {
+      "id": "users",
+      "title": "User Management",
+      "count": 83,
+      "counts": {
+        "c1-theory": 54,
+        "c1-task": 2,
+        "c1-assignment": 2,
+        "learn": 2,
+        "workplace": 9,
+        "subtopic": 12,
+        "subtopic-bridge": 2
+      },
+      "briefs": {
+        "c1-task": 2,
+        "c1-assignment": 1
+      },
+      "guided": [],
+      "kinds": {
+        "guided": 6,
+        "independent": 8,
+        "task": 4,
+        "checkpoint": 1,
+        "capstone": 0,
+        "troubleshooting": 4
+      }
+    },
+    {
+      "id": "groups",
+      "title": "Group Management",
+      "count": 35,
+      "counts": {
+        "c1-theory": 17,
+        "learn": 1,
+        "workplace": 8,
+        "subtopic": 6,
+        "subtopic-bridge": 3
+      },
+      "briefs": {},
+      "guided": [],
+      "kinds": {
+        "guided": 3,
+        "independent": 6,
+        "task": 4,
+        "checkpoint": 1,
+        "capstone": 1,
+        "troubleshooting": 2
+      }
+    },
+    {
+      "id": "permissions",
+      "title": "File Permissions",
+      "count": 63,
+      "counts": {
+        "c1-theory": 37,
+        "c1-assignment": 1,
+        "learn": 2,
+        "workplace": 9,
+        "subtopic": 12,
+        "subtopic-bridge": 2
+      },
+      "briefs": {
+        "c1-task": 4,
+        "c1-assignment": 2
+      },
+      "guided": [],
+      "kinds": {
+        "guided": 5,
+        "independent": 8,
+        "task": 5,
+        "checkpoint": 1,
+        "capstone": 0,
+        "troubleshooting": 4
+      }
+    },
+    {
+      "id": "processes",
+      "title": "Process Management",
+      "count": 83,
+      "counts": {
+        "learn": 9,
+        "c1-theory": 47,
+        "c1-task": 3,
+        "workplace": 8,
+        "subtopic": 15,
+        "subtopic-bridge": 1
+      },
+      "briefs": {
+        "c1-task": 1,
+        "c1-assignment": 3
+      },
+      "guided": [],
+      "kinds": {
+        "guided": 7,
+        "independent": 7,
+        "task": 4,
+        "checkpoint": 1,
+        "capstone": 0,
+        "troubleshooting": 5
+      }
+    },
+    {
+      "id": "services",
+      "title": "Service Management",
+      "count": 75,
+      "counts": {
+        "learn": 13,
+        "c1-theory": 39,
+        "c1-task": 1,
+        "c1-assignment": 1,
+        "workplace": 9,
+        "subtopic": 12
+      },
+      "briefs": {
+        "c1-task": 3,
+        "c1-assignment": 2
+      },
+      "guided": [],
+      "kinds": {
+        "guided": 5,
+        "independent": 5,
+        "task": 5,
+        "checkpoint": 1,
+        "capstone": 1,
+        "troubleshooting": 4
+      }
+    },
+    {
+      "id": "packages",
+      "title": "Package Management",
+      "count": 61,
+      "counts": {
+        "learn": 13,
+        "c1-theory": 25,
+        "c1-task": 1,
+        "c1-assignment": 1,
+        "workplace": 8,
+        "subtopic": 12,
+        "subtopic-bridge": 1
+      },
+      "briefs": {
+        "c1-task": 3,
+        "c1-assignment": 2
+      },
+      "guided": [],
+      "kinds": {
+        "guided": 5,
+        "independent": 6,
+        "task": 5,
+        "checkpoint": 1,
+        "capstone": 0,
+        "troubleshooting": 4
+      }
+    },
+    {
+      "id": "disks",
+      "title": "Disk Management",
+      "count": 45,
+      "counts": {
+        "learn": 12,
+        "c1-theory": 16,
+        "workplace": 7,
+        "subtopic": 9,
+        "subtopic-bridge": 1
+      },
+      "briefs": {
+        "c1-task": 1
+      },
+      "guided": [
+        "guided-disks-fdisk"
+      ],
+      "kinds": {
+        "guided": 4,
+        "independent": 5,
+        "task": 4,
+        "checkpoint": 1,
+        "capstone": 0,
+        "troubleshooting": 3
+      }
+    },
+    {
+      "id": "filesystems",
+      "title": "File System Management",
+      "count": 68,
+      "counts": {
+        "learn": 31,
+        "c1-theory": 11,
+        "workplace": 17,
+        "subtopic": 9
+      },
+      "briefs": {
+        "c1-task": 2,
+        "c1-assignment": 2
+      },
+      "guided": [],
+      "kinds": {
+        "guided": 6,
+        "independent": 9,
+        "task": 5,
+        "checkpoint": 1,
+        "capstone": 2,
+        "troubleshooting": 3
+      }
+    },
+    {
+      "id": "lvm",
+      "title": "LVM Management",
+      "count": 4,
+      "counts": {
+        "c1-theory": 4
+      },
+      "briefs": {
+        "c1-task": 1,
+        "c1-assignment": 1
+      },
+      "guided": [
+        "guided-lvm-vgdata"
+      ]
+    },
+    {
+      "id": "networking",
+      "title": "Networking",
+      "count": 23,
+      "counts": {
+        "c1-theory": 22,
+        "c1-task": 1
+      },
+      "briefs": {
+        "c1-task": 2,
+        "c1-assignment": 3
+      },
+      "guided": []
+    },
+    {
+      "id": "ssh",
+      "title": "SSH and Remote Access",
+      "count": 1,
+      "counts": {
+        "c1-theory": 1
+      },
+      "briefs": {
+        "c1-task": 1,
+        "c1-assignment": 1
+      },
+      "guided": []
+    },
+    {
+      "id": "scripting",
+      "title": "Shell Scripting",
+      "count": 2,
+      "counts": {
+        "c1-theory": 2
+      },
+      "briefs": {
+        "c1-task": 4,
+        "c1-assignment": 3
+      },
+      "guided": []
+    },
+    {
+      "id": "scheduling",
+      "title": "Job Scheduling",
+      "count": 5,
+      "counts": {
+        "c1-theory": 3,
+        "c1-task": 2
+      },
+      "briefs": {
+        "c1-task": 2,
+        "c1-assignment": 3
+      },
+      "guided": []
+    },
+    {
+      "id": "logs",
+      "title": "Log Management",
+      "count": 48,
+      "counts": {
+        "c1-theory": 48
+      },
+      "briefs": {
+        "c1-task": 4,
+        "c1-assignment": 3
+      },
+      "guided": []
+    },
+    {
+      "id": "monitoring",
+      "title": "System Monitoring",
+      "count": 6,
+      "counts": {
+        "c1-theory": 4,
+        "c1-task": 1,
+        "c1-assignment": 1
+      },
+      "briefs": {
+        "c1-task": 3,
+        "c1-assignment": 2
+      },
+      "guided": []
+    },
+    {
+      "id": "security",
+      "title": "Security Management",
+      "count": 1,
+      "counts": {
+        "c1-theory": 1
+      },
+      "briefs": {
+        "c1-task": 2,
+        "c1-assignment": 1
+      },
+      "guided": [
+        "guided-selinux"
+      ]
+    },
+    {
+      "id": "firewall",
+      "title": "Firewall Management",
+      "count": 2,
+      "counts": {
+        "c1-theory": 1,
+        "c1-task": 1
+      },
+      "briefs": {
+        "c1-task": 1,
+        "c1-assignment": 1
+      },
+      "guided": []
+    },
+    {
+      "id": "boot",
+      "title": "Boot Management",
+      "count": 2,
+      "counts": {
+        "c1-theory": 2
+      },
+      "briefs": {
+        "c1-task": 3,
+        "c1-assignment": 2
+      },
+      "guided": [
+        "guided-grub",
+        "guided-initramfs"
+      ]
+    },
+    {
+      "id": "kernel",
+      "title": "Kernel Management",
+      "count": 1,
+      "counts": {
+        "c1-theory": 1
+      },
+      "briefs": {
+        "c1-task": 1,
+        "c1-assignment": 1
+      },
+      "guided": []
+    },
+    {
+      "id": "swap",
+      "title": "Storage and Swap",
+      "count": 1,
+      "counts": {
+        "c1-theory": 1
+      },
+      "briefs": {},
+      "guided": []
+    },
+    {
+      "id": "backup",
+      "title": "Backup and Restore",
+      "count": 2,
+      "counts": {
+        "c1-theory": 1,
+        "c1-assignment": 1
+      },
+      "briefs": {
+        "c1-task": 4,
+        "c1-assignment": 2
+      },
+      "guided": []
+    },
+    {
+      "id": "text",
+      "title": "Text Processing",
+      "count": 0,
+      "counts": {},
+      "briefs": {},
+      "guided": []
+    },
+    {
+      "id": "env",
+      "title": "Environment Variables",
+      "count": 3,
+      "counts": {
+        "c1-theory": 3
+      },
+      "briefs": {
+        "c1-task": 4,
+        "c1-assignment": 3
+      },
+      "guided": []
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Linux Troubleshooting",
+      "count": 0,
+      "counts": {},
+      "briefs": {},
+      "guided": []
+    },
+    {
+      "id": "webserver",
+      "title": "Web Server Management",
+      "count": 0,
+      "counts": {},
+      "briefs": {},
+      "guided": []
+    },
+    {
+      "id": "containers",
+      "title": "Containers",
+      "count": 0,
+      "counts": {},
+      "briefs": {},
+      "guided": []
+    },
+    {
+      "id": "automation",
+      "title": "Linux Automation",
+      "count": 0,
+      "counts": {},
+      "briefs": {},
+      "guided": []
+    }
+  ],
+  "projects": [
+    {
+      "id": "mp_1",
+      "title": "Mini Project 1: Company Linux Server Setup",
+      "scenario": "A startup has hired you as a Junior Linux Administrator. You have been provided with a fresh Ubuntu server.",
+      "source": "c1-task",
+      "level": "Beginner",
+      "requirements": [
+        "Create employee users and groups.",
+        "Configure shared project directories.",
+        "Configure permissions and ACLs.",
+        "Install Nginx and Git.",
+        "Deploy a sample website.",
+        "Configure SSH.",
+        "Enable firewall.",
+        "Configure Nginx to start at boot.",
+        "Configure logs.",
+        "Create a server administration report."
+      ],
+      "deliverable": "A fully configured Linux application server.",
+      "stages": [
+        {
+          "section": "users",
+          "id": "asgn_1_1",
+          "title": "Assignment 1.1 – Company User Management"
+        },
+        {
+          "section": "groups",
+          "id": "c1-lab-groups",
+          "title": "Lab 2 · Group-based collaboration"
+        },
+        {
+          "section": "packages",
+          "id": "ptask_5_1",
+          "title": "Task 1: Software Installation Environment"
+        },
+        {
+          "section": "services",
+          "id": "ptask_8_1",
+          "title": "Task 1: Nginx Service Administration"
+        }
+      ]
+    },
+    {
+      "id": "mp_2",
+      "title": "Mini Project 2: Automated User Provisioning System",
+      "scenario": "A company hires 50 employees. Manually creating user accounts is taking too much time.",
+      "source": "c1-task",
+      "level": "Intermediate",
+      "requirements": [
+        "Read employee details from CSV.",
+        "Create users automatically.",
+        "Create groups.",
+        "Assign users to groups.",
+        "Configure home directories.",
+        "Configure permissions.",
+        "Log successful and failed operations.",
+        "Handle duplicate usernames.",
+        "Generate a user creation report."
+      ],
+      "deliverable": "Bash-based user provisioning system.",
+      "stages": [
+        {
+          "section": "users",
+          "id": "c1-lab-users",
+          "title": "Lab 1 · Create and inspect users"
+        },
+        {
+          "section": "users",
+          "id": "asgn_1_1",
+          "title": "Assignment 1.1 – Company User Management"
+        },
+        {
+          "section": "groups",
+          "id": "c1-lab-groups",
+          "title": "Lab 2 · Group-based collaboration"
+        }
+      ]
+    },
+    {
+      "id": "mp_3",
+      "title": "Mini Project 3: Linux Server Monitoring System",
+      "scenario": "Your company wants to monitor Linux server health without purchasing a monitoring platform.",
+      "source": "c1-task",
+      "level": "Intermediate",
+      "requirements": [
+        "Monitor CPU.",
+        "Monitor memory.",
+        "Monitor disk.",
+        "Monitor network connectivity.",
+        "Monitor running services.",
+        "Configure warning thresholds.",
+        "Save metrics in log files.",
+        "Schedule checks using cron.",
+        "Generate daily reports."
+      ],
+      "deliverable": "Automated Bash monitoring system.",
+      "stages": [
+        {
+          "section": "monitoring",
+          "id": "ptask_14_1",
+          "title": "Task 1: System Performance Investigation"
+        },
+        {
+          "section": "monitoring",
+          "id": "asgn_14_2",
+          "title": "Assignment 14.2 – Memory & Disk Performance"
+        },
+        {
+          "section": "scheduling",
+          "id": "ptask_13_1",
+          "title": "Task 1: Cron Scheduling"
+        }
+      ]
+    },
+    {
+      "id": "mp_4",
+      "title": "Mini Project 4: Web Application Deployment & Service Management",
+      "scenario": "Your development team has created a Python application and wants it deployed on an Ubuntu server.",
+      "source": "c1-task",
+      "level": "Intermediate",
+      "requirements": [
+        "Create a dedicated application user.",
+        "Install Python and dependencies.",
+        "Deploy the application.",
+        "Configure environment variables.",
+        "Create a systemd service.",
+        "Configure Nginx as a reverse proxy.",
+        "Configure firewall rules.",
+        "Configure application logging.",
+        "Enable service startup at boot.",
+        "Test application recovery after service failure."
+      ],
+      "deliverable": "A running Python web application managed through systemd and Nginx.",
+      "stages": [
+        {
+          "section": "files",
+          "id": "c1-lab-lab5",
+          "title": "Lab 5 · Production deployment structure"
+        },
+        {
+          "section": "packages",
+          "id": "ptask_5_1",
+          "title": "Task 1: Software Installation Environment"
+        },
+        {
+          "section": "services",
+          "id": "ptask_8_1",
+          "title": "Task 1: Nginx Service Administration"
+        },
+        {
+          "section": "firewall",
+          "id": "ptask_7_3",
+          "title": "Task 3: Firewall Configuration"
+        }
+      ]
+    },
+    {
+      "id": "mp_5",
+      "title": "Mini Project 5: Automated Backup & Disaster Recovery System",
+      "scenario": "A company accidentally deleted important application files and needs to recover them.",
+      "source": "c1-task",
+      "level": "Intermediate – Advanced",
+      "requirements": [
+        "Configure backup directories.",
+        "Implement full backups.",
+        "Implement incremental backup strategy.",
+        "Compress backup files.",
+        "Automate backups with cron.",
+        "Configure remote backup using rsync and SSH.",
+        "Maintain backup retention.",
+        "Implement restore functionality.",
+        "Verify backup integrity.",
+        "Simulate file deletion and recover data."
+      ],
+      "deliverable": "Automated backup and disaster recovery solution.",
+      "stages": [
+        {
+          "section": "backup",
+          "id": "c1-backup-tar",
+          "title": "tar, gzip, rsync"
+        },
+        {
+          "section": "scheduling",
+          "id": "ptask_13_1",
+          "title": "Task 1: Cron Scheduling"
+        },
+        {
+          "section": "files",
+          "id": "c1-lab-lab6",
+          "title": "Lab 6 · Troubleshooting"
+        }
+      ]
+    },
+    {
+      "id": "mp_6",
+      "title": "Mini Project 6: Linux Security Hardening",
+      "scenario": "You have been asked to secure an Ubuntu production server before deployment.",
+      "source": "c1-task",
+      "level": "Advanced",
+      "requirements": [
+        "Secure user accounts.",
+        "Restrict sudo permissions.",
+        "Configure SSH key authentication.",
+        "Harden SSH settings.",
+        "Configure firewall.",
+        "Install Fail2ban.",
+        "Inspect listening ports.",
+        "Explore AppArmor.",
+        "Monitor authentication logs.",
+        "Create a security audit report."
+      ],
+      "deliverable": "Hardened Linux server with documented security controls.",
+      "stages": [
+        {
+          "section": "users",
+          "id": "c1-lab-passwords",
+          "title": "Lab 3 · Password and account policies"
+        },
+        {
+          "section": "users",
+          "id": "ptask_1_2",
+          "title": "Task 2: Employee Access Control"
+        },
+        {
+          "section": "firewall",
+          "id": "ptask_7_3",
+          "title": "Task 3: Firewall Configuration"
+        }
+      ]
+    },
+    {
+      "id": "mp_7",
+      "title": "Mini Project 7: Production Incident Troubleshooting Lab",
+      "scenario": "Your company's production application is down. The manager asks you to restore the service as soon as possible.",
+      "source": "c1-task",
+      "level": "Advanced",
+      "requirements": [
+        "Identify the incident.",
+        "Collect evidence.",
+        "Find the root cause.",
+        "Implement a solution.",
+        "Verify system recovery.",
+        "Write a post-incident report."
+      ],
+      "deliverable": "Ten completed incident reports.",
+      "stages": [
+        {
+          "section": "files",
+          "id": "c1-lab-lab6",
+          "title": "Lab 6 · Troubleshooting"
+        },
+        {
+          "section": "monitoring",
+          "id": "ptask_14_1",
+          "title": "Task 1: System Performance Investigation"
+        },
+        {
+          "section": "services",
+          "id": "ptask_8_1",
+          "title": "Task 1: Nginx Service Administration"
+        }
+      ]
+    },
+    {
+      "id": "mp_8",
+      "title": "Mini Project 8: Linux Administration Automation Toolkit",
+      "scenario": "Your company manages 20 Linux servers. You need to create a toolkit to automate common administration activities.",
+      "source": "c1-task",
+      "level": "Advanced – Final Project",
+      "requirements": [
+        "Modular Bash scripts.",
+        "Functions.",
+        "Input validation.",
+        "Logging.",
+        "Error handling.",
+        "Configuration files.",
+        "Proper permissions.",
+        "Documentation.",
+        "GitHub repository."
+      ],
+      "deliverable": "A reusable Linux administration toolkit.",
+      "stages": [
+        {
+          "section": "files",
+          "id": "ptask_2_1",
+          "title": "Task 1: Build a Software Company Directory"
+        },
+        {
+          "section": "scheduling",
+          "id": "ptask_13_1",
+          "title": "Task 1: Cron Scheduling"
+        },
+        {
+          "section": "monitoring",
+          "id": "ptask_14_1",
+          "title": "Task 1: System Performance Investigation"
+        }
+      ]
+    },
+    {
+      "id": "proj_1",
+      "title": "Project 1: Linux Server Setup",
+      "scenario": "Configure a complete application server from scratch",
+      "source": "c1-assignment",
+      "level": "hard",
+      "requirements": [
+        "Users & Sudoers, Nginx, Python virtual environment, UFW firewall, SSH hardening with Ed25519.",
+        "Server setup automation script",
+        "System architecture diagram",
+        "README.md verification guide"
+      ],
+      "stages": [
+        {
+          "section": "users",
+          "id": "asgn_1_1",
+          "title": "Assignment 1.1 – Company User Management"
+        },
+        {
+          "section": "packages",
+          "id": "ptask_5_1",
+          "title": "Task 1: Software Installation Environment"
+        },
+        {
+          "section": "firewall",
+          "id": "ptask_7_3",
+          "title": "Task 3: Firewall Configuration"
+        },
+        {
+          "section": "services",
+          "id": "ptask_8_1",
+          "title": "Task 1: Nginx Service Administration"
+        }
+      ]
+    },
+    {
+      "id": "proj_2",
+      "title": "Project 2: Server Monitoring",
+      "scenario": "Automate CPU, memory, disk and service monitoring",
+      "source": "c1-assignment",
+      "level": "hard",
+      "requirements": [
+        "Cron-scheduled monitoring engine, threshold alerting, syslog logging, top resource triage.",
+        "health_check.sh script",
+        "Sample execution log",
+        "Alert threshold configuration"
+      ],
+      "stages": [
+        {
+          "section": "monitoring",
+          "id": "ptask_14_1",
+          "title": "Task 1: System Performance Investigation"
+        },
+        {
+          "section": "scheduling",
+          "id": "ptask_13_1",
+          "title": "Task 1: Cron Scheduling"
+        },
+        {
+          "section": "monitoring",
+          "id": "asgn_14_2",
+          "title": "Assignment 14.2 – Memory & Disk Performance"
+        }
+      ]
+    },
+    {
+      "id": "proj_3",
+      "title": "Project 3: Backup & Recovery",
+      "scenario": "Build an automated backup and restore solution",
+      "source": "c1-assignment",
+      "level": "hard",
+      "requirements": [
+        "Tarball compression, differential rsync to remote target, retention cleanup, disaster recovery test.",
+        "backup.sh script",
+        "restore.sh test script",
+        "Retention pruning verification log"
+      ],
+      "stages": [
+        {
+          "section": "backup",
+          "id": "c1-backup-tar",
+          "title": "tar, gzip, rsync"
+        },
+        {
+          "section": "scheduling",
+          "id": "ptask_13_1",
+          "title": "Task 1: Cron Scheduling"
+        },
+        {
+          "section": "files",
+          "id": "c1-lab-lab6",
+          "title": "Lab 6 · Troubleshooting"
+        }
+      ]
+    },
+    {
+      "id": "proj_4",
+      "title": "Project 4: Production Troubleshooting",
+      "scenario": "Diagnose and fix simulated Linux server failures",
+      "source": "c1-assignment",
+      "level": "hard",
+      "requirements": [
+        "Root filesystem 100% full, systemd crash loops, SSH lockouts, broken permissions.",
+        "Incident postmortem report",
+        "Root cause analysis (RCA)",
+        "Fix commands & output.txt"
+      ],
+      "stages": [
+        {
+          "section": "networking",
+          "id": "ptask_7_1",
+          "title": "Task 1: Network Investigation"
+        },
+        {
+          "section": "monitoring",
+          "id": "asgn_14_2",
+          "title": "Assignment 14.2 – Memory & Disk Performance"
+        },
+        {
+          "section": "services",
+          "id": "ptask_8_1",
+          "title": "Task 1: Nginx Service Administration"
+        }
+      ]
+    },
+    {
+      "id": "capstone-onboard-server",
+      "title": "Onboard a new Linux server",
+      "kind": "capstone",
+      "level": "Advanced",
+      "scenario": "Prepare a newly provisioned Ubuntu host for the platform team and assemble the handoff.",
+      "architecture": "web01 → operator account + platform group → protected SSH directory → APT baseline → disk inventory.",
+      "next": "A real team would publish the inventory in configuration management and enroll the host in patching and monitoring.",
+      "deliverable": "Finish with a durable inventory and least-privilege handoff.",
+      "requirements": [
+        "Set the virtual hostname to web01 and verify it.",
+        "Create the platform group (GID 2300).",
+        "Create operator with the requested home and shell.",
+        "Grant operator sudo and platform access.",
+        "Set /home/operator/.ssh to mode 700 and owner operator:operator.",
+        "Refresh packages and install Git and tree.",
+        "Record both disks and their mount points.",
+        "Finish with a durable inventory and least-privilege handoff."
+      ],
+      "stages": [
+        {
+          "section": "basics",
+          "id": "capstone-onboard-server",
+          "goal": 0,
+          "title": "Set the virtual hostname to web01 and verify it."
+        },
+        {
+          "section": "basics",
+          "id": "capstone-onboard-server",
+          "goal": 1,
+          "title": "Create the platform group (GID 2300)."
+        },
+        {
+          "section": "basics",
+          "id": "capstone-onboard-server",
+          "goal": 2,
+          "title": "Create operator with the requested home and shell."
+        },
+        {
+          "section": "basics",
+          "id": "capstone-onboard-server",
+          "goal": 3,
+          "title": "Grant operator sudo and platform access."
+        },
+        {
+          "section": "basics",
+          "id": "capstone-onboard-server",
+          "goal": 4,
+          "title": "Set /home/operator/.ssh to mode 700 and owner operator:operator."
+        },
+        {
+          "section": "basics",
+          "id": "capstone-onboard-server",
+          "goal": 5,
+          "title": "Refresh packages and install Git and tree."
+        },
+        {
+          "section": "basics",
+          "id": "capstone-onboard-server",
+          "goal": 6,
+          "title": "Record both disks and their mount points."
+        },
+        {
+          "section": "basics",
+          "id": "capstone-onboard-server",
+          "goal": 7,
+          "title": "Finish with a durable inventory and least-privilege handoff."
+        }
+      ]
+    },
+    {
+      "id": "capstone-web-server",
+      "title": "Stand up a web server end to end",
+      "kind": "capstone",
+      "level": "Advanced",
+      "scenario": "Install nginx, serve a real file from the sandbox, recover from a bad configuration and leave a health check.",
+      "architecture": "APT → nginx unit → document root /var/www/html → virtual localhost HTTP check → repair and recovery.",
+      "next": "A real team would deploy through version control, run smoke tests in CI, and configure HTTPS and monitoring.",
+      "deliverable": "Create an executable health check that returns the status page.",
+      "requirements": [
+        "Refresh the package index and install nginx.",
+        "Publish the status page with owner root and mode 644.",
+        "Load the site configuration and enable nginx.",
+        "Verify the page through HTTP and read the nginx journal.",
+        "Reproduce a broken configuration and collect the failure.",
+        "Restore the valid configuration and recover nginx.",
+        "Create an executable health check that returns the status page."
+      ],
+      "stages": [
+        {
+          "section": "services",
+          "id": "capstone-web-server",
+          "goal": 0,
+          "title": "Refresh the package index and install nginx."
+        },
+        {
+          "section": "services",
+          "id": "capstone-web-server",
+          "goal": 1,
+          "title": "Publish the status page with owner root and mode 644."
+        },
+        {
+          "section": "services",
+          "id": "capstone-web-server",
+          "goal": 2,
+          "title": "Load the site configuration and enable nginx."
+        },
+        {
+          "section": "services",
+          "id": "capstone-web-server",
+          "goal": 3,
+          "title": "Verify the page through HTTP and read the nginx journal."
+        },
+        {
+          "section": "services",
+          "id": "capstone-web-server",
+          "goal": 4,
+          "title": "Reproduce a broken configuration and collect the failure."
+        },
+        {
+          "section": "services",
+          "id": "capstone-web-server",
+          "goal": 5,
+          "title": "Restore the valid configuration and recover nginx."
+        },
+        {
+          "section": "services",
+          "id": "capstone-web-server",
+          "goal": 6,
+          "title": "Create an executable health check that returns the status page."
+        }
+      ]
+    },
+    {
+      "id": "capstone-data-disk",
+      "title": "Add and manage a data disk",
+      "kind": "capstone",
+      "level": "Advanced",
+      "scenario": "Provision the spare as a shared data volume with a persistent UUID mount and an offline handoff.",
+      "architecture": "spare sdb → GPT sdb1 → ext4 label data → UUID-based /data mount → setgid team space → offline check.",
+      "next": "A real team would monitor capacity, document backup ownership, and attach the approved storage tier to its recovery plan.",
+      "deliverable": "Submit the storage record with the fstab entry and offline result intact.",
+      "requirements": [
+        "Identify the spare disk and distinguish it from the root volume.",
+        "Create the aligned GPT partition on the spare only.",
+        "Format the partition as ext4 with label data.",
+        "Register the UUID and mount /data using fstab.",
+        "Set up the storage team directory and handoff sample.",
+        "Save both filesystem capacity and directory usage.",
+        "Unmount safely and verify ext4 read-only.",
+        "Submit the storage record with the fstab entry and offline result intact."
+      ],
+      "stages": [
+        {
+          "section": "filesystems",
+          "id": "capstone-data-disk",
+          "goal": 0,
+          "title": "Identify the spare disk and distinguish it from the root volume."
+        },
+        {
+          "section": "filesystems",
+          "id": "capstone-data-disk",
+          "goal": 1,
+          "title": "Create the aligned GPT partition on the spare only."
+        },
+        {
+          "section": "filesystems",
+          "id": "capstone-data-disk",
+          "goal": 2,
+          "title": "Format the partition as ext4 with label data."
+        },
+        {
+          "section": "filesystems",
+          "id": "capstone-data-disk",
+          "goal": 3,
+          "title": "Register the UUID and mount /data using fstab."
+        },
+        {
+          "section": "filesystems",
+          "id": "capstone-data-disk",
+          "goal": 4,
+          "title": "Set up the storage team directory and handoff sample."
+        },
+        {
+          "section": "filesystems",
+          "id": "capstone-data-disk",
+          "goal": 5,
+          "title": "Save both filesystem capacity and directory usage."
+        },
+        {
+          "section": "filesystems",
+          "id": "capstone-data-disk",
+          "goal": 6,
+          "title": "Unmount safely and verify ext4 read-only."
+        },
+        {
+          "section": "filesystems",
+          "id": "capstone-data-disk",
+          "goal": 7,
+          "title": "Submit the storage record with the fstab entry and offline result intact."
+        }
+      ]
+    },
+    {
+      "id": "capstone-incident-drill",
+      "title": "Production incident drill",
+      "kind": "capstone",
+      "level": "Advanced",
+      "scenario": "Handle three incidents on one virtual host. Diagnose disk capacity, a failed nginx startup and blocked report access.",
+      "architecture": "On-call queue → storage triage → systemd journal → permissions diagnosis → post-incident summary.",
+      "next": "A real team would assign owners to follow-up actions and check that alerts fire early enough for a safe response.",
+      "deliverable": "Record recovery evidence for all three incidents.",
+      "requirements": [
+        "Locate the full filesystem and the largest retired log.",
+        "Remove only the retired log and record available space.",
+        "Find the nginx error in the journal.",
+        "Stop the test listener, then restore nginx.",
+        "Diagnose denied access to the incident report.",
+        "Restore owner-only access to the report.",
+        "Record recovery evidence for all three incidents."
+      ],
+      "stages": [
+        {
+          "section": "filesystems",
+          "id": "capstone-incident-drill",
+          "goal": 0,
+          "title": "Locate the full filesystem and the largest retired log."
+        },
+        {
+          "section": "filesystems",
+          "id": "capstone-incident-drill",
+          "goal": 1,
+          "title": "Remove only the retired log and record available space."
+        },
+        {
+          "section": "filesystems",
+          "id": "capstone-incident-drill",
+          "goal": 2,
+          "title": "Find the nginx error in the journal."
+        },
+        {
+          "section": "filesystems",
+          "id": "capstone-incident-drill",
+          "goal": 3,
+          "title": "Stop the test listener, then restore nginx."
+        },
+        {
+          "section": "filesystems",
+          "id": "capstone-incident-drill",
+          "goal": 4,
+          "title": "Diagnose denied access to the incident report."
+        },
+        {
+          "section": "filesystems",
+          "id": "capstone-incident-drill",
+          "goal": 5,
+          "title": "Restore owner-only access to the report."
+        },
+        {
+          "section": "filesystems",
+          "id": "capstone-incident-drill",
+          "goal": 6,
+          "title": "Record recovery evidence for all three incidents."
+        }
+      ]
+    },
+    {
+      "id": "capstone-team-access",
+      "title": "Team workspace and access control",
+      "kind": "capstone",
+      "level": "Advanced",
+      "scenario": "Provision three people, create two team folders and give the operator a narrow restart permission.",
+      "architecture": "Priya + Mei → development; Sam → operations; shared /srv folders inherit team groups; sudoers allows one action.",
+      "next": "A real team would review access with a second approver, apply it through configuration management and set an expiration for temporary rights.",
+      "deliverable": "Confirm permitted and denied actions, then save the membership audit.",
+      "requirements": [
+        "Create the dev group (GID 2300).",
+        "Create the ops group (GID 2301).",
+        "Create Priya, Mei and Sam with individual home directories.",
+        "Add the intended supplementary memberships.",
+        "Create private setgid shares for dev and ops.",
+        "Give Sam only restart access and verify the policy.",
+        "Confirm permitted and denied actions, then save the membership audit."
+      ],
+      "stages": [
+        {
+          "section": "groups",
+          "id": "capstone-team-access",
+          "goal": 0,
+          "title": "Create the dev group (GID 2300)."
+        },
+        {
+          "section": "groups",
+          "id": "capstone-team-access",
+          "goal": 1,
+          "title": "Create the ops group (GID 2301)."
+        },
+        {
+          "section": "groups",
+          "id": "capstone-team-access",
+          "goal": 2,
+          "title": "Create Priya, Mei and Sam with individual home directories."
+        },
+        {
+          "section": "groups",
+          "id": "capstone-team-access",
+          "goal": 3,
+          "title": "Add the intended supplementary memberships."
+        },
+        {
+          "section": "groups",
+          "id": "capstone-team-access",
+          "goal": 4,
+          "title": "Create private setgid shares for dev and ops."
+        },
+        {
+          "section": "groups",
+          "id": "capstone-team-access",
+          "goal": 5,
+          "title": "Give Sam only restart access and verify the policy."
+        },
+        {
+          "section": "groups",
+          "id": "capstone-team-access",
+          "goal": 6,
+          "title": "Confirm permitted and denied actions, then save the membership audit."
+        }
+      ]
+    }
+  ],
+  "sourceQuizQuestions": 20,
+  "skipped": {
+    "commands": {
+      "l_2_guide": [
+        {
+          "at": 129,
+          "command": "cd /home/alice",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 154,
+          "command": "cd ../../myapp",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 274,
+          "command": "less /var/log/syslog",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 277,
+          "command": "tail -f app.log",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 392,
+          "command": "rsync -av --dry-run /srv/myapp/ /backup/myapp/",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 430,
+          "command": "mv -i source.txt destination.txt",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 431,
+          "command": "mv -n source.txt destination.txt",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 450,
+          "command": "cat > /etc/myapp/config.tmp <<'EOF'\nPORT=8000\nMODE=production\nEOF",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 459,
+          "command": "mv /etc/myapp/config.tmp /etc/myapp/config",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 483,
+          "command": "rm -i file.txt",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 512,
+          "command": "set -euo pipefail",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 514,
+          "command": "TARGET=\"/tmp/myapp-test\"",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 516,
+          "command": "if [[ -d \"$TARGET\" && \"$TARGET\" == \"/tmp/myapp-test\" ]]; then",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 518,
+          "command": "fi",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 517,
+          "command": "rm -r -- \"$TARGET\"",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 539,
+          "command": "sudo lsof +L1",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 577,
+          "command": "find /var/log -type f -size +100M",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 583,
+          "command": "find /var/log -type f -mtime +7",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 589,
+          "command": "find /srv -user deploy",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 609,
+          "command": "find /tmp/myapp-test -type f -name \"*.tmp\" -delete",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 619,
+          "command": "locate nginx.conf",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 630,
+          "command": "type python3",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 688,
+          "command": "ls -li original.txt symlink.txt",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 914,
+          "command": "cat /proc/meminfo",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 915,
+          "command": "cat /proc/cpuinfo",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 916,
+          "command": "ls /sys/class/net",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 979,
+          "command": "namei -l /var/lib/myapp/uploads",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 985,
+          "command": "sudo install -d -m 750 -o myapp -g myapp /var/lib/myapp/uploads",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1010,
+          "command": "ls -l /srv/myapp/current",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1011,
+          "command": "readlink /srv/myapp/current",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1012,
+          "command": "readlink -f /srv/myapp/current",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1026,
+          "command": "sudo lsof +L1",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1053,
+          "command": "getfacl destination/file",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1052,
+          "command": "stat destination/file",
+          "reason": "No matching fixture or successful source example"
+        }
+      ],
+      "l_1_guide": [
+        {
+          "at": 178,
+          "command": "sudo adduser developer2",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 217,
+          "command": "ls -ld /srv/home/deployer",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 231,
+          "command": "command -v nologin",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 326,
+          "command": "sudo find /srv -xdev -user developer1 -print",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 325,
+          "command": "pgrep -u developer1 -a",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 399,
+          "command": "sudo deluser alice developers",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 466,
+          "command": "sudo setfacl -m g:developers:rwx /srv/projects/webapp",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 467,
+          "command": "sudo setfacl -d -m g:developers:rwx /srv/projects/webapp",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 473,
+          "command": "getfacl /srv/projects/webapp",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 542,
+          "command": "cut -d: -f1 /etc/passwd",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 548,
+          "command": "awk -F: '$3 == 0 {print $1}' /etc/passwd",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 558,
+          "command": "sudo getent shadow alice",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 564,
+          "command": "sudo grep '^alice:' /etc/shadow",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 642,
+          "command": "sudo vipw",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 643,
+          "command": "sudo vipw -s",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 644,
+          "command": "sudo vigr",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 645,
+          "command": "sudo vigr -s",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 653,
+          "command": "sudo pwck",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 654,
+          "command": "sudo grpck",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 754,
+          "command": "sudo grep -E  '^(PASS_MAX_DAYS|PASS_MIN_DAYS|PASS_WARN_AGE|UID_MIN|UID_MAX|UMASK)'  /etc/login.defs",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 809,
+          "command": "sudo apt install libpam-pwquality",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 815,
+          "command": "sudo dnf install libpwquality",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 843,
+          "command": "sudo grep -n pwquality /etc/pam.d/common-password",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 871,
+          "command": "sudo faillock --user alice",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 877,
+          "command": "sudo faillock --user alice --reset",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 924,
+          "command": "sudo usermod -aG wheel alice",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 938,
+          "command": "sudo -l",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 965,
+          "command": "sudo visudo",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 998,
+          "command": "sudo visudo -f /etc/sudoers.d/deploy",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1018,
+          "command": "sudo visudo -c",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1024,
+          "command": "sudo -l",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1025,
+          "command": "sudo systemctl restart myapp.service",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1075,
+          "command": "ssh-keygen -t ed25519 -C \"admin-access\"",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1111,
+          "command": "sudo chown deploy:deploy /home/deploy/.ssh/authorized_keys",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1112,
+          "command": "sudo chmod 600 /home/deploy/.ssh/authorized_keys",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1118,
+          "command": "ssh -i ~/.ssh/id_ed25519 deploy@SERVER_IP",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1162,
+          "command": "sudo sshd -T | grep -E  'permitrootlogin|pubkeyauthentication|passwordauthentication'",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1168,
+          "command": "sudo sshd -t",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1246,
+          "command": "systemctl status myapp",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1247,
+          "command": "ps -eo user,pid,cmd | grep '[a]pp.py'",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1265,
+          "command": "ssh -vvv -i ~/.ssh/id_ed25519 deploy@SERVER_IP",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1272,
+          "command": "sudo ls -ld /home/deploy /home/deploy/.ssh",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1273,
+          "command": "sudo ls -l /home/deploy/.ssh/authorized_keys",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1274,
+          "command": "sudo sshd -t",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1299,
+          "command": "sudo -l -U alice",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1300,
+          "command": "sudo visudo -c",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1372,
+          "command": "getfacl /var/lib/myapp",
+          "reason": "Unsupported syntax or requires an external environment"
+        }
+      ],
+      "l_3_guide": [
+        {
+          "at": 145,
+          "command": "namei -l /home/alice/projects/app.py",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 161,
+          "command": "chmod MODE FILE",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 225,
+          "command": "chmod -R 750 /srv/myapp",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 237,
+          "command": "find /srv/myapp -type d -exec chmod 750 {} +",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 238,
+          "command": "find /srv/myapp -type f -exec chmod 640 {} +",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 256,
+          "command": "./hello.sh",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 262,
+          "command": "bash hello.sh",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 274,
+          "command": "sudo chown USER FILE",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 334,
+          "command": "sudo chgrp GROUP FILE",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 477,
+          "command": "getfacl report.txt",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 494,
+          "command": "setfacl -m u:bob:r-- report.txt",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 500,
+          "command": "getfacl report.txt",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 518,
+          "command": "setfacl -m g:auditors:r-- report.txt",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 524,
+          "command": "setfacl -m u:bob:rw- report.txt",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 530,
+          "command": "setfacl -x u:bob report.txt",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 536,
+          "command": "setfacl -b report.txt",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 550,
+          "command": "sudo setfacl -m g:developers:rwx /srv/shared",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 551,
+          "command": "sudo setfacl -d -m g:developers:rwx /srv/shared",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 547,
+          "command": "sudo chgrp developers /srv/shared",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 557,
+          "command": "getfacl /srv/shared",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 578,
+          "command": "getfacl file.txt",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 612,
+          "command": "ls -l /usr/bin/passwd",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 633,
+          "command": "sudo chgrp developers /srv/devteam",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 662,
+          "command": "chmod 1777 shared-temp",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 663,
+          "command": "chmod 2770 shared-project",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 702,
+          "command": "chmod 600 ~/.ssh/id_ed25519",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 703,
+          "command": "chmod 700 ~/.ssh",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 709,
+          "command": "ls -ld ~/.ssh",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 710,
+          "command": "ls -l ~/.ssh/id_ed25519",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 726,
+          "command": "sudo chown root:myapp /etc/myapp/secrets.env",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 727,
+          "command": "sudo chmod 640 /etc/myapp/secrets.env",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 755,
+          "command": "sudo usermod -aG docker deploy",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 791,
+          "command": "namei -l ./deploy.sh",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 815,
+          "command": "namei -l /var/lib/myapp/data",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 816,
+          "command": "getfacl /var/lib/myapp",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 828,
+          "command": "getfacl report.txt",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 857,
+          "command": "lsattr /path/to/file",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 858,
+          "command": "ls -l /path/to/file",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 869,
+          "command": "getfacl .",
+          "reason": "Unsupported syntax or requires an external environment"
+        }
+      ],
+      "l_4_guide": [
+        {
+          "at": 46,
+          "command": "python3 app.py",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "command": "echo $$",
+          "at": 89,
+          "reason": "Outside the process lab scenarios"
+        },
+        {
+          "at": 121,
+          "command": "pstree -p",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 244,
+          "command": "ps -u ubuntu",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 250,
+          "command": "ps -p 1234",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 288,
+          "command": "pgrep nginx",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 294,
+          "command": "pgrep -a nginx",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 300,
+          "command": "pgrep -af python",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 306,
+          "command": "ps aux | grep python",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 340,
+          "command": "top - 10:45:00 up 2 days,  2 users,  load average: 0.45, 0.60, 0.70",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 403,
+          "command": "sudo dnf install htop",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 515,
+          "command": "killall nginx",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 521,
+          "command": "killall -TERM nginx",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 531,
+          "command": "pkill -TERM -x myworker",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 537,
+          "command": "pkill -u alice -x myworker",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 543,
+          "command": "pgrep -a -u alice -x myworker",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 645,
+          "command": "nohup python3 worker.py > worker.log 2>&1 &",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 660,
+          "command": "disown",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 704,
+          "command": "nice -n 10 python3 batch_job.py",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 710,
+          "command": "sudo nice -n -5 python3 batch_job.py",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 724,
+          "command": "ps -p 1234 -o pid,ni,pri,stat,cmd",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 737,
+          "command": "nice -n 0 python3 batch_job.py",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 761,
+          "command": "nice -n 15 python3 generate_reports.py",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 792,
+          "command": "cat /proc/$$/status",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 798,
+          "command": "cat /proc/$$/limits",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 804,
+          "command": "ls -l /proc/$$/fd/",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 824,
+          "command": "python3 app.py > app.log 2>&1",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 834,
+          "command": "ulimit -a",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 840,
+          "command": "ulimit -n",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 875,
+          "command": "systemctl -> systemd manager -> unit configuration, dependencies, lifecycle and cgroups",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 942,
+          "command": "systemctl show nginx -p CanReload",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 983,
+          "command": "sudo useradd --system --user-group --no-create-home --shell \"$(command -v nologin)\" myworker",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1026,
+          "command": "sudo chown root:root /opt/myworker/worker.py",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1027,
+          "command": "sudo chmod 644 /opt/myworker/worker.py",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1080,
+          "command": "sudo systemctl enable --now myworker",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1086,
+          "command": "systemctl status myworker",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1104,
+          "command": "systemctl show myworker -p MainPID",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1110,
+          "command": "ps -eo pid,user,group,cmd | grep '[w]orker.py'",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1118,
+          "command": "sudo systemctl stop myworker",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1134,
+          "command": "sudo systemctl start myworker",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1140,
+          "command": "systemctl show myworker -p MainPID --value",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1146,
+          "command": "sudo systemctl kill --kill-whom=main --signal=SIGKILL myworker",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1154,
+          "command": "systemctl status myworker",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1163,
+          "command": "sudo systemctl disable --now myworker",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1166,
+          "command": "sudo systemctl reset-failed myworker",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1203,
+          "command": "systemd-cgls",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1209,
+          "command": "systemd-cgtop",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1215,
+          "command": "systemctl show myworker -p CPUQuotaPerSecUSec -p MemoryMax -p TasksMax",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1226,
+          "command": "sudo systemctl edit nginx",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1279,
+          "command": "top -H -p 1234",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1295,
+          "command": "sudo journalctl -k --since \"1 hour ago\" | grep -Ei 'out of memory|oom|killed process'",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1307,
+          "command": "systemctl show myapp -p MemoryMax",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1327,
+          "command": "systemctl status myapp",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1329,
+          "command": "systemctl show myapp -p ExecMainCode -p ExecMainStatus -p NRestarts",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1374,
+          "command": "ps -eo pid,ppid,stat,wchan:32,cmd | awk '$3 ~ /^D/'",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1394,
+          "command": "ps -eo pid,ppid,stat,cmd | awk '$3 ~ /^Z/'",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1400,
+          "command": "ps -p PARENT_PID -o pid,ppid,stat,cmd",
+          "reason": "No matching fixture or successful source example"
+        }
+      ],
+      "l_8_guide": [
+        {
+          "at": 250,
+          "command": "systemctl is-failed nginx",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 284,
+          "command": "systemctl list-dependencies nginx.service",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 290,
+          "command": "systemctl cat nginx.service",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 296,
+          "command": "systemctl show nginx.service",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 384,
+          "command": "systemctl get-default",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 396,
+          "command": "sudo systemctl enable myapp.service",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 402,
+          "command": "systemctl is-enabled myapp.service",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 522,
+          "command": "cat /etc/systemd/journald.conf",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 562,
+          "command": "sudo dnf install -y python3",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 568,
+          "command": "python3 --version",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 595,
+          "command": "sudo nano /opt/myapp/app.py",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 649,
+          "command": "sudo chown root:root /opt/myapp/app.py",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 650,
+          "command": "sudo chmod 644 /opt/myapp/app.py",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 656,
+          "command": "sudo nano /etc/systemd/system/myapp.service",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 705,
+          "command": "sudo systemctl start myapp",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 741,
+          "command": "sudo systemctl enable myapp",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 761,
+          "command": "systemctl show myapp -p MainPID",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 767,
+          "command": "sudo systemctl kill --kill-whom=main --signal=SIGKILL myapp",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 921,
+          "command": "systemd-analyze security myapp.service",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 941,
+          "command": "sudo systemctl edit nginx.service",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 964,
+          "command": "systemctl cat nginx",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 970,
+          "command": "sudo systemd-analyze verify /etc/systemd/system/myapp.service",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 995,
+          "command": "systemctl show myapp -p ExecMainCode -p ExecMainStatus",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1011,
+          "command": "ls -l /opt/myapp/app.py",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1025,
+          "command": "systemctl show myapp -p NRestarts -p Restart -p RestartUSec",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1041,
+          "command": "systemctl get-default",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1042,
+          "command": "systemctl list-dependencies multi-user.target",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1088,
+          "command": "systemctl show myapp -p MemoryMax -p MemoryCurrent",
+          "reason": "No matching fixture or successful source example"
+        }
+      ],
+      "l_5_guide": [
+        {
+          "at": 296,
+          "command": "sudo apt-mark hold nginx",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 308,
+          "command": "sudo apt-mark unhold nginx",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 336,
+          "command": "sudo dpkg -i package.deb",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 344,
+          "command": "sudo apt install ./package.deb",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 358,
+          "command": "dpkg -s nginx",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 364,
+          "command": "dpkg -S /usr/bin/curl",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 378,
+          "command": "dpkg-deb -I package.deb",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 384,
+          "command": "dpkg-deb -c package.deb",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 392,
+          "command": "sudo dpkg --audit",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 398,
+          "command": "sudo dpkg --configure -a",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 416,
+          "command": "sudo dnf install nginx",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 422,
+          "command": "sudo dnf install git curl wget",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 434,
+          "command": "dnf search nginx",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 452,
+          "command": "dnf list installed nginx",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 460,
+          "command": "sudo dnf check-update",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 466,
+          "command": "sudo dnf upgrade",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 476,
+          "command": "sudo dnf remove nginx",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 482,
+          "command": "sudo dnf autoremove",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 490,
+          "command": "dnf repolist",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 496,
+          "command": "dnf repolist --all",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 502,
+          "command": "ls /etc/yum.repos.d/",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 508,
+          "command": "sudo dnf history",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 514,
+          "command": "sudo dnf history info TRANSACTION_ID",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 524,
+          "command": "sudo dnf clean all",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 530,
+          "command": "sudo dnf makecache",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 538,
+          "command": "sudo yum install nginx",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 539,
+          "command": "sudo yum update",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 540,
+          "command": "sudo yum remove nginx",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 558,
+          "command": "rpm -qa",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 564,
+          "command": "rpm -q nginx",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 582,
+          "command": "rpm -qf /usr/bin/curl",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 588,
+          "command": "rpm -qip package.rpm",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 594,
+          "command": "rpm -qlp package.rpm",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 600,
+          "command": "rpm -qpR package.rpm",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 610,
+          "command": "sudo rpm -ivh package.rpm",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 616,
+          "command": "sudo rpm -Uvh package.rpm",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 622,
+          "command": "sudo dnf install ./package.rpm",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 630,
+          "command": "rpm -V nginx",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 644,
+          "command": "rpm -K package.rpm",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 700,
+          "command": "python3 --version",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 701,
+          "command": "python3 -m pip --version",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 711,
+          "command": "sudo apt install python3-venv",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 724,
+          "command": "python3 -m venv .venv",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 730,
+          "command": "source .venv/bin/activate",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 736,
+          "command": "python -m pip install requests",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 742,
+          "command": "python -m pip list",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 748,
+          "command": "deactivate",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 774,
+          "command": "python -m pip install -r requirements.txt",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 780,
+          "command": "python -m pip freeze > requirements.txt",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 788,
+          "command": "python -m pip show requests",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 789,
+          "command": "python -m pip list",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 790,
+          "command": "python -m pip check",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 800,
+          "command": "sudo pip install package",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 820,
+          "command": "node --version",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 821,
+          "command": "npm --version",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 829,
+          "command": "npm init -y",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 843,
+          "command": "npm install express",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 849,
+          "command": "npm install --save-dev eslint",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 881,
+          "command": "npm ci",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 882,
+          "command": "npm run build",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 888,
+          "command": "npm audit",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 894,
+          "command": "npm outdated",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 902,
+          "command": "npm install -g typescript",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 918,
+          "command": "gem --version",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 924,
+          "command": "gem search rake",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 930,
+          "command": "gem install rake",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 936,
+          "command": "gem list",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 942,
+          "command": "gem info rake",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 948,
+          "command": "gem uninstall rake",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 973,
+          "command": "bundle install",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 979,
+          "command": "bundle exec rake",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1041,
+          "command": "grep -R '^deb ' /etc/apt/sources.list /etc/apt/sources.list.d/ 2>/dev/null",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1047,
+          "command": "ls -l /etc/apt/sources.list.d/",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1146,
+          "command": "sudo apt install docker",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1152,
+          "command": "sudo: apt: command not found",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1162,
+          "command": "command -v dnf",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1163,
+          "command": "command -v yum",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1169,
+          "command": "sudo dnf install docker",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1195,
+          "command": "dnf search nginx",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1196,
+          "command": "dnf repolist",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1212,
+          "command": "sudo dpkg --audit",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1219,
+          "command": "sudo dnf check",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1220,
+          "command": "sudo dnf history",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1232,
+          "command": "ps -ef | grep -E '[a]pt|[d]pkg'",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1265,
+          "command": "python3 -m pip --version",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1266,
+          "command": "python3 -m pip list",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1283,
+          "command": "sudo tail -n 100 /var/log/apt/history.log",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1289,
+          "command": "sudo dnf history",
+          "reason": "Unsupported syntax or requires an external environment"
+        }
+      ],
+      "l_6_guide": [
+        {
+          "at": 112,
+          "command": "sudo blkid",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 126,
+          "command": "sudo fdisk -l",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 150,
+          "command": "sudo wipefs -n /dev/nvme1n1",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 211,
+          "command": "sudo fdisk /dev/nvme1n1",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 252,
+          "command": "sudo parted /dev/nvme1n1 print",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 258,
+          "command": "sudo parted -s /dev/nvme1n1 mklabel gpt",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 259,
+          "command": "sudo parted -s -a optimal /dev/nvme1n1 mkpart primary 1MiB 100%",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 323,
+          "command": "sudo mkfs.ext4 /dev/nvme1n1p1",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 331,
+          "command": "sudo mkfs.xfs /dev/nvme1n1p1",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 341,
+          "command": "sudo tune2fs -l /dev/nvme1n1p1",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 347,
+          "command": "xfs_info /data",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 373,
+          "command": "sudo mount /dev/nvme1n1p1 /data",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 380,
+          "command": "df -h /data",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 386,
+          "command": "sudo umount /data",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 394,
+          "command": "sudo fuser -vm /data",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 400,
+          "command": "sudo lsof +f -- /data",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 441,
+          "command": "sudo blkid /dev/nvme1n1p1",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 447,
+          "command": "sudo cp -a /etc/fstab /etc/fstab.bak",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 466,
+          "command": "sudo mount /data",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 527,
+          "command": "sudo pvs",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 528,
+          "command": "sudo vgs",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 535,
+          "command": "sudo pvdisplay",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 536,
+          "command": "sudo vgdisplay",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 537,
+          "command": "sudo lvdisplay",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 571,
+          "command": "sudo pvs",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 572,
+          "command": "sudo vgs",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 579,
+          "command": "sudo mkfs.ext4 /dev/vgdata/lvapp",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 586,
+          "command": "sudo mount /dev/vgdata/lvapp /mnt/lvm-lab",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 593,
+          "command": "df -h /mnt/lvm-lab",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 603,
+          "command": "sudo vgs",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 610,
+          "command": "sudo lvextend -r -L +2G /dev/vgdata/lvapp",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 618,
+          "command": "df -h /mnt/lvm-lab",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 625,
+          "command": "sudo lvextend -L +2G /dev/vgdata/lvapp",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 626,
+          "command": "sudo xfs_growfs /mnt/lvm-lab",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 636,
+          "command": "sudo pvcreate /dev/sdc",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 637,
+          "command": "sudo vgextend vgdata /dev/sdc",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 643,
+          "command": "sudo vgs",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 644,
+          "command": "sudo pvs",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 672,
+          "command": "sudo lvcreate -L 2G -s -n lvapp_snap /dev/vgdata/lvapp",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 757,
+          "command": "cat /proc/mdstat",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 763,
+          "command": "sudo mdadm --detail /dev/md0",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 771,
+          "command": "sudo mdadm --create /dev/md0 --level=1 --raid-devices=2 /dev/sdb /dev/sdc",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 783,
+          "command": "sudo mdadm --detail /dev/md0",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 782,
+          "command": "cat /proc/mdstat",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 789,
+          "command": "sudo mkfs.ext4 /dev/md0",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 796,
+          "command": "sudo mount /dev/md0 /mnt/raid-lab",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 802,
+          "command": "df -h /mnt/raid-lab",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 808,
+          "command": "cat /proc/mdstat",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 812,
+          "command": "sudo mdadm --detail /dev/md0",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 854,
+          "command": "df -h /data",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 944,
+          "command": "sudo apt install sysstat",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 950,
+          "command": "sudo dnf install sysstat",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 977,
+          "command": "sudo iotop -o",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1060,
+          "command": "sudo blkid",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1068,
+          "command": "sudo mkfs.xfs /dev/nvme1n1",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1077,
+          "command": "sudo mount /dev/nvme1n1 /data",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1083,
+          "command": "df -h /data",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1109,
+          "command": "sudo xfs_growfs /data",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1115,
+          "command": "sudo resize2fs /dev/nvme1n1",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1217,
+          "command": "namei -l /data",
+          "reason": "Unsupported syntax or requires an external environment"
+        }
+      ],
+      "l_7_guide": [
+        {
+          "at": 254,
+          "command": "sudo ip link set eth0 up",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 290,
+          "command": "sudo apt install net-tools",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 296,
+          "command": "sudo dnf install net-tools",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 307,
+          "command": "ip rule",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 308,
+          "command": "ip neigh",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 309,
+          "command": "ip -s link",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 332,
+          "command": "ls -l /etc/netplan/",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 338,
+          "command": "sudo cat /etc/netplan/*.yaml",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 381,
+          "command": "sudo netplan generate",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 387,
+          "command": "sudo netplan try",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 395,
+          "command": "sudo netplan apply",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 409,
+          "command": "systemctl status NetworkManager",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 415,
+          "command": "nmcli device status",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 421,
+          "command": "nmcli connection show",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 435,
+          "command": "nmcli connection show \"System eth0\"",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 441,
+          "command": "nmcli connection show",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 449,
+          "command": "sudo nmcli connection modify \"lab-connection\" ipv4.method auto",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 456,
+          "command": "sudo nmcli connection up \"lab-connection\"",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 464,
+          "command": "sudo nmcli connection modify \"lab-connection\" ipv4.method manual ipv4.addresses 192.168.10.50/24 ipv4.gateway 192.168.10.1 ipv4.dns \"192.168.10.10 1.1.1.1\"",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 474,
+          "command": "sudo nmcli connection up \"lab-connection\"",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 517,
+          "command": "cat /etc/resolv.conf",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 534,
+          "command": "resolvectl status",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 542,
+          "command": "ls -l /etc/resolv.conf",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 565,
+          "command": "dig example.com",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 571,
+          "command": "dig +short example.com",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 577,
+          "command": "dig example.com MX",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 583,
+          "command": "dig @1.1.1.1 example.com",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 589,
+          "command": "dig +trace example.com",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 595,
+          "command": "nslookup example.com",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 599,
+          "command": "host example.com",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 605,
+          "command": "getent ahosts example.com",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 619,
+          "command": "cat /etc/hosts",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 673,
+          "command": "ip route get 8.8.8.8",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 689,
+          "command": "sudo ip route add 10.20.0.0/16 via 192.168.10.1",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 695,
+          "command": "sudo ip route del 10.20.0.0/16 via 192.168.10.1",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 713,
+          "command": "ip rule show",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 794,
+          "command": "nc -vz example.com 443",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 800,
+          "command": "curl -v https://example.com",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 851,
+          "command": "sudo ufw allow OpenSSH",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 896,
+          "command": "sudo ufw delete 3",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 906,
+          "command": "sudo ufw default deny incoming",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 907,
+          "command": "sudo ufw default allow outgoing",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 921,
+          "command": "sudo firewall-cmd --state",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 927,
+          "command": "sudo firewall-cmd --get-active-zones",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 933,
+          "command": "sudo firewall-cmd --list-all",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 939,
+          "command": "sudo firewall-cmd --permanent --add-service=http",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 940,
+          "command": "sudo firewall-cmd --permanent --add-service=https",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 946,
+          "command": "sudo firewall-cmd --reload",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 952,
+          "command": "sudo firewall-cmd --permanent --add-port=8000/tcp",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 953,
+          "command": "sudo firewall-cmd --reload",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 959,
+          "command": "sudo firewall-cmd --permanent --remove-port=8000/tcp",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 960,
+          "command": "sudo firewall-cmd --reload",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 990,
+          "command": "sudo iptables -L -n -v",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 996,
+          "command": "sudo iptables -S",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1002,
+          "command": "sudo iptables -t nat -L -n -v",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1018,
+          "command": "sudo iptables -A INPUT -p tcp --dport 8080 -j ACCEPT",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1030,
+          "command": "sudo nft list ruleset",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1054,
+          "command": "ping -c 4 8.8.8.8",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1070,
+          "command": "traceroute example.com",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1078,
+          "command": "sudo apt install traceroute",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1084,
+          "command": "sudo dnf install traceroute",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1092,
+          "command": "tracepath example.com",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1100,
+          "command": "dig example.com",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1108,
+          "command": "curl -I https://example.com",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1114,
+          "command": "curl -v https://example.com",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1120,
+          "command": "curl -sS -o /dev/null -w 'DNS=%{time_namelookup} Connect=%{time_connect} TLS=%{time_appconnect} Total=%{time_total}\\n' https://example.com",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1142,
+          "command": "nc -vz example.com 443",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1169,
+          "command": "sudo tcpdump -D",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1175,
+          "command": "sudo tcpdump -ni any icmp",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1181,
+          "command": "sudo tcpdump -ni any 'tcp port 443'",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1187,
+          "command": "sudo tcpdump -ni any 'port 53'",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1193,
+          "command": "sudo tcpdump -ni any -c 100 -w /tmp/network-debug.pcap",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1321,
+          "command": "ping -c 3 1.1.1.1",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1327,
+          "command": "getent hosts example.com",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1336,
+          "command": "resolvectl status",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1337,
+          "command": "dig example.com",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1335,
+          "command": "cat /etc/resolv.conf",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1347,
+          "command": "systemctl status myapp",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1383,
+          "command": "ip -s link",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1391,
+          "command": "mtr example.com",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1406,
+          "command": "ip rule",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1407,
+          "command": "ip route get 10.20.1.10",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1427,
+          "command": "sudo firewall-cmd --list-all",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1433,
+          "command": "sudo nft list ruleset",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1439,
+          "command": "sudo iptables -S",
+          "reason": "Unsupported syntax or requires an external environment"
+        }
+      ],
+      "l_9_guide": [
+        {
+          "at": 154,
+          "command": "less /var/log/example.log",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 166,
+          "command": "tail -f /var/log/example.log",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 172,
+          "command": "tail -F /var/log/example.log",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 180,
+          "command": "grep \"ERROR\" /var/log/example.log",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 186,
+          "command": "grep -i \"failed\" /var/log/example.log",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 192,
+          "command": "grep -n \"timeout\" /var/log/example.log",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 198,
+          "command": "grep -C 5 \"connection refused\" /var/log/example.log",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 204,
+          "command": "sudo grep -R \"permission denied\" /var/log/myapp/",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 256,
+          "command": "systemctl status systemd-journald",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 262,
+          "command": "cat /etc/systemd/journald.conf",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 268,
+          "command": "systemd-analyze cat-config systemd/journald.conf",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 310,
+          "command": "sudo nano /etc/systemd/journald.conf.d/10-persistent.conf",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 331,
+          "command": "sudo systemctl restart systemd-journald",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 522,
+          "command": "systemctl status rsyslog",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 554,
+          "command": "logger -t linux-lab \"This is a test log message\"",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 566,
+          "command": "logger -p user.err -t linux-lab \"Simulated application error\"",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 636,
+          "command": "cat /etc/logrotate.conf",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 654,
+          "command": "sudo nano /etc/logrotate.d/myapp",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 710,
+          "command": "sudo logrotate -d /etc/logrotate.d/myapp",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 716,
+          "command": "sudo logrotate -f /etc/logrotate.d/myapp",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 728,
+          "command": "systemctl status logrotate.timer",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 732,
+          "command": "systemctl list-timers --all",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 797,
+          "command": "sudo dmesg",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 803,
+          "command": "sudo dmesg -T",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 809,
+          "command": "sudo dmesg | tail -n 50",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 815,
+          "command": "sudo dmesg --follow",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 880,
+          "command": "sudo journalctl -k -b | grep -Ei 'out of memory|oom|killed process'",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 886,
+          "command": "sudo journalctl -k -b | grep -Ei 'I/O error|nvme|ext4|xfs'",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 892,
+          "command": "sudo journalctl -k -b | grep -Ei 'link is down|link is up|network'",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1088,
+          "command": "systemctl status myapp",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1098,
+          "command": "systemctl show myapp -p NRestarts -p ExecMainStatus",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1128,
+          "command": "sudo lsof +L1",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 1140,
+          "command": "ls -ld /var/log/journal",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1152,
+          "command": "systemctl status myapp",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1156,
+          "command": "systemctl cat myapp",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1184,
+          "command": "sudo journalctl -k -b | grep -Ei 'oom|out of memory|killed process'",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1194,
+          "command": "systemctl show myapp -p MemoryMax -p MemoryCurrent",
+          "reason": "No matching fixture or successful source example"
+        },
+        {
+          "at": 1228,
+          "command": "sudo journalctl -k -b | grep -Ei 'I/O error|filesystem error|nvme|ext4|xfs'",
+          "reason": "No matching fixture or successful source example"
+        }
+      ],
+      "l_10_1": [
+        {
+          "at": 16,
+          "command": "tar -czvf /backup/app_$(date +%F).tar.gz -C /opt app",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 19,
+          "command": "rsync -avzP --delete /opt/app/ /backup/app_mirror/",
+          "reason": "Unsupported syntax or requires an external environment"
+        }
+      ],
+      "l_10_2": [
+        {
+          "at": 10,
+          "command": "rsync -a --delete --link-dest=/backup/yesterday /source/ /backup/today/",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 13,
+          "command": "find /backup -name \"*.tar.gz\" -type f -mtime +30 -delete",
+          "reason": "Unsupported syntax or requires an external environment"
+        }
+      ],
+      "l_10_3": [
+        {
+          "at": 12,
+          "command": "sudo lvcreate -L 2G -s -n data_snap /dev/vg_storage/lv_data",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 15,
+          "command": "sudo mount -o ro /dev/vg_storage/data_snap /mnt/snapshot",
+          "reason": "Unsupported syntax or requires an external environment"
+        }
+      ],
+      "l_10_4": [
+        {
+          "at": 10,
+          "command": "scp -i ~/.ssh/backup_key /backup/app_latest.tar.gz backup-user@10.0.1.200:/data/incoming/",
+          "reason": "Unsupported syntax or requires an external environment"
+        }
+      ],
+      "l_11_2": [
+        {
+          "at": 13,
+          "command": "ssh-keygen -t ed25519 -C \"admin@company.dev\"",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 16,
+          "command": "ssh-copy-id -i ~/.ssh/id_ed25519.pub deployer@192.168.1.100",
+          "reason": "Unsupported syntax or requires an external environment"
+        }
+      ],
+      "l_11_4": [
+        {
+          "at": 16,
+          "command": "sudo aa-status",
+          "reason": "Unsupported syntax or requires an external environment"
+        }
+      ],
+      "l_11_5": [
+        {
+          "at": 12,
+          "command": "sudo fail2ban-client status sshd",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 15,
+          "command": "sudo fail2ban-client set sshd unbanip 192.168.1.50",
+          "reason": "Unsupported syntax or requires an external environment"
+        }
+      ],
+      "l_12_1": [
+        {
+          "at": 15,
+          "command": "whereis nginx",
+          "reason": "Unsupported syntax or requires an external environment"
+        }
+      ],
+      "l_12_3": [
+        {
+          "at": 11,
+          "command": "echo \"APP_ENV=production\" | sudo tee -a /etc/environment",
+          "reason": "Unsupported syntax or requires an external environment"
+        }
+      ],
+      "l_12_4": [
+        {
+          "at": 11,
+          "command": "VAR=\"test\"",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 12,
+          "command": "bash -c 'echo $VAR'  # Prints empty",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 16,
+          "command": "bash -c 'echo $VAR'  # Prints test",
+          "reason": "Unsupported syntax or requires an external environment"
+        }
+      ],
+      "l_14_1": [
+        {
+          "at": 17,
+          "command": "mpstat -P ALL 1 2",
+          "reason": "Unsupported syntax or requires an external environment"
+        }
+      ],
+      "l_14_3": [
+        {
+          "at": 14,
+          "command": "sudo iotop -o",
+          "reason": "Unsupported syntax or requires an external environment"
+        }
+      ],
+      "l_15_1": [
+        {
+          "at": 12,
+          "command": "systemd-analyze",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 13,
+          "command": "systemd-analyze blame | head -n 10",
+          "reason": "Unsupported syntax or requires an external environment"
+        }
+      ],
+      "l_16_1": [
+        {
+          "at": 13,
+          "command": "set -euo pipefail",
+          "reason": "Unsupported syntax or requires an external environment"
+        }
+      ],
+      "l_16_2": [
+        {
+          "at": 11,
+          "command": "set -euo pipefail",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 13,
+          "command": "log() {",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 14,
+          "command": "local message=\"$1\"",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 15,
+          "command": "echo \"[$(date '+%Y-%m-%d %H:%M:%S')] $message\"",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 16,
+          "command": "}",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 18,
+          "command": "for host in \"server1\" \"server2\" \"server3\"; do",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 19,
+          "command": "log \"Checking connection to $host...\"",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 20,
+          "command": "done",
+          "reason": "Unsupported syntax or requires an external environment"
+        }
+      ],
+      "l_16_3": [
+        {
+          "at": 11,
+          "command": "set -euo pipefail",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 13,
+          "command": "cleanup() {",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 16,
+          "command": "}",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 17,
+          "command": "trap cleanup EXIT",
+          "reason": "Unsupported syntax or requires an external environment"
+        }
+      ],
+      "l_16_4": [
+        {
+          "at": 14,
+          "command": "./deploy.sh",
+          "reason": "Unsupported syntax or requires an external environment"
+        },
+        {
+          "at": 11,
+          "command": "chmod 750 /opt/scripts/deploy.sh",
+          "reason": "No matching fixture or successful source example"
+        }
+      ],
+      "learn:basics": [
+        {
+          "at": 3,
+          "command": "lss -l /etc | head -2",
+          "reason": "Unsupported command or no matching fixture"
+        },
+        {
+          "at": 4,
+          "command": "strace -e trace=openat,getdents64,wriet ls /etc",
+          "reason": "Unsupported command or no matching fixture"
+        },
+        {
+          "at": 4,
+          "command": "strace -e trace=openat,getdents64,write ls /etc",
+          "reason": "Unsupported command or no matching fixture"
+        },
+        {
+          "at": 5,
+          "command": "sudo dnf install nginx",
+          "reason": "Unsupported command or no matching fixture"
+        }
+      ],
+      "learn:commands": [
+        {
+          "at": 1,
+          "command": "whami",
+          "reason": "Unsupported command or no matching fixture"
+        },
+        {
+          "at": 3,
+          "command": "cd missing-dir",
+          "reason": "Unsupported command or no matching fixture"
+        },
+        {
+          "at": 4,
+          "command": "cat nofile",
+          "reason": "Unsupported command or no matching fixture"
+        },
+        {
+          "at": 5,
+          "command": "man ls",
+          "reason": "Unsupported command or no matching fixture"
+        },
+        {
+          "at": 5,
+          "command": "ls --help",
+          "reason": "Unsupported command or no matching fixture"
+        },
+        {
+          "at": 5,
+          "command": "type ls",
+          "reason": "Unsupported command or no matching fixture"
+        },
+        {
+          "at": 5,
+          "command": "whatis ls",
+          "reason": "Unsupported command or no matching fixture"
+        },
+        {
+          "at": 6,
+          "command": "!!",
+          "reason": "Unsupported command or no matching fixture"
+        },
+        {
+          "at": 6,
+          "command": "!101",
+          "reason": "Unsupported command or no matching fixture"
+        },
+        {
+          "at": 6,
+          "command": "true; echo $?",
+          "reason": "Unsupported command or no matching fixture"
+        },
+        {
+          "at": 6,
+          "command": "cat missing; echo $?",
+          "reason": "Unsupported command or no matching fixture"
+        }
+      ]
+    },
+    "requirements": {
+      "l_1_5:sudo": [
+        "Create the deploy account",
+        "Create the harmless root-owned test service",
+        "Allow deploy to restart only that service",
+        "Validate sudoers and test permitted and denied commands"
+      ],
+      "l_1_6:ssh": [
+        "Generate a separate Ed25519 lab key pair on the client",
+        "Install only the public key for deploy",
+        "Verify key-based login to your own VM",
+        "Inspect the available SSH authentication logs",
+        "Test a nonexistent lab username and explain the failure"
+      ],
+      "l_1_6:service": [
+        "Create the non-login myapp account",
+        "Create the application data directory",
+        "Run the harmless service under myapp",
+        "Verify its process UID and GID",
+        "Confirm it cannot modify the root-owned service unit"
+      ],
+      "l_1_7:incident": [
+        "Create the missing-group permission failure",
+        "Diagnose identity and path permissions; inspect ACLs if relevant",
+        "Repair only the missing membership and retest",
+        "Document the root cause and preventive check"
+      ],
+      "l_2_2:lab2": [
+        "Explain why the hard link survives"
+      ],
+      "l_2_4:lab4": [
+        "Document appropriate locations for application code, config and data"
+      ],
+      "l_2_13:lab5": [
+        "Explain atomic rename limitations"
+      ],
+      "l_2_14:lab6": [
+        "Document root cause and prevention"
+      ],
+      "ptask_1_1": [
+        "Create 10 employee accounts.",
+        "Assign users to appropriate groups.",
+        "Configure home directories.",
+        "Set passwords.",
+        "Verify group memberships."
+      ],
+      "ptask_1_2": [
+        "Give sudo access to administrators only.",
+        "Prevent developers from executing administrative commands."
+      ],
+      "ptask_1_3": [
+        "Lock the employee account.",
+        "Identify files owned by the employee.",
+        "Transfer ownership of required project files.",
+        "Archive the employee's home directory.",
+        "Remove the account when authorized.",
+        "Verify that access has been revoked."
+      ],
+      "ptask_1_4": [
+        "Reads usernames from a CSV file.",
+        "Creates users automatically.",
+        "Creates groups if they do not exist.",
+        "Assigns group membership.",
+        "Logs successful and failed operations.",
+        "Handles duplicate usernames."
+      ],
+      "ptask_2_2": [
+        "Scan source directory for mixed files.",
+        "Sort .log files into logs directory.",
+        "Sort .txt files into documents directory.",
+        "Sort .sh files into scripts directory.",
+        "Sort .conf files into configurations directory.",
+        "Sort .zip files into archives directory.",
+        "Automatically create destination directories and move files."
+      ],
+      "ptask_2_4": [
+        "Document the use cases."
+      ],
+      "ptask_3_1": [
+        "Developers can read and write.",
+        "Testers can read only.",
+        "Administrators have full access.",
+        "Unauthorized users cannot access the directory."
+      ],
+      "ptask_3_2": [
+        "Directory ownership.",
+        "Group ownership.",
+        "File permissions.",
+        "Directory permissions.",
+        "Default permissions."
+      ],
+      "ptask_3_3": [
+        "Create three users.",
+        "Apply individual ACL permissions.",
+        "Give one user read-only access.",
+        "Give another user read/write access.",
+        "Configure default ACLs.",
+        "Verify inherited permissions."
+      ],
+      "ptask_3_4": [
+        "Simulate & fix: Application cannot read its configuration file.",
+        "Simulate & fix: Deployment script cannot execute.",
+        "Simulate & fix: User cannot write to a shared directory.",
+        "Simulate & fix: Newly created files have unexpected permissions."
+      ],
+      "ptask_4_1": [
+        "Identify CPU-intensive processes.",
+        "Identify memory-intensive processes.",
+        "Find process IDs.",
+        "Inspect parent-child process relationships.",
+        "Monitor processes using top and htop."
+      ],
+      "ptask_4_3": [
+        "Compare process scheduling behavior."
+      ],
+      "ptask_4_4": [
+        "Displays top five CPU-consuming processes.",
+        "Displays top five memory-consuming processes.",
+        "Displays process IDs.",
+        "Saves results with timestamps.",
+        "Generates a warning when a configured threshold is exceeded."
+      ],
+      "ptask_5_2": [
+        "Update repositories.",
+        "Upgrade packages.",
+        "Remove unused packages.",
+        "Inspect dependencies.",
+        "Search for packages.",
+        "Inspect installed package information."
+      ],
+      "ptask_5_3": [
+        "Create a virtual environment.",
+        "Install dependencies using pip.",
+        "Generate requirements.txt.",
+        "Reinstall dependencies from the file.",
+        "Repeat a similar exercise using Node.js and npm."
+      ],
+      "ptask_5_4": [
+        "Simulate: Missing package.",
+        "Simulate: Outdated repository metadata.",
+        "Simulate: Dependency conflict in a Python virtual environment.",
+        "Simulate: Application dependency missing.",
+        "Identify and resolve the problems."
+      ],
+      "ptask_6_1": [
+        "Identify all available disks.",
+        "Inspect partitions.",
+        "Check filesystem usage.",
+        "Find large files.",
+        "Identify directories consuming the most storage.",
+        "Generate a storage report."
+      ],
+      "ptask_6_2": [
+        "Using a disposable virtual disk: Create a partition.",
+        "Format it with ext4.",
+        "Mount it.",
+        "Create files.",
+        "Unmount it.",
+        "Configure persistent mounting via /etc/fstab with UUID.",
+        "Verify the mount after reboot."
+      ],
+      "ptask_6_3": [
+        "Create physical volumes.",
+        "Create a volume group.",
+        "Create logical volumes.",
+        "Format logical volumes.",
+        "Mount logical volumes.",
+        "Extend logical volumes.",
+        "Verify available space with lvextend and xfs_growfs."
+      ],
+      "ptask_6_4": [
+        "Simulate 1: Disk usage reaching 95%.",
+        "Simulate 2: Filesystem not mounted.",
+        "Simulate 3: Incorrect /etc/fstab entry.",
+        "Simulate 4: Insufficient logical volume capacity.",
+        "Troubleshoot and recover each scenario."
+      ],
+      "ptask_7_1": [
+        "Inspect DNS configuration.",
+        "Test connectivity to external servers using ping and traceroute."
+      ],
+      "ptask_7_2": [
+        "Configure static IP in an isolated VM.",
+        "Configure DNS servers.",
+        "Inspect Netplan YAML syntax.",
+        "Verify network connectivity with netplan apply.",
+        "Test gateway communication."
+      ],
+      "ptask_7_3": [
+        "Test application connectivity."
+      ],
+      "ptask_7_4": [
+        "Simulate 1: DNS resolution failure.",
+        "Simulate 2: Incorrect gateway configuration.",
+        "Simulate 3: Blocked application port.",
+        "Simulate 4: Network interface down.",
+        "Simulate 5: Application reachable locally but inaccessible remotely."
+      ],
+      "ptask_8_2": [
+        "Run the application as a dedicated non-root user.",
+        "Configure working directory.",
+        "Configure execution command.",
+        "Configure restart policy (Restart=always).",
+        "Configure service logging.",
+        "Enable service at boot."
+      ],
+      "ptask_8_3": [
+        "Inspect service dependencies.",
+        "Understand systemd targets.",
+        "Configure service startup ordering.",
+        "Inspect failed services.",
+        "Understand service restart policies."
+      ],
+      "ptask_8_4": [
+        "Break service using an incorrect execution path.",
+        "Remove execute permissions.",
+        "Configure an invalid port.",
+        "Introduce an application startup error.",
+        "Use systemd logs to troubleshoot."
+      ],
+      "ptask_9_1": [
+        "Explore /var/log/syslog or equivalent system logs.",
+        "Inspect authentication logs (/var/log/auth.log).",
+        "Inspect Nginx access logs.",
+        "Inspect Nginx error logs.",
+        "Inspect Kernel logs via dmesg."
+      ],
+      "ptask_9_2": [
+        "Find failed login attempts.",
+        "Find HTTP 404 errors.",
+        "Find HTTP 500 errors.",
+        "Identify repeated errors.",
+        "Filter logs by time using journalctl --since.",
+        "Extract timestamps using awk."
+      ],
+      "ptask_9_3": [
+        "Configure log rotation for a test application in /etc/logrotate.d/.",
+        "Set rotation frequency.",
+        "Configure retention.",
+        "Compress old logs.",
+        "Verify rotation using logrotate -d."
+      ],
+      "ptask_9_4": [
+        "Monitors application logs.",
+        "Detects ERROR and CRITICAL messages.",
+        "Counts errors.",
+        "Generates a report.",
+        "Stores monitoring results."
+      ],
+      "ptask_10_1": [
+        "Create a project directory.",
+        "Generate compressed backups.",
+        "Restore files.",
+        "Verify backup contents with tar -tzvf.",
+        "Maintain backup versions."
+      ],
+      "ptask_10_2": [
+        "Backs up selected directories.",
+        "Uses date-based filenames.",
+        "Compresses backups.",
+        "Records backup status in log.",
+        "Handles failures with exit traps.",
+        "Deletes old backups according to a retention policy."
+      ],
+      "ptask_10_3": [
+        "Configure SSH keys between two lab machines.",
+        "Transfer files using SCP.",
+        "Synchronize directories using rsync -avzP.",
+        "Store backups remotely.",
+        "Restore files from the remote destination."
+      ],
+      "ptask_10_4": [
+        "Simulate: Accidental file deletion.",
+        "Simulate: Application configuration corruption.",
+        "Simulate: Backup file missing.",
+        "Simulate: Remote server unavailable.",
+        "Recover the application files from available backups."
+      ],
+      "ptask_11_1": [
+        "Configure SSH key authentication.",
+        "Inspect SSH configuration.",
+        "Restrict root login (PermitRootLogin no).",
+        "Restrict permitted users.",
+        "Verify access from a second terminal before disabling password authentication.",
+        "Keep a recovery session available."
+      ],
+      "ptask_11_2": [
+        "Identify listening ports using ss -tulpn.",
+        "Identify unnecessary services.",
+        "Configure UFW.",
+        "Allow only required traffic.",
+        "Verify blocked and permitted connections."
+      ],
+      "ptask_11_3": [
+        "Install Fail2ban.",
+        "Inspect jail configurations.",
+        "Enable SSH protection.",
+        "Examine authentication logs.",
+        "Understand AppArmor profiles.",
+        "Explore SELinux concepts."
+      ],
+      "ptask_11_4": [
+        "Report users with sudo access.",
+        "Report active listening ports.",
+        "Report SSH configuration checks.",
+        "Report firewall status.",
+        "Report failed login attempts.",
+        "Report active services."
+      ],
+      "ptask_12_1": [
+        "Create five environment variables.",
+        "Export variables.",
+        "Display variables using printenv.",
+        "Inspect variables using env.",
+        "Access variables inside a Bash script.",
+        "Unset environment variables."
+      ],
+      "ptask_12_2": [
+        "Configure .bashrc.",
+        "Configure .profile.",
+        "Add custom executable paths to PATH.",
+        "Create aliases.",
+        "Verify persistence after login."
+      ],
+      "ptask_12_3": [
+        "Create development and production environment configurations.",
+        "Configure different application ports.",
+        "Configure different log levels.",
+        "Configure separate environment variables.",
+        "Configure configuration validation."
+      ],
+      "ptask_12_4": [
+        "Fix: Missing PATH entries.",
+        "Fix: Commands not found.",
+        "Fix: Variables unavailable in scripts.",
+        "Fix: Environment differences between interactive shells and systemd services."
+      ],
+      "ptask_13_2": [
+        "Explore batch scheduling.",
+        "Compare cron, at and batch."
+      ],
+      "ptask_13_3": [
+        "Checks disk usage.",
+        "Checks service status.",
+        "Cleans eligible temporary files.",
+        "Generates a daily report.",
+        "Schedule it using cron."
+      ],
+      "ptask_13_4": [
+        "Investigate: Cron not executing.",
+        "Investigate: Incorrect script permissions.",
+        "Investigate: Missing environment variables (SHELL, PATH).",
+        "Investigate: Incorrect file paths.",
+        "Investigate: Duplicate scheduled jobs."
+      ],
+      "ptask_14_2": [
+        "Generate CPU load in a controlled environment.",
+        "Generate bounded memory pressure.",
+        "Observe resource usage.",
+        "Identify high-resource processes.",
+        "Recover system resources."
+      ],
+      "ptask_14_3": [
+        "Monitor disk I/O using iostat -xz.",
+        "Inspect memory using vmstat 1 5.",
+        "Inspect network traffic using nload or iftop.",
+        "Identify resource bottlenecks.",
+        "Record performance metrics."
+      ],
+      "ptask_14_4": [
+        "Report CPU Usage.",
+        "Report Memory Usage.",
+        "Report Disk Usage.",
+        "Report Load Average.",
+        "Report Swap Usage.",
+        "Report Network Status.",
+        "Report Top Processes."
+      ],
+      "ptask_15_1": [
+        "Explain BIOS/UEFI.",
+        "Inspect GRUB config.",
+        "Identify installed kernels.",
+        "Inspect boot logs.",
+        "Understand initramfs.",
+        "Understand systemd initialization."
+      ],
+      "ptask_15_2": [
+        "Display loaded modules with lsmod.",
+        "Inspect module information with modinfo.",
+        "Identify module dependencies.",
+        "Explore modprobe operations.",
+        "Inspect kernel messages with dmesg -T."
+      ],
+      "ptask_15_3": [
+        "Using a disposable VM: Enter recovery mode.",
+        "Inspect boot failures.",
+        "Identify the selected kernel.",
+        "Explore previous kernel boot options.",
+        "Understand recovery after failed updates."
+      ],
+      "ptask_15_4": [
+        "Create a document describing the complete boot sequence and troubleshooting procedure."
+      ],
+      "ptask_16_1": [
+        "Build scripts using variables, conditions, loops, functions, arrays, command-line arguments, and exit codes."
+      ],
+      "ptask_16_2": [
+        "1. User management script.",
+        "2. Backup automation script.",
+        "3. Disk monitoring script.",
+        "4. Process monitoring script.",
+        "5. Service health checker.",
+        "6. Log cleanup script.",
+        "7. System information report generator."
+      ],
+      "ptask_16_3": [
+        "Input validation.",
+        "Error handling.",
+        "Logging.",
+        "Functions.",
+        "Configuration file.",
+        "Exit code handling.",
+        "Command availability checking."
+      ],
+      "ptask_16_4": [
+        "Build linux-admin-tool/ structure (main.sh, modules/, config/, logs/).",
+        "Allow an administrator to select and execute different administration tasks.",
+        "Provide a clean interactive terminal menu."
+      ],
+      "asgn_1_1": [
+        "Explain the difference between useradd, usermod and userdel."
+      ],
+      "asgn_1_3": [
+        "Identify the user's groups.",
+        "Check directory ownership.",
+        "Identify the permission issue.",
+        "Correct the group membership.",
+        "Correct the directory permissions.",
+        "Verify the developer can access the directory."
+      ],
+      "asgn_2_2": [
+        "Explore /etc, /var, /home, /tmp, /usr, /opt and /root.",
+        "Identify the purpose of each directory.",
+        "Find configuration files inside /etc.",
+        "Identify log files inside /var/log.",
+        "Explore /proc and /sys.",
+        "Find files larger than 10 MB.",
+        "Find files modified within the last 24 hours."
+      ],
+      "asgn_3_2": [
+        "Create files with different default permissions.",
+        "Configure umask.",
+        "Apply ACL permissions using setfacl.",
+        "Inspect ACLs using getfacl.",
+        "Give one user read-only access.",
+        "Give another user read/write access.",
+        "Remove ACL permissions.",
+        "Verify the final access permissions."
+      ],
+      "asgn_3_3": [
+        "Identify the script owner.",
+        "Check file permissions.",
+        "Check directory permissions.",
+        "Verify group membership.",
+        "Identify the incorrect permission.",
+        "Fix the problem.",
+        "Execute the script successfully."
+      ],
+      "asgn_4_1": [
+        "Display running processes using ps.",
+        "Monitor processes using top.",
+        "Install and use htop.",
+        "Find the process ID of a running application.",
+        "Identify the highest CPU-consuming process.",
+        "Identify the highest memory-consuming process.",
+        "Display processes belonging to a specific user."
+      ],
+      "asgn_4_2": [
+        "Start five background processes.",
+        "Display background jobs.",
+        "Move a job to the foreground.",
+        "Move a running job to the background.",
+        "Terminate a process using kill.",
+        "Terminate processes using killall.",
+        "Experiment with SIGTERM and SIGKILL.",
+        "Change process priority using nice.",
+        "Modify priority using renice."
+      ],
+      "asgn_4_3": [
+        "Identify the problematic process.",
+        "Find its PID.",
+        "Monitor CPU and memory consumption.",
+        "Check its process priority.",
+        "Change its priority.",
+        "Terminate the process safely if necessary.",
+        "Document the issue and resolution."
+      ],
+      "asgn_5_1": [
+        "Inspect package dependencies using apt and dpkg."
+      ],
+      "asgn_5_2": [
+        "Research the differences between APT, DNF, YUM and RPM.",
+        "Install Python packages using pip in a virtual environment.",
+        "Install Node.js packages using npm.",
+        "Display installed Python packages.",
+        "Display installed Node.js packages.",
+        "Remove an installed package."
+      ],
+      "asgn_5_3": [
+        "Inspect the package error.",
+        "Identify missing dependencies.",
+        "Check repository configuration.",
+        "Repair broken package dependencies where applicable.",
+        "Retry the installation.",
+        "Verify the application installation."
+      ],
+      "asgn_6_1": [
+        "Display available disks using lsblk.",
+        "Check filesystem usage using df -h.",
+        "Check directory usage using du -sh.",
+        "Identify the largest directories.",
+        "Check mounted filesystems.",
+        "Identify filesystem types.",
+        "Generate a disk usage report."
+      ],
+      "asgn_6_2": [
+        "Attach a disposable virtual disk.",
+        "Inspect the disk using fdisk -l.",
+        "Create a partition.",
+        "Format the partition using ext4.",
+        "Create a mount directory.",
+        "Mount the partition.",
+        "Create files inside the mounted filesystem.",
+        "Unmount the filesystem.",
+        "Configure persistent mounting using /etc/fstab in the disposable VM."
+      ],
+      "asgn_6_3": [
+        "Explain the difference between ext4 and XFS.",
+        "Create a physical volume using LVM.",
+        "Create a volume group.",
+        "Create a logical volume.",
+        "Format and mount the logical volume.",
+        "Extend the logical volume.",
+        "Explore RAID 0, RAID 1, RAID 5, RAID 6 and RAID 10.",
+        "Explain the differences between LVM and RAID."
+      ],
+      "asgn_7_1": [
+        "Display IP addresses using ip addr.",
+        "Display network interfaces.",
+        "Display routing information.",
+        "Identify the default gateway.",
+        "Inspect DNS configuration.",
+        "Check connectivity using ping.",
+        "Trace network routes using traceroute.",
+        "Resolve domain names using dig."
+      ],
+      "asgn_7_2": [
+        "Identify the network configuration method used by Ubuntu.",
+        "Explore Netplan configuration.",
+        "Configure a static IP in a disposable VM or isolated lab.",
+        "Configure DNS servers.",
+        "Inspect the routing table.",
+        "Verify network connectivity.",
+        "Explain the difference between DHCP and static IP."
+      ],
+      "asgn_7_3": [
+        "Install UFW.",
+        "Allow SSH traffic.",
+        "Allow HTTP and HTTPS traffic.",
+        "Block a test port.",
+        "Inspect firewall rules.",
+        "Test connectivity.",
+        "Identify DNS resolution failures.",
+        "Troubleshoot an unreachable application server."
+      ],
+      "asgn_8_2": [
+        "Create a Python application.",
+        "Create a systemd service file.",
+        "Configure the application to run as a service.",
+        "Start the service.",
+        "Enable the service at boot.",
+        "Inspect its status.",
+        "Stop and restart the service.",
+        "View service logs."
+      ],
+      "asgn_8_3": [
+        "Inspect service status.",
+        "Inspect systemd logs.",
+        "Identify the configuration problem.",
+        "Fix the service file.",
+        "Reload systemd.",
+        "Restart the service.",
+        "Verify application availability."
+      ],
+      "asgn_9_1": [
+        "Explore /var/log.",
+        "Identify system logs.",
+        "Identify authentication logs.",
+        "Identify application logs.",
+        "Read logs using cat, less and tail.",
+        "Search logs using grep.",
+        "Monitor logs continuously using tail -f."
+      ],
+      "asgn_9_2": [
+        "Display system journal entries.",
+        "Display logs for Nginx.",
+        "Filter logs by time.",
+        "Display recent boot logs.",
+        "Inspect kernel logs using dmesg.",
+        "Identify failed services.",
+        "Find authentication failures."
+      ],
+      "asgn_9_3": [
+        "Inspect application logs.",
+        "Inspect Nginx error logs.",
+        "Identify the timestamp of the error.",
+        "Find repeated errors.",
+        "Identify the root cause from the available evidence.",
+        "Fix the issue.",
+        "Configure log rotation.",
+        "Prepare an incident report."
+      ],
+      "asgn_10_2": [
+        "Write a Bash backup script.",
+        "Automate directory backups.",
+        "Implement incremental backup concepts.",
+        "Configure backup logging.",
+        "Add error handling.",
+        "Verify backup integrity.",
+        "Restore a deleted file."
+      ],
+      "asgn_10_3": [
+        "Configure SSH connectivity between two lab machines.",
+        "Copy files using scp.",
+        "Transfer directories using rsync.",
+        "Explore SFTP.",
+        "Configure a remote backup destination.",
+        "Test restoration from the remote server."
+      ],
+      "asgn_11_1": [
+        "Install and inspect SSH.",
+        "Generate an SSH key pair.",
+        "Configure public-key authentication.",
+        "Connect to a remote server.",
+        "Inspect SSH configuration.",
+        "Configure appropriate SSH access restrictions.",
+        "Verify that key-based login works."
+      ],
+      "asgn_11_2": [
+        "Configure UFW.",
+        "Allow only required ports.",
+        "Inspect listening ports using ss.",
+        "Identify exposed services.",
+        "Configure firewall rules.",
+        "Verify allowed and blocked connectivity.",
+        "Document security rules."
+      ],
+      "asgn_11_3": [
+        "Install Fail2ban.",
+        "Inspect Fail2ban status.",
+        "Understand SSH brute-force protection.",
+        "Explore AppArmor profiles.",
+        "Understand SELinux concepts and security contexts.",
+        "Inspect authentication logs.",
+        "Prepare a Linux security audit report."
+      ],
+      "asgn_12_1": [
+        "Create five environment variables.",
+        "Export variables.",
+        "Display variables using printenv.",
+        "Inspect variables using env.",
+        "Access variables inside a Bash script.",
+        "Unset environment variables.",
+        "Explain the difference between local and exported variables."
+      ],
+      "asgn_12_2": [
+        "Explore .bashrc.",
+        "Explore .profile.",
+        "Configure a custom PATH.",
+        "Create user-level environment variables.",
+        "Understand system-wide environment variables.",
+        "Configure application-specific environment variables.",
+        "Verify environment persistence across login sessions."
+      ],
+      "asgn_12_3": [
+        "Inspect PATH.",
+        "Identify the Python installation path.",
+        "Correct PATH configuration.",
+        "Verify command availability.",
+        "Configure the environment correctly.",
+        "Test the deployment script."
+      ],
+      "asgn_13_1": [
+        "Display current cron jobs.",
+        "Create a cron job that runs every minute.",
+        "Create a job that runs every day.",
+        "Create a job that runs every Sunday.",
+        "Schedule a daily backup at 11 PM.",
+        "Remove an existing cron job.",
+        "Inspect cron execution logs."
+      ],
+      "asgn_13_2": [
+        "Schedule a one-time task using at.",
+        "List pending jobs.",
+        "Remove a scheduled job.",
+        "Explore batch scheduling.",
+        "Compare cron, at and batch."
+      ],
+      "asgn_13_3": [
+        "Inspect the cron configuration.",
+        "Verify script permissions.",
+        "Inspect environment variables.",
+        "Configure absolute paths.",
+        "Check cron logs.",
+        "Fix the scheduling issue.",
+        "Verify successful execution."
+      ],
+      "asgn_14_1": [
+        "Check system uptime.",
+        "Inspect load average.",
+        "Monitor CPU usage using top.",
+        "Inspect CPU information.",
+        "Use mpstat.",
+        "Identify CPU-intensive processes.",
+        "Generate a CPU monitoring report."
+      ],
+      "asgn_14_2": [
+        "Understand disk utilization and I/O wait.",
+        "Identify performance bottlenecks."
+      ],
+      "asgn_14_3": [
+        "Check CPU utilization.",
+        "Check memory utilization.",
+        "Check disk I/O.",
+        "Check network activity.",
+        "Identify the bottleneck.",
+        "Find the process responsible.",
+        "Apply a corrective action.",
+        "Compare system performance before and after the fix."
+      ],
+      "asgn_15_1": [
+        "Explain BIOS and UEFI.",
+        "Explain the GRUB bootloader.",
+        "Understand kernel initialization.",
+        "Understand initramfs.",
+        "Explain systemd initialization.",
+        "Draw the complete Linux boot sequence.",
+        "Inspect installed kernel versions."
+      ],
+      "asgn_15_2": [
+        "Display the running kernel version.",
+        "List loaded kernel modules using lsmod.",
+        "Inspect a module using modinfo.",
+        "Explore modprobe.",
+        "Inspect kernel messages using dmesg.",
+        "Identify the modules loaded during boot.",
+        "Explain the difference between kernel modules and applications."
+      ],
+      "asgn_15_3": [
+        "Explain possible boot failure reasons.",
+        "Understand GRUB recovery options.",
+        "Inspect boot logs.",
+        "Identify the kernel version.",
+        "Explore recovery mode.",
+        "Explain how to recover from a failed kernel update.",
+        "Document the recovery procedure."
+      ],
+      "asgn_16_1": [
+        "Create your first Bash script.",
+        "Use variables.",
+        "Accept user input.",
+        "Use command-line arguments.",
+        "Implement if, else and elif.",
+        "Implement for and while loops.",
+        "Create and call Bash functions.",
+        "Execute scripts with correct permissions."
+      ],
+      "asgn_16_2": [
+        "User creation script.",
+        "File and directory backup script.",
+        "Disk usage monitoring script.",
+        "CPU and memory monitoring script.",
+        "Service status checker.",
+        "Log cleanup script.",
+        "User account report generator."
+      ],
+      "asgn_16_3": [
+        "Implement error handling.",
+        "Use exit codes.",
+        "Implement command validation.",
+        "Create reusable functions.",
+        "Implement logging.",
+        "Accept input files as arguments.",
+        "Generate reports.",
+        "Automate at least three Linux administration tasks."
+      ]
+    },
+    "noLearnCommands": [
+      "text",
+      "troubleshooting",
+      "webserver",
+      "containers",
+      "automation"
+    ]
+  }
+}

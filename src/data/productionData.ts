@@ -1,3 +1,4 @@
+import { devopsCourses } from './devopsCourses';
 // Production Data Layer for OrivianCampus Platform
 // Contains 100% verified, production-ready curriculum, assignments, and system resources.
 import type {
@@ -93,7 +94,7 @@ export const mockUsers: User[] = [
 export const mockCourses: Course[] = [
   {
     "id": "c1",
-    "title": "Module 1: Complete Linux System Administration & Management",
+    "title": "Linux",
     "description": "Production-grade mastery of all 16 Linux management disciplines for DevOps & Cloud Engineers. Covers user/group governance, storage & LVM, systemd services, network security, kernel/boot parameters, and defensive Bash scripting.",
     "instructorId": "u2",
     "instructorName": "Mark Chen",
@@ -115,7 +116,8 @@ export const mockCourses: Course[] = [
     "createdAt": "2024-01-10",
     "isPublished": true,
     "modules": linuxSyllabusModules
-  }
+  },
+  ...devopsCourses
 ];
 
 // ─── ASSIGNMENTS ─────────────────────────────────────────────────────────────

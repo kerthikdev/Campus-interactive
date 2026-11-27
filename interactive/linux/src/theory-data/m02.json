@@ -1,0 +1,706 @@
+{
+  "pages": {
+    "m02/overview/s1": {
+      "markdown": "# Linux Administration Masterclass — Module 2: File & Directory Management\n\nBeginner → Intermediate → Advanced → Production DevOps\n\nLinux File & Directory Management is a fundamental skill for DevOps engineers, Linux administrators, cloud engineers, and SREs.\n\nIn production, you need to manage application files, configuration files, logs, deployment artifacts, symbolic links, directories, backups, and filesystem attributes safely.\n\nThis module covers Linux filesystem fundamentals, essential commands, internal behavior, troubleshooting, real-world use cases, and hands-on labs.\n\n## Complete syllabus\n\n1. **Linux Filesystem Fundamentals & Inodes**\n2. **Absolute & Relative Paths**\n3. **Creating Files & Directories**\n4. **Viewing & Inspecting Files**\n5. **Copying Files & Directories**\n6. **Moving & Renaming Files**\n7. **Deleting Files & Directories Safely**\n8. **Searching & Locating Files**\n9. **Hard Links vs Symbolic Links**\n10. **File Attributes: chattr & lsattr**\n11. **Filesystem Hierarchy Standard (FHS)**\n12. **File Metadata, Timestamps & Types**\n13. **Production DevOps: Releases & Rollback**\n14. **Troubleshooting File & Directory Failures**\n15. **Hands-On Labs, Interview Review & Readiness**\n",
+      "html": "<h3 id=\"theory-linux-administration-masterclass-module-2-file-directory-management\">Linux Administration Masterclass — Module 2: File &amp; Directory Management</h3><p>Beginner → Intermediate → Advanced → Production DevOps</p>\n<p>Linux File &amp; Directory Management is a fundamental skill for DevOps engineers, Linux administrators, cloud engineers, and SREs.</p>\n<p>In production, you need to manage application files, configuration files, logs, deployment artifacts, symbolic links, directories, backups, and filesystem attributes safely.</p>\n<p>This module covers Linux filesystem fundamentals, essential commands, internal behavior, troubleshooting, real-world use cases, and hands-on labs.</p>\n<h4 id=\"theory-complete-syllabus\">Complete syllabus</h4><ol>\n<li><strong>Linux Filesystem Fundamentals &amp; Inodes</strong></li>\n<li><strong>Absolute &amp; Relative Paths</strong></li>\n<li><strong>Creating Files &amp; Directories</strong></li>\n<li><strong>Viewing &amp; Inspecting Files</strong></li>\n<li><strong>Copying Files &amp; Directories</strong></li>\n<li><strong>Moving &amp; Renaming Files</strong></li>\n<li><strong>Deleting Files &amp; Directories Safely</strong></li>\n<li><strong>Searching &amp; Locating Files</strong></li>\n<li><strong>Hard Links vs Symbolic Links</strong></li>\n<li><strong>File Attributes: chattr &amp; lsattr</strong></li>\n<li><strong>Filesystem Hierarchy Standard (FHS)</strong></li>\n<li><strong>File Metadata, Timestamps &amp; Types</strong></li>\n<li><strong>Production DevOps: Releases &amp; Rollback</strong></li>\n<li><strong>Troubleshooting File &amp; Directory Failures</strong></li>\n<li><strong>Hands-On Labs, Interview Review &amp; Readiness</strong></li>\n</ol>\n",
+      "headings": [
+        {
+          "id": "theory-linux-administration-masterclass-module-2-file-directory-management",
+          "label": "Linux Administration Masterclass — Module 2: File & Directory Management",
+          "depth": 1
+        },
+        {
+          "id": "theory-complete-syllabus",
+          "label": "Complete syllabus",
+          "depth": 2
+        }
+      ]
+    },
+    "m02/p1/s1": {
+      "markdown": "## 1. Linux filesystem fundamentals\n\n### 1.1 What is a filesystem?\n\nA filesystem organizes and stores data on storage devices.\n\nLinux supports multiple filesystem types, including:\n\n| Filesystem | Typical use                             |\n| ---------- | --------------------------------------- |\n| ext4       | General-purpose Linux servers           |\n| XFS        | Enterprise and cloud server storage     |\n| Btrfs      | Snapshots and advanced storage features |\n| tmpfs      | Memory-backed temporary storage         |\n| NFS        | Shared network filesystems              |\n| overlayfs  | Container image and writable layers     |\n\nLinux presents files and directories under a single directory tree rooted at `/`.\n\n```text\n/ -> home, etc, var, usr, opt, srv, proc, sys, run\n```\n\nUnlike Windows, which commonly exposes separate drive letters, Linux mounts filesystems at locations in one directory hierarchy.\n\nFor example, a separate disk can be mounted at `/data` and accessed as part of the same tree.\n",
+      "html": "<h3 id=\"theory-1-linux-filesystem-fundamentals\">1. Linux filesystem fundamentals</h3><h4 id=\"theory-1-1-what-is-a-filesystem\">1.1 What is a filesystem?</h4><p>A filesystem organizes and stores data on storage devices.</p>\n<p>Linux supports multiple filesystem types, including:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Filesystem</th>\n<th>Typical use</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>ext4</td>\n<td>General-purpose Linux servers</td>\n</tr>\n<tr>\n<td>XFS</td>\n<td>Enterprise and cloud server storage</td>\n</tr>\n<tr>\n<td>Btrfs</td>\n<td>Snapshots and advanced storage features</td>\n</tr>\n<tr>\n<td>tmpfs</td>\n<td>Memory-backed temporary storage</td>\n</tr>\n<tr>\n<td>NFS</td>\n<td>Shared network filesystems</td>\n</tr>\n<tr>\n<td>overlayfs</td>\n<td>Container image and writable layers</td>\n</tr>\n</tbody></table>\n</div>\n<p>Linux presents files and directories under a single directory tree rooted at <code>/</code>.</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/ -&gt; home, etc, var, usr, opt, srv, proc, sys, run\n</code></pre></figure>\n<p>Unlike Windows, which commonly exposes separate drive letters, Linux mounts filesystems at locations in one directory hierarchy.</p>\n<p>For example, a separate disk can be mounted at <code>/data</code> and accessed as part of the same tree.</p>\n",
+      "headings": [
+        {
+          "id": "theory-1-linux-filesystem-fundamentals",
+          "label": "1. Linux filesystem fundamentals",
+          "depth": 2
+        },
+        {
+          "id": "theory-1-1-what-is-a-filesystem",
+          "label": "1.1 What is a filesystem?",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p1/s2": {
+      "markdown": "### 1.2 What is an inode?\n\nAn inode is a filesystem data structure that stores metadata about a file.\n\nFor typical Unix-style filesystems, it contains information such as:\n\n- File type and permissions.\n- Owner UID and group GID.\n- File size.\n- Timestamps.\n- Link count.\n- References to file data blocks or extents.\n\nA filename is stored in a directory entry that associates the name with an inode.\n\n**Directory entry: report.txt**\n\n**Inode 48291**\n\nOwnership · Permissions · Size · Timestamps · Data references\n\n**File data blocks**\n\nInspect inode numbers:\n\n```bash\nls -i report.txt\n```\n\nInspect detailed metadata:\n\n```bash\nstat report.txt\n```\n\nAn inode number is meaningful within a particular filesystem. The same inode number can exist on different filesystems.\n",
+      "html": "<h3 id=\"theory-1-2-what-is-an-inode\">1.2 What is an inode?</h3><p>An inode is a filesystem data structure that stores metadata about a file.</p>\n<p>For typical Unix-style filesystems, it contains information such as:</p>\n<ul>\n<li>File type and permissions.</li>\n<li>Owner UID and group GID.</li>\n<li>File size.</li>\n<li>Timestamps.</li>\n<li>Link count.</li>\n<li>References to file data blocks or extents.</li>\n</ul>\n<p>A filename is stored in a directory entry that associates the name with an inode.</p>\n<p><strong>Directory entry: report.txt</strong></p>\n<p><strong>Inode 48291</strong></p>\n<p>Ownership · Permissions · Size · Timestamps · Data references</p>\n<p><strong>File data blocks</strong></p>\n<p>Inspect inode numbers:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ls -i report.txt\n</code></pre></figure>\n<p>Inspect detailed metadata:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>stat report.txt\n</code></pre></figure>\n<p>An inode number is meaningful within a particular filesystem. The same inode number can exist on different filesystems.</p>\n",
+      "headings": [
+        {
+          "id": "theory-1-2-what-is-an-inode",
+          "label": "1.2 What is an inode?",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p2/s1": {
+      "markdown": "## 2. Absolute and relative paths\n\nAn **absolute path** begins at the filesystem root `/`.\n\n```text\n/home/alice/projects/app.py\n```\n\nA **relative path** is interpreted relative to the current working directory.\n\n```text\nprojects/app.py\n```\n\nEssential commands:\n\n```bash\npwd\ncd /var/log\ncd ..\ncd ~\ncd -\nls\n```\n\n| Symbol | Meaning                                          |\n| ------ | ------------------------------------------------ |\n| `/`    | Filesystem root                                  |\n| `.`    | Current directory                                |\n| `..`   | Parent directory                                 |\n| `~`    | Current user's home directory in shell expansion |\n| `-`    | Previous directory when used with `cd`           |\n\nExample:\n\n```bash\ncd /home/alice\nmkdir projects\ncd projects\npwd\n```\n\nExpected result:\n\n```text\n/home/alice/projects\n```\n\n### Production best practice\n\nUse explicit absolute paths in automation whenever possible.\n\nFor example:\n\n```bash\ncd /srv/myapp\n```\n\nis usually more predictable than:\n\n```bash\ncd ../../myapp\n```\n\nbecause automation may execute from different working directories.\n",
+      "html": "<h3 id=\"theory-2-absolute-and-relative-paths\">2. Absolute and relative paths</h3><p>An <strong>absolute path</strong> begins at the filesystem root <code>/</code>.</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/home/alice/projects/app.py\n</code></pre></figure>\n<p>A <strong>relative path</strong> is interpreted relative to the current working directory.</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>projects/app.py\n</code></pre></figure>\n<p>Essential commands:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>pwd\ncd /var/log\ncd ..\ncd ~\ncd -\nls\n</code></pre></figure>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Symbol</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>/</code></td>\n<td>Filesystem root</td>\n</tr>\n<tr>\n<td><code>.</code></td>\n<td>Current directory</td>\n</tr>\n<tr>\n<td><code>..</code></td>\n<td>Parent directory</td>\n</tr>\n<tr>\n<td><code>~</code></td>\n<td>Current user&#39;s home directory in shell expansion</td>\n</tr>\n<tr>\n<td><code>-</code></td>\n<td>Previous directory when used with <code>cd</code></td>\n</tr>\n</tbody></table>\n</div>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cd /home/alice\nmkdir projects\ncd projects\npwd\n</code></pre></figure>\n<p>Expected result:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/home/alice/projects\n</code></pre></figure>\n<h4 id=\"theory-production-best-practice\">Production best practice</h4><p>Use explicit absolute paths in automation whenever possible.</p>\n<p>For example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cd /srv/myapp\n</code></pre></figure>\n<p>is usually more predictable than:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cd ../../myapp\n</code></pre></figure>\n<p>because automation may execute from different working directories.</p>\n",
+      "headings": [
+        {
+          "id": "theory-2-absolute-and-relative-paths",
+          "label": "2. Absolute and relative paths",
+          "depth": 2
+        },
+        {
+          "id": "theory-production-best-practice",
+          "label": "Production best practice",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p3/s1": {
+      "markdown": "## 3. Creating files and directories\n\n### 3.1 Create an empty file\n\n```bash\ntouch app.log\n```\n\nIf the file does not exist, `touch` normally creates it. If it already exists, it updates its timestamps.\n\nCreate several files:\n\n```bash\ntouch file1.txt file2.txt file3.txt\n```\n\nCreate a file with content:\n\n```bash\necho \"Hello Linux\" > hello.txt\n```\n\nAppend content:\n\n```bash\necho \"Second line\" >> hello.txt\n```\n\nThe `>` operator truncates an existing file before writing, while `>>` appends.\n",
+      "html": "<h3 id=\"theory-3-creating-files-and-directories\">3. Creating files and directories</h3><h4 id=\"theory-3-1-create-an-empty-file\">3.1 Create an empty file</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>touch app.log\n</code></pre></figure>\n<p>If the file does not exist, <code>touch</code> normally creates it. If it already exists, it updates its timestamps.</p>\n<p>Create several files:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>touch file1.txt file2.txt file3.txt\n</code></pre></figure>\n<p>Create a file with content:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>echo &quot;Hello Linux&quot; &gt; hello.txt\n</code></pre></figure>\n<p>Append content:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>echo &quot;Second line&quot; &gt;&gt; hello.txt\n</code></pre></figure>\n<p>The <code>&gt;</code> operator truncates an existing file before writing, while <code>&gt;&gt;</code> appends.</p>\n",
+      "headings": [
+        {
+          "id": "theory-3-creating-files-and-directories",
+          "label": "3. Creating files and directories",
+          "depth": 2
+        },
+        {
+          "id": "theory-3-1-create-an-empty-file",
+          "label": "3.1 Create an empty file",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p3/s2": {
+      "markdown": "### 3.2 Create files using a heredoc\n\n```bash\ncat > config.txt <<'EOF'\nAPP_NAME=myapp\nAPP_PORT=8000\nAPP_ENV=development\nEOF\n```\n\nThe quoted delimiter prevents shell variable expansion inside the heredoc.\n\nThis technique is useful for generating configuration files in scripts.\n",
+      "html": "<h3 id=\"theory-3-2-create-files-using-a-heredoc\">3.2 Create files using a heredoc</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat &gt; config.txt &lt;&lt;&#39;EOF&#39;\nAPP_NAME=myapp\nAPP_PORT=8000\nAPP_ENV=development\nEOF\n</code></pre></figure>\n<p>The quoted delimiter prevents shell variable expansion inside the heredoc.</p>\n<p>This technique is useful for generating configuration files in scripts.</p>\n",
+      "headings": [
+        {
+          "id": "theory-3-2-create-files-using-a-heredoc",
+          "label": "3.2 Create files using a heredoc",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p3/s3": {
+      "markdown": "### 3.3 Create directories\n\n```bash\nmkdir projects\n```\n\nCreate nested directories:\n\n```bash\nmkdir -p projects/backend/config\n```\n\nWithout `-p`, `mkdir` fails when required parent directories do not exist.\n\nCreate several directories:\n\n```bash\nmkdir logs backups scripts\n```\n\nCreate with permissions:\n\n```bash\nmkdir -m 750 private-data\n```\n\nFor secure directory creation in automation, `install -d` is also useful:\n\n```bash\nsudo install -d -m 750 -o root -g root /srv/myapp\n```\n",
+      "html": "<h3 id=\"theory-3-3-create-directories\">3.3 Create directories</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>mkdir projects\n</code></pre></figure>\n<p>Create nested directories:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>mkdir -p projects/backend/config\n</code></pre></figure>\n<p>Without <code>-p</code>, <code>mkdir</code> fails when required parent directories do not exist.</p>\n<p>Create several directories:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>mkdir logs backups scripts\n</code></pre></figure>\n<p>Create with permissions:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>mkdir -m 750 private-data\n</code></pre></figure>\n<p>For secure directory creation in automation, <code>install -d</code> is also useful:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo install -d -m 750 -o root -g root /srv/myapp\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-3-3-create-directories",
+          "label": "3.3 Create directories",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p3/s4": {
+      "markdown": "### 3.4 Understand hidden files\n\nIn Linux, filenames beginning with `.` are hidden from ordinary `ls` output.\n\nExamples:\n\n```text\n.bashrc\n.profile\n.gitignore\n.env\n```\n\nView hidden files:\n\n```bash\nls -la\n```\n\nA hidden filename is not a security mechanism. File permissions and access controls determine whether it can be read.\n",
+      "html": "<h3 id=\"theory-3-4-understand-hidden-files\">3.4 Understand hidden files</h3><p>In Linux, filenames beginning with <code>.</code> are hidden from ordinary <code>ls</code> output.</p>\n<p>Examples:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>.bashrc\n.profile\n.gitignore\n.env\n</code></pre></figure>\n<p>View hidden files:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ls -la\n</code></pre></figure>\n<p>A hidden filename is not a security mechanism. File permissions and access controls determine whether it can be read.</p>\n",
+      "headings": [
+        {
+          "id": "theory-3-4-understand-hidden-files",
+          "label": "3.4 Understand hidden files",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p4/s1": {
+      "markdown": "## 4. Viewing and inspecting files\n\n| Command | Purpose                        |\n| ------- | ------------------------------ |\n| `cat`   | Print file contents            |\n| `less`  | Read large files interactively |\n| `head`  | Display beginning of a file    |\n| `tail`  | Display end of a file          |\n| `file`  | Identify file type             |\n| `stat`  | Display metadata               |\n| `wc`    | Count lines, words, bytes      |\n| `du`    | Estimate disk usage            |\n| `ls`    | List directory contents        |\n\nExamples:\n\n```bash\ncat config.txt\nless /var/log/syslog\nhead -n 20 app.log\ntail -n 50 app.log\ntail -f app.log\nfile app.log\nstat app.log\nwc -l app.log\n```\n\n`tail -f` is particularly useful for monitoring a log file as new lines are appended.\n\nOn systemd-based servers, `journalctl -f -u myapp` is often preferable for applications writing to the system journal.\n\n### Understanding `ls -l`\n\n```bash\nls -l app.log\n```\n\nExample:\n\n```text\n-rw-r----- 1 deploy developers 4096 Nov 13 20:00 app.log\n```\n\n| Field        | Meaning           |\n| ------------ | ----------------- |\n| `-`          | Regular file      |\n| `rw-r-----`  | Permissions       |\n| `1`          | Hard link count   |\n| `deploy`     | Owner             |\n| `developers` | Group             |\n| `4096`       | Size in bytes     |\n| Date/time    | Modification time |\n| `app.log`    | Filename          |\n\nThe first character identifies the file type.\n\n| Character | Type               |\n| --------- | ------------------ |\n| `-`       | Regular file       |\n| `d`       | Directory          |\n| `l`       | Symbolic link      |\n| `c`       | Character device   |\n| `b`       | Block device       |\n| `p`       | Named pipe         |\n| `s`       | Unix domain socket |\n",
+      "html": "<h3 id=\"theory-4-viewing-and-inspecting-files\">4. Viewing and inspecting files</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Command</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>cat</code></td>\n<td>Print file contents</td>\n</tr>\n<tr>\n<td><code>less</code></td>\n<td>Read large files interactively</td>\n</tr>\n<tr>\n<td><code>head</code></td>\n<td>Display beginning of a file</td>\n</tr>\n<tr>\n<td><code>tail</code></td>\n<td>Display end of a file</td>\n</tr>\n<tr>\n<td><code>file</code></td>\n<td>Identify file type</td>\n</tr>\n<tr>\n<td><code>stat</code></td>\n<td>Display metadata</td>\n</tr>\n<tr>\n<td><code>wc</code></td>\n<td>Count lines, words, bytes</td>\n</tr>\n<tr>\n<td><code>du</code></td>\n<td>Estimate disk usage</td>\n</tr>\n<tr>\n<td><code>ls</code></td>\n<td>List directory contents</td>\n</tr>\n</tbody></table>\n</div>\n<p>Examples:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat config.txt\nless /var/log/syslog\nhead -n 20 app.log\ntail -n 50 app.log\ntail -f app.log\nfile app.log\nstat app.log\nwc -l app.log\n</code></pre></figure>\n<p><code>tail -f</code> is particularly useful for monitoring a log file as new lines are appended.</p>\n<p>On systemd-based servers, <code>journalctl -f -u myapp</code> is often preferable for applications writing to the system journal.</p>\n<h4 id=\"theory-understanding-ls-l\">Understanding <code>ls -l</code></h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ls -l app.log\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>-rw-r----- 1 deploy developers 4096 Nov 13 20:00 app.log\n</code></pre></figure>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Field</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>-</code></td>\n<td>Regular file</td>\n</tr>\n<tr>\n<td><code>rw-r-----</code></td>\n<td>Permissions</td>\n</tr>\n<tr>\n<td><code>1</code></td>\n<td>Hard link count</td>\n</tr>\n<tr>\n<td><code>deploy</code></td>\n<td>Owner</td>\n</tr>\n<tr>\n<td><code>developers</code></td>\n<td>Group</td>\n</tr>\n<tr>\n<td><code>4096</code></td>\n<td>Size in bytes</td>\n</tr>\n<tr>\n<td>Date/time</td>\n<td>Modification time</td>\n</tr>\n<tr>\n<td><code>app.log</code></td>\n<td>Filename</td>\n</tr>\n</tbody></table>\n</div>\n<p>The first character identifies the file type.</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Character</th>\n<th>Type</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>-</code></td>\n<td>Regular file</td>\n</tr>\n<tr>\n<td><code>d</code></td>\n<td>Directory</td>\n</tr>\n<tr>\n<td><code>l</code></td>\n<td>Symbolic link</td>\n</tr>\n<tr>\n<td><code>c</code></td>\n<td>Character device</td>\n</tr>\n<tr>\n<td><code>b</code></td>\n<td>Block device</td>\n</tr>\n<tr>\n<td><code>p</code></td>\n<td>Named pipe</td>\n</tr>\n<tr>\n<td><code>s</code></td>\n<td>Unix domain socket</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-4-viewing-and-inspecting-files",
+          "label": "4. Viewing and inspecting files",
+          "depth": 2
+        },
+        {
+          "id": "theory-understanding-ls-l",
+          "label": "Understanding ls -l",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p5/s1": {
+      "markdown": "## 5. Copying files and directories\n\n### 5.1 Basic `cp`\n\n```bash\ncp source.txt destination.txt\n```\n\nCopy into another directory:\n\n```bash\ncp config.txt /tmp/\n```\n\nCopy multiple files:\n\n```bash\ncp file1.txt file2.txt /tmp/\n```\n",
+      "html": "<h3 id=\"theory-5-copying-files-and-directories\">5. Copying files and directories</h3><h4 id=\"theory-5-1-basic-cp\">5.1 Basic <code>cp</code></h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cp source.txt destination.txt\n</code></pre></figure>\n<p>Copy into another directory:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cp config.txt /tmp/\n</code></pre></figure>\n<p>Copy multiple files:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cp file1.txt file2.txt /tmp/\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-5-copying-files-and-directories",
+          "label": "5. Copying files and directories",
+          "depth": 2
+        },
+        {
+          "id": "theory-5-1-basic-cp",
+          "label": "5.1 Basic cp",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p5/s2": {
+      "markdown": "### 5.2 Copy directories\n\n```bash\ncp -r source-directory destination-directory\n```\n\n`-r` means recursive.\n\nFor backup-style copying that preserves metadata and symbolic links:\n\n```bash\ncp -a source-directory backup-directory\n```\n\nThe `-a` option requests archive behavior, preserving metadata as far as supported and permitted.\n",
+      "html": "<h3 id=\"theory-5-2-copy-directories\">5.2 Copy directories</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cp -r source-directory destination-directory\n</code></pre></figure>\n<p><code>-r</code> means recursive.</p>\n<p>For backup-style copying that preserves metadata and symbolic links:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cp -a source-directory backup-directory\n</code></pre></figure>\n<p>The <code>-a</code> option requests archive behavior, preserving metadata as far as supported and permitted.</p>\n",
+      "headings": [
+        {
+          "id": "theory-5-2-copy-directories",
+          "label": "5.2 Copy directories",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p5/s3": {
+      "markdown": "### 5.3 Important `cp` options\n\n| Option     | Purpose                                         |\n| ---------- | ----------------------------------------------- |\n| `-r`, `-R` | Recursive copy                                  |\n| `-a`       | Archive mode                                    |\n| `-i`       | Prompt before overwriting                       |\n| `-n`       | Avoid overwriting existing files                |\n| `-v`       | Verbose output                                  |\n| `-u`       | Copy when source is newer or destination absent |\n| `--backup` | Make backup of overwritten files                |\n\nFor interactive safety:\n\n```bash\ncp -iv config.txt config.backup\n```\n\nFor production scripts, do not rely on interactive confirmation. Use explicit destination checks, controlled paths, and failure handling.\n",
+      "html": "<h3 id=\"theory-5-3-important-cp-options\">5.3 Important <code>cp</code> options</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Option</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>-r</code>, <code>-R</code></td>\n<td>Recursive copy</td>\n</tr>\n<tr>\n<td><code>-a</code></td>\n<td>Archive mode</td>\n</tr>\n<tr>\n<td><code>-i</code></td>\n<td>Prompt before overwriting</td>\n</tr>\n<tr>\n<td><code>-n</code></td>\n<td>Avoid overwriting existing files</td>\n</tr>\n<tr>\n<td><code>-v</code></td>\n<td>Verbose output</td>\n</tr>\n<tr>\n<td><code>-u</code></td>\n<td>Copy when source is newer or destination absent</td>\n</tr>\n<tr>\n<td><code>--backup</code></td>\n<td>Make backup of overwritten files</td>\n</tr>\n</tbody></table>\n</div>\n<p>For interactive safety:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cp -iv config.txt config.backup\n</code></pre></figure>\n<p>For production scripts, do not rely on interactive confirmation. Use explicit destination checks, controlled paths, and failure handling.</p>\n",
+      "headings": [
+        {
+          "id": "theory-5-3-important-cp-options",
+          "label": "5.3 Important cp options",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p5/s4": {
+      "markdown": "### 5.4 `cp` vs `rsync`\n\n| Feature                     | `cp`                    | `rsync`   |\n| --------------------------- | ----------------------- | --------- |\n| Simple local copy           | Excellent               | Excellent |\n| Recursive copy              | Yes                     | Yes       |\n| Preserve metadata           | Yes                     | Yes       |\n| Incremental synchronization | Limited                 | Strong    |\n| Remote synchronization      | No native SSH transport | Yes       |\n| Dry-run preview             | Not a general feature   | Yes       |\n\nExample:\n\n```bash\nrsync -av --dry-run /srv/myapp/ /backup/myapp/\n```\n\nAfter verifying the changes:\n\n```bash\nrsync -av /srv/myapp/ /backup/myapp/\n```\n\nA trailing slash on the source directory matters in `rsync`: `/srv/myapp/` means its contents.\n\nBe especially careful with `--delete`, which can remove destination files.\n",
+      "html": "<h3 id=\"theory-5-4-cp-vs-rsync\">5.4 <code>cp</code> vs <code>rsync</code></h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Feature</th>\n<th><code>cp</code></th>\n<th><code>rsync</code></th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Simple local copy</td>\n<td>Excellent</td>\n<td>Excellent</td>\n</tr>\n<tr>\n<td>Recursive copy</td>\n<td>Yes</td>\n<td>Yes</td>\n</tr>\n<tr>\n<td>Preserve metadata</td>\n<td>Yes</td>\n<td>Yes</td>\n</tr>\n<tr>\n<td>Incremental synchronization</td>\n<td>Limited</td>\n<td>Strong</td>\n</tr>\n<tr>\n<td>Remote synchronization</td>\n<td>No native SSH transport</td>\n<td>Yes</td>\n</tr>\n<tr>\n<td>Dry-run preview</td>\n<td>Not a general feature</td>\n<td>Yes</td>\n</tr>\n</tbody></table>\n</div>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>rsync -av --dry-run /srv/myapp/ /backup/myapp/\n</code></pre></figure>\n<p>After verifying the changes:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>rsync -av /srv/myapp/ /backup/myapp/\n</code></pre></figure>\n<p>A trailing slash on the source directory matters in <code>rsync</code>: <code>/srv/myapp/</code> means its contents.</p>\n<p>Be especially careful with <code>--delete</code>, which can remove destination files.</p>\n",
+      "headings": [
+        {
+          "id": "theory-5-4-cp-vs-rsync",
+          "label": "5.4 cp vs rsync",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p6/s1": {
+      "markdown": "## 6. Moving and renaming files\n\nUse `mv`.\n\nRename a file:\n\n```bash\nmv oldname.txt newname.txt\n```\n\nMove a file:\n\n```bash\nmv app.log /tmp/\n```\n\nMove a directory:\n\n```bash\nmv old-project new-project\n```\n\nUseful options:\n\n```bash\nmv -i source.txt destination.txt\nmv -n source.txt destination.txt\nmv -v source.txt destination.txt\n```\n\n### How `mv` works internally\n\nOn the same filesystem, a rename is normally implemented using a filesystem rename operation rather than copying file contents.\n\nThis can be extremely fast.\n\nAcross filesystems, `mv` generally must copy data and then remove the source.\n\nThat operation is not atomic in the same way as a rename within one filesystem.\n",
+      "html": "<h3 id=\"theory-6-moving-and-renaming-files\">6. Moving and renaming files</h3><p>Use <code>mv</code>.</p>\n<p>Rename a file:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>mv oldname.txt newname.txt\n</code></pre></figure>\n<p>Move a file:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>mv app.log /tmp/\n</code></pre></figure>\n<p>Move a directory:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>mv old-project new-project\n</code></pre></figure>\n<p>Useful options:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>mv -i source.txt destination.txt\nmv -n source.txt destination.txt\nmv -v source.txt destination.txt\n</code></pre></figure>\n<h4 id=\"theory-how-mv-works-internally\">How <code>mv</code> works internally</h4><p>On the same filesystem, a rename is normally implemented using a filesystem rename operation rather than copying file contents.</p>\n<p>This can be extremely fast.</p>\n<p>Across filesystems, <code>mv</code> generally must copy data and then remove the source.</p>\n<p>That operation is not atomic in the same way as a rename within one filesystem.</p>\n",
+      "headings": [
+        {
+          "id": "theory-6-moving-and-renaming-files",
+          "label": "6. Moving and renaming files",
+          "depth": 2
+        },
+        {
+          "id": "theory-how-mv-works-internally",
+          "label": "How mv works internally",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p6/s2": {
+      "markdown": "### Production example: atomic configuration replacement\n\nCreate a temporary file in the destination directory:\n\n```bash\ncat > /etc/myapp/config.tmp <<'EOF'\nPORT=8000\nMODE=production\nEOF\n```\n\nThen, after validating it:\n\n```bash\nmv /etc/myapp/config.tmp /etc/myapp/config\n```\n\nThis illustrates the concept, but writing under `/etc` requires appropriate privileges. A real deployment should also set ownership and permissions, validate content, and consider durability and concurrent updates.\n\nA rename within the same filesystem provides an atomic namespace replacement, but does not by itself guarantee crash durability.\n",
+      "html": "<h3 id=\"theory-production-example-atomic-configuration-replacement\">Production example: atomic configuration replacement</h3><p>Create a temporary file in the destination directory:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat &gt; /etc/myapp/config.tmp &lt;&lt;&#39;EOF&#39;\nPORT=8000\nMODE=production\nEOF\n</code></pre></figure>\n<p>Then, after validating it:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>mv /etc/myapp/config.tmp /etc/myapp/config\n</code></pre></figure>\n<p>This illustrates the concept, but writing under <code>/etc</code> requires appropriate privileges. A real deployment should also set ownership and permissions, validate content, and consider durability and concurrent updates.</p>\n<p>A rename within the same filesystem provides an atomic namespace replacement, but does not by itself guarantee crash durability.</p>\n",
+      "headings": [
+        {
+          "id": "theory-production-example-atomic-configuration-replacement",
+          "label": "Production example: atomic configuration replacement",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p7/s1": {
+      "markdown": "## 7. Deleting files and directories safely\n\n### 7.1 Delete a file\n\n```bash\nrm file.txt\n```\n\nDelete multiple files:\n\n```bash\nrm file1.txt file2.txt\n```\n\nPrompt before deletion:\n\n```bash\nrm -i file.txt\n```\n",
+      "html": "<h3 id=\"theory-7-deleting-files-and-directories-safely\">7. Deleting files and directories safely</h3><h4 id=\"theory-7-1-delete-a-file\">7.1 Delete a file</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>rm file.txt\n</code></pre></figure>\n<p>Delete multiple files:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>rm file1.txt file2.txt\n</code></pre></figure>\n<p>Prompt before deletion:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>rm -i file.txt\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-7-deleting-files-and-directories-safely",
+          "label": "7. Deleting files and directories safely",
+          "depth": 2
+        },
+        {
+          "id": "theory-7-1-delete-a-file",
+          "label": "7.1 Delete a file",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p7/s2": {
+      "markdown": "### 7.2 Delete an empty directory\n\n```bash\nrmdir empty-directory\n```\n",
+      "html": "<h3 id=\"theory-7-2-delete-an-empty-directory\">7.2 Delete an empty directory</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>rmdir empty-directory\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-7-2-delete-an-empty-directory",
+          "label": "7.2 Delete an empty directory",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p7/s3": {
+      "markdown": "### 7.3 Delete a directory recursively\n\n```bash\nrm -r directory-name\n```\n\nForce deletion:\n\n```bash\nrm -rf directory-name\n```\n\n**Critical production warning**\n\n`rm -rf` can irreversibly remove large amounts of data. Never run it against an unverified path, an untrusted variable, or a critical filesystem location.\n",
+      "html": "<h3 id=\"theory-7-3-delete-a-directory-recursively\">7.3 Delete a directory recursively</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>rm -r directory-name\n</code></pre></figure>\n<p>Force deletion:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>rm -rf directory-name\n</code></pre></figure>\n<p><strong>Critical production warning</strong></p>\n<p><code>rm -rf</code> can irreversibly remove large amounts of data. Never run it against an unverified path, an untrusted variable, or a critical filesystem location.</p>\n",
+      "headings": [
+        {
+          "id": "theory-7-3-delete-a-directory-recursively",
+          "label": "7.3 Delete a directory recursively",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p7/s4": {
+      "markdown": "### Safer automation pattern\n\n```bash\n#!/usr/bin/env bash\nset -euo pipefail\n\nTARGET=\"/tmp/myapp-test\"\n\nif [[ -d \"$TARGET\" && \"$TARGET\" == \"/tmp/myapp-test\" ]]; then\n    rm -r -- \"$TARGET\"\nfi\n```\n\nThis is a basic demonstration of path validation, not a complete defense against symbolic-link races, mount changes, or concurrent modification.\n\nFor high-risk deletion, use a dedicated controlled directory, immutable deployment paths, and appropriate backup/recovery procedures.\n",
+      "html": "<h3 id=\"theory-safer-automation-pattern\">Safer automation pattern</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>#!/usr/bin/env bash\nset -euo pipefail\n\nTARGET=&quot;/tmp/myapp-test&quot;\n\nif [[ -d &quot;$TARGET&quot; &amp;&amp; &quot;$TARGET&quot; == &quot;/tmp/myapp-test&quot; ]]; then\n    rm -r -- &quot;$TARGET&quot;\nfi\n</code></pre></figure>\n<p>This is a basic demonstration of path validation, not a complete defense against symbolic-link races, mount changes, or concurrent modification.</p>\n<p>For high-risk deletion, use a dedicated controlled directory, immutable deployment paths, and appropriate backup/recovery procedures.</p>\n",
+      "headings": [
+        {
+          "id": "theory-safer-automation-pattern",
+          "label": "Safer automation pattern",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p7/s5": {
+      "markdown": "### Why deleting a file may not free disk space\n\nA process can keep a deleted file open.\n\nExample:\n\n1. An application opens `app.log`.\n2. An administrator deletes `app.log`.\n3. The application still holds the file descriptor.\n4. Disk blocks remain allocated until the final reference is closed.\n\nDiagnose:\n\n```bash\nsudo lsof +L1\n```\n\nThis is a common reason disk space remains full after deleting large logs.\n\nThe solution may require safely restarting the responsible service or arranging for the process to reopen its log files.\n",
+      "html": "<h3 id=\"theory-why-deleting-a-file-may-not-free-disk-space\">Why deleting a file may not free disk space</h3><p>A process can keep a deleted file open.</p>\n<p>Example:</p>\n<ol>\n<li>An application opens <code>app.log</code>.</li>\n<li>An administrator deletes <code>app.log</code>.</li>\n<li>The application still holds the file descriptor.</li>\n<li>Disk blocks remain allocated until the final reference is closed.</li>\n</ol>\n<p>Diagnose:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo lsof +L1\n</code></pre></figure>\n<p>This is a common reason disk space remains full after deleting large logs.</p>\n<p>The solution may require safely restarting the responsible service or arranging for the process to reopen its log files.</p>\n",
+      "headings": [
+        {
+          "id": "theory-why-deleting-a-file-may-not-free-disk-space",
+          "label": "Why deleting a file may not free disk space",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p8/s1": {
+      "markdown": "## 8. Searching and locating files\n\n### 8.1 `find`\n\nSearch by name:\n\n```bash\nfind /srv -name \"config.yaml\"\n```\n\nCase-insensitive search:\n\n```bash\nfind /srv -iname \"*.log\"\n```\n\nFind regular files:\n\n```bash\nfind /srv -type f\n```\n\nFind directories:\n\n```bash\nfind /srv -type d\n```\n\nFind files larger than 100 MiB:\n\n```bash\nfind /var/log -type f -size +100M\n```\n\nFind files modified more than seven days ago:\n\n```bash\nfind /var/log -type f -mtime +7\n```\n\nFind files owned by a user:\n\n```bash\nfind /srv -user deploy\n```\n\nFind empty files:\n\n```bash\nfind /srv -type f -empty\n```\n",
+      "html": "<h3 id=\"theory-8-searching-and-locating-files\">8. Searching and locating files</h3><h4 id=\"theory-8-1-find\">8.1 <code>find</code></h4><p>Search by name:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>find /srv -name &quot;config.yaml&quot;\n</code></pre></figure>\n<p>Case-insensitive search:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>find /srv -iname &quot;*.log&quot;\n</code></pre></figure>\n<p>Find regular files:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>find /srv -type f\n</code></pre></figure>\n<p>Find directories:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>find /srv -type d\n</code></pre></figure>\n<p>Find files larger than 100 MiB:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>find /var/log -type f -size +100M\n</code></pre></figure>\n<p>Find files modified more than seven days ago:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>find /var/log -type f -mtime +7\n</code></pre></figure>\n<p>Find files owned by a user:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>find /srv -user deploy\n</code></pre></figure>\n<p>Find empty files:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>find /srv -type f -empty\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-8-searching-and-locating-files",
+          "label": "8. Searching and locating files",
+          "depth": 2
+        },
+        {
+          "id": "theory-8-1-find",
+          "label": "8.1 find",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p8/s2": {
+      "markdown": "### 8.2 `find` with safe actions\n\nPrint matching files first:\n\n```bash\nfind /tmp/myapp-test -type f -name \"*.tmp\" -print\n```\n\nThen, when verified:\n\n```bash\nfind /tmp/myapp-test -type f -name \"*.tmp\" -delete\n```\n\n`-delete` is destructive. Avoid changing the expression's order without understanding how `find` evaluates predicates.\n",
+      "html": "<h3 id=\"theory-8-2-find-with-safe-actions\">8.2 <code>find</code> with safe actions</h3><p>Print matching files first:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>find /tmp/myapp-test -type f -name &quot;*.tmp&quot; -print\n</code></pre></figure>\n<p>Then, when verified:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>find /tmp/myapp-test -type f -name &quot;*.tmp&quot; -delete\n</code></pre></figure>\n<p><code>-delete</code> is destructive. Avoid changing the expression&#39;s order without understanding how <code>find</code> evaluates predicates.</p>\n",
+      "headings": [
+        {
+          "id": "theory-8-2-find-with-safe-actions",
+          "label": "8.2 find with safe actions",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p8/s3": {
+      "markdown": "### 8.3 `locate`\n\n`locate` searches an index instead of traversing the filesystem live.\n\n```bash\nlocate nginx.conf\n```\n\nIt can be much faster, but results may be stale or incomplete until the index is updated.\n",
+      "html": "<h3 id=\"theory-8-3-locate\">8.3 <code>locate</code></h3><p><code>locate</code> searches an index instead of traversing the filesystem live.</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>locate nginx.conf\n</code></pre></figure>\n<p>It can be much faster, but results may be stale or incomplete until the index is updated.</p>\n",
+      "headings": [
+        {
+          "id": "theory-8-3-locate",
+          "label": "8.3 locate",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p8/s4": {
+      "markdown": "### 8.4 `which`, `type`, and `command -v`\n\nFind executable commands:\n\n```bash\ncommand -v python3\ntype python3\nwhich python3\n```\n\nFor shell scripting, `command -v` is generally preferable for checking whether a command is available.\n",
+      "html": "<h3 id=\"theory-8-4-which-type-and-command-v\">8.4 <code>which</code>, <code>type</code>, and <code>command -v</code></h3><p>Find executable commands:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>command -v python3\ntype python3\nwhich python3\n</code></pre></figure>\n<p>For shell scripting, <code>command -v</code> is generally preferable for checking whether a command is available.</p>\n",
+      "headings": [
+        {
+          "id": "theory-8-4-which-type-and-command-v",
+          "label": "8.4 which, type, and command -v",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p9/s1": {
+      "markdown": "## 9. Hard links vs symbolic links\n\nThis is one of the most important Linux filesystem concepts.\n\n### 9.1 Hard links\n\nA hard link is another directory entry referencing the same inode.\n\nCreate a file:\n\n```bash\necho \"Production data\" > original.txt\n```\n\nCreate a hard link:\n\n```bash\nln original.txt hardlink.txt\n```\n\nInspect:\n\n```bash\nls -li original.txt hardlink.txt\n```\n\nExample:\n\n```text\n48291 -rw-r--r-- 2 user user 16 original.txt\n48291 -rw-r--r-- 2 user user 16 hardlink.txt\n```\n\nBoth names reference inode `48291`.\n\nChanging the file through either name changes the same underlying file data.\n\nRemoving one name does not remove the data while another hard link or open reference remains.\n",
+      "html": "<h3 id=\"theory-9-hard-links-vs-symbolic-links\">9. Hard links vs symbolic links</h3><p>This is one of the most important Linux filesystem concepts.</p>\n<h4 id=\"theory-9-1-hard-links\">9.1 Hard links</h4><p>A hard link is another directory entry referencing the same inode.</p>\n<p>Create a file:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>echo &quot;Production data&quot; &gt; original.txt\n</code></pre></figure>\n<p>Create a hard link:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ln original.txt hardlink.txt\n</code></pre></figure>\n<p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ls -li original.txt hardlink.txt\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>48291 -rw-r--r-- 2 user user 16 original.txt\n48291 -rw-r--r-- 2 user user 16 hardlink.txt\n</code></pre></figure>\n<p>Both names reference inode <code>48291</code>.</p>\n<p>Changing the file through either name changes the same underlying file data.</p>\n<p>Removing one name does not remove the data while another hard link or open reference remains.</p>\n",
+      "headings": [
+        {
+          "id": "theory-9-hard-links-vs-symbolic-links",
+          "label": "9. Hard links vs symbolic links",
+          "depth": 2
+        },
+        {
+          "id": "theory-9-1-hard-links",
+          "label": "9.1 Hard links",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p9/s2": {
+      "markdown": "### 9.2 Symbolic links\n\nA symbolic link stores a pathname pointing to another filesystem object.\n\nCreate:\n\n```bash\nln -s original.txt symlink.txt\n```\n\nInspect:\n\n```bash\nls -li original.txt symlink.txt\nreadlink symlink.txt\n```\n\nA symbolic link has its own inode and contains a target path.\n\nIf the target pathname no longer resolves, the symbolic link becomes dangling.\n",
+      "html": "<h3 id=\"theory-9-2-symbolic-links\">9.2 Symbolic links</h3><p>A symbolic link stores a pathname pointing to another filesystem object.</p>\n<p>Create:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ln -s original.txt symlink.txt\n</code></pre></figure>\n<p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ls -li original.txt symlink.txt\nreadlink symlink.txt\n</code></pre></figure>\n<p>A symbolic link has its own inode and contains a target path.</p>\n<p>If the target pathname no longer resolves, the symbolic link becomes dangling.</p>\n",
+      "headings": [
+        {
+          "id": "theory-9-2-symbolic-links",
+          "label": "9.2 Symbolic links",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p9/s3": {
+      "markdown": "### Visual comparison\n\n```text\nHard link: two names -> same inode -> data\nSymlink: link inode -> target pathname -> target data\n```\n",
+      "html": "<h3 id=\"theory-visual-comparison\">Visual comparison</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Hard link: two names -&gt; same inode -&gt; data\nSymlink: link inode -&gt; target pathname -&gt; target data\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-visual-comparison",
+          "label": "Visual comparison",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p9/s4": {
+      "markdown": "### 9.3 Comparison\n\n| Feature             | Hard link                    | Symbolic link                      |\n| ------------------- | ---------------------------- | ---------------------------------- |\n| References          | Same inode                   | Pathname                           |\n| Inode number        | Same as target               | Different                          |\n| Cross-filesystem    | No                           | Yes                                |\n| Directories         | Normally prohibited          | Supported                          |\n| Target name removed | Link still accesses data     | Usually becomes dangling           |\n| Command             | `ln`                         | `ln -s`                            |\n| Common use          | Multiple names for same file | Configuration and release pointers |\n",
+      "html": "<h3 id=\"theory-9-3-comparison\">9.3 Comparison</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Feature</th>\n<th>Hard link</th>\n<th>Symbolic link</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>References</td>\n<td>Same inode</td>\n<td>Pathname</td>\n</tr>\n<tr>\n<td>Inode number</td>\n<td>Same as target</td>\n<td>Different</td>\n</tr>\n<tr>\n<td>Cross-filesystem</td>\n<td>No</td>\n<td>Yes</td>\n</tr>\n<tr>\n<td>Directories</td>\n<td>Normally prohibited</td>\n<td>Supported</td>\n</tr>\n<tr>\n<td>Target name removed</td>\n<td>Link still accesses data</td>\n<td>Usually becomes dangling</td>\n</tr>\n<tr>\n<td>Command</td>\n<td><code>ln</code></td>\n<td><code>ln -s</code></td>\n</tr>\n<tr>\n<td>Common use</td>\n<td>Multiple names for same file</td>\n<td>Configuration and release pointers</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-9-3-comparison",
+          "label": "9.3 Comparison",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p9/s5": {
+      "markdown": "### 9.4 Real-world DevOps example: release symlinks\n\nA common deployment layout:\n\n```text\n/srv/myapp/\n├── releases/\n│   ├── release-001/\n│   ├── release-002/\n│   └── release-003/\n└── current -> releases/release-003\n```\n\nThe application service references:\n\n```text\n/srv/myapp/current\n```\n\nTo prepare a new release, create a temporary symlink in the same directory and rename it over the existing link:\n\n```bash\ncd /srv/myapp\n\nln -s releases/release-003 current.next\nmv -Tf current.next current\n```\n\nThe `mv -T` option is GNU-specific.\n\nThis allows an atomic replacement of the symlink on the same filesystem.\n\nHowever, it does not automatically restart running processes, switch already-open files, or guarantee application-level zero downtime. A deployment system must also handle health checks, database compatibility, and rollback.\n",
+      "html": "<h3 id=\"theory-9-4-real-world-devops-example-release-symlinks\">9.4 Real-world DevOps example: release symlinks</h3><p>A common deployment layout:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/srv/myapp/\n├── releases/\n│   ├── release-001/\n│   ├── release-002/\n│   └── release-003/\n└── current -&gt; releases/release-003\n</code></pre></figure>\n<p>The application service references:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/srv/myapp/current\n</code></pre></figure>\n<p>To prepare a new release, create a temporary symlink in the same directory and rename it over the existing link:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cd /srv/myapp\n\nln -s releases/release-003 current.next\nmv -Tf current.next current\n</code></pre></figure>\n<p>The <code>mv -T</code> option is GNU-specific.</p>\n<p>This allows an atomic replacement of the symlink on the same filesystem.</p>\n<p>However, it does not automatically restart running processes, switch already-open files, or guarantee application-level zero downtime. A deployment system must also handle health checks, database compatibility, and rollback.</p>\n",
+      "headings": [
+        {
+          "id": "theory-9-4-real-world-devops-example-release-symlinks",
+          "label": "9.4 Real-world DevOps example: release symlinks",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p10/s1": {
+      "markdown": "## 10. File attributes: `chattr` and `lsattr`\n\nLinux filesystem attributes are additional flags supported by some filesystems.\n\nThey are different from ordinary Unix permission bits.\n\n### 10.1 Inspect file attributes\n\n```bash\nlsattr file.txt\n```\n\nExample output:\n\n```text\n--------------e------- file.txt\n```\n\nThe `e` attribute commonly indicates extent-based storage on ext4.\n\nActual flags depend on filesystem support.\n",
+      "html": "<h3 id=\"theory-10-file-attributes-chattr-and-lsattr\">10. File attributes: <code>chattr</code> and <code>lsattr</code></h3><p>Linux filesystem attributes are additional flags supported by some filesystems.</p>\n<p>They are different from ordinary Unix permission bits.</p>\n<h4 id=\"theory-10-1-inspect-file-attributes\">10.1 Inspect file attributes</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsattr file.txt\n</code></pre></figure>\n<p>Example output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>--------------e------- file.txt\n</code></pre></figure>\n<p>The <code>e</code> attribute commonly indicates extent-based storage on ext4.</p>\n<p>Actual flags depend on filesystem support.</p>\n",
+      "headings": [
+        {
+          "id": "theory-10-file-attributes-chattr-and-lsattr",
+          "label": "10. File attributes: chattr and lsattr",
+          "depth": 2
+        },
+        {
+          "id": "theory-10-1-inspect-file-attributes",
+          "label": "10.1 Inspect file attributes",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p10/s2": {
+      "markdown": "### 10.2 Immutable attribute (`+i`)\n\nOn a supporting filesystem:\n\n```bash\nsudo chattr +i important.conf\n```\n\nThe immutable flag prevents ordinary modification, deletion, renaming, and many metadata changes while the flag is active.\n\nCheck:\n\n```bash\nlsattr important.conf\n```\n\nRemove:\n\n```bash\nsudo chattr -i important.conf\n```\n\n**Important:** Immutable does not mean cryptographically protected or permanently undeletable. An appropriately privileged administrator may be able to remove the flag, and support varies across filesystems and environments.\n",
+      "html": "<h3 id=\"theory-10-2-immutable-attribute-i\">10.2 Immutable attribute (<code>+i</code>)</h3><p>On a supporting filesystem:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo chattr +i important.conf\n</code></pre></figure>\n<p>The immutable flag prevents ordinary modification, deletion, renaming, and many metadata changes while the flag is active.</p>\n<p>Check:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsattr important.conf\n</code></pre></figure>\n<p>Remove:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo chattr -i important.conf\n</code></pre></figure>\n<p><strong>Important:</strong> Immutable does not mean cryptographically protected or permanently undeletable. An appropriately privileged administrator may be able to remove the flag, and support varies across filesystems and environments.</p>\n",
+      "headings": [
+        {
+          "id": "theory-10-2-immutable-attribute-i",
+          "label": "10.2 Immutable attribute (+i)",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p10/s3": {
+      "markdown": "### 10.3 Append-only attribute (`+a`)\n\n```bash\nsudo chattr +a audit.log\n```\n\nThis restricts normal modifications to appending data, subject to filesystem support and privilege rules.\n\nRemove:\n\n```bash\nsudo chattr -a audit.log\n```\n\nAppend-only attributes can be useful as an additional control for some log files, but they are not a substitute for centralized, tamper-resistant log storage.\n",
+      "html": "<h3 id=\"theory-10-3-append-only-attribute-a\">10.3 Append-only attribute (<code>+a</code>)</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo chattr +a audit.log\n</code></pre></figure>\n<p>This restricts normal modifications to appending data, subject to filesystem support and privilege rules.</p>\n<p>Remove:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo chattr -a audit.log\n</code></pre></figure>\n<p>Append-only attributes can be useful as an additional control for some log files, but they are not a substitute for centralized, tamper-resistant log storage.</p>\n",
+      "headings": [
+        {
+          "id": "theory-10-3-append-only-attribute-a",
+          "label": "10.3 Append-only attribute (+a)",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p10/s4": {
+      "markdown": "### 10.4 Other attributes\n\n| Attribute | Typical meaning                                |\n| --------- | ---------------------------------------------- |\n| `i`       | Immutable                                      |\n| `a`       | Append-only                                    |\n| `A`       | Do not update access time                      |\n| `d`       | Exclude from some dump backups                 |\n| `e`       | Extents used                                   |\n| `C`       | Disable copy-on-write on supported filesystems |\n\nNot every flag is supported by every filesystem.\n\nCheck the filesystem:\n\n```bash\nfindmnt -T important.conf\n```\n\nThen test attributes in an isolated environment before applying them to production files.\n",
+      "html": "<h3 id=\"theory-10-4-other-attributes\">10.4 Other attributes</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Attribute</th>\n<th>Typical meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>i</code></td>\n<td>Immutable</td>\n</tr>\n<tr>\n<td><code>a</code></td>\n<td>Append-only</td>\n</tr>\n<tr>\n<td><code>A</code></td>\n<td>Do not update access time</td>\n</tr>\n<tr>\n<td><code>d</code></td>\n<td>Exclude from some dump backups</td>\n</tr>\n<tr>\n<td><code>e</code></td>\n<td>Extents used</td>\n</tr>\n<tr>\n<td><code>C</code></td>\n<td>Disable copy-on-write on supported filesystems</td>\n</tr>\n</tbody></table>\n</div>\n<p>Not every flag is supported by every filesystem.</p>\n<p>Check the filesystem:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>findmnt -T important.conf\n</code></pre></figure>\n<p>Then test attributes in an isolated environment before applying them to production files.</p>\n",
+      "headings": [
+        {
+          "id": "theory-10-4-other-attributes",
+          "label": "10.4 Other attributes",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p10/s5": {
+      "markdown": "### Troubleshooting: `Operation not permitted`\n\nIf `chattr +i` fails, possible reasons include:\n\n- Filesystem does not support the flag.\n- Insufficient privileges or capabilities.\n- Read-only filesystem.\n- Container restrictions.\n- Filesystem-specific limitations.\n\nInvestigate:\n\n```bash\nfindmnt -T important.conf\nlsattr important.conf\nid\n```\n\nDo not assume `sudo` guarantees that a flag can be changed in every container or mounted filesystem.\n",
+      "html": "<h3 id=\"theory-troubleshooting-operation-not-permitted\">Troubleshooting: <code>Operation not permitted</code></h3><p>If <code>chattr +i</code> fails, possible reasons include:</p>\n<ul>\n<li>Filesystem does not support the flag.</li>\n<li>Insufficient privileges or capabilities.</li>\n<li>Read-only filesystem.</li>\n<li>Container restrictions.</li>\n<li>Filesystem-specific limitations.</li>\n</ul>\n<p>Investigate:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>findmnt -T important.conf\nlsattr important.conf\nid\n</code></pre></figure>\n<p>Do not assume <code>sudo</code> guarantees that a flag can be changed in every container or mounted filesystem.</p>\n",
+      "headings": [
+        {
+          "id": "theory-troubleshooting-operation-not-permitted",
+          "label": "Troubleshooting: Operation not permitted",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p11/s1": {
+      "markdown": "## 11. Filesystem Hierarchy Standard (FHS)\n\nThe Filesystem Hierarchy Standard describes conventional locations for system files and directories on Unix-like systems.\n\nNot every Linux distribution follows every detail identically. Modern systems also use merged `/usr` layouts and distribution-specific conventions.\n\n### 11.1 Important directories\n\n| Directory    | Purpose                                                       | DevOps example               |\n| ------------ | ------------------------------------------------------------- | ---------------------------- |\n| `/`          | Root of the directory tree                                    | All mounted paths            |\n| `/bin`       | Essential user commands, often linked into `/usr/bin`         | `ls`, `cp`                   |\n| `/sbin`      | System administration commands, often linked into `/usr/sbin` | `fsck`, `ip` on some systems |\n| `/etc`       | Host-specific configuration                                   | `ssh/sshd_config`            |\n| `/home`      | Regular users' home directories                               | `/home/deploy`               |\n| `/root`      | Root user's home directory                                    | Root administration files    |\n| `/var`       | Variable application/system data                              | Logs, caches                 |\n| `/var/log`   | Log files                                                     | Application logs             |\n| `/var/lib`   | Persistent variable state                                     | Database or service state    |\n| `/var/cache` | Cached application data                                       | Package caches               |\n| `/tmp`       | Temporary files                                               | Short-lived working files    |\n| `/var/tmp`   | Temporary files often retained longer than `/tmp`             | Larger temporary jobs        |\n| `/usr`       | Installed programs, libraries, shared data                    | `/usr/bin/python3`           |\n| `/usr/local` | Locally installed administrator-managed software              | Custom tools                 |\n| `/opt`       | Add-on software packages                                      | Vendor applications          |\n| `/srv`       | Data served by system services                                | Application content          |\n| `/boot`      | Bootloader/kernel-related files                               | Kernel images                |\n| `/dev`       | Device nodes                                                  | `/dev/null`, disks           |\n| `/proc`      | Virtual process/kernel information                            | `/proc/cpuinfo`              |\n| `/sys`       | Kernel device and subsystem interface                         | `/sys/class/net`             |\n| `/run`       | Runtime state, commonly tmpfs                                 | PID files, sockets           |\n| `/mnt`       | Temporary mount point                                         | Mounted recovery disk        |\n| `/media`     | Removable-media mount points                                  | USB drives                   |\n",
+      "html": "<h3 id=\"theory-11-filesystem-hierarchy-standard-fhs\">11. Filesystem Hierarchy Standard (FHS)</h3><p>The Filesystem Hierarchy Standard describes conventional locations for system files and directories on Unix-like systems.</p>\n<p>Not every Linux distribution follows every detail identically. Modern systems also use merged <code>/usr</code> layouts and distribution-specific conventions.</p>\n<h4 id=\"theory-11-1-important-directories\">11.1 Important directories</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Directory</th>\n<th>Purpose</th>\n<th>DevOps example</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>/</code></td>\n<td>Root of the directory tree</td>\n<td>All mounted paths</td>\n</tr>\n<tr>\n<td><code>/bin</code></td>\n<td>Essential user commands, often linked into <code>/usr/bin</code></td>\n<td><code>ls</code>, <code>cp</code></td>\n</tr>\n<tr>\n<td><code>/sbin</code></td>\n<td>System administration commands, often linked into <code>/usr/sbin</code></td>\n<td><code>fsck</code>, <code>ip</code> on some systems</td>\n</tr>\n<tr>\n<td><code>/etc</code></td>\n<td>Host-specific configuration</td>\n<td><code>ssh/sshd_config</code></td>\n</tr>\n<tr>\n<td><code>/home</code></td>\n<td>Regular users&#39; home directories</td>\n<td><code>/home/deploy</code></td>\n</tr>\n<tr>\n<td><code>/root</code></td>\n<td>Root user&#39;s home directory</td>\n<td>Root administration files</td>\n</tr>\n<tr>\n<td><code>/var</code></td>\n<td>Variable application/system data</td>\n<td>Logs, caches</td>\n</tr>\n<tr>\n<td><code>/var/log</code></td>\n<td>Log files</td>\n<td>Application logs</td>\n</tr>\n<tr>\n<td><code>/var/lib</code></td>\n<td>Persistent variable state</td>\n<td>Database or service state</td>\n</tr>\n<tr>\n<td><code>/var/cache</code></td>\n<td>Cached application data</td>\n<td>Package caches</td>\n</tr>\n<tr>\n<td><code>/tmp</code></td>\n<td>Temporary files</td>\n<td>Short-lived working files</td>\n</tr>\n<tr>\n<td><code>/var/tmp</code></td>\n<td>Temporary files often retained longer than <code>/tmp</code></td>\n<td>Larger temporary jobs</td>\n</tr>\n<tr>\n<td><code>/usr</code></td>\n<td>Installed programs, libraries, shared data</td>\n<td><code>/usr/bin/python3</code></td>\n</tr>\n<tr>\n<td><code>/usr/local</code></td>\n<td>Locally installed administrator-managed software</td>\n<td>Custom tools</td>\n</tr>\n<tr>\n<td><code>/opt</code></td>\n<td>Add-on software packages</td>\n<td>Vendor applications</td>\n</tr>\n<tr>\n<td><code>/srv</code></td>\n<td>Data served by system services</td>\n<td>Application content</td>\n</tr>\n<tr>\n<td><code>/boot</code></td>\n<td>Bootloader/kernel-related files</td>\n<td>Kernel images</td>\n</tr>\n<tr>\n<td><code>/dev</code></td>\n<td>Device nodes</td>\n<td><code>/dev/null</code>, disks</td>\n</tr>\n<tr>\n<td><code>/proc</code></td>\n<td>Virtual process/kernel information</td>\n<td><code>/proc/cpuinfo</code></td>\n</tr>\n<tr>\n<td><code>/sys</code></td>\n<td>Kernel device and subsystem interface</td>\n<td><code>/sys/class/net</code></td>\n</tr>\n<tr>\n<td><code>/run</code></td>\n<td>Runtime state, commonly tmpfs</td>\n<td>PID files, sockets</td>\n</tr>\n<tr>\n<td><code>/mnt</code></td>\n<td>Temporary mount point</td>\n<td>Mounted recovery disk</td>\n</tr>\n<tr>\n<td><code>/media</code></td>\n<td>Removable-media mount points</td>\n<td>USB drives</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-11-filesystem-hierarchy-standard-fhs",
+          "label": "11. Filesystem Hierarchy Standard (FHS)",
+          "depth": 2
+        },
+        {
+          "id": "theory-11-1-important-directories",
+          "label": "11.1 Important directories",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p11/s2": {
+      "markdown": "### 11.2 `/etc` vs `/var` vs `/usr` vs `/opt`\n\nA useful mental model:\n\n- `/etc`: Configuration.\n- `/var`: Changing state, logs, caches, databases.\n- `/usr`: Installed operating-system software and shared resources.\n- `/opt`: Optional or vendor-provided software.\n\nFor a custom application, a practical layout might be:\n\n```text\n/opt/myapp/              Application code\n/etc/myapp/              Configuration\n/var/lib/myapp/          Persistent application data\n/var/log/myapp/          Application logs, if file logging is used\n/run/myapp/              Runtime sockets or PID files\n```\n\nThis layout helps separate code, configuration, persistent state, and runtime files.\n",
+      "html": "<h3 id=\"theory-11-2-etc-vs-var-vs-usr-vs-opt\">11.2 <code>/etc</code> vs <code>/var</code> vs <code>/usr</code> vs <code>/opt</code></h3><p>A useful mental model:</p>\n<ul>\n<li><code>/etc</code>: Configuration.</li>\n<li><code>/var</code>: Changing state, logs, caches, databases.</li>\n<li><code>/usr</code>: Installed operating-system software and shared resources.</li>\n<li><code>/opt</code>: Optional or vendor-provided software.</li>\n</ul>\n<p>For a custom application, a practical layout might be:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/opt/myapp/              Application code\n/etc/myapp/              Configuration\n/var/lib/myapp/          Persistent application data\n/var/log/myapp/          Application logs, if file logging is used\n/run/myapp/              Runtime sockets or PID files\n</code></pre></figure>\n<p>This layout helps separate code, configuration, persistent state, and runtime files.</p>\n",
+      "headings": [
+        {
+          "id": "theory-11-2-etc-vs-var-vs-usr-vs-opt",
+          "label": "11.2 /etc vs /var vs /usr vs /opt",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p11/s3": {
+      "markdown": "### 11.3 Important virtual filesystems\n\n`/proc` and `/sys` are not ordinary persistent disk directories.\n\nFor example:\n\n```bash\ncat /proc/meminfo\ncat /proc/cpuinfo\nls /sys/class/net\n```\n\nThese paths expose kernel information and controls.\n\nSome entries are writable and can change kernel behavior. Treat them as system interfaces, not ordinary text files.\n",
+      "html": "<h3 id=\"theory-11-3-important-virtual-filesystems\">11.3 Important virtual filesystems</h3><p><code>/proc</code> and <code>/sys</code> are not ordinary persistent disk directories.</p>\n<p>For example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /proc/meminfo\ncat /proc/cpuinfo\nls /sys/class/net\n</code></pre></figure>\n<p>These paths expose kernel information and controls.</p>\n<p>Some entries are writable and can change kernel behavior. Treat them as system interfaces, not ordinary text files.</p>\n",
+      "headings": [
+        {
+          "id": "theory-11-3-important-virtual-filesystems",
+          "label": "11.3 Important virtual filesystems",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p12/s1": {
+      "markdown": "## 12. File metadata and timestamps\n\nLinux commonly exposes three primary timestamps:\n\n| Timestamp | Meaning                        |\n| --------- | ------------------------------ |\n| atime     | Last access time               |\n| mtime     | Last content modification time |\n| ctime     | Last inode status change time  |\n\nInspect:\n\n```bash\nstat file.txt\n```\n\nExample:\n\n```text\nAccess: 2026-11-13 20:00:00\nModify: 2026-11-13 19:55:00\nChange: 2026-11-13 19:56:00\n```\n\n**Important:** `ctime` is not creation time. It is the time of the last inode status change.\n\nSome filesystems also expose a birth or creation timestamp, but it is not universally available.\n\nUpdate timestamps:\n\n```bash\ntouch file.txt\n```\n\nSet a particular modification timestamp:\n\n```bash\ntouch -t 202611132000 file.txt\n```\n\nAccess time updates may be affected by mount options such as `relatime` and `noatime`.\n",
+      "html": "<h3 id=\"theory-12-file-metadata-and-timestamps\">12. File metadata and timestamps</h3><p>Linux commonly exposes three primary timestamps:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Timestamp</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>atime</td>\n<td>Last access time</td>\n</tr>\n<tr>\n<td>mtime</td>\n<td>Last content modification time</td>\n</tr>\n<tr>\n<td>ctime</td>\n<td>Last inode status change time</td>\n</tr>\n</tbody></table>\n</div>\n<p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>stat file.txt\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Access: 2026-11-13 20:00:00\nModify: 2026-11-13 19:55:00\nChange: 2026-11-13 19:56:00\n</code></pre></figure>\n<p><strong>Important:</strong> <code>ctime</code> is not creation time. It is the time of the last inode status change.</p>\n<p>Some filesystems also expose a birth or creation timestamp, but it is not universally available.</p>\n<p>Update timestamps:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>touch file.txt\n</code></pre></figure>\n<p>Set a particular modification timestamp:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>touch -t 202611132000 file.txt\n</code></pre></figure>\n<p>Access time updates may be affected by mount options such as <code>relatime</code> and <code>noatime</code>.</p>\n",
+      "headings": [
+        {
+          "id": "theory-12-file-metadata-and-timestamps",
+          "label": "12. File metadata and timestamps",
+          "depth": 2
+        }
+      ]
+    },
+    "m02/p13/s1": {
+      "markdown": "## 13. Production troubleshooting scenarios\n\n### Scenario 1: Application fails because a directory is missing\n\nError:\n\n```text\nNo such file or directory: /var/lib/myapp/uploads\n```\n\nDiagnose:\n\n```bash\nls -ld /var/lib/myapp\nnamei -l /var/lib/myapp/uploads\n```\n\nFix, after verifying the intended ownership:\n\n```bash\nsudo install -d -m 750 -o myapp -g myapp /var/lib/myapp/uploads\n```\n\nPrevent recurrence by creating required directories through Ansible, Terraform provisioning workflows, package installation, or systemd directory-management directives.\n",
+      "html": "<h3 id=\"theory-13-production-troubleshooting-scenarios\">13. Production troubleshooting scenarios</h3><h4 id=\"theory-scenario-1-application-fails-because-a-directory-is-missing\">Scenario 1: Application fails because a directory is missing</h4><p>Error:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>No such file or directory: /var/lib/myapp/uploads\n</code></pre></figure>\n<p>Diagnose:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ls -ld /var/lib/myapp\nnamei -l /var/lib/myapp/uploads\n</code></pre></figure>\n<p>Fix, after verifying the intended ownership:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo install -d -m 750 -o myapp -g myapp /var/lib/myapp/uploads\n</code></pre></figure>\n<p>Prevent recurrence by creating required directories through Ansible, Terraform provisioning workflows, package installation, or systemd directory-management directives.</p>\n",
+      "headings": [
+        {
+          "id": "theory-13-production-troubleshooting-scenarios",
+          "label": "13. Production troubleshooting scenarios",
+          "depth": 2
+        },
+        {
+          "id": "theory-scenario-1-application-fails-because-a-directory-is-missing",
+          "label": "Scenario 1: Application fails because a directory is missing",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p13/s2": {
+      "markdown": "### Scenario 2: `rm` fails despite root privileges\n\nError:\n\n```text\nOperation not permitted\n```\n\nCheck:\n\n```bash\nlsattr important.conf\nfindmnt -T important.conf\n```\n\nPossible causes include immutable attributes, filesystem restrictions, or missing capabilities.\n",
+      "html": "<h3 id=\"theory-scenario-2-rm-fails-despite-root-privileges\">Scenario 2: <code>rm</code> fails despite root privileges</h3><p>Error:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Operation not permitted\n</code></pre></figure>\n<p>Check:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsattr important.conf\nfindmnt -T important.conf\n</code></pre></figure>\n<p>Possible causes include immutable attributes, filesystem restrictions, or missing capabilities.</p>\n",
+      "headings": [
+        {
+          "id": "theory-scenario-2-rm-fails-despite-root-privileges",
+          "label": "Scenario 2: rm fails despite root privileges",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p13/s3": {
+      "markdown": "### Scenario 3: A symbolic link points to a missing target\n\n```bash\nls -l /srv/myapp/current\nreadlink /srv/myapp/current\nreadlink -f /srv/myapp/current\n```\n\nA dangling symlink can cause application startup failures.\n\nFix the target or replace the link with a verified release path.\n",
+      "html": "<h3 id=\"theory-scenario-3-a-symbolic-link-points-to-a-missing-target\">Scenario 3: A symbolic link points to a missing target</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ls -l /srv/myapp/current\nreadlink /srv/myapp/current\nreadlink -f /srv/myapp/current\n</code></pre></figure>\n<p>A dangling symlink can cause application startup failures.</p>\n<p>Fix the target or replace the link with a verified release path.</p>\n",
+      "headings": [
+        {
+          "id": "theory-scenario-3-a-symbolic-link-points-to-a-missing-target",
+          "label": "Scenario 3: A symbolic link points to a missing target",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p13/s4": {
+      "markdown": "### Scenario 4: Disk is full but `du` does not explain usage\n\nInspect:\n\n```bash\ndf -h\nsudo du -xhd1 /var\nsudo lsof +L1\n```\n\nPossible causes include deleted-but-open files, reserved filesystem blocks, or data hidden under mount points.\n\nAlso check inode exhaustion:\n\n```bash\ndf -i\n```\n\nA filesystem can run out of available inodes even when free disk capacity remains.\n",
+      "html": "<h3 id=\"theory-scenario-4-disk-is-full-but-du-does-not-explain-usage\">Scenario 4: Disk is full but <code>du</code> does not explain usage</h3><p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>df -h\nsudo du -xhd1 /var\nsudo lsof +L1\n</code></pre></figure>\n<p>Possible causes include deleted-but-open files, reserved filesystem blocks, or data hidden under mount points.</p>\n<p>Also check inode exhaustion:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>df -i\n</code></pre></figure>\n<p>A filesystem can run out of available inodes even when free disk capacity remains.</p>\n",
+      "headings": [
+        {
+          "id": "theory-scenario-4-disk-is-full-but-du-does-not-explain-usage",
+          "label": "Scenario 4: Disk is full but du does not explain usage",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p13/s5": {
+      "markdown": "### Scenario 5: Copying files changes application permissions\n\nA deployment uses:\n\n```bash\ncp -r source/ destination/\n```\n\nand unexpectedly changes metadata or ownership behavior.\n\nInspect:\n\n```bash\nstat destination/file\ngetfacl destination/file\n```\n\nUse an appropriate archive-preserving copy strategy when metadata preservation is required, and explicitly assign runtime ownership after deployment.\n",
+      "html": "<h3 id=\"theory-scenario-5-copying-files-changes-application-permissions\">Scenario 5: Copying files changes application permissions</h3><p>A deployment uses:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cp -r source/ destination/\n</code></pre></figure>\n<p>and unexpectedly changes metadata or ownership behavior.</p>\n<p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>stat destination/file\ngetfacl destination/file\n</code></pre></figure>\n<p>Use an appropriate archive-preserving copy strategy when metadata preservation is required, and explicitly assign runtime ownership after deployment.</p>\n",
+      "headings": [
+        {
+          "id": "theory-scenario-5-copying-files-changes-application-permissions",
+          "label": "Scenario 5: Copying files changes application permissions",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p14/s1": {
+      "markdown": "## 14. Hands-on practical labs\n\n**Lab completion tracker**\n\nUse the six labs below as your practical checklist.\n\n### Lab 1 · File and directory operations\n\n- Create a Linux practice workspace under your home directory\n\n- Create nested directories using mkdir -p\n\n- Create files using touch, echo and heredocs\n\n- Inspect files using ls, stat and file\n\n- Copy, rename and move test files\n\n- Delete only the designated test files\n",
+      "html": "<h3 id=\"theory-14-hands-on-practical-labs\">14. Hands-on practical labs</h3><p><strong>Lab completion tracker</strong></p>\n<p>Use the six labs below as your practical checklist.</p>\n<h4 id=\"theory-lab-1-file-and-directory-operations\">Lab 1 · File and directory operations</h4><ul>\n<li><p>Create a Linux practice workspace under your home directory</p>\n</li>\n<li><p>Create nested directories using mkdir -p</p>\n</li>\n<li><p>Create files using touch, echo and heredocs</p>\n</li>\n<li><p>Inspect files using ls, stat and file</p>\n</li>\n<li><p>Copy, rename and move test files</p>\n</li>\n<li><p>Delete only the designated test files</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-14-hands-on-practical-labs",
+          "label": "14. Hands-on practical labs",
+          "depth": 2
+        },
+        {
+          "id": "theory-lab-1-file-and-directory-operations",
+          "label": "Lab 1 · File and directory operations",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p14/s2": {
+      "markdown": "### Lab 2 · Hard links and symbolic links\n\n- Create a source file\n\n- Create a hard link and compare inode numbers\n\n- Create a symbolic link and inspect its target\n\n- Modify the source and verify both links\n\n- Remove the original pathname and observe behavior\n\n- Explain why the hard link survives\n",
+      "html": "<h3 id=\"theory-lab-2-hard-links-and-symbolic-links\">Lab 2 · Hard links and symbolic links</h3><ul>\n<li><p>Create a source file</p>\n</li>\n<li><p>Create a hard link and compare inode numbers</p>\n</li>\n<li><p>Create a symbolic link and inspect its target</p>\n</li>\n<li><p>Modify the source and verify both links</p>\n</li>\n<li><p>Remove the original pathname and observe behavior</p>\n</li>\n<li><p>Explain why the hard link survives</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-lab-2-hard-links-and-symbolic-links",
+          "label": "Lab 2 · Hard links and symbolic links",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p14/s3": {
+      "markdown": "### Lab 3 · File attributes\n\n- Identify the filesystem using findmnt\n\n- Create a disposable configuration file\n\n- Inspect attributes using lsattr\n\n- Test immutable behavior if supported\n\n- Remove the immutable attribute\n\n- Test append-only behavior if supported\n",
+      "html": "<h3 id=\"theory-lab-3-file-attributes\">Lab 3 · File attributes</h3><ul>\n<li><p>Identify the filesystem using findmnt</p>\n</li>\n<li><p>Create a disposable configuration file</p>\n</li>\n<li><p>Inspect attributes using lsattr</p>\n</li>\n<li><p>Test immutable behavior if supported</p>\n</li>\n<li><p>Remove the immutable attribute</p>\n</li>\n<li><p>Test append-only behavior if supported</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-lab-3-file-attributes",
+          "label": "Lab 3 · File attributes",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p14/s4": {
+      "markdown": "### Lab 4 · FHS exploration\n\n- Inspect /etc, /var, /usr and /opt\n\n- Locate SSH server configuration\n\n- Locate application and system logs\n\n- Inspect /proc and /sys\n\n- Find the executable path of python3\n\n- Document appropriate locations for application code, config and data\n",
+      "html": "<h3 id=\"theory-lab-4-fhs-exploration\">Lab 4 · FHS exploration</h3><ul>\n<li><p>Inspect /etc, /var, /usr and /opt</p>\n</li>\n<li><p>Locate SSH server configuration</p>\n</li>\n<li><p>Locate application and system logs</p>\n</li>\n<li><p>Inspect /proc and /sys</p>\n</li>\n<li><p>Find the executable path of python3</p>\n</li>\n<li><p>Document appropriate locations for application code, config and data</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-lab-4-fhs-exploration",
+          "label": "Lab 4 · FHS exploration",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p14/s5": {
+      "markdown": "### Lab 5 · Production deployment structure\n\n- Create an isolated application release directory\n\n- Create two release versions\n\n- Create a current symbolic link\n\n- Switch current to the new release\n\n- Verify the target and simulate rollback\n\n- Explain atomic rename limitations\n",
+      "html": "<h3 id=\"theory-lab-5-production-deployment-structure\">Lab 5 · Production deployment structure</h3><ul>\n<li><p>Create an isolated application release directory</p>\n</li>\n<li><p>Create two release versions</p>\n</li>\n<li><p>Create a current symbolic link</p>\n</li>\n<li><p>Switch current to the new release</p>\n</li>\n<li><p>Verify the target and simulate rollback</p>\n</li>\n<li><p>Explain atomic rename limitations</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-lab-5-production-deployment-structure",
+          "label": "Lab 5 · Production deployment structure",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p14/s6": {
+      "markdown": "### Lab 6 · Troubleshooting\n\n- Create a deliberately dangling symbolic link\n\n- Diagnose it with readlink and ls\n\n- Create a missing-directory failure\n\n- Repair it safely\n\n- Inspect disk and inode utilization\n\n- Document root cause and prevention\n\n \n",
+      "html": "<h3 id=\"theory-lab-6-troubleshooting\">Lab 6 · Troubleshooting</h3><ul>\n<li><p>Create a deliberately dangling symbolic link</p>\n</li>\n<li><p>Diagnose it with readlink and ls</p>\n</li>\n<li><p>Create a missing-directory failure</p>\n</li>\n<li><p>Repair it safely</p>\n</li>\n<li><p>Inspect disk and inode utilization</p>\n</li>\n<li><p>Document root cause and prevention</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-lab-6-troubleshooting",
+          "label": "Lab 6 · Troubleshooting",
+          "depth": 3
+        }
+      ]
+    },
+    "m02/p15/s1": {
+      "markdown": "## 15. Interview questions\n\nTry answering each question before checking your notes.\n\n- What is the difference between a file and an inode?\n\n- What is the difference between cp -r and cp -a?\n\n- Why is mv fast on the same filesystem?\n\n- Can hard links cross filesystems?\n\n- What happens when the target of a symlink is deleted?\n\n- Why might deleting a large log file not free space?\n\n- What does chattr +i do?\n\n- What is the difference between /etc and /var?\n\n- What is the difference between mtime and ctime?\n\n- Why can a filesystem be full when df -h shows free space?\n\n- How do you safely deploy using symlinks?\n\n- Why use absolute paths in deployment scripts?\n",
+      "html": "<h3 id=\"theory-15-interview-questions\">15. Interview questions</h3><p>Try answering each question before checking your notes.</p>\n<ul>\n<li><p>What is the difference between a file and an inode?</p>\n</li>\n<li><p>What is the difference between cp -r and cp -a?</p>\n</li>\n<li><p>Why is mv fast on the same filesystem?</p>\n</li>\n<li><p>Can hard links cross filesystems?</p>\n</li>\n<li><p>What happens when the target of a symlink is deleted?</p>\n</li>\n<li><p>Why might deleting a large log file not free space?</p>\n</li>\n<li><p>What does chattr +i do?</p>\n</li>\n<li><p>What is the difference between /etc and /var?</p>\n</li>\n<li><p>What is the difference between mtime and ctime?</p>\n</li>\n<li><p>Why can a filesystem be full when df -h shows free space?</p>\n</li>\n<li><p>How do you safely deploy using symlinks?</p>\n</li>\n<li><p>Why use absolute paths in deployment scripts?</p>\n</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-15-interview-questions",
+          "label": "15. Interview questions",
+          "depth": 2
+        }
+      ]
+    },
+    "m02/p16/s1": {
+      "markdown": "## 16. Essential command reference\n\n| Command    | Purpose                                |\n| ---------- | -------------------------------------- |\n| `pwd`      | Print working directory                |\n| `cd`       | Change directory                       |\n| `ls`       | List directory contents                |\n| `mkdir`    | Create directory                       |\n| `rmdir`    | Remove empty directory                 |\n| `touch`    | Create file or update timestamps       |\n| `cat`      | Display or concatenate files           |\n| `less`     | Read files interactively               |\n| `head`     | Read beginning of file                 |\n| `tail`     | Read end of file                       |\n| `cp`       | Copy files/directories                 |\n| `mv`       | Move or rename                         |\n| `rm`       | Remove files/directories               |\n| `ln`       | Create hard links                      |\n| `ln -s`    | Create symbolic links                  |\n| `readlink` | Read symbolic link target              |\n| `stat`     | Inspect metadata                       |\n| `file`     | Identify file type                     |\n| `find`     | Search filesystem                      |\n| `locate`   | Search indexed filenames               |\n| `du`       | Estimate directory/file usage          |\n| `df`       | Show filesystem capacity               |\n| `lsattr`   | Inspect filesystem attributes          |\n| `chattr`   | Modify supported filesystem attributes |\n| `findmnt`  | Inspect mounts                         |\n| `namei`    | Resolve path components                |\n| `rsync`    | Synchronize files and directories      |\n| `getfacl`  | Inspect ACLs                           |\n",
+      "html": "<h3 id=\"theory-16-essential-command-reference\">16. Essential command reference</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Command</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>pwd</code></td>\n<td>Print working directory</td>\n</tr>\n<tr>\n<td><code>cd</code></td>\n<td>Change directory</td>\n</tr>\n<tr>\n<td><code>ls</code></td>\n<td>List directory contents</td>\n</tr>\n<tr>\n<td><code>mkdir</code></td>\n<td>Create directory</td>\n</tr>\n<tr>\n<td><code>rmdir</code></td>\n<td>Remove empty directory</td>\n</tr>\n<tr>\n<td><code>touch</code></td>\n<td>Create file or update timestamps</td>\n</tr>\n<tr>\n<td><code>cat</code></td>\n<td>Display or concatenate files</td>\n</tr>\n<tr>\n<td><code>less</code></td>\n<td>Read files interactively</td>\n</tr>\n<tr>\n<td><code>head</code></td>\n<td>Read beginning of file</td>\n</tr>\n<tr>\n<td><code>tail</code></td>\n<td>Read end of file</td>\n</tr>\n<tr>\n<td><code>cp</code></td>\n<td>Copy files/directories</td>\n</tr>\n<tr>\n<td><code>mv</code></td>\n<td>Move or rename</td>\n</tr>\n<tr>\n<td><code>rm</code></td>\n<td>Remove files/directories</td>\n</tr>\n<tr>\n<td><code>ln</code></td>\n<td>Create hard links</td>\n</tr>\n<tr>\n<td><code>ln -s</code></td>\n<td>Create symbolic links</td>\n</tr>\n<tr>\n<td><code>readlink</code></td>\n<td>Read symbolic link target</td>\n</tr>\n<tr>\n<td><code>stat</code></td>\n<td>Inspect metadata</td>\n</tr>\n<tr>\n<td><code>file</code></td>\n<td>Identify file type</td>\n</tr>\n<tr>\n<td><code>find</code></td>\n<td>Search filesystem</td>\n</tr>\n<tr>\n<td><code>locate</code></td>\n<td>Search indexed filenames</td>\n</tr>\n<tr>\n<td><code>du</code></td>\n<td>Estimate directory/file usage</td>\n</tr>\n<tr>\n<td><code>df</code></td>\n<td>Show filesystem capacity</td>\n</tr>\n<tr>\n<td><code>lsattr</code></td>\n<td>Inspect filesystem attributes</td>\n</tr>\n<tr>\n<td><code>chattr</code></td>\n<td>Modify supported filesystem attributes</td>\n</tr>\n<tr>\n<td><code>findmnt</code></td>\n<td>Inspect mounts</td>\n</tr>\n<tr>\n<td><code>namei</code></td>\n<td>Resolve path components</td>\n</tr>\n<tr>\n<td><code>rsync</code></td>\n<td>Synchronize files and directories</td>\n</tr>\n<tr>\n<td><code>getfacl</code></td>\n<td>Inspect ACLs</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-16-essential-command-reference",
+          "label": "16. Essential command reference",
+          "depth": 2
+        }
+      ]
+    },
+    "m02/p17/s1": {
+      "markdown": "## 17. Production readiness checklist\n\nYou should be able to:\n\n- Create, copy, move, rename, and delete files safely.\n- Explain absolute and relative paths.\n- Understand inodes and directory entries.\n- Distinguish hard links from symbolic links.\n- Inspect file types, sizes, timestamps, and metadata.\n- Use `find` to locate files based on conditions.\n- Explain and safely use filesystem attributes.\n- Understand the purpose of major FHS directories.\n- Design an application directory layout separating code, configuration, logs, and persistent data.\n- Troubleshoot dangling links, missing directories, disk-space problems, and deleted-but-open files.\n- Build a versioned deployment structure with a rollback strategy.\n\n**Final project:** Create a production-style Linux application directory structure with versioned releases, a `current` symbolic link, separate configuration and data directories, and a safe rollback demonstration. Verify each step using `stat`, `readlink`, `findmnt`, and `ls`.\n\nThe next module is **Linux File Permission Management**, covering `chmod`, `chown`, `chgrp`, `umask`, ACLs, setuid, setgid, sticky bits, permission evaluation, and real production security scenarios.\n",
+      "html": "<h3 id=\"theory-17-production-readiness-checklist\">17. Production readiness checklist</h3><p>You should be able to:</p>\n<ul>\n<li>Create, copy, move, rename, and delete files safely.</li>\n<li>Explain absolute and relative paths.</li>\n<li>Understand inodes and directory entries.</li>\n<li>Distinguish hard links from symbolic links.</li>\n<li>Inspect file types, sizes, timestamps, and metadata.</li>\n<li>Use <code>find</code> to locate files based on conditions.</li>\n<li>Explain and safely use filesystem attributes.</li>\n<li>Understand the purpose of major FHS directories.</li>\n<li>Design an application directory layout separating code, configuration, logs, and persistent data.</li>\n<li>Troubleshoot dangling links, missing directories, disk-space problems, and deleted-but-open files.</li>\n<li>Build a versioned deployment structure with a rollback strategy.</li>\n</ul>\n<p><strong>Final project:</strong> Create a production-style Linux application directory structure with versioned releases, a <code>current</code> symbolic link, separate configuration and data directories, and a safe rollback demonstration. Verify each step using <code>stat</code>, <code>readlink</code>, <code>findmnt</code>, and <code>ls</code>.</p>\n<p>The next module is <strong>Linux File Permission Management</strong>, covering <code>chmod</code>, <code>chown</code>, <code>chgrp</code>, <code>umask</code>, ACLs, setuid, setgid, sticky bits, permission evaluation, and real production security scenarios.</p>\n",
+      "headings": [
+        {
+          "id": "theory-17-production-readiness-checklist",
+          "label": "17. Production readiness checklist",
+          "depth": 2
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "l_2_guide",
+      "routes": [
+        "m02/overview/s1",
+        "m02/p1/s1",
+        "m02/p1/s2",
+        "m02/p2/s1",
+        "m02/p3/s1",
+        "m02/p3/s2",
+        "m02/p3/s3",
+        "m02/p3/s4",
+        "m02/p4/s1",
+        "m02/p5/s1",
+        "m02/p5/s2",
+        "m02/p5/s3",
+        "m02/p5/s4",
+        "m02/p6/s1",
+        "m02/p6/s2",
+        "m02/p7/s1",
+        "m02/p7/s2",
+        "m02/p7/s3",
+        "m02/p7/s4",
+        "m02/p7/s5",
+        "m02/p8/s1",
+        "m02/p8/s2",
+        "m02/p8/s3",
+        "m02/p8/s4",
+        "m02/p9/s1",
+        "m02/p9/s2",
+        "m02/p9/s3",
+        "m02/p9/s4",
+        "m02/p9/s5",
+        "m02/p10/s1",
+        "m02/p10/s2",
+        "m02/p10/s3",
+        "m02/p10/s4",
+        "m02/p10/s5",
+        "m02/p11/s1",
+        "m02/p11/s2",
+        "m02/p11/s3",
+        "m02/p12/s1",
+        "m02/p13/s1",
+        "m02/p13/s2",
+        "m02/p13/s3",
+        "m02/p13/s4",
+        "m02/p13/s5",
+        "m02/p14/s1",
+        "m02/p14/s2",
+        "m02/p14/s3",
+        "m02/p14/s4",
+        "m02/p14/s5",
+        "m02/p14/s6",
+        "m02/p15/s1",
+        "m02/p16/s1",
+        "m02/p17/s1"
+      ],
+      "characters": 31728
+    }
+  ]
+}

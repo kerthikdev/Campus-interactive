@@ -171,7 +171,7 @@ export function BlogDetailPage() {
       }
 
       if (line.startsWith('# ')) {
-        nodes.push(<h1 key={idx} className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white mt-8 mb-4">{line.slice(2)}</h1>);
+        nodes.push(<h1 key={idx} className="text-2xl sm:text-3xl font-semibold text-gray-900 dark:text-white mt-8 mb-4">{line.slice(2)}</h1>);
       } else if (line.startsWith('## ')) {
         nodes.push(<h2 key={idx} className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mt-6 mb-3">{line.slice(3)}</h2>);
       } else if (line.startsWith('### ')) {
@@ -216,7 +216,7 @@ export function BlogDetailPage() {
               <Badge variant="purple">{blog.category}</Badge>
               {blog.isFeatured && <Badge variant="warning">⭐ Featured Article</Badge>}
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white leading-tight mb-4">
+            <h1 className="text-2xl sm:text-3xl font-semibold text-gray-900 dark:text-white leading-tight mb-4">
               {blog.title}
             </h1>
             <p className="text-base sm:text-lg text-gray-600 dark:text-gray-400 leading-relaxed mb-6">

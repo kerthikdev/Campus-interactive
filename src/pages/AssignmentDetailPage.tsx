@@ -153,7 +153,7 @@ export function AssignmentDetailPage() {
             </div>
             <h1 className="text-2xl font-bold text-gray-900 dark:text-white leading-tight">{assignment.title}</h1>
             <div className="flex items-center gap-2 mt-3">
-              <Avatar src={trainerUser?.avatar} name={assignment.trainerName} size="sm" />
+              <Avatar role="trainer" src={trainerUser?.avatar} name={assignment.trainerName} size="sm" />
               <span className="text-sm text-gray-600 dark:text-gray-400">Assigned by <strong className="text-gray-900 dark:text-white">{assignment.trainerName}</strong></span>
             </div>
           </div>

@@ -13,13 +13,15 @@ interface StatCardProps {
 }
 
 export function StatCard({ title, value, icon, iconBg = 'bg-primary-100 dark:bg-primary-900/30', change, className, onClick }: StatCardProps) {
+  const Surface = onClick ? 'button' : 'div';
   return (
-    <div
-      className={cn('bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm p-5 flex items-start gap-4', onClick && 'cursor-pointer hover:shadow-md hover:-translate-y-0.5 transition-all duration-200', className)}
+    <Surface
+      type={onClick ? 'button' : undefined}
+      className={cn('bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 shadow-none p-5 w-full text-left flex items-start gap-4', onClick && 'cursor-pointer hover:border-primary-300 transition-all duration-200', className)}
       onClick={onClick}
     >
-      <div className={cn('w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0', iconBg)}>
-        {icon}
+      <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 bg-primary-50 text-primary-700 dark:bg-gray-700 dark:text-primary-200">
+        {React.isValidElement<{className?: string}>(icon) ? React.cloneElement(icon, {className: 'w-5 h-5 text-current'}) : icon}
       </div>
       <div className="flex-1 min-w-0">
         <p className="text-sm text-gray-500 dark:text-gray-400 font-medium">{title}</p>
@@ -32,6 +34,6 @@ export function StatCard({ title, value, icon, iconBg = 'bg-primary-100 dark:bg-
           </div>
         )}
       </div>
-    </div>
+    </Surface>
   );
 }

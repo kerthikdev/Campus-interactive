@@ -1,3 +1,4 @@
+import { apiFetch } from './api';
 /**
  * Dynamic User Progress Store (Per-Student Isolation & MongoDB Sync)
  * Ensures every registered student has completely independent dynamic progress.
@@ -5,6 +6,11 @@
 
 export interface UserProgressData {
   userId: string;
+  initialized?: boolean;
+  lessonCompletion?: Record<string,boolean>;
+  guideCheckpointChanges?: Record<string,Record<string,boolean>>;
+  enrolledCourseIds?: string[];
+  guideCheckpoints?: Record<string,string[]>;
   completedLessons?: string[];
   completedTasks?: string[];
   submittedAssignments?: string[];
@@ -36,6 +42,8 @@ export function getUserCompletedLessons(userId: string): Set<string> {
 
 export function saveUserCompletedLessons(userId: string, lessons: Set<string>) {
   if (!userId) return;
+  const previous=getUserCompletedLessons(userId);
+  const changes=Object.fromEntries([...new Set([...previous,...lessons])].filter(id=>previous.has(id)!==lessons.has(id)).map(id=>[id,lessons.has(id)]));
   const list = Array.from(lessons);
   try {
     localStorage.setItem(getScopedKey(userId, 'completed_lessons'), JSON.stringify(list));
@@ -43,7 +51,7 @@ export function saveUserCompletedLessons(userId: string, lessons: Set<string>) {
     console.warn('Failed to save completed lessons locally:', e);
   }
   // Asynchronously sync to MongoDB Atlas
-  pushProgressToBackend(userId, { completedLessons: list });
+  pushProgressToBackend(userId, { lessonCompletion: changes });
 }
 
 // ─── COMPLETED PRACTICAL TASKS ───────────────────────────────────────────────
@@ -329,30 +337,45 @@ export function saveUserEnrolled(userId: string, enrolled: boolean) {
 export async function fetchUserProgressFromBackend(userId: string): Promise<UserProgressData | null> {
   if (!userId) return null;
   try {
-    const res = await fetch(`/api/students/${userId}/progress`);
+    if(hasPendingProgress(userId)&&!await flushPendingProgress(userId))return null;
+    const res = await apiFetch(`/api/students/${userId}/progress`);
     if (res.ok) {
-      const data: UserProgressData = await res.json();
+      let data: UserProgressData = await res.json();
+      if(data.initialized===false) {
+        // Preserve a legacy browser cache before hydrating from the new SQL store.
+        const keys=['completed_lessons','completed_tasks','submitted_assignments','submitted_projects','custom_notes','study_minutes','study_history','linux_enrolled','guide_checkpoints','current_streak','longest_streak'];
+        if(keys.some(key=>localStorage.getItem(getScopedKey(userId,key))!==null)){
+        const snapshot:Partial<UserProgressData>={completedLessons:[...getUserCompletedLessons(userId)],completedTasks:[...getUserCompletedTasks(userId)],submittedAssignments:[...getUserSubmittedAssignments(userId)],submittedProjects:getUserSubmittedProjects(userId),customNotes:getUserCustomNotes(userId),guideCheckpoints:getGuideCheckpoints(userId),streak:getUserStreak(userId).currentStreak,longestStreak:getUserStreak(userId).longestStreak,studyMinutes:getUserStudyMinutes(userId),studyHistory:getUserStudyHistory(userId),isEnrolled:getUserEnrolled(userId)};
+        const imported=await apiFetch(`/api/students/${userId}/progress`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(snapshot)});
+        if(!imported.ok)return null;
+        const refreshed=await apiFetch(`/api/students/${userId}/progress`);
+        if(!refreshed.ok)return null;
+        data=await refreshed.json();
+        }
+      }
 
+      if(data.enrolledCourseIds)localStorage.setItem(getScopedKey(userId,'enrolled_course_ids'),JSON.stringify(data.enrolledCourseIds));
+      if(data.guideCheckpoints)localStorage.setItem(getScopedKey(userId,'guide_checkpoints'),JSON.stringify(data.guideCheckpoints));
       // Hydrate local cache if backend has newer data
-      if (data.completedLessons?.length) {
+      if (data.completedLessons !== undefined) {
         localStorage.setItem(getScopedKey(userId, 'completed_lessons'), JSON.stringify(data.completedLessons));
       }
-      if (data.completedTasks?.length) {
+      if (data.completedTasks !== undefined) {
         localStorage.setItem(getScopedKey(userId, 'completed_tasks'), JSON.stringify(data.completedTasks));
       }
-      if (data.submittedAssignments?.length) {
+      if (data.submittedAssignments !== undefined) {
         localStorage.setItem(getScopedKey(userId, 'submitted_assignments'), JSON.stringify(data.submittedAssignments));
       }
-      if (data.submittedProjects && Object.keys(data.submittedProjects).length) {
+      if (data.submittedProjects !== undefined) {
         localStorage.setItem(getScopedKey(userId, 'submitted_projects'), JSON.stringify(data.submittedProjects));
       }
-      if (data.customNotes && Object.keys(data.customNotes).length) {
+      if (data.customNotes !== undefined) {
         localStorage.setItem(getScopedKey(userId, 'custom_notes'), JSON.stringify(data.customNotes));
       }
-      if (data.studyMinutes) {
+      if (data.studyMinutes !== undefined) {
         localStorage.setItem(getScopedKey(userId, 'study_minutes'), String(data.studyMinutes));
       }
-      if (data.studyHistory && Object.keys(data.studyHistory).length) {
+      if (data.studyHistory !== undefined) {
         localStorage.setItem(getScopedKey(userId, 'study_history'), JSON.stringify(data.studyHistory));
       }
       if (data.streak !== undefined) {
@@ -373,15 +396,43 @@ export async function fetchUserProgressFromBackend(userId: string): Promise<User
   return null;
 }
 
-export async function pushProgressToBackend(userId: string, update: Partial<UserProgressData>) {
-  if (!userId) return;
+const progressWrites=new Map<string,Promise<boolean>>();
+const pendingKey=(userId:string)=>getScopedKey(userId,'pending_progress');
+export function hasPendingProgress(userId:string){try{return Boolean(localStorage.getItem(pendingKey(userId)));}catch{return false;}}
+function signalSync(){if(typeof window!=='undefined')window.dispatchEvent(new Event('oriviancampus:progress-sync'));}
+export function flushPendingProgress(userId:string):Promise<boolean>{
+ const previous=progressWrites.get(userId)||Promise.resolve(true);
+ const next=previous.catch(()=>false).then(async()=>{
+  const raw=localStorage.getItem(pendingKey(userId));if(!raw)return true;
   try {
-    await fetch(`/api/students/${userId}/progress`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(update)
-    });
-  } catch {
-    // Fail silently in offline/sandbox mode; local scoped storage handles immediate persistence
-  }
+   const response=await apiFetch(`/api/students/${userId}/progress`,{method:'POST',headers:{'Content-Type':'application/json'},body:raw});
+   if(!response.ok)throw new Error('Progress sync failed.');
+   if(localStorage.getItem(pendingKey(userId))===raw)localStorage.removeItem(pendingKey(userId));
+   signalSync();return true;
+  }catch{signalSync();return false;}
+ });
+ progressWrites.set(userId,next);return next;
+}
+export async function pushProgressToBackend(userId:string,update:Partial<UserProgressData>){
+ if(!userId)return;
+ try {const previous=JSON.parse(localStorage.getItem(pendingKey(userId))||'{}');const merged={...previous,...update};if(update.lessonCompletion)merged.lessonCompletion={...previous.lessonCompletion,...update.lessonCompletion};if(update.guideCheckpoints)merged.guideCheckpoints={...previous.guideCheckpoints,...update.guideCheckpoints};if(update.guideCheckpointChanges){merged.guideCheckpointChanges={...previous.guideCheckpointChanges};for(const [guide,changes] of Object.entries(update.guideCheckpointChanges))merged.guideCheckpointChanges[guide]={...previous.guideCheckpointChanges?.[guide],...changes};}localStorage.setItem(pendingKey(userId),JSON.stringify(merged));signalSync();await flushPendingProgress(userId);}catch{signalSync();}
+}
+export function getUserEnrolledCourseIds(userId:string):string[]{try{return JSON.parse(localStorage.getItem(getScopedKey(userId,'enrolled_course_ids'))||'[]');}catch{return [];}}
+export function saveUserEnrolledCourseIds(userId:string,ids:string[]){localStorage.setItem(getScopedKey(userId,'enrolled_course_ids'),JSON.stringify([...new Set(ids)]));void pushProgressToBackend(userId,{enrolledCourseIds:[...new Set(ids)]});}
+
+// Reading checkpoints stay separate from academic lesson completion.
+export function getGuideCheckpoints(userId:string):Record<string,string[]> {
+  try{
+    const value:unknown=JSON.parse(localStorage.getItem(getScopedKey(userId,'guide_checkpoints'))||'{}');
+    if(!value||typeof value!=='object'||Array.isArray(value))return {};
+    return Object.fromEntries(Object.entries(value).filter(([,ids])=>Array.isArray(ids)&&ids.every(id=>typeof id==='string')).map(([key,ids])=>[key,[...new Set(ids as string[])]]));
+  }catch{return {};}
+}
+export function saveGuideCheckpoints(userId:string,guideId:string,partIds:string[]) {
+  const all=getGuideCheckpoints(userId);const previous=new Set(all[guideId]||[]);const next=new Set(partIds);
+  const changes=Object.fromEntries([...new Set([...previous,...next])].filter(id=>previous.has(id)!==next.has(id)).map(id=>[id,next.has(id)]));
+  const checkpoints={...all,[guideId]:[...next]};
+  localStorage.setItem(getScopedKey(userId,'guide_checkpoints'),JSON.stringify(checkpoints));
+  void pushProgressToBackend(userId,{guideCheckpointChanges:{[guideId]:changes}});
+  return checkpoints;
 }

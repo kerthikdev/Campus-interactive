@@ -1,0 +1,9 @@
+export type Plan={id:string;name:string;version:number;interval:string;currency:string;priceMinor:number;adminLimit:number;trainerLimit:number;studentLimit:number;trialDays:number};
+export type Seats=Record<'admin'|'trainer'|'student',{used:number;limit:number}>;
+export type Subscription={organizationId:string;plan:Plan;status:string;startsAt:string;periodEnd:string;trialEnd:string|null;scheduledCancel:boolean};
+export type Organization={id:string;name:string;contactName:string;contactEmail:string;billingEmail?:string;country:string;timezone:string;access:string;accessReason:string|null;revision:number;createdAt:string;primaryAdmin:{name:string;email:string}|null;subscription:Subscription|null;usage:Seats;balances?:Record<string,number>;internalNotes?:string};
+export type Invoice={id:string;number:string;organizationId:string;currency:string;totalMinor:number;paidMinor:number;balanceMinor:number;status:string;issuedAt:string;dueAt:string;lines:{description:string;quantity:number;unit_minor:number}[]};
+export type Payment={id:string;organizationId:string;invoiceId:string;amountMinor:number;currency:string;reference:string;receivedAt:string;evidence:string;status:string};
+export type AdminRecord={id:string;organizationId:string;organizationName:string;userId:string;name:string;email:string;enabled:boolean;primary:boolean};
+export type AdminInvite={id:string;organizationId:string;organizationName:string;email:string;status:string;expiresAt:string};
+export type FreshInvite={id:string;email:string;code:string;expiresAt:string};

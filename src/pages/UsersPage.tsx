@@ -1,3 +1,4 @@
+import {avatarRoleFor} from '../lib/avatarIdentity';
 import React, { useState } from 'react';
 import {
   Users, Search, Plus, Shield, GraduationCap, UserCheck,
@@ -102,7 +103,7 @@ export function UsersPage() {
         ].map(s => (
           <div key={s.label} className={`${s.bg} p-4 rounded-xl border border-gray-100 dark:border-gray-800`}>
             <p className="text-xs font-semibold text-gray-500 dark:text-gray-400">{s.label}</p>
-            <p className={`text-2xl font-black mt-1 ${s.color}`}>{s.value}</p>
+            <p className={`text-2xl font-semibold mt-1 ${s.color}`}>{s.value}</p>
           </div>
         ))}
       </div>
@@ -155,7 +156,7 @@ export function UsersPage() {
                 <tr key={userItem.id} className="hover:bg-gray-50/70 dark:hover:bg-gray-800/40 transition-colors">
                   <td className="p-4">
                     <div className="flex items-center gap-3">
-                      <Avatar src={userItem.avatar} name={userItem.name} size="sm" />
+                      <Avatar role={avatarRoleFor(userItem)} src={userItem.avatar} name={userItem.name} size="sm" />
                       <div>
                         <p className="font-bold text-gray-900 dark:text-white leading-tight">{userItem.name}</p>
                         <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{userItem.email}</p>
@@ -194,7 +195,7 @@ export function UsersPage() {
                           'px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors',
                           userItem.isActive
                             ? 'border-gray-200 dark:border-gray-700 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/40'
-                            : 'border-green-200 text-green-600 hover:bg-green-50'
+                            : 'border-primary-200 text-primary-600 hover:bg-primary-50'
                         )}
                       >
                         {userItem.isActive ? 'Suspend' : 'Activate'}
@@ -212,7 +213,7 @@ export function UsersPage() {
       {showAddModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={() => setShowAddModal(false)} />
-          <div className="relative bg-white dark:bg-gray-800 rounded-2xl shadow-2xl w-full max-w-md p-6 animate-fade-in">
+          <div className="relative bg-white dark:bg-gray-800 rounded-2xl shadow-lg w-full max-w-md p-6 animate-fade-in">
             <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4">Provision New User</h2>
             <div className="space-y-4">
               <div>

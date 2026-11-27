@@ -1,6 +1,6 @@
 from typing import List, Optional
 from datetime import datetime
-from pydantic import BaseModel
+from pydantic import BaseModel,Field
 
 class Token(BaseModel):
     access_token: str
@@ -10,10 +10,11 @@ class Token(BaseModel):
     name: str
 
 class LoginRequest(BaseModel):
-    email: str
-    password: str
+    email: str = Field(max_length=254)
+    password: str = Field(max_length=1024)
 
 class RegisterRequest(BaseModel):
+    referral_code: str
     name: str
     email: str
     password: Optional[str] = ""

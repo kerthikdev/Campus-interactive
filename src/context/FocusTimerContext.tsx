@@ -1,7 +1,8 @@
 import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
+import { getStudyGoal, saveStudyGoal } from '../lib/studyPreferences';
 import { useAuth } from './AuthContext';
 import {
-  getUserStudyMinutes,
+  fetchUserProgressFromBackend,
   getUserStudyHistory,
   getUserStreak,
   recordUserStudyActivity,
@@ -15,6 +16,7 @@ interface FocusTimerContextType {
   activeStatusText: string;
   todayMinutes: number;
   dailyGoalMinutes: number;
+  updateDailyGoal: (minutes: number) => boolean;
   currentStreak: number;
   longestStreak: number;
   studyHistory: Record<string, number>;
@@ -34,7 +36,7 @@ export function FocusTimerProvider({ children }: { children: React.ReactNode }) 
   const [isUserActive, setIsUserActive] = useState<boolean>(true);
   const [timerSeconds, setTimerSeconds] = useState<number>(0);
   const [todayMinutes, setTodayMinutes] = useState<number>(0);
-  const [dailyGoalMinutes] = useState<number>(180); // 3h daily goal
+  const [dailyGoalMinutes, setDailyGoalMinutes] = useState(() => getStudyGoal(currentUserId));
   const [currentStreak, setCurrentStreak] = useState<number>(0);
   const [longestStreak, setLongestStreak] = useState<number>(0);
   const [studyHistory, setStudyHistory] = useState<Record<string, number>>({});
@@ -47,9 +49,10 @@ export function FocusTimerProvider({ children }: { children: React.ReactNode }) 
   useEffect(() => {
     if (!currentUserId) return;
 
+    setDailyGoalMinutes(getStudyGoal(currentUserId));
     const history = getUserStudyHistory(currentUserId);
     const todayStr = getLocalDateString(new Date());
-    const minsToday = history[todayStr] ?? getUserStudyMinutes(currentUserId);
+    const minsToday = history[todayStr] || 0;
     const streaks = getUserStreak(currentUserId);
 
     setStudyHistory(history);
@@ -58,6 +61,20 @@ export function FocusTimerProvider({ children }: { children: React.ReactNode }) 
     setCurrentStreak(streaks.currentStreak);
     setLongestStreak(streaks.longestStreak);
     lastActivityRef.current = Date.now();
+    secondAccumulatorRef.current = 0;
+    let active = true;
+    if (user?.role === 'student' && !user.managementRole) fetchUserProgressFromBackend(currentUserId).then(() => {
+      if (!active) return;
+      const savedHistory = getUserStudyHistory(currentUserId);
+      const savedMinutes = savedHistory[getLocalDateString()] || 0;
+      const savedStreak = getUserStreak(currentUserId);
+      setStudyHistory(savedHistory);
+      setTodayMinutes(previous => Math.max(previous, savedMinutes));
+      setTimerSeconds(previous => Math.max(previous, savedMinutes * 60));
+      setCurrentStreak(savedStreak.currentStreak);
+      setLongestStreak(savedStreak.longestStreak);
+    });
+    return () => { active = false; };
   }, [currentUserId]);
 
   // Activity handler: triggered by scrolling, reading, clicking, typing, touching
@@ -130,7 +147,7 @@ export function FocusTimerProvider({ children }: { children: React.ReactNode }) 
       const isVisible = isDocumentVisibleRef.current;
 
       // User is active if tab is visible AND last interaction was within idle threshold
-      const activelyLearning = isVisible && timeSinceActivity < IDLE_TIMEOUT_MS;
+      const activelyLearning = !user?.managementRole && user?.role === 'student' && isVisible && timeSinceActivity < IDLE_TIMEOUT_MS;
 
       setIsUserActive(activelyLearning);
 
@@ -155,7 +172,12 @@ export function FocusTimerProvider({ children }: { children: React.ReactNode }) 
     }, 1000);
 
     return () => clearInterval(interval);
-  }, [currentUserId]);
+  }, [currentUserId, user?.managementRole, user?.role]);
+
+  const updateDailyGoal = (minutes: number) => {
+    try { saveStudyGoal(currentUserId, minutes); setDailyGoalMinutes(minutes); return true; }
+    catch { return false; }
+  };
 
   const formatTimer = (totalSecs: number) => {
     const hrs = Math.floor(totalSecs / 3600);
@@ -184,6 +206,7 @@ export function FocusTimerProvider({ children }: { children: React.ReactNode }) 
         activeStatusText: isUserActive ? 'Actively Reading & Learning' : 'Idle (Paused)',
         todayMinutes,
         dailyGoalMinutes,
+        updateDailyGoal,
         currentStreak,
         longestStreak,
         studyHistory,

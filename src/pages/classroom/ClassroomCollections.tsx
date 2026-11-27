@@ -1,0 +1,8 @@
+import React,{useState} from 'react';
+import {Star,Folder,LayoutTemplate} from 'lucide-react';
+import type {BoardPreferences} from '../../lib/classroomFeatures';
+import {Button} from '../../components/ui/Button';
+export function ClassroomCollections({preferences,filter,setFilter,save,busy}:{preferences:BoardPreferences;filter:string;setFilter:(value:string)=>void;save:(value:BoardPreferences)=>Promise<void>;busy:boolean}){
+ const [name,setName]=useState(''),[error,setError]=useState('');
+ return <section className="classroom-collections"><nav aria-label="Personal board collections">{[{id:'all',title:'All boards'},{id:'favorites',title:'Favorites',icon:Star},{id:'templates',title:'My templates',icon:LayoutTemplate},{id:'unfiled',title:'Unfiled',icon:Folder},...preferences.folders.map(folder=>({id:'folder:'+folder,title:folder,icon:Folder}))].map(item=><button type="button" aria-pressed={filter===item.id} key={item.id} onClick={()=>setFilter(item.id)}>{item.icon&&<item.icon size={14}/>} {item.title}</button>)}</nav><form onSubmit={async e=>{e.preventDefault();setError('');const folder=name.trim();if(!folder||preferences.folders.includes(folder)){setError('Use a new folder name.');return;}try{await save({...preferences,folders:[...preferences.folders,folder]});setName('');setFilter('folder:'+folder);}catch(e){setError((e as Error).message);}}}><input required maxLength={80} aria-label="New board folder" placeholder="New folder…" value={name} onChange={e=>setName(e.target.value)}/><Button disabled={busy} size="sm" type="submit" variant="outline">Add folder</Button></form>{error&&<p role="alert">{error}</p>}</section>;
+}

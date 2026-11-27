@@ -4,16 +4,15 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
 
 # ─── MONGODB ATLAS CONFIGURATION ──────────────────────────────────────────────
-DEFAULT_MONGO_URI = (
-    "mongodb+srv://admin:admin@mongo.s2gflbj.mongodb.net/orivianlabs?retryWrites=true&w=majority&appName=mongo"
-)
-MONGO_URI = os.getenv("MONGODB_URI", os.getenv("MONGO_URI", DEFAULT_MONGO_URI))
+# Optional integration: no embedded credentials or implicit remote connection.
+MONGO_URI = os.getenv("MONGODB_URI", os.getenv("MONGO_URI", ""))
 MONGO_DB_NAME = os.getenv("MONGODB_DB_NAME", os.getenv("MONGO_DB_NAME", "orivianlabs"))
 
 mongo_client = None
 
 def get_mongo_db():
     global mongo_client
+    if not MONGO_URI:return None
     if mongo_client is None:
         try:
             mongo_client = MongoClient(MONGO_URI, serverSelectionTimeoutMS=5000)
@@ -27,7 +26,8 @@ def get_mongo_db():
         return None
 
 # ─── SQLALCHEMY / SQLITE COMPATIBILITY ────────────────────────────────────────
-DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./learnhub.db")
+DEFAULT_DB_PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), "learnhub.db"))
+DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{DEFAULT_DB_PATH}")
 
 connect_args = {}
 if DATABASE_URL.startswith("sqlite"):

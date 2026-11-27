@@ -1,0 +1,10 @@
+import React from 'react';
+import {Link} from 'react-router-dom';
+import {BookOpen,ArrowRight} from 'lucide-react';
+import {useAuth} from '../../context/AuthContext';
+import {useRemoteData} from '../../lib/useRemoteData';
+import {studentBatchApi} from './StudentBatchesPage';
+import {mockCourses} from '../../data/mockData';
+import {Button} from '../../components/ui/Button';
+export function useAssignedCurriculum(){const {user}=useAuth();const student=user?.role==='student';const state=useRemoteData<any>((user?.id||'guest')+':assigned-curriculum:'+student,signal=>student?studentBatchApi('/workspace',undefined,signal):Promise.resolve(null));return {...state,student,ids:new Set<string>((state.data?.courses||[]).map((c:any)=>c.id))};}
+export function AssignedCurriculum(){const state=useAssignedCurriculum();return <div className="space-y-6"><header><p className="workspace-eyebrow">Student · Batch curriculum</p><h1 className="workspace-title mt-2">Your learning library</h1><p className="workspace-muted mt-3">Your active batch enrollments determine your assigned learning tracks.</p></header>{state.loading&&<p role="status">Loading assigned curriculum…</p>}{state.error&&<p role="alert">{state.error}<Button onClick={state.refresh}>Retry</Button></p>}{state.data&&!state.ids.size&&<section className="workspace-panel p-6"><h2 className="font-semibold">Awaiting batch enrollment</h2><p className="workspace-muted my-3">Accept an invitation or request to join a batch. Its curriculum and classes will appear when enrollment is confirmed.</p><Link className="trainer-action" to="/my-batches">Open My batches <ArrowRight size={16}/></Link></section>}<div className="tp-batch-grid">{mockCourses.filter(c=>state.ids.has(c.id)).map(c=><Link className="workspace-panel batch-student-card" key={c.id} to={'/courses/'+c.id}><BookOpen size={23}/><h2>{c.title}</h2><p>{c.description}</p><small>{c.modules.length} modules · Assigned through your batch</small><span className="mp-inline-link">Open learning track <ArrowRight size={14}/></span></Link>)}</div></div>;}

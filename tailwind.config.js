@@ -1,3 +1,25 @@
+// Neutral surfaces keep the softer blue accent distinct and readable.
+const neutral = {
+  50: '#fafafa', 100: '#f5f5f5', 200: '#e5e5e5', 300: '#d4d4d4',
+  400: '#a3a3a3', 500: '#737373', 600: '#525252', 700: '#404040',
+  800: '#262626', 900: '#171717', 950: '#0a0a0a',
+};
+
+// Accent: 40% original blue blended with 60% neutral gray.
+const mutedBlue = {
+  50: '#f5f7fc',
+  100: '#edeff9',
+  200: '#d9ddef',
+  300: '#c1c7e4',
+  400: '#959ac5',
+  500: '#6d6ea5',
+  600: '#514d8d',
+  700: '#413d77',
+  800: '#2d2a58',
+  900: '#212041',
+  950: '#121124',
+};
+
 /** @type {import('tailwindcss').Config} */
 export default {
   darkMode: 'class',
@@ -8,18 +30,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: {
-          50: '#eef2ff',
-          100: '#e0e7ff',
-          200: '#c7d2fe',
-          300: '#a5b4fc',
-          400: '#818cf8',
-          500: '#6366f1',
-          600: '#4f46e5',
-          700: '#4338ca',
-          800: '#3730a3',
-          900: '#312e81',
-        },
+        primary: mutedBlue,
+        gray: neutral,
+        blue: mutedBlue,
+        indigo: mutedBlue,
+        violet: mutedBlue,
+        purple: mutedBlue,
+        sky: mutedBlue,
+        cyan: mutedBlue,
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],

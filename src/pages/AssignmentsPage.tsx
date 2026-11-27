@@ -108,8 +108,51 @@ export function AssignmentsPage() {
 
   return (
     <div className="space-y-6 animate-fade-in max-w-7xl mx-auto">
+      {/* ─── INTEGRATION NOTICE: ASSIGNMENTS MOVED INTO RESPECTIVE MODULES ─── */}
+      <div className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-950/40 dark:to-indigo-950/30 border border-blue-200 dark:border-blue-800/60 rounded-2xl p-5 shadow-sm">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-start gap-3">
+            <span className="p-2 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 mt-0.5">
+              <Layers size={20} />
+            </span>
+            <div>
+              <div className="flex items-center gap-2">
+                <h2 className="text-sm font-bold text-gray-900 dark:text-gray-100">
+                  Assignments are now integrated inside each curriculum module
+                </h2>
+                <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">
+                  Integrated
+                </span>
+              </div>
+              <p className="text-xs text-gray-600 dark:text-gray-300 mt-1 max-w-2xl leading-relaxed">
+                For a direct learning-by-doing experience, each module (e.g. <em>Module 1: User & Group Management</em>) now contains its 3 assignments directly in its curriculum view. You can practice inside the course or manage your submissions here.
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => navigate('/courses/c1')}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-primary-600 text-white hover:bg-primary-700 shadow-sm transition-all"
+            >
+              <span>Open Course Curriculum</span>
+              <ExternalLink size={13} />
+            </button>
+          </div>
+        </div>
+
+        {/* Reserved Content Placeholder for user's upcoming content */}
+        <div className="mt-4 pt-4 border-t border-blue-200/60 dark:border-blue-800/40 flex items-center justify-between gap-3 text-xs text-gray-500 dark:text-gray-400">
+          <span className="flex items-center gap-1.5">
+            <Sparkles size={13} className="text-amber-500" />
+            <span>Reserved for custom content — this page is prepared and ready for your new content.</span>
+          </span>
+          <span className="text-[11px] font-mono text-gray-400">c1 · 16 modules</span>
+        </div>
+      </div>
+
       {/* ─── 1. HERO HEADER ─── */}
-      <div className="bg-gradient-to-r from-gray-900 via-primary-950 to-indigo-950 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+      <div className="bg-gradient-to-r from-gray-900 via-primary-950 to-indigo-950 rounded-2xl p-6 sm:p-8 text-white shadow-sm relative overflow-hidden">
         <div className="absolute right-0 top-0 w-96 h-96 bg-primary-500/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
@@ -122,7 +165,7 @@ export function AssignmentsPage() {
                 16 Modules · 48 Assignments · 4 Mini Projects
               </span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black mb-2 leading-tight">
+            <h1 className="text-2xl sm:text-3xl font-semibold mb-2 leading-tight">
               Linux System Administration Assignment Pack
             </h1>
             <p className="text-gray-300 text-sm max-w-3xl leading-relaxed">
@@ -250,7 +293,7 @@ export function AssignmentsPage() {
                       {mod.moduleNum}
                     </div>
                     <div>
-                      <h2 className="text-lg font-black text-gray-900 dark:text-white">
+                      <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
                         {mod.moduleTitle}
                       </h2>
                       <p className="text-xs text-gray-500 dark:text-gray-400">
@@ -277,7 +320,7 @@ export function AssignmentsPage() {
                           <div>
                             {/* Card Top Badges */}
                             <div className="flex items-center justify-between gap-2 mb-2">
-                              <span className="text-xs font-mono font-black text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-950/50 px-2 py-0.5 rounded-md">
+                              <span className="text-xs font-mono font-semibold text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-950/50 px-2 py-0.5 rounded-md">
                                 #{asgn.code}
                               </span>
                               <div className="flex items-center gap-1.5">
@@ -299,7 +342,7 @@ export function AssignmentsPage() {
                             </div>
 
                             {/* Title */}
-                            <h3 className="font-extrabold text-sm sm:text-base text-gray-900 dark:text-white leading-snug mb-2">
+                            <h3 className="font-semibold text-sm sm:text-base text-gray-900 dark:text-white leading-snug mb-2">
                               {asgn.title}
                             </h3>
 
@@ -334,7 +377,7 @@ export function AssignmentsPage() {
                               onClick={() => handleOpenSubmit(asgn)}
                               className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${
                                 isSubmitted
-                                  ? 'bg-green-600 hover:bg-green-700 text-white'
+                                  ? 'bg-primary-600 hover:bg-primary-700 text-white'
                                   : 'bg-primary-600 hover:bg-primary-700 text-white shadow-sm'
                               }`}
                             >
@@ -367,7 +410,7 @@ export function AssignmentsPage() {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <Award className="w-5 h-5 text-indigo-600" />
-                      <h3 className="font-extrabold text-base text-gray-900 dark:text-white">
+                      <h3 className="font-semibold text-base text-gray-900 dark:text-white">
                         {proj.title}
                       </h3>
                     </div>
@@ -476,14 +519,14 @@ export function AssignmentsPage() {
             className="absolute inset-0 bg-black/60 backdrop-blur-sm"
             onClick={() => setSubmittingAssignment(null)}
           />
-          <div className="relative bg-white dark:bg-gray-900 rounded-3xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden animate-fade-in border border-gray-200 dark:border-gray-800">
+          <div className="relative bg-white dark:bg-gray-900 rounded-2xl shadow-lg w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden animate-fade-in border border-gray-200 dark:border-gray-800">
             {/* Header */}
             <div className="p-5 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between bg-gray-50 dark:bg-gray-800/80">
               <div>
                 <span className="text-xs font-mono font-bold text-primary-600 dark:text-primary-400">
                   Submit #{submittingAssignment.code}
                 </span>
-                <h3 className="text-base font-extrabold text-gray-900 dark:text-white">
+                <h3 className="text-base font-semibold text-gray-900 dark:text-white">
                   {submittingAssignment.title}
                 </h3>
               </div>

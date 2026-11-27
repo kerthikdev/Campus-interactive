@@ -12,8 +12,8 @@ export function Card({ children, className, onClick, hover }: CardProps) {
   return (
     <div
       className={cn(
-        'bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm',
-        hover && 'hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 cursor-pointer',
+        'bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-none',
+        hover && 'hover:border-primary-300 dark:hover:border-primary-600 transition-colors duration-150 cursor-pointer',
         className
       )}
       onClick={onClick}

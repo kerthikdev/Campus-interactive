@@ -110,7 +110,7 @@ export function ProjectsPage() {
   return (
     <div className="space-y-6 animate-fade-in pb-12">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 bg-gradient-to-r from-gray-900 via-indigo-950 to-slate-900 p-6 rounded-2xl text-white shadow-xl">
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 bg-gradient-to-r from-gray-900 via-indigo-950 to-slate-900 p-6 rounded-2xl text-white shadow-sm">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
@@ -120,7 +120,7 @@ export function ProjectsPage() {
               100 Marks Practical Evaluation
             </span>
           </div>
-          <h1 className="text-2xl md:text-3xl font-black tracking-tight text-white flex items-center gap-2.5">
+          <h1 className="text-2xl md:text-3xl font-semibold tracking-tight text-white flex items-center gap-2.5">
             <Server className="w-7 h-7 text-emerald-400" />
             8 Real-World Linux Mini Projects
           </h1>
@@ -132,7 +132,7 @@ export function ProjectsPage() {
         <div className="flex flex-row md:flex-col items-center md:items-end justify-between gap-2 bg-white/5 border border-white/10 p-3.5 rounded-xl">
           <div className="text-left md:text-right">
             <span className="text-xs uppercase tracking-wider text-gray-400 font-semibold">Deliverables Status</span>
-            <div className="text-xl font-black text-emerald-400">{completedCount} of 8 Completed</div>
+            <div className="text-xl font-semibold text-emerald-400">{completedCount} of 8 Completed</div>
           </div>
           <div className="w-28 bg-gray-700/60 h-2 rounded-full overflow-hidden">
             <div
@@ -150,7 +150,7 @@ export function ProjectsPage() {
           className={cn(
             'flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg border-b-2 transition-all whitespace-nowrap',
             activeTab === 'mini-projects'
-              ? 'border-emerald-600 text-emerald-600 dark:border-emerald-400 dark:text-emerald-400 bg-emerald-50/50 dark:bg-emerald-950/20'
+              ? 'border-primary-600 text-primary-600 dark:border-primary-400 dark:text-primary-400 bg-primary-50/50 dark:bg-primary-950/20'
               : 'border-transparent text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
           )}
         >
@@ -166,7 +166,7 @@ export function ProjectsPage() {
           className={cn(
             'flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg border-b-2 transition-all whitespace-nowrap',
             activeTab === 'rubric'
-              ? 'border-emerald-600 text-emerald-600 dark:border-emerald-400 dark:text-emerald-400 bg-emerald-50/50 dark:bg-emerald-950/20'
+              ? 'border-primary-600 text-primary-600 dark:border-primary-400 dark:text-primary-400 bg-primary-50/50 dark:bg-primary-950/20'
               : 'border-transparent text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
           )}
         >
@@ -182,7 +182,7 @@ export function ProjectsPage() {
           className={cn(
             'flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg border-b-2 transition-all whitespace-nowrap',
             activeTab === 'repo-structure'
-              ? 'border-emerald-600 text-emerald-600 dark:border-emerald-400 dark:text-emerald-400 bg-emerald-50/50 dark:bg-emerald-950/20'
+              ? 'border-primary-600 text-primary-600 dark:border-primary-400 dark:text-primary-400 bg-primary-50/50 dark:bg-primary-950/20'
               : 'border-transparent text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
           )}
         >
@@ -205,7 +205,7 @@ export function ProjectsPage() {
                   className={cn(
                     'px-3 py-1 text-xs font-medium rounded-lg transition-colors capitalize',
                     levelFilter === lvl
-                      ? 'bg-emerald-600 text-white shadow-sm'
+                      ? 'bg-primary-600 text-white shadow-sm'
                       : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
                   )}
                 >
@@ -347,7 +347,7 @@ export function ProjectsPage() {
 
                     {/* Special section for Mini Project 8: ASCII CLI Terminal Interface */}
                     {proj.cliInterface && (
-                      <div className="mt-5 rounded-2xl overflow-hidden border border-gray-800 bg-[#0b0f17] shadow-xl">
+                      <div className="mt-5 rounded-2xl overflow-hidden border border-gray-800 bg-[#0b0f17] shadow-sm">
                         <div className="flex items-center justify-between px-4 py-2.5 bg-[#131924] border-b border-gray-800">
                           <div className="flex items-center gap-2">
                             <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56] inline-block" />
@@ -471,7 +471,7 @@ export function ProjectsPage() {
                           <td className="p-3 text-gray-600 dark:text-gray-300">
                             {details[item.criteria] || 'Thorough technical compliance.'}
                           </td>
-                          <td className="p-3 text-right font-black text-emerald-600 dark:text-emerald-400 text-sm">
+                          <td className="p-3 text-right font-semibold text-emerald-600 dark:text-emerald-400 text-sm">
                             {item.marks} Marks
                           </td>
                         </tr>
@@ -483,7 +483,7 @@ export function ProjectsPage() {
                       <td colSpan={3} className="p-3 text-gray-900 dark:text-white rounded-l-lg uppercase tracking-wider">
                         Total Practical Assessment Score
                       </td>
-                      <td className="p-3 text-right text-emerald-600 dark:text-emerald-400 rounded-r-lg font-black text-base">
+                      <td className="p-3 text-right text-emerald-600 dark:text-emerald-400 rounded-r-lg font-semibold text-base">
                         100 Marks
                       </td>
                     </tr>
@@ -498,23 +498,23 @@ export function ProjectsPage() {
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-5 gap-3 text-xs">
                   <div className="p-3 rounded-lg bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900">
-                    <span className="font-black text-blue-700 dark:text-blue-300 block mb-1">1. Build</span>
+                    <span className="font-semibold text-blue-700 dark:text-blue-300 block mb-1">1. Build</span>
                     Implement the requested configuration or server component.
                   </div>
                   <div className="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900">
-                    <span className="font-black text-emerald-700 dark:text-emerald-300 block mb-1">2. Verify</span>
+                    <span className="font-semibold text-emerald-700 dark:text-emerald-300 block mb-1">2. Verify</span>
                     Prove that the system works with live diagnostic commands.
                   </div>
                   <div className="p-3 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900">
-                    <span className="font-black text-amber-700 dark:text-amber-300 block mb-1">3. Break</span>
+                    <span className="font-semibold text-amber-700 dark:text-amber-300 block mb-1">3. Break</span>
                     Introduce the intentional failure condition or corruption.
                   </div>
                   <div className="p-3 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900">
-                    <span className="font-black text-rose-700 dark:text-rose-300 block mb-1">4. Debug</span>
+                    <span className="font-semibold text-rose-700 dark:text-rose-300 block mb-1">4. Debug</span>
                     Inspect logs, isolate root cause, and recover normal operation.
                   </div>
                   <div className="p-3 rounded-lg bg-purple-50 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-900">
-                    <span className="font-black text-purple-700 dark:text-purple-300 block mb-1">5. Document</span>
+                    <span className="font-semibold text-purple-700 dark:text-purple-300 block mb-1">5. Document</span>
                     Record commands, outputs, and post-mortem findings into git.
                   </div>
                 </div>
@@ -577,7 +577,7 @@ export function ProjectsPage() {
       {showSubmitModal && targetProject && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setShowSubmitModal(false)} />
-          <div className="relative bg-white dark:bg-gray-800 rounded-2xl shadow-2xl w-full max-w-lg p-6 animate-fade-in border border-gray-200 dark:border-gray-700">
+          <div className="relative bg-white dark:bg-gray-800 rounded-2xl shadow-lg w-full max-w-lg p-6 animate-fade-in border border-gray-200 dark:border-gray-700">
             <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-1">
               Submit Practical Deliverable
             </h3>
@@ -608,7 +608,7 @@ export function ProjectsPage() {
                 <Button type="button" variant="secondary" onClick={() => setShowSubmitModal(false)}>
                   Cancel
                 </Button>
-                <Button type="submit" className="bg-emerald-600 hover:bg-emerald-700 text-white">
+                <Button type="submit" className="bg-primary-600 hover:bg-primary-700 text-white">
                   Confirm Submission
                 </Button>
               </div>

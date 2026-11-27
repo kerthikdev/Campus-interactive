@@ -7,6 +7,11 @@ export interface User {
   name: string;
   email: string;
   role: UserRole;
+  onboardingRequired?: boolean;
+  onboardingRole?: 'student'|'trainer'|'admin';
+  onboardingBatchId?: string|null;
+  organizationAccessBlocked?: boolean;
+  managementRole?: 'owner' | 'operations' | 'billing' | 'support' | 'analyst' | null;
   avatar?: string;
   bio?: string;
   skills?: string[];
@@ -46,7 +51,7 @@ export interface Lesson {
   id: string;
   moduleId: string;
   title: string;
-  type: 'video' | 'pdf' | 'exercise' | 'quiz';
+  type: 'video' | 'pdf' | 'exercise' | 'quiz' | 'guide';
   duration?: string;
   resourceUrl?: string;
   isCompleted?: boolean;

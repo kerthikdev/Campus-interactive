@@ -1,0 +1,98 @@
+import {
+  FRESH_APT, READY_APT, PENDING_APT, INSTALLED_NGINX, ROCKY_PACKAGES, LOCAL_DEB,
+} from '../interactive/linux/src/lessons/_package-management.js';
+import { CLEAN_WEB, PIN_NGINX, CHECK_CONFIG_OWNER } from '../interactive/linux/src/lessons/_package-guides.js';
+
+const exit = (command, code) => ({ command, code });
+export const packagePractice = [
+  {
+    step: 1, title: 'Identify the package tools', fixtures: READY_APT,
+    why: 'You have connected to an unfamiliar web host. Identify its Linux family before using a package manager.',
+    goals: ['Read the distribution name.', 'Identify the high-level and low-level package tools.', 'Find the version available to install.'],
+    steps: [['cat /etc/os-release | head -1'], ['apt --version', 'dpkg --version'], ['apt-cache policy nginx']],
+    mistake: 'dnf --version',
+  },
+  {
+    step: 2, title: 'Refresh an empty package index', fixtures: PENDING_APT,
+    why: 'The local package lists on this Ubuntu lab host are empty. Check available updates without applying them.',
+    goals: ['Refresh the package lists using sudo.', 'List available updates and compare the curl versions.'],
+    steps: [['sudo apt update'], ['apt list --upgradable']],
+    mistake: 'apt update',
+  },
+  {
+    step: 2, title: 'Upgrade around a held package', fixtures: PENDING_APT,
+    why: 'Keep curl at its current version while you apply the other routine updates. Compare the result with a full upgrade.',
+    goals: ['Refresh the lists.', 'Hold curl and confirm it is on the hold list.',
+      'Run an upgrade and identify the lab agent that was kept back.', 'Resolve the agent’s dependency conflict and verify curl is still held.'],
+    steps: [['sudo apt update'], ['sudo apt-mark hold curl', 'apt-mark showhold'], ['sudo apt upgrade -y', 'apt list --upgradable'],
+      ['sudo apt full-upgrade -y', 'apt-mark showhold']],
+    mistake: 'apt upgrade',
+  },
+  {
+    step: 3, title: 'Install htop and check its version', fixtures: FRESH_APT,
+    why: 'Add htop to a fresh Ubuntu sandbox and verify it is available from the shell.',
+    goals: ['Refresh the lists and look up htop.', 'Install htop and find its executable.', 'Check the executable’s version and installed record.'],
+    steps: [['sudo apt update', 'apt show htop'], ['sudo apt install -y htop', 'which htop'], ['htop --version', 'dpkg -l htop']],
+    mistake: 'sudo apt install htop',
+  },
+  {
+    step: 3, title: 'Preview and pin an nginx version', fixtures: READY_APT,
+    why: 'Review the candidate version and package dependencies before installing the lab’s pinned nginx build.',
+    goals: ['Inspect the package metadata and candidate.', 'Preview the transaction without installing.', 'Install the specified version, then check the resulting package records.'],
+    steps: [['apt show nginx', 'apt-cache policy nginx'], ['apt -s install nginx'],
+      [PIN_NGINX, 'dpkg -l | grep nginx']],
+    mistake: 'sudo apt install nginx=0.0',
+  },
+  {
+    step: 4, title: 'Remove nginx and preserve configuration', fixtures: INSTALLED_NGINX,
+    why: 'Uninstall the web server while retaining its configuration for a later test.',
+    goals: ['Find the executable and configuration owners.', 'Remove nginx and verify that the configuration survives.', 'Verify the executable is no longer on PATH.'],
+    steps: [['dpkg -L nginx', 'dpkg -S /usr/sbin/nginx', CHECK_CONFIG_OWNER],
+      ['sudo apt remove nginx', 'ls /etc/nginx'], [exit('which nginx', 1)]],
+    mistake: 'apt remove nginx',
+  },
+  {
+    step: 4, title: 'Purge configuration and clear downloads', fixtures: INSTALLED_NGINX,
+    why: 'Retire the nginx instance and its package-managed configuration while preserving a page a student wrote.',
+    goals: ['Compare cached archives before and after autoclean.', 'Purge nginx and the package that owns its main config.',
+      'Confirm the config directory is gone and the student’s page is intact.', 'Clear the rest of the download cache.'],
+    steps: [['ls /var/cache/apt/archives', 'sudo apt autoclean', 'ls /var/cache/apt/archives'],
+      ['sudo apt purge nginx nginx-common'], [exit('ls /etc/nginx', 2), 'cat /var/www/html/student.html'],
+      ['sudo apt clean', 'ls /var/cache/apt/archives']],
+    mistake: 'apt purge nginx-common',
+  },
+  {
+    step: 5, title: 'Find a provider and install it with DNF', fixtures: ROCKY_PACKAGES,
+    why: 'A Rocky Linux service needs the binary at /usr/sbin/nginx. Find the repository package that provides it.',
+    goals: ['Find the provider and inspect its metadata.', 'Install nginx with its dependencies.', 'Ask RPM which package owns the installed executable and read the DNF transaction.'],
+    steps: [['dnf provides /usr/sbin/nginx', 'dnf info nginx'], ['sudo dnf install -y nginx', 'dnf list installed'],
+      ['rpm -qf /usr/sbin/nginx', 'dnf history']],
+    mistake: 'sudo dnf install nginx-missing',
+  },
+  {
+    step: 5, title: 'Compare a local RPM with DNF', fixtures: ROCKY_PACKAGES,
+    why: 'A local nginx RPM requires an extra package. See how RPM and DNF handle the missing dependency.',
+    goals: ['Try installing the local archive and identify the missing dependency.', 'Install only the required dependency using DNF.',
+      'Retry the local RPM install and query its details and files.'],
+    steps: [[exit('sudo rpm -ivh /tmp/nginx.rpm', 1)], ['sudo dnf install -y nginx-filesystem'],
+      ['sudo rpm -ivh /tmp/nginx.rpm', 'rpm -qi nginx', 'rpm -ql nginx']],
+    mistake: 'rpm -ivh /tmp/nginx.rpm',
+  },
+  {
+    step: 5, title: 'Repair an unpacked Debian package', fixtures: LOCAL_DEB,
+    why: 'A local nginx .deb unpacks but cannot finish configuration because the companion package is missing.',
+    goals: ['Attempt the local installation and identify the unpacked record.', 'Resolve the dependencies with APT, then verify the package and service.'],
+    steps: [[exit('sudo dpkg -i /tmp/nginx.deb', 1), 'dpkg -l nginx'],
+      ['sudo apt -f install', 'dpkg -l | grep nginx', 'systemctl is-active nginx']],
+    mistake: 'dpkg -i /tmp/nginx.deb',
+  },
+  {
+    step: 6, title: 'Install, verify, and retire a web server', fixtures: FRESH_APT,
+    why: 'Set up nginx for a short rehearsal. Confirm that it runs, then remove it and its unused dependency.',
+    goals: ['Refresh the index and inspect nginx.', 'Install nginx and verify the executable and running service.',
+      'Purge nginx and remove the unused companion package.', 'Verify the exact package record is gone.'],
+    steps: [['sudo apt update', 'apt show nginx'], ['sudo apt install -y nginx', 'nginx -v', 'systemctl status nginx'],
+      [CLEAN_WEB], [exit('dpkg -l nginx', 1)]],
+    mistake: 'sudo apt install nginx',
+  },
+];

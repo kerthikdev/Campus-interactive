@@ -39,3 +39,90 @@ backend/sandbox_workspace/
 .DS_Store
 Thumbs.db
 *.log
+
+# Private account-scoped SSH storage
+backend/ssh_credentials/
+appsail/ssh_credentials/
+!appsail/ssh_credentials.py
+
+# Version 3 hosted access workflow sources
+!appsail/access_v3.py
+!appsail/provision_admin.py
+!appsail/assign_legacy_account.py
+
+# Management foundation sources and private MFA encryption key
+backend/management_private/
+appsail/management_private/
+!appsail/management_portal.py
+!appsail/organization_access.py
+!appsail/provision_management.py
+
+# Organization admin operating module
+!appsail/organization_portal.py
+!appsail/admin_catalog.json
+
+!appsail/trainer_portal.py
+
+!appsail/workflow_v4.py
+
+!appsail/batch_control.py
+
+# V5 private runtime signing identity
+backend/runtime_private/
+appsail/runtime_private/
+!appsail/runtime_config.py
+!appsail/login_security.py
+
+# Generated local validation output
+tmp/v5-validation/
+
+# V6 controlled evidence storage
+backend/work_artifacts/
+appsail/work_artifacts/
+!appsail/work_v6.py
+!appsail/work_automation.py
+tmp/v6-validation/
+
+# Main course hierarchy shared by both API deployments
+!appsail/platform_courses.json
+
+# Course hierarchy browser verification
+tmp/course-hierarchy/
+
+# Official certification guide shared with the hosted backend
+!appsail/certification_catalog.json
+tmp/certification-validation/
+
+# Classroom generated font assets and hosted module
+public/excalidraw/fonts/
+!appsail/classroom.py
+
+!appsail/classroom_workspace.py
+
+# Required hosted batch and notification runtime sources
+!appsail/batch_authority.py
+!appsail/batch_connections.py
+!appsail/batch_onboarding.py
+!appsail/batch_scheduling.py
+!appsail/syllabus_delivery.py
+!appsail/notifications.py
+
+!appsail/campus_calendar.py
+
+!appsail/classroom_plus.py
+!appsail/classroom_ai.py
+!appsail/learning_chat.py
+
+!appsail/trainer_planning.py
+!appsail/teaching_content.json
+
+# Generated Codex protocol and disposable sign-in smoke profile
+tmp/codex-protocol/
+tmp/codex-smoke-private/
+
+!appsail/lecture_planner.py
+
+!appsail/next_class.py
+
+!appsail/ai_planner.py
+!appsail/ai_plan_schema.py

@@ -74,7 +74,7 @@ export function StudentsPage() {
         ].map(s => (
           <div key={s.label} className={`${s.bg} p-4 rounded-xl border border-gray-100 dark:border-gray-800`}>
             <p className="text-xs font-semibold text-gray-500 dark:text-gray-400">{s.label}</p>
-            <p className={`text-2xl font-black mt-1 ${s.color}`}>{s.value}</p>
+            <p className={`text-2xl font-semibold mt-1 ${s.color}`}>{s.value}</p>
           </div>
         ))}
       </div>
@@ -126,15 +126,15 @@ export function StudentsPage() {
                 <div className="grid grid-cols-3 gap-2 p-3 bg-gray-50 dark:bg-gray-800/60 rounded-xl mb-4 text-center">
                   <div>
                     <span className="text-[10px] uppercase font-bold text-gray-400">Courses</span>
-                    <p className="text-sm font-black text-gray-900 dark:text-white">1</p>
+                    <p className="text-sm font-semibold text-gray-900 dark:text-white">1</p>
                   </div>
                   <div>
                     <span className="text-[10px] uppercase font-bold text-gray-400">Avg Score</span>
-                    <p className="text-sm font-black text-green-600">{avgScore}</p>
+                    <p className="text-sm font-semibold text-green-600">{avgScore}</p>
                   </div>
                   <div>
                     <span className="text-[10px] uppercase font-bold text-gray-400">Streak</span>
-                    <p className="text-sm font-black text-orange-500">{student.streak ?? 0}d</p>
+                    <p className="text-sm font-semibold text-orange-500">{student.streak ?? 0}d</p>
                   </div>
                 </div>
 

@@ -71,7 +71,7 @@ export const module1QuizQuestions: QuizQuestion[] = [
     question: "Where are actual salted and hashed user passwords stored securely on modern Linux distributions?",
     options: ["/etc/passwd", "/etc/shadow", "/etc/security/passwd", "/var/log/auth.log"],
     correctIndex: 1,
-    explanation: "/etc/shadow holds the encrypted password hashes along with password aging metadata. Unlike /etc/passwd (readable by all), /etc/shadow is restricted to root or shadow group.",
+    explanation: "For local shadow-password accounts, /etc/shadow stores password verification hashes and aging metadata. Hashing is not reversible password encryption. Access is restricted; external identity providers may store credentials elsewhere.",
     topic: "Password Security"
   },
   {
@@ -145,12 +145,12 @@ export const module1QuizQuestions: QuizQuestion[] = [
     question: "Why should system administrators always edit the sudoers configuration using 'visudo' rather than opening '/etc/sudoers' with a standard text editor?",
     options: [
       "visudo runs with higher CPU priority.",
-      "visudo locks the file against concurrent edits and validates syntax before writing, preventing fatal sudo lockouts.",
+      "visudo locks against concurrent edits and checks syntax before saving, reducing the risk of sudo configuration errors.",
       "visudo automatically encrypts the sudoers file.",
       "Standard text editors cannot open files owned by root."
     ],
     correctIndex: 1,
-    explanation: "'visudo' performs atomic locking and rigorous syntax checking before saving. A single typo in /etc/sudoers can permanently break root escalation for all administrators.",
+    explanation: "visudo provides locking and syntax checking. Keep an existing administrator session or recovery path available: valid syntax still does not prove the policy grants the intended access.",
     topic: "Sudo Governance"
   },
   {
@@ -192,12 +192,12 @@ export const module1QuizQuestions: QuizQuestion[] = [
     question: "What is the recommended file permission mode for modular custom drop-in files inside '/etc/sudoers.d/'?",
     options: ["0777", "0644", "0440", "0755"],
     correctIndex: 2,
-    explanation: "Files in /etc/sudoers.d/ must have read-only permissions for root and group (0440 or 0400). If world-writable or misconfigured, sudo will ignore the file completely for security.",
+    explanation: "Root-owned mode 0440 is the conventional choice for sudoers includes on these tracks. Validate the whole policy with visudo -c; ownership, mode, filename rules and local policy also matter.",
     topic: "Sudo Security"
   },
   {
     id: 17,
-    question: "A developer complains they are locked out of their workstation. Which log file on Ubuntu should an administrator inspect first to diagnose the authentication failure?",
+    question: "A developer complains they are locked out of their workstation. Which Ubuntu log file commonly contains authentication failures when the logging service is configured to write it?",
     options: [
       "/var/log/dmesg",
       "/var/log/auth.log",
@@ -205,7 +205,7 @@ export const module1QuizQuestions: QuizQuestion[] = [
       "/var/log/dpkg.log"
     ],
     correctIndex: 1,
-    explanation: "On Debian/Ubuntu systems, /var/log/auth.log records all authentication events, failed logins, sudo attempts, and PAM transactions (on RHEL systems, this is /var/log/secure).",
+    explanation: "/var/log/auth.log is common on Ubuntu with the corresponding logging configuration; /var/log/secure is common on RHEL. Inspect the relevant system journal where appropriate. Availability and retention vary.",
     topic: "Incident Triage"
   },
   {
@@ -213,12 +213,12 @@ export const module1QuizQuestions: QuizQuestion[] = [
     question: "What is the difference between a primary group and a supplementary group for a Linux user?",
     options: [
       "A user can belong to only one supplementary group, but up to 16 primary groups.",
-      "The primary group is assigned to all new files created by the user; supplementary groups grant additional permissions.",
+      "An account has one primary GID and can have additional supplementary memberships for group-based access.",
       "Primary groups require passwords; supplementary groups do not.",
       "Supplementary groups apply only during SSH sessions."
     ],
     correctIndex: 1,
-    explanation: "The primary group (defined by the GID field in /etc/passwd) determines default file ownership for newly created files. Supplementary groups grant additional access to shared project resources.",
+    explanation: "The account record defines a primary GID. Processes also carry supplementary groups. New file group ownership can be influenced by the effective group and setgid directories, so the primary group does not determine every new file unconditionally.",
     topic: "Group Architecture"
   },
   {
@@ -236,15 +236,15 @@ export const module1QuizQuestions: QuizQuestion[] = [
   },
   {
     id: 20,
-    question: "A junior admin attempts 'sudo cat /etc/shadow' and receives: 'junior is not in the sudoers file. This incident will be reported.' What is the root cause and standard fix?",
+    question: "A junior admin attempts 'sudo cat /etc/shadow' and receives: 'junior is not in the sudoers file. This incident will be reported.' What is the appropriate next step?",
     options: [
       "The shadow file is corrupt; run 'pwck'.",
-      "The user lacks sudo privileges; add the user to the 'sudo' (or 'wheel') group using 'usermod -aG sudo junior'.",
+      "Check the effective sudo policy and approved requirement; delegate only the necessary access if it is authorized.",
       "The user's password has expired; reset with 'passwd junior'.",
       "SELinux is in permissive mode; change to enforcing."
     ],
     correctIndex: 1,
-    explanation: "This error occurs when the user is neither listed in /etc/sudoers nor a member of an authorized administrative group like 'sudo' or 'wheel'. Adding the user with 'usermod -aG sudo junior' resolves it.",
+    explanation: "The attempted sudo action is not authorized by the effective policy. Verify the account, exact command and business requirement. Broad administrative group membership is not an automatic fix, especially for reading sensitive password data.",
     topic: "Production Troubleshooting"
   }
 ];

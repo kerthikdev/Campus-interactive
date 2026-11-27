@@ -126,18 +126,18 @@ export function StudentDetailPage() {
       </button>
 
       {/* Dynamic Profile Hero Banner */}
-      <div className="bg-gradient-to-r from-gray-900 via-indigo-950 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden border border-gray-800">
+      <div className="bg-gradient-to-r from-gray-900 via-indigo-950 to-slate-900 rounded-2xl p-6 sm:p-8 text-white shadow-sm relative overflow-hidden border border-gray-800">
         <div className="relative z-10 flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
           <Avatar
             src={student.avatar}
             name={student.name}
             size="xl"
-            className="w-24 h-24 ring-4 ring-white/10 shadow-2xl"
+            className="w-24 h-24 ring-4 ring-white/10 shadow-lg"
           />
 
           <div className="flex-1 min-w-0">
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1.5">
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-white">{student.name}</h1>
+              <h1 className="text-2xl sm:text-3xl font-semibold text-white">{student.name}</h1>
               <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                 {student.id}
               </span>

@@ -1,0 +1,1732 @@
+[
+  {
+    "id": "l_7_guide-b8b888a3527d",
+    "section": "networking",
+    "title": "Inspect interfaces",
+    "level": "Beginner",
+    "scenario": "Use the ip example from Inspect interfaces to inspect or change the lab sandbox.",
+    "goals": [
+      "Inspect network configuration with ip."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536\n2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the ip operation and inspect its exit status.",
+        "ip …",
+        "ip link show"
+      ]
+    ],
+    "expectedOutput": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536\n2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/networking/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "ip link show",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "ip link show"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 7,
+      "lesson": "l_7_guide",
+      "markdownLine": 149
+    },
+    "manual": []
+  },
+  {
+    "id": "l_7_guide-62f67c62edf9",
+    "section": "networking",
+    "title": "Inspect interfaces",
+    "level": "Beginner",
+    "scenario": "Use the ip example from Inspect interfaces to inspect or change the lab sandbox.",
+    "goals": [
+      "Inspect network configuration with ip."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536\n    inet 127.0.0.1/8 scope host lo\n2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500\n    inet 192.168.1.20/24 scope global eth0"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the ip operation and inspect its exit status.",
+        "ip …",
+        "ip addr show"
+      ]
+    ],
+    "expectedOutput": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536\n    inet 127.0.0.1/8 scope host lo\n2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500\n    inet 192.168.1.20/24 scope global eth0",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/networking/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "ip addr show",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "ip addr show"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 7,
+      "lesson": "l_7_guide",
+      "markdownLine": 155
+    },
+    "manual": []
+  },
+  {
+    "id": "l_7_guide-d533f97ab8dc",
+    "section": "networking",
+    "title": "Inspect interfaces",
+    "level": "Beginner",
+    "scenario": "Use the ip example from Inspect interfaces to inspect or change the lab sandbox.",
+    "goals": [
+      "Inspect network configuration with ip."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536\n    inet 127.0.0.1/8 scope host lo\n2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500\n    inet 192.168.1.20/24 scope global eth0"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the ip operation and inspect its exit status.",
+        "ip …",
+        "ip a"
+      ]
+    ],
+    "expectedOutput": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536\n    inet 127.0.0.1/8 scope host lo\n2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500\n    inet 192.168.1.20/24 scope global eth0",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/networking/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "ip a",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "ip a"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 7,
+      "lesson": "l_7_guide",
+      "markdownLine": 161
+    },
+    "manual": []
+  },
+  {
+    "id": "l_7_guide-24a03fcd8806",
+    "section": "networking",
+    "title": "Inspect interfaces",
+    "level": "Beginner",
+    "scenario": "Use the ip example from Inspect interfaces to inspect or change the lab sandbox.",
+    "goals": [
+      "Inspect network configuration with ip."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536\n    inet 127.0.0.1/8 scope host lo\n2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500\n    inet 192.168.1.20/24 scope global eth0"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the ip operation and inspect its exit status.",
+        "ip -4 …",
+        "ip -4 addr"
+      ]
+    ],
+    "expectedOutput": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536\n    inet 127.0.0.1/8 scope host lo\n2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500\n    inet 192.168.1.20/24 scope global eth0",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/networking/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "ip -4 addr",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "ip -4 addr"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 7,
+      "lesson": "l_7_guide",
+      "markdownLine": 167
+    },
+    "manual": []
+  },
+  {
+    "id": "l_7_guide-3e1334d6816f",
+    "section": "networking",
+    "title": "Inspect interfaces",
+    "level": "Beginner",
+    "scenario": "Use the ip example from Inspect interfaces to inspect or change the lab sandbox.",
+    "goals": [
+      "Inspect network configuration with ip."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536\n    inet 127.0.0.1/8 scope host lo\n2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500\n    inet 192.168.1.20/24 scope global eth0"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the ip operation and inspect its exit status.",
+        "ip -6 …",
+        "ip -6 addr"
+      ]
+    ],
+    "expectedOutput": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536\n    inet 127.0.0.1/8 scope host lo\n2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500\n    inet 192.168.1.20/24 scope global eth0",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/networking/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "ip -6 addr",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "ip -6 addr"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 7,
+      "lesson": "l_7_guide",
+      "markdownLine": 173
+    },
+    "manual": []
+  },
+  {
+    "id": "l_7_guide-dc7cf38a97b6",
+    "section": "networking",
+    "title": "Loopback interface",
+    "level": "Beginner",
+    "scenario": "Use the ip example from Loopback interface to inspect or change the lab sandbox.",
+    "goals": [
+      "Inspect network configuration with ip."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536\n    inet 127.0.0.1/8 scope host lo\n2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500\n    inet 192.168.1.20/24 scope global eth0"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the ip operation and inspect its exit status.",
+        "ip …",
+        "ip addr show lo"
+      ]
+    ],
+    "expectedOutput": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536\n    inet 127.0.0.1/8 scope host lo\n2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500\n    inet 192.168.1.20/24 scope global eth0",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/networking/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "ip addr show lo",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "ip addr show lo"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 7,
+      "lesson": "l_7_guide",
+      "markdownLine": 200
+    },
+    "manual": []
+  },
+  {
+    "id": "l_7_guide-1c00d312bffd",
+    "section": "networking",
+    "title": "Temporary IP configuration using ip",
+    "level": "Beginner",
+    "scenario": "Use the ip example from Temporary IP configuration using ip to inspect or change the lab sandbox.",
+    "goals": [
+      "Inspect network configuration with ip."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536\n    inet 127.0.0.1/8 scope host lo\n2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500\n    inet 192.168.1.20/24 scope global eth0"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the ip operation and inspect its exit status.",
+        "sudo ip …",
+        "sudo ip addr add 192.168.10.50/24 dev eth0"
+      ]
+    ],
+    "expectedOutput": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536\n    inet 127.0.0.1/8 scope host lo\n2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500\n    inet 192.168.1.20/24 scope global eth0",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/networking/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo ip addr add 192.168.10.50/24 dev eth0",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo ip addr add 192.168.10.50/24 dev eth0"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 7,
+      "lesson": "l_7_guide",
+      "markdownLine": 248
+    },
+    "manual": []
+  },
+  {
+    "id": "l_7_guide-23dd9e15d84c",
+    "section": "networking",
+    "title": "Temporary IP configuration using ip",
+    "level": "Beginner",
+    "scenario": "Use the ip example from Temporary IP configuration using ip to inspect or change the lab sandbox.",
+    "goals": [
+      "Inspect network configuration with ip."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536\n    inet 127.0.0.1/8 scope host lo\n2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500\n    inet 192.168.1.20/24 scope global eth0"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the ip operation and inspect its exit status.",
+        "sudo ip …",
+        "sudo ip addr del 192.168.10.50/24 dev eth0"
+      ]
+    ],
+    "expectedOutput": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536\n    inet 127.0.0.1/8 scope host lo\n2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500\n    inet 192.168.1.20/24 scope global eth0",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/networking/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo ip addr del 192.168.10.50/24 dev eth0",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo ip addr del 192.168.10.50/24 dev eth0"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 7,
+      "lesson": "l_7_guide",
+      "markdownLine": 260
+    },
+    "manual": []
+  },
+  {
+    "id": "l_7_guide-5a35a53add9d",
+    "section": "networking",
+    "title": "Important ip subcommands",
+    "level": "Beginner",
+    "scenario": "Use the ip example from Important ip subcommands to inspect or change the lab sandbox.",
+    "goals": [
+      "Inspect network configuration with ip · ip addr",
+      "Inspect network configuration with ip · ip link",
+      "Inspect network configuration with ip · ip route"
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536\n    inet 127.0.0.1/8 scope host lo\n2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500\n    inet 192.168.1.20/24 scope global eth0"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536\n2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500"
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": "default via 192.168.1.1 dev eth0\n192.168.1.0/24 dev eth0 proto kernel scope link src 192.168.1.20"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the ip operation and inspect its exit status.",
+        "ip …",
+        "ip addr"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the ip operation and inspect its exit status.",
+        "ip …",
+        "ip link"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the ip operation and inspect its exit status.",
+        "ip …",
+        "ip route"
+      ]
+    ],
+    "expectedOutput": "default via 192.168.1.1 dev eth0\n192.168.1.0/24 dev eth0 proto kernel scope link src 192.168.1.20",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/networking/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "ip addr",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "ip link",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "ip route",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "ip addr",
+      "ip link",
+      "ip route"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 7,
+      "lesson": "l_7_guide",
+      "markdownLine": 304
+    },
+    "manual": []
+  },
+  {
+    "id": "l_7_guide-a48bfd1fbdd6",
+    "section": "networking",
+    "title": "Inspect routes",
+    "level": "Beginner",
+    "scenario": "Use the ip example from Inspect routes to inspect or change the lab sandbox.",
+    "goals": [
+      "Inspect network configuration with ip."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "default via 192.168.1.1 dev eth0\n192.168.1.0/24 dev eth0 proto kernel scope link src 192.168.1.20"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the ip operation and inspect its exit status.",
+        "ip …",
+        "ip route"
+      ]
+    ],
+    "expectedOutput": "default via 192.168.1.1 dev eth0\n192.168.1.0/24 dev eth0 proto kernel scope link src 192.168.1.20",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/networking/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "ip route",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "ip route"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 7,
+      "lesson": "l_7_guide",
+      "markdownLine": 638
+    },
+    "manual": []
+  },
+  {
+    "id": "l_7_guide-b419872e7432",
+    "section": "networking",
+    "title": "Advanced routing: policy routing",
+    "level": "Beginner",
+    "scenario": "Use the ip example from Advanced routing: policy routing to inspect or change the lab sandbox.",
+    "goals": [
+      "Inspect network configuration with ip."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "default via 192.168.1.1 dev eth0\n192.168.1.0/24 dev eth0 proto kernel scope link src 192.168.1.20"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the ip operation and inspect its exit status.",
+        "ip …",
+        "ip route show table all"
+      ]
+    ],
+    "expectedOutput": "default via 192.168.1.1 dev eth0\n192.168.1.0/24 dev eth0 proto kernel scope link src 192.168.1.20",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/networking/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "ip route show table all",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "ip route show table all"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 7,
+      "lesson": "l_7_guide",
+      "markdownLine": 719
+    },
+    "manual": []
+  },
+  {
+    "id": "l_7_guide-be90f8d9ad67",
+    "section": "networking",
+    "title": "Inspect listening ports with ss",
+    "level": "Beginner",
+    "scenario": "Use the ss example from Inspect listening ports with ss to inspect or change the lab sandbox.",
+    "goals": [
+      "Run the example with ss."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Netid State  Recv-Q Send-Q Local Address:Port Peer Address:Port\ntcp   LISTEN 0      128    0.0.0.0:22         0.0.0.0:*"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the ss operation and inspect its exit status.",
+        "sudo ss -tulnp …",
+        "sudo ss -tulnp"
+      ]
+    ],
+    "expectedOutput": "Netid State  Recv-Q Send-Q Local Address:Port Peer Address:Port\ntcp   LISTEN 0      128    0.0.0.0:22         0.0.0.0:*",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/networking/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo ss -tulnp",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo ss -tulnp"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 7,
+      "lesson": "l_7_guide",
+      "markdownLine": 754
+    },
+    "manual": []
+  },
+  {
+    "id": "l_7_guide-45d185bc3379",
+    "section": "networking",
+    "title": "Inspect listening ports with ss",
+    "level": "Beginner",
+    "scenario": "Use the ss example from Inspect listening ports with ss to inspect or change the lab sandbox.",
+    "goals": [
+      "Run the example with ss."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Netid State  Recv-Q Send-Q Local Address:Port Peer Address:Port\ntcp   LISTEN 0      128    0.0.0.0:22         0.0.0.0:*"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the ss operation and inspect its exit status.",
+        "sudo ss -lntp …",
+        "sudo ss -lntp '( sport = :8000 )'"
+      ]
+    ],
+    "expectedOutput": "Netid State  Recv-Q Send-Q Local Address:Port Peer Address:Port\ntcp   LISTEN 0      128    0.0.0.0:22         0.0.0.0:*",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/networking/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo ss -lntp '( sport = :8000 )'",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo ss -lntp '( sport = :8000 )'"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 7,
+      "lesson": "l_7_guide",
+      "markdownLine": 768
+    },
+    "manual": []
+  },
+  {
+    "id": "l_7_guide-89585927a8b5",
+    "section": "networking",
+    "title": "Inspect UFW",
+    "level": "Beginner",
+    "scenario": "Use the ufw example from Inspect UFW to inspect or change the lab sandbox.",
+    "goals": [
+      "Run the example with ufw."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Status: inactive"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the ufw operation and inspect its exit status.",
+        "sudo ufw …",
+        "sudo ufw status verbose"
+      ]
+    ],
+    "expectedOutput": "Status: inactive",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/networking/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo ufw status verbose",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo ufw status verbose"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 7,
+      "lesson": "l_7_guide",
+      "markdownLine": 845
+    },
+    "manual": []
+  },
+  {
+    "id": "l_7_guide-ae7b90cf0cc6",
+    "section": "networking",
+    "title": "Enable UFW",
+    "level": "Beginner",
+    "scenario": "Use the ufw example from Enable UFW to inspect or change the lab sandbox.",
+    "goals": [
+      "Run the example with ufw."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Firewall is active and enabled on system startup"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the ufw operation and inspect its exit status.",
+        "sudo ufw …",
+        "sudo ufw enable"
+      ]
+    ],
+    "expectedOutput": "Firewall is active and enabled on system startup",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/networking/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo ufw enable",
+                "code": 0
+              }
+            ]
+          },
+          {
+            "kind": "state",
+            "path": [
+              "firewall",
+              "enabled"
+            ],
+            "value": true
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo ufw enable"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 7,
+      "lesson": "l_7_guide",
+      "markdownLine": 861
+    },
+    "manual": []
+  },
+  {
+    "id": "l_7_guide-2bc7871569e8",
+    "section": "networking",
+    "title": "Allow web traffic",
+    "level": "Beginner",
+    "scenario": "Use the ufw example from Allow web traffic to inspect or change the lab sandbox.",
+    "goals": [
+      "Run the example with ufw · sudo ufw allow 80/tcp",
+      "Run the example with ufw · sudo ufw allow 443/tcp"
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Rule added"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "Rule added"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the ufw operation and inspect its exit status.",
+        "sudo ufw …",
+        "sudo ufw allow 80/tcp"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the ufw operation and inspect its exit status.",
+        "sudo ufw …",
+        "sudo ufw allow 443/tcp"
+      ]
+    ],
+    "expectedOutput": "Rule added",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/networking/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo ufw allow 80/tcp",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo ufw allow 443/tcp",
+                "code": 0
+              }
+            ]
+          },
+          {
+            "kind": "state",
+            "path": [
+              "firewall",
+              "rules"
+            ],
+            "value": [
+              "80/tcp\tALLOW",
+              "443/tcp\tALLOW"
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo ufw allow 80/tcp",
+      "sudo ufw allow 443/tcp"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 7,
+      "lesson": "l_7_guide",
+      "markdownLine": 869
+    },
+    "manual": []
+  },
+  {
+    "id": "l_7_guide-de69819f1770",
+    "section": "networking",
+    "title": "Allow web traffic",
+    "level": "Beginner",
+    "scenario": "Use the ufw example from Allow web traffic to inspect or change the lab sandbox.",
+    "goals": [
+      "Run the example with ufw."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Rule added"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the ufw operation and inspect its exit status.",
+        "sudo ufw …",
+        "sudo ufw allow from 203.0.113.10 to any port 22 proto tcp"
+      ]
+    ],
+    "expectedOutput": "Rule added",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/networking/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo ufw allow from 203.0.113.10 to any port 22 proto tcp",
+                "code": 0
+              }
+            ]
+          },
+          {
+            "kind": "state",
+            "path": [
+              "firewall",
+              "rules"
+            ],
+            "value": [
+              "from 203.0.113.10 to any port 22 proto tcp\tALLOW"
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo ufw allow from 203.0.113.10 to any port 22 proto tcp"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 7,
+      "lesson": "l_7_guide",
+      "markdownLine": 876
+    },
+    "manual": []
+  },
+  {
+    "id": "l_7_guide-a8cf84e35e2c",
+    "section": "networking",
+    "title": "Deny traffic",
+    "level": "Beginner",
+    "scenario": "Use the ufw example from Deny traffic to inspect or change the lab sandbox.",
+    "goals": [
+      "Run the example with ufw."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Rule added"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the ufw operation and inspect its exit status.",
+        "sudo ufw …",
+        "sudo ufw deny 8000/tcp"
+      ]
+    ],
+    "expectedOutput": "Rule added",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/networking/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo ufw deny 8000/tcp",
+                "code": 0
+              }
+            ]
+          },
+          {
+            "kind": "state",
+            "path": [
+              "firewall",
+              "rules"
+            ],
+            "value": [
+              "8000/tcp\tDENY"
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo ufw deny 8000/tcp"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 7,
+      "lesson": "l_7_guide",
+      "markdownLine": 884
+    },
+    "manual": []
+  },
+  {
+    "id": "l_7_guide-fb8466a2b13a",
+    "section": "networking",
+    "title": "Deny traffic",
+    "level": "Beginner",
+    "scenario": "Use the ufw example from Deny traffic to inspect or change the lab sandbox.",
+    "goals": [
+      "Run the example with ufw."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Status: inactive"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the ufw operation and inspect its exit status.",
+        "sudo ufw …",
+        "sudo ufw status numbered"
+      ]
+    ],
+    "expectedOutput": "Status: inactive",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/networking/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo ufw status numbered",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo ufw status numbered"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 7,
+      "lesson": "l_7_guide",
+      "markdownLine": 890
+    },
+    "manual": []
+  },
+  {
+    "id": "l_7_guide-3f3444ae42fd",
+    "section": "networking",
+    "title": "ss",
+    "level": "Beginner",
+    "scenario": "Use the ss example from ss to inspect or change the lab sandbox.",
+    "goals": [
+      "Run the example with ss."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Netid State  Recv-Q Send-Q Local Address:Port Peer Address:Port\ntcp   LISTEN 0      128    0.0.0.0:22         0.0.0.0:*"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the ss operation and inspect its exit status.",
+        "ss -tn …",
+        "ss -tn state established"
+      ]
+    ],
+    "expectedOutput": "Netid State  Recv-Q Send-Q Local Address:Port Peer Address:Port\ntcp   LISTEN 0      128    0.0.0.0:22         0.0.0.0:*",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/networking/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "ss -tn state established",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "ss -tn state established"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 7,
+      "lesson": "l_7_guide",
+      "markdownLine": 1136
+    },
+    "manual": []
+  },
+  {
+    "id": "l_7_guide-7be43cdd3412",
+    "section": "networking",
+    "title": "Scenario 3 — Application runs but port is inaccessible",
+    "level": "Beginner",
+    "scenario": "Use the ss example from Scenario 3 — Application runs but port is inaccessible to inspect or change the lab sandbox.",
+    "goals": [
+      "Run the example with ss."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Netid State  Recv-Q Send-Q Local Address:Port Peer Address:Port\ntcp   LISTEN 0      128    0.0.0.0:22         0.0.0.0:*"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the ss operation and inspect its exit status.",
+        "sudo ss -lntp …",
+        "sudo ss -lntp"
+      ]
+    ],
+    "expectedOutput": "Netid State  Recv-Q Send-Q Local Address:Port Peer Address:Port\ntcp   LISTEN 0      128    0.0.0.0:22         0.0.0.0:*",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/networking/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo ss -lntp",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo ss -lntp"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 7,
+      "lesson": "l_7_guide",
+      "markdownLine": 1353
+    },
+    "manual": []
+  },
+  {
+    "id": "l_7_guide-d8fb126cdd3b",
+    "section": "networking",
+    "title": "Scenario 3 — Application runs but port is inaccessible",
+    "level": "Beginner",
+    "scenario": "Use the curl example from Scenario 3 — Application runs but port is inaccessible to inspect or change the lab sandbox.",
+    "goals": [
+      "Run the example with curl."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "OK"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the curl operation and inspect its exit status.",
+        "curl -v …",
+        "curl -v http://127.0.0.1:8000/"
+      ]
+    ],
+    "expectedOutput": "OK",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/networking/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "curl -v http://127.0.0.1:8000/",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "curl -v http://127.0.0.1:8000/"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 7,
+      "lesson": "l_7_guide",
+      "markdownLine": 1359
+    },
+    "manual": []
+  },
+  {
+    "id": "ptask_7_1",
+    "section": "networking",
+    "title": "Task 1: Network Investigation",
+    "level": "Intermediate",
+    "scenario": "Audit interfaces, IP assignments, routes, and DNS lookup.",
+    "goals": [
+      "Identify IP addresses.",
+      "Identify network interfaces.",
+      "Find the default gateway.",
+      "Inspect routing tables."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536\n    inet 127.0.0.1/8 scope host lo\n2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500\n    inet 192.168.1.20/24 scope global eth0"
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536\n2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500"
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": "default via 192.168.1.1 dev eth0\n192.168.1.0/24 dev eth0 proto kernel scope link src 192.168.1.20"
+      },
+      {
+        "goal": 3,
+        "exitCode": 0,
+        "output": "default via 192.168.1.1 dev eth0\n192.168.1.0/24 dev eth0 proto kernel scope link src 192.168.1.20"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the ip operation and inspect its exit status.",
+        "ip …",
+        "ip addr show"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the ip operation and inspect its exit status.",
+        "ip …",
+        "ip link show"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the ip operation and inspect its exit status.",
+        "ip …",
+        "ip route"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the ip operation and inspect its exit status.",
+        "ip …",
+        "ip route show"
+      ]
+    ],
+    "expectedOutput": "default via 192.168.1.1 dev eth0\n192.168.1.0/24 dev eth0 proto kernel scope link src 192.168.1.20",
+    "verify": [],
+    "commonMistake": {
+      "command": "ip unknown",
+      "code": 2,
+      "message": "ip: this simulation supports ip addr, ip link and ip route show"
+    },
+    "learnLink": "#/networking/2",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "ip addr show",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "ip link show",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "ip route",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "ip route show",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "ip addr show",
+      "ip link show",
+      "ip route",
+      "ip route show"
+    ],
+    "source": "c1-task",
+    "manual": [
+      "Inspect DNS configuration.",
+      "Test connectivity to external servers using ping and traceroute."
+    ],
+    "requirements": [
+      {
+        "text": "Identify IP addresses.",
+        "checked": true
+      },
+      {
+        "text": "Identify network interfaces.",
+        "checked": true
+      },
+      {
+        "text": "Find the default gateway.",
+        "checked": true
+      },
+      {
+        "text": "Inspect routing tables.",
+        "checked": true
+      },
+      {
+        "text": "Inspect DNS configuration.",
+        "checked": false
+      },
+      {
+        "text": "Test connectivity to external servers using ping and traceroute.",
+        "checked": false
+      }
+    ]
+  },
+  {
+    "id": "ptask_7_2",
+    "section": "networking",
+    "title": "Task 2: Network Configuration",
+    "scenario": "Configure static IP addressing via Netplan in isolated lab.",
+    "level": "Intermediate",
+    "source": "c1-task",
+    "mode": "brief",
+    "requirements": [
+      {
+        "text": "Configure static IP in an isolated VM.",
+        "checked": false
+      },
+      {
+        "text": "Configure DNS servers.",
+        "checked": false
+      },
+      {
+        "text": "Inspect Netplan YAML syntax.",
+        "checked": false
+      },
+      {
+        "text": "Verify network connectivity with netplan apply.",
+        "checked": false
+      },
+      {
+        "text": "Test gateway communication.",
+        "checked": false
+      }
+    ],
+    "manual": [
+      "Configure static IP in an isolated VM.",
+      "Configure DNS servers.",
+      "Inspect Netplan YAML syntax.",
+      "Verify network connectivity with netplan apply.",
+      "Test gateway communication."
+    ],
+    "goals": [],
+    "expectedOutput": "Working static network configuration.",
+    "learnLink": "#/networking/1"
+  },
+  {
+    "id": "ptask_7_4",
+    "section": "networking",
+    "title": "Task 4: Network Troubleshooting",
+    "scenario": "Diagnose 5 common network outages.",
+    "level": "Intermediate",
+    "source": "c1-task",
+    "mode": "brief",
+    "requirements": [
+      {
+        "text": "Simulate 1: DNS resolution failure.",
+        "checked": false
+      },
+      {
+        "text": "Simulate 2: Incorrect gateway configuration.",
+        "checked": false
+      },
+      {
+        "text": "Simulate 3: Blocked application port.",
+        "checked": false
+      },
+      {
+        "text": "Simulate 4: Network interface down.",
+        "checked": false
+      },
+      {
+        "text": "Simulate 5: Application reachable locally but inaccessible remotely.",
+        "checked": false
+      }
+    ],
+    "manual": [
+      "Simulate 1: DNS resolution failure.",
+      "Simulate 2: Incorrect gateway configuration.",
+      "Simulate 3: Blocked application port.",
+      "Simulate 4: Network interface down.",
+      "Simulate 5: Application reachable locally but inaccessible remotely."
+    ],
+    "goals": [],
+    "expectedOutput": "Network diagnostic and troubleshooting tool.",
+    "learnLink": "#/networking/1"
+  },
+  {
+    "id": "asgn_7_1",
+    "section": "networking",
+    "title": "Assignment 7.1 – Network Inspection",
+    "scenario": "Audit network interfaces, gateways, and DNS resolvers.",
+    "level": "easy",
+    "source": "c1-assignment",
+    "mode": "brief",
+    "requirements": [
+      {
+        "text": "Display IP addresses using ip addr.",
+        "checked": false
+      },
+      {
+        "text": "Display network interfaces.",
+        "checked": false
+      },
+      {
+        "text": "Display routing information.",
+        "checked": false
+      },
+      {
+        "text": "Identify the default gateway.",
+        "checked": false
+      },
+      {
+        "text": "Inspect DNS configuration.",
+        "checked": false
+      },
+      {
+        "text": "Check connectivity using ping.",
+        "checked": false
+      },
+      {
+        "text": "Trace network routes using traceroute.",
+        "checked": false
+      },
+      {
+        "text": "Resolve domain names using dig.",
+        "checked": false
+      }
+    ],
+    "manual": [
+      "Display IP addresses using ip addr.",
+      "Display network interfaces.",
+      "Display routing information.",
+      "Identify the default gateway.",
+      "Inspect DNS configuration.",
+      "Check connectivity using ping.",
+      "Trace network routes using traceroute.",
+      "Resolve domain names using dig."
+    ],
+    "goals": [],
+    "learnLink": "#/networking/1"
+  },
+  {
+    "id": "asgn_7_2",
+    "section": "networking",
+    "title": "Assignment 7.2 – Network Configuration",
+    "scenario": "Explore Netplan and configure static vs dynamic addressing.",
+    "level": "medium",
+    "source": "c1-assignment",
+    "mode": "brief",
+    "requirements": [
+      {
+        "text": "Identify the network configuration method used by Ubuntu.",
+        "checked": false
+      },
+      {
+        "text": "Explore Netplan configuration.",
+        "checked": false
+      },
+      {
+        "text": "Configure a static IP in a disposable VM or isolated lab.",
+        "checked": false
+      },
+      {
+        "text": "Configure DNS servers.",
+        "checked": false
+      },
+      {
+        "text": "Inspect the routing table.",
+        "checked": false
+      },
+      {
+        "text": "Verify network connectivity.",
+        "checked": false
+      },
+      {
+        "text": "Explain the difference between DHCP and static IP.",
+        "checked": false
+      }
+    ],
+    "manual": [
+      "Identify the network configuration method used by Ubuntu.",
+      "Explore Netplan configuration.",
+      "Configure a static IP in a disposable VM or isolated lab.",
+      "Configure DNS servers.",
+      "Inspect the routing table.",
+      "Verify network connectivity.",
+      "Explain the difference between DHCP and static IP."
+    ],
+    "goals": [],
+    "learnLink": "#/networking/1"
+  },
+  {
+    "id": "asgn_7_3",
+    "section": "networking",
+    "title": "Assignment 7.3 – Firewall & Network Troubleshooting",
+    "scenario": "Lock down ports with UFW and diagnose connection drops.",
+    "level": "hard",
+    "source": "c1-assignment",
+    "mode": "brief",
+    "requirements": [
+      {
+        "text": "Install UFW.",
+        "checked": false
+      },
+      {
+        "text": "Allow SSH traffic.",
+        "checked": false
+      },
+      {
+        "text": "Allow HTTP and HTTPS traffic.",
+        "checked": false
+      },
+      {
+        "text": "Block a test port.",
+        "checked": false
+      },
+      {
+        "text": "Inspect firewall rules.",
+        "checked": false
+      },
+      {
+        "text": "Test connectivity.",
+        "checked": false
+      },
+      {
+        "text": "Identify DNS resolution failures.",
+        "checked": false
+      },
+      {
+        "text": "Troubleshoot an unreachable application server.",
+        "checked": false
+      }
+    ],
+    "manual": [
+      "Install UFW.",
+      "Allow SSH traffic.",
+      "Allow HTTP and HTTPS traffic.",
+      "Block a test port.",
+      "Inspect firewall rules.",
+      "Test connectivity.",
+      "Identify DNS resolution failures.",
+      "Troubleshoot an unreachable application server."
+    ],
+    "goals": [],
+    "learnLink": "#/networking/1"
+  }
+]

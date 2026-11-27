@@ -1,0 +1,478 @@
+[
+  {
+    "id": "l_16_1-67f4cfc4142d",
+    "section": "scripting",
+    "title": "Bash scripting",
+    "level": "Beginner",
+    "scenario": "Use the echo example from Bash scripting to inspect or change the lab sandbox.",
+    "goals": [
+      "Run the example with echo."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Executing  with $# arguments..."
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the echo operation and inspect its exit status.",
+        "echo …",
+        "echo \"Executing $0 with $# arguments...\""
+      ]
+    ],
+    "expectedOutput": "Executing  with $# arguments...",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/scripting/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "echo \"Executing $0 with $# arguments...\"",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "echo \"Executing $0 with $# arguments...\""
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 16,
+      "lesson": "l_16_1",
+      "markdownLine": 12
+    },
+    "manual": []
+  },
+  {
+    "id": "l_16_3-8af25666c171",
+    "section": "scripting",
+    "title": "Automation scripts",
+    "level": "Beginner",
+    "scenario": "Use the echo example from Automation scripts to inspect or change the lab sandbox.",
+    "goals": [
+      "Run the example with echo · echo \"Script finished or interrupted. Cleaning temporary files...\"",
+      "Run the example with rm · rm -f /tmp/lock.pid",
+      "Run the example with echo · echo \"Performing automated system audit...\""
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Script finished or interrupted. Cleaning temporary files..."
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "goal": 2,
+        "exitCode": 0,
+        "output": "Performing automated system audit..."
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the echo operation and inspect its exit status.",
+        "echo …",
+        "echo \"Script finished or interrupted. Cleaning temporary files...\""
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the rm operation and inspect its exit status.",
+        "rm -f …",
+        "rm -f /tmp/lock.pid"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the echo operation and inspect its exit status.",
+        "echo …",
+        "echo \"Performing automated system audit...\""
+      ]
+    ],
+    "expectedOutput": "Performing automated system audit...",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/scripting/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "echo \"Script finished or interrupted. Cleaning temporary files...\"",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "rm -f /tmp/lock.pid",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "echo \"Performing automated system audit...\"",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "echo \"Script finished or interrupted. Cleaning temporary files...\"",
+      "rm -f /tmp/lock.pid",
+      "echo \"Performing automated system audit...\""
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 16,
+      "lesson": "l_16_3",
+      "markdownLine": 10
+    },
+    "manual": []
+  },
+  {
+    "id": "ptask_16_1",
+    "section": "scripting",
+    "title": "Task 1: Bash Programming",
+    "scenario": "Build robust scripts using variables, loops, arrays and exit codes.",
+    "level": "Intermediate",
+    "source": "c1-task",
+    "mode": "brief",
+    "requirements": [
+      {
+        "text": "Build scripts using variables, conditions, loops, functions, arrays, command-line arguments, and exit codes.",
+        "checked": false
+      }
+    ],
+    "manual": [
+      "Build scripts using variables, conditions, loops, functions, arrays, command-line arguments, and exit codes."
+    ],
+    "goals": [],
+    "expectedOutput": "Structured, reusable Bash utility functions.",
+    "learnLink": "#/scripting/1"
+  },
+  {
+    "id": "ptask_16_2",
+    "section": "scripting",
+    "title": "Task 2: Linux Automation Scripts",
+    "scenario": "Create 7 essential systems administration automation scripts.",
+    "level": "Intermediate",
+    "source": "c1-task",
+    "mode": "brief",
+    "requirements": [
+      {
+        "text": "1. User management script.",
+        "checked": false
+      },
+      {
+        "text": "2. Backup automation script.",
+        "checked": false
+      },
+      {
+        "text": "3. Disk monitoring script.",
+        "checked": false
+      },
+      {
+        "text": "4. Process monitoring script.",
+        "checked": false
+      },
+      {
+        "text": "5. Service health checker.",
+        "checked": false
+      },
+      {
+        "text": "6. Log cleanup script.",
+        "checked": false
+      },
+      {
+        "text": "7. System information report generator.",
+        "checked": false
+      }
+    ],
+    "manual": [
+      "1. User management script.",
+      "2. Backup automation script.",
+      "3. Disk monitoring script.",
+      "4. Process monitoring script.",
+      "5. Service health checker.",
+      "6. Log cleanup script.",
+      "7. System information report generator."
+    ],
+    "goals": [],
+    "expectedOutput": "Suite of 7 production-grade administration scripts.",
+    "learnLink": "#/scripting/1"
+  },
+  {
+    "id": "ptask_16_3",
+    "section": "scripting",
+    "title": "Task 3: Advanced Bash Automation",
+    "scenario": "Implement defensive programming standards: set -euo pipefail and traps.",
+    "level": "Intermediate",
+    "source": "c1-task",
+    "mode": "brief",
+    "requirements": [
+      {
+        "text": "Input validation.",
+        "checked": false
+      },
+      {
+        "text": "Error handling.",
+        "checked": false
+      },
+      {
+        "text": "Logging.",
+        "checked": false
+      },
+      {
+        "text": "Functions.",
+        "checked": false
+      },
+      {
+        "text": "Configuration file.",
+        "checked": false
+      },
+      {
+        "text": "Exit code handling.",
+        "checked": false
+      },
+      {
+        "text": "Command availability checking.",
+        "checked": false
+      }
+    ],
+    "manual": [
+      "Input validation.",
+      "Error handling.",
+      "Logging.",
+      "Functions.",
+      "Configuration file.",
+      "Exit code handling.",
+      "Command availability checking."
+    ],
+    "goals": [],
+    "expectedOutput": "Defensive Bash automation script template.",
+    "learnLink": "#/scripting/1"
+  },
+  {
+    "id": "ptask_16_4",
+    "section": "scripting",
+    "title": "Task 4: Linux Administration Toolkit",
+    "scenario": "Combine modular scripts into an interactive administration CLI toolkit.",
+    "level": "Intermediate",
+    "source": "c1-task",
+    "mode": "brief",
+    "requirements": [
+      {
+        "text": "Build linux-admin-tool/ structure (main.sh, modules/, config/, logs/).",
+        "checked": false
+      },
+      {
+        "text": "Allow an administrator to select and execute different administration tasks.",
+        "checked": false
+      },
+      {
+        "text": "Provide a clean interactive terminal menu.",
+        "checked": false
+      }
+    ],
+    "manual": [
+      "Build linux-admin-tool/ structure (main.sh, modules/, config/, logs/).",
+      "Allow an administrator to select and execute different administration tasks.",
+      "Provide a clean interactive terminal menu."
+    ],
+    "goals": [],
+    "expectedOutput": "A reusable Linux administration toolkit.",
+    "learnLink": "#/scripting/1"
+  },
+  {
+    "id": "asgn_16_1",
+    "section": "scripting",
+    "title": "Assignment 16.1 – Bash Fundamentals",
+    "scenario": "Write foundational Bash scripts with conditionals, loops and functions.",
+    "level": "medium",
+    "source": "c1-assignment",
+    "mode": "brief",
+    "requirements": [
+      {
+        "text": "Create your first Bash script.",
+        "checked": false
+      },
+      {
+        "text": "Use variables.",
+        "checked": false
+      },
+      {
+        "text": "Accept user input.",
+        "checked": false
+      },
+      {
+        "text": "Use command-line arguments.",
+        "checked": false
+      },
+      {
+        "text": "Implement if, else and elif.",
+        "checked": false
+      },
+      {
+        "text": "Implement for and while loops.",
+        "checked": false
+      },
+      {
+        "text": "Create and call Bash functions.",
+        "checked": false
+      },
+      {
+        "text": "Execute scripts with correct permissions.",
+        "checked": false
+      }
+    ],
+    "manual": [
+      "Create your first Bash script.",
+      "Use variables.",
+      "Accept user input.",
+      "Use command-line arguments.",
+      "Implement if, else and elif.",
+      "Implement for and while loops.",
+      "Create and call Bash functions.",
+      "Execute scripts with correct permissions."
+    ],
+    "goals": [],
+    "learnLink": "#/scripting/1"
+  },
+  {
+    "id": "asgn_16_2",
+    "section": "scripting",
+    "title": "Assignment 16.2 – Linux Automation Scripts",
+    "scenario": "Build 7 production automation scripts for systems administration.",
+    "level": "hard",
+    "source": "c1-assignment",
+    "mode": "brief",
+    "requirements": [
+      {
+        "text": "User creation script.",
+        "checked": false
+      },
+      {
+        "text": "File and directory backup script.",
+        "checked": false
+      },
+      {
+        "text": "Disk usage monitoring script.",
+        "checked": false
+      },
+      {
+        "text": "CPU and memory monitoring script.",
+        "checked": false
+      },
+      {
+        "text": "Service status checker.",
+        "checked": false
+      },
+      {
+        "text": "Log cleanup script.",
+        "checked": false
+      },
+      {
+        "text": "User account report generator.",
+        "checked": false
+      }
+    ],
+    "manual": [
+      "User creation script.",
+      "File and directory backup script.",
+      "Disk usage monitoring script.",
+      "CPU and memory monitoring script.",
+      "Service status checker.",
+      "Log cleanup script.",
+      "User account report generator."
+    ],
+    "goals": [],
+    "learnLink": "#/scripting/1"
+  },
+  {
+    "id": "asgn_16_3",
+    "section": "scripting",
+    "title": "Assignment 16.3 – Advanced Bash Scripting",
+    "scenario": "Incorporate defensive standards: set -euo pipefail, traps, and logging.",
+    "level": "hard",
+    "source": "c1-assignment",
+    "mode": "brief",
+    "requirements": [
+      {
+        "text": "Implement error handling.",
+        "checked": false
+      },
+      {
+        "text": "Use exit codes.",
+        "checked": false
+      },
+      {
+        "text": "Implement command validation.",
+        "checked": false
+      },
+      {
+        "text": "Create reusable functions.",
+        "checked": false
+      },
+      {
+        "text": "Implement logging.",
+        "checked": false
+      },
+      {
+        "text": "Accept input files as arguments.",
+        "checked": false
+      },
+      {
+        "text": "Generate reports.",
+        "checked": false
+      },
+      {
+        "text": "Automate at least three Linux administration tasks.",
+        "checked": false
+      }
+    ],
+    "manual": [
+      "Implement error handling.",
+      "Use exit codes.",
+      "Implement command validation.",
+      "Create reusable functions.",
+      "Implement logging.",
+      "Accept input files as arguments.",
+      "Generate reports.",
+      "Automate at least three Linux administration tasks."
+    ],
+    "goals": [],
+    "learnLink": "#/scripting/1"
+  }
+]

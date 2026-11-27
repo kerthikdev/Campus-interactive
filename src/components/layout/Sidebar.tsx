@@ -1,195 +1,58 @@
-import React, { useState } from 'react';
-import { NavLink, useNavigate } from 'react-router-dom';
-import {
-  LayoutDashboard, BookOpen, ClipboardList, CheckSquare, FileText,
-  FolderKanban, Calendar, BarChart3, Bell, User, Settings,
-  Users, GraduationCap, ChevronLeft, ChevronRight, LogOut,
-  Shield, BookMarked, Terminal, X,
-} from 'lucide-react';
+import {Avatar} from '../ui/Avatar';
+import {avatarRoleFor} from '../../lib/avatarIdentity';
+import React, { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { LayoutDashboard, BookOpen, ClipboardList, CheckSquare, FileText, FolderKanban, Calendar, BarChart3, Bell, Settings, Users, GraduationCap, ChevronLeft, ChevronRight, LogOut, Terminal, X, Command, Map, Award } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
-import { Avatar } from '../ui/Avatar';
 import { OrivianLogo } from '../ui/OrivianLogo';
-import { cn, getInitials } from '../../lib/utils';
-
-const studentNav = [
-  { to: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
-  { to: '/courses', icon: BookOpen, label: 'My Courses' },
-  { to: '/sandbox', icon: Terminal, label: 'Ubuntu Sandbox' },
-  { to: '/assignments', icon: ClipboardList, label: 'Assignments' },
-  { to: '/tasks', icon: CheckSquare, label: 'Tasks' },
-  { to: '/blog', icon: FileText, label: 'Blog & Knowledge' },
-  { to: '/projects', icon: FolderKanban, label: 'Projects' },
-  { to: '/calendar', icon: Calendar, label: 'Calendar' },
-  { to: '/analytics', icon: BarChart3, label: 'Analytics' },
-  { to: '/notifications', icon: Bell, label: 'Notifications' },
-  { to: '/profile', icon: User, label: 'My Profile' },
-  { to: '/settings', icon: Settings, label: 'Settings' },
+import { cn } from '../../lib/utils';
+const groups = [
+  { title: 'Learn', items: [{to:'/dashboard',icon:LayoutDashboard,label:'Dashboard'},{to:'/my-batches',icon:Users,label:'My batches'},{to:'/roadmap',icon:Map,label:'Roadmap'},{to:'/courses',icon:BookOpen,label:'Learning library'},{to:'/linux-basics',icon:Terminal,label:'Linux Basics (Visual)'},{to:'/classroom',icon:BookOpen,label:'Classroom'},{to:'/certifications',icon:Award,label:'Certifications'},{to:'/sandbox',icon:Terminal,label:'Practice terminal'},{to:'/assignments',icon:ClipboardList,label:'Assignments'},{to:'/learning-work',icon:GraduationCap,label:'My batch work'}] },
+  { title: 'Organize', items: [{to:'/tasks',icon:CheckSquare,label:'Tasks'},{to:'/projects',icon:FolderKanban,label:'Projects'},{to:'/calendar',icon:Calendar,label:'Calendar'}] },
+  { title: 'Explore', items: [{to:'/blog',icon:FileText,label:'Knowledge library'},{to:'/analytics',icon:BarChart3,label:'Insights'},{to:'/team',icon:Users,label:'Team & referrals'}] },
+  { title: 'Account', items: [{to:'/notifications',icon:Bell,label:'Notifications'},{to:'/settings',icon:Settings,label:'Settings'}] },
 ];
-
-const trainerNav = [
-  { to: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
-  { to: '/courses', icon: BookOpen, label: 'My Courses' },
-  { to: '/sandbox', icon: Terminal, label: 'Ubuntu Sandbox' },
-  { to: '/assignments', icon: ClipboardList, label: 'Assignments' },
-  { to: '/tasks', icon: CheckSquare, label: 'Tasks' },
-  { to: '/blog', icon: FileText, label: 'Blog & Knowledge' },
-  { to: '/projects', icon: FolderKanban, label: 'Projects' },
-  { to: '/calendar', icon: Calendar, label: 'Calendar' },
-  { to: '/analytics', icon: BarChart3, label: 'Analytics' },
-  { to: '/students', icon: GraduationCap, label: 'My Students' },
-  { to: '/notifications', icon: Bell, label: 'Notifications' },
-  { to: '/profile', icon: User, label: 'Profile' },
-  { to: '/settings', icon: Settings, label: 'Settings' },
-];
-
-const adminNav = [
-  { to: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
-  { to: '/users', icon: Users, label: 'User Management' },
-  { to: '/courses', icon: BookOpen, label: 'Courses' },
-  { to: '/sandbox', icon: Terminal, label: 'Ubuntu Sandbox' },
-  { to: '/assignments', icon: ClipboardList, label: 'Assignments' },
-  { to: '/blog', icon: FileText, label: 'Blog & Knowledge' },
-  { to: '/analytics', icon: BarChart3, label: 'Analytics' },
-  { to: '/notifications', icon: Bell, label: 'Notifications' },
-  { to: '/settings', icon: Settings, label: 'Settings' },
-];
-
-const navByRole = { student: studentNav, trainer: trainerNav, admin: adminNav };
-const roleColors: Record<string, string> = {
-  admin: 'text-red-600 bg-red-100',
-  trainer: 'text-green-600 bg-green-100',
-  student: 'text-blue-600 bg-blue-100',
-};
-const roleIcons: Record<string, React.ReactNode> = {
-  admin: <Shield className="w-3 h-3" />,
-  trainer: <BookMarked className="w-3 h-3" />,
-  student: <GraduationCap className="w-3 h-3" />,
-};
-
-interface SidebarProps {
-  mobileOpen?: boolean;
-  onCloseMobile?: () => void;
-}
-
-export function Sidebar({ mobileOpen = false, onCloseMobile }: SidebarProps) {
-  const { user, logout } = useAuth();
-  const navigate = useNavigate();
-  const [collapsed, setCollapsed] = useState(false);
-
-  if (!user) return null;
-
-  const navItems = navByRole[user.role];
-
-  const renderSidebarBody = (isDrawer: boolean) => {
-    const isCollapsed = isDrawer ? false : collapsed;
-    return (
-      <>
-        {/* Logo */}
-        <div className="flex items-center gap-3 px-3.5 py-4 border-b border-gray-100 dark:border-gray-800">
-          <OrivianLogo size="sm" collapsed={isCollapsed} showSubtitle={!isCollapsed} />
-          {isDrawer ? (
-            <button
-              type="button"
-              onClick={onCloseMobile}
-              aria-label="Close navigation menu"
-              className="ml-auto p-1.5 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
-            >
-              <X className="w-5 h-5 text-gray-500" />
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setCollapsed(!collapsed)}
-              className={cn('ml-auto p-1.5 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors', collapsed && 'mx-auto ml-auto')}
-            >
-              {collapsed ? <ChevronRight className="w-4 h-4 text-gray-500" /> : <ChevronLeft className="w-4 h-4 text-gray-500" />}
-            </button>
-          )}
-        </div>
-
-        {/* Nav Links */}
-        <nav className="flex-1 px-2 py-4 overflow-y-auto space-y-0.5">
-          {navItems.map(item => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              onClick={() => { if (isDrawer) onCloseMobile?.(); }}
-              className={({ isActive }) => cn(
-                'flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-200 group relative',
-                isActive
-                  ? 'bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-400 font-medium'
-                  : 'text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-gray-100',
-                isCollapsed && 'justify-center'
-              )}
-            >
-              <item.icon className="w-5 h-5 flex-shrink-0" />
-              {!isCollapsed && <span className="text-sm">{item.label}</span>}
-              {isCollapsed && (
-                <div className="absolute left-14 bg-gray-900 text-white text-xs px-2 py-1 rounded-md opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-50">
-                  {item.label}
-                </div>
-              )}
-            </NavLink>
-          ))}
-        </nav>
-
-        {/* User Info */}
-        <div className="border-t border-gray-100 dark:border-gray-800 p-3">
-          {!isCollapsed ? (
-            <div className="flex items-center gap-3">
-              <Avatar src={user.avatar} name={user.name} size="sm" />
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-gray-900 dark:text-white truncate">{user.name}</p>
-                <div className={cn('inline-flex items-center gap-1 text-xs px-1.5 py-0.5 rounded-full font-medium', roleColors[user.role])}>
-                  {roleIcons[user.role]}
-                  {user.role}
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => {
-                  onCloseMobile?.();
-                  logout();
-                  navigate('/login');
-                }}
-                className="p-1.5 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg text-gray-500 hover:text-red-500 transition-colors"
-                aria-label="Log out"
-              >
-                <LogOut className="w-4 h-4" />
-              </button>
-            </div>
-          ) : (
-            <div className="flex justify-center">
-              <Avatar src={user.avatar} name={user.name} size="sm" />
-            </div>
-          )}
-        </div>
-      </>
-    );
-  };
-
-  return (
-    <>
-      {/* Desktop persistent collapsible sidebar */}
-      <aside className={cn(
-        'hidden md:flex h-[100dvh] flex-col bg-white dark:bg-gray-900 border-r border-gray-100 dark:border-gray-800 transition-all duration-300 flex-shrink-0',
-        collapsed ? 'w-16' : 'w-64'
-      )}>
-        {renderSidebarBody(false)}
-      </aside>
-
-      {/* Mobile slide-over drawer */}
-      {mobileOpen && (
-        <div className="fixed inset-0 z-50 flex md:hidden">
-          <div
-            className="fixed inset-0 bg-black/50 backdrop-blur-xs"
-            onClick={onCloseMobile}
-          />
-          <aside className="relative z-10 w-72 max-w-[82vw] h-[100dvh] flex flex-col bg-white dark:bg-gray-900 border-r border-gray-100 dark:border-gray-800 shadow-2xl animate-fade-in">
-            {renderSidebarBody(true)}
-          </aside>
-        </div>
-      )}
-    </>
-  );
+export function Sidebar({ mobileOpen=false, onCloseMobile }: { mobileOpen?: boolean; onCloseMobile?: () => void }) {
+  const { user, logout } = useAuth(); const navigate=useNavigate(); const {pathname}=useLocation();
+  const [collapsed,setCollapsed]=useState(false); const drawer=useRef<HTMLElement>(null);
+  useEffect(()=>{ onCloseMobile?.(); },[pathname]);
+  useEffect(()=>{
+    if(!mobileOpen) return;
+    const previous=document.activeElement as HTMLElement; const overflow=document.body.style.overflow;document.body.style.overflow='hidden';
+    drawer.current?.querySelector<HTMLButtonElement>('button')?.focus();
+    const key=(event:KeyboardEvent)=>{
+      if(event.key==='Escape') onCloseMobile?.();
+      if(event.key==='Tab') {
+        const elements=drawer.current?.querySelectorAll<HTMLElement>('a,button');if(!elements?.length)return;
+        const first=elements[0],last=elements[elements.length-1];
+        if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+        else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+      }
+    };
+    document.addEventListener('keydown',key);
+    return()=>{document.removeEventListener('keydown',key);document.body.style.overflow=overflow;previous?.focus();};
+  },[mobileOpen]);
+  if(!user)return null;
+  const body=(compact:boolean,mobile=false)=><>
+    <div className={cn('flex items-center gap-3 h-[72px] shrink-0 px-5',compact&&'px-3 justify-center')}>
+      <Link to="/dashboard" className={cn('rounded-lg', !compact && 'flex-1')} aria-label="OrivianCampus by OrivianLabs — overview"><OrivianLogo size={mobile ? 'sm' : 'md'} collapsed={compact} /></Link>
+      {mobile&&<button className="icon-button" aria-label="Close navigation" onClick={onCloseMobile}><X className="w-5 h-5" /></button>}
+    </div>
+    <nav aria-label="Main navigation" className="flex-1 overflow-y-auto px-3 py-4 space-y-5">
+      {groups.map(group=>{
+        const items=group.items.filter(item=>item.to!=='/students'||user.role==='trainer'||user.role==='admin').filter(item=>item.to!=='/team'||user.role==='trainer'||user.role==='admin');
+        return <div key={group.title}>{!compact&&<p className="px-3 mb-2 text-[11px] uppercase tracking-[.1em] font-medium text-gray-500">{group.title}</p>}<div className="space-y-1">{items.map(item=><NavLink key={item.to} to={item.to} aria-label={item.label} title={compact?item.label:undefined} className={({isActive})=>cn('flex items-center gap-3 rounded-lg px-3 min-h-11 text-sm transition-colors',compact&&'justify-center',isActive?'bg-primary-50 text-primary-800 ring-1 ring-inset ring-primary-200/70 dark:bg-primary-900/60 dark:text-primary-100 font-medium':'text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800')}><item.icon className="w-[18px] h-[18px] shrink-0" />{!compact&&item.label}</NavLink>)}</div></div>;
+      })}
+    </nav>
+    <div className="border-t border-gray-200 dark:border-gray-800 p-3 space-y-1">
+      <Link to="/profile" aria-label="Your profile" title={compact?user.name:undefined} className={cn('account-sidebar-profile',compact&&'account-sidebar-profile-compact')}><Avatar name={user.name} src={user.avatar} role={avatarRoleFor(user)} size="md"/>{!compact&&<span><strong>{user.name}</strong><small>{user.managementRole?'Management':user.role} account</small></span>}</Link>
+      {!compact&&<div className="px-3 py-2"><p className="text-xs text-gray-500">A little progress, every day.</p></div>}
+      {!mobile&&<button className="flex gap-3 items-center w-full min-h-10 px-3 rounded-lg text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 text-xs" onClick={()=>setCollapsed(v=>!v)} aria-label={compact?'Expand navigation':'Collapse navigation'} aria-expanded={!compact}>{compact?<ChevronRight className="w-4 h-4" />:<ChevronLeft className="w-4 h-4" />}{!compact&&'Collapse navigation'}</button>}
+      <button className="flex gap-3 items-center w-full min-h-10 px-3 rounded-lg text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 text-xs" aria-label="Sign out" onClick={()=>{logout();navigate('/signed-out');}}><LogOut className="w-4 h-4" />{!compact&&'Sign out'}</button>
+    </div>
+  </>;
+  return <>
+    <aside className={cn('workspace-sidebar hidden md:flex h-[100dvh] flex-col bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-800 shrink-0',collapsed?'w-[76px]':'w-[256px]')}>{body(collapsed)}</aside>
+    {mobileOpen&&<div className="fixed inset-0 z-50 md:hidden"><div className="absolute inset-0 bg-gray-950/40" onClick={onCloseMobile} /><aside ref={drawer} role="dialog" aria-modal="true" aria-label="Navigation" className="workspace-sidebar relative h-[100dvh] w-[280px] max-w-[88vw] bg-white dark:bg-gray-900 flex flex-col shadow-xl">{body(false,true)}</aside></div>}
+  </>;
 }

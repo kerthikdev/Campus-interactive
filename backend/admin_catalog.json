@@ -1,0 +1,2124 @@
+[
+  {
+    "id": "c1",
+    "parentCourseId": "devops",
+    "parentCourseTitle": "DevOps",
+    "title": "Linux",
+    "description": "Production-grade mastery of all 16 Linux management disciplines for DevOps & Cloud Engineers. Covers user/group governance, storage & LVM, systemd services, network security, kernel/boot parameters, and defensive Bash scripting.",
+    "level": "intermediate",
+    "ownership": "platform",
+    "version": "79903e6ca43bf13e",
+    "modules": [
+      {
+        "id": "m1",
+        "title": "User & Group Management",
+        "lessons": [
+          {
+            "id": "l_1_guide",
+            "title": "User & Group Management · Parts & Subparts",
+            "contentHash": "f56bea7d5ad6ae2aabc6aaa83335960dbd628c82480128dda9f3f9f697ced0df"
+          }
+        ]
+      },
+      {
+        "id": "m2",
+        "title": "File & Directory Management",
+        "lessons": [
+          {
+            "id": "l_2_guide",
+            "title": "File & Directory Management · Parts & Subparts",
+            "contentHash": "491f6c2424b6099040251bf0e281f700f5d522ea2e6fed1fe417b95c2ec378c6"
+          }
+        ]
+      },
+      {
+        "id": "m3",
+        "title": "File Permission Management",
+        "lessons": [
+          {
+            "id": "l_3_guide",
+            "title": "File Permission Management · Parts & Subparts",
+            "contentHash": "558404da6aaf3f4529307ad4b6de0ef6a8c9b6cd0f17dfad96a2bf294995334e"
+          }
+        ]
+      },
+      {
+        "id": "m4",
+        "title": "Process Management",
+        "lessons": [
+          {
+            "id": "l_4_guide",
+            "title": "Process Management · Parts & Subparts",
+            "contentHash": "1e057450f28008b01577efa260a9c006749202a8219ce464586e8fabcac18314"
+          }
+        ]
+      },
+      {
+        "id": "m5",
+        "title": "Package Management",
+        "lessons": [
+          {
+            "id": "l_5_guide",
+            "title": "Package Management · Parts & Subparts",
+            "contentHash": "d0c6a4ca330f98a122c7e91418c267a504c740178476311b790a24f539e36a8a"
+          }
+        ]
+      },
+      {
+        "id": "m6",
+        "title": "Disk & Storage Management",
+        "lessons": [
+          {
+            "id": "l_6_guide",
+            "title": "Disk & Storage Management · Parts & Subparts",
+            "contentHash": "b8afa319c835367a6a26fb5acaab62505ebefa8c437ad3f92eff98075dafc09a"
+          }
+        ]
+      },
+      {
+        "id": "m7",
+        "title": "Network Management",
+        "lessons": [
+          {
+            "id": "l_7_guide",
+            "title": "Network Management · Parts & Subparts",
+            "contentHash": "9a11b1758fc9d680f5e4c459fb1f8a167b72d7ca6e32e4b8433d4e8cfdc077a0"
+          }
+        ]
+      },
+      {
+        "id": "m8",
+        "title": "Service Management",
+        "lessons": [
+          {
+            "id": "l_8_guide",
+            "title": "Service Management · Parts & Subparts",
+            "contentHash": "3a5d83b66eb83808569c37d8a5d8f9fbca72c3a020b8fdca7570701d6c75c1fe"
+          }
+        ]
+      },
+      {
+        "id": "m9",
+        "title": "Log Management",
+        "lessons": [
+          {
+            "id": "l_9_guide",
+            "title": "Log Management · Parts & Subparts",
+            "contentHash": "70180cc0997c6950636effe2dffe4453e75af514f2b29d0400eebc351da472f7"
+          }
+        ]
+      },
+      {
+        "id": "m10",
+        "title": "Storage/Backup Management",
+        "lessons": [
+          {
+            "id": "l_10_1",
+            "title": "tar, gzip, rsync",
+            "contentHash": "e39d3a4f7f245d5e4347a7ea6eccfb3eee2c9110793276344198c9b4aea1be36"
+          },
+          {
+            "id": "l_10_2",
+            "title": "Incremental backup",
+            "contentHash": "87dff79c189fa82a2e87d1ecd9b238f85428b5eab9d6261832f1658b99351130"
+          },
+          {
+            "id": "l_10_3",
+            "title": "Snapshot tools",
+            "contentHash": "6102c91a281909dd94c8bae9feb47d351818ffe259297c6fff74d6a1f6c96ce7"
+          },
+          {
+            "id": "l_10_4",
+            "title": "Remote backup (scp, sftp)",
+            "contentHash": "4a822eabaceaae81263fcb732c704b8a9ba1af26bedec40ae78add11e88df608"
+          }
+        ]
+      },
+      {
+        "id": "m11",
+        "title": "Security Management",
+        "lessons": [
+          {
+            "id": "l_11_1",
+            "title": "SSH configuration",
+            "contentHash": "30adab3e8f4a9600da1d7234e5eaaf4acfc866746de1763bfb50d7d345443e99"
+          },
+          {
+            "id": "l_11_2",
+            "title": "Keys and key-based authentication",
+            "contentHash": "864e6619497a19bcae872b4438d85e4dd20dad06d1f1b8ccb7c40367db696855"
+          },
+          {
+            "id": "l_11_3",
+            "title": "Firewall security rules",
+            "contentHash": "a9983be1293ce2815e26f5952dcec3d0331ebf2c131b537811459bdb3adef6cb"
+          },
+          {
+            "id": "l_11_4",
+            "title": "SELinux / AppArmor",
+            "contentHash": "6690dcfb60f227ea7ede0f29670ff793d0b59135389dd7ad5c4794e9ad9eaf8d"
+          },
+          {
+            "id": "l_11_5",
+            "title": "Fail2ban",
+            "contentHash": "d7a7a9d8eaa2338d3b5f69409de777a14174587c853fcf4dce935a6826059cd1"
+          }
+        ]
+      },
+      {
+        "id": "m12",
+        "title": "Environment & Variable Management",
+        "lessons": [
+          {
+            "id": "l_12_1",
+            "title": "PATH",
+            "contentHash": "9977aae57af31d107fc0b55ca9b202185ebd6c615c3f4f070d4c7a9ce5feda6b"
+          },
+          {
+            "id": "l_12_2",
+            "title": "bashrc, profile",
+            "contentHash": "72a24679ce075cc78907de3118f83beab2c74e1c7996718d6efe61379cf18b50"
+          },
+          {
+            "id": "l_12_3",
+            "title": "System-wide vs user-level env vars",
+            "contentHash": "71baeea5211a8c16ada1031295957673fb731562e29ba5d6fd5778b2300f1bc4"
+          },
+          {
+            "id": "l_12_4",
+            "title": "Exporting variables",
+            "contentHash": "acdb36d697abf5adbca95ba0b967b042c073f956c6f41a61e83926c41cf3a5d2"
+          }
+        ]
+      },
+      {
+        "id": "m13",
+        "title": "Job & Task Management",
+        "lessons": [
+          {
+            "id": "l_13_1",
+            "title": "Cron jobs",
+            "contentHash": "de871a0047cf4df5dcb42ec7563868b410c6d2380006bd80481346709006fc70"
+          },
+          {
+            "id": "l_13_2",
+            "title": "At/batch jobs",
+            "contentHash": "60c6ee00014ccb5a230de25e965c768f159308f236c259d55e14a2f8bb224926"
+          },
+          {
+            "id": "l_13_3",
+            "title": "Scheduling recurring tasks",
+            "contentHash": "97d4a7eca41da46747a9c0839465455d23ac6b4a5d8558b698b5e390643f6adf"
+          },
+          {
+            "id": "l_13_4",
+            "title": "Checking cron logs",
+            "contentHash": "5fbc7e96891ae019e936d6817ee1eb4ecb562474bb1fa69ce65c098b36a6190f"
+          }
+        ]
+      },
+      {
+        "id": "m14",
+        "title": "Performance Management",
+        "lessons": [
+          {
+            "id": "l_14_1",
+            "title": "CPU load (uptime, top, mpstat)",
+            "contentHash": "0a3755e86b3bbc7f7fc33d66ddfde6cf23ed641f25928c74beff7ea1c0554278"
+          },
+          {
+            "id": "l_14_2",
+            "title": "Memory usage (free, vmstat)",
+            "contentHash": "61b7bd5541075fd09d37841a85f9601a191a2c901d228a45039ca30aa2980d79"
+          },
+          {
+            "id": "l_14_3",
+            "title": "Disk I/O (iostat, dstat)",
+            "contentHash": "9c49a8d05f94626f1fb67618e25dac635fd58d0597c9666318046cb042d877cb"
+          },
+          {
+            "id": "l_14_4",
+            "title": "Network load (nload, iftop)",
+            "contentHash": "51f82898b686d899012692404a9b9a5c33b0923d24253e550060098dcf3b0613"
+          }
+        ]
+      },
+      {
+        "id": "m15",
+        "title": "Kernel & Boot Management",
+        "lessons": [
+          {
+            "id": "l_15_1",
+            "title": "Boot process (BIOS → GRUB → kernel → systemd)",
+            "contentHash": "f9a629be48db70a15cd6f07208896b7371bbcb47cc7d55299e80c52ee1e62bc6"
+          },
+          {
+            "id": "l_15_2",
+            "title": "Kernel modules (lsmod, modprobe)",
+            "contentHash": "6cc1b8040a600e873a9f45ce9a9a928054743fe2b9df346ddc3d1309f76ce48b"
+          },
+          {
+            "id": "l_15_3",
+            "title": "GRUB configuration",
+            "contentHash": "4ecd07b50083bf82385d0efb8610e6cca4678f6213ef074a55dfc9f9e9aac880"
+          },
+          {
+            "id": "l_15_4",
+            "title": "Initramfs",
+            "contentHash": "c0a49619390253240abacf86f2e79786d60f7a3808d1e507f6f23af663976ed4"
+          }
+        ]
+      },
+      {
+        "id": "m16",
+        "title": "Shell & Script Management",
+        "lessons": [
+          {
+            "id": "l_16_1",
+            "title": "Bash scripting",
+            "contentHash": "5bb05944b9f43c094a2e50f596f7cd13691cd463351855ea3a54c4e490d39ece"
+          },
+          {
+            "id": "l_16_2",
+            "title": "Functions, loops",
+            "contentHash": "47b8df98c8453477b2f639da068cf22ebe40686f4e6b03082124b8d4fc02e873"
+          },
+          {
+            "id": "l_16_3",
+            "title": "Automation scripts",
+            "contentHash": "9e37cbca66d9f6c95e8617d3af64ce66548ad6734f82d1ed8c8bcac11ceb217c"
+          },
+          {
+            "id": "l_16_4",
+            "title": "Script execution & permissions",
+            "contentHash": "ea9375705025df41bff5b344f27fe7138057530e7166b7423f1d4d898ec0a21c"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c2",
+    "parentCourseId": "devops",
+    "parentCourseTitle": "DevOps",
+    "title": "Networking",
+    "description": "Networking for DevOps engineers: network foundations, linux networking, connectivity & security, network troubleshooting. Includes module outlines, starter study notes and scoped practice goals.",
+    "level": "beginner",
+    "ownership": "platform",
+    "version": "65ed5b3ba7ae447b",
+    "modules": [
+      {
+        "id": "c2_m1",
+        "title": "Network foundations",
+        "lessons": [
+          {
+            "id": "c2_m1_l1",
+            "title": "OSI & TCP/IP models",
+            "contentHash": "a7aac71babdce0a0001e4bb6a69d29fde6b57bd94ca169bcb0918eb11c13c554"
+          },
+          {
+            "id": "c2_m1_l2",
+            "title": "IPv4, IPv6 & CIDR",
+            "contentHash": "55952660656287b906b1aacd5de8c4b253f42742934833e300bf6b3f325ecbea"
+          },
+          {
+            "id": "c2_m1_l3",
+            "title": "TCP, UDP & ports",
+            "contentHash": "4140efb0e9a00c325748de11e1f4c8d0b503c99d30965b19dce211073683d4cc"
+          }
+        ]
+      },
+      {
+        "id": "c2_m2",
+        "title": "Linux networking",
+        "lessons": [
+          {
+            "id": "c2_m2_l1",
+            "title": "Interfaces & addresses",
+            "contentHash": "85df063d22662ffcacfe1febfc68d3852198139d0ad299d22261a3d676c0e984"
+          },
+          {
+            "id": "c2_m2_l2",
+            "title": "Routing & gateways",
+            "contentHash": "beddf1a60f0e6361deb4aead68eb263f87cb86e3f6471d1cbbc553ad44c23480"
+          },
+          {
+            "id": "c2_m2_l3",
+            "title": "DNS resolution",
+            "contentHash": "d447775d1f0f401b7ca0f4297d0b873842c6fabbe9a93ec4c84ffedaf2d12e0b"
+          }
+        ]
+      },
+      {
+        "id": "c2_m3",
+        "title": "Connectivity & security",
+        "lessons": [
+          {
+            "id": "c2_m3_l1",
+            "title": "Socket inspection",
+            "contentHash": "86e9ae46c1e6387750f2e9fef36a7c7e09a2eb35adfe2002e39e1c470c7ea6a9"
+          },
+          {
+            "id": "c2_m3_l2",
+            "title": "Host & cloud firewalls",
+            "contentHash": "34ede371db12a93c81d02f540f5294061c874f62d5be0fae5f96d2801ab8ddde"
+          },
+          {
+            "id": "c2_m3_l3",
+            "title": "TLS & certificates",
+            "contentHash": "6dbf9856ddc69a4d69314f9dbaea20d83680c403fd63732f092f8cdb1728ea45"
+          }
+        ]
+      },
+      {
+        "id": "c2_m4",
+        "title": "Network troubleshooting",
+        "lessons": [
+          {
+            "id": "c2_m4_l1",
+            "title": "Packet loss & latency",
+            "contentHash": "2d21301b2204c1ea6c8f3baf8914561a1cd396ea0d15886711aea8712cdcd6d1"
+          },
+          {
+            "id": "c2_m4_l2",
+            "title": "Proxies & load balancing",
+            "contentHash": "3884b3196c2a9c108fc9998e814939fed386d2c577d31da3db95f3b9d3226f5b"
+          },
+          {
+            "id": "c2_m4_l3",
+            "title": "Network incident lab",
+            "contentHash": "7784918cf59e04a7aad36f5fdfc90f43d56fce05d238e5329916f6f142422f3b"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c3",
+    "parentCourseId": "devops",
+    "parentCourseTitle": "DevOps",
+    "title": "Git & GitHub",
+    "description": "Git & GitHub for DevOps engineers: git foundations, collaboration, reliable workflows, github delivery. Includes module outlines, starter study notes and scoped practice goals.",
+    "level": "beginner",
+    "ownership": "platform",
+    "version": "3309dd0a9cd74775",
+    "modules": [
+      {
+        "id": "c3_m1",
+        "title": "Git foundations",
+        "lessons": [
+          {
+            "id": "c3_m1_l1",
+            "title": "Working tree & index",
+            "contentHash": "f104a5972d7547670cd668fa163c13fc3054bb125b188e391ef553d129a34d80"
+          },
+          {
+            "id": "c3_m1_l2",
+            "title": "Commits & history",
+            "contentHash": "312c0d187d6a198f91006bb11fa55b886ac2bbc84b3437a3abce87ce04292f22"
+          },
+          {
+            "id": "c3_m1_l3",
+            "title": "Ignore rules",
+            "contentHash": "c54eb6f2d70bb551f369247807688e94dd34eab9a544a2a584787842751641a2"
+          }
+        ]
+      },
+      {
+        "id": "c3_m2",
+        "title": "Collaboration",
+        "lessons": [
+          {
+            "id": "c3_m2_l1",
+            "title": "Branches & merges",
+            "contentHash": "f55152393e6cec65b1f1592fdc57725f34b3dc28da4b3f970ad8a6279653f3fb"
+          },
+          {
+            "id": "c3_m2_l2",
+            "title": "Remotes & pull requests",
+            "contentHash": "7dcbaeaa4dcbeea7b9969d49da4cda49197d406d53c4e5f7c8fc98babd4d4745"
+          },
+          {
+            "id": "c3_m2_l3",
+            "title": "Conflict resolution",
+            "contentHash": "482670cb05efa45105bca6a94a879c35d0b71b468bad8153b27ec415ec010ea7"
+          }
+        ]
+      },
+      {
+        "id": "c3_m3",
+        "title": "Reliable workflows",
+        "lessons": [
+          {
+            "id": "c3_m3_l1",
+            "title": "Revert & restore",
+            "contentHash": "f47221254a05807616c9090d1ba72053d0532805e00b4921b9db3130b1ebfd38"
+          },
+          {
+            "id": "c3_m3_l2",
+            "title": "Tags & releases",
+            "contentHash": "c1578f188bc57cbfb771acaf736c56ac84423839180161d994c7cb6a35f8e134"
+          },
+          {
+            "id": "c3_m3_l3",
+            "title": "Repository access",
+            "contentHash": "070e9e37f82db279119b2e93cfd3c2b0dba13321d6015d4aed93a401213c8ed8"
+          }
+        ]
+      },
+      {
+        "id": "c3_m4",
+        "title": "GitHub delivery",
+        "lessons": [
+          {
+            "id": "c3_m4_l1",
+            "title": "Issues & review",
+            "contentHash": "78185d784389423321deec41ad30bf8e1f5bca93b45c8a091ba00f2889169712"
+          },
+          {
+            "id": "c3_m4_l2",
+            "title": "Branch protection concepts",
+            "contentHash": "4945ea6999385e8058e31e534f29d11317d16c5d49d1c8230e62f5bf70df84e5"
+          },
+          {
+            "id": "c3_m4_l3",
+            "title": "Repository capstone",
+            "contentHash": "6977aac129b8b04c5eeeabc096edb6958d3b696ae35a7b2a6bea0fde01312eaf"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c4",
+    "parentCourseId": "devops",
+    "parentCourseTitle": "DevOps",
+    "title": "Shell Scripting",
+    "description": "Shell Scripting for DevOps engineers: bash essentials, program structure, defensive automation, operations scripts. Includes module outlines, starter study notes and scoped practice goals.",
+    "level": "beginner",
+    "ownership": "platform",
+    "version": "ceb4ed77d5da0811",
+    "modules": [
+      {
+        "id": "c4_m1",
+        "title": "Bash essentials",
+        "lessons": [
+          {
+            "id": "c4_m1_l1",
+            "title": "Arguments & quoting",
+            "contentHash": "91ee5db46d9a387a4c26627b64406f8e1f2cab834148231a67db4fbd753c2119"
+          },
+          {
+            "id": "c4_m1_l2",
+            "title": "Variables & expansion",
+            "contentHash": "a83e189bae1882d60bd5a1f6621890a630c58bc83ebd853398259ff2382030a5"
+          },
+          {
+            "id": "c4_m1_l3",
+            "title": "Exit status & pipelines",
+            "contentHash": "6389cb17bc4bb1b9408d61763576f2a4b7cafae63f27727ea15ca9c849b02af4"
+          }
+        ]
+      },
+      {
+        "id": "c4_m2",
+        "title": "Program structure",
+        "lessons": [
+          {
+            "id": "c4_m2_l1",
+            "title": "Conditions & case",
+            "contentHash": "5a7572bac7912728fc5b55d10194cb669d3bdba0845e288c14792e374de41eec"
+          },
+          {
+            "id": "c4_m2_l2",
+            "title": "Functions & scope",
+            "contentHash": "810b92f1d294000c4ed24ab229b73aa8100c523f116603cb90f443e48596e802"
+          },
+          {
+            "id": "c4_m2_l3",
+            "title": "Loops & input",
+            "contentHash": "fe8cdf307ed14a3d91c4628ef8716167ed5ca7064e251f818bd3d0477526a0ec"
+          }
+        ]
+      },
+      {
+        "id": "c4_m3",
+        "title": "Defensive automation",
+        "lessons": [
+          {
+            "id": "c4_m3_l1",
+            "title": "Validation & failure paths",
+            "contentHash": "291985c453e56a11d22adc8fe19e0568f91731d45c3b7f9959388b87895f580c"
+          },
+          {
+            "id": "c4_m3_l2",
+            "title": "Temporary files & traps",
+            "contentHash": "7054b9ce5cc965b6f6d06545c782c5f801b38582beaf71eeca1e4d87dedcc5f1"
+          },
+          {
+            "id": "c4_m3_l3",
+            "title": "Locks & idempotence",
+            "contentHash": "7a46a80c00a87fdf89d178c8ddaa56fa3bcd29c168b2800f0e01cd43117f6c7a"
+          }
+        ]
+      },
+      {
+        "id": "c4_m4",
+        "title": "Operations scripts",
+        "lessons": [
+          {
+            "id": "c4_m4_l1",
+            "title": "Health report",
+            "contentHash": "cbe7a67274bd6e58b994b07e53ef05cb99fe2f89f6ba5b2a01ed02aa49358ef2"
+          },
+          {
+            "id": "c4_m4_l2",
+            "title": "Backup verification",
+            "contentHash": "92268cfac73ae4a74033d5dbeac7ef91c97576b8003c645eb63b5562e4495b31"
+          },
+          {
+            "id": "c4_m4_l3",
+            "title": "Scheduling & diagnostics",
+            "contentHash": "93afd0cf13e8a0c414812be1a2c0c029cb6102990235bc83fbfe21f562f4323c"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c5",
+    "parentCourseId": "devops",
+    "parentCourseTitle": "DevOps",
+    "title": "Python",
+    "description": "Python for DevOps engineers: python foundations, files & data, devops integrations, maintainable tooling. Includes module outlines, starter study notes and scoped practice goals.",
+    "level": "beginner",
+    "ownership": "platform",
+    "version": "6bbc939e6dbefc92",
+    "modules": [
+      {
+        "id": "c5_m1",
+        "title": "Python foundations",
+        "lessons": [
+          {
+            "id": "c5_m1_l1",
+            "title": "Types & collections",
+            "contentHash": "ec6d7f2126098c6f1b2aa1047a9112f02b435913a35ac96812c52b87d1f30eb2"
+          },
+          {
+            "id": "c5_m1_l2",
+            "title": "Conditions & loops",
+            "contentHash": "b8b3ecf35dd5ddd1a94e49aff5c1c580645783c2c3827002f4b5fa41c3fc224f"
+          },
+          {
+            "id": "c5_m1_l3",
+            "title": "Functions & modules",
+            "contentHash": "5fa1e9936b1403aac5f51e5e64b192ca7a1606adcc54c36283dc793867a26516"
+          }
+        ]
+      },
+      {
+        "id": "c5_m2",
+        "title": "Files & data",
+        "lessons": [
+          {
+            "id": "c5_m2_l1",
+            "title": "Paths & context managers",
+            "contentHash": "0fb24fb18e37f0e16d9fd7f883ae86a17d56f0528195a719993c4c9a885f0fff"
+          },
+          {
+            "id": "c5_m2_l2",
+            "title": "JSON & configuration",
+            "contentHash": "014005ed6fa9899b8439a3dcbe0bf96ed01b2389f43ce3978c1720df0ed29f4c"
+          },
+          {
+            "id": "c5_m2_l3",
+            "title": "Exceptions & logging",
+            "contentHash": "3dfaa922a940e0d1f8892a170c34a89568c55c04a0f0ef6beb360c1bb16737e6"
+          }
+        ]
+      },
+      {
+        "id": "c5_m3",
+        "title": "DevOps integrations",
+        "lessons": [
+          {
+            "id": "c5_m3_l1",
+            "title": "HTTP clients & timeouts",
+            "contentHash": "ef80034923950b6138f993e716d5c04a30e65d6523a971e15fb727de36b3f186"
+          },
+          {
+            "id": "c5_m3_l2",
+            "title": "Subprocess boundaries",
+            "contentHash": "81c236a8d117d3c8de8f9bd0551dbbc913a78fc97151c274318360afaba834b1"
+          },
+          {
+            "id": "c5_m3_l3",
+            "title": "Environment & credentials",
+            "contentHash": "60e4e3cecb7baf12c6cb643ab5369810071064334177c45d9abd985f09dd3e61"
+          }
+        ]
+      },
+      {
+        "id": "c5_m4",
+        "title": "Maintainable tooling",
+        "lessons": [
+          {
+            "id": "c5_m4_l1",
+            "title": "Virtual environments",
+            "contentHash": "997ae16bf1cce9d2dad5ece4d62300e867123dbc21a6c5cfbb2340826c40679e"
+          },
+          {
+            "id": "c5_m4_l2",
+            "title": "Testing & dependency pins",
+            "contentHash": "3cf9a2feac40950b73abf5764b46aace0f92ef372ec32643f058be0007e7a59c"
+          },
+          {
+            "id": "c5_m4_l3",
+            "title": "CLI capstone",
+            "contentHash": "741cc9745ce196f23f5325aa0a6fcb20f888f249d6d9ac387e9ff60088435850"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c6",
+    "parentCourseId": "devops",
+    "parentCourseTitle": "DevOps",
+    "title": "CI/CD",
+    "description": "CI/CD for DevOps engineers: pipeline foundations, build & test, deployment controls, pipeline operations. Includes module outlines, starter study notes and scoped practice goals.",
+    "level": "intermediate",
+    "ownership": "platform",
+    "version": "3a3a2626417dfc32",
+    "modules": [
+      {
+        "id": "c6_m1",
+        "title": "Pipeline foundations",
+        "lessons": [
+          {
+            "id": "c6_m1_l1",
+            "title": "CI versus delivery",
+            "contentHash": "765e10682e30d9d5787c37ddc77dbc8efcea5f584f9a79998db854c14d04fb96"
+          },
+          {
+            "id": "c6_m1_l2",
+            "title": "Triggers & runners",
+            "contentHash": "09bab9f652b501185315632660561d74f3d09792ba6c052492b9e4d2c938ac4b"
+          },
+          {
+            "id": "c6_m1_l3",
+            "title": "Jobs, steps & artifacts",
+            "contentHash": "90853f6355dad736c31b7a8ba78ed31e19efa5bbcea7fab8bf7bf461540c380b"
+          }
+        ]
+      },
+      {
+        "id": "c6_m2",
+        "title": "Build & test",
+        "lessons": [
+          {
+            "id": "c6_m2_l1",
+            "title": "Dependency caching",
+            "contentHash": "c4766c07ddaf8d1bcf3b796c642a959adaad1e08aab60ab8d2133a6c61ed71b0"
+          },
+          {
+            "id": "c6_m2_l2",
+            "title": "Quality gates",
+            "contentHash": "3daed8be2d93c54bb2009f81a0a25e122e06006b3d6994cc6005254851fb8a30"
+          },
+          {
+            "id": "c6_m2_l3",
+            "title": "Artifact identity",
+            "contentHash": "c9a09ecef41620ddfc1474b2659c70501d10aacfb935135fdfdd62c60e84a06e"
+          }
+        ]
+      },
+      {
+        "id": "c6_m3",
+        "title": "Deployment controls",
+        "lessons": [
+          {
+            "id": "c6_m3_l1",
+            "title": "Environments & approvals",
+            "contentHash": "a16bdee4189b5e6f5ad6c5d42655cbcd91677f4404f56bd2eacbce836abdeccc"
+          },
+          {
+            "id": "c6_m3_l2",
+            "title": "Secrets & workload identity",
+            "contentHash": "14db6bf6a6e571aa6ab704ddb8a995e74e259543d2080fc8a2fcb78698ec34b3"
+          },
+          {
+            "id": "c6_m3_l3",
+            "title": "Rollback strategy",
+            "contentHash": "1a60ee895414a77286071e36947b6b2a4e898596d450d1be7e95d8708ba25f37"
+          }
+        ]
+      },
+      {
+        "id": "c6_m4",
+        "title": "Pipeline operations",
+        "lessons": [
+          {
+            "id": "c6_m4_l1",
+            "title": "Parallelism & concurrency",
+            "contentHash": "ede9eecc44dddb049c58c900dc0ddf8df868202d6c5427d5a19ca427c7daaff8"
+          },
+          {
+            "id": "c6_m4_l2",
+            "title": "Failure diagnostics",
+            "contentHash": "6054296035526db06932498b110a200a6ea092c1bd826f54aa5078c77b6b66cf"
+          },
+          {
+            "id": "c6_m4_l3",
+            "title": "Delivery capstone",
+            "contentHash": "b1975f5d167c79e1d35dea9534c5564ef2d3f1f1b6a7df5b2e99b143690f4985"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c7",
+    "parentCourseId": "devops",
+    "parentCourseTitle": "DevOps",
+    "title": "Docker",
+    "description": "Docker for DevOps engineers: container foundations, building images, data & isolation, container operations. Includes module outlines, starter study notes and scoped practice goals.",
+    "level": "beginner",
+    "ownership": "platform",
+    "version": "34e94209f9c47bba",
+    "modules": [
+      {
+        "id": "c7_m1",
+        "title": "Container foundations",
+        "lessons": [
+          {
+            "id": "c7_m1_l1",
+            "title": "Images versus containers",
+            "contentHash": "2cf0d7210921b4e2035537a103019aa262d396ea6ffd2fcd0a43bda9f9ee30bf"
+          },
+          {
+            "id": "c7_m1_l2",
+            "title": "Runtime lifecycle",
+            "contentHash": "bb5ed5ee8a2b7ce6da6d2bd69b25e514cef4774ddab0c02a5a04a8c03ac83d97"
+          },
+          {
+            "id": "c7_m1_l3",
+            "title": "Ports & logs",
+            "contentHash": "63adb646993f96553c5943306c752ceb026a9d0f6d99fdeae599f6d47dcea7fb"
+          }
+        ]
+      },
+      {
+        "id": "c7_m2",
+        "title": "Building images",
+        "lessons": [
+          {
+            "id": "c7_m2_l1",
+            "title": "Dockerfile layers",
+            "contentHash": "c2e981690398a7bb2dafc70c1f78fe55d29fe05e4f41f96d26c47c9832eaf7fb"
+          },
+          {
+            "id": "c7_m2_l2",
+            "title": "Build context & ignores",
+            "contentHash": "56cd23ee7ea3ce23e0fec1c3f2b31b0757efcc4479f222cc0c32ba160b4c42d7"
+          },
+          {
+            "id": "c7_m2_l3",
+            "title": "Multi-stage builds",
+            "contentHash": "2a61b369bf4158d91706757c79e86cd4cb022ecfac8a7dc3157ab316b5904f65"
+          }
+        ]
+      },
+      {
+        "id": "c7_m3",
+        "title": "Data & isolation",
+        "lessons": [
+          {
+            "id": "c7_m3_l1",
+            "title": "Volumes & bind mounts",
+            "contentHash": "f8bb91066dbab5fbcbebd4aa583fb03324f7acf457cb59ccec300b6e2cc28fb0"
+          },
+          {
+            "id": "c7_m3_l2",
+            "title": "Container networks",
+            "contentHash": "bfbe46328b7f8549ac05989aadd35d6711def88722845872b01b45f0574e42b4"
+          },
+          {
+            "id": "c7_m3_l3",
+            "title": "Users & resource limits",
+            "contentHash": "057a130387d4ef2f099d9284c2cbb7923fbab4af1c35f32057d8fb6dcdb28a79"
+          }
+        ]
+      },
+      {
+        "id": "c7_m4",
+        "title": "Container operations",
+        "lessons": [
+          {
+            "id": "c7_m4_l1",
+            "title": "Image tags & digests",
+            "contentHash": "03524b339f4c74c3db64b42c0e46d5b8c34d6a23a67f8204801b2d5471ac1484"
+          },
+          {
+            "id": "c7_m4_l2",
+            "title": "Health & debugging",
+            "contentHash": "41969cfc993ba812258e5b0e146473a42e5ea7827f5527856245857ba2b63ffc"
+          },
+          {
+            "id": "c7_m4_l3",
+            "title": "Containerization capstone",
+            "contentHash": "68e81e64c2412039249baa3e23513356ed542bce9fa65bbc340c6c4025de23b8"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c8",
+    "parentCourseId": "devops",
+    "parentCourseTitle": "DevOps",
+    "title": "Docker Compose",
+    "description": "Docker Compose for DevOps engineers: compose model, connectivity & data, lifecycle & readiness, local platform lab. Includes module outlines, starter study notes and scoped practice goals.",
+    "level": "beginner",
+    "ownership": "platform",
+    "version": "04c618c049c4cad6",
+    "modules": [
+      {
+        "id": "c8_m1",
+        "title": "Compose model",
+        "lessons": [
+          {
+            "id": "c8_m1_l1",
+            "title": "Services & project",
+            "contentHash": "375285217cc31aa72cbde022bc55b2b9f9335464e35d2db208ea35645cf7fcac"
+          },
+          {
+            "id": "c8_m1_l2",
+            "title": "Compose YAML",
+            "contentHash": "9b9542a708a7d1e1802c0230529cefe7839b6b42d010e17f70bffae01ac1c285"
+          },
+          {
+            "id": "c8_m1_l3",
+            "title": "Environment interpolation",
+            "contentHash": "d63ddaa2d6a5adde98482e1f9102939a22ce1f69ab813baf411e957b8e8f5f10"
+          }
+        ]
+      },
+      {
+        "id": "c8_m2",
+        "title": "Connectivity & data",
+        "lessons": [
+          {
+            "id": "c8_m2_l1",
+            "title": "Service DNS",
+            "contentHash": "a298fab664e60244d0abe77a33589908d988b459e2a5d87734266b108328ecc9"
+          },
+          {
+            "id": "c8_m2_l2",
+            "title": "Ports & private networks",
+            "contentHash": "dd95ab25016c8de631bc69bf042ca9d2d5710e58f695dc7dc219958199b2489e"
+          },
+          {
+            "id": "c8_m2_l3",
+            "title": "Named volumes",
+            "contentHash": "566f10cb1bed61aed3e6dc8992fbb94e69e7e119eda84f960d8cf7bd0a6aba7d"
+          }
+        ]
+      },
+      {
+        "id": "c8_m3",
+        "title": "Lifecycle & readiness",
+        "lessons": [
+          {
+            "id": "c8_m3_l1",
+            "title": "Startup & shutdown",
+            "contentHash": "9a480dd8a6e726024fc7822cba4b093f1bb6c282b9760814ffd01a3fb6c4830b"
+          },
+          {
+            "id": "c8_m3_l2",
+            "title": "Healthchecks & dependencies",
+            "contentHash": "c5766f395de7b7b0469ab851e309fdf918b1ad0d8fcb68ee8b655a5221453940"
+          },
+          {
+            "id": "c8_m3_l3",
+            "title": "Logs & diagnostics",
+            "contentHash": "265cb5997a31905c1ce23ceceb6133136e648b52593d6fa6129fbea654aa9314"
+          }
+        ]
+      },
+      {
+        "id": "c8_m4",
+        "title": "Local platform lab",
+        "lessons": [
+          {
+            "id": "c8_m4_l1",
+            "title": "Overrides & profiles",
+            "contentHash": "362b62276278350bfa32a32eeebce5e70c6e6bba73927355b7cb198382de9822"
+          },
+          {
+            "id": "c8_m4_l2",
+            "title": "Resource configuration",
+            "contentHash": "99b7b05edf97ef63ecf956dfd9c46251229729b712d931e9c37c1bc41a4eedf3"
+          },
+          {
+            "id": "c8_m4_l3",
+            "title": "Compose capstone",
+            "contentHash": "86f9f3325cf8d12d29bbfb28a62b2a4597b1edd9079b25e4a0cd08db81b16d22"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c9",
+    "parentCourseId": "devops",
+    "parentCourseTitle": "DevOps",
+    "title": "Kubernetes",
+    "description": "Kubernetes for DevOps engineers: cluster model, workloads, application platform, operations. Includes module outlines, starter study notes and scoped practice goals.",
+    "level": "intermediate",
+    "ownership": "platform",
+    "version": "3227681c9a2f96d7",
+    "modules": [
+      {
+        "id": "c9_m1",
+        "title": "Cluster model",
+        "lessons": [
+          {
+            "id": "c9_m1_l1",
+            "title": "Control plane & nodes",
+            "contentHash": "014fdeb9368501b5fbac314cbe29204594357c23aa84e949ff4daef36b192c28"
+          },
+          {
+            "id": "c9_m1_l2",
+            "title": "Objects & namespaces",
+            "contentHash": "743f9cf8b28dace8353420a610f7b52180d2ae13fda7853c66a31f9f37313271"
+          },
+          {
+            "id": "c9_m1_l3",
+            "title": "kubectl contexts",
+            "contentHash": "120df7664ffbe0a0e3eb447d7cc5bfae75b2850405f1a524386e67c0e4e4cb11"
+          }
+        ]
+      },
+      {
+        "id": "c9_m2",
+        "title": "Workloads",
+        "lessons": [
+          {
+            "id": "c9_m2_l1",
+            "title": "Pods & Deployments",
+            "contentHash": "33150156cd25e7bef847b83963cf3796f03644baa9ad257a88bbf87356989798"
+          },
+          {
+            "id": "c9_m2_l2",
+            "title": "Probes & rollout",
+            "contentHash": "f339bf017354e14e0d23fd62ca1ec163d8010e5ccb2175ae456076fd7d19dd45"
+          },
+          {
+            "id": "c9_m2_l3",
+            "title": "Requests & limits",
+            "contentHash": "f99725c9f3e83e7af71c22f041ced4b8ed7add5ec773666e140dc6e8dc5405d5"
+          }
+        ]
+      },
+      {
+        "id": "c9_m3",
+        "title": "Application platform",
+        "lessons": [
+          {
+            "id": "c9_m3_l1",
+            "title": "Services & discovery",
+            "contentHash": "bbc6e562a269a43c85a19b324ff37336274b3817ca34f7d7097a492ad574918b"
+          },
+          {
+            "id": "c9_m3_l2",
+            "title": "Configuration & secrets",
+            "contentHash": "e817f7f7675a33a74ce4563363c6ead2235200bbcdd93d541ecac208d6eb63b4"
+          },
+          {
+            "id": "c9_m3_l3",
+            "title": "Persistent volumes",
+            "contentHash": "2c7b83b9c121b15b2303b49d105de62a5a2102e14b089d63728d0aca71f700e3"
+          }
+        ]
+      },
+      {
+        "id": "c9_m4",
+        "title": "Operations",
+        "lessons": [
+          {
+            "id": "c9_m4_l1",
+            "title": "RBAC & policies",
+            "contentHash": "a713e28ca8051f4922d6183433de2731f8a71337177e5ac2792b017a63c42c98"
+          },
+          {
+            "id": "c9_m4_l2",
+            "title": "Events & troubleshooting",
+            "contentHash": "602bba3f21b42192d7d259ae7bfc727fd649bbfb90c5aa3b9bd8113e0ff131de"
+          },
+          {
+            "id": "c9_m4_l3",
+            "title": "Cluster application capstone",
+            "contentHash": "46291c82296f8296a9ad2b8776df1a2cdeba6cbb2c8534bd7147d1bfe121e12a"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c10",
+    "parentCourseId": "devops",
+    "parentCourseTitle": "DevOps",
+    "title": "Helm",
+    "description": "Helm for DevOps engineers: chart foundations, authoring charts, validation & upgrades, delivery patterns. Includes module outlines, starter study notes and scoped practice goals.",
+    "level": "intermediate",
+    "ownership": "platform",
+    "version": "40c23abe0758a5b7",
+    "modules": [
+      {
+        "id": "c10_m1",
+        "title": "Chart foundations",
+        "lessons": [
+          {
+            "id": "c10_m1_l1",
+            "title": "Chart layout",
+            "contentHash": "abde920f9b5bdff80438098b271038744a0ebb9ba12ac3e2ea5f2bb5165c6871"
+          },
+          {
+            "id": "c10_m1_l2",
+            "title": "Values & templates",
+            "contentHash": "c0d6cb4e493c0da69f8b7d663a373d846d4d747848a5cc56c3e4b17d9054ff95"
+          },
+          {
+            "id": "c10_m1_l3",
+            "title": "Release lifecycle",
+            "contentHash": "3d5245ecc1bfac344a9f4fe372cd49145630fffa938b6c2cc28115450398d48a"
+          }
+        ]
+      },
+      {
+        "id": "c10_m2",
+        "title": "Authoring charts",
+        "lessons": [
+          {
+            "id": "c10_m2_l1",
+            "title": "Template functions",
+            "contentHash": "1580701804aee0e30eb8aecc9dd0060c38466dfe906eafbc543a1f9cf7d19153"
+          },
+          {
+            "id": "c10_m2_l2",
+            "title": "Helpers & labels",
+            "contentHash": "cb77a1bee8f4819516d0e6018f1e91f90430b7f35d0f5fe1c329086c12d44e66"
+          },
+          {
+            "id": "c10_m2_l3",
+            "title": "Values schema",
+            "contentHash": "774ed4ecf4ead80b6fd56045f4b917342fa0df16b681997fd1587ce26229d18d"
+          }
+        ]
+      },
+      {
+        "id": "c10_m3",
+        "title": "Validation & upgrades",
+        "lessons": [
+          {
+            "id": "c10_m3_l1",
+            "title": "Lint & render",
+            "contentHash": "c889d7edf769db5db28d73077c9620d84541e5083ae6ae5817b16af556e3b484"
+          },
+          {
+            "id": "c10_m3_l2",
+            "title": "Diff review & hooks",
+            "contentHash": "2235156bdb737d94363d79d6d44886f166fcaa16a8cc6817366adb4815a796ea"
+          },
+          {
+            "id": "c10_m3_l3",
+            "title": "Rollback limitations",
+            "contentHash": "1b6269c0653328df29f325b2d2fc12201afe9effc67a3f74ccc7d7c0e68cd136"
+          }
+        ]
+      },
+      {
+        "id": "c10_m4",
+        "title": "Delivery patterns",
+        "lessons": [
+          {
+            "id": "c10_m4_l1",
+            "title": "Dependencies & repositories",
+            "contentHash": "e8b0047800262d6274ee57f8193d3a0c31156d2cf15c2ba0f17250e333dfb1b4"
+          },
+          {
+            "id": "c10_m4_l2",
+            "title": "Environment values",
+            "contentHash": "7bdb6c0e12c96a75871d7b6dff52ce566b6cc2e001cf5ddfcbcde7b4ebaf1c1a"
+          },
+          {
+            "id": "c10_m4_l3",
+            "title": "Chart capstone",
+            "contentHash": "b7c1025e7d2d355f92fa4e11523dd4e58c26bb91572791a60ecbddf95544a0aa"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c11",
+    "parentCourseId": "devops",
+    "parentCourseTitle": "DevOps",
+    "title": "Cloud (AWS)",
+    "description": "Cloud (AWS) for DevOps engineers: aws foundations, compute & networking, data & access, operations. Includes module outlines, starter study notes and scoped practice goals.",
+    "level": "intermediate",
+    "ownership": "platform",
+    "version": "22e043fa2d028b85",
+    "modules": [
+      {
+        "id": "c11_m1",
+        "title": "AWS foundations",
+        "lessons": [
+          {
+            "id": "c11_m1_l1",
+            "title": "Regions & Availability Zones",
+            "contentHash": "5c021e5b92d813d8d57b88c080deda6eb9550f1f59358e17cdefc518db47f1e3"
+          },
+          {
+            "id": "c11_m1_l2",
+            "title": "IAM identities & roles",
+            "contentHash": "4a7457bc61d29ba4d9148c9093b9e87e238cdcf19758989e15fded5e8f8be0bf"
+          },
+          {
+            "id": "c11_m1_l3",
+            "title": "Billing & budgets",
+            "contentHash": "0cb85c7321d170feda69d23b7ab0abedf20199e967b212c064315e2256bfda31"
+          }
+        ]
+      },
+      {
+        "id": "c11_m2",
+        "title": "Compute & networking",
+        "lessons": [
+          {
+            "id": "c11_m2_l1",
+            "title": "EC2 & security groups",
+            "contentHash": "905db04e97c3eed7d636ba26cdfaf8ca9a040331dfa66c95f85ec4086df4e490"
+          },
+          {
+            "id": "c11_m2_l2",
+            "title": "VPC subnets & routing",
+            "contentHash": "3d21ce2f999669233f51e81b82bbfe61878d7d2a57336f7e255833d3b880fd39"
+          },
+          {
+            "id": "c11_m2_l3",
+            "title": "Load balancing & DNS",
+            "contentHash": "3fa1d084b2dd88239d43bc394afec65314fe09d51b7ab7ed4839e840aaae03f1"
+          }
+        ]
+      },
+      {
+        "id": "c11_m3",
+        "title": "Data & access",
+        "lessons": [
+          {
+            "id": "c11_m3_l1",
+            "title": "S3 object storage",
+            "contentHash": "f2743fa5f3940d13251d77a51aec9fc2d483670672ca91faa876faad65cd4045"
+          },
+          {
+            "id": "c11_m3_l2",
+            "title": "Database fundamentals",
+            "contentHash": "47c6f89ea00e5d4fc9f34a2db5570b23b99b0f4d306f1463b0d8cdaaf7b1ddd4"
+          },
+          {
+            "id": "c11_m3_l3",
+            "title": "Secrets & short-lived access",
+            "contentHash": "9f91878fb030455b56266989da57619991d2a1824e5dc9ca76a1dd21104fcd42"
+          }
+        ]
+      },
+      {
+        "id": "c11_m4",
+        "title": "Operations",
+        "lessons": [
+          {
+            "id": "c11_m4_l1",
+            "title": "CloudWatch & audit trails",
+            "contentHash": "8b947f81da9310eaf67a3cb8076b7bc079884cf990af75b4dad60314f2d53d83"
+          },
+          {
+            "id": "c11_m4_l2",
+            "title": "Availability & recovery",
+            "contentHash": "cab023e976e94362e87edc3a8657a5f2755f60b4824bca8407f80da2376ba375"
+          },
+          {
+            "id": "c11_m4_l3",
+            "title": "AWS architecture capstone",
+            "contentHash": "7d32aa91a3461cbe5b5f99c3d60bdb4e4d09b656237b84dbb44b4d9f56536f7e"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c12",
+    "parentCourseId": "devops",
+    "parentCourseTitle": "DevOps",
+    "title": "Terraform",
+    "description": "Terraform for DevOps engineers: terraform model, state & collaboration, reusable infrastructure, operational workflow. Includes module outlines, starter study notes and scoped practice goals.",
+    "level": "intermediate",
+    "ownership": "platform",
+    "version": "29697b63f13ab293",
+    "modules": [
+      {
+        "id": "c12_m1",
+        "title": "Terraform model",
+        "lessons": [
+          {
+            "id": "c12_m1_l1",
+            "title": "Providers & resources",
+            "contentHash": "0daa3fb6c073da64570dafe5f3ed569d425d03c6a1d10be296d2b12f48d9b85c"
+          },
+          {
+            "id": "c12_m1_l2",
+            "title": "Variables & outputs",
+            "contentHash": "3410f9e50772359534065fc15e40f0958e05ea8debf05b57f3b61c4cf3ef02bc"
+          },
+          {
+            "id": "c12_m1_l3",
+            "title": "Plan and apply",
+            "contentHash": "a3bc068b1911e00106c29f28e9af5952304c5cc4bf9bf45c1aea074fa3794a41"
+          }
+        ]
+      },
+      {
+        "id": "c12_m2",
+        "title": "State & collaboration",
+        "lessons": [
+          {
+            "id": "c12_m2_l1",
+            "title": "State identity",
+            "contentHash": "f51caeccc7fa015f9c6e5392d08105aa5021a97814310cc0313074170d9fbbec"
+          },
+          {
+            "id": "c12_m2_l2",
+            "title": "Backends & locking",
+            "contentHash": "a71b62eba956647651301880cca4148d3bec05783a8734a9f0f02d0fe6cae709"
+          },
+          {
+            "id": "c12_m2_l3",
+            "title": "Sensitive data handling",
+            "contentHash": "3b9dac7ac5499dabd9ba5641f3abc8458c9c80bc8b429cbdcb82de4c121b694d"
+          }
+        ]
+      },
+      {
+        "id": "c12_m3",
+        "title": "Reusable infrastructure",
+        "lessons": [
+          {
+            "id": "c12_m3_l1",
+            "title": "Modules & version pins",
+            "contentHash": "e477020f22720b503604fecf4f1088cdb2444bade19e2d0b394ef28b999c1216"
+          },
+          {
+            "id": "c12_m3_l2",
+            "title": "Dependencies & lifecycle",
+            "contentHash": "cbc7511e2420ab0534043f6751a447fe33c0e52938e7521b54cc25670d832e81"
+          },
+          {
+            "id": "c12_m3_l3",
+            "title": "Imports & moved resources",
+            "contentHash": "6ae4c6a0a7ae475ea10c2a081d9f0e93f2af06df2969b0b536a08ae327b24866"
+          }
+        ]
+      },
+      {
+        "id": "c12_m4",
+        "title": "Operational workflow",
+        "lessons": [
+          {
+            "id": "c12_m4_l1",
+            "title": "Formatting & validation",
+            "contentHash": "5ec64bd68aeb15aff42ff5200efc6ca60b315b028b791c4969ff14315babc735"
+          },
+          {
+            "id": "c12_m4_l2",
+            "title": "Plan review in CI",
+            "contentHash": "d53e7116e5095458a1481e39b1dc5424ad0dec871cacc6523de9ed1c1287e83d"
+          },
+          {
+            "id": "c12_m4_l3",
+            "title": "Infrastructure capstone",
+            "contentHash": "897e4a22f074cc47901549866b6f66cf71bf5454aa8fb430eac9b2d4803e93e0"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c13",
+    "parentCourseId": "devops",
+    "parentCourseTitle": "DevOps",
+    "title": "Ansible",
+    "description": "Ansible for DevOps engineers: ansible foundations, configuration patterns, reusable automation, operations. Includes module outlines, starter study notes and scoped practice goals.",
+    "level": "intermediate",
+    "ownership": "platform",
+    "version": "9b5a7867a3fc3e66",
+    "modules": [
+      {
+        "id": "c13_m1",
+        "title": "Ansible foundations",
+        "lessons": [
+          {
+            "id": "c13_m1_l1",
+            "title": "Inventory & connection",
+            "contentHash": "98e1c9942dda679904786ebf2ec7594145bd97bcbe5d557ef0255b70e61a2765"
+          },
+          {
+            "id": "c13_m1_l2",
+            "title": "Modules & facts",
+            "contentHash": "0ba513cec75072e15fe11a0b8becfaea51bb6d6b5ae7f0ae99f175b8144da7e0"
+          },
+          {
+            "id": "c13_m1_l3",
+            "title": "Playbooks & tasks",
+            "contentHash": "b80a0186d51d843e45191a371c384c0e22c20597309f5118514ad7281e9bb967"
+          }
+        ]
+      },
+      {
+        "id": "c13_m2",
+        "title": "Configuration patterns",
+        "lessons": [
+          {
+            "id": "c13_m2_l1",
+            "title": "Variables & precedence",
+            "contentHash": "916b790bc55eea78a26d0780fd7b1d5743afa1e12d9874dd3195701b745c7dd7"
+          },
+          {
+            "id": "c13_m2_l2",
+            "title": "Templates & files",
+            "contentHash": "05a17bc0087bf4f79e5415eb13716fbfbac33c861cbc0696e9610218bc0467c5"
+          },
+          {
+            "id": "c13_m2_l3",
+            "title": "Handlers & notifications",
+            "contentHash": "68afd9b94fcb13c8b40d9b495f8bd20cae0120dacbc60ce4284e331a8a03c182"
+          }
+        ]
+      },
+      {
+        "id": "c13_m3",
+        "title": "Reusable automation",
+        "lessons": [
+          {
+            "id": "c13_m3_l1",
+            "title": "Roles & collections",
+            "contentHash": "864fa9f01868437fc57abefdeb89d581c47f25b8076a8d3bf6f72bff7a1d28d6"
+          },
+          {
+            "id": "c13_m3_l2",
+            "title": "Idempotence & checks",
+            "contentHash": "35e317b505b8cb03bee26415900d3f12b6511e7df50fd25ddeeb9af5df953e36"
+          },
+          {
+            "id": "c13_m3_l3",
+            "title": "Vault & secret boundaries",
+            "contentHash": "739a1718979fe79b1804812b217209ff9c6a7289baec6fddfa1a69863f73d81f"
+          }
+        ]
+      },
+      {
+        "id": "c13_m4",
+        "title": "Operations",
+        "lessons": [
+          {
+            "id": "c13_m4_l1",
+            "title": "Limits & serial rollout",
+            "contentHash": "f3551bb1294e9d1a638700405a00c628b5a2accecce37914778dff3800370a63"
+          },
+          {
+            "id": "c13_m4_l2",
+            "title": "Failure recovery",
+            "contentHash": "9f2e9f0fcfada8105744bdaaa7d7953ae580b2d4e3407729bcf41e4707455b2c"
+          },
+          {
+            "id": "c13_m4_l3",
+            "title": "Configuration capstone",
+            "contentHash": "fe7869a38d8b8a507462d84bab069b20b2f71cfd181270f60cc2eda5a95674cd"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c14",
+    "parentCourseId": "devops",
+    "parentCourseTitle": "DevOps",
+    "title": "Monitoring (Prometheus, Grafana)",
+    "description": "Monitoring (Prometheus, Grafana) for DevOps engineers: metrics foundations, prometheus, grafana, alerting. Includes module outlines, starter study notes and scoped practice goals.",
+    "level": "intermediate",
+    "ownership": "platform",
+    "version": "2e906cc0f1c699c3",
+    "modules": [
+      {
+        "id": "c14_m1",
+        "title": "Metrics foundations",
+        "lessons": [
+          {
+            "id": "c14_m1_l1",
+            "title": "Counters, gauges & histograms",
+            "contentHash": "45424a8efe12350bca5d6af3713fa917e92834f022b56b20cd0e8794932def2e"
+          },
+          {
+            "id": "c14_m1_l2",
+            "title": "Labels & cardinality",
+            "contentHash": "4af9ebd4db39139f3b1c36513da88af886bfcd98809fc144563c4866f61af2fd"
+          },
+          {
+            "id": "c14_m1_l3",
+            "title": "Instrumentation",
+            "contentHash": "bcc9a346e9d7cdffee0b4fe1dcff45154d00dd91a40dcd9566e6c9749a9e4f15"
+          }
+        ]
+      },
+      {
+        "id": "c14_m2",
+        "title": "Prometheus",
+        "lessons": [
+          {
+            "id": "c14_m2_l1",
+            "title": "Scrape targets & exporters",
+            "contentHash": "0dc5c08e810de3bdcecb641b7b1f6299ea87f955941ee802d07562c395f71a9e"
+          },
+          {
+            "id": "c14_m2_l2",
+            "title": "PromQL fundamentals",
+            "contentHash": "0949cdeeeb949c1b8c007843425af9a0ec8ff2cb7b17f09a91e0fd4d32a2ba97"
+          },
+          {
+            "id": "c14_m2_l3",
+            "title": "Recording rules",
+            "contentHash": "2ff9201e2c16ec5b8f0f9de36c8f65ca562688415f7851b5568ce1ac1fd54130"
+          }
+        ]
+      },
+      {
+        "id": "c14_m3",
+        "title": "Grafana",
+        "lessons": [
+          {
+            "id": "c14_m3_l1",
+            "title": "Data sources",
+            "contentHash": "6be970aa15c0c928db1489eb14f8adf1b649ac316611f15c0de754b3e4afd657"
+          },
+          {
+            "id": "c14_m3_l2",
+            "title": "Dashboards & variables",
+            "contentHash": "36499ff588f2a6c82e515a4f4108db0fa88cef3e6ce48b80dc7b35a3e9a5d37a"
+          },
+          {
+            "id": "c14_m3_l3",
+            "title": "Useful visualizations",
+            "contentHash": "488224481bb4e76f0ed9b7fab777916d9240836bbc4896229dada2829b88859f"
+          }
+        ]
+      },
+      {
+        "id": "c14_m4",
+        "title": "Alerting",
+        "lessons": [
+          {
+            "id": "c14_m4_l1",
+            "title": "Symptoms & thresholds",
+            "contentHash": "48cee8878b76d3f94e128fe57a3e19cce3b1acaf3139b1298214bb46381a156a"
+          },
+          {
+            "id": "c14_m4_l2",
+            "title": "Routing & runbooks",
+            "contentHash": "f6bd6eadf6cfb8e6f2730ad8f74bdeccef54e4ff78673b014dc4a8081b6f91ff"
+          },
+          {
+            "id": "c14_m4_l3",
+            "title": "Monitoring capstone",
+            "contentHash": "c2484de72ceee70d1f22fab9a44f670dc75b283f62f200f4aa8dbfc53ef91df5"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c15",
+    "parentCourseId": "devops",
+    "parentCourseTitle": "DevOps",
+    "title": "Logging & Tracing",
+    "description": "Logging & Tracing for DevOps engineers: log design, log pipeline, distributed tracing, incident workflow. Includes module outlines, starter study notes and scoped practice goals.",
+    "level": "intermediate",
+    "ownership": "platform",
+    "version": "a1dc0a53200b33ad",
+    "modules": [
+      {
+        "id": "c15_m1",
+        "title": "Log design",
+        "lessons": [
+          {
+            "id": "c15_m1_l1",
+            "title": "Structured events",
+            "contentHash": "93e4801b717876daa028ef317686c83362669ae23a3db02f1d7d8f6746365830"
+          },
+          {
+            "id": "c15_m1_l2",
+            "title": "Severity & correlation",
+            "contentHash": "557a778932c736cc857b139561726b10a6531e30404e7e02faed5f0025c5ff93"
+          },
+          {
+            "id": "c15_m1_l3",
+            "title": "Sensitive data redaction",
+            "contentHash": "08d102b1725f94f641ecb2f1b86c8e74a5bd3207a40fdc1f83e7b7ed8bd5040f"
+          }
+        ]
+      },
+      {
+        "id": "c15_m2",
+        "title": "Log pipeline",
+        "lessons": [
+          {
+            "id": "c15_m2_l1",
+            "title": "Collection & parsing",
+            "contentHash": "f1f4aabbcdb37e6c0844b9829ec5bd0553ac9e11fd7b34eb345c745c2041ec64"
+          },
+          {
+            "id": "c15_m2_l2",
+            "title": "Storage & retention",
+            "contentHash": "76aee4557e48f081310d8a210b5f12dd406f5060b660aeea9ee50d7f992ce271"
+          },
+          {
+            "id": "c15_m2_l3",
+            "title": "Queries & investigation",
+            "contentHash": "85304a7e29237046056098ec34e07a8100200b684fc49fb1f1339bcf87da7673"
+          }
+        ]
+      },
+      {
+        "id": "c15_m3",
+        "title": "Distributed tracing",
+        "lessons": [
+          {
+            "id": "c15_m3_l1",
+            "title": "Spans & parent context",
+            "contentHash": "96c48ec5005d9dce2dc28505315ac4422d802796872583298e70ff9a4081b055"
+          },
+          {
+            "id": "c15_m3_l2",
+            "title": "Context propagation",
+            "contentHash": "ec85ef51deb6456cd5274382c993b8101ce73fc0a64ca90020422435fbff64ec"
+          },
+          {
+            "id": "c15_m3_l3",
+            "title": "Sampling",
+            "contentHash": "73ba734c1f8867a836cc6af25ecd257f5b26fde77b6a947d0b96f5436396c768"
+          }
+        ]
+      },
+      {
+        "id": "c15_m4",
+        "title": "Incident workflow",
+        "lessons": [
+          {
+            "id": "c15_m4_l1",
+            "title": "Metrics-to-trace-to-log",
+            "contentHash": "adff11b20491c5ab8270d614accf350c51ac7d24e57790303da5bd76890e3e78"
+          },
+          {
+            "id": "c15_m4_l2",
+            "title": "Latency breakdown",
+            "contentHash": "263a0accf7cf731bcd1e6a93795788885d52dad28ee48113814f1cffddd33b4e"
+          },
+          {
+            "id": "c15_m4_l3",
+            "title": "Observability capstone",
+            "contentHash": "31f3503443e239b72a2fafc95b736ea3d72b95599991bca0ebc72660a627a054"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c16",
+    "parentCourseId": "devops",
+    "parentCourseTitle": "DevOps",
+    "title": "Security & Secrets",
+    "description": "Security & Secrets for DevOps engineers: security foundations, secrets lifecycle, delivery security, response & resilience. Includes module outlines, starter study notes and scoped practice goals.",
+    "level": "intermediate",
+    "ownership": "platform",
+    "version": "d90c1770a1061b2a",
+    "modules": [
+      {
+        "id": "c16_m1",
+        "title": "Security foundations",
+        "lessons": [
+          {
+            "id": "c16_m1_l1",
+            "title": "Least privilege",
+            "contentHash": "608b3513f4b3ee3f4fd1f5af215cf2791bfd47755d48b36e8dadc68f53464d76"
+          },
+          {
+            "id": "c16_m1_l2",
+            "title": "Threat modeling",
+            "contentHash": "8fff3218c49c3563012ac51bcbdb077a9d3692ea9cff0799bdf19f2c13ba0303"
+          },
+          {
+            "id": "c16_m1_l3",
+            "title": "Trust boundaries",
+            "contentHash": "a9f3c0b6fab897939a09f6697cc6beacc9e8b78205f6c96a6d1dcd640b351d5c"
+          }
+        ]
+      },
+      {
+        "id": "c16_m2",
+        "title": "Secrets lifecycle",
+        "lessons": [
+          {
+            "id": "c16_m2_l1",
+            "title": "Storage & injection",
+            "contentHash": "767f845b9a24ad230743c173535ca2b5416020ce880dbe39e745551e07469b14"
+          },
+          {
+            "id": "c16_m2_l2",
+            "title": "Rotation & revocation",
+            "contentHash": "ece930d40c889bace1cf5db88372f69d0f4b7c4e0e600c217ac1e164ea2d8fd5"
+          },
+          {
+            "id": "c16_m2_l3",
+            "title": "Audit & leakage prevention",
+            "contentHash": "00e4915090d5d91a135fbba267ec6cea1193ebb19dfbd4f2764669901a69ffed"
+          }
+        ]
+      },
+      {
+        "id": "c16_m3",
+        "title": "Delivery security",
+        "lessons": [
+          {
+            "id": "c16_m3_l1",
+            "title": "Dependency & image scanning",
+            "contentHash": "586ae2c6451bde55248b2bbfc70e5198a98a44d3aacd41bda961866fae1aaa59"
+          },
+          {
+            "id": "c16_m3_l2",
+            "title": "Artifact provenance",
+            "contentHash": "73801a759be13b5f7e88ef5bc9e706ccd2dc166109595d27e744a201ea2453ae"
+          },
+          {
+            "id": "c16_m3_l3",
+            "title": "Workload identity",
+            "contentHash": "70dfc8e02103e13e247a376558082689cdac4243de2266551989bdbe5a5c719e"
+          }
+        ]
+      },
+      {
+        "id": "c16_m4",
+        "title": "Response & resilience",
+        "lessons": [
+          {
+            "id": "c16_m4_l1",
+            "title": "Incident containment",
+            "contentHash": "08002dac37ec4cf446ac2989919ea1e50e00ae0fe69497c38128678e9affcf8c"
+          },
+          {
+            "id": "c16_m4_l2",
+            "title": "Access review",
+            "contentHash": "e37b0cdc8345d92552aee08063d04ca2e7b442b5ef11fd3a54ed9d0bc1b82f90"
+          },
+          {
+            "id": "c16_m4_l3",
+            "title": "Security capstone",
+            "contentHash": "3e42f6656aee9e7bcb2798bd65b3ba5841e3c8fc9f0a030b885675c6f3a586e7"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c17",
+    "parentCourseId": "devops",
+    "parentCourseTitle": "DevOps",
+    "title": "Performance Testing",
+    "description": "Performance Testing for DevOps engineers: test design, load models, implementation, analysis. Includes module outlines, starter study notes and scoped practice goals.",
+    "level": "intermediate",
+    "ownership": "platform",
+    "version": "73929c7a50f04597",
+    "modules": [
+      {
+        "id": "c17_m1",
+        "title": "Test design",
+        "lessons": [
+          {
+            "id": "c17_m1_l1",
+            "title": "Objectives & workload",
+            "contentHash": "04be93da6739a957993819e32758b9c5ab4be2bbc80a1e73d26f9f17a22a9856"
+          },
+          {
+            "id": "c17_m1_l2",
+            "title": "Latency percentiles",
+            "contentHash": "eb8f3eff15eaa3cc7105e8843c2530b4d203fe919e850e361a9538a4b9598d23"
+          },
+          {
+            "id": "c17_m1_l3",
+            "title": "Throughput & errors",
+            "contentHash": "77de33dfeeda076b37a5b8b4bf42e0b095a4a534729e89d0039865f5b65ba6a3"
+          }
+        ]
+      },
+      {
+        "id": "c17_m2",
+        "title": "Load models",
+        "lessons": [
+          {
+            "id": "c17_m2_l1",
+            "title": "Smoke & baseline",
+            "contentHash": "f1fd277c207a1289e0af4ff18e60b1316aff2a1ba427c2d3a104e9d43f563232"
+          },
+          {
+            "id": "c17_m2_l2",
+            "title": "Load, stress & spike",
+            "contentHash": "4792e02f7f1967a9ec2956cab9a3cc274da92066a5c94dfef685277509e030c7"
+          },
+          {
+            "id": "c17_m2_l3",
+            "title": "Soak testing",
+            "contentHash": "bd5c7a3daa53a52c47f60de3285e976d5a2646f03331bfea44a2e510938a2a9f"
+          }
+        ]
+      },
+      {
+        "id": "c17_m3",
+        "title": "Implementation",
+        "lessons": [
+          {
+            "id": "c17_m3_l1",
+            "title": "k6 scripts & checks",
+            "contentHash": "a7385cc8defb2143fbb40abbe67c47a751f4d0de425d495711ba1c373e9db5b5"
+          },
+          {
+            "id": "c17_m3_l2",
+            "title": "Data & environment",
+            "contentHash": "6f296fd39bd006dbd221e158993c424fed0b540057532b0e766f643de7e5a24d"
+          },
+          {
+            "id": "c17_m3_l3",
+            "title": "Thresholds & reports",
+            "contentHash": "b368a0daa4bdfd6093ffdb6af28bb746718bae42fdeee7321db74f42f26d9bc1"
+          }
+        ]
+      },
+      {
+        "id": "c17_m4",
+        "title": "Analysis",
+        "lessons": [
+          {
+            "id": "c17_m4_l1",
+            "title": "Bottleneck correlation",
+            "contentHash": "c4c31aad02006e1096065589a88d3e41316dcdf925b5a23385cd6919d6bdb9b6"
+          },
+          {
+            "id": "c17_m4_l2",
+            "title": "Regression comparison",
+            "contentHash": "717c7637034d86b3af8260fab2764e2210b19c41a53b975af43c9614c5a81891"
+          },
+          {
+            "id": "c17_m4_l3",
+            "title": "Performance capstone",
+            "contentHash": "9bcea385145678fc85d2df1ff010d822fdb01a6cf3558de2f0ac79221124736b"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c18",
+    "parentCourseId": "devops",
+    "parentCourseTitle": "DevOps",
+    "title": "GitOps (ArgoCD)",
+    "description": "GitOps (ArgoCD) for DevOps engineers: gitops principles, argo cd model, controlled reconciliation, promotion workflow. Includes module outlines, starter study notes and scoped practice goals.",
+    "level": "advanced",
+    "ownership": "platform",
+    "version": "58850c4522cc293f",
+    "modules": [
+      {
+        "id": "c18_m1",
+        "title": "GitOps principles",
+        "lessons": [
+          {
+            "id": "c18_m1_l1",
+            "title": "Desired state in Git",
+            "contentHash": "57c0a2e14725a710892f8f654b3b9ccdfeb3e66567742e63d9da95019194b742"
+          },
+          {
+            "id": "c18_m1_l2",
+            "title": "Reconciliation & drift",
+            "contentHash": "7d4b2408517cfb77cfe697b4d7686c39a020182366bef306456483f040229bce"
+          },
+          {
+            "id": "c18_m1_l3",
+            "title": "Pull-based delivery",
+            "contentHash": "e65632c45ee529f74f1f52512b3aa46db624b11839923768c14bbf07ef3c7f3f"
+          }
+        ]
+      },
+      {
+        "id": "c18_m2",
+        "title": "Argo CD model",
+        "lessons": [
+          {
+            "id": "c18_m2_l1",
+            "title": "Applications & projects",
+            "contentHash": "82d7300bb8f84b143fbc8b201f013fb9740db57618ebd3b9fcd26e68bee8412f"
+          },
+          {
+            "id": "c18_m2_l2",
+            "title": "Sources & destinations",
+            "contentHash": "a780bca5213eca36dd2118650fbdf878e4ad6e439d7d2616b184858a21c8e682"
+          },
+          {
+            "id": "c18_m2_l3",
+            "title": "Sync & health",
+            "contentHash": "c2f9aa0ff4060f8fe915bf4a95592f5bc8bd92fc0336ff171a19cfa721ff27d0"
+          }
+        ]
+      },
+      {
+        "id": "c18_m3",
+        "title": "Controlled reconciliation",
+        "lessons": [
+          {
+            "id": "c18_m3_l1",
+            "title": "Manual versus auto sync",
+            "contentHash": "12f9afa74ee47a80cb65f5d20580068e4c2353568e0ee9176c728071e4d061ea"
+          },
+          {
+            "id": "c18_m3_l2",
+            "title": "Pruning & self-heal",
+            "contentHash": "484c328cce4aa04afd44e538b7665a8f2ae6090f270b1cba38fbb518c543e5df"
+          },
+          {
+            "id": "c18_m3_l3",
+            "title": "Secrets & access",
+            "contentHash": "aeea59308f810c4e8db00f44d25c647fa89bfed5bc8ce80b42c61c96c09a8f96"
+          }
+        ]
+      },
+      {
+        "id": "c18_m4",
+        "title": "Promotion workflow",
+        "lessons": [
+          {
+            "id": "c18_m4_l1",
+            "title": "Environment overlays",
+            "contentHash": "e0a89259fe665dbbb5561647d5d61b986001f576ea90c970c8018212b2c541c6"
+          },
+          {
+            "id": "c18_m4_l2",
+            "title": "Progressive delivery concepts",
+            "contentHash": "7b1faaea7110f26f20a4291a510d2aa1b91e745d79d8d016269f86e840c6602f"
+          },
+          {
+            "id": "c18_m4_l3",
+            "title": "GitOps capstone",
+            "contentHash": "98ac236ba6bfa3c4497fac24df7f5c3e734fd27542f8eef223cf2135766b7297"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c19",
+    "parentCourseId": "devops",
+    "parentCourseTitle": "DevOps",
+    "title": "Service Mesh",
+    "description": "Service Mesh for DevOps engineers: mesh foundations, traffic management, service security, mesh operations. Includes module outlines, starter study notes and scoped practice goals.",
+    "level": "advanced",
+    "ownership": "platform",
+    "version": "973c16f2af2b130b",
+    "modules": [
+      {
+        "id": "c19_m1",
+        "title": "Mesh foundations",
+        "lessons": [
+          {
+            "id": "c19_m1_l1",
+            "title": "Data and control plane",
+            "contentHash": "d7ee1d315512e88ff930bf38c21b13d2ee577e6de12d9a2945aa64c69d808a06"
+          },
+          {
+            "id": "c19_m1_l2",
+            "title": "Proxies & identity",
+            "contentHash": "f6db38606947bcb005476c46b47afd9ce490ae8759bc10bfe38569391d3ec502"
+          },
+          {
+            "id": "c19_m1_l3",
+            "title": "When a mesh helps",
+            "contentHash": "9550b0f8362b078aa209842930be413ca6659dee3ee1c5d073ddc7d5b71ac4be"
+          }
+        ]
+      },
+      {
+        "id": "c19_m2",
+        "title": "Traffic management",
+        "lessons": [
+          {
+            "id": "c19_m2_l1",
+            "title": "Routing & subsets",
+            "contentHash": "95a26a19f555d767e25747a18e998c48ea015bb9b741d96d33faa0275e6f2dad"
+          },
+          {
+            "id": "c19_m2_l2",
+            "title": "Timeouts & retries",
+            "contentHash": "834bc769c5e7e9e6660aabd46167c0e02ad6ddaf6b18402455c8470f61035945"
+          },
+          {
+            "id": "c19_m2_l3",
+            "title": "Progressive traffic",
+            "contentHash": "bc303e1766ae64d1920abd8a164a7e79c3aad1789650930b3c44a6266a1d01f3"
+          }
+        ]
+      },
+      {
+        "id": "c19_m3",
+        "title": "Service security",
+        "lessons": [
+          {
+            "id": "c19_m3_l1",
+            "title": "mTLS identity",
+            "contentHash": "4de53f64d7423c4a2424e594acd64aad9d8ee62978d9499b6fc3e2363e2adc83"
+          },
+          {
+            "id": "c19_m3_l2",
+            "title": "Authorization policies",
+            "contentHash": "2660cfb797f3b5d8b703244c78258b3f65cbb2d0d67e372f7da6ee9ca11ec603"
+          },
+          {
+            "id": "c19_m3_l3",
+            "title": "Certificate lifecycle",
+            "contentHash": "1a5c51201e098f9dbad20a15daf7784b28f8cfb088401c16d46bf7b646120802"
+          }
+        ]
+      },
+      {
+        "id": "c19_m4",
+        "title": "Mesh operations",
+        "lessons": [
+          {
+            "id": "c19_m4_l1",
+            "title": "Telemetry & overhead",
+            "contentHash": "e26f887a0af72c87e026e3f17db46554542a309a9dd306ee158618c3dce38c91"
+          },
+          {
+            "id": "c19_m4_l2",
+            "title": "Failure isolation",
+            "contentHash": "b3143ee120d51dc20d82c3703bd5e5111a4bfad3dfa81dcb95c2c1053446de8d"
+          },
+          {
+            "id": "c19_m4_l3",
+            "title": "Mesh capstone",
+            "contentHash": "2079d5602a723525f62c4201b83dcda4037fcfe71c90d5019d505ec156171b50"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c20",
+    "parentCourseId": "devops",
+    "parentCourseTitle": "DevOps",
+    "title": "SRE Concepts",
+    "description": "SRE Concepts for DevOps engineers: reliability objectives, operational readiness, learning & automation, reliability engineering. Includes module outlines, starter study notes and scoped practice goals.",
+    "level": "advanced",
+    "ownership": "platform",
+    "version": "355ae84775080abc",
+    "modules": [
+      {
+        "id": "c20_m1",
+        "title": "Reliability objectives",
+        "lessons": [
+          {
+            "id": "c20_m1_l1",
+            "title": "SLIs & SLOs",
+            "contentHash": "a335c72d9d42189c20eb4ff656b628be2ea2a1b1c66f36dc58325f6f29131659"
+          },
+          {
+            "id": "c20_m1_l2",
+            "title": "Error budgets",
+            "contentHash": "222c93ae06542af2356741e194bb79e35d8fff3307dcec0967bb7d3065aa728e"
+          },
+          {
+            "id": "c20_m1_l3",
+            "title": "User journeys",
+            "contentHash": "0ab367a36cddd104adf3e32cb3489c5af5068cff14c9558cc9f1e3ce17dee15f"
+          }
+        ]
+      },
+      {
+        "id": "c20_m2",
+        "title": "Operational readiness",
+        "lessons": [
+          {
+            "id": "c20_m2_l1",
+            "title": "On-call & escalation",
+            "contentHash": "54ff5c9606ef6b94a28118b86c80410f0158a814b4ca5d08fcddc851fd1472d4"
+          },
+          {
+            "id": "c20_m2_l2",
+            "title": "Runbooks & incident roles",
+            "contentHash": "5464b5201cba696880ae03689738bf662cd501fd743915f21666bda2223583b4"
+          },
+          {
+            "id": "c20_m2_l3",
+            "title": "Alert quality",
+            "contentHash": "5db2f56e09e1bbea19440a3941f65525c75c1f2bdf0ffe9a9b85c1c91b57d6aa"
+          }
+        ]
+      },
+      {
+        "id": "c20_m3",
+        "title": "Learning & automation",
+        "lessons": [
+          {
+            "id": "c20_m3_l1",
+            "title": "Toil reduction",
+            "contentHash": "3c4e57d04efb7282b41c36613a6517836a942e273cb05512b7d8f6337d892a5c"
+          },
+          {
+            "id": "c20_m3_l2",
+            "title": "Blameless postmortems",
+            "contentHash": "4ae44424628bb94e9ca718b77f0756f585ad394af8a080d68f643f3b0a73e776"
+          },
+          {
+            "id": "c20_m3_l3",
+            "title": "Capacity & resilience",
+            "contentHash": "143cb5f861252c7131080029c8554159fea9d9cdf132d2261ead2391f9d471bb"
+          }
+        ]
+      },
+      {
+        "id": "c20_m4",
+        "title": "Reliability engineering",
+        "lessons": [
+          {
+            "id": "c20_m4_l1",
+            "title": "Change risk & rollback",
+            "contentHash": "0988706a11ff6aa5e1d2665e721ba7f4a8655650f9e50f7f2dd198bda86cba81"
+          },
+          {
+            "id": "c20_m4_l2",
+            "title": "Recovery exercises",
+            "contentHash": "a3c37855188ea946cce17549902d01da25daddec6a3d07ba38c74752fd8d5921"
+          },
+          {
+            "id": "c20_m4_l3",
+            "title": "SRE capstone",
+            "contentHash": "a68d778f42e9545ef5410ce633884e3fff6d20994c71ac957cfe8f4f6a262d1a"
+          }
+        ]
+      }
+    ]
+  }
+]

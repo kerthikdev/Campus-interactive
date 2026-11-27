@@ -1,0 +1,165 @@
+[
+  {
+    "id": "practice-text-log-tally",
+    "topic": "text",
+    "title": "Count error messages in an app log",
+    "level": "Beginner",
+    "minutes": 18,
+    "goal": "Report how many times each error message occurs in a sample log.",
+    "environment": "Use the Linux Playground or a Linux shell. These commands create a sample text file in the current directory.",
+    "steps": [
+      {
+        "text": "Create one sample log record.",
+        "cmd": "echo ok > practice-app.log",
+        "expect": ""
+      },
+      {
+        "text": "Append the first timeout.",
+        "cmd": "echo 'ERROR timeout' >> practice-app.log",
+        "expect": ""
+      },
+      {
+        "text": "Append a configuration error.",
+        "cmd": "echo 'ERROR config' >> practice-app.log",
+        "expect": ""
+      },
+      {
+        "text": "Append a second timeout.",
+        "cmd": "echo 'ERROR timeout' >> practice-app.log",
+        "expect": ""
+      },
+      {
+        "text": "Group matching lines and count occurrences.",
+        "cmd": "grep '^ERROR ' practice-app.log | sort | uniq -c",
+        "expect": "      1 ERROR config\n      2 ERROR timeout"
+      }
+    ],
+    "checks": [
+      "grep -c '^ERROR ' practice-app.log"
+    ],
+    "hints": [
+      "uniq compares neighboring lines, so order them first."
+    ],
+    "solution": "The filter yields three lines. Sorting brings equal messages together and uniq -c emits their individual counts.",
+    "simulated": true
+  },
+  {
+    "id": "practice-troubleshoot-resource-check",
+    "topic": "troubleshooting",
+    "title": "Record a slow-host baseline",
+    "level": "Beginner",
+    "minutes": 25,
+    "goal": "Distinguish CPU contention, memory pressure, storage, and a failed service before proposing a change.",
+    "environment": "Run these read-only checks in a Linux VM. The failed-unit check needs a running systemd instance.",
+    "steps": [
+      {
+        "text": "Record runnable load and check memory availability.",
+        "cmd": "uptime; free -h",
+        "expect": "Host-specific load averages and an available-memory column."
+      },
+      {
+        "text": "Check filesystem blocks and inodes.",
+        "cmd": "df -h /; df -i /",
+        "expect": "The root filesystem’s block-use and inode-use percentages."
+      },
+      {
+        "text": "Find failed units.",
+        "cmd": "systemctl --failed --no-pager",
+        "expect": "Any failed units, or a count of zero on a healthy system."
+      }
+    ],
+    "checks": [
+      "vmstat 1 5",
+      "systemctl --failed --no-pager"
+    ],
+    "hints": [
+      "Compare values over several intervals before attributing the slowdown."
+    ],
+    "solution": "Record timestamp, load, memory availability, disk usage and failed units. Escalate the evidence that changes during the slowdown."
+  },
+  {
+    "id": "practice-webserver-smoke",
+    "topic": "webserver",
+    "title": "Smoke-test a web listener",
+    "level": "Beginner",
+    "minutes": 25,
+    "goal": "Verify an HTTP response and locate its listening socket.",
+    "environment": "Use a Linux shell with Python 3 and curl. Start the server in one terminal and send the request in another.",
+    "steps": [
+      {
+        "text": "Create a document root and start a loopback-only server.",
+        "cmd": "work=$(mktemp -d)\nprintf 'learnhub health ok\n' > \"$work/health.txt\"\npython3 -m http.server 8086 --bind 127.0.0.1 --directory \"$work\"",
+        "expect": "Serving HTTP on 127.0.0.1 port 8086…"
+      },
+      {
+        "text": "Request the test file in another terminal.",
+        "cmd": "curl --fail --silent http://127.0.0.1:8086/health.txt",
+        "expect": "learnhub health ok"
+      }
+    ],
+    "checks": [
+      "ss -ltn sport = :8086",
+      "curl -s -o /dev/null -w \"%{http_code}\n\" http://127.0.0.1:8086/health.txt"
+    ],
+    "hints": [
+      "A socket in LISTEN proves a process has bound the port. The HTTP request proves the application answers."
+    ],
+    "solution": "Expect a 200 response and a listener on 127.0.0.1:8086. Stop the Python process with Ctrl+C when finished."
+  },
+  {
+    "id": "practice-containers-run-inspect",
+    "topic": "containers",
+    "title": "Compare image and container metadata",
+    "level": "Beginner",
+    "minutes": 25,
+    "goal": "Start a disposable container and inspect its chosen image and exit status.",
+    "environment": "Use a Linux shell with Docker and permission to use a local engine. The command may pull the alpine:3.22 image.",
+    "steps": [
+      {
+        "text": "Run a small container.",
+        "cmd": "docker run --name learnhub-inspect alpine:3.22 printf 'hello from a container\n'",
+        "expect": "hello from a container"
+      },
+      {
+        "text": "Inspect the stopped container.",
+        "cmd": "docker inspect --format '{{.Config.Image}} {{.State.Status}} {{.State.ExitCode}}' learnhub-inspect",
+        "expect": "alpine:3.22 exited 0"
+      }
+    ],
+    "checks": [
+      "docker ps -a --filter name=learnhub-inspect"
+    ],
+    "hints": [
+      "Stopped containers only appear with docker ps -a."
+    ],
+    "solution": "The image is the filesystem and defaults. The container carries the instance state and exit result. Clean up this instance with docker rm learnhub-inspect."
+  },
+  {
+    "id": "practice-automation-idempotence",
+    "topic": "automation",
+    "title": "Write a repeatable directory bootstrap",
+    "level": "Intermediate",
+    "minutes": 30,
+    "goal": "Provision a directory tree consistently across repeated runs.",
+    "environment": "Use a Linux shell with Bash. The example writes only inside a temporary directory.",
+    "steps": [
+      {
+        "text": "Create a bootstrap script in a scratch directory.",
+        "cmd": "work=$(mktemp -d)\ncd \"$work\"\ncat > bootstrap.sh <<'EOF'\n#!/bin/bash\nset -eu\nroot=$1\ninstall -d -m 0750 \"$root/data\" \"$root/log\"\nEOF",
+        "expect": ""
+      },
+      {
+        "text": "Run the same script twice against the same root.",
+        "cmd": "bash bootstrap.sh ./service\nbash bootstrap.sh ./service\nstat -c \"%a %n\" service/data service/log",
+        "expect": "750 service/data\n750 service/log"
+      }
+    ],
+    "checks": [
+      "test -d service/data && test -d service/log"
+    ],
+    "hints": [
+      "Use quoted paths and an operation that tolerates directories that already exist."
+    ],
+    "solution": "install -d creates the directories or converges their mode on subsequent runs. Compare the observed mode after each run."
+  }
+]

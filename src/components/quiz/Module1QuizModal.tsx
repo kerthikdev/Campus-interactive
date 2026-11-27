@@ -568,7 +568,7 @@ export function Module1QuizModal({
                     <Button
                       variant="primary"
                       onClick={() => setShowSubmitConfirm(true)}
-                      className="flex items-center gap-1.5 text-xs sm:text-sm bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow-md"
+                      className="flex items-center gap-1.5 text-xs sm:text-sm bg-primary-600 hover:bg-primary-700 text-white font-extrabold shadow-md"
                     >
                       <Check className="w-4 h-4" /> Review & Submit Exam
                     </Button>
@@ -606,7 +606,7 @@ export function Module1QuizModal({
                             isFlagged
                               ? "bg-amber-100 dark:bg-amber-950/80 text-amber-700 dark:text-amber-300 border-amber-400"
                               : isAnswered
-                              ? "bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700 font-extrabold"
+                              ? "bg-primary-100 dark:bg-primary-950/80 text-primary-800 dark:text-primary-300 border-primary-300 dark:border-primary-700 font-extrabold"
                               : "bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 border-gray-200 dark:border-gray-700 hover:bg-gray-100"
                           )}
                           title={`Question ${idx + 1}: ${isAnswered ? 'Answered' : 'Unanswered'}${isFlagged ? ' (Flagged)' : ''}`}
@@ -640,7 +640,7 @@ export function Module1QuizModal({
                     variant="primary"
                     size="sm"
                     onClick={() => setShowSubmitConfirm(true)}
-                    className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2.5 mt-2"
+                    className="w-full bg-primary-600 hover:bg-primary-700 text-white font-bold text-xs py-2.5 mt-2"
                   >
                     Finish & Submit Test
                   </Button>
@@ -861,7 +861,7 @@ export function Module1QuizModal({
                 variant="primary"
                 size="sm"
                 onClick={() => setShowSubmitConfirm(true)}
-                className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs"
+                className="bg-primary-600 hover:bg-primary-700 text-white font-bold text-xs"
               >
                 Submit Exam
               </Button>
@@ -965,7 +965,7 @@ export function Module1QuizModal({
                 <Button
                   variant="primary"
                   onClick={() => handleFinalSubmit(false)}
-                  className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs py-2.5 shadow-md"
+                  className="flex-1 bg-primary-600 hover:bg-primary-700 text-white font-black text-xs py-2.5 shadow-md"
                 >
                   Confirm & Lock Submission
                 </Button>

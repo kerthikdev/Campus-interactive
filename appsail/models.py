@@ -340,3 +340,813 @@ class UserActivity(Base):
     created_at = Column(DateTime, default=datetime.datetime.utcnow)
 
     user = relationship("User", back_populates="activities")
+
+# Version 3 adds hierarchy without modifying or deleting existing user rows.
+class AccountMembership(Base):
+    __tablename__ = 'v3_account_memberships'
+    user_id = Column(String(36), ForeignKey('users.id'), primary_key=True)
+    parent_id = Column(String(36), ForeignKey('users.id'), nullable=True, index=True)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow, nullable=False)
+
+class ReferralInvite(Base):
+    __tablename__ = 'v3_referral_invites'
+    id = Column(String(36), primary_key=True)
+    code_hash = Column(String(64), unique=True, nullable=False, index=True)
+    issuer_id = Column(String(36), ForeignKey('users.id'), nullable=False, index=True)
+    target_role = Column(String(20), nullable=False)
+    email = Column(String(255), nullable=False)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow, nullable=False)
+    expires_at = Column(DateTime, nullable=False)
+    revoked_at = Column(DateTime, nullable=True)
+    redeemed_by = Column(String(36), ForeignKey('users.id'), nullable=True)
+    redeemed_at = Column(DateTime, nullable=True)
+
+class LearningProgress(Base):
+    __tablename__ = 'v3_learning_progress'
+    user_id = Column(String(36), ForeignKey('users.id'), primary_key=True)
+    data = Column(Text, default='{}', nullable=False)
+    updated_at = Column(DateTime, default=datetime.datetime.utcnow, nullable=False)
+
+# Platform-management identities are separate from customer organization roles.
+class ManagementMember(Base):
+    __tablename__ = 'management_members'
+    user_id = Column(String(36), ForeignKey('users.id'), primary_key=True)
+    role = Column(String(30), nullable=False, default='owner')
+    enabled = Column(Boolean, nullable=False, default=True)
+    session_epoch = Column(Integer, nullable=False, default=0)
+    mfa_secret = Column(Text, nullable=True)  # Fernet-encrypted; never returned after enrollment.
+    mfa_enabled = Column(Boolean, nullable=False, default=False)
+    last_totp_step = Column(Integer, nullable=False, default=-1)
+    failed_mfa = Column(Integer, nullable=False, default=0)
+    locked_until = Column(DateTime, nullable=True)
+
+class Organization(Base):
+    __tablename__ = 'organizations'
+    id = Column(String(36), primary_key=True)
+    name = Column(String(200), nullable=False, index=True)
+    contact_name = Column(String(200), nullable=False)
+    contact_email = Column(String(255), nullable=False)
+    billing_email = Column(String(255), nullable=True)
+    country = Column(String(80), nullable=False)
+    timezone = Column(String(80), nullable=False)
+    access = Column(String(20), nullable=False, default='enabled')
+    access_reason = Column(Text, nullable=True)
+    internal_notes = Column(Text, nullable=True)
+    owner_id = Column(String(36), ForeignKey('users.id'), nullable=False)
+    revision = Column(Integer, nullable=False, default=1)
+    created_at = Column(DateTime, nullable=False, default=datetime.datetime.utcnow)
+
+class OrganizationMembership(Base):
+    __tablename__ = 'organization_memberships'
+    id = Column(String(36), primary_key=True)
+    organization_id = Column(String(36), ForeignKey('organizations.id'), nullable=False, index=True)
+    user_id = Column(String(36), ForeignKey('users.id'), nullable=False, index=True)
+    role = Column(String(20), nullable=False)
+    enabled = Column(Boolean, nullable=False, default=True)
+    is_primary = Column(Boolean, nullable=False, default=False)
+    created_at = Column(DateTime, nullable=False, default=datetime.datetime.utcnow)
+    __table_args__ = (Index('uq_org_member','organization_id','user_id',unique=True),)
+
+class InvitationOrganization(Base):
+    __tablename__ = 'invitation_organizations'
+    invite_id = Column(String(36), ForeignKey('v3_referral_invites.id'), primary_key=True)
+    organization_id = Column(String(36), ForeignKey('organizations.id'), nullable=False, index=True)
+    is_primary = Column(Boolean, nullable=False, default=False)
+
+class PlanVersion(Base):
+    __tablename__ = 'plan_versions'
+    __table_args__ = (Index('uq_plan_name_version','name','version',unique=True),)
+    id = Column(String(36), primary_key=True)
+    name = Column(String(120), nullable=False)
+    version = Column(Integer, nullable=False, default=1)
+    interval = Column(String(20), nullable=False)
+    currency = Column(String(3), nullable=False)
+    price_minor = Column(Integer, nullable=False)
+    admin_limit = Column(Integer, nullable=False)
+    trainer_limit = Column(Integer, nullable=False)
+    student_limit = Column(Integer, nullable=False)
+    trial_days = Column(Integer, nullable=False, default=14)
+    created_at = Column(DateTime, nullable=False, default=datetime.datetime.utcnow)
+
+class OrganizationSubscription(Base):
+    __tablename__ = 'organization_subscriptions'
+    organization_id = Column(String(36), ForeignKey('organizations.id'), primary_key=True)
+    plan_id = Column(String(36), ForeignKey('plan_versions.id'), nullable=False)
+    status = Column(String(20), nullable=False)
+    starts_at = Column(DateTime, nullable=False)
+    period_end = Column(DateTime, nullable=False)
+    trial_end = Column(DateTime, nullable=True)
+    scheduled_cancel = Column(Boolean, nullable=False, default=False)
+
+class ManagementInvoice(Base):
+    __tablename__ = 'management_invoices'
+    id = Column(String(36), primary_key=True)
+    number = Column(String(80), unique=True, nullable=False)
+    organization_id = Column(String(36), ForeignKey('organizations.id'), nullable=False, index=True)
+    currency = Column(String(3), nullable=False)
+    lines = Column(Text, nullable=False)
+    total_minor = Column(Integer, nullable=False)
+    paid_minor = Column(Integer, nullable=False, default=0)
+    issued_at = Column(DateTime, nullable=False, default=datetime.datetime.utcnow)
+    due_at = Column(DateTime, nullable=False)
+    plan_snapshot = Column(Text, nullable=False)
+
+class ManagementPayment(Base):
+    __tablename__ = 'management_payments'
+    id = Column(String(36), primary_key=True)
+    organization_id = Column(String(36), ForeignKey('organizations.id'), nullable=False, index=True)
+    invoice_id = Column(String(36), ForeignKey('management_invoices.id'), nullable=False)
+    amount_minor = Column(Integer, nullable=False)
+    currency = Column(String(3), nullable=False)
+    reference = Column(String(160), unique=True, nullable=False)
+    received_at = Column(DateTime, nullable=False)
+    recorded_at = Column(DateTime, nullable=False, default=datetime.datetime.utcnow)
+    evidence = Column(Text, nullable=False)
+    operator_id = Column(String(36), ForeignKey('users.id'), nullable=False)
+
+class ManagementAudit(Base):
+    __tablename__ = 'management_audit_events'
+    id = Column(String(36), primary_key=True)
+    actor_id = Column(String(36), ForeignKey('users.id'), nullable=True)
+    organization_id = Column(String(36), ForeignKey('organizations.id'), nullable=True, index=True)
+    action = Column(String(100), nullable=False)
+    result = Column(String(20), nullable=False, default='success')
+    target_id = Column(String(100), nullable=False)
+    reason = Column(Text, nullable=False)
+    changes = Column(Text, nullable=False, default='{}')
+    created_at = Column(DateTime, nullable=False, default=datetime.datetime.utcnow)
+
+# Organization-admin operating records. No changes to existing learning identities.
+class OrganizationAdminSecurity(Base):
+    __tablename__ = 'organization_admin_security'
+    user_id = Column(String(36), ForeignKey('users.id'), primary_key=True)
+    mfa_secret = Column(Text, nullable=True)
+    mfa_enabled = Column(Boolean, default=False, nullable=False)
+    session_epoch = Column(Integer, default=0, nullable=False)
+    last_totp_step = Column(Integer, default=-1, nullable=False)
+    failed_mfa = Column(Integer, default=0, nullable=False)
+    locked_until = Column(DateTime, nullable=True)
+
+class OrganizationInvitePolicy(Base):
+    __tablename__ = 'organization_invite_policies'
+    invite_id = Column(String(36), ForeignKey('v3_referral_invites.id'), primary_key=True)
+    admin_role = Column(String(30), default='learning_admin', nullable=False)
+
+class OrganizationBatch(Base):
+    __tablename__ = 'organization_batches'
+    id = Column(String(36), primary_key=True)
+    organization_id = Column(String(36), ForeignKey('organizations.id'), index=True, nullable=False)
+    code = Column(String(40), nullable=False)
+    name = Column(String(200), nullable=False)
+    course_id = Column(String(80), nullable=False)
+    curriculum_snapshot = Column(Text, nullable=False)
+    lead_trainer_id = Column(String(36), ForeignKey('users.id'), nullable=True)
+    starts_at = Column(DateTime, nullable=False)
+    ends_at = Column(DateTime, nullable=False)
+    timezone = Column(String(80), nullable=False)
+    capacity = Column(Integer, nullable=False)
+    mode = Column(String(30), nullable=False)
+    status = Column(String(30), default='draft', nullable=False)
+    revision = Column(Integer, default=1, nullable=False)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow, nullable=False)
+    __table_args__ = (Index('uq_org_batch_code','organization_id','code',unique=True),)
+
+class OrganizationBatchEnrollment(Base):
+    __tablename__ = 'organization_batch_enrollments'
+    id = Column(String(36), primary_key=True)
+    organization_id = Column(String(36), ForeignKey('organizations.id'), index=True, nullable=False)
+    batch_id = Column(String(36), ForeignKey('organization_batches.id'), nullable=False, index=True)
+    student_id = Column(String(36), ForeignKey('users.id'), nullable=False, index=True)
+    status = Column(String(20), default='enrolled', nullable=False)
+    withdrawn_at = Column(DateTime, nullable=True)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow, nullable=False)
+    __table_args__ = (Index('uq_batch_student','batch_id','student_id',unique=True),)
+
+class OrganizationSession(Base):
+    __tablename__ = 'organization_sessions'
+    id = Column(String(36), primary_key=True)
+    organization_id = Column(String(36), ForeignKey('organizations.id'), index=True, nullable=False)
+    batch_id = Column(String(36), ForeignKey('organization_batches.id'), index=True, nullable=False)
+    trainer_id = Column(String(36), ForeignKey('users.id'), nullable=False)
+    topic = Column(String(250), nullable=False)
+    starts_at = Column(DateTime, nullable=False)
+    ends_at = Column(DateTime, nullable=False)
+    meeting_details = Column(Text, nullable=False)
+    status = Column(String(20), default='scheduled', nullable=False)
+    revision = Column(Integer, default=1, nullable=False)
+
+class OrganizationAttendance(Base):
+    __tablename__ = 'organization_attendance'
+    id = Column(String(36), primary_key=True)
+    organization_id = Column(String(36), ForeignKey('organizations.id'), index=True, nullable=False)
+    session_id = Column(String(36), ForeignKey('organization_sessions.id'), index=True, nullable=False)
+    student_id = Column(String(36), ForeignKey('users.id'), nullable=False)
+    status = Column(String(20), nullable=False)
+    recorded_by = Column(String(36), ForeignKey('users.id'), nullable=False)
+    updated_at = Column(DateTime, default=datetime.datetime.utcnow, nullable=False)
+    __table_args__ = (Index('uq_session_student','session_id','student_id',unique=True),)
+
+class OrganizationActivity(Base):
+    __tablename__ = 'organization_activity'
+    id = Column(String(36), primary_key=True)
+    organization_id = Column(String(36), ForeignKey('organizations.id'), index=True, nullable=False)
+    actor_id = Column(String(36), ForeignKey('users.id'), nullable=False)
+    action = Column(String(100), nullable=False)
+    result = Column(String(20), nullable=False, default='success')
+    target_id = Column(String(100), nullable=False)
+    reason = Column(Text, nullable=False)
+    changes = Column(Text, default='{}', nullable=False)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow, nullable=False)
+
+class OrganizationLearningSettings(Base):
+    __tablename__ = 'organization_learning_settings'
+    organization_id = Column(String(36), ForeignKey('organizations.id'), primary_key=True)
+    attendance_threshold = Column(Integer, default=75, nullable=False)
+    updated_at = Column(DateTime, default=datetime.datetime.utcnow, nullable=False)
+
+class OrganizationMembershipRevocation(Base):
+    __tablename__ = 'organization_membership_revocations'
+    membership_id = Column(String(36), ForeignKey('organization_memberships.id'), primary_key=True)
+    revoked_at = Column(Float, nullable=False)
+
+# Trainer delivery records are scoped to an organization and batch.
+class TrainerWorkspaceRecord(Base):
+    __tablename__ = 'trainer_workspace_records'
+    id = Column(String(36), primary_key=True)
+    organization_id = Column(String(36), ForeignKey('organizations.id'), nullable=False, index=True)
+    batch_id = Column(String(36), ForeignKey('organization_batches.id'), nullable=False, index=True)
+    owner_id = Column(String(36), ForeignKey('users.id'), nullable=False)
+    kind = Column(String(30), nullable=False)
+    subject_key = Column(String(100), nullable=False)
+    payload = Column(Text, nullable=False)
+    revision = Column(Integer, default=1, nullable=False)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow, nullable=False)
+    updated_at = Column(DateTime, default=datetime.datetime.utcnow, nullable=False)
+    __table_args__ = (Index('uq_trainer_workspace_subject','batch_id','owner_id','kind','subject_key',unique=True),)
+
+class TrainerAssessment(Base):
+    __tablename__ = 'trainer_assessments'
+    id = Column(String(36), primary_key=True)
+    organization_id = Column(String(36), ForeignKey('organizations.id'), nullable=False, index=True)
+    batch_id = Column(String(36), ForeignKey('organization_batches.id'), nullable=False, index=True)
+    created_by = Column(String(36), ForeignKey('users.id'), nullable=False)
+    title = Column(String(200), nullable=False)
+    spec = Column(Text, nullable=False)
+    status = Column(String(20), default='draft', nullable=False)
+    revision = Column(Integer, default=1, nullable=False)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow, nullable=False)
+
+class TrainerSubmission(Base):
+    __tablename__ = 'trainer_submissions'
+    id = Column(String(36), primary_key=True)
+    assessment_id = Column(String(36), ForeignKey('trainer_assessments.id'), nullable=False, index=True)
+    student_id = Column(String(36), ForeignKey('users.id'), nullable=False, index=True)
+    attempt = Column(Integer, nullable=False)
+    evidence = Column(Text, nullable=False)
+    evaluation = Column(Text, nullable=False, default='{}')
+    status = Column(String(20), nullable=False, default='submitted')
+    submitted_at = Column(DateTime, default=datetime.datetime.utcnow, nullable=False)
+    revision = Column(Integer, default=1, nullable=False)
+    __table_args__ = (Index('uq_trainer_submission_attempt','assessment_id','student_id','attempt',unique=True),)
+
+# Optional invitation-to-batch handoff; redemption and enrollment share one transaction.
+class InvitationBatch(Base):
+    __tablename__ = 'v4_invitation_batches'
+    invite_id = Column(String(36), ForeignKey('v3_referral_invites.id'), primary_key=True)
+    batch_id = Column(String(36), ForeignKey('organization_batches.id'), nullable=False)
+
+class BatchEnrollmentPeriod(Base):
+    __tablename__ = 'v4_batch_enrollment_periods'
+    id = Column(String(36), primary_key=True)
+    enrollment_id = Column(String(36), ForeignKey('organization_batch_enrollments.id'), nullable=False, index=True)
+    starts_at = Column(DateTime, nullable=False)
+    ends_at = Column(DateTime, nullable=True)
+
+class BatchTeachingTask(Base):
+    __tablename__ = 'v4_batch_teaching_tasks'
+    id = Column(String(36), primary_key=True)
+    organization_id = Column(String(36), ForeignKey('organizations.id'), nullable=False, index=True)
+    batch_id = Column(String(36), ForeignKey('organization_batches.id'), nullable=False, index=True)
+    created_by = Column(String(36), ForeignKey('users.id'), nullable=False)
+    title = Column(String(200), nullable=False)
+    instructions = Column(Text, nullable=False)
+    assignees = Column(Text, nullable=False, default='[]')
+    due_at = Column(DateTime, nullable=True)
+    status = Column(String(20), nullable=False, default='draft')
+    revision = Column(Integer, nullable=False, default=1)
+    created_at = Column(DateTime, nullable=False, default=datetime.datetime.utcnow)
+
+class BatchTaskEvidence(Base):
+    __tablename__ = 'v4_batch_task_evidence'
+    id = Column(String(36), primary_key=True)
+    task_id = Column(String(36), ForeignKey('v4_batch_teaching_tasks.id'), nullable=False, index=True)
+    student_id = Column(String(36), ForeignKey('users.id'), nullable=False, index=True)
+    status = Column(String(30), nullable=False, default='in_progress')
+    evidence = Column(Text, nullable=False, default='')
+    feedback = Column(Text, nullable=False, default='')
+    reviewed_by = Column(String(36), ForeignKey('users.id'), nullable=True)
+    updated_at = Column(DateTime, nullable=False, default=datetime.datetime.utcnow)
+    revision = Column(Integer, nullable=False, default=1)
+    __table_args__ = (Index('uq_batch_task_evidence','task_id','student_id',unique=True),)
+
+class BatchLeaveRequest(Base):
+    __tablename__ = 'v4_batch_leave_requests'
+    id = Column(String(36), primary_key=True)
+    organization_id = Column(String(36), ForeignKey('organizations.id'), nullable=False, index=True)
+    batch_id = Column(String(36), ForeignKey('organization_batches.id'), nullable=False, index=True)
+    student_id = Column(String(36), ForeignKey('users.id'), nullable=False, index=True)
+    starts_at = Column(DateTime, nullable=False)
+    ends_at = Column(DateTime, nullable=False)
+    reason = Column(Text, nullable=False)
+    status = Column(String(20), nullable=False, default='pending')
+    decision_note = Column(Text, nullable=False, default='')
+    reviewed_by = Column(String(36), ForeignKey('users.id'), nullable=True)
+    revision = Column(Integer, nullable=False, default=1)
+    created_at = Column(DateTime, nullable=False, default=datetime.datetime.utcnow)
+
+class LoginAttempt(Base):
+    __tablename__ = 'v5_login_attempts'
+    identity_hash = Column(String(64), primary_key=True)
+    failures = Column(Integer, default=0, nullable=False)
+    window_started = Column(DateTime, default=datetime.datetime.utcnow, nullable=False)
+    locked_until = Column(DateTime, nullable=True)
+
+# V6 shared work system. Existing V3–V5 records remain intact for history.
+class WorkItem(Base):
+    __tablename__='v6_work_items'
+    id=Column(String(80),primary_key=True)
+    organization_id=Column(String(36),ForeignKey('organizations.id'),nullable=False,index=True)
+    owner_id=Column(String(36),ForeignKey('users.id'),nullable=False)
+    work_type=Column(String(20),nullable=False)
+    title=Column(String(200),nullable=False)
+    state=Column(String(20),default='draft',nullable=False)
+    draft=Column(Text,default='{}',nullable=False)
+    current_version=Column(Integer,default=0,nullable=False)
+    revision=Column(Integer,default=1,nullable=False)
+    created_at=Column(DateTime,default=datetime.datetime.utcnow,nullable=False)
+    updated_at=Column(DateTime,default=datetime.datetime.utcnow,nullable=False)
+class WorkVersion(Base):
+    __tablename__='v6_work_item_versions'
+    id=Column(String(80),primary_key=True)
+    work_id=Column(String(80),ForeignKey('v6_work_items.id'),nullable=False,index=True)
+    number=Column(Integer,nullable=False)
+    spec=Column(Text,nullable=False)
+    reason=Column(Text,nullable=False)
+    created_at=Column(DateTime,default=datetime.datetime.utcnow,nullable=False)
+    __table_args__=(Index('uq_v6_version','work_id','number',unique=True),)
+class WorkDistribution(Base):
+    __tablename__='v6_work_distributions'
+    id=Column(String(80),primary_key=True)
+    work_id=Column(String(80),ForeignKey('v6_work_items.id'),nullable=False,index=True)
+    batch_id=Column(String(36),ForeignKey('organization_batches.id'),nullable=False,index=True)
+    policy=Column(Text,default='{}',nullable=False)
+    published_at=Column(DateTime,default=datetime.datetime.utcnow,nullable=False)
+    __table_args__=(Index('uq_v6_distribution','work_id','batch_id',unique=True),)
+class WorkAssignment(Base):
+    __tablename__='v6_work_assignments'
+    id=Column(String(80),primary_key=True)
+    work_id=Column(String(80),ForeignKey('v6_work_items.id'),nullable=False,index=True)
+    batch_id=Column(String(36),ForeignKey('organization_batches.id'),nullable=False,index=True)
+    target_key=Column(String(100),nullable=False)
+    student_id=Column(String(36),ForeignKey('users.id'),nullable=True,index=True)
+    team_id=Column(String(80),nullable=True,index=True)
+    participants=Column(Text,default='[]',nullable=False)
+    version=Column(Integer,nullable=False)
+    due_at=Column(DateTime,nullable=False)
+    cutoff_at=Column(DateTime,nullable=False)
+    reviewer_id=Column(String(36),ForeignKey('users.id'),nullable=True)
+    reviewer_delegated=Column(Boolean,default=False,nullable=False)
+    created_at=Column(DateTime,default=datetime.datetime.utcnow,nullable=False)
+    revision=Column(Integer,default=1,nullable=False)
+    __table_args__=(Index('uq_v6_recipient','work_id','batch_id','target_key',unique=True),)
+class WorkDraft(Base):
+    __tablename__='v6_submission_drafts'
+    id=Column(String(80),primary_key=True)
+    assignment_id=Column(String(80),ForeignKey('v6_work_assignments.id'),nullable=False,index=True)
+    target=Column(String(100),default='final',nullable=False)
+    evidence=Column(Text,default='{}',nullable=False)
+    updated_by=Column(String(36),ForeignKey('users.id'),nullable=False)
+    updated_at=Column(DateTime,default=datetime.datetime.utcnow,nullable=False)
+    revision=Column(Integer,default=1,nullable=False)
+    __table_args__=(Index('uq_v6_draft','assignment_id','target',unique=True),)
+class WorkAttempt(Base):
+    __tablename__='v6_submission_attempts'
+    id=Column(String(80),primary_key=True)
+    assignment_id=Column(String(80),ForeignKey('v6_work_assignments.id'),nullable=False,index=True)
+    target=Column(String(100),default='final',nullable=False)
+    number=Column(Integer,nullable=False)
+    request_key=Column(String(120),nullable=False)
+    version=Column(Integer,nullable=False)
+    evidence=Column(Text,nullable=False)
+    participants=Column(Text,nullable=False)
+    effective_due_at=Column(DateTime,nullable=False)
+    late=Column(Boolean,default=False,nullable=False)
+    received_at=Column(DateTime,default=datetime.datetime.utcnow,nullable=False)
+    status=Column(String(30),default='received',nullable=False)
+    checks=Column(Text,default='{}',nullable=False)
+    revision=Column(Integer,default=1,nullable=False)
+    __table_args__=(Index('uq_v6_attempt_number','assignment_id','target','number',unique=True),Index('uq_v6_receipt','assignment_id','request_key',unique=True))
+class WorkReview(Base):
+    __tablename__='v6_reviews'
+    id=Column(String(80),primary_key=True)
+    attempt_id=Column(String(80),ForeignKey('v6_submission_attempts.id'),nullable=False,unique=True)
+    reviewer_id=Column(String(36),ForeignKey('users.id'),nullable=False)
+    outcome=Column(String(30),default='not_yet_passed',nullable=False)
+    publication=Column(String(20),default='draft',nullable=False)
+    evaluation=Column(Text,default='{}',nullable=False)
+    private_notes=Column(Text,default='',nullable=False)
+    moderation=Column(Text,default='',nullable=False)
+    moderation_state=Column(String(20),default='none',nullable=False)
+    revision_due_at=Column(DateTime,nullable=True)
+    allow_revision=Column(Boolean,default=False,nullable=False)
+    selected_final=Column(Boolean,default=False,nullable=False)
+    updated_at=Column(DateTime,default=datetime.datetime.utcnow,nullable=False)
+    published_at=Column(DateTime,nullable=True)
+    revision=Column(Integer,default=1,nullable=False)
+class WorkExtension(Base):
+    __tablename__='v6_extensions'
+    id=Column(String(80),primary_key=True)
+    assignment_id=Column(String(80),ForeignKey('v6_work_assignments.id'),nullable=False,index=True)
+    due_at=Column(DateTime,nullable=False)
+    cutoff_at=Column(DateTime,nullable=False)
+    reason=Column(Text,nullable=False)
+    actor_id=Column(String(36),ForeignKey('users.id'),nullable=False)
+    created_at=Column(DateTime,default=datetime.datetime.utcnow,nullable=False)
+class WorkMilestoneState(Base):
+    __tablename__='v6_milestone_states'
+    id=Column(String(80),primary_key=True)
+    assignment_id=Column(String(80),ForeignKey('v6_work_assignments.id'),nullable=False,index=True)
+    milestone_id=Column(String(80),nullable=False)
+    state=Column(String(30),default='not_started',nullable=False)
+    blocker=Column(Text,default='',nullable=False)
+    revision=Column(Integer,default=1,nullable=False)
+    __table_args__=(Index('uq_v6_milestone_state','assignment_id','milestone_id',unique=True),)
+class WorkTeam(Base):
+    __tablename__='v6_teams'
+    id=Column(String(80),primary_key=True)
+    organization_id=Column(String(36),ForeignKey('organizations.id'),nullable=False,index=True)
+    batch_id=Column(String(36),ForeignKey('organization_batches.id'),nullable=False,index=True)
+    name=Column(String(200),nullable=False)
+    revision=Column(Integer,default=1,nullable=False)
+class WorkTeamMembership(Base):
+    __tablename__='v6_team_memberships'
+    id=Column(String(80),primary_key=True)
+    team_id=Column(String(80),ForeignKey('v6_teams.id'),nullable=False,index=True)
+    user_id=Column(String(36),ForeignKey('users.id'),nullable=False,index=True)
+    responsibility=Column(Text,default='',nullable=False)
+    joined_at=Column(DateTime,default=datetime.datetime.utcnow,nullable=False)
+    left_at=Column(DateTime,nullable=True)
+class WorkComment(Base):
+    __tablename__='v6_work_comments'
+    id=Column(String(80),primary_key=True)
+    work_id=Column(String(80),ForeignKey('v6_work_items.id'),nullable=False,index=True)
+    assignment_id=Column(String(80),ForeignKey('v6_work_assignments.id'),nullable=True)
+    attempt_id=Column(String(80),ForeignKey('v6_submission_attempts.id'),nullable=True)
+    actor_id=Column(String(36),ForeignKey('users.id'),nullable=False)
+    visibility=Column(String(20),nullable=False)
+    body=Column(Text,nullable=False)
+    resolved=Column(Boolean,default=False,nullable=False)
+    created_at=Column(DateTime,default=datetime.datetime.utcnow,nullable=False)
+    revision=Column(Integer,default=1,nullable=False)
+class WorkNotification(Base):
+    __tablename__='v6_work_notifications'
+    id=Column(String(80),primary_key=True)
+    user_id=Column(String(36),ForeignKey('users.id'),nullable=False,index=True)
+    event_key=Column(String(200),nullable=False)
+    payload=Column(Text,nullable=False)
+    is_read=Column(Boolean,default=False,nullable=False)
+    created_at=Column(DateTime,default=datetime.datetime.utcnow,nullable=False)
+    __table_args__=(Index('uq_v6_notification','user_id','event_key',unique=True),)
+class WorkArtifact(Base):
+    __tablename__='v6_submission_artifacts'
+    id=Column(String(80),primary_key=True)
+    work_id=Column(String(80),ForeignKey('v6_work_items.id'),nullable=False,index=True)
+    assignment_id=Column(String(80),ForeignKey('v6_work_assignments.id'),nullable=True)
+    uploaded_by=Column(String(36),ForeignKey('users.id'),nullable=False)
+    filename=Column(String(255),nullable=False)
+    storage_name=Column(String(120),nullable=False)
+    size=Column(Integer,nullable=False)
+    sha256=Column(String(64),nullable=False)
+    created_at=Column(DateTime,default=datetime.datetime.utcnow,nullable=False)
+class WorkTemplate(Base):
+    __tablename__='v6_work_templates'
+    id=Column(String(80),primary_key=True)
+    organization_id=Column(String(36),ForeignKey('organizations.id'),nullable=False,index=True)
+    owner_id=Column(String(36),ForeignKey('users.id'),nullable=False)
+    name=Column(String(200),nullable=False)
+    kind=Column(String(20),default='activity',nullable=False)
+    spec=Column(Text,nullable=False)
+    shared=Column(Boolean,default=False,nullable=False)
+    revision=Column(Integer,default=1,nullable=False)
+class WorkAudit(Base):
+    __tablename__='v6_work_audit'
+    id=Column(String(80),primary_key=True)
+    organization_id=Column(String(36),ForeignKey('organizations.id'),nullable=False,index=True)
+    work_id=Column(String(80),ForeignKey('v6_work_items.id'),nullable=False,index=True)
+    actor_id=Column(String(36),ForeignKey('users.id'),nullable=False)
+    action=Column(String(80),nullable=False)
+    reason=Column(Text,nullable=False)
+    details=Column(Text,default='{}',nullable=False)
+    created_at=Column(DateTime,default=datetime.datetime.utcnow,nullable=False)
+class WorkMigration(Base):
+    __tablename__='v6_work_migrations'
+    source=Column(String(120),primary_key=True)
+    work_id=Column(String(80),ForeignKey('v6_work_items.id'),nullable=False)
+
+# Batch-centred relationships are additive; legacy identities and evidence remain intact.
+class BatchTrainerAssignment(Base):
+    __tablename__ = 'batch_trainer_assignments'
+    id=Column(String(36),primary_key=True)
+    organization_id=Column(String(36),ForeignKey('organizations.id'),nullable=False,index=True)
+    batch_id=Column(String(36),ForeignKey('organization_batches.id'),nullable=False,index=True)
+    trainer_id=Column(String(36),ForeignKey('users.id'),nullable=False,index=True)
+    responsibility=Column(String(20),nullable=False)
+    permissions=Column(Text,nullable=False,default='[]')
+    starts_at=Column(DateTime,nullable=False)
+    ends_at=Column(DateTime,nullable=True)
+    revoked_at=Column(DateTime,nullable=True)
+    created_by=Column(String(36),ForeignKey('users.id'),nullable=True)
+    reason=Column(Text,nullable=False)
+    revision=Column(Integer,nullable=False,default=1)
+
+class BatchAdmissionPolicy(Base):
+    __tablename__ = 'batch_admission_policies'
+    batch_id=Column(String(36),ForeignKey('organization_batches.id'),primary_key=True)
+    opens_at=Column(DateTime,nullable=True)
+    closes_at=Column(DateTime,nullable=True)
+    revision=Column(Integer,nullable=False,default=1)
+
+class BatchJoinCode(Base):
+    __tablename__ = 'batch_join_codes'
+    id=Column(String(36),primary_key=True)
+    organization_id=Column(String(36),ForeignKey('organizations.id'),nullable=False,index=True)
+    batch_id=Column(String(36),ForeignKey('organization_batches.id'),nullable=False,index=True)
+    code_hash=Column(String(64),nullable=False,unique=True)
+    expires_at=Column(DateTime,nullable=False)
+    max_uses=Column(Integer,nullable=False)
+    uses=Column(Integer,nullable=False,default=0)
+    requires_approval=Column(Boolean,nullable=False,default=False)
+    revoked_at=Column(DateTime,nullable=True)
+    created_by=Column(String(36),ForeignKey('users.id'),nullable=False)
+    created_at=Column(DateTime,nullable=False,default=datetime.datetime.utcnow)
+
+class BatchEnrollmentRequest(Base):
+    __tablename__ = 'batch_enrollment_requests'
+    id=Column(String(36),primary_key=True)
+    organization_id=Column(String(36),ForeignKey('organizations.id'),nullable=False,index=True)
+    batch_id=Column(String(36),ForeignKey('organization_batches.id'),nullable=False,index=True)
+    student_id=Column(String(36),ForeignKey('users.id'),nullable=False)
+    code_id=Column(String(36),ForeignKey('batch_join_codes.id'),nullable=False)
+    status=Column(String(20),nullable=False,default='pending')
+    decision_note=Column(Text,nullable=False,default='')
+    decided_by=Column(String(36),ForeignKey('users.id'),nullable=True)
+    created_at=Column(DateTime,nullable=False,default=datetime.datetime.utcnow)
+    revision=Column(Integer,nullable=False,default=1)
+    __table_args__=(Index('uq_batch_student_request','batch_id','student_id',unique=True),)
+
+class OrganizationStudentProfile(Base):
+    __tablename__ = 'organization_student_profiles'
+    id=Column(String(36),primary_key=True)
+    organization_id=Column(String(36),ForeignKey('organizations.id'),nullable=False,index=True)
+    user_id=Column(String(36),ForeignKey('users.id'),nullable=True,index=True)
+    email=Column(String(255),nullable=False)
+    name=Column(String(200),nullable=False)
+    phone=Column(String(80),nullable=False,default='')
+    reference=Column(String(100),nullable=True)
+    invitation_id=Column(String(36),ForeignKey('v3_referral_invites.id'),nullable=True)
+    __table_args__=(Index('uq_org_student_email','organization_id','email',unique=True),Index('uq_org_student_reference','organization_id','reference',unique=True),)
+
+class InvitationEnrollmentTarget(Base):
+    __tablename__ = 'invitation_enrollment_targets'
+    id=Column(String(36),primary_key=True)
+    invitation_id=Column(String(36),ForeignKey('v3_referral_invites.id'),nullable=False,index=True)
+    batch_id=Column(String(36),ForeignKey('organization_batches.id'),nullable=False)
+    __table_args__=(Index('uq_invitation_batch_target','invitation_id','batch_id',unique=True),)
+
+class TrainerDirectoryPermission(Base):
+    __tablename__ = 'trainer_directory_permissions'
+    id=Column(String(36),primary_key=True)
+    organization_id=Column(String(36),ForeignKey('organizations.id'),nullable=False)
+    trainer_id=Column(String(36),ForeignKey('users.id'),nullable=False)
+    enabled=Column(Boolean,nullable=False,default=False)
+    __table_args__=(Index('uq_trainer_org_directory','organization_id','trainer_id',unique=True),)
+
+class BatchSessionDetails(Base):
+    __tablename__ = 'batch_session_details'
+    session_id=Column(String(36),ForeignKey('organization_sessions.id'),primary_key=True)
+    series_id=Column(String(36),nullable=True,index=True)
+    lesson_id=Column(String(160),nullable=True)
+    resources=Column(Text,nullable=False,default='[]')
+
+class AttendanceSubmission(Base):
+    __tablename__ = 'attendance_submissions'
+    session_id=Column(String(36),ForeignKey('organization_sessions.id'),primary_key=True)
+    submitted_by=Column(String(36),ForeignKey('users.id'),nullable=False)
+    submitted_at=Column(DateTime,nullable=False,default=datetime.datetime.utcnow)
+    locked=Column(Boolean,nullable=False,default=True)
+
+class BatchOnboarding(Base):
+    __tablename__='batch_onboarding'
+    user_id=Column(String(36),ForeignKey('users.id'),primary_key=True)
+    requested_role=Column(String(20),nullable=False,default='student')
+    completed_at=Column(DateTime,nullable=True)
+    confirmed_batch_id=Column(String(36),ForeignKey('organization_batches.id'),nullable=True)
+
+class TrainerBatchJoinRequest(Base):
+    __tablename__='trainer_batch_join_requests'
+    id=Column(String(36),primary_key=True)
+    organization_id=Column(String(36),ForeignKey('organizations.id'),nullable=False,index=True)
+    batch_id=Column(String(36),ForeignKey('organization_batches.id'),nullable=False,index=True)
+    user_id=Column(String(36),ForeignKey('users.id'),nullable=False)
+    code_id=Column(String(36),ForeignKey('batch_join_codes.id'),nullable=False)
+    status=Column(String(20),nullable=False,default='pending')
+    decision_note=Column(Text,nullable=False,default='')
+    assignment_id=Column(String(36),ForeignKey('batch_trainer_assignments.id'),nullable=True)
+    created_at=Column(DateTime,nullable=False,default=datetime.datetime.utcnow)
+    revision=Column(Integer,nullable=False,default=1)
+    __table_args__=(Index('uq_trainer_batch_join_request','batch_id','user_id',unique=True),)
+
+class ClassroomBoard(Base):
+    __tablename__='classroom_boards'
+    id=Column(String(36),primary_key=True)
+    organization_id=Column(String(36),ForeignKey('organizations.id'),nullable=False,index=True)
+    owner_id=Column(String(36),ForeignKey('users.id'),nullable=False,index=True)
+    batch_id=Column(String(36),ForeignKey('organization_batches.id'),nullable=True,index=True)
+    session_id=Column(String(36),ForeignKey('organization_sessions.id'),nullable=True)
+    lesson_id=Column(String(160),nullable=True)
+    title=Column(String(200),nullable=False)
+    state=Column(String(20),nullable=False,default='draft')
+    scene=Column(Text,nullable=False,default='{"elements":[],"appState":{},"files":{}}')
+    revision=Column(Integer,nullable=False,default=1)
+    created_at=Column(DateTime,nullable=False,default=datetime.datetime.utcnow)
+    updated_at=Column(DateTime,nullable=False,default=datetime.datetime.utcnow)
+
+class ClassroomCheckpoint(Base):
+    __tablename__='classroom_checkpoints'
+    id=Column(String(36),primary_key=True)
+    board_id=Column(String(36),ForeignKey('classroom_boards.id'),nullable=False,index=True)
+    actor_id=Column(String(36),ForeignKey('users.id'),nullable=False)
+    label=Column(String(120),nullable=False)
+    scene=Column(Text,nullable=False)
+    created_at=Column(DateTime,nullable=False,default=datetime.datetime.utcnow)
+
+class ClassroomComment(Base):
+    __tablename__='classroom_comments'
+    id=Column(String(36),primary_key=True)
+    board_id=Column(String(36),ForeignKey('classroom_boards.id'),nullable=False,index=True)
+    author_id=Column(String(36),ForeignKey('users.id'),nullable=False)
+    body=Column(Text,nullable=False)
+    parent_id=Column(String(36),ForeignKey('classroom_comments.id'),nullable=True)
+    resolved=Column(Boolean,nullable=False,default=False)
+    revision=Column(Integer,nullable=False,default=1)
+    created_at=Column(DateTime,nullable=False,default=datetime.datetime.utcnow)
+
+class ClassroomPersonalSpace(Base):
+    __tablename__='classroom_personal_spaces'
+    user_id=Column(String(36),ForeignKey('users.id'),primary_key=True)
+    organization_id=Column(String(36),ForeignKey('organizations.id'),primary_key=True)
+    preferences=Column(Text,nullable=False,default='{"folders":[],"boards":{}}')
+    library=Column(Text,nullable=False,default='[]')
+    revision=Column(Integer,nullable=False,default=1)
+
+class BatchJoinCodeSecret(Base):
+    __tablename__='batch_join_code_secrets'
+    code_id=Column(String(36),ForeignKey('batch_join_codes.id',ondelete='CASCADE'),primary_key=True)
+    encrypted_code=Column(Text,nullable=False)
+
+
+class NotificationReceipt(Base):
+    __tablename__ = 'account_notification_receipts'
+    user_id = Column(String(36), ForeignKey('users.id'), primary_key=True)
+    source_id = Column(String(120), primary_key=True)
+    read_at = Column(DateTime, default=datetime.datetime.utcnow, nullable=False)
+
+
+class CalendarStudyBlock(Base):
+    __tablename__ = 'calendar_study_blocks'
+    id = Column(String(36), primary_key=True)
+    user_id = Column(String(36), ForeignKey('users.id'), nullable=False, index=True)
+    title = Column(String(160), nullable=False)
+    notes = Column(Text, default='', nullable=False)
+    starts_at = Column(DateTime, nullable=False)
+    ends_at = Column(DateTime, nullable=False)
+    timezone = Column(String(80), nullable=False)
+    revision = Column(Integer, default=1, nullable=False)
+    __table_args__ = (Index('ix_calendar_owner_start', 'user_id', 'starts_at'),)
+
+
+class ClassroomRoom(Base):
+    __tablename__='classroom_collaboration_rooms'
+    board_id=Column(String(36),ForeignKey('classroom_boards.id'),primary_key=True)
+    enabled=Column(Boolean,default=False,nullable=False)
+    editor_ids=Column(Text,default='[]',nullable=False)
+    revision=Column(Integer,default=1,nullable=False)
+
+class ClassroomPresence(Base):
+    __tablename__='classroom_presence'
+    board_id=Column(String(36),ForeignKey('classroom_boards.id'),primary_key=True)
+    user_id=Column(String(36),ForeignKey('users.id'),primary_key=True)
+    client_id=Column(String(80),primary_key=True)
+    pointer=Column(Text,default='{}',nullable=False)
+    viewport=Column(Text,default='{}',nullable=False)
+    seen_at=Column(DateTime,default=datetime.datetime.utcnow,nullable=False,index=True)
+
+class ClassroomAISetting(Base):
+    __tablename__='classroom_ai_settings'
+    user_id=Column(String(36),ForeignKey('users.id'),primary_key=True)
+    encrypted_key=Column(Text,nullable=False)
+    model=Column(String(100),nullable=False)
+    window_started=Column(DateTime,default=datetime.datetime.utcnow,nullable=False)
+    requests=Column(Integer,default=0,nullable=False)
+
+
+class ClassroomPublicSnapshot(Base):
+    __tablename__='classroom_public_snapshots'
+    id=Column(String(36),primary_key=True)
+    token_hash=Column(String(64),nullable=False,unique=True,index=True)
+    board_id=Column(String(36),ForeignKey('classroom_boards.id'),nullable=False,index=True)
+    owner_id=Column(String(36),ForeignKey('users.id'),nullable=False)
+    title=Column(String(200),nullable=False)
+    scene=Column(Text,nullable=False)
+    created_at=Column(DateTime,default=datetime.datetime.utcnow,nullable=False)
+    expires_at=Column(DateTime,nullable=False)
+    revoked=Column(Boolean,default=False,nullable=False)
+
+
+class BatchClassPlan(Base):
+    __tablename__='batch_class_plans'
+    session_id=Column(String(36),ForeignKey('organization_sessions.id'),primary_key=True)
+    agenda=Column(Text,nullable=False,default='')
+    objectives=Column(Text,nullable=False,default='')
+
+
+class LearningAISetting(Base):
+    __tablename__='learning_ai_settings'
+    user_id=Column(String(36),ForeignKey('users.id'),primary_key=True)
+    encrypted_key=Column(Text,nullable=False)
+    model=Column(String(100),nullable=False)
+    window_started=Column(DateTime,default=datetime.datetime.utcnow,nullable=False)
+    requests=Column(Integer,default=0,nullable=False)
+
+class StudentWorkBoardPosition(Base):
+    __tablename__='student_work_board_positions'
+    user_id=Column(String(36),ForeignKey('users.id'),primary_key=True)
+    assignment_id=Column(String(36),ForeignKey('v6_work_assignments.id'),primary_key=True)
+    status=Column(String(24),nullable=False,default='todo')
+    note=Column(Text,nullable=False,default='')
+    revision=Column(Integer,nullable=False,default=1)
+    updated_at=Column(DateTime,default=datetime.datetime.utcnow,nullable=False)
+
+class BatchLecturePlan(Base):
+    __tablename__='batch_lecture_plans'
+    id=Column(String(36),primary_key=True)
+    batch_id=Column(String(36),ForeignKey('organization_batches.id'),nullable=False,index=True)
+    number=Column(Integer,nullable=False)
+    title=Column(String(250),nullable=False)
+    status=Column(String(20),nullable=False,default='upcoming')
+    taught_on=Column(String(10),nullable=True)
+    notes=Column(Text,nullable=False,default='')
+    revision=Column(Integer,nullable=False,default=1)
+    updated_at=Column(DateTime,default=datetime.datetime.utcnow,nullable=False)
+    updated_by=Column(String(36),ForeignKey('users.id'),nullable=False)
+    __table_args__=(Index('uq_batch_lecture_number','batch_id','number',unique=True),)
+
+class ClassContentSelection(Base):
+    __tablename__='class_content_selections'
+    session_id=Column(String(36),ForeignKey('organization_sessions.id'),primary_key=True)
+    selection=Column(Text,nullable=False,default='{}')
+
+class BatchTeachingPlan(Base):
+    __tablename__='batch_teaching_plans'
+    batch_id=Column(String(36),ForeignKey('organization_batches.id'),primary_key=True)
+    completed=Column(Text,nullable=False,default='{}')
+    weekdays=Column(Text,nullable=False,default='[0,1,2,3,4,5,6]')
+    meeting_details=Column(String(1000),nullable=False,default='')
+    revision=Column(Integer,nullable=False,default=1)
+    updated_by=Column(String(36),ForeignKey('users.id'),nullable=False)
+
+class AITeachingPlan(Base):
+    __tablename__='ai_teaching_plans'
+    id=Column(String(36),primary_key=True)
+    organization_id=Column(String(36),ForeignKey('organizations.id'),nullable=False,index=True)
+    batch_id=Column(String(36),ForeignKey('organization_batches.id'),nullable=False,index=True)
+    owner_id=Column(String(36),ForeignKey('users.id'),nullable=False,index=True)
+    payload=Column(Text,nullable=False)
+    context=Column(Text,nullable=False)
+    revision=Column(Integer,nullable=False,default=1)
+    state=Column(String(20),nullable=False,default='draft')
+    validated_preview=Column(Text,nullable=False,default='{}')
+    published_records=Column(Text,nullable=False,default='{}')
+    created_at=Column(DateTime,default=datetime.datetime.utcnow,nullable=False)
+    updated_at=Column(DateTime,default=datetime.datetime.utcnow,nullable=False)
+
+class AITeachingPlanRevision(Base):
+    __tablename__='ai_teaching_plan_revisions'
+    id=Column(String(36),primary_key=True)
+    plan_id=Column(String(36),ForeignKey('ai_teaching_plans.id'),nullable=False,index=True)
+    revision=Column(Integer,nullable=False)
+    payload=Column(Text,nullable=False)
+    context=Column(Text,nullable=False)
+    actor_id=Column(String(36),ForeignKey('users.id'),nullable=False)
+    created_at=Column(DateTime,default=datetime.datetime.utcnow,nullable=False)
+    __table_args__=(Index('uq_ai_teaching_plan_revision','plan_id','revision',unique=True),)

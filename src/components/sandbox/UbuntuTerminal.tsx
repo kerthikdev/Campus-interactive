@@ -1,3 +1,4 @@
+import { useAuth } from '../../context/AuthContext';
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import {
   Terminal as TerminalIcon,
@@ -19,7 +20,7 @@ import {
 import { Terminal } from '@xterm/xterm';
 import { FitAddon } from '@xterm/addon-fit';
 import '@xterm/xterm/css/xterm.css';
-import { API_BASE, apiFetch } from '../../lib/api';
+import { apiSocketUrl, apiFetch } from '../../lib/api';
 
 function decodeBase64ToBytes(b64: string): Uint8Array {
   const binary = atob(b64);
@@ -62,14 +63,7 @@ interface TerminalTabSessionProps {
 }
 
 function buildSshWebSocketUrl(cols: number, rows: number): string {
-  const wsProto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-  const isLocal =
-    window.location.hostname === 'localhost' ||
-    window.location.hostname === '127.0.0.1';
-  const base = isLocal
-    ? `${wsProto}//${window.location.hostname}:8000`
-    : `${wsProto}//${window.location.host}`;
-  return `${base}/api/sandbox/ssh/ws?cols=${cols}&rows=${rows}`;
+  return apiSocketUrl('/api/sandbox/ssh/ws',{cols,rows});
 }
 
 function TerminalTabSession({
@@ -393,6 +387,7 @@ function TerminalTabSession({
 
     if (ws) {
       ws.onopen = () => {
+        ws.send(JSON.stringify({ type: 'auth', token: localStorage.getItem('learnhub_token') }));
         wsOpened = true;
         sendInputRef.current = (data: string) => {
           if (ws.readyState === WebSocket.OPEN) {
@@ -500,10 +495,8 @@ function TerminalTabSession({
           // ignore
         }
       }
-      if (httpSessionIdRef.current && typeof navigator.sendBeacon === 'function') {
-        navigator.sendBeacon(
-          `${API_BASE}/api/sandbox/ssh/session/${httpSessionIdRef.current}/close`
-        );
+      if (httpSessionIdRef.current) {
+        void apiFetch(`/api/sandbox/ssh/session/${httpSessionIdRef.current}/close`, { method: 'POST', keepalive: true });
       }
     };
     window.addEventListener('beforeunload', handleWindowUnload);
@@ -637,9 +630,11 @@ function TerminalTabSession({
   const handleForgetSaved = async () => {
     cleanupLiveSession();
     try {
-      await apiFetch('/api/sandbox/ssh/config', { method: 'DELETE' });
+      const result = await apiFetch('/api/sandbox/ssh/config', { method: 'DELETE' });
+      if (!result.ok) throw new Error('Could not remove your saved credentials.');
     } catch {
-      // ignore
+      setErrorMsg('Could not remove your saved credentials. Please try again.');
+      return;
     }
     setSavedHost('');
     setSavedUser('ubuntu');
@@ -647,7 +642,7 @@ function TerminalTabSession({
     setIpInput('');
     setKeyInput('');
     setErrorMsg('');
-    setStatusNotice('Saved SSH credentials erased.');
+    setStatusNotice('Your saved SSH credentials were removed.');
     setView('setup');
   };
 
@@ -697,7 +692,7 @@ function TerminalTabSession({
       {view === 'loading' && (
         <div className="flex-1 flex items-center justify-center text-gray-400 text-xs font-mono gap-2">
           <Loader2 className="w-4 h-4 animate-spin text-emerald-400" />
-          <span>Checking saved SSH vault...</span>
+          <span>Checking your personal SSH credentials...</span>
         </div>
       )}
 
@@ -714,10 +709,10 @@ function TerminalTabSession({
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-white">
-                    Connect to EC2 via SSH
+                    Connect Your Server via SSH
                   </h3>
                   <p className="text-[11px] text-gray-400">
-                    Enter your server IP and private key. Stored safely on the server.
+                    Enter your own server IP (or user@IP) and private key. Saved only for your signed-in account.
                   </p>
                 </div>
               </div>
@@ -728,7 +723,7 @@ function TerminalTabSession({
                     setErrorMsg('');
                     setView('saved');
                   }}
-                  className="text-[11px] text-emerald-400 hover:underline font-mono"
+                  className="text-[11px] text-primary-400 hover:underline font-mono"
                 >
                   Use Saved
                 </button>
@@ -816,7 +811,7 @@ function TerminalTabSession({
             <button
               type="submit"
               disabled={isConnecting}
-              className="w-full py-2.5 px-4 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-60 text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors shadow-lg"
+              className="w-full py-2.5 px-4 rounded-lg bg-primary-600 hover:bg-primary-500 disabled:opacity-60 text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors shadow-lg"
             >
               {isConnecting ? (
                 <>
@@ -873,7 +868,7 @@ function TerminalTabSession({
                 type="button"
                 onClick={handleConnectSaved}
                 disabled={isConnecting}
-                className="flex-1 min-w-[140px] py-2.5 px-4 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-60 text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors"
+                className="flex-1 min-w-[140px] py-2.5 px-4 rounded-lg bg-primary-600 hover:bg-primary-500 disabled:opacity-60 text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors"
               >
                 {isConnecting ? (
                   <>
@@ -929,6 +924,7 @@ export function UbuntuTerminal({
   heightClass = 'h-[540px]',
   className = '',
 }: UbuntuTerminalProps) {
+  const { user: account } = useAuth();
   const [tabs, setTabs] = useState<TerminalTabMeta[]>([
     { id: 'term-1', title: 'Terminal 1', isConnected: false },
   ]);
@@ -1002,7 +998,7 @@ export function UbuntuTerminal({
             const active = tab.id === activeTabId;
             return (
               <div
-                key={tab.id}
+                key={`${account?.id || 'signed-out'}-${tab.id}`}
                 role="button"
                 tabIndex={0}
                 onClick={() => setActiveTabId(tab.id)}
@@ -1046,7 +1042,7 @@ export function UbuntuTerminal({
         <button
           type="button"
           onClick={handleCreateTerminal}
-          className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/35 text-emerald-300 border border-emerald-500/40 text-[11px] font-mono font-semibold flex-shrink-0 transition-colors"
+          className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-lg bg-primary-600/20 hover:bg-primary-600/35 text-primary-300 border border-primary-500/40 text-[11px] font-mono font-semibold flex-shrink-0 transition-colors"
           title="Open another independent SSH terminal tab"
         >
           <Plus className="w-3.5 h-3.5" />
@@ -1061,7 +1057,7 @@ export function UbuntuTerminal({
           const isCurrent = tab.id === activeTabId;
           return (
             <div
-              key={tab.id}
+              key={`${account?.id || 'signed-out'}-${tab.id}`}
               className={
                 isCurrent
                   ? 'flex-1 flex flex-col min-h-0'

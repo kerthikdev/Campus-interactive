@@ -1,0 +1,6 @@
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  base: '/cicd/',
+  build: { outDir: '../../site/cicd', emptyOutDir: true },
+});

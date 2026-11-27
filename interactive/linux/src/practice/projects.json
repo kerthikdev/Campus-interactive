@@ -1,0 +1,190 @@
+[
+  {
+    "id": "linux-ssh-hardening",
+    "title": "Harden a test SSH server",
+    "level": "Intermediate",
+    "minutes": 90,
+    "scenario": "A team is handing over an Ubuntu lab VM. Demonstrate that approved administrators can connect with their own keys and that the changes are reversible.",
+    "architecture": "Admin workstation → SSH over a private lab network → Ubuntu VM\nRecovery path: VM console → known-good configuration",
+    "requirements": [
+      "Create a non-root account with the required role.",
+      "Add its public key and verify a separate login before changing authentication settings.",
+      "Validate the effective configuration with sshd -t and sshd -T.",
+      "Test allowed and denied login from separate sessions and document how to recover."
+    ],
+    "stretch": [
+      "Use a per-role group and document key rotation.",
+      "Record relevant authentication events without including secrets."
+    ],
+    "deliverables": [
+      "Configuration diff and access matrix.",
+      "Successful key-only test plus recovery runbook."
+    ],
+    "rubric": [
+      "40% access works for the approved account.",
+      "30% effective settings and denials verified.",
+      "30% safe rollback and documentation."
+    ],
+    "mistakes": [
+      "Disabling passwords before confirming key access.",
+      "Closing the recovery session during a remote reload."
+    ],
+    "solution": "Prepare the console and a config backup. Validate a second key session first. Apply a small drop-in, test syntax and effective settings, reload the service by its distribution-specific unit name, and retest before closing the original session."
+  },
+  {
+    "id": "linux-scheduled-backups",
+    "title": "Schedule backups and prove a restore",
+    "level": "Intermediate",
+    "minutes": 120,
+    "scenario": "A small service stores reference data in a local directory. Build an on-host backup schedule, then prove a clean restore while retaining the source.",
+    "architecture": "Source directory → backup script → dated archives\ncron or systemd timer → script → log and exit status\nArchived data → isolated restore directory",
+    "requirements": [
+      "Write a script that archives a fixed source under a scoped destination.",
+      "Schedule a test run with cron and a separate systemd timer exercise. Enable only one scheduler for the final deployment.",
+      "Produce logs and handle failures explicitly.",
+      "Restore an archive into an empty directory and compare checksums."
+    ],
+    "stretch": [
+      "Exclude temporary files and document the retention policy.",
+      "Test a missed timer run with Persistent=true where supported."
+    ],
+    "deliverables": [
+      "Script, schedule configuration and test logs.",
+      "Restore comparison and documented recovery time."
+    ],
+    "rubric": [
+      "40% backup is repeatable.",
+      "30% scheduler and logs are verifiable.",
+      "30% restore matches source."
+    ],
+    "mistakes": [
+      "Scheduling the same writer twice.",
+      "Restoring over live data without inspection."
+    ],
+    "solution": "Use absolute paths in the scheduled command. Stage each archive under a temporary filename, rename after success, and use test data. Inspect the timer or cron log, then compare a scratch restore to the original using checksums."
+  },
+  {
+    "id": "linux-log-rotation",
+    "title": "Rotate logs without losing the trail",
+    "level": "Intermediate",
+    "minutes": 75,
+    "scenario": "A service writes sample logs continuously. Set a test log rotation policy and prove you can still read the files after rotation.",
+    "architecture": "Sample writer → app.log → logrotate policy\ncurrent log + rotated archives → incident review",
+    "requirements": [
+      "Create a sample log tree in a writable scratch area.",
+      "Define a rotation policy with retention and compression.",
+      "Use logrotate --debug before rotating with an isolated state file.",
+      "Demonstrate that the writer can reopen its log and that archived lines are readable."
+    ],
+    "stretch": [
+      "Compare reopening a log with copytruncate on the sample writer."
+    ],
+    "deliverables": [
+      "Policy file plus isolated state path.",
+      "Before and after log listing with a compression and retention check."
+    ],
+    "rubric": [
+      "35% scoped policy.",
+      "35% proof of post-rotation writing.",
+      "30% log access and evidence."
+    ],
+    "mistakes": [
+      "Reusing the host’s production state file.",
+      "Assuming rename alone changes an open file descriptor."
+    ],
+    "solution": "Use a test policy naming only the scratch path. Verify it in debug mode, simulate growth, and rotate with a separate state file. Restart or signal only the sample writer as documented and check old and new log data."
+  },
+  {
+    "id": "linux-disk-incident",
+    "title": "Triage a disk-full incident",
+    "level": "Intermediate",
+    "minutes": 85,
+    "scenario": "A lab service can no longer write reports. Determine whether blocks, inodes, or an open deleted file account for the missing space.",
+    "architecture": "Service alert → filesystem checks → space owner\nScratch mount → targeted cleanup → write probe → incident note",
+    "requirements": [
+      "Reproduce the situation on a disposable scratch filesystem with controlled test inputs.",
+      "Compare df -h, df -i, du and mount information.",
+      "Investigate deleted-open files with lsof +L1 when permissions allow.",
+      "Remove only test fixtures you own, then demonstrate a write and verify reclaimed space."
+    ],
+    "stretch": [
+      "Add a check distinguishing warning from urgent capacity thresholds."
+    ],
+    "deliverables": [
+      "A timeline of measurements and the confirmed cause.",
+      "An incident runbook and recovery evidence."
+    ],
+    "rubric": [
+      "40% correct diagnosis.",
+      "30% safe recovery.",
+      "30% verification and prevention."
+    ],
+    "mistakes": [
+      "Running cleanup at the root of a shared volume.",
+      "Assuming free blocks imply free inodes."
+    ],
+    "solution": "Start at the failing path and identify its mount. Compare block and inode figures, drill into scoped directories, check open descriptors if totals differ, then act on the confirmed cause."
+  },
+  {
+    "id": "linux-onboarding",
+    "title": "Automate user and group onboarding",
+    "level": "Intermediate",
+    "minutes": 110,
+    "scenario": "A training team needs accounts and a private team workspace for a short project. Build a repeatable provisioning workflow in a disposable VM.",
+    "architecture": "Reviewed account manifest → provisioning script → users, groups and shared directory\nAccess checks → provisioning report",
+    "requirements": [
+      "Validate account names and group names from an example manifest.",
+      "Create accounts and maintain supplementary group membership without replacing unrelated groups.",
+      "Configure group ownership and verify an SGID workspace if needed.",
+      "Run the workflow twice and verify access as a group member and as a nonmember."
+    ],
+    "stretch": [
+      "Add a dry-run mode and rollback notes for new accounts."
+    ],
+    "deliverables": [
+      "Manifest, script and command log with sample account names.",
+      "Positive and negative access checks."
+    ],
+    "rubric": [
+      "35% idempotent accounts and groups.",
+      "35% correct scope and access.",
+      "30% repeatable checks and docs."
+    ],
+    "mistakes": [
+      "Forgetting -a when appending supplementary groups with usermod -G.",
+      "Overwriting existing account settings on every run."
+    ],
+    "solution": "Check for existing accounts and memberships before changes. Create the group and workspace, then test access in fresh sessions so the updated group list applies."
+  },
+  {
+    "id": "linux-service-runbook",
+    "title": "Build a service troubleshooting runbook",
+    "level": "Intermediate",
+    "minutes": 95,
+    "scenario": "An internal report service intermittently fails its startup check. Set up a simple test service and show how an on-call teammate would identify and resolve its failure.",
+    "architecture": "systemd unit → sample service → local health check\nstatus + journal → diagnosis → verified recovery",
+    "requirements": [
+      "Install a deliberately simple lab-only systemd unit.",
+      "Inject one controlled bad setting and document the observed failure.",
+      "Use systemctl status and journalctl -u to identify the cause.",
+      "Correct the setting, reload unit definitions if edited and prove the service is healthy."
+    ],
+    "stretch": [
+      "Compare graceful restart and failure recovery; add an alert threshold."
+    ],
+    "deliverables": [
+      "Unit file, failure and recovery evidence.",
+      "A one-page runbook with key commands and escalation criteria."
+    ],
+    "rubric": [
+      "40% sound diagnosis.",
+      "30% healthy service and clear verification.",
+      "30% runbook quality."
+    ],
+    "mistakes": [
+      "Restarting before collecting logs.",
+      "Confusing daemon-reload with restarting a process."
+    ],
+    "solution": "Create the baseline and the health probe, collect failure logs, isolate the misconfiguration, and retest each layer after rollback or repair."
+  }
+]

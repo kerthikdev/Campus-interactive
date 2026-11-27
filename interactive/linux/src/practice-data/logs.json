@@ -1,0 +1,3134 @@
+[
+  {
+    "id": "l_9_guide-7b6478861479",
+    "section": "logs",
+    "title": "/var/log directory structure",
+    "level": "Beginner",
+    "scenario": "Use the ls example from /var/log directory structure to inspect or change the lab sandbox.",
+    "goals": [
+      "List entries with ls."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "total 4\n-rw-r----- 1 root  root    291 Nov 25 09:00 syslog"
+      }
+    ],
+    "hints": [
+      [
+        "Choose the directory or file to inspect. Options control which details are shown.",
+        "ls -lah …",
+        "ls -lah /var/log"
+      ]
+    ],
+    "expectedOutput": "total 4\n-rw-r----- 1 root  root    291 Nov 25 09:00 syslog",
+    "verify": [
+      "ls -lah /var/log"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "ls -lah /var/log",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "ls -lah /var/log"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 96
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-f02419a97b79",
+    "section": "logs",
+    "title": "/var/log directory structure",
+    "level": "Beginner",
+    "scenario": "Use the du example from /var/log directory structure to inspect or change the lab sandbox.",
+    "goals": [
+      "Run the example with du."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "8K\t/var/log"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the du operation and inspect its exit status.",
+        "sudo du -sh …",
+        "sudo du -sh /var/log"
+      ]
+    ],
+    "expectedOutput": "8K\t/var/log",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo du -sh /var/log",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo du -sh /var/log"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 102
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-b82a7a569993",
+    "section": "logs",
+    "title": "/var/log directory structure",
+    "level": "Beginner",
+    "scenario": "Use the du example from /var/log directory structure to inspect or change the lab sandbox.",
+    "goals": [
+      "Run the example with du."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "8K\t/var/log"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the du operation and inspect its exit status.",
+        "sudo du -h -h …",
+        "sudo du -h --max-depth=1 /var/log | sort -h"
+      ]
+    ],
+    "expectedOutput": "8K\t/var/log",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo du -h --max-depth=1 /var/log | sort -h",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo du -h --max-depth=1 /var/log | sort -h"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 108
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-fixture-164631391faa",
+    "section": "logs",
+    "title": "Reading text logs",
+    "level": "Beginner",
+    "scenario": "Use the cat example from Reading text logs with its named prerequisites in a prepared sandbox.",
+    "goals": [
+      "Run the example and check the terminal result."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the cat operation and inspect its exit status.",
+        "cat …",
+        "cat /var/log/example.log"
+      ]
+    ],
+    "expectedOutput": "The command completes without printing output.",
+    "verify": [
+      "cat /var/log/example.log"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {
+      "files": {
+        "/var/log/example.log": [
+          "",
+          "root"
+        ]
+      },
+      "accounts": {},
+      "groups": {}
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "cat /var/log/example.log",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "cat /var/log/example.log"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 148
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-fixture-3e537c3b87bc",
+    "section": "logs",
+    "title": "Reading text logs",
+    "level": "Beginner",
+    "scenario": "Use the tail example from Reading text logs with its named prerequisites in a prepared sandbox.",
+    "goals": [
+      "Run the example and check the terminal result."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the tail operation and inspect its exit status.",
+        "tail -n …",
+        "tail -n 50 /var/log/example.log"
+      ]
+    ],
+    "expectedOutput": "The command completes without printing output.",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {
+      "files": {
+        "/var/log/example.log": [
+          "",
+          "root"
+        ]
+      },
+      "accounts": {},
+      "groups": {}
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "tail -n 50 /var/log/example.log",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "tail -n 50 /var/log/example.log"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 160
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-c7e940619c79",
+    "section": "logs",
+    "title": "Configure persistent journaling",
+    "level": "Beginner",
+    "scenario": "Use the mkdir example from Configure persistent journaling to inspect or change the lab sandbox.",
+    "goals": [
+      "Create a directory with mkdir."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Start with the parent directory. For a nested path, one flag can create the missing parents.",
+        "sudo mkdir -p …",
+        "sudo mkdir -p /etc/systemd/journald.conf.d"
+      ]
+    ],
+    "expectedOutput": "The command completes without printing output.",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo mkdir -p /etc/systemd/journald.conf.d",
+                "code": 0
+              }
+            ]
+          },
+          {
+            "kind": "file",
+            "path": "/etc/systemd",
+            "fields": {
+              "type": "dir",
+              "mode": "rwxr-xr-x",
+              "owner": "root",
+              "group": "root"
+            }
+          },
+          {
+            "kind": "file",
+            "path": "/etc/systemd/journald.conf.d",
+            "fields": {
+              "type": "dir",
+              "mode": "rwxr-xr-x",
+              "owner": "root",
+              "group": "root"
+            }
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo mkdir -p /etc/systemd/journald.conf.d"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 304
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-10a34354fe0f",
+    "section": "logs",
+    "title": "Configure persistent journaling",
+    "level": "Beginner",
+    "scenario": "Use the mkdir example from Configure persistent journaling to inspect or change the lab sandbox.",
+    "goals": [
+      "Create a directory with mkdir."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Start with the parent directory. For a nested path, one flag can create the missing parents.",
+        "sudo mkdir -p …",
+        "sudo mkdir -p /var/log/journal"
+      ]
+    ],
+    "expectedOutput": "The command completes without printing output.",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo mkdir -p /var/log/journal",
+                "code": 0
+              }
+            ]
+          },
+          {
+            "kind": "file",
+            "path": "/var/log/journal",
+            "fields": {
+              "type": "dir",
+              "mode": "rwxr-xr-x",
+              "owner": "root",
+              "group": "root"
+            }
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo mkdir -p /var/log/journal"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 325
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-b5da847b2daf",
+    "section": "logs",
+    "title": "Configure persistent journaling",
+    "level": "Beginner",
+    "scenario": "Use the journalctl example from Configure persistent journaling to inspect or change the lab sandbox.",
+    "goals": [
+      "Read the journal with journalctl."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service."
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the journalctl operation and inspect its exit status.",
+        "sudo journalctl --flush …",
+        "sudo journalctl --flush"
+      ]
+    ],
+    "expectedOutput": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service.",
+    "verify": [
+      "sudo journalctl --flush"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo journalctl --flush",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo journalctl --flush"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 337
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-0104b4e78077",
+    "section": "logs",
+    "title": "Configure persistent journaling",
+    "level": "Beginner",
+    "scenario": "Use the journalctl example from Configure persistent journaling to inspect or change the lab sandbox.",
+    "goals": [
+      "Read the journal with journalctl · journalctl --disk-usage",
+      "Read the journal with journalctl · journalctl --list-boots"
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service."
+      },
+      {
+        "goal": 1,
+        "exitCode": 0,
+        "output": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service."
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the journalctl operation and inspect its exit status.",
+        "journalctl --disk-usage …",
+        "journalctl --disk-usage"
+      ],
+      [
+        "Identify the lab object this goal refers to, then choose the journalctl operation and inspect its exit status.",
+        "journalctl --list-boots …",
+        "journalctl --list-boots"
+      ]
+    ],
+    "expectedOutput": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service.",
+    "verify": [
+      "journalctl --disk-usage",
+      "journalctl --list-boots"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "journalctl --disk-usage",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "journalctl --list-boots",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "journalctl --disk-usage",
+      "journalctl --list-boots"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 343
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-94a340249df6",
+    "section": "logs",
+    "title": "Show all available logs",
+    "level": "Beginner",
+    "scenario": "Use the journalctl example from Show all available logs to inspect or change the lab sandbox.",
+    "goals": [
+      "Read the journal with journalctl."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service."
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the journalctl operation and inspect its exit status.",
+        "journalctl",
+        "journalctl"
+      ]
+    ],
+    "expectedOutput": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service.",
+    "verify": [
+      "journalctl"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "journalctl",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "journalctl"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 358
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-479b0ffe8caf",
+    "section": "logs",
+    "title": "Show recent logs",
+    "level": "Beginner",
+    "scenario": "Use the journalctl example from Show recent logs to inspect or change the lab sandbox.",
+    "goals": [
+      "Read the journal with journalctl."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service."
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the journalctl operation and inspect its exit status.",
+        "journalctl -n …",
+        "journalctl -n 50"
+      ]
+    ],
+    "expectedOutput": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service.",
+    "verify": [
+      "journalctl -n 50"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "journalctl -n 50",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "journalctl -n 50"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 364
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-1373b849e6e6",
+    "section": "logs",
+    "title": "Follow logs in real time",
+    "level": "Beginner",
+    "scenario": "Use the journalctl example from Follow logs in real time to inspect or change the lab sandbox.",
+    "goals": [
+      "Read the journal with journalctl."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service."
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the journalctl operation and inspect its exit status.",
+        "sudo journalctl -f …",
+        "sudo journalctl -f"
+      ]
+    ],
+    "expectedOutput": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service.",
+    "verify": [
+      "sudo journalctl -f"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo journalctl -f",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo journalctl -f"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 370
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-b3c2433aee55",
+    "section": "logs",
+    "title": "Filter by service",
+    "level": "Beginner",
+    "scenario": "Use the journalctl example from Filter by service to inspect or change the lab sandbox.",
+    "goals": [
+      "Read the journal with journalctl."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Started ssh.service."
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the journalctl operation and inspect its exit status.",
+        "sudo journalctl -u …",
+        "sudo journalctl -u ssh.service"
+      ]
+    ],
+    "expectedOutput": "Started ssh.service.",
+    "verify": [
+      "sudo journalctl -u ssh.service"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo journalctl -u ssh.service",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo journalctl -u ssh.service"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 378
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-3e41e73a3031",
+    "section": "logs",
+    "title": "Filter by service",
+    "level": "Beginner",
+    "scenario": "Use the journalctl example from Filter by service to inspect or change the lab sandbox.",
+    "goals": [
+      "Read the journal with journalctl."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Started OpenBSD Secure Shell server."
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the journalctl operation and inspect its exit status.",
+        "sudo journalctl -u …",
+        "sudo journalctl -u sshd.service"
+      ]
+    ],
+    "expectedOutput": "Started OpenBSD Secure Shell server.",
+    "verify": [
+      "sudo journalctl -u sshd.service"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo journalctl -u sshd.service",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo journalctl -u sshd.service"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 384
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-4cf016c1baec",
+    "section": "logs",
+    "title": "Filter by service",
+    "level": "Beginner",
+    "scenario": "Use the journalctl example from Filter by service to inspect or change the lab sandbox.",
+    "goals": [
+      "Read the journal with journalctl."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "-- No entries --"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the journalctl operation and inspect its exit status.",
+        "sudo journalctl -u …",
+        "sudo journalctl -u docker.service"
+      ]
+    ],
+    "expectedOutput": "-- No entries --",
+    "verify": [
+      "sudo journalctl -u docker.service"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo journalctl -u docker.service",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo journalctl -u docker.service"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 390
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-06f7387213f3",
+    "section": "logs",
+    "title": "Filter by service",
+    "level": "Beginner",
+    "scenario": "Use the journalctl example from Filter by service to inspect or change the lab sandbox.",
+    "goals": [
+      "Read the journal with journalctl."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "-- No entries --"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the journalctl operation and inspect its exit status.",
+        "sudo journalctl -u …",
+        "sudo journalctl -u myapp.service"
+      ]
+    ],
+    "expectedOutput": "-- No entries --",
+    "verify": [
+      "sudo journalctl -u myapp.service"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo journalctl -u myapp.service",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo journalctl -u myapp.service"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 396
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-d03fe29c7a42",
+    "section": "logs",
+    "title": "Filter by boot",
+    "level": "Beginner",
+    "scenario": "Use the journalctl example from Filter by boot to inspect or change the lab sandbox.",
+    "goals": [
+      "Read the journal with journalctl."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service."
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the journalctl operation and inspect its exit status.",
+        "journalctl -b …",
+        "journalctl -b"
+      ]
+    ],
+    "expectedOutput": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service.",
+    "verify": [
+      "journalctl -b"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "journalctl -b",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "journalctl -b"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 404
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-151a5206a838",
+    "section": "logs",
+    "title": "Filter by boot",
+    "level": "Beginner",
+    "scenario": "Use the journalctl example from Filter by boot to inspect or change the lab sandbox.",
+    "goals": [
+      "Read the journal with journalctl."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service."
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the journalctl operation and inspect its exit status.",
+        "journalctl -b -1 …",
+        "journalctl -b -1"
+      ]
+    ],
+    "expectedOutput": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service.",
+    "verify": [
+      "journalctl -b -1"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "journalctl -b -1",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "journalctl -b -1"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 410
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-ecf189fe2ffb",
+    "section": "logs",
+    "title": "Filter by boot",
+    "level": "Beginner",
+    "scenario": "Use the journalctl example from Filter by boot to inspect or change the lab sandbox.",
+    "goals": [
+      "Read the journal with journalctl."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service."
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the journalctl operation and inspect its exit status.",
+        "journalctl --list-boots …",
+        "journalctl --list-boots"
+      ]
+    ],
+    "expectedOutput": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service.",
+    "verify": [
+      "journalctl --list-boots"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "journalctl --list-boots",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "journalctl --list-boots"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 416
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-8c600a24c5d9",
+    "section": "logs",
+    "title": "Filter by time",
+    "level": "Beginner",
+    "scenario": "Use the journalctl example from Filter by time to inspect or change the lab sandbox.",
+    "goals": [
+      "Read the journal with journalctl."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service."
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the journalctl operation and inspect its exit status.",
+        "journalctl --since …",
+        "journalctl --since \"30 minutes ago\""
+      ]
+    ],
+    "expectedOutput": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service.",
+    "verify": [
+      "journalctl --since \"30 minutes ago\""
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "journalctl --since \"30 minutes ago\"",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "journalctl --since \"30 minutes ago\""
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 424
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-fa3e44c4cf52",
+    "section": "logs",
+    "title": "Filter by time",
+    "level": "Beginner",
+    "scenario": "Use the journalctl example from Filter by time to inspect or change the lab sandbox.",
+    "goals": [
+      "Read the journal with journalctl."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service."
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the journalctl operation and inspect its exit status.",
+        "journalctl --since …",
+        "journalctl --since \"today\""
+      ]
+    ],
+    "expectedOutput": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service.",
+    "verify": [
+      "journalctl --since \"today\""
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "journalctl --since \"today\"",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "journalctl --since \"today\""
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 428
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-ee3803452e29",
+    "section": "logs",
+    "title": "Filter by time",
+    "level": "Beginner",
+    "scenario": "Use the journalctl example from Filter by time to inspect or change the lab sandbox.",
+    "goals": [
+      "Read the journal with journalctl."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Started nginx.service."
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the journalctl operation and inspect its exit status.",
+        "journalctl -u --since --until …",
+        "journalctl -u nginx --since \"2026-11-13 09:00:00\" --until \"2026-11-13 10:00:00\""
+      ]
+    ],
+    "expectedOutput": "Started nginx.service.",
+    "verify": [
+      "journalctl -u nginx --since \"2026-11-13 09:00:00\" --until \"2026-11-13 10:00:00\""
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "journalctl -u nginx --since \"2026-11-13 09:00:00\" --until \"2026-11-13 10:00:00\"",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "journalctl -u nginx --since \"2026-11-13 09:00:00\" --until \"2026-11-13 10:00:00\""
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 432
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-d58bbccfbf13",
+    "section": "logs",
+    "title": "Filter by priority",
+    "level": "Beginner",
+    "scenario": "Use the journalctl example from Filter by priority to inspect or change the lab sandbox.",
+    "goals": [
+      "Read the journal with journalctl."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service."
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the journalctl operation and inspect its exit status.",
+        "journalctl -p -b …",
+        "journalctl -p err -b"
+      ]
+    ],
+    "expectedOutput": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service.",
+    "verify": [
+      "journalctl -p err -b"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "journalctl -p err -b",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "journalctl -p err -b"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 440
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-b517ea751286",
+    "section": "logs",
+    "title": "Filter by priority",
+    "level": "Beginner",
+    "scenario": "Use the journalctl example from Filter by priority to inspect or change the lab sandbox.",
+    "goals": [
+      "Read the journal with journalctl."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service."
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the journalctl operation and inspect its exit status.",
+        "journalctl -p -b …",
+        "journalctl -p warning -b"
+      ]
+    ],
+    "expectedOutput": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service.",
+    "verify": [
+      "journalctl -p warning -b"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "journalctl -p warning -b",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "journalctl -p warning -b"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 446
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-22c0a1567f37",
+    "section": "logs",
+    "title": "Filter by PID",
+    "level": "Beginner",
+    "scenario": "Use the journalctl example from Filter by PID to inspect or change the lab sandbox.",
+    "goals": [
+      "Read the journal with journalctl."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service."
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the journalctl operation and inspect its exit status.",
+        "journalctl …",
+        "journalctl _PID=1234"
+      ]
+    ],
+    "expectedOutput": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service.",
+    "verify": [
+      "journalctl _PID=1234"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "journalctl _PID=1234",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "journalctl _PID=1234"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 452
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-094caf467bca",
+    "section": "logs",
+    "title": "Filter by executable",
+    "level": "Beginner",
+    "scenario": "Use the journalctl example from Filter by executable to inspect or change the lab sandbox.",
+    "goals": [
+      "Read the journal with journalctl."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service."
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the journalctl operation and inspect its exit status.",
+        "journalctl …",
+        "journalctl _EXE=/usr/sbin/sshd"
+      ]
+    ],
+    "expectedOutput": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service.",
+    "verify": [
+      "journalctl _EXE=/usr/sbin/sshd"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "journalctl _EXE=/usr/sbin/sshd",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "journalctl _EXE=/usr/sbin/sshd"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 458
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-51cf6613b2c9",
+    "section": "logs",
+    "title": "Output formatting",
+    "level": "Beginner",
+    "scenario": "Use the journalctl example from Output formatting to inspect or change the lab sandbox.",
+    "goals": [
+      "Read the journal with journalctl."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service."
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the journalctl operation and inspect its exit status.",
+        "journalctl -o …",
+        "journalctl -o short-iso"
+      ]
+    ],
+    "expectedOutput": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service.",
+    "verify": [
+      "journalctl -o short-iso"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "journalctl -o short-iso",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "journalctl -o short-iso"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 468
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-18e6c1b3df3e",
+    "section": "logs",
+    "title": "Output formatting",
+    "level": "Beginner",
+    "scenario": "Use the journalctl example from Output formatting to inspect or change the lab sandbox.",
+    "goals": [
+      "Read the journal with journalctl."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "-- No entries --"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the journalctl operation and inspect its exit status.",
+        "journalctl -u -o …",
+        "journalctl -u myapp -o json"
+      ]
+    ],
+    "expectedOutput": "-- No entries --",
+    "verify": [
+      "journalctl -u myapp -o json"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "journalctl -u myapp -o json",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "journalctl -u myapp -o json"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 474
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-f3edd6e505c2",
+    "section": "logs",
+    "title": "Output formatting",
+    "level": "Beginner",
+    "scenario": "Use the journalctl example from Output formatting to inspect or change the lab sandbox.",
+    "goals": [
+      "Read the journal with journalctl."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "-- No entries --"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the journalctl operation and inspect its exit status.",
+        "journalctl -u -o …",
+        "journalctl -u myapp -o verbose"
+      ]
+    ],
+    "expectedOutput": "-- No entries --",
+    "verify": [
+      "journalctl -u myapp -o verbose"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "journalctl -u myapp -o verbose",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "journalctl -u myapp -o verbose"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 480
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-b35bfed3afbc",
+    "section": "logs",
+    "title": "Output formatting",
+    "level": "Beginner",
+    "scenario": "Use the journalctl example from Output formatting to inspect or change the lab sandbox.",
+    "goals": [
+      "Read the journal with journalctl."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "-- No entries --"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the journalctl operation and inspect its exit status.",
+        "journalctl -u -n --no-pager …",
+        "journalctl -u myapp -n 100 --no-pager"
+      ]
+    ],
+    "expectedOutput": "-- No entries --",
+    "verify": [
+      "journalctl -u myapp -n 100 --no-pager"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "journalctl -u myapp -n 100 --no-pager",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "journalctl -u myapp -n 100 --no-pager"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 486
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-f8452db4f70d",
+    "section": "logs",
+    "title": "Combine filters",
+    "level": "Beginner",
+    "scenario": "Use the journalctl example from Combine filters to inspect or change the lab sandbox.",
+    "goals": [
+      "Read the journal with journalctl."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Started nginx.service."
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the journalctl operation and inspect its exit status.",
+        "sudo journalctl -u -p --since --no-pager …",
+        "sudo journalctl -u nginx.service -p warning --since \"1 hour ago\" --no-pager"
+      ]
+    ],
+    "expectedOutput": "Started nginx.service.",
+    "verify": [
+      "sudo journalctl -u nginx.service -p warning --since \"1 hour ago\" --no-pager"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo journalctl -u nginx.service -p warning --since \"1 hour ago\" --no-pager",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo journalctl -u nginx.service -p warning --since \"1 hour ago\" --no-pager"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 494
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-4c4f37f0a328",
+    "section": "logs",
+    "title": "Generate a test log with logger",
+    "level": "Beginner",
+    "scenario": "Use the journalctl example from Generate a test log with logger to inspect or change the lab sandbox.",
+    "goals": [
+      "Read the journal with journalctl."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service."
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the journalctl operation and inspect its exit status.",
+        "journalctl -t -n …",
+        "journalctl -t linux-lab -n 10"
+      ]
+    ],
+    "expectedOutput": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service.",
+    "verify": [
+      "journalctl -t linux-lab -n 10"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "journalctl -t linux-lab -n 10",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "journalctl -t linux-lab -n 10"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 560
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-56714f1020ed",
+    "section": "logs",
+    "title": "Generate a test log with logger",
+    "level": "Beginner",
+    "scenario": "Use the journalctl example from Generate a test log with logger to inspect or change the lab sandbox.",
+    "goals": [
+      "Read the journal with journalctl."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service."
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the journalctl operation and inspect its exit status.",
+        "journalctl -t -p …",
+        "journalctl -t linux-lab -p err"
+      ]
+    ],
+    "expectedOutput": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service.",
+    "verify": [
+      "journalctl -t linux-lab -p err"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "journalctl -t linux-lab -p err",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "journalctl -t linux-lab -p err"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 572
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-fixture-52af1f57ae1c",
+    "section": "logs",
+    "title": "Configuration locations",
+    "level": "Beginner",
+    "scenario": "Use the ls example from Configuration locations with its named prerequisites in a prepared sandbox.",
+    "goals": [
+      "Run the example and check the terminal result."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "total 0"
+      }
+    ],
+    "hints": [
+      [
+        "Choose the directory or file to inspect. Options control which details are shown.",
+        "ls -l …",
+        "ls -l /etc/logrotate.d/"
+      ]
+    ],
+    "expectedOutput": "total 0",
+    "verify": [
+      "ls -l /etc/logrotate.d/"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {
+      "files": {
+        "/etc/logrotate.d": [
+          null,
+          "root"
+        ]
+      },
+      "accounts": {},
+      "groups": {}
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "ls -l /etc/logrotate.d/",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "ls -l /etc/logrotate.d/"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 640
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-2ec3e5852b5b",
+    "section": "logs",
+    "title": "Check journal disk usage",
+    "level": "Beginner",
+    "scenario": "Use the journalctl example from Check journal disk usage to inspect or change the lab sandbox.",
+    "goals": [
+      "Read the journal with journalctl."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service."
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the journalctl operation and inspect its exit status.",
+        "journalctl --disk-usage …",
+        "journalctl --disk-usage"
+      ]
+    ],
+    "expectedOutput": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service.",
+    "verify": [
+      "journalctl --disk-usage"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "journalctl --disk-usage",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "journalctl --disk-usage"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 744
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-dc642c33b7c8",
+    "section": "logs",
+    "title": "Vacuum old archived journal files",
+    "level": "Beginner",
+    "scenario": "Use the journalctl example from Vacuum old archived journal files to inspect or change the lab sandbox.",
+    "goals": [
+      "Read the journal with journalctl."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service."
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the journalctl operation and inspect its exit status.",
+        "sudo journalctl …",
+        "sudo journalctl --vacuum-time=14d"
+      ]
+    ],
+    "expectedOutput": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service.",
+    "verify": [
+      "sudo journalctl --vacuum-time=14d"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo journalctl --vacuum-time=14d",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo journalctl --vacuum-time=14d"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 752
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-2af81cb9dbf8",
+    "section": "logs",
+    "title": "Vacuum old archived journal files",
+    "level": "Beginner",
+    "scenario": "Use the journalctl example from Vacuum old archived journal files to inspect or change the lab sandbox.",
+    "goals": [
+      "Read the journal with journalctl."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service."
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the journalctl operation and inspect its exit status.",
+        "sudo journalctl …",
+        "sudo journalctl --vacuum-size=500M"
+      ]
+    ],
+    "expectedOutput": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service.",
+    "verify": [
+      "sudo journalctl --vacuum-size=500M"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo journalctl --vacuum-size=500M",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo journalctl --vacuum-size=500M"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 758
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-bf34779173e6",
+    "section": "logs",
+    "title": "Vacuum old archived journal files",
+    "level": "Beginner",
+    "scenario": "Use the journalctl example from Vacuum old archived journal files to inspect or change the lab sandbox.",
+    "goals": [
+      "Read the journal with journalctl."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service."
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the journalctl operation and inspect its exit status.",
+        "sudo journalctl --rotate …",
+        "sudo journalctl --rotate"
+      ]
+    ],
+    "expectedOutput": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service.",
+    "verify": [
+      "sudo journalctl --rotate"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo journalctl --rotate",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo journalctl --rotate"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 766
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-818bf28fe919",
+    "section": "logs",
+    "title": "Kernel logs using journalctl",
+    "level": "Beginner",
+    "scenario": "Use the journalctl example from Kernel logs using journalctl to inspect or change the lab sandbox.",
+    "goals": [
+      "Read the journal with journalctl."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service."
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the journalctl operation and inspect its exit status.",
+        "sudo journalctl -k …",
+        "sudo journalctl -k"
+      ]
+    ],
+    "expectedOutput": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service.",
+    "verify": [
+      "sudo journalctl -k"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo journalctl -k",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo journalctl -k"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 823
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-f97a2dafa1a8",
+    "section": "logs",
+    "title": "Kernel logs using journalctl",
+    "level": "Beginner",
+    "scenario": "Use the journalctl example from Kernel logs using journalctl to inspect or change the lab sandbox.",
+    "goals": [
+      "Read the journal with journalctl."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service."
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the journalctl operation and inspect its exit status.",
+        "sudo journalctl -k -b …",
+        "sudo journalctl -k -b"
+      ]
+    ],
+    "expectedOutput": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service.",
+    "verify": [
+      "sudo journalctl -k -b"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo journalctl -k -b",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo journalctl -k -b"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 829
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-0aa3bde76882",
+    "section": "logs",
+    "title": "Kernel logs using journalctl",
+    "level": "Beginner",
+    "scenario": "Use the journalctl example from Kernel logs using journalctl to inspect or change the lab sandbox.",
+    "goals": [
+      "Read the journal with journalctl."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service."
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the journalctl operation and inspect its exit status.",
+        "sudo journalctl -k -b -1 …",
+        "sudo journalctl -k -b -1"
+      ]
+    ],
+    "expectedOutput": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service.",
+    "verify": [
+      "sudo journalctl -k -b -1"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo journalctl -k -b -1",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo journalctl -k -b -1"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 835
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-bf146a27c67b",
+    "section": "logs",
+    "title": "Scenario 1 — Application crashes repeatedly",
+    "level": "Beginner",
+    "scenario": "Use the journalctl example from Scenario 1 — Application crashes repeatedly to inspect or change the lab sandbox.",
+    "goals": [
+      "Read the journal with journalctl."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "-- No entries --"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the journalctl operation and inspect its exit status.",
+        "sudo journalctl -u -n --no-pager …",
+        "sudo journalctl -u myapp -n 100 --no-pager"
+      ]
+    ],
+    "expectedOutput": "-- No entries --",
+    "verify": [
+      "sudo journalctl -u myapp -n 100 --no-pager"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo journalctl -u myapp -n 100 --no-pager",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo journalctl -u myapp -n 100 --no-pager"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 1092
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-15231b7b29fa",
+    "section": "logs",
+    "title": "Scenario 2 — Disk full because of logs",
+    "level": "Beginner",
+    "scenario": "Use the df example from Scenario 2 — Disk full because of logs to inspect or change the lab sandbox.",
+    "goals": [
+      "Run the example with df."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1        40G   18G   20G  48% /\ntmpfs           3.9G     0  3.9G   0% /dev/shm\n/dev/sdb1       100G   61G   39G  62% /data"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the df operation and inspect its exit status.",
+        "df -h …",
+        "df -h /var/log"
+      ]
+    ],
+    "expectedOutput": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1        40G   18G   20G  48% /\ntmpfs           3.9G     0  3.9G   0% /dev/shm\n/dev/sdb1       100G   61G   39G  62% /data",
+    "verify": [
+      "df -h /var/log"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "df -h /var/log",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "df -h /var/log"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 1110
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-de562cb5d34e",
+    "section": "logs",
+    "title": "Scenario 4 — No logs appear for a service",
+    "level": "Beginner",
+    "scenario": "Use the journalctl example from Scenario 4 — No logs appear for a service to inspect or change the lab sandbox.",
+    "goals": [
+      "Read the journal with journalctl."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "-- No entries --"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the journalctl operation and inspect its exit status.",
+        "sudo journalctl -u -n …",
+        "sudo journalctl -u myapp -n 50"
+      ]
+    ],
+    "expectedOutput": "-- No entries --",
+    "verify": [
+      "sudo journalctl -u myapp -n 50"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo journalctl -u myapp -n 50",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo journalctl -u myapp -n 50"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 1160
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-63465d26b9f5",
+    "section": "logs",
+    "title": "Scenario 5 — Kernel reports OOM kills",
+    "level": "Beginner",
+    "scenario": "Use the free example from Scenario 5 — Kernel reports OOM kills to inspect or change the lab sandbox.",
+    "goals": [
+      "Run the example with free."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "               total        used        free      shared  buff/cache   available\nMem:           7.7Gi       2.1Gi       3.0Gi        52Mi       2.6Gi       5.3Gi\nSwap:          2.0Gi          0B       2.0Gi"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the free operation and inspect its exit status.",
+        "free -h …",
+        "free -h"
+      ]
+    ],
+    "expectedOutput": "               total        used        free      shared  buff/cache   available\nMem:           7.7Gi       2.1Gi       3.0Gi        52Mi       2.6Gi       5.3Gi\nSwap:          2.0Gi          0B       2.0Gi",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "free -h",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "free -h"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 1190
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-d7c724b9b399",
+    "section": "logs",
+    "title": "Scenario 6 — Suspicious SSH login attempts",
+    "level": "Beginner",
+    "scenario": "Use the journalctl example from Scenario 6 — Suspicious SSH login attempts to inspect or change the lab sandbox.",
+    "goals": [
+      "Read the journal with journalctl."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Started ssh.service."
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the journalctl operation and inspect its exit status.",
+        "sudo journalctl -u --since …",
+        "sudo journalctl -u ssh --since \"24 hours ago\""
+      ]
+    ],
+    "expectedOutput": "Started ssh.service.",
+    "verify": [
+      "sudo journalctl -u ssh --since \"24 hours ago\""
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo journalctl -u ssh --since \"24 hours ago\"",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo journalctl -u ssh --since \"24 hours ago\""
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 1204
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-0a9393e0b179",
+    "section": "logs",
+    "title": "Scenario 6 — Suspicious SSH login attempts",
+    "level": "Beginner",
+    "scenario": "Use the journalctl example from Scenario 6 — Suspicious SSH login attempts to inspect or change the lab sandbox.",
+    "goals": [
+      "Read the journal with journalctl."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Started OpenBSD Secure Shell server."
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the journalctl operation and inspect its exit status.",
+        "sudo journalctl -u --since …",
+        "sudo journalctl -u sshd --since \"24 hours ago\""
+      ]
+    ],
+    "expectedOutput": "Started OpenBSD Secure Shell server.",
+    "verify": [
+      "sudo journalctl -u sshd --since \"24 hours ago\""
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo journalctl -u sshd --since \"24 hours ago\"",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo journalctl -u sshd --since \"24 hours ago\""
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 1210
+    },
+    "manual": []
+  },
+  {
+    "id": "l_9_guide-ff6e9db27d45",
+    "section": "logs",
+    "title": "Scenario 7 — Disk errors or filesystem corruption",
+    "level": "Beginner",
+    "scenario": "Use the journalctl example from Scenario 7 — Disk errors or filesystem corruption to inspect or change the lab sandbox.",
+    "goals": [
+      "Read the journal with journalctl."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service."
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the journalctl operation and inspect its exit status.",
+        "sudo journalctl -k -b -p …",
+        "sudo journalctl -k -b -p warning"
+      ]
+    ],
+    "expectedOutput": "Started nginx.service.\nStarted ssh.service.\nStarted OpenBSD Secure Shell server.\nStarted cron.service.",
+    "verify": [
+      "sudo journalctl -k -b -p warning"
+    ],
+    "commonMistake": null,
+    "learnLink": "#/logs/1",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo journalctl -k -b -p warning",
+                "code": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo journalctl -k -b -p warning"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 9,
+      "lesson": "l_9_guide",
+      "markdownLine": 1222
+    },
+    "manual": []
+  },
+  {
+    "id": "ptask_9_1",
+    "section": "logs",
+    "title": "Task 1: Log Exploration",
+    "scenario": "Investigate /var/log directories and real-time streams.",
+    "level": "Intermediate",
+    "source": "c1-task",
+    "mode": "brief",
+    "requirements": [
+      {
+        "text": "Explore /var/log/syslog or equivalent system logs.",
+        "checked": false
+      },
+      {
+        "text": "Inspect authentication logs (/var/log/auth.log).",
+        "checked": false
+      },
+      {
+        "text": "Inspect Nginx access logs.",
+        "checked": false
+      },
+      {
+        "text": "Inspect Nginx error logs.",
+        "checked": false
+      },
+      {
+        "text": "Inspect Kernel logs via dmesg.",
+        "checked": false
+      }
+    ],
+    "manual": [
+      "Explore /var/log/syslog or equivalent system logs.",
+      "Inspect authentication logs (/var/log/auth.log).",
+      "Inspect Nginx access logs.",
+      "Inspect Nginx error logs.",
+      "Inspect Kernel logs via dmesg."
+    ],
+    "goals": [],
+    "expectedOutput": "Log location directory catalog.",
+    "learnLink": "#/logs/1"
+  },
+  {
+    "id": "ptask_9_2",
+    "section": "logs",
+    "title": "Task 2: Log Analysis",
+    "scenario": "Extract actionable failure metrics using command line wrangling tools.",
+    "level": "Intermediate",
+    "source": "c1-task",
+    "mode": "brief",
+    "requirements": [
+      {
+        "text": "Find failed login attempts.",
+        "checked": false
+      },
+      {
+        "text": "Find HTTP 404 errors.",
+        "checked": false
+      },
+      {
+        "text": "Find HTTP 500 errors.",
+        "checked": false
+      },
+      {
+        "text": "Identify repeated errors.",
+        "checked": false
+      },
+      {
+        "text": "Filter logs by time using journalctl --since.",
+        "checked": false
+      },
+      {
+        "text": "Extract timestamps using awk.",
+        "checked": false
+      }
+    ],
+    "manual": [
+      "Find failed login attempts.",
+      "Find HTTP 404 errors.",
+      "Find HTTP 500 errors.",
+      "Identify repeated errors.",
+      "Filter logs by time using journalctl --since.",
+      "Extract timestamps using awk."
+    ],
+    "goals": [],
+    "expectedOutput": "Aggregated error intelligence report.",
+    "learnLink": "#/logs/1"
+  },
+  {
+    "id": "ptask_9_3",
+    "section": "logs",
+    "title": "Task 3: Log Rotation",
+    "scenario": "Configure logrotate policy with retention and compression.",
+    "level": "Intermediate",
+    "source": "c1-task",
+    "mode": "brief",
+    "requirements": [
+      {
+        "text": "Configure log rotation for a test application in /etc/logrotate.d/.",
+        "checked": false
+      },
+      {
+        "text": "Set rotation frequency.",
+        "checked": false
+      },
+      {
+        "text": "Configure retention.",
+        "checked": false
+      },
+      {
+        "text": "Compress old logs.",
+        "checked": false
+      },
+      {
+        "text": "Verify rotation using logrotate -d.",
+        "checked": false
+      }
+    ],
+    "manual": [
+      "Configure log rotation for a test application in /etc/logrotate.d/.",
+      "Set rotation frequency.",
+      "Configure retention.",
+      "Compress old logs.",
+      "Verify rotation using logrotate -d."
+    ],
+    "goals": [],
+    "expectedOutput": "Audited logrotate policy configuration.",
+    "learnLink": "#/logs/1"
+  },
+  {
+    "id": "ptask_9_4",
+    "section": "logs",
+    "title": "Task 4: Log Monitoring Script",
+    "scenario": "Create a real-time log watchdog script.",
+    "level": "Intermediate",
+    "source": "c1-task",
+    "mode": "brief",
+    "requirements": [
+      {
+        "text": "Monitors application logs.",
+        "checked": false
+      },
+      {
+        "text": "Detects ERROR and CRITICAL messages.",
+        "checked": false
+      },
+      {
+        "text": "Counts errors.",
+        "checked": false
+      },
+      {
+        "text": "Generates a report.",
+        "checked": false
+      },
+      {
+        "text": "Stores monitoring results.",
+        "checked": false
+      }
+    ],
+    "manual": [
+      "Monitors application logs.",
+      "Detects ERROR and CRITICAL messages.",
+      "Counts errors.",
+      "Generates a report.",
+      "Stores monitoring results."
+    ],
+    "goals": [],
+    "expectedOutput": "Linux application log monitoring system.",
+    "learnLink": "#/logs/1"
+  },
+  {
+    "id": "asgn_9_1",
+    "section": "logs",
+    "title": "Assignment 9.1 – Linux Log Exploration",
+    "scenario": "Navigate /var/log, stream live events, and filter text patterns.",
+    "level": "easy",
+    "source": "c1-assignment",
+    "mode": "brief",
+    "requirements": [
+      {
+        "text": "Explore /var/log.",
+        "checked": false
+      },
+      {
+        "text": "Identify system logs.",
+        "checked": false
+      },
+      {
+        "text": "Identify authentication logs.",
+        "checked": false
+      },
+      {
+        "text": "Identify application logs.",
+        "checked": false
+      },
+      {
+        "text": "Read logs using cat, less and tail.",
+        "checked": false
+      },
+      {
+        "text": "Search logs using grep.",
+        "checked": false
+      },
+      {
+        "text": "Monitor logs continuously using tail -f.",
+        "checked": false
+      }
+    ],
+    "manual": [
+      "Explore /var/log.",
+      "Identify system logs.",
+      "Identify authentication logs.",
+      "Identify application logs.",
+      "Read logs using cat, less and tail.",
+      "Search logs using grep.",
+      "Monitor logs continuously using tail -f."
+    ],
+    "goals": [],
+    "learnLink": "#/logs/1"
+  },
+  {
+    "id": "asgn_9_2",
+    "section": "logs",
+    "title": "Assignment 9.2 – Journal Management",
+    "scenario": "Query binary journald logs, filter by service and boot times.",
+    "level": "medium",
+    "source": "c1-assignment",
+    "mode": "brief",
+    "requirements": [
+      {
+        "text": "Display system journal entries.",
+        "checked": false
+      },
+      {
+        "text": "Display logs for Nginx.",
+        "checked": false
+      },
+      {
+        "text": "Filter logs by time.",
+        "checked": false
+      },
+      {
+        "text": "Display recent boot logs.",
+        "checked": false
+      },
+      {
+        "text": "Inspect kernel logs using dmesg.",
+        "checked": false
+      },
+      {
+        "text": "Identify failed services.",
+        "checked": false
+      },
+      {
+        "text": "Find authentication failures.",
+        "checked": false
+      }
+    ],
+    "manual": [
+      "Display system journal entries.",
+      "Display logs for Nginx.",
+      "Filter logs by time.",
+      "Display recent boot logs.",
+      "Inspect kernel logs using dmesg.",
+      "Identify failed services.",
+      "Find authentication failures."
+    ],
+    "goals": [],
+    "learnLink": "#/logs/1"
+  },
+  {
+    "id": "asgn_9_3",
+    "section": "logs",
+    "title": "Assignment 9.3 – Log Troubleshooting",
+    "scenario": "An application is returning HTTP 500 errors in production.",
+    "level": "hard",
+    "source": "c1-assignment",
+    "mode": "brief",
+    "requirements": [
+      {
+        "text": "Inspect application logs.",
+        "checked": false
+      },
+      {
+        "text": "Inspect Nginx error logs.",
+        "checked": false
+      },
+      {
+        "text": "Identify the timestamp of the error.",
+        "checked": false
+      },
+      {
+        "text": "Find repeated errors.",
+        "checked": false
+      },
+      {
+        "text": "Identify the root cause from the available evidence.",
+        "checked": false
+      },
+      {
+        "text": "Fix the issue.",
+        "checked": false
+      },
+      {
+        "text": "Configure log rotation.",
+        "checked": false
+      },
+      {
+        "text": "Prepare an incident report.",
+        "checked": false
+      }
+    ],
+    "manual": [
+      "Inspect application logs.",
+      "Inspect Nginx error logs.",
+      "Identify the timestamp of the error.",
+      "Find repeated errors.",
+      "Identify the root cause from the available evidence.",
+      "Fix the issue.",
+      "Configure log rotation.",
+      "Prepare an incident report."
+    ],
+    "goals": [],
+    "learnLink": "#/logs/1"
+  }
+]
