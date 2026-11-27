@@ -1,0 +1,36 @@
+{
+  "buildPassed": true,
+  "uiTestsPassed": 126,
+  "visualChecked": [
+    "light theme",
+    "dark theme",
+    "24px",
+    "32px",
+    "40px",
+    "96px"
+  ],
+  "assets": {
+    "student": {
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 15752
+    },
+    "trainer": {
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 13694
+    },
+    "admin": {
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 16094
+    },
+    "management": {
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 14502
+    }
+  },
+  "generator": "built-in image_gen",
+  "documentation": "AVATAR_DESIGN.md"
+}

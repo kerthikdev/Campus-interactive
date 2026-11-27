@@ -1,0 +1,5 @@
+- name: checkout
+  dag:
+    tasks:
+      - {name: prepare, template: prepare-source}
+      - {name: test, template: run-tests, dependencies: [prepare]}

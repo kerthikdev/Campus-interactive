@@ -1,0 +1,55 @@
+asha|Asha fixes checkout in a short-lived branch so the cart change can be tested before it reaches main.
+ben|Ben’s direct push demonstrates how an unchecked change can replace the agreed cart behavior.
+pipeline|The release workflow consumes a merge event and records the source revision it builds.
+local|The local repository holds the working tree and commits before Asha publishes her branch.
+remote|The shared remote receives branches and emits events that can trigger review workflows.
+request|Pull request 42 connects the cart fix with reviewers and the checks for its current commit.
+verify|Required checks report whether the exact revision proposed for merge passed the checkout tests.
+main|Main is the shared integration branch and the source of the released checkout build.
+base|Commit A is the shared ancestor from which the example’s main and fix histories diverge.
+tip|Commit B advanced main while the original fix was still being developed.
+land|The merge integrates the reviewed fix into the branch used to build the release.
+shipped|The deployment publishes the integrated revision after the release workflow verifies it.
+feature|Commit C holds the original cart change before it is replayed on the newer main tip.
+rebased|Commit C′ contains the replayed fix and has a new ID because its parent changed.
+stale|The old fix branch has drifted from main and demonstrates why delaying integration increases conflict risk.
+conflict|Git stops the operation because both histories edited the same lines. Resolve the choice and check the result.
+gfMain|The GitFlow example keeps production history on main while feature work integrates elsewhere.
+gfMerge|The release merge puts the stabilized release on main so it can be tagged and deployed.
+gfFeature|The feature commit starts an isolated change intended to merge into develop.
+gfFeatureMerge|Develop accumulates feature work and provides the starting point for a release branch.
+gfRelease|The release branch stabilizes a candidate while unrelated feature integration can continue on develop.
+gfBack|The return merge carries stabilization fixes back into develop.
+hfMain|The production hotfix starts from the revision already running on main.
+gfHotfix|The emergency change fixes the production issue without waiting for the next feature release.
+gfFinal|The hotfix merges onto main so the corrected production release can be tagged.
+gfHotBack|Merging the hotfix into develop carries the correction forward to future releases.
+prBranch|This branch contains the changes proposed for protected main without bypassing its rules.
+prLocalMain|A local main commit can exist even when the protected remote branch refuses its direct push.
+pull|The pull request tracks the diff, review state and checks for the current commit.
+reviewer|Ben inspects the cart behavior and records his approval through the review workflow.
+prChecks|CI runs the required jobs for the proposed revision and reports a pass or failure.
+mergeGate|The branch rule waits for all configured requirements before admitting a change to main.
+protectedMain|The protected branch receives the accepted revision through the allowed merge path.
+rawMessage|The commit subject is parsed for its type, optional scope and description.
+lintMessage|The message check rejects subjects that the team’s Conventional Commits policy cannot parse.
+impact|The parsed type and any breaking-change marker help determine the semantic version increment.
+automation|The release tool combines all relevant commit messages since the previous release.
+notes|The release notes assemble human-readable changes for the version the tool proposes.
+poll|A timer checks for remote changes repeatedly even when no new revision exists.
+hookSender|GitHub sends the configured repository event and includes a signature for validation.
+receiver|The receiver verifies the signature on the original payload before accepting the event.
+durable|The delivery store records the event ID so a retry does not create duplicate jobs.
+job|CI consumes the accepted event and tests the commit named in its payload.
+commitStatus|The check is attached to the tested commit so the branch gate sees the matching result.
+mono|The monorepo stores the apps and shared code together, enabling one commit to update several components.
+monoRouter|Path filters identify affected jobs and should account for changes to shared libraries.
+monoWeb|The web job builds the checkout frontend when its code or relevant shared inputs change.
+monoApi|The API job runs when the service or its shared dependencies are affected.
+monoDocs|A docs build can be skipped when the changed paths do not affect documentation.
+polyLib|The shared library lives in its own repository and can release on an independent schedule.
+polyTag|A library tag identifies the specific release that a separate application repository can adopt.
+polyWeb|The web repository chooses a published library version and verifies it in its own CI run.
+polyApi|The API repository can remain on its own library version until its own validation passes.
+monoSummary|The shared repository makes coordinated multi-component changes possible in a single review.
+monoSummaryCI|Scoped CI limits unrelated monorepo work while still running jobs affected by shared changes.

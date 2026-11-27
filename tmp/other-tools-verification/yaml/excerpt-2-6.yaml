@@ -1,0 +1,6 @@
+workflows:
+  checkout:
+    jobs: [test, {deploy: {requires: [test]}}]
+jobs:
+  deploy:
+    steps: [{attach_workspace: {at: .}}]

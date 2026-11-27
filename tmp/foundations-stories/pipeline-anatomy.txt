@@ -1,0 +1,99 @@
+Open the checkout 1.4.1 workflow and follow an event through jobs, runners, artifacts, and caches. § 18
+@ Overview § What a pipeline is
++ Asha runs an old release script on her laptop. It assumes local files and tools that Ben does not have, and checkout 1.4.1 cannot be reproduced from it.
++ A pipeline is a reviewed workflow. A trigger starts it, stages group work, jobs contain runnable steps, and runners execute them. Artifacts carry results between jobs. Caches reuse downloads to save time.
+! Keep the workflow with the checkout source so changes to the process get reviewed with changes to the app.
+^ A versioned workflow and recorded outputs § Assumptions from one laptop § A runner executes the same documented jobs
+N laptop shell A "Local script" § trigger file A "Git event" § workflow gateway B "Workflow stages" § runner worker C "Runner and job" § cache cache F "Dependency cache" § artifact pkg E "Build artifact" § deploy server D "Deployment"
+E laptop workflow "manual" dead § trigger workflow "start" § workflow runner "assign" § runner cache "restore" § runner artifact "upload" § artifact deploy "consume"
+B Error! § laptop,workflow § laptop,workflow § Missing local files § Script failed § 3 min § inspect § The laptop script relies on a file the team never checked in. § ! Example script: expected local checkout.env
+B Start § trigger,workflow § trigger,workflow § Versioned workflow § Run created § 2 s § push § Asha updates the fix branch and a repository event starts the versioned workflow. § # Example event: push to fix/cart-refresh
+B Assign § trigger,workflow,runner § workflow,runner § Job assigned § Runner ready § 12 s § run § The workflow assigns a build job to a runner with the right tools. § # Example run 4200: build job assigned
+B Restore § trigger,workflow,runner,cache § runner,cache § Cache optional § Inputs restored § 6 s § ci § The build job restores dependency downloads when a matching cache exists. § # The lockfile still controls the clean installation
+B Upload § trigger,workflow,runner,cache,artifact § runner,artifact § Build output saved § Artifact published § 35 s § build § The job builds checkout and uploads its output as an artifact. § artifact: checkout-1.4.1
+B Consume § trigger,workflow,runner,cache,artifact,deploy § artifact,deploy § Download and deploy § Release verified § 40 s § health § A later deployment job consumes the saved output and checks checkout health. § {"status":"ok","version":"1.4.1"}
+
+@ Triggers § Triggers
++ A trigger is an event a workflow listens for. GitHub Actions can react to a push, a pull request, a schedule, or a manual request. A branch filter checks the branch name and a path filter checks the changed files.
++ When Asha pushes the checkout fix, a filter for docs excludes it. Update the rules so changes to checkout match. Configure separate events for review, nightly checks, and a deliberate manual run.
+! In a push rule with both branch and path filters, both must match. A PR branch filter refers to the base branch.
+^ Explicit events and matching rules § A docs-only rule for checkout code § Each workflow runs for the events it needs
+N push file A "Push" § filter gateway B "Event rules" § pr file C "Pull request" § schedule monitor D "Schedule" § manual user E "Manual request" § run worker F "Workflow run"
+E push filter "push" § pr filter "review" § schedule filter "nightly" § manual filter "dispatch" § filter run "match"
+B Error! § push,filter § push,filter § Path did not match § No run created § 1 s § workflow § A docs-only path filter misses Asha’s change to the cart code. § ! Example: web/src/cart.js did not match docs/**
+B Push § push,filter,run § push,filter,run § Branch and path OK § Push matched § 2 s § workflow § The branch and path now match the intended checkout push rule. § # Example push rule: main and web/**
+B PR § push,filter,pr,run § pr,filter,run § Review checks § PR run queued § 2 s § list § A pull request targeting main starts checks before anything merges. § # Example PR #42 targets main
+B Schedule § push,filter,pr,schedule,run § schedule,filter,run § Nightly suites § Scheduled run § 1 day § workflow § The example schedule runs the slower suite at 02:17 UTC on the default branch. § schedule: [{cron: '17 2 * * *'}]
+B Manual § push,filter,pr,schedule,manual,run § manual,filter,run § Explicit request § Dispatch accepted § 3 s § dispatch § Ben starts the opt-in workflow using its configured manual trigger. § # workflow_dispatch must also be present on the default branch
+B Inspect § push,filter,pr,schedule,manual,run § run § Event attached § Reason recorded § 4 s § list § The workflow list identifies which event created each run. § # Example run 4200: workflow_dispatch
+
+@ Stages · jobs § Stages, jobs and steps
++ A stage is a phase such as build, verification, or deploy. A job contains steps, the actions or commands a runner executes. Here unit and lint jobs can run in parallel after build.
++ In GitHub Actions, needs declares job dependencies. This checkout workflow lets deploy start only after both checks succeed. A failed required job skips deployment under the default dependency behavior.
+! A successful build alone is insufficient. The deploy job needs both unit and lint.
+^ A parallel test and lint fan-out § Deploying on build success alone § Deployment waits for both checks
+N build worker A "Build job" § unit worker B "Unit job" § steps file C "Job steps" § lint worker D "Lint job" § join gateway E "Required results" § deploy server F "Deploy job"
+E build unit "needs build" § build lint "needs build" § unit steps "executes" § unit join "unit" § lint join "lint" § join deploy "both green"
+B Error! § build,unit,lint,join § unit,join § Unit tests failed § Deploy skipped § 30 s § run § The unit job fails. The deploy job never starts, even though lint can finish. § ! Example run 4200: unit failed; deploy skipped
+B Build § build,unit,lint § build § Output ready § Build succeeded § 30 s § build § The corrected run builds first and makes its output available to dependent jobs. § # Both check jobs declare needs: build
+B Fan out~ § build,unit,lint § build,unit § Parallel checks § Verification running § 3 s § workflow § Unit and lint both depend on build, so available runners can execute them in parallel. § # Example dependencies: unit → build; lint → build
+B Steps § build,unit,lint,steps § unit,steps § Ordered commands § Unit steps visible § 18 s § test § Unit is a job. Its runner executes ordered steps such as installation and npm test. § PASS cart survives refresh
+B Join § build,unit,lint,steps,join § lint,join § Both checks green § Deploy eligible § 12 s § lint § Lint passes too. The required-results gate now has both successful conclusions. § # Deploy workflow fragment: needs: [unit, lint]
+B Deploy § build,unit,lint,steps,join,deploy § join,deploy § Gate passed § Deployment verified § 40 s § health § With both dependencies green, the release job can deploy checkout 1.4.1. § {"status":"ok","version":"1.4.1"}
+
+@ Runners § Runners and agents
++ A runner, called an agent in Jenkins, is the machine that accepts a queued job and executes its steps. A label is a routing name for a capability such as Linux. An executor is the environment that runs the commands.
++ Hosted runners are maintained by the CI provider. Self-hosted runners can reach private systems or use custom hardware. An ephemeral runner handles one job before it is deregistered and replaced by a clean one.
+! Route by the actual requirement. A missing label leaves a job queued, and a persistent self-hosted machine needs cleanup.
+^ Hosted, self-hosted, and single-job options § A job with no eligible label § The runner reports the result back to the workflow
+N job file A "Build request" § queue queue B "Job queue" § hosted server C "Hosted runner" § self server D "Self-hosted" § fresh worker E "Ephemeral runner" § result monitor F "Job result"
+E job queue "queue" § queue hosted "hosted" § queue self "labels" § self fresh "provision" § fresh result "report"
+B Error! § job,queue § job,queue § No matching label § Job waiting § 15 min § run § Checkout requests a custom runner label and no eligible runner is online. § ! Example: waiting for an eligible runner with checkout-internal
+B Route § job,queue § job,queue § Inspect runs-on § Requirement known § 5 s § workflow § Ben inspects runs-on to see which label the job requires. § # Example runs-on: [self-hosted, linux, checkout-internal]
+B Hosted § job,queue,hosted § queue,hosted § Managed Linux VM § Hosted option ready § 10 s § workflow § Public builds can use a provider-managed hosted runner such as ubuntu-latest. § # Example hosted routing: runs-on: ubuntu-latest
+B Self-host § job,queue,hosted,self § queue,self § Private network § Eligible runner found § 8 s § workflow § A matching self-hosted runner can reach checkout’s private package service. § # Example: checkout-internal matches the runner label
+B Ephemeral § job,queue,hosted,self,fresh § self,fresh § One job only § Clean executor starts § 12 s § ci § An ephemeral self-hosted runner accepts one job, then it is deregistered. § # The runner image provides the executor and tools
+B Report § job,queue,hosted,self,fresh,result § fresh,result § Logs returned § Job concluded § 40 s § run § The runner sends the build result and logs back to the workflow. § # Example run 4200: build completed successfully
+
+@ Artifacts § Artifacts
++ The deploy job cannot find dist because the earlier build ran in a different workspace. An artifact is a saved job output that a later job can download.
++ Upload checkout 1.4.1 with a known name and retention period, the time it stays available. Download and verify it before deployment. A cache speeds up work, while the artifact is the actual release output.
+! Pass the exact tested artifact between jobs. A rebuild after verification creates a different candidate.
+^ Upload, download, and checksum verification § Assumption that workspace files travel between jobs § Retention is explicit
+N build worker A "Build workspace" § upload gateway B "Upload step" § store storage C "Artifact store" § deploy server D "Deploy workspace" § download worker E "Download step" § digest monitor F "Archive checksum"
+E build upload "upload" § upload store "retain" § store download "fetch" § download deploy "use" § download digest "verify"
+B Error! § build,deploy § deploy § dist is absent § Deploy cannot start § 2 s § dist § The clean deploy workspace has none of the previous job’s build output. § ! ls: cannot access 'dist': No such file or directory
+B Build § build,upload § build,upload § Archive ready § Packaging complete § 35 s § build § Asha packages the build output in the build job’s workspace. § artifact: checkout-1.4.1.tgz
+B Retain § build,upload,store § upload,store § Example: seven days § Artifact uploaded § 5 s § workflow § The upload step stores the archive under a name and sets its retention period. § # Example upload input: retention-days: 7
+B Download § build,upload,store,download § store,download § Same named archive § File received § 6 s § download § The deploy job downloads the saved artifact instead of rebuilding it. § # Example artifact from run 4200: checkout-1.4.1
+B Verify § build,upload,store,download,digest § download,digest § Digest matches § Byte identity checked § 1 s § checksum § Compare the downloaded file with its recorded checksum before using it. § checkout-1.4.1.tgz: OK
+B Use § build,upload,store,download,digest,deploy § download,deploy § Tested archive live § Deployment verified § 30 s § health § Use that verified file in the deploy workspace, then check the running version. § {"status":"ok","version":"1.4.1"}
+
+@ Caching § Caching dependencies
++ A cache stores reusable data across runs. Checkout caches npm downloads under a key that includes a hash of package-lock.json, the file that records the chosen versions.
++ A cold run misses and fetches what it needs. The next run can reuse the saved downloads, but npm ci still installs the locked versions. A lockfile change selects a different exact key.
+! Cache hits improve speed. A cold run must still be able to produce the correct build.
+^ A lockfile hash in the cache key § A requirement for a warm cache § A new lockfile makes an exact-key miss safe
+N lock file A "Dependency lock" § key gateway B "Cache key" § cache cache C "npm downloads" § registry storage F "Package registry" § install worker E "Clean install" § ready file D "Build ready"
+E lock key "hash" § key cache "match" § cache registry "miss" § registry install "fetch" § cache install "restore" § install ready "build"
+B Error! § lock,key,cache § key,cache § Empty cache § Cold start § 90 s § hash § The exact cache key has no entry, so the first install cannot reuse downloads. § ! Example cache lookup: no exact match
+B Key § lock,key,cache § lock,key § Lockfile hash § Key recorded § 1 s § hash § Hash the current dependency lockfile. The example scopes the key to the operating system as well. § # Example key includes Linux, npm and the lockfile hash
+B Fetch § lock,key,cache,registry,install § registry,install § Registry download § Install completed § 70 s § ci § On a miss, npm ci downloads and installs exactly what the lockfile specifies. § # Example: dependencies fetched and checked
+B Save § lock,key,cache § key,cache § Save on success § Cache stored § 5 s § workflow § A successful run saves the npm download cache for this key. § # setup-node workflow input: cache: npm
+B Hit § lock,key,cache,install § cache,install § Downloads reused § Warm install § 18 s § ci § A matched cache restores downloads. npm ci still builds node_modules from scratch. § # Example: cached tarballs reused
+B Change § lock,key,cache,registry,install § key,cache § New exact key § Safe miss § 2 s § hash § A new lockfile hash selects a different exact key, so the old entry cannot decide the versions. § # Example: lockfile changed; new cache key
+B Build § lock,key,cache,registry,install,ready § install,ready § Clean result § Build ready § 32 s § build § With or without a cache, checkout builds from the same reviewed inputs. § # Example: checkout 1.4.1 built successfully
+
+@ Recap § Recap
++ Checkout’s pipeline starts from a configured trigger. Runners execute jobs made of steps. Job dependencies determine which jobs can run in parallel and which must wait.
++ An artifact hands the tested output to the next job, while a cache speeds up repeated downloads. The next topic, Build Systems and Dependencies, looks inside the build job.
+! A pipeline trace should tell you what started the run, what was tested, and which file reached production.
+^ A complete trace from trigger to artifact § A laptop-only deployment script § The pipeline makes each dependency explicit
+N trigger file A "Git event" § job worker B "Stages and jobs" § runner server C "Runner" § cache cache F "Dependency cache" § output pkg E "Build artifact" § deploy gateway D "Deploy"
+E trigger job "starts" § job runner "assign" § runner cache "restore" § runner output "publish" § output deploy "deploy"
+B Error! § trigger,job § trigger,job § Script failed § No release § 3 min § run § The old checkout workflow fails before it produces a usable output. § ! Example: build job failed
+B Trigger § trigger,job § trigger,job § Event recorded § Run created § 2 s § list § A configured Git event starts the corrected workflow. § # Example checkout run 4200
+B Execute § trigger,job,runner § job,runner § Steps execute § Build running § 15 s § ci § The runner executes the job’s ordered setup and build steps. § # Example: locked inputs installed
+B Cache § trigger,job,runner,cache § runner,cache § Optional speedup § Cache restored § 4 s § hash § The cache reuses downloaded inputs for the current lockfile key. § # Cache restores downloads only
+B Artifact § trigger,job,runner,cache,output § runner,output § Versioned output § Ready to promote § 38 s § build § The build publishes the reviewed release output for the next job. § artifact: checkout-1.4.1.tgz
+B Verify § trigger,job,runner,cache,output,deploy § output,deploy § Checkout verified § Next: Build Systems § 40 s § health § Verify the deployed artifact, then look inside the build with Build Systems and Dependencies. § {"status":"ok","version":"1.4.1"}

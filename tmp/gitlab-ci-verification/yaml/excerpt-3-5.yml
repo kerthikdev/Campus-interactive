@@ -1,0 +1,4 @@
+test:
+  image: node:24
+  tags: [docker, private]
+  script: [npm ci, npm test]

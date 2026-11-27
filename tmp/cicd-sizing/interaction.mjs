@@ -1,0 +1,78 @@
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright';
+
+const browser = await chromium.launch();
+const root = 'http://127.0.0.1:4212/cicd/';
+const page = await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
+const errors = [];
+page.on('pageerror', e=>errors.push(e.message));
+const stage=page.locator('#stage-svg');
+const getView=()=>stage.getAttribute('viewBox');
+const metrics=()=>stage.evaluate(svg=>{
+ const {width,height}=svg.getBoundingClientRect();
+ const scale=svg.getScreenCTM().a;
+ const cubes=[...svg.querySelectorAll('.node:not(.is-hidden) .node__outline')].map(cube=>cube.getBBox().width*scale);
+ return {width,height,scale,largestCube:Math.max(...cubes)};
+});
+try {
+ await page.goto(root+'#/github-actions/1');
+ await page.locator('#stage-svg[viewBox]').waitFor();
+ await page.keyboard.press('Space');
+ assert.equal(await page.locator('#pause-btn').getAttribute('aria-pressed'),'true');
+ const original=await metrics();
+ const base=await getView();
+ await page.keyboard.press('.');
+ assert.equal((await metrics()).scale,original.scale);
+ await page.keyboard.press(',');
+ assert.equal(await getView(),base);
+ for(let i=0;i<100 && !(await page.locator('.node:focus').count());i++)await page.keyboard.press('Tab');
+ assert.equal(await page.locator('.node:focus').count(),1);
+ await page.keyboard.press('Enter');
+ assert.ok(await page.locator('#diagram-node-card').isVisible());
+ await page.keyboard.press('Escape');
+ assert.ok(await page.locator('#diagram-node-card').isHidden());
+ await page.keyboard.press('+');
+ const zoomed=await getView();
+ assert.notEqual(zoomed,base);
+ await page.keyboard.press('.');
+ assert.equal(await getView(),zoomed);
+ const view=await stage.boundingBox();
+ const x=view.x+view.width/2, y=view.y+view.height/2;
+ await page.mouse.move(x,y);
+ await page.mouse.down();
+ await page.mouse.move(x+36,y+25,{steps:7});
+ await page.mouse.up();
+ assert.notEqual(await getView(),zoomed);
+ await page.keyboard.press('0');
+ assert.equal((await metrics()).scale,original.scale);
+ await page.locator('.beat-chip').last().click();
+ assert.equal((await metrics()).scale,original.scale);
+ await page.locator('#full-btn').click();
+ await page.waitForFunction(()=> Boolean(document.fullscreenElement));
+ await page.waitForTimeout(170);
+ const full=await metrics();
+ assert.ok(full.height<=702.1 && full.height>original.height);
+ assert.ok(full.largestCube<=165*1.3 && full.largestCube>115);
+ await page.screenshot({path:'tmp/cicd-sizing/fullscreen.png'});
+ await page.evaluate(()=>document.exitFullscreen());
+ await page.waitForTimeout(170);
+ assert.equal((await metrics()).scale,original.scale);
+
+ await page.setViewportSize({width:390,height:844});
+ await page.waitForFunction(()=>document.querySelector('#stage-svg').clientHeight===412);
+ assert.equal(await page.locator('.beat-chip[aria-current]').getAttribute('data-beat'),'5');
+ const phone=await metrics();
+ assert.ok(phone.largestCube>=85 && phone.largestCube<=120);
+
+ await page.goto(root+'#/quality-gates/1');
+ await page.locator('#g-title').getByText('What quality gates prevent',{exact:false}).count();
+ await page.waitForFunction(()=>document.querySelector('#transcript-toggle')?.getAttribute('aria-expanded')==='false');
+ assert.ok(await page.locator('#term-card').isHidden());
+ await page.locator('#transcript-toggle').click();
+ assert.ok(await page.locator('#term-card').isVisible());
+ await page.locator('#transcript-toggle').click();
+ assert.ok(await page.locator('#term-card').isHidden());
+ assert.ok(await page.locator('#stage-transport').isHidden());
+ assert.deepEqual(errors,[]);
+ console.log(JSON.stringify({original,full,phone,checks:'Keyboard steps, node cards, zoom, manual pan, Fit, fullscreen, resize, archived transcript'}));
+}finally{await browser.close();}

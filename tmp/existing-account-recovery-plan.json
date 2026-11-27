@@ -1,0 +1,26 @@
+{
+  "reason": "Requested existing account is missing from the active local dataset and present in the saved original workspace.",
+  "source": "/Users/kerthik/Downloads/Playground/learnhub/appsail/runtime_private/pre-november-batch-20261117-085853.sqlite3",
+  "candidate": "/Users/kerthik/Downloads/Playground/learnhub/appsail/runtime_private/recovered-campus-20261117-182548.sqlite3",
+  "sourceSnapshot": "2026-11-17 08:58:53 local (before November batch creation)",
+  "integrity": "ok",
+  "accountPasswordAndRolePreserved": true,
+  "accounts": 15,
+  "organizations": 1,
+  "batches": 2,
+  "activeDatabaseOverwritten": false,
+  "localApiSwitched": true,
+  "limitation": "This snapshot may omit work saved after its creation. Current datasets remain untouched.",
+  "activationBackups": [
+    "/Users/kerthik/Downloads/Playground/learnhub/backend/runtime_private/pre-recovery-activation-backend-learnhub.db-20261117T130158Z.sqlite3",
+    "/Users/kerthik/Downloads/Playground/learnhub/backend/runtime_private/pre-recovery-activation-appsail-learnhub.db-20261117T130158Z.sqlite3",
+    "/Users/kerthik/Downloads/Playground/learnhub/backend/runtime_private/pre-recovery-activation-learnhub.db-20261117T130158Z.sqlite3"
+  ],
+  "localLaunchProfile": "/Users/kerthik/Downloads/Playground/learnhub/backend/runtime_private/local-server.json",
+  "localApiPid": 33291,
+  "apiHealth": "healthy",
+  "frontendHttp": 200,
+  "originalDatabaseFilesUnchanged": true,
+  "accountRecordsVerified": true,
+  "passwordUnchanged": true
+}

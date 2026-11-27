@@ -1,0 +1,12 @@
+pool: {vmImage: ubuntu-latest}
+stages:
+- stage: Check
+  jobs:
+  - job: Test
+    steps:
+    - task: UseNode@1
+      inputs: {version: '24.x'}
+    - script: npm ci && npm test
+    - script: npm run build
+    - publish: dist
+      artifact: checkout

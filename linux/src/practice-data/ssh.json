@@ -1,0 +1,175 @@
+[
+  {
+    "id": "l_11_1-d85b39adcb6b",
+    "section": "ssh",
+    "title": "SSH configuration",
+    "level": "Beginner",
+    "scenario": "Use the sshd example from SSH configuration to inspect or change the lab sandbox.",
+    "goals": [
+      "Run the example with sshd."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": ""
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the sshd operation and inspect its exit status.",
+        "sudo sshd -t …",
+        "sudo sshd -t && sudo systemctl reload sshd"
+      ]
+    ],
+    "expectedOutput": "The command completes without printing output.",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/ssh/1",
+    "fixtures": {
+      "files": {
+        "/etc/ssh/sshd_config": [
+          "PermitRootLogin no\nPasswordAuthentication no\nPort 2222\nAllowGroups devops-admins\n",
+          "root"
+        ]
+      }
+    },
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "sudo sshd -t && sudo systemctl reload sshd",
+                "code": 0
+              }
+            ]
+          },
+          {
+            "kind": "state",
+            "path": [
+              "units",
+              "sshd.service"
+            ],
+            "value": {
+              "active": true,
+              "enabled": true,
+              "log": [
+                "Started OpenBSD Secure Shell server.",
+                "Reloaded sshd.service."
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "sudo sshd -t && sudo systemctl reload sshd"
+    ],
+    "source": "c1-theory",
+    "ref": {
+      "module": 11,
+      "lesson": "l_11_1",
+      "markdownLine": 11
+    },
+    "manual": []
+  },
+  {
+    "id": "ptask_11_1",
+    "section": "ssh",
+    "title": "Task 1: SSH Server Hardening",
+    "scenario": "Secure OpenSSH server configuration.",
+    "level": "Intermediate",
+    "source": "c1-task",
+    "mode": "brief",
+    "requirements": [
+      {
+        "text": "Configure SSH key authentication.",
+        "checked": false
+      },
+      {
+        "text": "Inspect SSH configuration.",
+        "checked": false
+      },
+      {
+        "text": "Restrict root login (PermitRootLogin no).",
+        "checked": false
+      },
+      {
+        "text": "Restrict permitted users.",
+        "checked": false
+      },
+      {
+        "text": "Verify access from a second terminal before disabling password authentication.",
+        "checked": false
+      },
+      {
+        "text": "Keep a recovery session available.",
+        "checked": false
+      }
+    ],
+    "manual": [
+      "Configure SSH key authentication.",
+      "Inspect SSH configuration.",
+      "Restrict root login (PermitRootLogin no).",
+      "Restrict permitted users.",
+      "Verify access from a second terminal before disabling password authentication.",
+      "Keep a recovery session available."
+    ],
+    "goals": [],
+    "expectedOutput": "Hardened sshd_config with Ed25519 authentication.",
+    "learnLink": "#/ssh/1"
+  },
+  {
+    "id": "asgn_11_1",
+    "section": "ssh",
+    "title": "Assignment 11.1 – SSH Security",
+    "scenario": "Harden OpenSSH daemon and configure Ed25519 public-key auth.",
+    "level": "medium",
+    "source": "c1-assignment",
+    "mode": "brief",
+    "requirements": [
+      {
+        "text": "Install and inspect SSH.",
+        "checked": false
+      },
+      {
+        "text": "Generate an SSH key pair.",
+        "checked": false
+      },
+      {
+        "text": "Configure public-key authentication.",
+        "checked": false
+      },
+      {
+        "text": "Connect to a remote server.",
+        "checked": false
+      },
+      {
+        "text": "Inspect SSH configuration.",
+        "checked": false
+      },
+      {
+        "text": "Configure appropriate SSH access restrictions.",
+        "checked": false
+      },
+      {
+        "text": "Verify that key-based login works.",
+        "checked": false
+      }
+    ],
+    "manual": [
+      "Install and inspect SSH.",
+      "Generate an SSH key pair.",
+      "Configure public-key authentication.",
+      "Connect to a remote server.",
+      "Inspect SSH configuration.",
+      "Configure appropriate SSH access restrictions.",
+      "Verify that key-based login works."
+    ],
+    "goals": [],
+    "learnLink": "#/ssh/1"
+  }
+]

@@ -1,0 +1,547 @@
+[
+  {
+    "id": "concept-passing-check",
+    "topic": "concepts",
+    "title": "Watch a test change from red to green",
+    "level": "Beginner",
+    "minutes": 25,
+    "goal": "Reproduce a failed check, correct the input and rerun the identical check.",
+    "environment": "Use an empty directory and Node.js 22+ in your local shell.",
+    "steps": [
+      {
+        "text": "Set up the example in a new directory.",
+        "cmd": "cat > check.test.mjs <<'EOF'\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\ntest('addition', () => assert.strictEqual(2 + 2, 5));\nEOF",
+        "expect": ""
+      },
+      {
+        "text": "Run the failing test, correct the expected addition result and repeat the same check.",
+        "cmd": "node --test check.test.mjs\nsed 's/strictEqual(2 + 2, 5)/strictEqual(2 + 2, 4)/' check.test.mjs > revised.test.mjs\nnode --test revised.test.mjs",
+        "expect": "First test: fail 1. Revised test: pass 1."
+      }
+    ],
+    "checks": [
+      "node --test revised.test.mjs"
+    ],
+    "hints": [
+      "The test runner returns a nonzero status on the first run."
+    ],
+    "solution": "A CI job can run these same commands and attach the outcome to the commit."
+  },
+  {
+    "id": "concept-promote-by-hash",
+    "topic": "concepts",
+    "title": "Promote one staged payload",
+    "level": "Beginner",
+    "minutes": 25,
+    "goal": "Prove staging and production received the same bytes while keeping settings outside the payload.",
+    "environment": "Use a Linux shell with tar and sha256sum in an empty directory.",
+    "steps": [
+      {
+        "text": "Set up the example in a new directory.",
+        "cmd": "mkdir -p staging production\nprintf 'release v1\n' > app.txt\ntar -czf release.tgz app.txt",
+        "expect": ""
+      },
+      {
+        "text": "Copy the archive through staging to production and compare all three hashes.",
+        "cmd": "cp release.tgz staging/release.tgz\ncp staging/release.tgz production/release.tgz\nsha256sum release.tgz staging/release.tgz production/release.tgz",
+        "expect": "The same SHA-256 appears on all three lines."
+      }
+    ],
+    "checks": [
+      "cmp staging/release.tgz production/release.tgz"
+    ],
+    "hints": [
+      "Promote the archive once staging has been checked; do not repackage it in the production step."
+    ],
+    "solution": "A matching hash shows the promotion keeps the tested bytes. Use the release approval as a separate step."
+  },
+  {
+    "id": "pipeline-trigger-path",
+    "topic": "pipelines",
+    "title": "Validate a workflow’s event filters",
+    "level": "Beginner",
+    "minutes": 35,
+    "goal": "Limit push runs to main changes under src and keep pull-request checks.",
+    "environment": "Use a checked-out GitHub Actions repository and actionlint. Run in a disposable branch of your own repository.",
+    "steps": [
+      {
+        "text": "Set up the example in a new directory.",
+        "cmd": "git status --short",
+        "expect": ""
+      },
+      {
+        "text": "Edit the existing workflow so main pushes match src changes and pull requests still trigger checks. Validate the result.",
+        "cmd": "actionlint .github/workflows/ci.yml",
+        "expect": "A valid workflow produces no diagnostics."
+      }
+    ],
+    "checks": [
+      "git diff -- .github/workflows/ci.yml"
+    ],
+    "hints": [
+      "Put branches and paths under push; pull_request is its own event."
+    ],
+    "solution": "In the YAML on map use push: { branches: [main], paths: [\"src/**\"] } and pull_request: {}. Leave at least one valid job with runs-on and steps."
+  },
+  {
+    "id": "pipeline-cache-vs-artifact",
+    "topic": "pipelines",
+    "title": "Check a cache key and handoff digest",
+    "level": "Beginner",
+    "minutes": 25,
+    "goal": "Distinguish a lockfile cache key from a build artifact identity.",
+    "environment": "Use a Linux shell with sha256sum and tar in an empty directory.",
+    "steps": [
+      {
+        "text": "Set up the example in a new directory.",
+        "cmd": "mkdir -p dist\nprintf '{\"name\":\"lab\",\"lockfileVersion\":3,\"packages\":{}}\n' > package-lock.json\nprintf 'first payload\n' > dist/app.txt",
+        "expect": ""
+      },
+      {
+        "text": "Change the build output, package it and compare the lockfile checksum before and after.",
+        "cmd": "sha256sum package-lock.json\nprintf 'changed payload\n' > dist/app.txt\ntar -czf dist.tgz dist\nsha256sum package-lock.json dist.tgz",
+        "expect": "The lockfile digest stays stable when only the application output changes."
+      }
+    ],
+    "checks": [
+      "tar -tzf dist.tgz"
+    ],
+    "hints": [
+      "Dependency cache keys follow dependency inputs; artifacts come from build outputs."
+    ],
+    "solution": "Keep the lockfile-derived key for npm downloads, and publish the changed artifact through the pipeline."
+  },
+  {
+    "id": "jenkins-local-controller",
+    "topic": "jenkins",
+    "title": "Start a local Jenkins controller",
+    "level": "Beginner",
+    "minutes": 35,
+    "goal": "Run the Jenkins LTS controller with persistent home and inspect startup.",
+    "environment": "Use Docker in a disposable lab. Access Jenkins through localhost.",
+    "steps": [
+      {
+        "text": "Set up the example in a new directory.",
+        "cmd": "docker run -d --name learnhub-jenkins -p 127.0.0.1:8089:8080 -v learnhub-jenkins:/var/jenkins_home jenkins/jenkins:lts-jdk21",
+        "expect": ""
+      },
+      {
+        "text": "Wait for Jenkins startup, then inspect the controller logs and the local login response.",
+        "cmd": "docker logs --tail 35 learnhub-jenkins\ncurl -s -o /dev/null -w \"%{http_code}\n\" http://127.0.0.1:8089/login",
+        "expect": "Jenkins logs indicate it is ready; the login page returns HTTP 200 once startup completes."
+      }
+    ],
+    "checks": [
+      "docker inspect --format '{{.State.Status}}' learnhub-jenkins"
+    ],
+    "hints": [
+      "The first startup can take time. The lab binds port 8089 only to loopback."
+    ],
+    "solution": "Inspect startup, complete local setup in the browser if needed, then stop this container with docker stop learnhub-jenkins. Keep the named volume for a later session."
+  },
+  {
+    "id": "jenkins-main-branch",
+    "topic": "jenkins",
+    "title": "Validate a declarative main-branch gate",
+    "level": "Intermediate",
+    "minutes": 40,
+    "goal": "Check that the multibranch Jenkinsfile validates and only its main branch may deploy.",
+    "environment": "Use the Jenkins UI on your disposable local controller. The linter request below uses your localhost user and API token from shell variables.",
+    "steps": [
+      {
+        "text": "Set up the example in a new directory.",
+        "cmd": "cat > Jenkinsfile <<'EOF'\npipeline {\n  agent any\n  stages {\n    stage('Build') { steps { echo 'Build' } }\n    stage('Test') { steps { echo 'Test' } }\n    stage('Deploy') {\n      when { branch 'main' }\n      steps { echo 'Release approved example' }\n    }\n  }\n}\nEOF",
+        "expect": ""
+      },
+      {
+        "text": "After configuring the local controller and setting the shell variables, submit the Jenkinsfile to the Declarative Pipeline linter.",
+        "cmd": "curl --fail-with-body -u \"$JENKINS_USER:$JENKINS_TOKEN\" -F \"jenkinsfile=<Jenkinsfile\" http://127.0.0.1:8089/pipeline-model-converter/validate",
+        "expect": "Jenkinsfile successfully validated."
+      }
+    ],
+    "checks": [
+      "grep -n 'branch' Jenkinsfile"
+    ],
+    "hints": [
+      "Declarative branch conditions are for multibranch pipelines; the lint endpoint checks syntax."
+    ],
+    "solution": "Keep Build and Test available to branches and restrict Deploy with when { branch 'main' }. Confirm the result in a multibranch job you own."
+  },
+  {
+    "id": "actions-matrix-cache",
+    "topic": "github-actions",
+    "title": "Validate a Node compatibility matrix",
+    "level": "Intermediate",
+    "minutes": 40,
+    "goal": "Create two test jobs from one matrix definition and use the npm download cache.",
+    "environment": "Use a checked-out GitHub Actions repository and actionlint. Run in a disposable branch of your own repository.",
+    "steps": [
+      {
+        "text": "Set up the example in a new directory.",
+        "cmd": "mkdir -p .github/workflows\ncat > .github/workflows/ci.yml <<'EOF'\nname: CI\non: [push, pull_request]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    strategy:\n      fail-fast: false\n      matrix:\n        node: [22, 24]\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: ${{ matrix.node }}\n          cache: npm\n      - run: npm ci && npm test\nEOF",
+        "expect": ""
+      },
+      {
+        "text": "Validate the workflow. In your test repository, run it and inspect the two jobs and the restore log for each npm cache.",
+        "cmd": "actionlint .github/workflows/ci.yml",
+        "expect": "No diagnostics. A run in GitHub shows one job for each configured Node version."
+      }
+    ],
+    "checks": [
+      "git diff -- .github/workflows/ci.yml"
+    ],
+    "hints": [
+      "Use matrix.node in setup-node and commit package-lock.json for cache discovery."
+    ],
+    "solution": "Use strategy.matrix.node for the versions, fail-fast: false to collect both results, setup-node with cache: npm, then npm ci and npm test."
+  },
+  {
+    "id": "actions-artifact-handoff",
+    "topic": "github-actions",
+    "title": "Upload a report for a later job",
+    "level": "Beginner",
+    "minutes": 35,
+    "goal": "Use upload-artifact and download-artifact with the same name and an explicit job dependency.",
+    "environment": "Use a checked-out GitHub Actions repository and actionlint. Run in a disposable branch of your own repository.",
+    "steps": [
+      {
+        "text": "Set up the example in a new directory.",
+        "cmd": "mkdir -p .github/workflows\ncat > .github/workflows/report.yml <<'EOF'\nname: Report handoff\non: workflow_dispatch\njobs:\n  produce:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo healthy > health.txt\n      - uses: actions/upload-artifact@v4\n        with:\n          name: health\n          path: health.txt\n  consume:\n    needs: produce\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/download-artifact@v4\n        with:\n          name: health\n      - run: grep -Fx healthy health.txt\nEOF",
+        "expect": ""
+      },
+      {
+        "text": "Validate the workflow, run it manually and inspect the consume job for the downloaded health report.",
+        "cmd": "actionlint .github/workflows/report.yml\ngit diff -- .github/workflows/report.yml",
+        "expect": "actionlint accepts the file. A hosted run shows produce before consume, with consume printing healthy."
+      }
+    ],
+    "checks": [
+      "grep -nE 'name: health|needs: produce' .github/workflows/report.yml"
+    ],
+    "hints": [
+      "The second job has a fresh work directory. It needs both the dependency and a download step."
+    ],
+    "solution": "Set a named artifact in produce and download that name in consume. The job dependency guarantees the upload precedes the download."
+  },
+  {
+    "id": "gitlab-needs-graph",
+    "topic": "gitlab-ci",
+    "title": "Build a dependency in the GitLab job graph",
+    "level": "Beginner",
+    "minutes": 30,
+    "goal": "Have verify start when build finishes using a GitLab needs declaration.",
+    "environment": "Use a GitLab project you own and a local checkout. Set up or enable an eligible GitLab runner before running the pipeline.",
+    "steps": [
+      {
+        "text": "Set up the example in a new directory.",
+        "cmd": "cat > .gitlab-ci.yml <<'EOF'\nstages: [build, test]\nbuild:\n  stage: build\n  script: [echo build]\nverify:\n  stage: test\n  needs: [build]\n  script: [echo verify]\nEOF",
+        "expect": ""
+      },
+      {
+        "text": "Review the YAML in your checkout. Use the GitLab Pipeline editor to validate it and inspect the dependency graph.",
+        "cmd": "git diff -- .gitlab-ci.yml",
+        "expect": "The pipeline editor validates the file; the graph connects build to verify."
+      }
+    ],
+    "checks": [
+      "grep -n \"needs:\" .gitlab-ci.yml"
+    ],
+    "hints": [
+      "Use the exact job name after needs, and give both jobs scripts."
+    ],
+    "solution": "Open Build → Pipeline editor in your project, validate the YAML, then run the pipeline. Verify is eligible as soon as build finishes."
+  },
+  {
+    "id": "gitlab-manual-environment",
+    "topic": "gitlab-ci",
+    "title": "Separate staging from manual production",
+    "level": "Intermediate",
+    "minutes": 35,
+    "goal": "Exercise automatic staging and an explicitly started production deployment record.",
+    "environment": "Use a GitLab project you own and a local checkout. Set up or enable an eligible GitLab runner before running the pipeline.",
+    "steps": [
+      {
+        "text": "Set up the example in a new directory.",
+        "cmd": "cat > .gitlab-ci.yml <<'EOF'\nstages: [staging, production]\nstaging:\n  stage: staging\n  script: [echo staging]\n  environment: staging\nproduction:\n  stage: production\n  script: [echo production]\n  environment: production\n  when: manual\n  allow_failure: false\nEOF",
+        "expect": ""
+      },
+      {
+        "text": "Validate and run the example. Compare the staging record with production before and after starting the manual job.",
+        "cmd": "git diff -- .gitlab-ci.yml",
+        "expect": "The validated example shows an automatic staging job and a manual production job."
+      }
+    ],
+    "checks": [
+      "grep -nE \"environment:|when: manual\" .gitlab-ci.yml"
+    ],
+    "hints": [
+      "Use distinct environment names; this example only records deployments and prints labels."
+    ],
+    "solution": "Run the test pipeline in your GitLab project, confirm staging, then manually start the production job and compare the two environment records."
+  },
+  {
+    "id": "quality-assertion",
+    "topic": "quality-gates",
+    "title": "Make a required check fail on regression",
+    "level": "Beginner",
+    "minutes": 25,
+    "goal": "Prove a failed assertion sets a nonzero status and a corrected assertion passes.",
+    "environment": "Use an empty directory and Node.js 22+ in your local shell.",
+    "steps": [
+      {
+        "text": "Set up the example in a new directory.",
+        "cmd": "cat > score.test.mjs <<'EOF'\nimport assert from 'node:assert/strict';\nimport test from 'node:test';\nconst passes = (score) => score > 70;\ntest('70 is a passing score', () => assert.equal(passes(70), true));\nEOF",
+        "expect": ""
+      },
+      {
+        "text": "Run the boundary case and record its exit status. Fix the score comparison before verifying again.",
+        "cmd": "node --test score.test.mjs; printf 'exit=%s\n' \"$?\"",
+        "expect": "The original command reports one failed test and exit=1."
+      }
+    ],
+    "checks": [
+      "node --test score.test.mjs"
+    ],
+    "hints": [
+      "Edit the expected result or implementation to match the stated requirement, then rerun."
+    ],
+    "solution": "The exercise requirement is to accept a score of 70. Replace the strict inequality with >= and confirm the suite returns exit 0."
+  },
+  {
+    "id": "quality-format-gate",
+    "topic": "quality-gates",
+    "title": "Check formatting in CI without editing files",
+    "level": "Beginner",
+    "minutes": 25,
+    "goal": "Observe Prettier reporting a formatting error and fix it deliberately.",
+    "environment": "Use a local checkout with Node and Prettier installed in the project.",
+    "steps": [
+      {
+        "text": "Set up the example in a new directory.",
+        "cmd": "printf 'const result={passed:true};\n' > practice.js",
+        "expect": ""
+      },
+      {
+        "text": "Check the unformatted file and record its exit status. Use the project formatter to prepare the fix.",
+        "cmd": "npx --no-install prettier --check practice.js; printf 'exit=%s\n' \"$?\"",
+        "expect": "Prettier reports the file and exits with code 1."
+      }
+    ],
+    "checks": [
+      "npx --no-install prettier --check practice.js"
+    ],
+    "hints": [
+      "Use --check for verification and --write when preparing the commit."
+    ],
+    "solution": "Run npx --no-install prettier --write practice.js, then re-run --check and commit the formatted file."
+  },
+  {
+    "id": "containers-multistage",
+    "topic": "containers-ci",
+    "title": "Run a multi-stage image as a non-root user",
+    "level": "Beginner",
+    "minutes": 30,
+    "goal": "Copy only the output from a build stage and confirm the runtime UID.",
+    "environment": "Use an empty directory and a local Docker engine with buildx.",
+    "steps": [
+      {
+        "text": "Set up the example in a new directory.",
+        "cmd": "cat > Dockerfile <<'EOF'\nFROM alpine:3.22 AS build\nRUN printf 'healthy\\n' > /report.txt\nFROM alpine:3.22\nCOPY --from=build /report.txt /report.txt\nUSER 10001\nCMD [\"sh\", \"-c\", \"id -u; cat /report.txt\"]\nEOF",
+        "expect": ""
+      },
+      {
+        "text": "Build the final stage and run the image to confirm the expected identity and payload.",
+        "cmd": "docker build -t learnhub-local:1 .\ndocker run --rm learnhub-local:1",
+        "expect": "10001 on the first line and healthy on the second."
+      }
+    ],
+    "checks": [
+      "docker image inspect --format '{{.Config.User}}' learnhub-local:1"
+    ],
+    "hints": [
+      "Use COPY --from to move the generated file and USER to change the runtime identity."
+    ],
+    "solution": "The final stage imports the single artifact and executes its command as UID 10001."
+  },
+  {
+    "id": "containers-image-scan",
+    "topic": "containers-ci",
+    "title": "Gate image promotion on a Trivy result",
+    "level": "Intermediate",
+    "minutes": 30,
+    "goal": "Scan an image and confirm policy failures are distinguishable from successful checks.",
+    "environment": "Use a local shell with Docker and Trivy. It needs access to the image and scanner databases.",
+    "steps": [
+      {
+        "text": "Scan the image and record the findings and exit status. Distinguish a scanner error from a policy failure.",
+        "cmd": "docker pull alpine:3.22\ntrivy image --scanners vuln --severity HIGH,CRITICAL --exit-code 1 alpine:3.22\nprintf 'trivy_exit=%s\n' \"$?\" ",
+        "expect": "Trivy reports the HIGH and CRITICAL findings, if any. Results depend on the current image and vulnerability database."
+      }
+    ],
+    "checks": [
+      "trivy --version"
+    ],
+    "hints": [
+      "Check the exit status after a completed scan and inspect scanner errors separately."
+    ],
+    "solution": "Only promote an image after a successful scan with zero policy violations; preserve the scan output and image digest for review."
+  },
+  {
+    "id": "artifact-checksum",
+    "topic": "artifacts",
+    "title": "Verify a downloaded artifact checksum",
+    "level": "Beginner",
+    "minutes": 25,
+    "goal": "Detect a changed file before a release is promoted.",
+    "environment": "Use a Linux shell with sha256sum in a new directory.",
+    "steps": [
+      {
+        "text": "Set up the example in a new directory.",
+        "cmd": "printf 'release 1.2.3\n' > release.txt\nsha256sum release.txt > release.sha256",
+        "expect": ""
+      },
+      {
+        "text": "Verify the original file, change its contents and verify it again against the same checksum.",
+        "cmd": "sha256sum -c release.sha256\nprintf 'changed\n' >> release.txt\nsha256sum -c release.sha256",
+        "expect": "The original verification reports OK. The changed file reports FAILED."
+      }
+    ],
+    "checks": [
+      "sha256sum release.txt"
+    ],
+    "hints": [
+      "Generate the checksum before the copy, then verify the copy against it."
+    ],
+    "solution": "Use sha256sum -c with the original checksum file. Unexpected content never gets promoted."
+  },
+  {
+    "id": "artifact-release-tag",
+    "topic": "artifacts",
+    "title": "Tag and inspect a release revision",
+    "level": "Beginner",
+    "minutes": 25,
+    "goal": "Create an annotated Git tag and verify which commit it identifies.",
+    "environment": "Use a local shell with Git. Use an empty directory created for this lab.",
+    "steps": [
+      {
+        "text": "Set up the example in a new directory.",
+        "cmd": "git init -b main\ngit -c user.name=\"LearnHub Lab\" -c user.email=\"lab@example.invalid\" commit --allow-empty -m \"Initial release\"",
+        "expect": ""
+      },
+      {
+        "text": "Create an annotated release tag and inspect its target and message.",
+        "cmd": "git tag -a v1.2.3 -m \"Lab release\"\ngit show --no-patch v1.2.3",
+        "expect": "An annotated tag points to the initial commit. The recorded hash is local and will vary."
+      }
+    ],
+    "checks": [
+      "test \"$(git rev-parse v1.2.3^{commit})\" = \"$(git rev-parse HEAD)\""
+    ],
+    "hints": [
+      "An annotated tag has its own object ID, so peel it to the commit before comparing."
+    ],
+    "solution": "Record the annotated tag, peeled commit and artifact digest as distinct values."
+  },
+  {
+    "id": "security-job-permissions",
+    "topic": "pipeline-security",
+    "title": "Limit write permissions to a release job",
+    "level": "Beginner",
+    "minutes": 35,
+    "goal": "Review workflow- and job-level permissions and identify which job can publish.",
+    "environment": "Use a checked-out GitHub Actions repository and actionlint. Run in a disposable branch of your own repository.",
+    "steps": [
+      {
+        "text": "Set up the example in a new directory.",
+        "cmd": "mkdir -p .github/workflows\ncat > .github/workflows/permissions.yml <<'EOF'\nname: Review permissions\non: workflow_dispatch\npermissions:\n  contents: read\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo read-only\n  release:\n    needs: test\n    permissions:\n      contents: write\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo release\nEOF",
+        "expect": ""
+      },
+      {
+        "text": "Validate the workflow and compare the default permission with the release job’s override.",
+        "cmd": "actionlint .github/workflows/permissions.yml",
+        "expect": "Valid YAML with a read-only default and a write scope only for release."
+      }
+    ],
+    "checks": [
+      "grep -n \"contents:\" .github/workflows/permissions.yml"
+    ],
+    "hints": [
+      "Job-level permissions override the top-level defaults for that job."
+    ],
+    "solution": "Keep contents: read globally and set only the release job to contents: write. Restrict the write-enabled job to trusted events."
+  },
+  {
+    "id": "security-sbom-inventory",
+    "topic": "pipeline-security",
+    "title": "Inspect an image SBOM",
+    "level": "Intermediate",
+    "minutes": 35,
+    "goal": "Produce an SPDX JSON bill of materials and inspect the identified packages.",
+    "environment": "Use a local shell with Syft and jq. Syft needs read access to the public image.",
+    "steps": [
+      {
+        "text": "Produce an SPDX JSON inventory, then display its package names.",
+        "cmd": "syft alpine:3.22 -o spdx-json > sbom.json\njq -r '.packages[].name' sbom.json",
+        "expect": "The package list depends on the resolved public image."
+      }
+    ],
+    "checks": [
+      "jq -e '.spdxVersion and (.packages | length > 0)' sbom.json"
+    ],
+    "hints": [
+      "The stated tag can move. For release evidence, generate the inventory against the tested digest."
+    ],
+    "solution": "Keep the SPDX document with the released image’s full digest so the inventory can be traced to the exact image."
+  },
+  {
+    "id": "deployment-rollout",
+    "topic": "deployment-strategies",
+    "title": "Watch a deployment reach readiness",
+    "level": "Intermediate",
+    "minutes": 30,
+    "goal": "Inspect an initial release and watch a new version roll out.",
+    "environment": "Use a disposable Kubernetes cluster and a local kubectl context for that cluster.",
+    "steps": [
+      {
+        "text": "Set up the example in a new directory.",
+        "cmd": "kubectl create namespace learnhub-rollout\nkubectl -n learnhub-rollout create deployment demo --image=nginx:1.27-alpine --replicas=2\nkubectl -n learnhub-rollout rollout status deployment/demo",
+        "expect": ""
+      },
+      {
+        "text": "Update the image and wait for the deployment to report rollout completion.",
+        "cmd": "kubectl -n learnhub-rollout set image deployment/demo nginx=nginx:1.28-alpine\nkubectl -n learnhub-rollout rollout status deployment/demo",
+        "expect": "deployment \"demo\" successfully rolled out"
+      }
+    ],
+    "checks": [
+      "kubectl -n learnhub-rollout get deployment demo"
+    ],
+    "hints": [
+      "Use an isolated namespace and inspect replica readiness rather than assuming set image is synchronous."
+    ],
+    "solution": "Record the revision before and after deployment. A successful rollout means the Deployment controller sees the updated replicas available."
+  },
+  {
+    "id": "deployment-rollback",
+    "topic": "deployment-strategies",
+    "title": "Restore a prior deployment revision",
+    "level": "Intermediate",
+    "minutes": 25,
+    "goal": "Practice rolling back a bad release and record the effective image.",
+    "environment": "Use the disposable learnhub-rollout namespace from the rollout lab and verify the kubectl context before applying changes.",
+    "steps": [
+      {
+        "text": "Review the revision history, request rollback and wait for the restored release.",
+        "cmd": "kubectl -n learnhub-rollout rollout history deployment/demo\nkubectl -n learnhub-rollout rollout undo deployment/demo\nkubectl -n learnhub-rollout rollout status deployment/demo",
+        "expect": "deployment.apps/demo rolled back, followed by a successful rollout of the earlier image."
+      }
+    ],
+    "checks": [
+      "kubectl -n learnhub-rollout get deploy demo -o jsonpath='{.spec.template.spec.containers[0].image}{\"\\n\"}'"
+    ],
+    "hints": [
+      "A rollback uses a previous retained Deployment revision. Confirm the replacement is healthy after the undo."
+    ],
+    "solution": "Identify the rollback target from history, undo, then verify both the observed image and Deployment availability."
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "productionBuild": true,
+  "uiChecks": 126,
+  "uiPassed": true,
+  "catalogChecks": 6,
+  "catalogPassed": true,
+  "unchangedBackendWorkflowTestsPerSourceTree": 233,
+  "backendSourceParity": true,
+  "liveChecks": {
+    "/api/trainer/context": 200,
+    "/api/trainer/batches": 200,
+    "/api/trainer/workspace": 200,
+    "/login": 200,
+    "/trainer/dashboard": 200,
+    "/appsail/learnhub.db": 403,
+    "/tmp/trainer-ui.log": 403
+  },
+  "persistedTablesCompared": 87,
+  "persistedTablesChanged": 0,
+  "disposableQaStopped": true,
+  "browserVerified": [
+    "trainer login",
+    "batch chooser",
+    "in-content tools",
+    "classes",
+    "batch context navigation",
+    "batch switch",
+    "light theme",
+    "dark theme",
+    "compact navigation"
+  ],
+  "browserLimitation": "Window unavailable during final work-list capture; latest work filters verified by UI checks."
+}

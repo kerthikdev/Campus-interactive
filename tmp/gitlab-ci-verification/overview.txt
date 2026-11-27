@@ -1,0 +1,36 @@
+    {
+      short: "Overview", tag: "setup", title: "GitLab pipelines",
+      body: [
+        "GitLab reads <code>.gitlab-ci.yml</code> from the repository root by default. Asha pushes the checkout pipeline as <code>gitlab-ci.yml</code>, so GitLab does not find it. A project can set a different path under Settings → CI/CD → General pipelines.",
+        "Asha and Ben rename the file and lint the configuration before committing and pushing the fix. The push creates a pipeline, an eligible runner executes the Node.js 24 test job, and the job log confirms the checkout regression test passed.",
+      ],
+      note: ["key", "Check the CI configuration filename and lint before pushing."],
+      changes: [["+", "Track .gitlab-ci.yml under the configured path"], ["+", "Verify the pipeline status and test log"]],
+      nodes: {
+        A: ["file", "Misnamed file", "Without its leading dot this file does not match the project’s default CI configuration path.", ["Misnamed", "file"]],
+        B: ["file", ".gitlab-ci.yml", "The corrected file names the test job and sets its default runtime at the expected path."],
+        C: ["gateway", "CI lint", "GitLab checks whether the corrected CI configuration is valid."],
+        F: ["gateway", "Pipeline", "The pushed commit creates a pipeline from the configuration at that revision."],
+        E: ["worker", "test job", "An eligible runner picks up the job and executes the project’s checkout tests."],
+        D: ["log", "Job log", "The log records the test output, which you can compare with the job’s final status."],
+      },
+      links: [["A", "B", "rename"], ["B", "C", "lint"], ["C", "F", "push"], ["F", "E", "run"], ["E", "D", "read"]],
+      workflow: {
+        beats: [
+          ["0 s", "Initial push"],
+          ["6 s", "File rename", "default:image", ...gitlabSnippets.image],
+          ["12 s", "Local check", "test", ...gitlabSnippets.test],
+          ["18 s", "Fixed push"],
+          ["29 s", "Runner poll", "script", ...gitlabSnippets.script],
+          ["46 s", "Log review"],
+        ],
+      },
+      frames: [
+        ["No pipeline", "Nothing ran", "Asha pushed gitlab-ci.yml and no pipeline appeared.", "A", "A", "Wrong filename", "status", ["! No pipeline for this commit"], "down"],
+        ["Rename", "Found", "The file gets the expected name at the repository root.", "AB", "AB", "Default path", "lint", ["# File corrected: .gitlab-ci.yml"], "ok"],
+        ["Lint", "Valid", "Ben validates the configuration before the fix is pushed.", "ABC", "BC", "Config valid", "lint", ["Valid GitLab CI configuration"], "ok"],
+        ["Push", "Created", "Pushing the committed fix creates a pipeline.", "ABCF", "CF", "Pipeline created", "push", ["# Corrected commit pushed"], "ok"],
+        ["Run", "Running", "An eligible runner picks up the test job.", "ABCFE", "FE", "Testing on Node 24", "status", ["test  running"], "hot"],
+        ["Read", "Passed", "The job log and status confirm the tests passed.", "ABCFED", "ED", "Checkout passes", "trace", ["PASS cart survives refresh"], "ok"],
+      ],
+    },

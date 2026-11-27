@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Learn Logging & Tracing — an interactive course</title>
+    <meta name="description" content="An interactive Logging & Tracing course: Centralised logs and distributed traces: structured logging, ELK, Loki, log shippers, OpenTelemetry, Jaeger and correlating signals." />
+    <link rel="icon" type="image/svg+xml" href="/logging-tracing/favicon.svg" />
+    <meta name="theme-color" content="#f4ebe0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script>
+      // apply the saved theme before first paint so the page never flashes
+      try {
+        var t = new URLSearchParams(location.search).get('theme') || JSON.parse(localStorage.getItem('logging-tracing:theme'));
+        if (t === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch (e) {}
+    </script>
+    <script type="module" crossorigin src="/logging-tracing/assets/index-ITw57fDi.js"></script>
+    <link rel="stylesheet" crossorigin href="/logging-tracing/assets/index-Cxpl6DVD.css">
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>
+      <p style="max-width:560px;margin:15vh auto;font:15px/1.5 monospace">This interactive course needs JavaScript.</p>
+    </noscript>
+  </body>
+</html>

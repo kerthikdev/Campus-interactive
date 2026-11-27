@@ -1,0 +1,138 @@
+@Overview|Review the pipeline like application code|Release change
+P An unrecorded change to a release rule leaves the checkout team without an explanation for a deployment. Put pipeline configuration beside the code or in a reviewed shared repository so changes have a version and an owner.
+P Asha puts the workflow under version control, compares its changes, then asks Ben to review the deployment condition. Lint before queueing it and confirm the hosted run used the same revision.
+T Review automation alongside application changes.
+C + Track release conditions in Git and verify the reviewed revision
+N A file|Workflow file|The tracked workflow file records the release condition and test job as repository data.
+N B file|Git diff|The diff shows precisely what changed in the operator’s release logic.
+N C gateway|PR review|Asha and Ben inspect the difference and agree when the production job may start.
+N F worker|Lint|A static check validates the workflow syntax before the change consumes runner time.
+N E log|Hosted run|The hosted result confirms how the reviewed workflow behaved with checkout’s actual event and runner.
+L AB diff
+L BC review
+L CF lint
+L FE run
+F Error|Change unknown|A release rule changes in a UI and nobody can tell which edit altered the checkout deployment.|A|A|No revision record|workflowDiff|! Example: no tracked release rule change to review
+F Track|File versioned|Asha stages the workflow so the pipeline definition can be committed and reviewed.|A|A|Tracked workflow|workflowAdd|# Staged .github/workflows/ci.yml
+F Diff|Edit visible|Compare the release condition and make the intended behavior clear to the reviewer.|AB|AB|Change visible|workflowStaged|# Example staged diff: require the default-branch tests
+F Review|Change agreed|Ben reviews the timing and access boundaries before the new release condition can merge.|ABC|BC|Policy reviewed|workflowStaged|# Example review: deploy only after passing tests
+F Lint|Config checked|Run the workflow checker before using hosted runner time.|ABCF|CF|Workflow lint OK|actionLint|# Example: no lint findings
+F Run|Result checked|Inspect the hosted result for the commit that carries the reviewed workflow.|ABCFE|FE|Reviewed run green|runView|test  success~deploy  success after test
+
+@YAML essentials|Read mappings, lists and literal blocks|YAML typing
+P YAML uses indented mappings for named properties and lists for sequences such as steps. A literal block scalar indicated by <code>|</code> keeps command lines together, with their line breaks preserved in the string.
+P A bare value such as <code>3.10</code> can parse as the number 3.1. Quote strings whose spelling matters, such as target versions. The parser example isolates the distinction and a workflow linter checks the surrounding configuration.
+T Quote version values that must remain strings.
+C + Preserve exact version text and validate the workflow structure
+N A file|Version line|A bare dotted value is interpreted numerically by the example YAML parser.
+N B storage|Mapping|Mappings associate named keys such as env with their values.
+N C file|Step list|A list supplies ordered steps, and each list item can contain its own mapping.
+N F shell|Literal block|The literal block scalar keeps the separate shell command lines in one YAML string.
+N E gateway|Quoted value|Quotation preserves the textual version and avoids numeric interpretation.
+N D log|Lint result|Lint checks the complete workflow around the corrected values and commands.
+L AB key value
+L BC list
+L CF script
+L FE quote
+L ED lint
+F Error|Version changed|The parser reads the unquoted target version 3.10 as the number 3.1.|A|A|Numeric 3.1|yamlBare|! Offending line: version: 3.10 → 3.1
+F Map|Keys mapped|Read the named properties before changing values and keep their indentation aligned.|AB|AB|Mapping shape|actionLint|env: {TARGET_VERSION: '3.10'}
+F List|Steps ordered|A steps list contains ordered items, each with its own run or uses mapping.|ABC|BC|Step sequence|actionLint|steps: [{run: npm ci}, {run: npm test}]
+F Block|Lines retained|Use a literal block to pass the checkout shell commands as separate lines in one run value.|ABCF|CF|Literal block|actionLint|- run: |~    npm ci~    npm test
+F Quote|Text kept|Quote the version so the YAML parser preserves its exact string representation.|ABCFE|FE|String 3.10|yamlQuoted|"3.10"
+F Lint|Workflow valid|Lint the corrected workflow and confirm the version still reaches the job as text.|ABCFED|ED|Exact version kept|actionLint|# Example: workflow lint passed
+
+@Templates, includes and anchors|Reuse definitions at the right boundary|Pipeline reuse
+P Copies drift because each repository or job can change on its own. GitLab supports YAML anchors and the merge key within one file. For GitLab definitions spanning files, use <code>extends</code> with an <code>include</code> pinned to a reviewed ref.
+P GitHub Actions supports anchors and aliases, and its workflow syntax does not support the YAML merge key. Share whole jobs across GitHub workflow files through a reusable workflow. Inspect the expansion or validate the caller after changing any reference.
+T Pick the smallest reuse boundary that matches the job.
+C - Replace untracked copies of checkout job defaults
+C + Verify the explicit template or workflow reference
+N A file|Copied jobs|Separate job definitions drift when changes reach only one copy of checkout CI.
+N B file|YAML anchor|A GitLab anchor names a definition inside one file, which another mapping can merge.
+N C gateway|GitLab extends|Extend a hidden template defined locally or supplied in an included file.
+N F storage|Pinned include|An include fetches another GitLab definition at its declared, reviewed ref.
+N E worker|Reusable job|A GitHub Actions caller runs shared job definitions through workflow_call.
+N D log|Expanded config|The GitLab pipeline editor shows the full expanded configuration. GitHub checks the reusable caller with its own validation.
+L AB local
+L BC inherit
+L CF import
+L FE alternate
+L ED inspect
+F Error|Copies drift|A duplicated job retains an old checkout command after the original moves to the corrected test.|A|A|Copy out of date|glLint|! Example: duplicate job keeps the old runner settings
+F Anchor|Defaults shared|Use a YAML anchor and merge mapping within one GitLab configuration file.|AB|AB|Same file|glLint|.base: &base {image: 'node:24'}~test: {<<: *base, script: ['npm test']}
+F Extend|Template used|With GitLab extends, a checkout job can inherit a hidden job template even across included files.|ABC|BC|Job inherits|glLint|# In the checkout job: extends: .node-test
+F Include|Ref pinned|Include the shared file from a reviewed full commit SHA so the referenced template does not drift.|ABCF|CF|Reviewed ref|glLint|include: [{project: 'acme/ci', ref: '<full-commit-sha>', file: '/base.yml'}]
+F Reuse|Caller linked|Use a GitHub reusable workflow for a separate file instead of sharing local anchors across files.|ABCFE|FE|Call as a job|actionLint|uses: org/repo/.github/workflows/node-ci.yml@v1
+F Inspect|Expansion read|Inspect GitLab’s Full configuration and validate the GitHub caller against its selected workflow.|ABCFED|ED|Reuse verified|glLint|# GitLab Pipeline editor → Full configuration shows the resolved jobs
+
+@Linting pipelines|Catch configuration errors before queueing|Config lint
+P A YAML parser can read a file that still violates the CI platform’s schema. Run a checker for the actual platform while reviewing changes, before the first hosted job tries to use the configuration.
+P Use actionlint for GitHub Actions, the GitLab CI lint service for GitLab, and CircleCI’s config validator for CircleCI. Fix the checkout trigger typo, rerun the right checker, and require its successful result before merging the workflow change.
+T Lint catches configuration errors. A real run checks execution behavior.
+C + Check each pipeline definition with its own validator
+C + Require lint before merging workflow changes
+N A file|Broken config|The rejected checkout config has a syntactically valid YAML key that the platform does not recognize.
+N B worker|actionlint|The GitHub workflow checker detects invalid keys, expression issues and other static errors.
+N C gateway|GitLab lint|GitLab validates the project’s .gitlab-ci.yml against its own job syntax.
+N F worker|CircleCI lint|CircleCI validates the .circleci/config.yml file against its configuration rules.
+N E file|Corrected config|Asha updates the GitHub push filter key and validates the affected config again.
+N D gateway|Required check|The merge rule requires passing lint for pipeline changes before they can merge.
+L AB find
+L BC compare
+L CF compare
+L FE correct
+L ED enforce
+F Error|Run rejected|A push filter typo is only discovered after checkout tries to queue the workflow.|A|A|Wrong trigger key|actionLint|! Example: unexpected key branch under push
+F Actions|Typo located|Run the GitHub workflow linter to locate the invalid filter in ci.yml.|AB|AB|Key identified|actionLint|! Example location: .github/workflows/ci.yml, push.branch
+F GitLab|GitLab valid|Use the GitLab validator for a GitLab copy of the checkout job.|ABC|BC|GitLab checked|glLint|# Example: GitLab configuration valid
+F Circle|CircleCI valid|Use the CircleCI validator for the CircleCI config file.|ABCF|CF|CircleCI checked|circleValidate|# Example: .circleci/config.yml valid
+F Fix|Filter corrected|Change GitHub’s push filter from branch to branches and rerun its linter.|ABCFE|FE|Valid filter|actionLint|on: {push: {branches: [main]}}
+F Require|Merge gated|Make a passing pipeline lint check a merge requirement, then validate behavior in a hosted run.|ABCFED|ED|Lint enforced|prChecks|workflow-lint  pass
+
+@Running pipelines locally|Use local feedback, then verify the hosted run|Local workflow
+P A local test can pass with a different operating system, runner image or service setup than CI. Start with checkout’s script, then use <code>act pull_request</code> with Docker to exercise the matching GitHub workflow on a trusted local checkout.
+P Compare the local runner image and service setup to the hosted job. Use test values in local runs and keep production credentials out of the rehearsal. Check the hosted result for the same commit to verify platform-specific behavior.
+T Local runs approximate the hosted runner. Confirm with the real hosted job.
+C + Reproduce the job locally with a known runtime
+C + Confirm hosted results and record differences
+N A shell|Local script|The local checkout commands isolate the project’s install and regression tests before workflow emulation.
+N B worker|Act runtime|Act uses Docker to run parts of a GitHub Actions workflow for the selected event.
+N C container|Runner image|Compare the image, Node version and installed tools with the hosted job’s environment.
+N F auth|Lab inputs|Service containers and test credentials need deliberate setup and may differ from the hosted environment.
+N E server|Hosted runner|The hosted job runs in the platform’s actual event context and execution environment.
+N D log|Run evidence|The final result compares local evidence with the hosted result for the same revision.
+L AB replay
+L BC compare
+L CF scope
+L FE confirm
+L ED record
+F Error|Hosted red|Checkout passes on the developer’s machine but fails on the hosted runner because a tool is missing.|A|A|Runtime mismatch|runView|! Example hosted checkout: required tool unavailable
+F Script|Local test green|Run checkout’s locked install and test script directly before diagnosing workflow behavior.|A|A|Script verified|npmCheck|PASS local cart test
+F Replay|Workflow replayed|Replay the pull_request event in Docker to exercise the checkout workflow locally.|AB|AB|Local event run|actPr|# Example: local pull request job starts
+F Compare|Image gap found|Compare runtime versions and runner images. Local images may have fewer preinstalled tools.|ABC|BC|Image differs|nodeVersion|# Example: local and hosted Node versions compared
+F Scope|Inputs checked|Use only lab inputs locally and account for unavailable service integrations or credentials.|ABCF|CF|Test inputs only|actPr|# Example: local run uses a test registry and test identity
+F Confirm|Hosted green|Run the same revision on the hosted runner and inspect the result after fixing the runtime setup.|ABCFED|ED|Hosted test passes|runView|test  success on hosted checkout run
+
+@Recap|Verify the reviewed automation end to end|Pipeline review
+P A checkout release begins with a versioned workflow diff reviewed alongside the application. Static validation checks the pipeline configuration and a local rehearsal gives early feedback on the script and the container.
+P The hosted run confirms how the workflow behaves on its real runner and event. When Asha and Ben extract the job for reuse, they keep a versioned reference and test the shared change before promoting it.
+T Check the source, workflow syntax, execution result and versioned reuse.
+C + Trace the reviewed checkout workflow to a passing hosted run
+N A file|Commit|The committed checkout revision records both application changes and pipeline configuration.
+N B gateway|Review|Review ties approval of the workflow change to the revision that will run.
+N C worker|Lint|A static checker validates the workflow before it queues a build.
+N F shell|Local check|Local runs provide faster feedback about the locked install and checkout script.
+N E server|Hosted run|The hosted result verifies configuration, runtime and event behavior in the intended environment.
+N D file|Versioned reuse|The verified common logic becomes a reviewed workflow version other jobs can adopt.
+L AB review
+L BC validate
+L CF rehearse
+L FE verify
+L ED release
+F Error|Rule missing|The team cannot review an untracked workflow edit that broke the checkout check.|A|A|Automation unknown|workflowDiff|! Example: untracked release behavior
+F Review|Change approved|Review the tracked config changes with the checkout code before merging.|AB|AB|Diff reviewed|workflowStaged|# Example: workflow approved for checkout revision
+F Lint|Config passes|Lint the gated workflow config before sending it to run.|ABC|BC|Schema valid|actionLint|# Example: no linter findings
+F Local|Script tested|Run the install and cart regression commands in the local development environment.|ABCF|CF|Local evidence|npmCheck|PASS cart survives refresh
+F Hosted|Hosted passes|The hosted run confirms the checkout job on the intended runner and event.|ABCFE|FE|Hosted evidence|runView|checkout-test  success
+F Reuse|Pin reviewed|Tag the reusable workflow release and adopt its verified version through code review.|ABCFED|ED|Reuse verified|reuseTag|# Example: checkout callers pin the reviewed v1 workflow

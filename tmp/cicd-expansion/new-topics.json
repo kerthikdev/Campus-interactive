@@ -1,0 +1,644 @@
+{
+  "software-delivery": [
+    "software-delivery",
+    "Software Delivery Basics",
+    [
+      [
+        "Overview",
+        "A release starts with a change",
+        "A checkout bug reaches support. The team needs to reproduce it, agree on the expected behavior, and deliver a fix customers can verify."
+      ],
+      [
+        "SDLC and release flow",
+        "Connect SDLC phases to a release",
+        "Implementation is one phase in the software development lifecycle. Planning, design, verification, deployment, and maintenance feed changes into one another."
+      ],
+      [
+        "Environments",
+        "Give each environment a purpose",
+        "Developers iterate quickly in dev, test verifies behavior, and staging exercises the candidate under production-like settings before exposure to production traffic."
+      ],
+      [
+        "Manual vs automated releases",
+        "Make repeated release steps predictable",
+        "A runbook asks engineers to upload a ZIP, choose a target, and restart a service. Manual choices can select a different file from the one QA checked."
+      ],
+      [
+        "DevOps and shift-left",
+        "Move feedback closer to the change",
+        "Teams lose time when development hands a finished feature to another group that discovers release problems for the first time. Shared ownership brings operations and developers into the same loop."
+      ],
+      [
+        "Recap",
+        "Trace the release evidence",
+        "A useful release links a work item to the versioned output and the checks that qualified it. That link helps a team answer what changed during an incident."
+      ]
+    ]
+  ],
+  "git-for-cicd": [
+    "git-for-cicd",
+    "Git for CI/CD",
+    [
+      [
+        "Overview",
+        "Make the revision the unit of work",
+        "Two builds called latest may correspond to different files. A revision identifier gives CI and reviewers an exact snapshot to discuss."
+      ],
+      [
+        "Branching strategies",
+        "Choose the branch lifetime you can maintain",
+        "Trunk-based development integrates frequently through very short branches or directly by policy. GitHub Flow commonly uses short feature branches, review, and merging into the default branch."
+      ],
+      [
+        "Pull requests and protection",
+        "Require evidence before merging",
+        "A branch rule can require review and successful checks. Without an explicit rule, a green check displayed on a pull request can be advisory."
+      ],
+      [
+        "Conventional commits",
+        "Encode intent in the commit header",
+        "Consistent commit prefixes let release tooling distinguish a backward-compatible fix from a new feature or a breaking change."
+      ],
+      [
+        "Webhooks",
+        "Turn a repository event into a queued run",
+        "A webhook delivers an HTTP event to a configured receiver. Delivery status and application processing can fail independently, so inspect both."
+      ],
+      [
+        "Monorepo vs polyrepo",
+        "Match CI selection to repository ownership",
+        "A monorepo places related projects under one repository and can review cross-project changes together. It needs a way to decide which checks are affected."
+      ],
+      [
+        "Recap",
+        "From Git event to a merge decision",
+        "Start with the right commit, trigger the checks appropriate to the change, and apply a merge policy to the result."
+      ]
+    ]
+  ],
+  "build-systems": [
+    "build-systems",
+    "Build Systems and Dependencies",
+    [
+      [
+        "Overview",
+        "Inventory the inputs before compiling",
+        "Two runners can build the same revision and produce different results when the compiler, dependencies, or build flags differ."
+      ],
+      [
+        "Build tools",
+        "Use the project’s native build contract",
+        "npm scripts orchestrate JavaScript builds, Maven and Gradle drive common JVM builds, pip installs Python packages, and Go resolves modules for its build and test commands."
+      ],
+      [
+        "Lockfiles and reproducibility",
+        "Reproduce a known dependency graph",
+        "A version range can resolve differently over time. A lockfile records the selected versions so a fresh runner can start from a reviewed graph."
+      ],
+      [
+        "Caching and mirrors",
+        "Accelerate installs without changing their inputs",
+        "Repeated package downloads slow down builds. A cache reuses previously downloaded dependencies; a mirror or proxy supplies packages from a controlled endpoint."
+      ],
+      [
+        "Build once, run anywhere",
+        "Promote one artifact within its runtime contract",
+        "Rebuilding a release per environment can introduce a dependency or compiler change after testing. Portability also depends on the supported architecture and runtime."
+      ],
+      [
+        "Recap",
+        "Provenance makes builds comparable",
+        "Compare the source revision, resolved dependencies, and compiler settings when two builds differ. A cache should speed up known inputs rather than decide what goes into a release."
+      ]
+    ]
+  ],
+  "other-ci-tools": [
+    "other-ci-tools",
+    "Other CI/CD Tools",
+    [
+      [
+        "Overview",
+        "Compare platforms through one job",
+        "Every CI platform has a way to name a job, pick a runtime, and report a result. Comparing the same small build makes those differences concrete."
+      ],
+      [
+        "CircleCI",
+        "Connect jobs to a CircleCI workflow",
+        "CircleCI uses .circleci/config.yml to define jobs and workflows. A workflow calls the jobs and can order them through dependency requirements."
+      ],
+      [
+        "Azure DevOps",
+        "Select an Azure Pipelines agent and task",
+        "Azure Pipelines YAML can organize work into stages, jobs, and steps. A pool sets the execution environment, while built-in tasks or scripts run inside the job."
+      ],
+      [
+        "Bitbucket Pipelines",
+        "Define a pull-request check in Bitbucket",
+        "Bitbucket Cloud reads bitbucket-pipelines.yml at the repository root. A pipeline maps matching events to ordered steps and each step runs a script."
+      ],
+      [
+        "Tekton and Argo Workflows",
+        "Distinguish Kubernetes-native workflow engines",
+        "Tekton uses Tasks and Pipelines with corresponding runs in Kubernetes. Pipeline runs track the inputs and status of the tasks the pipeline starts."
+      ],
+      [
+        "Choosing a tool",
+        "Match the platform to the team’s constraints",
+        "A repository-integrated service may simplify event wiring and review checks. Running on your own infrastructure offers control over networks and hardware and adds operating work."
+      ],
+      [
+        "Recap",
+        "Carry the same evidence between tools",
+        "The platforms name and configure work differently, but the release still needs a verifiable input, eligible execution, and an attached result."
+      ]
+    ]
+  ],
+  "pipeline-as-code": [
+    "pipeline-as-code",
+    "Pipeline as Code",
+    [
+      [
+        "Overview",
+        "Review the pipeline like application code",
+        "A release rule changed by clicking through a tool’s UI can be hard to review or reproduce. The team needs a revision history for the automation itself."
+      ],
+      [
+        "YAML essentials",
+        "Read mappings, lists, and indentation",
+        "YAML indentation defines the structure, and a misplaced key can change the interpreted hierarchy even when the file is readable."
+      ],
+      [
+        "Templates, includes and anchors",
+        "Reuse definitions at the right boundary",
+        "Copying a release job across projects multiplies maintenance. YAML anchors reuse a node within one document; CI platform includes and templates can reuse reviewed definitions elsewhere."
+      ],
+      [
+        "Linting pipelines",
+        "Catch configuration errors before queueing work",
+        "An unknown field or invalid expression can leave a workflow without the expected checks. Generic YAML parsing alone does not validate platform-specific rules."
+      ],
+      [
+        "Running pipelines locally",
+        "Use local feedback for the parts it can reproduce",
+        "act can list and emulate many GitHub Actions jobs with locally available container images. Hosted integrations, event payloads, and runner images may differ."
+      ],
+      [
+        "Recap",
+        "Validate code, configuration, and execution",
+        "A pipeline change is a code change. Review the source and the expanded definition, then check the live behavior of events, permissions, and runner environments."
+      ]
+    ]
+  ],
+  "testing-in-ci": [
+    "testing-in-ci",
+    "Testing in CI",
+    [
+      [
+        "Overview",
+        "Build confidence at several scopes",
+        "A passing unit test can coexist with a broken database query or checkout flow. Each test layer catches failures visible at its own scope."
+      ],
+      [
+        "Test pyramid",
+        "Balance coverage with feedback cost",
+        "An end-to-end test can check broad behavior, but diagnosing it is slower than checking the responsible function directly."
+      ],
+      [
+        "Unit and integration tests",
+        "Test rules and real component boundaries",
+        "A mock can make a SQL or HTTP bug invisible. Unit tests should verify focused logic under controlled inputs; use an integration test for behavior that depends on the real boundary."
+      ],
+      [
+        "End-to-end and contract tests",
+        "Separate user journeys from API compatibility",
+        "An end-to-end test spans a user-visible path. A contract check focuses on what a consumer expects from a provider and can identify compatibility breaks sooner."
+      ],
+      [
+        "Smoke tests",
+        "Verify the minimum safe behavior after deployment",
+        "A deployment reports that processes started, but the actual application may still be unable to serve its critical dependency or path."
+      ],
+      [
+        "Flaky tests and parallelism",
+        "Keep parallel runs independent",
+        "A suite passes when run alone but fails when shards share a database name or fixed port. Parallelism amplified an uncontrolled dependency."
+      ],
+      [
+        "Coverage",
+        "Measure what the tests exercise",
+        "Line and branch coverage help reveal untested behavior. High coverage does not establish that assertions inspect the right outcome."
+      ],
+      [
+        "Recap",
+        "Build a reliable verification pipeline",
+        "Small tests give immediate feedback, integration tests cover dependencies, and smoke checks verify real behavior before or after release."
+      ]
+    ]
+  ],
+  "code-quality": [
+    "code-quality",
+    "Code Quality and Static Analysis",
+    [
+      [
+        "Overview",
+        "Separate static checks from runtime tests",
+        "A test can pass while a change introduces hard-to-maintain code or inconsistent formatting. Static checks inspect text, syntax, or patterns without executing the application."
+      ],
+      [
+        "Linting and formatting",
+        "Make check-only commands explicit",
+        "Fixing formatting inside CI can hide what the reviewer actually sees in Git. The job should report an unformatted revision and leave changes to a separate commit."
+      ],
+      [
+        "SonarQube",
+        "Publish analysis and wait for a quality verdict",
+        "Finishing a scanner command may only confirm that it submitted analysis. The server computes quality conditions separately."
+      ],
+      [
+        "Quality gates",
+        "Define conditions where they change a decision",
+        "A dashboard full of findings may never block a bad merge. A gate gives a result based on explicit conditions and assigns responsibility for responding."
+      ],
+      [
+        "Technical debt",
+        "Prioritize by impact and effort",
+        "Generated analysis estimates can help rank maintenance work, but a tool’s issue count alone says little about operational risk."
+      ],
+      [
+        "Recap",
+        "Apply static analysis before release",
+        "Keep checks repeatable and stage-specific. A linter, formatter, server scanner, and gate each report a different kind of result."
+      ]
+    ]
+  ],
+  "devsecops": [
+    "devsecops",
+    "Security in CI (DevSecOps)",
+    [
+      [
+        "Overview",
+        "Use several limited security signals",
+        "Source patterns, dependency advisories, exposed secrets, runtime headers, and infrastructure settings describe different risks. A single scan cannot replace the others."
+      ],
+      [
+        "SAST",
+        "Scan source for policy-relevant patterns",
+        "Static application security testing examines source or related artifacts for code patterns that deserve review. A finding is evidence to inspect in context."
+      ],
+      [
+        "SCA and dependency scanning",
+        "Prioritize relevant dependency advisories",
+        "Software composition analysis matches components and versions to known advisories. It helps identify affected dependency paths and update candidates."
+      ],
+      [
+        "Secret scanning",
+        "Find and handle accidental credential exposure",
+        "Tokens can appear in a diff or historical commit. A secret detection result should be redacted in the pipeline and handled as an exposure until reviewed."
+      ],
+      [
+        "DAST",
+        "Verify behavior on a running staging target",
+        "Dynamic application security testing examines a running application. Staging checks must stay within the team’s authorized scope and defined impact limits."
+      ],
+      [
+        "IaC scanning",
+        "Check infrastructure plans and configuration",
+        "Infrastructure configuration can grant broad access or omit required protection before any resource exists. Review proposed settings and plans in CI."
+      ],
+      [
+        "Recap",
+        "Gather security evidence before promotion",
+        "Source scans, dependency audits, secret scanning, runtime checks, and IaC checks cover different inputs and different points in delivery."
+      ]
+    ]
+  ],
+  "release-automation": [
+    "release-automation",
+    "Release Automation",
+    [
+      [
+        "Overview",
+        "Publish a release from verified evidence",
+        "A release should tell consumers what changed and let them trace downloads to a source revision. Publishing a label alone leaves that evidence disconnected."
+      ],
+      [
+        "Changelogs and release notes",
+        "Explain the change to its intended audience",
+        "A changelog is a maintained history. Release notes often summarize a single release for users and may describe upgrades, compatibility, or known issues."
+      ],
+      [
+        "semantic-release",
+        "Preview an automated version decision",
+        "semantic-release evaluates commits since the last matching release tag using the configured analyzer and release branches. Its result depends on policy and tag history."
+      ],
+      [
+        "Tagging and GitHub Releases",
+        "Attach verified files to the exact tag",
+        "A Git tag names a revision. A GitHub Release adds published notes and downloadable assets associated with a tag."
+      ],
+      [
+        "Hotfix flow",
+        "Patch the deployed line and carry the fix forward",
+        "A production incident may need a fix before the next mainline release is ready. Starting from the deployed tag identifies the exact code production is running."
+      ],
+      [
+        "Recap",
+        "Publish only after the release can be traced",
+        "A version calculation identifies the planned release. Checksums, reviewed notes, and the Git tag establish what was actually delivered."
+      ]
+    ]
+  ],
+  "pipeline-performance": [
+    "pipeline-performance",
+    "Pipeline Performance",
+    [
+      [
+        "Overview",
+        "Measure the delay before tuning it",
+        "A slow pipeline could be waiting on a runner, downloading packages, or spending time in a serial test phase. Faster compute helps only some of those causes."
+      ],
+      [
+        "Caching strategy",
+        "Invalidate cache entries when inputs change",
+        "A cache can save downloads or reused build work. An overly broad key can restore artifacts for incompatible dependencies or runtime settings."
+      ],
+      [
+        "Parallel jobs and matrix",
+        "Parallelize independent work",
+        "Splitting one suite can shorten wall-clock time if shards do not need each other and enough runners are available. A matrix covers several configurations from one definition."
+      ],
+      [
+        "Incremental builds",
+        "Reuse outputs only when task inputs match",
+        "Incremental builds avoid running work whose inputs and outputs are still valid. An omitted input can make stale results look successful."
+      ],
+      [
+        "Runner sizing",
+        "Fit the runner to the workload",
+        "More CPU can help compilation while memory pressure may need a larger memory class or fewer parallel jobs. Overprovisioned runners increase costs for small tasks."
+      ],
+      [
+        "Fail fast",
+        "Stop avoidable work while keeping useful feedback",
+        "A blocked installation makes later release steps pointless. For a matrix, however, you may want results from every runtime after one fails."
+      ],
+      [
+        "Recap",
+        "Tune the path to trusted results",
+        "Observe where time is spent, make a targeted optimization, and verify that it keeps required checks and artifact identity intact."
+      ]
+    ]
+  ],
+  "environments-config": [
+    "environments-config",
+    "Environments and Configuration",
+    [
+      [
+        "Overview",
+        "Keep runtime inputs separate from the image",
+        "A build becomes hard to promote when a production endpoint or key is compiled into it. The candidate should remain identifiable across all target environments."
+      ],
+      [
+        "Config vs secrets",
+        "Identify which values need separate protection",
+        "Twelve-factor configuration keeps deploy-varying settings external to the application artifact. Credentials need tighter handling than ordinary settings such as log level."
+      ],
+      [
+        "Per-environment config",
+        "Change behavior through reviewed target settings",
+        "Staging and production can use different endpoints or limits while running the same candidate. Unreviewed overrides make it hard to explain a deployment."
+      ],
+      [
+        "Ephemeral preview environments",
+        "Build review environments with a cleanup path",
+        "A preview lets reviewers try a pull request before merging. It needs its own resource scope, sample data, and expiry so it does not accumulate resources indefinitely."
+      ],
+      [
+        "Database migrations",
+        "Keep old and new versions compatible during rollout",
+        "The old and new application versions can run together during a rolling update. Removing a column too early breaks the old version while it still serves traffic."
+      ],
+      [
+        "Recap",
+        "Verify both the artifact and its environment",
+        "Configuration, protected values, and migration policy determine how the same release behaves across environments."
+      ]
+    ]
+  ],
+  "kubernetes-from-ci": [
+    "kubernetes-from-ci",
+    "Deploying to Kubernetes",
+    [
+      [
+        "Overview",
+        "Deliver with a scoped deployment identity",
+        "A successful CI job can still target the wrong cluster or namespace. Pin the destination and verify the credentials and release inputs before applying."
+      ],
+      [
+        "kubectl apply from CI",
+        "Review the configuration before it reaches the API",
+        "The pipeline can apply versioned Kubernetes manifests with a restricted identity. Validate the desired resources and identity in the intended cluster before writing."
+      ],
+      [
+        "Helm in pipelines",
+        "Render the same release values you upgrade",
+        "Charts turn templates and values into manifests. A passing rendering step does not prove that resources in the cluster become ready."
+      ],
+      [
+        "Kustomize overlays",
+        "Share a base and review the environment patch",
+        "A shared base can define a Deployment, while overlays apply environment differences. Reviewing only the patch can miss how it combines with the base."
+      ],
+      [
+        "Rollout checks and verification",
+        "Distinguish readiness from successful requests",
+        "Kubernetes rollout status observes Deployment progress. Even available replicas may serve incorrect behavior or depend on a failing downstream service."
+      ],
+      [
+        "Recap",
+        "Render, validate, apply, and observe",
+        "kubectl, Helm, and Kustomize provide different ways to prepare or apply resources. They all need explicit targeting, validation, and verification."
+      ]
+    ]
+  ],
+  "gitops": [
+    "gitops",
+    "GitOps",
+    [
+      [
+        "Overview",
+        "Separate build publication from reconciliation",
+        "A pipeline that pushes changes directly needs deployment credentials. In GitOps, a controller pulls the reviewed desired state and compares it to the cluster."
+      ],
+      [
+        "GitOps principles",
+        "Make desired state declarative, versioned, pulled, and reconciled",
+        "GitOps describes desired state declaratively and stores it in a versioned, traceable source. Controllers pull that state rather than requiring CI to push every change to the cluster."
+      ],
+      [
+        "Argo CD",
+        "Inspect sync status and workload health separately",
+        "An Argo CD Application defines a source and destination. Sync status tracks differences between desired and live objects; health reflects application resource state."
+      ],
+      [
+        "Flux",
+        "Follow a source artifact to a Kustomization",
+        "Flux source controllers fetch repository content as an artifact. A Kustomization references that source, applies a selected path, and reports readiness."
+      ],
+      [
+        "Drift detection and self-healing",
+        "Choose how declared state responds to live drift",
+        "An emergency live edit can create a difference between the cluster and declared state. The difference may be intentional, transient, or a configuration error."
+      ],
+      [
+        "Image updaters",
+        "Propose image changes through release policy",
+        "A registry often receives more tags than production should consume. An updater can watch image metadata and propose changes under a controlled policy."
+      ],
+      [
+        "Recap",
+        "Use convergence and health as separate checks",
+        "GitOps separates versioned desired intent from cluster reconciliation. Controllers watch the intended state and show what is applied or drifting."
+      ]
+    ]
+  ],
+  "iac-pipelines": [
+    "iac-pipelines",
+    "Infrastructure as Code Pipelines",
+    [
+      [
+        "Overview",
+        "Make infrastructure changes inspectable",
+        "Infrastructure CI uses a plan to describe changes in configuration and existing resources. A plan can contain sensitive data or become outdated as state changes."
+      ],
+      [
+        "Terraform plan on PR",
+        "Preview a proposed infrastructure difference",
+        "A speculative plan lets reviewers see what the change may create, update, or destroy. It may contact the configured state backend and provider APIs."
+      ],
+      [
+        "Apply after approval",
+        "Apply the approved plan from the intended revision",
+        "Terraform can save a non-speculative plan for later application. Its file may contain sensitive values and the specific planned actions."
+      ],
+      [
+        "State and locking",
+        "Coordinate writes to the selected state",
+        "Terraform state maps configuration to actual resources. Remote state supports team coordination, and a backend with locking can prevent conflicting writes."
+      ],
+      [
+        "Policy checks",
+        "Evaluate a planned change against approved rules",
+        "Infrastructure policy can catch a change that violates account, network, or ownership requirements before any resource is modified."
+      ],
+      [
+        "Recap",
+        "Plan deliberately and write state under control",
+        "Infrastructure pipelines turn a proposed change into a preview, a policy result, and an approved state update. Each transition should identify its scope and owner."
+      ]
+    ]
+  ],
+  "observability-feedback": [
+    "observability-feedback",
+    "Observability and Feedback",
+    [
+      [
+        "Overview",
+        "Make the release observable from commit to service",
+        "A green build is only one event in delivery. You still need to see the deployed version, observe its effect, and connect incidents with what changed."
+      ],
+      [
+        "Pipeline metrics and DORA",
+        "Keep CI timing and delivery outcomes distinct",
+        "Queue and build duration expose delays in the execution path. DORA’s service-level metrics describe throughput and instability of changes reaching production."
+      ],
+      [
+        "Notifications",
+        "Send the right signal to its owner",
+        "Repeated notifications about every success can hide the failure that needs action. Every alert should identify its scope, likely owner, and supporting evidence."
+      ],
+      [
+        "Deployment markers",
+        "Align changes with runtime telemetry",
+        "A spike on a graph is hard to interpret when it is detached from the deployment timeline. A deployment event can put the change into view."
+      ],
+      [
+        "Post-deploy verification",
+        "Confirm the service and the observed identity",
+        "A rollout can converge while an application responds differently from what users expect. Verification needs a bounded user-visible check and telemetry."
+      ],
+      [
+        "Automated rollback",
+        "Revert only on a defined signal",
+        "Automated rollback needs a known-good target, a clear trigger, and a verification plan. Brief spikes or stale signals can otherwise create oscillating releases."
+      ],
+      [
+        "Recap",
+        "Complete the loop with a decision and evidence",
+        "The deployment record provides context and service telemetry shows whether the change behaved as expected."
+      ]
+    ]
+  ],
+  "pipeline-operations": [
+    "pipeline-operations",
+    "Pipeline Operations and Governance",
+    [
+      [
+        "Overview",
+        "Operate CI as a service",
+        "Growing demand makes CI queues, flaky runners, and control gaps visible. Treat the pipeline platform like a production service with owners and measurable reliability."
+      ],
+      [
+        "Self-hosted runner scaling",
+        "Add capacity within a defined trust boundary",
+        "Autoscaling adds or removes runners as demand changes. Persistent reuse can leave state behind, and scaling requires isolation, capacity limits, and network controls."
+      ],
+      [
+        "Cost control",
+        "Reduce unnecessary work before shrinking coverage",
+        "Billing may reflect runner minutes, provisioned infrastructure, or artifact retention. An optimization is useful when it reduces spend while preserving trust in the result."
+      ],
+      [
+        "Audit and compliance",
+        "Preserve evidence for authorized changes",
+        "An audit needs to reconstruct who approved a change, what was tested, and which artifact was deployed under which policy."
+      ],
+      [
+        "Reusable templates",
+        "Standardize controls while versioning their changes",
+        "Copying the same release rule into many repositories leads to inconsistent fixes and policy drift. A template centralizes a controlled set of steps."
+      ],
+      [
+        "Troubleshooting failures",
+        "Start from the first useful failing signal",
+        "A green build that fails in deployment may be a credentials or environment problem. Separate queue, runner startup, build, and release symptoms before making changes."
+      ],
+      [
+        "Recap",
+        "Build an operating practice around delivery",
+        "Healthy pipeline operations combine measured performance with clear access, change, and recovery policies."
+      ]
+    ]
+  ],
+  "capstone": [
+    "capstone",
+    "Capstone",
+    [
+      [
+        "Overview",
+        "Define the release and its recovery evidence",
+        "The checkout team is releasing a small cart change. The rollout must demonstrate traceability through source, test, scan, environment approval, and runtime verification."
+      ],
+      [
+        "End-to-end pipeline",
+        "Release checkout, detect a regression, and recover",
+        "Run the reviewed commit through build, tests, and defensive image scanning. Publish its qualified image, verify staging, and wait for approval before production."
+      ],
+      [
+        "Recap",
+        "Keep an audit trail of both outcomes",
+        "The pipeline checked the original revision, qualified its exact output, and recorded an approved release. Monitoring then exposed a regression that only appeared after rollout."
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "temporaryLocalMfaSkip": true,
+  "liveManagementStatusConfirmed": true,
+  "liveAdminContextConfirmed": true,
+  "authenticatorRecordsPreservedAfterRestart": true,
+  "productionBuildPassed": true,
+  "backendTestsPerCopy": 197,
+  "uiChecks": 110,
+  "catalogChecks": 6,
+  "restore": "Restart API without LOCAL_SKIP_MFA=1"
+}

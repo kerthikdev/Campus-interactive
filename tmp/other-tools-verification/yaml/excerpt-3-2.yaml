@@ -1,0 +1,4 @@
+stages:
+- stage: Check
+  jobs:
+  - job: Test

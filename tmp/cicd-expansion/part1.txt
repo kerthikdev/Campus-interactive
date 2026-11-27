@@ -1,0 +1,139 @@
+@ software-delivery § Software Delivery Basics § Follow a small change from intake through rollout and customer feedback. § 14
+# Overview § A release starts with a change
++ A checkout bug reaches support. The team needs to reproduce it, agree on the expected behavior, and deliver a fix customers can verify.
++ Track the change from acceptance criteria to a versioned build, rollout, and outcome. Record what happened so the next release is easier.
+! A release record links the problem, the exact build, and the evidence that it worked.
+- Intake § file § Checkout ticket § ready § triaged § The ticket captures a reproducible symptom and success criteria. § # Example ticket: cart persists after refresh ¦ # Expected: the cart survives reload
+- Deliver § worker § Release workflow § running § building § Review, checks, and packaging prepare a specific release candidate. § # Example release record ¦ commit: reviewed change ¦ candidate: checkout 1.4.1
+- Observe § monitor § Checkout health § passed § verified § The rollout is verified against checkout behavior and service health. § # Example verification ¦ smoke: cart persists ¦ checkout errors: baseline
+# SDLC and release flow § Connect SDLC phases to a release
++ Implementation is one phase in the software development lifecycle. Planning, design, verification, deployment, and maintenance feed changes into one another.
++ Give a small change reviewable acceptance criteria, verify those criteria before packaging, and use production feedback to decide the next change.
+! Trace delivery by revision and observed behavior rather than by completion of a checklist alone.
+- Plan § file § Acceptance criteria § ready § scoped § Planning defines the expected behavior and how the team will know it works. § # Acceptance: saved cart returns after refresh ¦ # Check an empty cart as well
+- Validate § worker § Review and tests § running § checking § Implementation is reviewed and checked against the acceptance criteria. § $ npm test ¦ # Project test script covers empty and saved carts
+- Release § monitor § Feedback loop § passed § measured § The release is observed and feedback can create a new planning item. § # Example: rollout complete ¦ # Follow-up: measure slower mobile checkouts
+# Environments § Give each environment a purpose
++ Developers iterate quickly in dev, test verifies behavior, and staging exercises the candidate under production-like settings before exposure to production traffic.
++ Promote the same candidate through these environments. Separate settings, identities, access, and test data at the environment boundary.
+! A passing staging check is useful when it verifies the same artifact and relevant conditions.
+- Develop § server § Dev § ready § iterating § Development isolates experiments and provides fast feedback. § # Example environment: dev ¦ # Local test data
+- Test § server § Test § running § checking § The test environment exercises the candidate against controlled dependencies. § # Example check: API integration suite ¦ # Uses a disposable database
+- Stage § server § Staging § passed § qualified § Staging checks the release candidate against production-like configuration. § # Example: candidate 1.4.1 ¦ smoke: passed
+- Ship § server § Production § passed § live § Production serves the verified artifact with its own access and configuration. § # Example: candidate 1.4.1 ¦ traffic: monitored
+# Manual vs automated releases § Make repeated release steps predictable
++ A runbook asks engineers to upload a ZIP, choose a target, and restart a service. Manual choices can select a different file from the one QA checked.
++ A versioned pipeline repeats preparation and verification consistently. An explicit approval can still control when the candidate is released.
+! Automate work that must be repeatable and retain an approval where the risk calls for judgment.
+- Handoff § file § Release ZIP § ready § sent § A manually named archive carries little evidence about the build that produced it. § # Illustrative file: release-final.zip ¦ # Release revision is missing
+- Reject § gateway § Version check § failed § ambiguous § The missing identifier blocks a reliable comparison with the tested candidate. § ! Example: cannot establish tested revision ¦ # Halt the transfer
+- Repeat § worker § Versioned pipeline § passed § reproducible § The automated path records the build identity and reruns its repeatable checks. § $ sha256sum checkout.tgz ¦ # Store the real checksum with the build
+# DevOps and shift-left § Move feedback closer to the change
++ Teams lose time when development hands a finished feature to another group that discovers release problems for the first time. Shared ownership brings operations and developers into the same loop.
++ Use fast pull-request checks for early feedback and keep production monitoring for behavior that only real traffic reveals.
+! Shift-left adds earlier feedback while continuing to measure the release in production.
+- Propose § file § Pull request § ready § opened § Developers and operators agree on the rollout risks before merging. § # PR review: name owner and rollback criteria ¦ # Compare with the last release
+- Check § worker § Required check § running § testing § A fast check exposes a contract regression before the change merges. § $ npm test ¦ # Example: contract suite in the project test script
+- Follow up § monitor § Production signals § passed § observed § Shared telemetry helps the team confirm the outcome and improve the next check. § # Example review: latency stable ¦ # Add a missed edge case to CI
+# Recap § Trace the release evidence
++ A useful release links a work item to the versioned output and the checks that qualified it. That link helps a team answer what changed during an incident.
++ Start the next lesson with a small tracked change. Git provides the revision identity that the pipeline uses for review, builds, and promotion.
+! Keep the change, artifact identity, and release verification together.
+- Record § file § Reviewed change § ready § recorded § The proposed behavior is tied to a reviewable change. § $ git log -1 --oneline ¦ # Use the checked-out revision in the release record
+- Verify § pkg § Tested artifact § running § validating § A test suite and a checksum qualify the artifact. § $ sha256sum checkout.tgz ¦ # Compare against the recorded checksum
+- Learn § monitor § Release report § passed § measured § A report closes the loop with evidence from production. § # Example release report ¦ acceptance: passed ¦ rollout: verified
+
+@ git-for-cicd § Git for CI/CD § Connect repository history, branch policies, and repository events to trustworthy pipeline runs. § 16
+# Overview § Make the revision the unit of work
++ Two builds called latest may correspond to different files. A revision identifier gives CI and reviewers an exact snapshot to discuss.
++ Start from the checked-out commit, select which events should trigger work, and publish checks associated with that revision.
+! Record the input revision and the output artifact identity as different fields.
+- Identify § file § Commit § ready § recorded § Git identifies the input snapshot with its commit object ID. § $ git rev-parse HEAD ¦ # Record the full ID emitted by your checkout
+- Trigger § worker § CI run § running § checking § A repository event starts checks for the selected snapshot. § # Example: pull request opened ¦ workflow: verify
+- Report § monitor § Revision checks § passed § attached § The results attach to the tested revision for review. § $ gh pr checks ¦ # Inspect the active PR’s reported checks
+# Branching strategies § Choose the branch lifetime you can maintain
++ Trunk-based development integrates frequently through very short branches or directly by policy. GitHub Flow commonly uses short feature branches, review, and merging into the default branch.
++ GitFlow has additional develop and release or hotfix branches in its classic model. More long-lived branches create more merge paths and CI targets.
+! Make every long-lived branch earn its maintenance and integration cost.
+- Integrate § file § Trunk-based § ready § frequent § Frequent trunk integration keeps changes close to the shared baseline. § # Example: short-lived change integrated into main
+- Review § gateway § GitHub Flow § running § in review § The feature branch gets reviewed and checked before merging to main. § $ git switch -c fix/cart-refresh ¦ # Open a small pull request after pushing
+- Stabilize § file § GitFlow § passed § release branch § A GitFlow release branch supports a separate stabilization path. § # Classic GitFlow example ¦ feature → develop → release → main
+# Pull requests and protection § Require evidence before merging
++ A branch rule can require review and successful checks. Without an explicit rule, a green check displayed on a pull request can be advisory.
++ Match required checks to job names that report on each eligible change. Run a representative failing PR to confirm the merge boundary works.
+! Test both the passing and blocked path when enabling required checks.
+- Propose § file § Pull request § ready § opened § The pull request makes the proposed merge and its checks visible. § $ gh pr view ¦ # Review base branch and requested reviewers
+- Check § worker § Required CI § failed § tests failed § The failed CI check supplies the evidence that should stop merging. § $ gh pr checks ¦ # Illustrative test status: failed
+- Protect § gateway § Branch policy § passed § merge blocked § The branch rule prevents merging while the required check is failing. § # Example rule: require test and one review ¦ # Confirm merge is unavailable
+# Conventional commits § Encode intent in the commit header
++ Consistent commit prefixes let release tooling distinguish a backward-compatible fix from a new feature or a breaking change.
++ Use a type with an optional scope and a short subject. Document breaking changes explicitly according to the release convention configured by your team.
+! Keep the commit description accurate and let release tooling read the agreed convention.
+- Repair § file § fix commit § ready § patch intent § A fix header describes a backward-compatible correction. § $ git log -1 --format=%s ¦ fix(cart): restore quantity after refresh
+- Extend § file § feat commit § passed § minor intent § A feature header signals a compatible addition under common release rules. § # Illustrative commit subject ¦ feat(cart): add saved lists
+- Break § gateway § Breaking change § running § review impact § A marked breaking change requires review of consumer impact before releasing. § # Illustrative commit subject ¦ feat(api)!: remove legacy cart endpoint
+# Webhooks § Turn a repository event into a queued run
++ A webhook delivers an HTTP event to a configured receiver. Delivery status and application processing can fail independently, so inspect both.
++ Validate that the sender is trusted, account for retries with an event identifier, and queue work for the revision in the event payload.
+! Use the event revision and delivery identity so a retry does not produce duplicate work.
+- Publish § file § Git push § ready § emitted § The push produces an event containing the new repository revision. § # Illustrative push event ¦ ref: refs/heads/main ¦ delivery: example-04
+- Receive § gateway § Webhook intake § running § accepted § The receiver authenticates the delivery and queues the selected work. § # Example delivery response ¦ HTTP 202 Accepted
+- Check § worker § Revision run § passed § queued once § The queue deduplicates retries of the same delivery. § # Example CI record ¦ delivery example-04: already queued
+# Monorepo vs polyrepo § Match CI selection to repository ownership
++ A monorepo places related projects under one repository and can review cross-project changes together. It needs a way to decide which checks are affected.
++ A polyrepo model gives components independent repository histories, but cross-component contract changes need coordination. Choose and document the boundaries CI must respect.
+! A changed-path rule must also account for shared code and transitive dependents.
+- Detect § file § Changed paths § ready § classified § The pull-request diff identifies which repository paths changed. § $ git diff --name-only origin/main...HEAD ¦ # Example: packages/catalog/src/router.js
+- Select § worker § Affected projects § running § scoped § The monorepo selects the changed project and relevant dependents. § # Example impact: catalog + storefront ¦ # Include shared-library consumers
+- Coordinate § gateway § Component boundaries § passed § verified § Separate repositories use shared contracts to coordinate independent releases. § # Example polyrepo check ¦ catalog API contract: storefront consumer passed
+# Recap § From Git event to a merge decision
++ Start with the right commit, trigger the checks appropriate to the change, and apply a merge policy to the result.
++ Branching and repository layout determine which checks exist. Build tools next turn that reviewed snapshot and its locked dependencies into an artifact.
+! Associate the event, selected checks, review policy, and artifact with the source revision.
+- Select § file § Revision § ready § identified § The snapshot is identified before CI starts. § $ git rev-parse HEAD ¦ # Capture the checked-out commit
+- Validate § worker § Scoped checks § running § checking § The workflow runs checks selected for the change and its dependents. § $ gh pr checks ¦ # Required checks are configured by policy
+- Merge § gateway § Protected main § passed § eligible § Reviews and passing checks qualify the pull request to merge. § # Example merge record ¦ required checks: pass ¦ review: pass
+
+@ build-systems § Build Systems and Dependencies § Choose a build tool, record dependency inputs, and promote a reproducible output. § 14
+# Overview § Inventory the inputs before compiling
++ Two runners can build the same revision and produce different results when the compiler, dependencies, or build flags differ.
++ Use reviewed manifests, lockfiles where supported, and pinned build tooling. Verify the output identity instead of assuming equal source implies equal bytes.
+! Track the revision, dependency resolution, toolchain, and build settings.
+- Declare § file § Build inputs § ready § inventoried § The build starts with versioned source and declared inputs. § # Example inputs ¦ package.json ¦ package-lock.json ¦ pinned toolchain
+- Install § storage § Resolved dependencies § running § restoring § The runner installs from the recorded dependency resolution. § $ npm ci ¦ # Run in the project with its lockfile
+- Output § pkg § Build artifact § passed § produced § The build records a candidate that downstream jobs can identify and verify. § $ sha256sum app.tgz ¦ # Save output checksum with the build metadata
+# Build tools § Use the project’s native build contract
++ npm scripts orchestrate JavaScript builds, Maven and Gradle drive common JVM builds, pip installs Python packages, and Go resolves modules for its build and test commands.
++ Prefer the repository’s documented invocation. A wrapper pins its build tool version; Python dependency installation and wheel creation are distinct operations.
+! Run the same documented command in CI that a teammate can run in a clean checkout.
+- JavaScript § worker § npm scripts § ready § configured § Repository scripts provide stable names for installation and build tasks. § $ npm ci ¦ $ npm run build
+- JVM § worker § Maven and Gradle § running § compiling § Checked-in wrappers select the team’s build tool before compiling and verifying. § # Choose the matching project wrapper ¦ $ ./mvnw verify ¦ $ ./gradlew build
+- Python and Go § pkg § Packages and binaries § passed § produced § Python separates dependency installation from a wheel build, while Go builds declared packages. § # Run each pair in its matching project ¦ $ python -m pip install -r requirements.txt ¦ $ python -m build --wheel ¦ $ go build ./...
+# Lockfiles and reproducibility § Reproduce a known dependency graph
++ A version range can resolve differently over time. A lockfile records the selected versions so a fresh runner can start from a reviewed graph.
++ Enforce locked installation and capture the toolchain separately. Deterministic byte-for-byte builds also depend on flags, timestamps, platform, and inputs generated outside the lockfile.
+! Treat a dependency-lock change as a reviewed change to the build input.
+- Inspect § file § Manifest and lock § ready § reviewed § The manifest and lockfile are reviewed together before the run. § $ git diff -- package.json package-lock.json ¦ # Review dependency and resolution changes together
+- Enforce § gateway § Locked install § running § validating § npm ci refuses a dependency manifest that disagrees with the lockfile. § $ npm ci ¦ # Illustrative mismatch: npm ci requires matching lock metadata
+- Record § pkg § Output checksum § passed § captured § The build saves its checksum and the toolchain version for comparison. § $ node --version ¦ $ sha256sum app.tgz
+# Caching and mirrors § Accelerate installs without changing their inputs
++ Repeated package downloads slow down builds. A cache reuses previously downloaded dependencies; a mirror or proxy supplies packages from a controlled endpoint.
++ Include the dependency lock and useful runtime dimensions in cache keys. Configure the trusted package source and retain integrity verification on cache hits and misses.
+! A cache miss should change duration while leaving the dependency resolution intact.
+- Key § file § Dependency lock § ready § keyed § The pipeline derives a key from the reviewed dependency lock. § $ sha256sum package-lock.json ¦ # Combine the result with platform and runtime if relevant
+- Fetch § storage § Package mirror § running § restoring § Cache misses fetch from the approved package endpoint. § $ npm config get registry ¦ # Check the configured team registry
+- Verify § worker § Clean install § passed § locked § The clean install runs after restore and enforces the same lock inputs. § $ npm ci ¦ # A warm cache still runs the install
+# Build once, run anywhere § Promote one artifact within its runtime contract
++ Rebuilding a release per environment can introduce a dependency or compiler change after testing. Portability also depends on the supported architecture and runtime.
++ Build for the intended target, publish the qualified artifact, and promote its identity through accounts or environments while injecting their settings separately.
+! Verify the runtime contract and compare artifact identity during every promotion.
+- Package § pkg § Candidate build § ready § packaged § The build publishes for an explicitly supported platform and runtime. § $ docker build --platform linux/amd64 -t checkout:ci . ¦ # Illustrative local image
+- Promote § storage § Release registry § running § copying § The registry stores the tested artifact and exposes its full content identity. § $ docker buildx imagetools inspect "$IMAGE" ¦ # Set IMAGE to the published registry reference
+- Run § server § Target runtime § passed § same build § The target starts the approved image and injects its own settings at deploy time. § # Deploy the recorded repository plus digest ¦ # Configure environment values separately
+# Recap § Provenance makes builds comparable
++ Compare the source revision, resolved dependencies, and compiler settings when two builds differ. A cache should speed up known inputs rather than decide what goes into a release.
++ Attach the output identity to the run, then verify the identity whenever it is consumed. Tool-specific CI lessons next show how a runner records those steps.
+! Diagnose reproducibility from inputs first and prove the result with its output identity.
+- Review § file § Versioned inputs § ready § selected § The pipeline starts with committed build settings and dependency inputs. § $ git status --short ¦ # Check for unintended source changes
+- Rebuild § worker § Clean runner § running § building § A clean runner runs the documented command with the recorded tools. § $ npm ci ¦ $ npm run build
+- Compare § pkg § Artifact digest § passed § comparable § Checksums distinguish matching binaries from artifacts that need investigation. § $ sha256sum app.tgz ¦ # Compare with the checksum recorded for the original run

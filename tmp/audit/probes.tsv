@@ -1,0 +1,113 @@
+basics	uname --release	0	Linux
+basics	uname -o	0	Linux
+basics	uname -smr	0	Linux
+basics	uname -s	0	Linux
+basics	nproc --count	0	4
+basics	nproc	0	4
+basics	strace -e trace=openat,getdents64,write ls /etc	127	strace: command not found
+basics	ls Notes.txt	2	ls: cannot access 'Notes.txt': No such file or directory
+basics	whoami	0	alex
+basics	sudo whoami	0	root
+commands	ls -R projects	0	app.py
+commands	ls --help	2	ls: cannot access '--help': No such file or directory
+commands	man ls	0	ls: see "help" — the playground keeps manuals short. · On a real system: man ls
+commands	whatis ls	127	whatis: command not found
+commands	apropos directory	127	apropos: command not found
+commands	which ls	0	/usr/bin/ls
+commands	type ls	127	type: command not found
+commands	less notes.txt	127	less: command not found
+commands	echo "$HOME"	0	/home/alex
+commands	alias ll="ls -l"	127	alias: command not found
+commands	ll	127	ll: command not found
+commands	true; echo $?	127	true;: command not found
+commands	false || echo fallback	0	fallback
+commands	cat < notes.txt	1	cat: <: No such file or directory
+commands	ls missing 2> error.txt	2	ls: cannot access 'missing': No such file or directory
+commands	cat error.txt	0	
+commands	echo "$(pwd)"	0	$(pwd)
+commands	touch a.log b.log	0	
+commands	ls ?.log	2	ls: cannot access '?.log': No such file or directory
+commands	ls [ab].log	2	ls: cannot access '[ab].log': No such file or directory
+commands	echo "a b" | wc -w	0	2
+commands	clear	0	
+commands	hostname	0	web01
+commands	date	0	Wed Nov 25 09:00:00 UTC 2026
+commands	uptime	0	 09:41:02 up 12 days,  3:07,  1 user,  load average: 0.21, 0.34, 0.30
+files	touch audit1	0	
+files	cp -p audit1 audit2	0	
+files	diff audit1 audit2	127	diff: command not found
+files	rm -i audit1	0	
+files	ls audit1	2	ls: cannot access 'audit1': No such file or directory
+files	locate notes.txt	127	locate: command not found
+files	nano notes.txt	127	nano: command not found
+files	vim notes.txt	127	vim: command not found
+files	tar --help	2	tar: this simulation requires an archive with -f
+files	gzip --help	1	gzip: undefined: No such file or directory
+files	ln notes.txt linked.txt	0	
+files	stat linked.txt	0	  File: linked.txt ·   Size: 37    Inode: 10000 · Access: (0644/-rw-r--r--)  Uid: (1000/alex)  Gid: (1000/alex)
+files	ln -s notes.txt alias.txt	0	
+files	cat alias.txt	0	buy milk · deploy at 5pm · call the bank
+files	tree	0	. · ├── alias.txt -> notes.txt · ├── audit2 · ├── linked.txt · ├── notes.txt · └── projects ·     └── app.py
+users	who	127	who: command not found
+users	w	127	w: command not found
+users	last	127	last: command not found
+users	adduser --help	127	adduser: command not found
+users	sudo visudo -c	127	sudo: visudo: command not found
+users	ls /etc/skel	2	ls: cannot access '/etc/skel': No such file or directory
+users	sudo useradd -m -s /usr/sbin/nologin -d /home/build build	0	
+users	sudo chage -l build	0	Last password change		: Nov 22, 2026 · Account expires			: never · Minimum number of days between password change	: 0 · Maximum number of days between
+users	sudo usermod -e 1 build	0	
+users	cat /etc/login.defs	1	cat: /etc/login.defs: No such file or directory
+users	passwd -S alex	0	alex P 11/22/2026 0 99999 7 -1
+groups	sudo groupadd -g 2201 team	0	
+groups	sudo usermod -aG team alex	0	
+groups	id	0	uid=1000(alex) gid=1000(alex) groups=1000(alex),27(sudo),2201(team)
+groups	id alex	0	uid=1000(alex) gid=1000(alex) groups=1000(alex),27(sudo),2201(team)
+groups	newgrp team	127	newgrp: command not found
+groups	sudo gpasswd -d alex team	0	Removing user alex from group team
+permissions	touch audit.txt	0	
+permissions	getfacl audit.txt	127	getfacl: command not found
+permissions	setfacl -m u:alex:r-- audit.txt	127	setfacl: command not found
+permissions	namei -l /home/alex/audit.txt	127	namei: command not found
+permissions	bash -c 'true; echo $?'	127	bash: command not found
+processes	kill -l	0	1) SIGHUP   2) SIGINT   9) SIGKILL   15) SIGTERM   18) SIGCONT   19) SIGSTOP
+processes	echo $$	0	2817
+processes	sleep 300 &	0	[1] 3302
+processes	echo $!	0	$!
+processes	disown	127	disown: command not found
+processes	jobs	0	[1]+  Running    sleep 300 &
+processes	ulimit -a	127	ulimit: command not found
+processes	cat /proc/3120/status	1	cat: /proc/3120/status: No such file or directory
+processes	htop --version	1	htop: interactive controls are outside the simulation
+processes	uptime	0	 09:41:02 up 12 days,  3:07,  1 user,  load average: 0.21, 0.34, 0.30
+processes	free -h	0	               total        used        free      shared  buff/cache   available · Mem:           7.7Gi       2.1Gi       3.0Gi        52Mi       2.6G
+services	systemctl --version	0	systemd 255 (255.4-1ubuntu8.11) · +PAM +AUDIT +APPARMOR +SELINUX +SECCOMP +OPENSSL
+services	systemctl get-default	1	Unit .service could not be found.
+services	systemctl --failed	0	UNIT            LOAD   ACTIVE SUB     DESCRIPTION
+services	systemctl list-timers	1	Unit .service could not be found.
+services	service nginx status	127	service: command not found
+services	systemctl is-active nginx	0	active
+services	reboot --help	127	reboot: command not found
+services	shutdown --help	127	shutdown: command not found
+services	poweroff --help	127	poweroff: command not found
+packages	cat /etc/os-release	0	PRETTY_NAME="Ubuntu 24.04.1 LTS" · NAME="Ubuntu" · VERSION_ID="24.04"
+packages	apt --version	0	apt 2.7.14 (amd64)
+packages	apt-cache policy nginx	0	nginx: ·   Installed: (none) ·   Candidate: 1.24.0-2ubuntu7
+packages	apt list --upgradable	0	Listing...
+packages	apt-get -s upgrade	100	E: Only install simulation is supported in this lab
+packages	add-apt-repository --help	127	add-apt-repository: command not found
+rocky	cat /etc/os-release	0	PRETTY_NAME="Rocky Linux 9" · NAME="Rocky Linux" · VERSION_ID="9"
+rocky	dnf --version	0	4.14.0
+rocky	yum list installed	127	yum: command not found
+rocky	rpm -q nginx	1	package nginx is not installed
+disks	lsblk -b	1	lsblk: unrecognized option -b
+disks	lsblk -o NAME,SIZE	0	NAME    SIZE · sda     50G · ├─sda1  1G · └─sda2  49G · sdb     20G
+disks	ls /dev/disk/by-id	2	ls: cannot access '/dev/disk/by-id': No such file or directory
+disks	dmesg	127	dmesg: command not found
+disks	sudo smartctl -i /dev/sda	127	sudo: smartctl: command not found
+disks	sudo partprobe /dev/sdb	0	
+filesystems	sudo tune2fs -l /dev/sda2	127	sudo: tune2fs: command not found
+filesystems	resize2fs -h	127	resize2fs: command not found
+filesystems	findmnt /	0	TARGET  SOURCE     FSTYPE  OPTIONS · /       /dev/sda2  ext4    rw,relatime
+filesystems	df -h /	0	Filesystem  Size  Used  Avail  Use%  Mounted on · /dev/sda2   49G   3.6G  43G    8%    /
+filesystems	sudo findmnt --verify	0	Success, no errors or warnings detected

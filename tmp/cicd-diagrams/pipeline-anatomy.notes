@@ -1,0 +1,43 @@
+s1Laptop|The old script expects a local configuration file and fails when a clean environment lacks it.
+s1Trigger|The configured Git event starts a repeatable workflow from the checkout repository.
+s1Workflow|Stages group work and define which outputs and results later jobs require.
+s1Runner|A runner executes the job’s steps in its own environment and reports their result.
+s1Cache|The cache saves downloadable inputs to reduce repeated work across runs.
+s1Artifact|The artifact is build output that another job can download and verify.
+s1Deploy|Deployment installs the saved build after the required stages have completed.
+s2Push|A push event fires when commits reach a branch permitted by the workflow rules.
+s2Filter|Branch and path rules decide whether a matching event starts this workflow.
+s2Pr|Pull request events run checks on proposed changes before integration.
+s2Schedule|A schedule starts the job at configured times, independently of new commits.
+s2Manual|An authorized user can explicitly request a run when manual dispatch is configured.
+s2Run|The run records which event initiated the workflow and which jobs were scheduled.
+s3Build|The build job is the dependency shared by the unit and lint jobs.
+s3Unit|The unit job runs checkout tests and reports whether its required behavior passes.
+s3Steps|The ordered steps are commands and actions executed inside one job.
+s3Lint|The lint job checks code rules independently while the unit job runs in parallel.
+s3Join|The deploy dependency requires both test results, so a failed check leaves deploy skipped.
+s3Deploy|The deploy job can run after both required checks finish successfully.
+s4Job|The job request states the runner labels or execution environment that it needs.
+s4Queue|The queue holds jobs until a compatible runner is available to claim them.
+s4Hosted|The platform provides and maintains the hosted execution environment.
+s4Self|The team operates the self-hosted runner and is responsible for its isolation and upkeep.
+s4Fresh|An ephemeral runner accepts a single job and deregisters after it is done.
+s4Result|The runner supplies the result and logs used to inspect a completed or failed job.
+s5Build|The build workspace contains the files created by the build commands.
+s5Upload|An upload step transfers the versioned archive from the build workspace to artifact storage.
+s5Store|The artifact store holds the archive by run and name until retention expires.
+s5Deploy|The deploy job starts in a separate workspace and receives its build through the artifact handoff.
+s5Download|The download step restores the specific published artifact required by the deploy job.
+s5Digest|The deploy job compares the recovered bytes with the expected checksum.
+s6Lock|The dependency lockfile records the package selection and provides a stable input for the cache key.
+s6Key|The cache key combines the lockfile hash with environment information to choose reusable downloads.
+s6Cache|The npm cache holds downloaded packages and can start empty without changing the selected versions.
+s6Registry|The package registry supplies dependencies that are missing from the local download cache.
+s6Install|The clean install re-creates dependencies from the lockfile after either a cache hit or miss.
+s6Ready|The build starts from the chosen dependency versions regardless of whether downloads were reused.
+s7Trigger|A configured event starts the workflow and determines the source revision.
+s7Job|An ordered group of steps defines the work done inside each pipeline job.
+s7Runner|The runner provides the environment and executes the job assigned to it.
+s7Cache|Reusable dependency downloads save time when another run uses a compatible lockfile and platform.
+s7Output|The versioned build output carries the tested release between otherwise separate jobs.
+s7Deploy|Deployment checks the published release after it installs the verified artifact.

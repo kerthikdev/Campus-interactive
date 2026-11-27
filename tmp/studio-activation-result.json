@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "path": "/api/health",
+      "status": 200
+    },
+    {
+      "path": "/api/ready",
+      "status": 200
+    },
+    {
+      "path": "/api/classroom-plus/personal-boards",
+      "status": 401
+    },
+    {
+      "path": "/api/classroom-plus/ai/settings",
+      "status": 401
+    },
+    {
+      "path": "/api/classroom-plus/public-view",
+      "status": 404
+    }
+  ],
+  "usersPreserved": 15,
+  "existingTablesPreserved": 89,
+  "newTables": [
+    "classroom_ai_settings",
+    "classroom_collaboration_rooms",
+    "classroom_presence",
+    "classroom_public_snapshots"
+  ],
+  "originalDatabaseFilesUnchanged": true
+}

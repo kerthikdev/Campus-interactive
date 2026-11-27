@@ -1,0 +1,8 @@
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata: {name: checkout-example, namespace: ci}
+spec:
+  pipelineRef: {name: checkout}
+  workspaces:
+    - name: source
+      persistentVolumeClaim: {claimName: checkout-src}

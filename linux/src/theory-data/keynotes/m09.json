@@ -1,0 +1,640 @@
+{
+  "m09/overview/s1": {
+    "keyNotes": [
+      "Beginner → Intermediate → Advanced → Production DevOps / Cloud / SRE.",
+      "/var/log directory structure.",
+      "Lab safety: Use a disposable VM for configuration and rotation exercises."
+    ],
+    "takeaway": "Beginner → Intermediate → Advanced → Production DevOps / Cloud / SRE."
+  },
+  "m09/p1/s1": {
+    "keyNotes": [
+      "Logs are one of the three commonly discussed observability signals, alongside metrics and traces.",
+      "Logs — What happened? · Connection refused.",
+      "Metrics — How much, how often, how fast? · CPU 95%, error rate 8%."
+    ],
+    "takeaway": "Logs are one of the three commonly discussed observability signals, alongside metrics and traces."
+  },
+  "m09/p1/s2": {
+    "keyNotes": [
+      "Journal and /var/log files.",
+      "Hardware, drivers, OOM.",
+      "SSH, cron, Docker."
+    ],
+    "takeaway": "Not every application writes to journald."
+  },
+  "m09/p2/s1": {
+    "keyNotes": [
+      "/var/log is the standard location for many Linux system and application log files.",
+      "A modern system may store relevant messages only in the systemd journal rather than in a traditional text file.",
+      "/var/log/syslog — General system messages on many Debian/Ubuntu systems."
+    ],
+    "takeaway": "/var/log is the standard location for many Linux system and application log files.",
+    "remember": "sudo du -sh /var/log"
+  },
+  "m09/p2/s2": {
+    "keyNotes": [
+      "journalctl is a good first choice across both distributions.",
+      "General service logs — journalctl · journalctl.",
+      "SSH logs — journalctl -u ssh · journalctl -u sshd."
+    ],
+    "takeaway": "journalctl is a good first choice across both distributions."
+  },
+  "m09/p2/s3": {
+    "keyNotes": [
+      "tail -F is particularly useful when logrotate renames an old file and creates a new one.",
+      "tail -n 50 /var/log/example.log shows the end of the input or follows updates with -f.",
+      "Display an entire small log — cat /var/log/example.log."
+    ],
+    "takeaway": "tail -F is particularly useful when logrotate renames an old file and creates a new one.",
+    "remember": "tail -n 50 /var/log/example.log"
+  },
+  "m09/p2/s4": {
+    "keyNotes": [
+      "grep \"ERROR\" /var/log/example.log selects matching lines.",
+      "grep -C 5 \"connection refused\" /var/log/example.log selects matching lines.",
+      "sudo grep -R \"permission denied\" /var/log/myapp/ selects matching lines."
+    ],
+    "takeaway": "grep \"ERROR\" /var/log/example.log selects matching lines.",
+    "remember": "grep \"ERROR\" /var/log/example.log"
+  },
+  "m09/p3/s1": {
+    "keyNotes": [
+      "systemd-journald is a logging service that collects and stores journal records.",
+      "The Linux kernel.",
+      "Service stdout and stderr streams."
+    ],
+    "takeaway": "systemd-journald is a logging service that collects and stores journal records."
+  },
+  "m09/p3/s2": {
+    "keyNotes": [
+      "The journal contains fields such as _SYSTEMD_UNIT, _PID, _UID, PRIORITY, and timestamps.",
+      "Structured metadata — Often plain-text lines.",
+      "Query using journalctl — Query using tail, grep, awk."
+    ],
+    "takeaway": "The journal contains fields such as _SYSTEMD_UNIT, _PID, _UID, PRIORITY, and timestamps."
+  },
+  "m09/p3/s3": {
+    "keyNotes": [
+      "The latter command depends on the installed systemd version.",
+      "systemctl status systemd-journald reports the named unit’s current state.",
+      "Check journald status — systemctl status systemd-journald."
+    ],
+    "takeaway": "The latter command depends on the installed systemd version.",
+    "remember": "systemctl status systemd-journald"
+  },
+  "m09/p4/s1": {
+    "keyNotes": [
+      "Volatile journal data commonly lives in /run/log/journal/.",
+      "The journal’s volatile runtime data can disappear on reboot.",
+      "Use persistent journal storage when incident review needs records from previous boots."
+    ],
+    "takeaway": "Volatile journal data commonly lives in /run/log/journal/."
+  },
+  "m09/p4/s2": {
+    "keyNotes": [
+      "The persistent journal commonly stores files under /var/log/journal/.",
+      "Persistent journal storage can retain records from earlier boots.",
+      "Retention and available disk space still limit the history under /var/log/journal/."
+    ],
+    "takeaway": "The persistent journal commonly stores files under /var/log/journal/."
+  },
+  "m09/p4/s3": {
+    "keyNotes": [
+      "On a lab VM, first inspect the effective configuration.",
+      "SystemMaxUse and SystemKeepFree are retention controls, not absolute guarantees that storage usage will always remain below a fixed number under every condition.",
+      "Production consideration: Journal persistence is useful, but local storage can still be lost with the server."
+    ],
+    "takeaway": "On a lab VM, first inspect the effective configuration.",
+    "remember": "sudo mkdir -p /etc/systemd/journald.conf.d"
+  },
+  "m09/p5/s1": {
+    "keyNotes": [
+      "journalctl queries records kept by systemd-journald.",
+      "Running journalctl without filters shows the accessible journal history.",
+      "Start with journalctl for a broad view, then narrow the query when the history is large."
+    ],
+    "takeaway": "journalctl queries records kept by systemd-journald."
+  },
+  "m09/p5/s2": {
+    "keyNotes": [
+      "journalctl -n 50 shows the requested number of recent journal entries.",
+      "Show recent logs — journalctl -n 50.",
+      "Use journalctl filters to narrow the output to the relevant time or source."
+    ],
+    "takeaway": "journalctl -n 50 shows the requested number of recent journal entries.",
+    "remember": "journalctl -n 50"
+  },
+  "m09/p5/s3": {
+    "keyNotes": [
+      "sudo journalctl -f follows new journal entries as they arrive.",
+      "The -f query stays running while new records are written.",
+      "Stop the journalctl follow session with Ctrl+C after collecting the relevant events."
+    ],
+    "takeaway": "sudo journalctl -f follows new journal entries as they arrive."
+  },
+  "m09/p5/s4": {
+    "keyNotes": [
+      "sudo journalctl -u ssh.service queries the systemd journal.",
+      "Ubuntu SSH — sudo journalctl -u ssh.service.",
+      "Amazon Linux SSH — sudo journalctl -u sshd.service."
+    ],
+    "takeaway": "sudo journalctl -u ssh.service queries the systemd journal.",
+    "remember": "sudo journalctl -u ssh.service"
+  },
+  "m09/p5/s5": {
+    "keyNotes": [
+      "If the previous boot is not available, persistent journal storage may not have been enabled or those records may have expired.",
+      "journalctl -b queries the systemd journal.",
+      "Current boot — journalctl -b."
+    ],
+    "takeaway": "If the previous boot is not available, persistent journal storage may not have been enabled or those records may have expired.",
+    "remember": "journalctl -b"
+  },
+  "m09/p5/s6": {
+    "keyNotes": [
+      "journalctl --since \"30 minutes ago\" queries the systemd journal.",
+      "journalctl --since \"today\" queries the systemd journal.",
+      "Filter by time — journalctl --since \"30 minutes ago\"."
+    ],
+    "takeaway": "journalctl --since \"30 minutes ago\" queries the systemd journal.",
+    "remember": "journalctl --since \"30 minutes ago\""
+  },
+  "m09/p5/s7": {
+    "keyNotes": [
+      "journalctl -p err -b applies a priority threshold to the journal query.",
+      "Filter by priority — journalctl -p err -b.",
+      "Show warnings and more severe messages — journalctl -p warning -b."
+    ],
+    "takeaway": "journalctl -p err -b applies a priority threshold to the journal query.",
+    "remember": "journalctl -p err -b"
+  },
+  "m09/p5/s8": {
+    "keyNotes": [
+      "journalctl _PID=1234 filters by the process ID stored with each record.",
+      "Use the _PID field rather than searching message text for 1234.",
+      "When a PID may have been reused, combine the journal PID filter with a time or boot filter."
+    ],
+    "takeaway": "journalctl _PID=1234 filters by the process ID stored with each record."
+  },
+  "m09/p5/s9": {
+    "keyNotes": [
+      "The executable path must match the actual process metadata.",
+      "journalctl _EXE=/usr/sbin/sshd filters entries by the recorded executable path.",
+      "Filter by executable — journalctl _EXE=/usr/sbin/sshd."
+    ],
+    "takeaway": "The executable path must match the actual process metadata.",
+    "remember": "journalctl _EXE=/usr/sbin/sshd"
+  },
+  "m09/p5/s10": {
+    "keyNotes": [
+      "journalctl -o short-iso queries the systemd journal.",
+      "journalctl -u myapp -o json queries the systemd journal.",
+      "journalctl -u myapp -n 100 --no-pager queries the systemd journal."
+    ],
+    "takeaway": "journalctl -o short-iso queries the systemd journal.",
+    "remember": "journalctl -o short-iso"
+  },
+  "m09/p5/s11": {
+    "keyNotes": [
+      "Filter nginx.service with -u to isolate records from that service.",
+      "Use -p warning to include warning and more severe priorities.",
+      "Combine the one-hour window with --no-pager to produce a focused incident transcript."
+    ],
+    "takeaway": "Filter nginx.service with -u to isolate records from that service."
+  },
+  "m09/p6/s1": {
+    "keyNotes": [
+      "Use the query builder below to select a service, time window, minimum severity and whether to follow new logs.",
+      "Review the generated command, then copy it to your own Linux lab.",
+      "sudo journalctl -u nginx.service -p warning --since \"1 hour ago\" --no-pager queries the systemd journal."
+    ],
+    "takeaway": "Use the query builder below to select a service, time window, minimum severity and whether to follow new logs.",
+    "remember": "sudo journalctl -u nginx.service -p warning --since \"1 hour ago\" --no-pager"
+  },
+  "m09/p7/s1": {
+    "keyNotes": [
+      "Before systemd became widespread, Unix and Linux systems commonly relied on syslog-style logging infrastructure.",
+      "rsyslog is a widely used logging daemon that can receive, filter, store, and forward log messages.",
+      "On some systems, rsyslog is not installed or enabled by default."
+    ],
+    "takeaway": "Before systemd became widespread, Unix and Linux systems commonly relied on syslog-style logging infrastructure.",
+    "remember": "systemctl status rsyslog"
+  },
+  "m09/p7/s2": {
+    "keyNotes": [
+      "Start with /etc/rsyslog.conf to find the main rsyslog settings.",
+      "Look in /etc/rsyslog.d/ for message-routing fragments.",
+      "Check whether /etc/rsyslog.conf includes the fragment directory before assuming a rule is active."
+    ],
+    "takeaway": "Start with /etc/rsyslog.conf to find the main rsyslog settings."
+  },
+  "m09/p7/s3": {
+    "keyNotes": [
+      "Syslog facility identifies the source category, such as auth or kern.",
+      "Syslog severity identifies urgency, such as info, warning, or err.",
+      "The authpriv.* selector sends matching authentication messages to /var/log/secure in the example."
+    ],
+    "takeaway": "Syslog facility identifies the source category, such as auth or kern."
+  },
+  "m09/p7/s4": {
+    "keyNotes": [
+      "journalctl -t linux-lab -n 10 queries the systemd journal.",
+      "Generate a test log with logger — logger -t linux-lab \"This is a test log message\".",
+      "Generate an error-priority message — logger -p user.err -t linux-lab \"Simulated application error\"."
+    ],
+    "takeaway": "journalctl -t linux-lab -n 10 queries the systemd journal.",
+    "remember": "journalctl -t linux-lab -n 10"
+  },
+  "m09/p7/s5": {
+    "keyNotes": [
+      "Many production environments use journald for local collection and a separate agent or syslog service for centralized delivery.",
+      "Structured local journal — Flexible syslog processing and forwarding.",
+      "Native systemd integration — Rich filtering and routing capabilities."
+    ],
+    "takeaway": "Many production environments use journald for local collection and a separate agent or syslog service for centralized delivery."
+  },
+  "m09/p8/s1": {
+    "keyNotes": [
+      "At 5 GiB per day, a 100 GiB filesystem fills quickly without log retention.",
+      "Log rotation makes room by replacing or renaming active files.",
+      "Compress older logs and retain only the history required for your filesystem and incident needs."
+    ],
+    "takeaway": "At 5 GiB per day, a 100 GiB filesystem fills quickly without log retention."
+  },
+  "m09/p9/s1": {
+    "keyNotes": [
+      "logrotate is a common utility for managing file-based log rotation.",
+      "Inspect — cat /etc/logrotate.conf.",
+      "Inspect — ls -l /etc/logrotate.d/."
+    ],
+    "takeaway": "logrotate is a common utility for managing file-based log rotation.",
+    "remember": "cat /etc/logrotate.conf"
+  },
+  "m09/p9/s2": {
+    "keyNotes": [
+      "Put the app.log rotation policy in /etc/logrotate.d/myapp.",
+      "daily with rotate 14 keeps up to fourteen rotations.",
+      "create 0640 myapp adm sets the new log permissions and owner.",
+      "The example’s postrotate step signals myapp.service so it can reopen its log."
+    ],
+    "takeaway": "Put the app.log rotation policy in /etc/logrotate.d/myapp."
+  },
+  "m09/p9/s3": {
+    "keyNotes": [
+      "daily — Rotate based on daily schedule.",
+      "weekly — Weekly rotation.",
+      "monthly — Monthly rotation."
+    ],
+    "takeaway": "Use daily or size to choose when logrotate runs a rotation, and rotate to set the retained copy count."
+  },
+  "m09/p9/s4": {
+    "keyNotes": [
+      "Rename + signal application to reopen — Generally avoids copy/truncate race · Application must support reopening logs.",
+      "copytruncate — Works with some applications that cannot reopen logs · Can lose or duplicate log entries during the copy/truncate window.",
+      "copytruncate vs rename-and-reopen — For production, prefer application-supported log reopening or logging to stdout/stderr when appropriate."
+    ],
+    "takeaway": "Prefer rename and reopen when the application supports it, because copytruncate can miss writes during rotation."
+  },
+  "m09/p9/s5": {
+    "keyNotes": [
+      "-f actually performs rotation.",
+      "Dry run — sudo logrotate -d /etc/logrotate.d/myapp.",
+      "Force a rotation for a disposable test log — sudo logrotate -f /etc/logrotate.d/myapp."
+    ],
+    "takeaway": "-f actually performs rotation.",
+    "remember": "sudo logrotate -d /etc/logrotate.d/myapp"
+  },
+  "m09/p9/s6": {
+    "keyNotes": [
+      "On systemd-based distributions, logrotate is often triggered by a timer or periodic scheduling mechanism.",
+      "If the timer is not present, inspect the distribution's cron configuration.",
+      "systemctl status logrotate.timer reports the named unit’s current state."
+    ],
+    "takeaway": "On systemd-based distributions, logrotate is often triggered by a timer or periodic scheduling mechanism.",
+    "remember": "systemctl status logrotate.timer"
+  },
+  "m09/p10/s1": {
+    "keyNotes": [
+      "Journald has its own retention mechanisms.",
+      "journalctl --disk-usage queries the systemd journal.",
+      "Check journal disk usage — journalctl --disk-usage."
+    ],
+    "takeaway": "Journald has its own retention mechanisms.",
+    "remember": "journalctl --disk-usage"
+  },
+  "m09/p10/s2": {
+    "keyNotes": [
+      "sudo journalctl --vacuum-time=14d queries the systemd journal.",
+      "sudo journalctl --rotate queries the systemd journal.",
+      "By time — sudo journalctl --vacuum-time=14d."
+    ],
+    "takeaway": "sudo journalctl --vacuum-time=14d queries the systemd journal.",
+    "remember": "sudo journalctl --vacuum-time=14d"
+  },
+  "m09/p10/s3": {
+    "keyNotes": [
+      "Centralized log retention.",
+      "Retention policy design — Regulatory and audit requirements.",
+      "Retention policy design — Cost of storage and indexing."
+    ],
+    "takeaway": "Choose log retention by balancing investigation needs, storage limits, and audit requirements."
+  },
+  "m09/p11/s1": {
+    "keyNotes": [
+      "The Linux kernel generates messages about hardware, drivers, memory, filesystems, network interfaces, and other kernel-level events.",
+      "dmesg displays messages from the kernel ring buffer.",
+      "Some systems restrict access to the kernel ring buffer through kernel security settings."
+    ],
+    "takeaway": "The Linux kernel generates messages about hardware, drivers, memory, filesystems, network interfaces, and other kernel-level events.",
+    "remember": "sudo dmesg"
+  },
+  "m09/p11/s2": {
+    "keyNotes": [
+      "sudo journalctl -k queries the systemd journal.",
+      "Kernel logs using journalctl — sudo journalctl -k.",
+      "Current boot — sudo journalctl -k -b."
+    ],
+    "takeaway": "sudo journalctl -k queries the systemd journal.",
+    "remember": "sudo journalctl -k"
+  },
+  "m09/p11/s3": {
+    "keyNotes": [
+      "Reads kernel ring-buffer messages — Queries kernel messages stored in journal.",
+      "Primarily current kernel buffer — Can include previous boots if retained.",
+      "Buffer can overwrite old messages — Retention governed by journal storage."
+    ],
+    "takeaway": "Use dmesg for the kernel ring buffer and journalctl -k when you need kernel entries retained in the journal."
+  },
+  "m09/p11/s4": {
+    "keyNotes": [
+      "The illustrated OOM line names process 2345 and python3 as the victim.",
+      "A kernel I/O error can name the affected device, such as nvme1n1.",
+      "EXT4-fs errors and link-down messages point to different subsystems and must be investigated separately."
+    ],
+    "takeaway": "The illustrated OOM line names process 2345 and python3 as the victim."
+  },
+  "m09/p11/s5": {
+    "keyNotes": [
+      "sudo journalctl -k -b | grep -Ei 'out of memory|oom|killed process' queries the systemd journal.",
+      "sudo journalctl -k -b | grep -Ei 'I/O error|nvme|ext4|xfs' queries the systemd journal.",
+      "sudo journalctl -k -b | grep -Ei 'link is down|link is up|network' queries the systemd journal."
+    ],
+    "takeaway": "sudo journalctl -k -b | grep -Ei 'out of memory|oom|killed process' queries the systemd journal.",
+    "remember": "sudo journalctl -k -b | grep -Ei 'out of memory|oom|killed process'"
+  },
+  "m09/p12/s1": {
+    "keyNotes": [
+      "Avoid logging every event as ERROR.",
+      "DEBUG — Detailed diagnostic information.",
+      "INFO — Normal lifecycle and business events."
+    ],
+    "takeaway": "Avoid logging every event as ERROR."
+  },
+  "m09/p12/s2": {
+    "keyNotes": [
+      "Include request_id when logging a request so related JSON events can be correlated.",
+      "Use level and service fields to filter structured records predictably.",
+      "duration_ms retains the elapsed time as a number, such as 1500, for later analysis."
+    ],
+    "takeaway": "Include request_id when logging a request so related JSON events can be correlated."
+  },
+  "m09/p12/s3": {
+    "keyNotes": [
+      "Set logging.INFO to include INFO, WARNING, and ERROR events in this example.",
+      "Use logging.StreamHandler with sys.stdout to send application logs to standard output.",
+      "The format includes the timestamp, level, logger name, and message."
+    ],
+    "takeaway": "Set logging.INFO to include INFO, WARNING, and ERROR events in this example."
+  },
+  "m09/p12/s4": {
+    "keyNotes": [
+      "Exclude API tokens and session cookies from application logs.",
+      "Redact authorization headers and database credentials before writing a record.",
+      "Keep structured fields limited to what diagnosis needs and exclude passwords and other credentials."
+    ],
+    "takeaway": "Exclude API tokens and session cookies from application logs."
+  },
+  "m09/p13/s1": {
+    "keyNotes": [
+      "Consider an EC2 instance that crashes and is replaced automatically.",
+      "If logs exist only on its local filesystem, important evidence may become inaccessible.",
+      "EC2 server A."
+    ],
+    "takeaway": "Consider an EC2 instance that crashes and is replaced automatically."
+  },
+  "m09/p13/s2": {
+    "keyNotes": [
+      "CloudWatch Logs is an AWS-native log collection and analysis option.",
+      "Grafana Loki groups logs by labels.",
+      "OpenSearch and Elasticsearch provide search and analytics over indexed log records."
+    ],
+    "takeaway": "CloudWatch Logs is an AWS-native log collection and analysis option."
+  },
+  "m09/p13/s3": {
+    "keyNotes": [
+      "Buffering and retries help a logging pipeline survive short interruptions.",
+      "Limit access to retained logs and protect transport with TLS and appropriate IAM controls.",
+      "Set local and centralized retention with storage, indexing, and query costs in mind."
+    ],
+    "takeaway": "Buffering and retries help a logging pipeline survive short interruptions."
+  },
+  "m09/p13/s4": {
+    "keyNotes": [
+      "Local files, the systemd journal, application stdout/stderr, process statistics and host health give engineers the raw evidence.",
+      "Linux is the foundation of production observability.",
+      "/var/log/syslog and /var/log/messages — Centralized system-log search · Compare an event across hosts instead of logging into each server."
+    ],
+    "takeaway": "Local files, the systemd journal, application stdout/stderr, process statistics and host health give engineers the raw evidence."
+  },
+  "m09/p13/s5": {
+    "keyNotes": [
+      "A production incident is rarely solved with one signal alone.",
+      "A dashboard shows CPU is normal but database wait time has increased.",
+      "Filter the API logs by the affected time range and request ID, then use the trace to confirm the slow database operation."
+    ],
+    "takeaway": "A production incident is rarely solved with one signal alone."
+  },
+  "m09/p13/s6": {
+    "keyNotes": [
+      "Dashboards and alerting — Grafana, Datadog, New Relic · Visualize metrics and logs, define alerts and share operational views.",
+      "Log aggregation — Grafana Loki, Elasticsearch, OpenSearch · Store and search logs from multiple services and hosts.",
+      "Log shipping agents — Fluent Bit, Filebeat, Vector · Read files, containers or journals, add metadata, buffer safely and forward data."
+    ],
+    "takeaway": "Start by understanding the local Linux signals."
+  },
+  "m09/p13/s7": {
+    "keyNotes": [
+      "systemd, a container runtime or a lightweight agent collects the local records.",
+      "A shipper such as Fluent Bit adds safe metadata such as service, environment and host identity, buffers briefly and forwards over TLS.",
+      "Dashboards and alert rules turn the signals into evidence for engineers."
+    ],
+    "takeaway": "systemd, a container runtime or a lightweight agent collects the local records."
+  },
+  "m09/p13/s8": {
+    "keyNotes": [
+      "List three host metrics you would watch: CPU usage, memory usage and disk space or I/O are good starting points.",
+      "In a disposable lab, choose a service such as Nginx or a small Python application.",
+      "Record the service name, its log source and one safe journalctl query."
+    ],
+    "takeaway": "List three host metrics you would watch: CPU usage, memory usage and disk space or I/O are good starting points."
+  },
+  "m09/p14/s1": {
+    "keyNotes": [
+      "Potential causes include application exceptions, missing dependencies, invalid configuration, or resource exhaustion.",
+      "Verification: After fixing the root cause, ensure the service remains healthy over time rather than merely restarting successfully once.",
+      "systemctl status myapp reports the named unit’s current state."
+    ],
+    "takeaway": "Potential causes include application exceptions, missing dependencies, invalid configuration, or resource exhaustion.",
+    "remember": "systemctl status myapp"
+  },
+  "m09/p14/s2": {
+    "keyNotes": [
+      "Investigate oversized files and retention configuration.",
+      "Avoid blindly deleting active log files.",
+      "A process may continue holding a deleted file open, so disk space may not be released immediately."
+    ],
+    "takeaway": "Investigate oversized files and retention configuration.",
+    "remember": "df -h /var/log"
+  },
+  "m09/p14/s3": {
+    "keyNotes": [
+      "Inspect effective journald configuration.",
+      "Possible causes include volatile storage, retention limits, or journal corruption.",
+      "journalctl --list-boots queries the systemd journal."
+    ],
+    "takeaway": "Possible causes include volatile storage, retention limits, or journal corruption.",
+    "remember": "journalctl --list-boots"
+  },
+  "m09/p14/s4": {
+    "keyNotes": [
+      "Confirm that the service started before attributing missing logs to the journal.",
+      "Check whether query filters or permissions are hiding the relevant journal entries.",
+      "Use systemctl cat myapp to inspect the unit’s output settings when the service runs without visible logs."
+    ],
+    "takeaway": "Trace missing service logs from runtime state through unit output settings and journal visibility."
+  },
+  "m09/p14/s5": {
+    "keyNotes": [
+      "sudo journalctl -k -b | grep -Ei 'oom|out of memory|killed process' queries the systemd journal.",
+      "free -h reports memory and swap usage.",
+      "systemctl show myapp -p MemoryMax -p MemoryCurrent queries or changes the selected systemd unit."
+    ],
+    "takeaway": "sudo journalctl -k -b | grep -Ei 'oom|out of memory|killed process' queries the systemd journal.",
+    "remember": "sudo journalctl -k -b | grep -Ei 'oom|out of memory|killed process'"
+  },
+  "m09/p14/s6": {
+    "keyNotes": [
+      "Do not assume every failed SSH attempt indicates compromise.",
+      "Publicly reachable SSH services commonly receive automated scanning traffic.",
+      "sudo journalctl -u ssh --since \"24 hours ago\" queries the systemd journal."
+    ],
+    "takeaway": "Do not assume every failed SSH attempt indicates compromise.",
+    "remember": "sudo journalctl -u ssh --since \"24 hours ago\""
+  },
+  "m09/p14/s7": {
+    "keyNotes": [
+      "Correlate with disk metrics, EBS health information, filesystem status, and application failures.",
+      "sudo journalctl -k -b -p warning queries the systemd journal.",
+      "sudo journalctl -k -b | grep -Ei 'I/O error|filesystem error|nvme|ext4|xfs' queries the systemd journal."
+    ],
+    "takeaway": "Correlate with disk metrics, EBS health information, filesystem status, and application failures.",
+    "remember": "sudo journalctl -k -b -p warning"
+  },
+  "m09/p15/s1": {
+    "keyNotes": [
+      "Use a disposable Ubuntu or Amazon Linux 2023 VM.",
+      "Complete these 40 tasks in your disposable lab.",
+      "List /var/log contents."
+    ],
+    "takeaway": "Use a disposable Ubuntu or Amazon Linux 2023 VM."
+  },
+  "m09/p15/s2": {
+    "keyNotes": [
+      "Inspect the current boot journal.",
+      "Filter logs by service.",
+      "Export journal entries as JSON."
+    ],
+    "takeaway": "Inspect the current boot journal."
+  },
+  "m09/p15/s3": {
+    "keyNotes": [
+      "Configure a test retention policy.",
+      "Check journal disk usage.",
+      "Lab 3 — journald configuration — Identify runtime vs persistent storage."
+    ],
+    "takeaway": "Configure a test retention policy."
+  },
+  "m09/p15/s4": {
+    "keyNotes": [
+      "Inspect logrotate configuration.",
+      "Create a disposable application log.",
+      "Write a custom rotation rule."
+    ],
+    "takeaway": "Force a lab rotation and verify output."
+  },
+  "m09/p15/s5": {
+    "keyNotes": [
+      "Compare dmesg and journalctl -k.",
+      "Find storage-related kernel events.",
+      "Inspect network-related kernel messages."
+    ],
+    "takeaway": "Compare dmesg and journalctl -k."
+  },
+  "m09/p15/s6": {
+    "keyNotes": [
+      "Generate INFO, WARNING and ERROR events.",
+      "Run it through systemd.",
+      "Lab 6 — Application logging — Create a Python application with logging."
+    ],
+    "takeaway": "Generate INFO, WARNING and ERROR events."
+  },
+  "m09/p15/s7": {
+    "keyNotes": [
+      "Inspect SSH authentication messages.",
+      "Review log file permissions.",
+      "Define a retention policy."
+    ],
+    "takeaway": "Inspect SSH authentication messages."
+  },
+  "m09/p15/s8": {
+    "keyNotes": [
+      "Diagnose a simulated service crash.",
+      "Correlate service and kernel logs.",
+      "Write a root cause analysis report."
+    ],
+    "takeaway": "Write a root cause analysis report."
+  },
+  "m09/p16/s1": {
+    "keyNotes": [
+      "What is the purpose of /var/log?",
+      "What is journalctl?",
+      "What is the difference between journald and rsyslog?"
+    ],
+    "takeaway": "Be ready to explain /var/log and What is journalctl with an example."
+  },
+  "m09/p17/s1": {
+    "keyNotes": [
+      "Log directories — ls -lah /var/log, du -sh /var/log.",
+      "Text logs — cat, less, tail, tail -F, grep.",
+      "Journal basics — journalctl, journalctl -n, journalctl -f."
+    ],
+    "takeaway": "Use the logging reference to choose between inspecting log files, querying the journal, and verifying rotation."
+  },
+  "m09/p18/s1": {
+    "keyNotes": [
+      "Ubuntu or Amazon Linux 2023.",
+      "Build a logging architecture for a Python or Django application running on EC2.",
+      "journald + file-based logging where required."
+    ],
+    "takeaway": "Build a logging architecture for a Python or Django application running on EC2."
+  },
+  "m09/p18/s2": {
+    "keyNotes": [
+      "Next module: Linux Task Scheduling & Automation .",
+      "cron, crontab, at, systemd timers, scheduled backups, recurring maintenance, environment handling, logging, and production job troubleshooting.",
+      "Production readiness checklist — Key engineering principle: Logging is not simply storing messages."
+    ],
+    "takeaway": "Next module: Linux Task Scheduling & Automation ."
+  }
+}

@@ -1,0 +1,19 @@
+default:
+  image: node:24
+stages: [build, test, deploy]
+build:
+  stage: build
+  script: [npm ci, npm run build]
+  artifacts:
+    paths: [dist/]
+unit:
+  stage: test
+  needs: [build]
+  script: [npm ci, npm test]
+lint:
+  stage: test
+  script: [npm ci, npm run lint]
+deploy:
+  stage: deploy
+  needs: [build, unit, lint]
+  script: [./deploy.sh dist/]

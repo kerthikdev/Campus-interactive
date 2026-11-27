@@ -1,0 +1,182 @@
+@ environments-config § Environments and Configuration § Release identical builds with isolated configuration, preview lifecycles, and compatible schema changes. § 15
+# Overview § Keep runtime inputs separate from the image
++ A build becomes hard to promote when a production endpoint or key is compiled into it. The candidate should remain identifiable across all target environments.
++ Inject environmental settings at runtime, validate required values, and keep secrets in scoped providers. Include migration and preview cleanup in the delivery plan.
+! A promoted artifact should retain its identity while environment inputs vary.
+- Identify § pkg § Verified image § ready § selected § The candidate is selected by its immutable registry reference. § # Example: use the digest recorded by CI ¦ # Query the registry for the real full digest
+- Inject § server § Target settings § running § configured § The target supplies scoped settings and identities at run time. § # Example setting: LOG_LEVEL=info ¦ # Database credential from a secret provider
+- Assert § gateway § Startup check § passed § valid § A configuration check confirms required inputs before the candidate accepts traffic. § # Example validation: log level recognized ¦ database connection ready
+# Config vs secrets § Identify which values need separate protection
++ Twelve-factor configuration keeps deploy-varying settings external to the application artifact. Credentials need tighter handling than ordinary settings such as log level.
++ Supply regular settings through the deploy platform and retrieve sensitive values using a scoped identity or secret reference. Avoid printing secret values in CI or startup logs.
+! External configuration is a deployment contract; sensitive values also need access control.
+- Classify § file § External config § ready § classified § The team separates normal deploy settings from credentials and keys. § # Example settings ¦ LOG_LEVEL: info ¦ credential: protected
+- Deliver § auth § Secret reference § running § scoped § The runtime receives access to the needed secret rather than embedding it in the image. § # Kubernetes env field excerpt ¦ valueFrom: ¦   secretKeyRef: {name: checkout-db, key: password}
+- Validate § worker § Startup validator § passed § accepted § Startup confirms required values without exposing them in the logs. § # Example startup record ¦ configuration: accepted ¦ credential: present (redacted)
+# Per-environment config § Change behavior through reviewed target settings
++ Staging and production can use different endpoints or limits while running the same candidate. Unreviewed overrides make it hard to explain a deployment.
++ Version the non-sensitive targets and inspect the final configuration per environment. Check required values and keep secrets scoped to the environment that uses them.
+! Review the rendered inputs for the intended environment before release.
+- Select § file § Environment values § ready § selected § The rollout uses the values file for the intended target. § # Example: choose staging values for the first promotion
+- Render § worker § Deployment render § running § building manifests § Rendering shows how the shared chart combines with the selected values. § $ helm template checkout ./chart -f values-staging.yaml ¦ # Avoid sharing rendered secrets in logs
+- Match § gateway § Target validation § passed § checked § The resulting settings are reviewed against environment rules and artifact identity. § # Example validation ¦ namespace: staging ¦ image identity: same tested candidate
+# Ephemeral preview environments § Build review environments with a cleanup path
++ A preview lets reviewers try a pull request before merging. It needs its own resource scope, sample data, and expiry so it does not accumulate resources indefinitely.
++ Use a predictable preview identity, publish a scoped URL, and schedule cleanup on close and on a TTL backstop. Keep production credentials out of previews.
+! A preview lifecycle includes creation, verification, and cleanup.
+- Request § file § Review request § ready § opened § The PR supplies the revision and a stable source for the preview name. § # Example pull request 42 ¦ preview namespace: preview-42
+- Isolate § server § Preview namespace § running § verifying § The preview uses isolated resources and disposable data. § $ kubectl -n preview-42 get deployments,services ¦ # Query the owned preview cluster
+- Retire § gateway § Cleanup policy § passed § removed § The close event or expiry reclaims the preview after review. § # Example cleanup evidence ¦ stopped: preview-42 ¦ quota released
+# Database migrations § Keep old and new versions compatible during rollout
++ The old and new application versions can run together during a rolling update. Removing a column too early breaks the old version while it still serves traffic.
++ Add a compatible schema expansion first, backfill and verify, then remove obsolete fields only after older code and rollback dependencies have retired.
+! Treat schema compatibility and rollback as release requirements.
+- Expand § storage § Compatible schema § ready § additive change § The migration adds a field that does not require the old application to change. § # PostgreSQL example migration ¦ ALTER TABLE orders ADD COLUMN delivery_note text;
+- Backfill § worker § Verified migration § running § measuring § Controlled backfill and compatibility tests verify both supported versions. § # Example: fill in batches in staging ¦ # Observe lock duration and compare counts
+- Retire § gateway § Contract gate § passed § old version retired § The breaking clean-up waits until the supported rollback window closes. § # Example release record ¦ old readers retired ¦ removal approved
+# Recap § Verify both the artifact and its environment
++ Configuration, protected values, and migration policy determine how the same release behaves across environments.
++ Review the environment contract separately from the build identity, and verify it before opening traffic. The next lessons show rollout strategies for that transition.
+! Record the build, environment revision, and migration state with the outcome.
+- Identify § pkg § Candidate digest § ready § known § The release record names the tested build. § # Use the real registry digest from CI
+- Configure § server § Environment contract § running § checking § The target provides its reviewed settings and runs compatible migrations. § # Check scoped identities, configuration, and schema versions
+- Connect § monitor § Verified deployment § passed § qualified § Verification proves that the build and target work together. § # Example smoke and migration checks passed
+
+@ kubernetes-from-ci § Deploying to Kubernetes § Apply reviewed manifests from CI and check what the cluster and application actually report. § 16 § Intermediate
+# Overview § Deliver with a scoped deployment identity
++ A successful CI job can still target the wrong cluster or namespace. Pin the destination and verify the credentials and release inputs before applying.
++ Render a reviewed manifest, validate it at the API, then check the Deployment rollout and application response separately.
+! Pin the context, namespace, and tested image identity before changing a cluster.
+- Target § file § Release inputs § ready § identified § CI reads the deployment configuration and declares the exact target. § $ kubectl config current-context ¦ # Verify the intended test-cluster context
+- Admit § gateway § API validation § running § checking § Server-side dry run lets the API validate the proposed manifest. § $ kubectl -n staging apply --dry-run=server -f manifests.yaml ¦ # Use the approved test namespace
+- Verify § monitor § Release evidence § passed § checked § Deployment and smoke evidence together qualify the release. § # Example: Deployment available ¦ checkout smoke: passed
+# kubectl apply from CI § Review the configuration before it reaches the API
++ The pipeline can apply versioned Kubernetes manifests with a restricted identity. Validate the desired resources and identity in the intended cluster before writing.
++ Use a server dry run and an inspected diff to catch unexpected changes. Apply only the same reviewed manifest and wait for the rollout.
+! Validate and apply the same rendered files under a scoped deployment identity.
+- Authorize § auth § Scoped CI identity § ready § scoped § The job confirms permission to manage Deployments in the target namespace. § $ kubectl auth can-i patch deployments -n staging ¦ # Run with the pipeline identity
+- Dry run § gateway § API review § running § proposed § Kubernetes validates the proposed changes without persisting the object. § $ kubectl -n staging apply --dry-run=server -f deploy.yaml ¦ $ kubectl -n staging diff -f deploy.yaml ¦ # diff exit 1 means differences were found
+- Apply § server § Staging Deployment § passed § applied § One authorized job applies the reviewed manifest to staging. § $ kubectl -n staging apply -f deploy.yaml ¦ # Illustrative result ¦ deployment.apps/checkout configured
+# Helm in pipelines § Render the same release values you upgrade
++ Charts turn templates and values into manifests. A passing rendering step does not prove that resources in the cluster become ready.
++ Lint the chart, inspect its rendered output with the target values, and wait for the release on an approved target. Run an application check afterwards.
+! Keep the chart version and values inputs reviewable and verify the live workload.
+- Render § file § Chart and values § ready § reviewed § The job validates the chart and renders it with staging values. § $ helm lint ./chart -f values-staging.yaml ¦ $ helm template checkout ./chart -n staging -f values-staging.yaml
+- Upgrade § worker § Helm release job § running § waiting § The upgrade creates or updates the release and waits for resource readiness. § $ helm upgrade --install checkout ./chart -n staging -f values-staging.yaml --wait --timeout 5m ¦ # Example namespace already exists
+- Confirm § monitor § Helm release status § passed § verified § The job reviews both the Helm status and the Application Deployment rollout. § $ helm status checkout -n staging ¦ $ kubectl -n staging rollout status deployment/checkout --timeout=5m
+# Kustomize overlays § Share a base and review the environment patch
++ A shared base can define a Deployment, while overlays apply environment differences. Reviewing only the patch can miss how it combines with the base.
++ Render the overlay and compare its output with the target. Keep unapproved runtime settings or secrets out of committed patches.
+! Review the final rendered resources for each overlay you intend to deploy.
+- Define § file § Shared base § ready § reviewed § The base supplies the shared Deployment and Service. § # Example kustomization resources ¦ resources: ¦ - deployment.yaml ¦ - service.yaml
+- Patch § file § Staging overlay § running § rendering § The overlay references the base and applies its environment settings. § $ kubectl kustomize overlays/staging ¦ # Inspect the rendered namespace, replicas and image
+- Review § gateway § Validated overlay § passed § checked § The selected overlay passes the namespace’s API validation. § $ kubectl -n staging apply -k overlays/staging --dry-run=server ¦ # Apply only after reviewing the result
+# Rollout checks and verification § Distinguish readiness from successful requests
++ Kubernetes rollout status observes Deployment progress. Even available replicas may serve incorrect behavior or depend on a failing downstream service.
++ Use a bounded rollout wait, inspect the effective image, and make a representative request through the intended traffic path before declaring success.
+! Require both rollout progress and a successful application check.
+- Wait § worker § Rollout watcher § running § checking rollout § The job waits for the Deployment to converge within a timeout. § $ kubectl -n staging rollout status deployment/checkout --timeout=5m ¦ # Example: deployment "checkout" successfully rolled out
+- Inspect § server § Effective workload § passed § expected build § The job checks which image the Deployment points to. § $ kubectl -n staging get deploy checkout -o jsonpath='{.spec.template.spec.containers[0].image}{"\n"}' ¦ # Compare with the recorded full image reference
+- Probe § monitor § Application smoke § passed § healthy § A bounded request verifies the representative response on the approved endpoint. § $ curl --fail --silent --show-error --max-time 5 "$SMOKE_URL" ¦ # Set SMOKE_URL to your own staging endpoint
+# Recap § Render, validate, apply, and observe
++ kubectl, Helm, and Kustomize provide different ways to prepare or apply resources. They all need explicit targeting, validation, and verification.
++ Keep the final manifests, rollout result, and application check linked to the tested artifact. GitOps next changes who reconciles the deploy state.
+! Verify both the Kubernetes object state and the application outcome after deployment.
+- Render § file § Reviewed manifests § ready § ready § The final environment resources are versioned or reproducibly rendered. § $ kubectl kustomize overlays/staging ¦ # Inspect the rendered output before applying
+- Apply § server § Intended cluster § running § reconciling § The deployment identity applies the reviewed resources to the intended namespace. § # Apply from the reviewed release job only
+- Observe § monitor § Confirmed service § passed § verified § The outcome records both rollout convergence and a smoke result. § # Example check record ¦ Deployment available ¦ smoke succeeds
+
+@ gitops § GitOps § Use versioned desired state and reconciliation to manage and inspect deployments. § 17 § Intermediate
+# Overview § Separate build publication from reconciliation
++ A pipeline that pushes changes directly needs deployment credentials. In GitOps, a controller pulls the reviewed desired state and compares it to the cluster.
++ CI publishes and verifies an artifact, then proposes a repository change for its reference. The deployment controller owns convergence and reports drift.
+! Store the desired state declaratively and use the controller’s status to verify convergence.
+- Publish § pkg § Tested artifact § ready § ready § CI qualifies and publishes a specific image. § # Record the tested registry digest
+- Declare § file § Desired state § running § proposed § A reviewed deployment change updates the artifact reference. § $ git diff -- overlays/staging/ ¦ # Review the changed manifest
+- Reconcile § worker § GitOps controller § passed § observed § The controller pulls the desired state and reports whether the cluster matches. § # Example: applied reviewed revision ¦ health: checked separately
+# GitOps principles § Make desired state declarative, versioned, pulled, and reconciled
++ GitOps describes desired state declaratively and stores it in a versioned, traceable source. Controllers pull that state rather than requiring CI to push every change to the cluster.
++ The controller continuously compares actual resources with that source. Review exceptions and use recorded state changes to recover or roll back.
+! Changes made directly to a managed resource can be overturned by reconciliation policy.
+- Describe § file § Declarative source § ready § versioned § A reviewed commit declares the desired resources and version. § $ git log -1 --oneline ¦ # Use your deployment repository
+- Pull § worker § Pull and compare § running § observing § The reconciler retrieves the approved revision and calculates differences. § # Example: desired replica count 3 ¦ observed count 2
+- Converge § server § Managed resources § passed § aligned § The controller applies allowed changes and records the observed result. § # Example: desired resources applied ¦ health check tracked separately
+# Argo CD § Inspect sync status and workload health separately
++ An Argo CD Application defines a source and destination. Sync status tracks differences between desired and live objects; health reflects application resource state.
++ Review the diff before a manual sync, or configure an approved automated sync policy. Observe the applied revision and verify the service health.
+! A synchronized application still needs health and smoke verification.
+- Define § file § Argo Application § ready § scoped § A reviewed Application definition points at a source path and destination namespace. § # Application spec excerpt ¦ source: {path: overlays/staging, targetRevision: main} ¦ destination: {namespace: staging}
+- Compare § worker § Application diff § running § reviewing drift § Argo CD displays differences for inspection before synchronization. § $ argocd app diff checkout ¦ # Use the configured test Argo CD account
+- Observe § monitor § Sync and health § passed § healthy § The team checks both synchronization and health in the reported Application state. § $ argocd app get checkout ¦ # Example: Synced and Healthy
+# Flux § Follow a source artifact to a Kustomization
++ Flux source controllers fetch repository content as an artifact. A Kustomization references that source, applies a selected path, and reports readiness.
++ Check source and apply status separately to locate failures. Reconcile again in a controlled environment after updating the desired state.
+! Inspect the source revision and the Kustomization readiness together.
+- Fetch § file § GitRepository § ready § revision fetched § The source controller resolves the configured repository revision. § $ flux get sources git -n flux-system ¦ # Check Ready and the reported revision
+- Build § worker § Flux Kustomization § running § applying § The Kustomization consumes the source artifact and reconciles its manifest path. § $ flux get kustomizations -n flux-system ¦ # Inspect the selected path and status
+- Confirm § monitor § Reconciled revision § passed § ready § The readiness report confirms which revision was applied. § $ flux get kustomizations -n flux-system ¦ # Example: checkout Ready=True
+# Drift detection and self-healing § Choose how declared state responds to live drift
++ An emergency live edit can create a difference between the cluster and declared state. The difference may be intentional, transient, or a configuration error.
++ Configure self-healing deliberately for managed fields. When an emergency edit is required, document it and reconcile the reviewed desired configuration.
+! Sync and pruning policies are distinct decisions and should be reviewed separately.
+- Compare § file § Declared state § ready § baseline § The desired manifest gives the controller a reference for drift detection. § # Example Git setting: replicas: 3
+- Detect § monitor § Live difference § failed § out of sync § The controller compares the live override with the committed deployment configuration. § $ argocd app diff checkout ¦ # Example: live replicas 4, desired 3
+- Heal § worker § Reconciliation policy § passed § converged § A configured self-heal corrects managed drift where policy permits it. § # Argo CD example excerpt ¦ syncPolicy: ¦   automated: {selfHeal: true}
+# Image updaters § Propose image changes through release policy
++ A registry often receives more tags than production should consume. An updater can watch image metadata and propose changes under a controlled policy.
++ Choose eligible versions, verify provenance and approvals, and record the change in the deployment source. Let the reconciler apply the approved state.
+! Treat an image update like any other deployment change that needs evidence.
+- Discover § storage § Image repository § ready § indexed § The image reflector observes registry metadata for eligible releases. § $ flux get image repository -n flux-system ¦ # Use the configured image reflector
+- Select § gateway § Image policy § running § evaluating § A scoped policy selects a version from that image metadata. § $ flux get image policy -n flux-system ¦ # Review policy selection and release evidence
+- Record § file § Desired version § passed § committed § Flux image automation can revise the recorded deployment configuration in Git. § # Example: update proposed on a reviewed branch ¦ # Reconciler observes the approved merge
+# Recap § Use convergence and health as separate checks
++ GitOps separates versioned desired intent from cluster reconciliation. Controllers watch the intended state and show what is applied or drifting.
++ Preserve reviews and release evidence as you update desired state. The next lesson applies similar planning and approval discipline to infrastructure changes.
+! Record both the reconciled revision and application health.
+- Approve § file § Desired revision § ready § reviewed § The repository change captures the intended artifact and settings. § $ git diff -- overlays/staging/ ¦ # Identify the reviewed change
+- Observe § worker § Reconcile loop § running § comparing § The reconciler evaluates the declared and observed state. § $ flux get kustomizations -n flux-system ¦ # Examine the reported status
+- Verify § monitor § Cluster and service § passed § confirmed § A readiness result and a service check verify the deployed intent. § # Example evidence ¦ declared revision applied ¦ service smoke passes
+
+@ iac-pipelines § Infrastructure as Code Pipelines § Review the proposed infrastructure difference, preserve state integrity, and apply with authorized controls. § 16 § Intermediate
+# Overview § Make infrastructure changes inspectable
++ Infrastructure CI uses a plan to describe changes in configuration and existing resources. A plan can contain sensitive data or become outdated as state changes.
++ Review the proposed difference, check policy, and apply the authorized plan from a trusted job using the correct backend and scope.
+! Treat the plan, state backend, and apply identity as distinct parts of a controlled release.
+- Describe § file § Terraform change § ready § versioned § The pull request proposes resource configuration in Git. § $ git diff -- infra/ ¦ # Review the intended scope
+- Plan § worker § Speculative plan § running § previewing § The plan previews changes against the selected targets and state. § $ terraform plan -no-color ¦ # Run in the authorized planning environment
+- Decide § gateway § Apply review § passed § qualified § Approval and policy authorize applying the correct plan using a scoped job. § # Example review ¦ safe difference confirmed ¦ apply authorized
+# Terraform plan on PR § Preview a proposed infrastructure difference
++ A speculative plan lets reviewers see what the change may create, update, or destroy. It may contact the configured state backend and provider APIs.
++ Run validation and a preview under a planning identity appropriate to the trust boundary, and summarize the result without leaking secrets.
+! A PR plan is review evidence and may need a fresh plan after merge.
+- Validate § file § Terraform module § ready § syntax valid § Terraform validates the module once its required providers and modules are initialized. § $ terraform init -backend=false ¦ $ terraform validate
+- Preview § worker § Plan job § running § calculating § An authorized planning job compares configuration with state and the provider view. § $ terraform plan -no-color ¦ # Run in a separately initialized planning workspace
+- Review § gateway § Proposed changes § passed § inspected § The review records planned actions without exposing sensitive plan contents. § # Illustrative plan: 1 to add, 0 to change, 0 to destroy
+# Apply after approval § Apply the approved plan from the intended revision
++ Terraform can save a non-speculative plan for later application. Its file may contain sensitive values and the specific planned actions.
++ Generate that plan on a trusted revision and protect it as a short-lived artifact. After explicit approval, apply the same plan or regenerate and reapprove if state changed.
+! Applying a saved plan relies on the pipeline’s separate approval and artifact protections.
+- Save § pkg § Protected plan § ready § plan saved § The job saves the planned changes for explicit review and later application. § $ terraform plan -out=reviewed.tfplan ¦ # Store it with restricted access
+- Approve § gateway § Environment approval § running § awaiting review § An authorized reviewer checks target, revision, and policy before any resource changes. § # Example approval record ¦ target: staging ¦ reviewed plan: current run
+- Apply § worker § Trusted apply job § passed § applied § The approved job applies the saved plan and records the result. § $ terraform apply reviewed.tfplan ¦ # Only after separate approval in the owned test environment
+# State and locking § Coordinate writes to the selected state
++ Terraform state maps configuration to actual resources. Remote state supports team coordination, and a backend with locking can prevent conflicting writes.
++ Choose durable, access-controlled storage with locking enabled where supported. A busy lock calls for investigation or waiting, not disabling locking during normal operation.
+! Validate the backend and state identity before acting on a lock or applying changes.
+- Configure § storage § Remote state § ready § protected § The backend stores the state at a scoped, versioned location. § # S3 backend excerpt ¦ backend "s3" { ¦   bucket = "example-state-bucket" ¦   key = "staging/terraform.tfstate" ¦   use_lockfile = true ¦ }
+- Serialize § gateway § State lock § running § waiting § The job waits briefly for an active writer on the same state. § $ terraform plan -lock-timeout=2m ¦ # Illustrative outcome: waiting for state lock
+- Confirm § monitor § State coordination § passed § serialized § The release can proceed when no other writer is holding the relevant lock. § # Example observation ¦ prior apply finished ¦ lock acquired by approved job
+# Policy checks § Evaluate a planned change against approved rules
++ Infrastructure policy can catch a change that violates account, network, or ownership requirements before any resource is modified.
++ Evaluate structured plan data locally in an authorized job and present findings in a reviewable form. Protect plan data and restrict exception authority.
+! A policy decision should explain the rule and affected resource without exposing plan secrets.
+- Export § file § Structured plan § ready § ready to review § Terraform exposes the saved plan in a machine-readable form for policy. § $ terraform show -json reviewed.tfplan > plan.json ¦ # Keep JSON in the restricted job
+- Evaluate § firewall § Policy engine § failed § rule matched § An approved local ruleset identifies proposed changes that require remediation. § $ opa eval --fail-defined --data policy/ --input plan.json 'data.terraform.deny[_]' ¦ ! Example: required ownership label missing
+- Accept § gateway § Policy recheck § passed § compliant § The corrected and reviewed plan passes the same policy before approval. § $ opa eval --fail-defined --data policy/ --input plan.json 'data.terraform.deny[_]' ¦ # After regenerating the plan for the revised commit
+# Recap § Plan deliberately and write state under control
++ Infrastructure pipelines turn a proposed change into a preview, a policy result, and an approved state update. Each transition should identify its scope and owner.
++ Recheck after new commits or state changes, retain the evidence safely, and record the applied result. Next, secure identities and artifact trust across the pipeline.
+! Use scoped identities and synchronized state for each authorized infrastructure change.
+- Preview § worker § Reviewable plan § ready § recorded § The pipeline presents the intended actions and target to reviewers. § $ terraform plan -no-color ¦ # Report only approved summary information
+- Approve § gateway § Controlled gate § running § reviewed § Policy and a reviewer authorize a trusted apply job. § # Example: policy passed ¦ target scope confirmed
+- Reconcile § storage § Updated state § passed § recorded § One authorized apply updates the managed resources and state. § # Example audit record ¦ applied plan revision recorded

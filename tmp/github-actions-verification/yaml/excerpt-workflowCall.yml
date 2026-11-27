@@ -1,0 +1,4 @@
+on:
+  workflow_call:
+    inputs: {node-version: {type: string, required: true}}
+    secrets: {registry_token: {required: false}}

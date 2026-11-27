@@ -1,0 +1,515 @@
+{
+  "slug": "cicd",
+  "name": "CI/CD",
+  "prefix": "cicd:",
+  "accent": "#7c63d0",
+  "group": "devops",
+  "hub": [
+    "Pipeline",
+    "CI/CD"
+  ],
+  "tagline": "Continuous integration and delivery: pipelines, Jenkins, GitHub Actions, GitLab CI, quality gates, container builds, artifacts, pipeline security and deployment strategies.",
+  "card": {
+    "icon": "replay",
+    "tint": "var(--db-1)",
+    "blurb": "Continuous integration and delivery: pipelines, Jenkins, GitHub Actions, GitLab CI, quality gates, container builds, artifacts, pipeline security and deployment strategies."
+  },
+  "topics": [
+    [
+      "concepts",
+      "CI/CD Concepts",
+      [
+        [
+          "Overview",
+          "From commit to production",
+          "Without automation a release is a ritual: build on your laptop, zip it, email it to Ops,…"
+        ],
+        [
+          "CI",
+          "Continuous integration",
+          "Continuous integration means developers merge to the shared branch many times a day, and…"
+        ],
+        [
+          "Delivery",
+          "Continuous delivery",
+          "Continuous delivery goes one step further: every change that passes CI is packaged and…"
+        ],
+        [
+          "Deployment",
+          "Continuous deployment",
+          "Continuous deployment removes the last human gate: every change that passes all…"
+        ],
+        [
+          "Benefits",
+          "Benefits and DORA metrics",
+          "Teams that ship small changes often find problems sooner, recover faster and spend less…"
+        ],
+        [
+          "Recap",
+          "Recap",
+          "CI builds and tests every change."
+        ]
+      ]
+    ],
+    [
+      "pipelines",
+      "Pipeline Anatomy",
+      [
+        [
+          "Overview",
+          "What a pipeline is",
+          "A pipeline is the delivery process written down as code: an ordered set of automated…"
+        ],
+        [
+          "Triggers",
+          "Triggers",
+          "A trigger is the event that starts a run: a push to a branch, a pull request, a schedule…"
+        ],
+        [
+          "Stages · jobs",
+          "Stages, jobs and steps",
+          "A stage is a phase (build, test, deploy)."
+        ],
+        [
+          "Runners",
+          "Runners and agents",
+          "A runner (Jenkins calls it an agent) is the machine that actually executes a job."
+        ],
+        [
+          "Artifacts",
+          "Artifacts",
+          "Each job runs on its own clean machine, so files do not carry over by themselves."
+        ],
+        [
+          "Caching",
+          "Caching dependencies",
+          "Downloading the same dependencies on every run is slow."
+        ],
+        [
+          "Recap",
+          "Recap",
+          "A trigger starts a run."
+        ]
+      ]
+    ],
+    [
+      "jenkins",
+      "Jenkins",
+      [
+        [
+          "Overview",
+          "Jenkins architecture",
+          "Jenkins has a controller that holds the configuration, schedules builds and shows the…"
+        ],
+        [
+          "Install",
+          "Installing Jenkins",
+          "The quickest way to try Jenkins is the official container."
+        ],
+        [
+          "Jenkinsfile",
+          "The Jenkinsfile: pipeline as code",
+          "A Jenkinsfile in the root of your repository describes the pipeline."
+        ],
+        [
+          "Agents",
+          "Agents and labels",
+          "An agent block says where a stage runs."
+        ],
+        [
+          "Credentials",
+          "Credentials",
+          "Never write a password or token in the Jenkinsfile."
+        ],
+        [
+          "Shared libraries",
+          "Shared libraries",
+          "Thirty services with thirty copies of the same build steps means thirty places to fix."
+        ],
+        [
+          "Recap",
+          "Recap",
+          "A Jenkinsfile in Git describes the stages; the controller schedules them on agents…"
+        ]
+      ]
+    ],
+    [
+      "github-actions",
+      "GitHub Actions",
+      [
+        [
+          "Overview",
+          "Workflows in your repository",
+          "GitHub Actions turns repository events into automation."
+        ],
+        [
+          "Workflow file",
+          "Workflow syntax",
+          "A workflow has four building blocks."
+        ],
+        [
+          "Actions",
+          "Reusing actions",
+          "An action is a packaged step someone already wrote and tested."
+        ],
+        [
+          "Secrets",
+          "Secrets and environments",
+          "Secrets are encrypted values stored in repository or organisation settings."
+        ],
+        [
+          "Matrix",
+          "Matrix builds",
+          "A matrix runs the same job many times with different values."
+        ],
+        [
+          "Reusable",
+          "Reusable workflows",
+          "When ten repositories need the same CI, write it once."
+        ],
+        [
+          "Recap",
+          "Recap",
+          "An event starts a workflow; its jobs run on hosted runners; actions supply ready-made…"
+        ]
+      ]
+    ],
+    [
+      "gitlab-ci",
+      "GitLab CI",
+      [
+        [
+          "Overview",
+          "GitLab pipelines",
+          "GitLab bundles the repository, the CI system and the registry in one product."
+        ],
+        [
+          "Stages",
+          "Stages and jobs",
+          "The top-level stages list sets the order, for example build, test, deploy."
+        ],
+        [
+          "Runners",
+          "GitLab runners",
+          "A runner is the program that picks up jobs."
+        ],
+        [
+          "Rules",
+          "Variables and rules",
+          "rules: decides whether a job is added to a pipeline."
+        ],
+        [
+          "Environments",
+          "Environments",
+          "Add environment: to a deploy job and GitLab records every deployment: who, which commit,…"
+        ],
+        [
+          "Recap",
+          "Recap",
+          ".gitlab-ci.yml defines stages and jobs; runners execute them; rules choose when each job…"
+        ]
+      ]
+    ],
+    [
+      "quality-gates",
+      "Testing and Quality Gates",
+      [
+        [
+          "Overview",
+          "Stop bad changes early",
+          "A bug found while coding costs minutes."
+        ],
+        [
+          "Unit · integration",
+          "Unit and integration tests",
+          "Follow the test pyramid."
+        ],
+        [
+          "Lint",
+          "Linting and formatting",
+          "A linter (ESLint, Pylint, golangci-lint) reads your code without running it and flags…"
+        ],
+        [
+          "SonarQube",
+          "Static analysis with SonarQube",
+          "SonarQube analyses code for bugs, vulnerabilities, code smells, duplication and test…"
+        ],
+        [
+          "Security scans",
+          "Security scans in CI",
+          "Three scans cover the usual leaks."
+        ],
+        [
+          "Recap",
+          "Recap",
+          "Run tests (fast first), lint, static analysis with a quality gate on new code, and…"
+        ]
+      ]
+    ],
+    [
+      "containers-ci",
+      "Containers in CI",
+      [
+        [
+          "Overview",
+          "Containers as the unit of delivery",
+          "A container image bundles your app with everything it needs to run."
+        ],
+        [
+          "Dockerfile",
+          "A Dockerfile worth running in CI",
+          "A multi-stage Dockerfile compiles in one stage and copies only the result into a small…"
+        ],
+        [
+          "Build in CI",
+          "Building the image in the pipeline",
+          "Log in to the registry with the job’s token, then build and push with Docker BuildKit."
+        ],
+        [
+          "Layer cache",
+          "Layer order and the build cache",
+          "Each Dockerfile instruction becomes a layer."
+        ],
+        [
+          "Push & tag",
+          "Tags and pushing",
+          "A tag is a movable label; a digest (sha256:…) is the immutable fingerprint of the exact…"
+        ],
+        [
+          "Scan",
+          "Scan the image before you ship",
+          "Scan the image before pushing it to production repositories."
+        ],
+        [
+          "Recap",
+          "Recap",
+          "Write a small multi-stage Dockerfile, build it in CI, order layers to use the cache,…"
+        ]
+      ]
+    ],
+    [
+      "artifacts",
+      "Artifacts and Versioning",
+      [
+        [
+          "Overview",
+          "Build once, deploy many",
+          "If every environment rebuilds from source, you ship something nobody tested: a new…"
+        ],
+        [
+          "SemVer",
+          "Semantic versioning",
+          "MAJOR.MINOR.PATCH tells consumers what changed."
+        ],
+        [
+          "Repositories",
+          "Artifact repositories",
+          "An artifact repository stores build outputs with their versions: Nexus, JFrog…"
+        ],
+        [
+          "Images",
+          "Container images as artifacts",
+          "An image has a human-friendly tag and a content digest."
+        ],
+        [
+          "Promotion",
+          "Environment promotion",
+          "Promotion moves an artifact that already passed one environment’s checks to the next:…"
+        ],
+        [
+          "Recap",
+          "Recap",
+          "Build once, give the artifact a semantic version, store it in a repository, reference…"
+        ]
+      ]
+    ],
+    [
+      "pipeline-security",
+      "Pipeline Security",
+      [
+        [
+          "Overview",
+          "The pipeline is a target",
+          "A pipeline can read your source, hold cloud credentials and push to production."
+        ],
+        [
+          "Secrets",
+          "Secrets: short-lived and never in code",
+          "Keep secrets in the platform’s secret store, never in the repository, and scan commits…"
+        ],
+        [
+          "Least privilege",
+          "Least privilege and pinned actions",
+          "Give the pipeline only the access it needs."
+        ],
+        [
+          "Dependencies",
+          "Dependencies and known vulnerabilities",
+          "Most of your code is other people’s code."
+        ],
+        [
+          "Signing & SBOM",
+          "Sign artifacts and keep an SBOM",
+          "A signature proves an artifact was built by your pipeline and not altered since."
+        ],
+        [
+          "Recap",
+          "Recap",
+          "Keep secrets out of code and short-lived, give pipelines least privilege with pinned…"
+        ]
+      ]
+    ],
+    [
+      "deployment-strategies",
+      "Deployment Strategies",
+      [
+        [
+          "Overview",
+          "Releasing without fear",
+          "The simplest release stops the old version and starts the new one."
+        ],
+        [
+          "Rolling",
+          "Rolling updates",
+          "A rolling update replaces instances a few at a time."
+        ],
+        [
+          "Blue-green",
+          "Blue-green deployment",
+          "Run two identical environments."
+        ],
+        [
+          "Canary",
+          "Canary releases",
+          "Send the new version to a small slice of real users first: 5%, then 25%, then 100%."
+        ],
+        [
+          "Rollback",
+          "Rollbacks and feature flags",
+          "Plan the undo before the release."
+        ],
+        [
+          "Recap",
+          "Recap",
+          "Rolling replaces instances gradually; blue-green switches between two environments;…"
+        ]
+      ]
+    ]
+  ],
+  "cheats": [
+    [
+      "GitHub Actions",
+      "github-actions",
+      [
+        [
+          "on: [push, pull_request]",
+          "triggers"
+        ],
+        [
+          "runs-on: ubuntu-latest",
+          "runner"
+        ],
+        [
+          "uses: actions/checkout@v4",
+          "get the code"
+        ],
+        [
+          "${{ secrets.TOKEN }}",
+          "use a secret"
+        ],
+        [
+          "strategy.matrix",
+          "many versions"
+        ]
+      ]
+    ],
+    [
+      "Jenkinsfile",
+      "jenkins",
+      [
+        [
+          "pipeline { agent any; stages { ... } }",
+          "declarative skeleton"
+        ],
+        [
+          "stage('Test') { steps { sh 'make test' } }",
+          "a stage"
+        ],
+        [
+          "withCredentials([...])",
+          "use a secret"
+        ],
+        [
+          "post { failure { ... } }",
+          "on failure"
+        ]
+      ]
+    ],
+    [
+      "Strategies",
+      "deployment-strategies",
+      [
+        [
+          "Rolling",
+          "gradual replacement"
+        ],
+        [
+          "Blue-green",
+          "flip traffic"
+        ],
+        [
+          "Canary",
+          "small % first"
+        ],
+        [
+          "Feature flag",
+          "release without deploy"
+        ]
+      ]
+    ],
+    [
+      "Containers in CI",
+      "containers-ci",
+      [
+        [
+          "docker build -t ghcr.io/acme/web:$SHA .",
+          "build"
+        ],
+        [
+          "docker push ghcr.io/acme/web:$SHA",
+          "push"
+        ],
+        [
+          "trivy image --exit-code 1 --severity HIGH,CRITICAL IMG",
+          "scan"
+        ],
+        [
+          "cache-from: type=gha",
+          "layer cache"
+        ]
+      ]
+    ],
+    [
+      "Pipeline security",
+      "pipeline-security",
+      [
+        [
+          "permissions: contents: read",
+          "least privilege"
+        ],
+        [
+          "uses: owner/action@<full-sha>",
+          "pin an action"
+        ],
+        [
+          "cosign sign --yes IMG@DIGEST",
+          "sign"
+        ],
+        [
+          "syft IMG -o spdx-json",
+          "SBOM"
+        ]
+      ]
+    ]
+  ]
+}

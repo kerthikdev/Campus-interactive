@@ -1,0 +1,157 @@
+@Overview|Jenkins architecture|Webhook
+P Jenkins divides work between a controller, which stores job definitions and schedules work, and agents, which run commands in workspaces. Plugins supply capabilities such as Git branch discovery and Docker Pipeline agents.
+P Jenkins is self-hosted, so Asha and Ben own controller health, plugin updates and agent capacity. In this example, heavy checkout 1.4.1 builds move to a Linux agent so the controller can keep responding while tests run.
+T Controller schedules, agents execute. Set built-in executors to zero when the work can move to agents.
+C + Separate checkout execution from controller scheduling
+N A file|Checkout repo|Asha’s push supplies the revision and a configured Git webhook starts the scheduling flow.
+N B server|Controller|The controller receives job requests, stores configuration and schedules the eligible executor.
+N C queue|Job queue|The waiting queue records why work has not found a suitable executor yet.
+N F worker|Linux agent|An available agent with the linux label runs checkout using its own executor and workspace.
+N E log|Job result|The run sends its test result and console information back to Jenkins.
+L AB webhook
+L BC enqueue
+L CF assign
+L FE report
+F Error|UI stalled|A checkout build on the built-in node overloads the controller and slows the dashboard.|B|B|Built-in node busy|computers|! Example build pressure: controller saturated
+F Hook|Push received|Asha pushes the cart fix and the configured webhook reaches the Jenkins controller.|AB|AB|Event accepted|computers|# Webhook received for checkout 1.4.1
+F Queue|Job queued|The controller queues the checkout job for an executor with the linux label.|ABC|BC|Waiting for linux|queue|{"items":[{"why":"Waiting for an executor"}]}
+F Match|Agent found|Jenkins matches the required label to an online Linux agent with available capacity.|ABCF|CF|Linux executor|computers|{"computer":[{"displayName":"linux-agent-1","offline":false}]}
+F Run|Tests running|The agent runs the checkout test script in its workspace.|ABCF|F|Checkout workspace|npmTest|Test suite started on linux-agent-1
+F Report|Result saved|The agent returns the test result, and the controller records it on the run.|ABCFE|FE|Run passed|npmTest|PASS cart survives refresh
+
+@Install|Installing Jenkins|Local Docker
+P The official Jenkins LTS container is a quick local setup, with Java bundled in the selected image. Put <code>/var/jenkins_home</code> on a named volume so replacing a container keeps job and plugin data.
+P First startup opens a setup wizard. Read the one-time unlock password locally, choose the plugins you need, and create an administrator. Later, verify the dashboard and installed jobs after a restart and keep a separate backup of the volume.
+T Jenkins state lives in its home volume. Back it up independently of the container.
+C + Store Jenkins home on a named volume
+C + Verify the controller retains jobs after restart
+N A storage|Home volume|The named volume stores the controller’s configuration, jobs and plugins outside the container lifecycle.
+N B container|Jenkins LTS|The local LTS image starts the Jenkins controller and maps port 8080 on loopback.
+N C auth|Unlock wizard|The first-start wizard uses a private bootstrap password to begin account and plugin setup.
+N F pkg|Plugin setup|The administrator chooses which plugins to install, including the ones used by later examples.
+N E server|Job dashboard|The dashboard and read-only job API show which jobs remain after the restart.
+L AB mount
+L BC start
+L CF unlock
+L FE load
+F Error|Jobs missing|Ben recreates a disposable controller without a persistent Jenkins home mount and the old jobs are gone.|B|B|No home mount|jenkinsLogs|! Dashboard no longer lists checkout
+F Volume|Home ready|Asha creates a named Jenkins home volume before starting the replacement lab controller.|A|A|Persistent volume|jenkinsVolume|jenkins_home
+F Start|LTS running|The image starts on loopback with jenkins_home mounted at the controller’s data path.|AB|AB|Home mounted|jenkinsRun|Example container ID: 2d309c4f07be
+F Unlock|Wizard open|Read the private bootstrap password from the local setup output and unlock the wizard in the browser.|ABC|BC|Password private|jenkinsLogs|# Setup password omitted from lesson output
+F Plugins|Setup done|Choose the needed plugins and create the administrator before opening the dashboard.|ABCF|CF|Plugins selected|jenkinsLogs|INFO: Jenkins is fully up and running
+F Check|Jobs retained|Restart the lab controller and confirm its configured checkout job still appears.|ABCFE|FE|Checkout retained|jenkinsRestart|jenkins~# Dashboard after restart: checkout is present
+
+@Jenkinsfile|Version the pipeline with a Jenkinsfile|Branch update
+P A Declarative Jenkinsfile describes the agent, stages, steps and conditions. In a Multibranch Pipeline, branch indexing discovers branches containing that file, so checkout can use the code and pipeline definition from the same revision.
+P Asha and Ben review the Jenkinsfile in Git. Build installs dependencies, Test runs the checkout suite, and Deploy runs from main in this multibranch example. A pipeline-level <code>post</code> block reports failed runs.
+T Review the Jenkinsfile with the code, including changes that alter deployment conditions.
+C + Version Build, Test and Deploy with checkout
+C + Gate deploy by branch and report failures
+N A file|Jenkinsfile|The reviewed repository file describes the checkout agent, stages, branch condition and failure handling.
+N B server|Branch scan|The multibranch job discovers repository branches with a Jenkinsfile and creates corresponding branch jobs.
+N C worker|Build|The agent prepares checkout using dependencies recorded in package-lock.json.
+N F worker|Test|The test stage runs the regression check and reports a failure before a deployment can start.
+N E gateway|Deploy gate|The branch condition admits main for deployment and the post block reports failed builds.
+L AB index
+L BC load
+L CF next
+L FE on main
+F Error|Edit untracked|A web-form pipeline edit changes the release sequence without a Git diff for the team to review.|A|A|No review record|reviewJenkins|! Release sequence changed outside Git
+F Commit|In Git|Asha stages the Jenkinsfile and includes it in the reviewed checkout commit.|A|A|Pipeline tracked|stageJenkins|# Staged file: Jenkinsfile
+F Scan|Branch found|The multibranch job finds the branch Jenkinsfile and schedules it on the configured agent.|AB|AB|Branch indexed|reviewJenkins|# Declarative header fragment: pipeline { agent { label 'linux' } … }
+F Build|Deps ready|The checkout Build stage installs dependencies from the checked-in lockfile.|ABC|BC|Lockfile used|npmCi|# Jenkinsfile fragment: stage('Build') { steps { sh 'npm ci' } }
+F Test|Tests pass|The Test stage runs after the Build stage and proves the cart survives refresh.|ABCF|CF|Regression passes|npmTest|# Jenkinsfile fragment: stage('Test') { steps { sh 'npm test' } }
+F Gate|Main approved|The main-only condition allows Deploy on this run. If a run fails, post records the failure.|ABCFE|FE|Main only|reviewJenkins|# Inside Deploy: when { branch 'main' }~# Pipeline-level: post { failure { echo 'checkout failed' } }
+
+@Agents|Route work by label and execution image|Queued build
+P A Jenkins agent can advertise labels such as linux. A job with a label constraint waits until an online executor matches. Check the queue reason first, since an image declaration alone cannot supply an eligible executor.
+P The Docker Pipeline plugin can run a stage inside a Node.js 24 image on an agent that can use Docker. A temporary container and a managed cleanup policy keep the checkout build repeatable, while persistent agents need a deliberate workspace cleanup policy.
+T Labels route work. Images select the toolchain. Pin a full image digest when byte-for-byte image identity matters.
+C + Match the checkout job to an eligible Linux executor
+C + Verify the runtime and clear the temporary workspace
+N A queue|Job queue|Jenkins holds work here while it waits for suitable executor capacity.
+N B gateway|Label match|The linux label routes the checkout job to an agent with the capabilities it requires.
+N C worker|Linux agent|An online executor on this agent accepts the job and makes Docker available to the stage.
+N F container|Node image|The Node.js 24 container supplies the stage’s runtime through the Docker Pipeline plugin.
+N E file|Workspace|The checkout workspace holds transient files during execution and is cleaned according to the lab policy.
+L AB requires
+L BC select
+L CF launch
+L FE clean
+F Error|No executor|The queue stalls because no online agent advertises the required linux label.|AB|AB|Label missing|queue|! Waiting for an executor with label linux
+F Inspect|Cause found|Read the queued job’s reason and check the Jenkinsfile label before changing the image.|AB|A|Queue reason|queue|# Jenkinsfile fragment: agent { label 'linux' }
+F Match|Agent online|Ben adds an online agent with the linux label and Docker available to its executor.|ABC|BC|Linux eligible|computers|{"computer":[{"displayName":"linux-agent-1","offline":false}]}
+F Image|Image added|The Docker Pipeline plugin creates a Node 24 stage container on the labelled agent.|ABCF|CF|Node 24 image|reviewJenkins|# Stage fragment: agent { docker { image 'node:24'; label 'linux' } }
+F Run|Runtime OK|The stage checks the runtime which the selected image supplies to checkout.|ABCF|F|Node major 24|nodeVersion|v24.x.y (illustrative)
+F Clean|Files cleared|The temporary stage container is removed, and the lab’s cleanup policy clears its workspace.|ABCFE|FE|Workspace clean|npmTest|PASS checkout cart~# Ephemeral build workspace cleared
+
+@Credentials|Protect pipeline credentials|Registry token
+P A leaked token remains exposed even after its line is removed. Revoke it, issue a narrowly scoped replacement, and store that replacement as a Jenkins Secret text credential with an ID scoped to the trusted folder.
+P <code>withCredentials</code> binds an environment variable only within its block. Use a single-quoted Groovy shell string so the shell can expand the variable. Keep tracing off, avoid printing the token, and restrict edits to jobs that can read the credential.
+T Masking helps prevent accidental disclosure. Control who edits credentialed jobs and isolate their agents.
+C - Remove the token literal from the Jenkinsfile
+C + Bind a rotated token only where it is needed
+N A file|Jenkinsfile|The source should contain only the credential reference and reviewed logic for the registry request.
+N B auth|Token rotation|Revoke the exposed token before issuing a narrowly scoped replacement through the provider.
+N C storage|Credential store|The trusted folder stores Secret text under an ID that the checkout job is allowed to use.
+N F worker|Deploy step|The trusted agent receives the temporary TOKEN environment variable only inside the binding.
+N E log|Console log|The run log shows redacted illustrative output and receives no raw token from the checkout commands.
+N D gateway|Edit access|Only trusted maintainers may modify the Jenkinsfile and jobs that are allowed to request credentials.
+L AB revoke
+L BC store
+L CF bind
+L FE redact
+L DA review
+F Error|Token exposed|A review catches a registry token committed directly in the checkout Jenkinsfile.|A|A|Secret in Git|reviewJenkins|! Token literal detected (value omitted)
+F Rotate|Old revoked|Asha revokes the exposed token and issues a new one with only the required registry access.|AB|AB|Old token revoked|reviewJenkins|# Rotate the token in its issuing service
+F Store|ID ready|Store the replacement as Secret text scoped to the trusted Jenkins folder.|ABC|BC|Registry token ID|reviewJenkins|# Jenkins credential ID: registry-token
+F Bind|Token scoped|Bind TOKEN in the credential block and let the shell expand it inside a single-quoted script.|ABCF|CF|Block scope|reviewJenkins|withCredentials([string(credentialsId: 'registry-token', variable: 'TOKEN')]) {~  sh 'set +x; ./ci/publish-checkout'~}
+F Log|Log reviewed|The example publish script reads TOKEN from its environment, and the review finds only redacted output.|ABCFE|FE|Example mask|reviewJenkins|# Example redaction: ****
+F Access|Edits scoped|Ben restricts job and pipeline edits to trusted maintainers before granting credential access.|ABCFED|DA|Trusted editors|reviewJenkins|# Restrict configuration rights and isolate the agent
+
+@Shared libraries|Share steps through a versioned library|Library change
+P Separate copies of build logic can drift when a patch reaches the web project and misses the API project. A Jenkins shared library is a separate Git repository, with reusable global steps under <code>vars/</code>.
+P Put the checked-out build behavior in <code>vars/buildApp.groovy</code> and load it from Jenkinsfiles by a reviewed version. Test a candidate with both callers, then update their pins together so a shared change has a visible rollout.
+T Version shared pipeline code like a dependency and deploy updates through review.
+C - Replace two drifting copies of checkout test logic
+C + Publish and promote a reviewed library version
+N A file|Web repo|The web Jenkinsfile calls the reviewed buildApp step instead of copying its implementation.
+N D file|API repo|The API Jenkinsfile loads the same versioned implementation and exercises it with its own checkout tests.
+N B storage|Library repo|The repository contains vars/buildApp.groovy and the versions available for callers to select.
+N C file|Version tag|The Git tag identifies a candidate revision the library configuration permits callers to load.
+N F worker|Candidate run|The shared version is tested in the callers before the team approves the rollout.
+N E gateway|Version upgrade|Both callers update their library pins through review after the candidate tests pass.
+L AB imports
+L DB loads
+L BC tag
+L CF test
+L FE adopt
+F Error|Copies drift|Ben fixes a test in the web copy and the API checkout keeps running the stale workflow.|AD|D|Missed cart fix|npmTest|! API job still runs the old cart test
+F Extract|Step shared|Asha moves the common logic into vars/buildApp.groovy in the library repository.|ABD|AB|Reusable step|reviewJenkins|# Library file: vars/buildApp.groovy
+F Tag|Version tagged|Tag the reviewed library revision and publish it through the normal library release process.|ABCD|BC|Candidate v2.1|libraryTag|# Example library tag: v2.1
+F Import|Both callers|The web and API Jenkinsfiles load the pinned library and call the same buildApp step.|ABCD|DB|Same library pin|reviewJenkins|@Library('acme-pipeline@v2.1') _~buildApp()
+F Test|Candidate green|Run both callers with the candidate before merging their Jenkinsfile updates.|ABCDF|CF|Both tests pass|npmTest|PASS web checkout~PASS API checkout
+F Roll|Pin promoted|Merge the reviewed pin changes so both repositories adopt the verified version deliberately.|ABCDFE|FE|v2.1 adopted|reviewJenkins|# Both callers now pin acme-pipeline@v2.1
+
+@Recap|Recap|Checkout release
+P The failed checkout change shows why the Jenkinsfile needs review and an eligible agent. A shell command runs inside its configured stage, while the controller tracks the queue and results.
+P Use credentials only inside a trusted, scoped block and check out a reviewed version of shared build logic. An approved main-branch run produces the verified checkout 1.4.1 release and a result others can inspect.
+T Follow the evidence from a reviewed Jenkinsfile to a verified release.
+C + Trace the released checkout revision through the reviewed pipeline
+N A file|Failed change|A failing checkout test exposes the cart regression before it reaches production.
+N B file|Reviewed file|The Jenkinsfile records what CI will run and which branch can deploy.
+N C worker|Labelled agent|An eligible Linux executor runs the tested checkout revision.
+N F auth|Scoped token|A trusted step receives a short-lived binding to a restricted credential only while it needs it.
+N E pkg|Library version|The reviewed shared step version keeps the build procedure traceable across repositories.
+N D server|Verified release|The completed main run shows a green checkout result and the release version.
+L AB review
+L BC match
+L CF bind
+L FE use
+L ED verify
+F Error|Check red|The first checkout change fails the cart regression test and the release stops.|A|A|Cart test failed|npmTest|! FAIL cart empties after refresh
+F Review|File approved|Asha and Ben review the tracked Jenkinsfile and correct the build inputs.|AB|AB|Tracked config|reviewJenkins|# Reviewed Jenkinsfile for checkout 1.4.1
+F Agent|Agent matched|The controller assigns the reviewed job to an eligible Linux agent.|ABC|BC|Linux agent|computers|# linux-agent-1 accepted the job
+F Bind|Token scoped|The trusted release step binds the credential only during the protected stage.|ABCF|CF|Scoped binding|reviewJenkins|# Token remains in the Jenkins credential store
+F Library|Pin loaded|The job loads the reviewed library version and runs the checkout tests.|ABCFE|FE|Library v2.1|npmTest|PASS cart survives refresh
+F Verify|Deploy green|The verified main run records the checkout 1.4.1 deploy result.|ABCFED|ED|Release verified|jenkinsJobs|# Example run detail: checkout 1.4.1 deployed from main

@@ -1,0 +1,206 @@
+[
+  {
+    "id": "guided-selinux",
+    "section": "security",
+    "title": "Read SELinux enforcement mode",
+    "level": "Intermediate",
+    "scenario": "Inspect the enforcement mode in the syllabus’s RHEL/CentOS example.",
+    "goals": [
+      "Read the simulated enforcement mode."
+    ],
+    "steps": [
+      {
+        "goal": 0,
+        "exitCode": 0,
+        "output": "Enforcing"
+      }
+    ],
+    "hints": [
+      [
+        "Identify the lab object this goal refers to, then choose the getenforce operation and inspect its exit status.",
+        "getenforce",
+        "getenforce"
+      ]
+    ],
+    "expectedOutput": "Enforcing",
+    "verify": [],
+    "commonMistake": null,
+    "learnLink": "#/security/3",
+    "fixtures": {},
+    "checks": [
+      {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "event",
+            "commands": [
+              {
+                "command": "getenforce",
+                "code": 0
+              }
+            ]
+          },
+          {
+            "kind": "record",
+            "device": "selinux",
+            "key": "[\"getenforce\"]"
+          }
+        ]
+      }
+    ],
+    "solution": [
+      "getenforce"
+    ],
+    "source": "c1-theory",
+    "manual": [],
+    "transcripts": [
+      {
+        "key": "[\"getenforce\"]",
+        "device": "selinux",
+        "output": "Enforcing"
+      }
+    ]
+  },
+  {
+    "id": "ptask_11_3",
+    "section": "security",
+    "title": "Task 3: Intrusion Protection",
+    "scenario": "Deploy Fail2ban brute force prevention and inspect AppArmor.",
+    "level": "Intermediate",
+    "source": "c1-task",
+    "mode": "brief",
+    "requirements": [
+      {
+        "text": "Install Fail2ban.",
+        "checked": false
+      },
+      {
+        "text": "Inspect jail configurations.",
+        "checked": false
+      },
+      {
+        "text": "Enable SSH protection.",
+        "checked": false
+      },
+      {
+        "text": "Examine authentication logs.",
+        "checked": false
+      },
+      {
+        "text": "Understand AppArmor profiles.",
+        "checked": false
+      },
+      {
+        "text": "Explore SELinux concepts.",
+        "checked": false
+      }
+    ],
+    "manual": [
+      "Install Fail2ban.",
+      "Inspect jail configurations.",
+      "Enable SSH protection.",
+      "Examine authentication logs.",
+      "Understand AppArmor profiles.",
+      "Explore SELinux concepts."
+    ],
+    "goals": [],
+    "expectedOutput": "Active Fail2ban jail blocking brute-force attempts.",
+    "learnLink": "#/security/1"
+  },
+  {
+    "id": "ptask_11_4",
+    "section": "security",
+    "title": "Task 4: Security Audit Script",
+    "scenario": "Develop security_audit.sh system baseline reporter.",
+    "level": "Intermediate",
+    "source": "c1-task",
+    "mode": "brief",
+    "requirements": [
+      {
+        "text": "Report users with sudo access.",
+        "checked": false
+      },
+      {
+        "text": "Report active listening ports.",
+        "checked": false
+      },
+      {
+        "text": "Report SSH configuration checks.",
+        "checked": false
+      },
+      {
+        "text": "Report firewall status.",
+        "checked": false
+      },
+      {
+        "text": "Report failed login attempts.",
+        "checked": false
+      },
+      {
+        "text": "Report active services.",
+        "checked": false
+      }
+    ],
+    "manual": [
+      "Report users with sudo access.",
+      "Report active listening ports.",
+      "Report SSH configuration checks.",
+      "Report firewall status.",
+      "Report failed login attempts.",
+      "Report active services."
+    ],
+    "goals": [],
+    "expectedOutput": "Linux server security audit report.",
+    "learnLink": "#/security/1"
+  },
+  {
+    "id": "asgn_11_3",
+    "section": "security",
+    "title": "Assignment 11.3 – Advanced Security (Fail2ban & MAC)",
+    "scenario": "Mitigate brute force attacks with Fail2ban and explore AppArmor.",
+    "level": "hard",
+    "source": "c1-assignment",
+    "mode": "brief",
+    "requirements": [
+      {
+        "text": "Install Fail2ban.",
+        "checked": false
+      },
+      {
+        "text": "Inspect Fail2ban status.",
+        "checked": false
+      },
+      {
+        "text": "Understand SSH brute-force protection.",
+        "checked": false
+      },
+      {
+        "text": "Explore AppArmor profiles.",
+        "checked": false
+      },
+      {
+        "text": "Understand SELinux concepts and security contexts.",
+        "checked": false
+      },
+      {
+        "text": "Inspect authentication logs.",
+        "checked": false
+      },
+      {
+        "text": "Prepare a Linux security audit report.",
+        "checked": false
+      }
+    ],
+    "manual": [
+      "Install Fail2ban.",
+      "Inspect Fail2ban status.",
+      "Understand SSH brute-force protection.",
+      "Explore AppArmor profiles.",
+      "Understand SELinux concepts and security contexts.",
+      "Inspect authentication logs.",
+      "Prepare a Linux security audit report."
+    ],
+    "goals": [],
+    "learnLink": "#/security/1"
+  }
+]

@@ -1,0 +1,336 @@
+// CI/CD syllabus | Build outputs
+import { go, bad, warn, good, lesson, n, e, step } from './_kit.js';
+
+const badge = (text, tone = 'green', icon = 'check') => ({ text, tone, icon });
+// five nodes in a row, for recaps
+const row5 = (kind, labels) => Object.fromEntries(labels.map((l, i) => [`r${i + 1}`, n(kind[i] || 'worker', l, -460 + i * 230, 0)]));
+const recap = (ids = ['r1', 'r2', 'r3', 'r4', 'r5']) => ({ show: ids, edges: ids.slice(1).map((id, i) => e(ids[i], id)),
+  states: Object.fromEntries(ids.map((id) => [id, 'ok'])), flows: [go(ids, 'handshake', { count: 2, period: 3600 })] });
+
+export default {
+  'containers-ci': lesson({
+    subtitle: 'Build, cache, tag, scan and push a container image from the pipeline.',
+    minutes: 11,
+    nodes: {
+      src: n('file', 'source', -460, 0), df: n('file', 'Dockerfile', -230, 0, 'the recipe'), bd: n('worker', 'docker build', 0, 0, 'in CI'), im: n('container', 'app:3f2a9c1', 230, 0, 'image'), rg: n('storage', 'Registry', 460, 0, 'ghcr.io'),
+      ds: n('file', 'source', -440, 0), b1: n('container', 'build stage', -150, 0, 'node:20 · 1.1 GB'), b2: n('container', 'runtime stage', 140, 0, 'node:20-alpine'), fi: n('container', 'final image', 430, 0, '140 MB'),
+      cj: n('worker', 'CI job', -440, 0, 'checkout'), bk: n('server', 'BuildKit', -60, 0, 'docker/build-push-action'), ci: n('container', 'ghcr.io/acme/web', 330, 0, ':3f2a9c1'),
+      reglogin: n('auth', 'Registry login', -60, 0, 'scoped credential'),
+      layerStore: n('storage', 'CI cache', 460, 160, 'remote layers'),
+      nightly: n('file', 'Schedule', -420, 150, 'nightly'),
+      l1: n('storage', 'FROM node:20', -460, 0), l2: n('storage', 'COPY package*.json', -230, 0), l3: n('storage', 'RUN npm ci', 0, 0, 'slow'), l4: n('storage', 'COPY . .', 230, 0), l5: n('storage', 'RUN npm run build', 460, 0),
+      tm: n('container', 'image', -440, 0, 'sha256:9f2c…'), tg: n('file', 'tags', -150, 0, 'sha + semver'), tr: n('storage', 'Registry', 140, 0, 'ghcr.io'), td: n('server', 'Deploy', 430, 0, 'pulls by digest'),
+      vi: n('container', 'image', -440, 0), vt: n('firewall', 'trivy', -150, 0, 'scan'), vr: n('log', 'report', 140, 0, 'HIGH · CRITICAL'), vg: n('gateway', 'Gate', 430, 0, 'push or stop'),
+      ...row5(['file', 'container', 'storage', 'firewall', 'storage'], ['Dockerfile', 'build', 'cache', 'scan', 'push']),
+    },
+    learn: [
+      { text: 'From source to a registry image', at: 0 },
+      { text: 'Multi-stage Dockerfile', at: 1 },
+      { text: 'Build in the pipeline', at: 2 },
+      { text: 'Layer order and the cache', at: 3 },
+      { text: 'Tag images and push', at: 4 },
+      { text: 'Scan before you ship', at: 5 },
+    ],
+    steps: [
+      step({
+        short: 'Overview', tag: 'setup', title: 'Containers as the unit of delivery',
+        timeline: [
+          ['Read recipe', 'The Dockerfile tells the builder what goes into the image.', 'configured', ['$ cat Dockerfile', '# Source and build instructions are inputs']],
+          ['Build', 'Docker builds an image from the Dockerfile and source context.', good('built'), [0, 1], '41s'],
+          ['Push', 'The registry stores the pushed image and reports its digest.', good('pushed'), [2, 3, '# Example tag and abbreviated digest'], '58s'],
+        ],
+        body: [
+          'A container image bundles your app with everything it needs to run. Build it once in CI and the same image runs on a laptop, in staging and in production.',
+          'The CI job turns a <b>Dockerfile</b> into an image, tags it with the commit, and pushes it to a <b>registry</b>. From then on deployments pull that image instead of rebuilding.',
+        ],
+        note: ['key', 'The image is the artifact. If every environment runs the same image, “works in staging” means something.'],
+        changes: [['+', 'One image per commit'], ['+', 'Stored in a registry, pulled by deploys']],
+        beats: [
+          { show: ['src', 'df'], edges: [e('src', 'df')], flows: [go(['src', 'df'], 'request', { count: 2, period: 1800 })] },
+          { show: ['src', 'df', 'bd', 'im'], edges: [e('src', 'df'), e('df', 'bd'), e('bd', 'im', 'build')], flows: [go(['df', 'bd', 'im'], 'handshake', { count: 2, period: 2600 })], states: { im: 'ok' } },
+          { show: ['src', 'df', 'bd', 'im', 'rg'], edges: [e('df', 'bd'), e('bd', 'im'), e('im', 'rg', 'push')], states: { rg: 'ok' }, flows: [go(['im', 'rg'], 'handshake', { count: 2, period: 1800 })], badges: { rg: badge('app:3f2a9c1 stored') } },
+        ],
+        lines: ['$ docker build -t ghcr.io/acme/web:3f2a9c1 .', '[+] Building 41.2s (14/14) FINISHED', '$ docker push ghcr.io/acme/web:3f2a9c1', '3f2a9c1: digest: sha256:9f2c1b… size: 1782'],
+        event: 'git push', duration: '58 s',
+      }),
+      step({
+        short: 'Dockerfile', tag: 'technique', title: 'A Dockerfile worth running in CI',
+        timeline: [
+          ['Build stage', 'The larger build stage installs build dependencies and compiles the app.', warn('building'), ['$ cat Dockerfile', '# Build stage excerpt:', 0, 1, 2, 3, 4, 5]],
+          ['Runtime stage', 'The runtime stage copies the built output from the build stage.', 'copied', ['$ cat Dockerfile', '# Final stage excerpt:', 6, 'WORKDIR /app', 7]],
+          ['Final image', 'The published runtime image excludes the build stage and runs as node.', good('non-root'), ['$ cat Dockerfile', 6, 'WORKDIR /app', 7, 8, 9, '# Example assumes a bundled dist/']],
+        ],
+        body: [
+          'A <b>multi-stage</b> Dockerfile compiles in one stage and copies only the result into a small final stage. The build tools, source and caches stay behind, so the image is smaller and has less to attack.',
+          'Use a specific base image tag, run as a non-root user, and keep a <code>.dockerignore</code> so <code>node_modules</code> and <code>.git</code> never enter the build.',
+        ],
+        note: ['tip', 'Pin the base image (<code>node:20.11-alpine</code>, not <code>latest</code>). A moving base makes today’s build differ from yesterday’s with no code change. Use a digest when you need exact reproduction.'],
+        changes: [['~', 'Image 1.1 GB → 140 MB'], ['+', 'Runs as a non-root user']],
+        beats: [
+          { show: ['ds', 'b1'], edges: [e('ds', 'b1', 'FROM node:20 AS build')], flows: [go(['ds', 'b1'], 'request', { count: 2, period: 1800 })], badges: { b1: badge('compilers, devDependencies', 'amber', 'alert') } },
+          { show: ['ds', 'b1', 'b2'], edges: [e('ds', 'b1'), e('b1', 'b2', 'COPY --from=build dist/')], flows: [go(['b1', 'b2'], 'handshake', { count: 2, period: 1800 })], badges: { b2: badge('only what runs') } },
+          { show: ['ds', 'b1', 'b2', 'fi'], edges: [e('b1', 'b2'), e('b2', 'fi')], states: { b1: 'dim', fi: 'ok' }, badges: { b1: badge('discarded', 'amber', 'trash'), fi: badge('140 MB · non-root') } },
+        ],
+        lines: ['FROM node:20.11 AS build', 'WORKDIR /app', 'COPY package*.json ./', 'RUN npm ci', 'COPY . .', 'RUN npm run build', 'FROM node:20.11-alpine', 'COPY --from=build /app/dist ./dist', 'USER node', 'CMD ["node", "dist/server.js"]'],
+        event: '—', duration: '—',
+      }),
+      step({
+        short: 'Build in CI', tag: 'technique', title: 'Building the image in the pipeline',
+        timeline: [
+          ['Authenticate', 'The job uses a registry credential to log in.', good('authenticated'), ['$ cat .github/workflows/image.yml', '# Steps excerpt:', 0, "  if: github.ref == 'refs/heads/main'", 1]],
+          ['BuildKit', 'The build step uses BuildKit to build the image before publishing.', warn('building'), ['$ cat .github/workflows/image.yml', 2, 3, '    context: .', 5], '53s'],
+          ['Push main', 'The push input publishes the SHA tag only for main in this example.', good('pushed'), ['$ cat .github/workflows/image.yml', '# Build step inputs:', 3, 4, 5], '1m 05s'],
+        ],
+        body: [
+          'Log in to the registry with the job’s token, then build and push with Docker BuildKit. In GitHub Actions, <code>docker/build-push-action</code> does both and understands the cache.',
+          'Tag with the <b>commit SHA</b>, so you can always tell which code an image holds. Build on every push, but push to the registry only from the main branch or a release tag.',
+        ],
+        note: ['warn', 'Do not bake secrets into the image with <code>ARG</code> or <code>ENV</code>; they stay visible in the image history. Use BuildKit secret mounts for build-time credentials.'],
+        changes: [['+', 'Image built on every push'], ['+', 'Pushed only from main']],
+        beats: [
+          { show: ['cj', 'reglogin'], edges: [e('cj', 'reglogin', 'login')],
+            states: { reglogin: 'ok' }, badges: { reglogin: badge('authenticated') } },
+          { show: ['cj', 'bk'], edges: [e('cj', 'bk', 'docker/build-push-action')], flows: [go(['cj', 'bk'], 'request', { count: 2, period: 1800 })], badges: { bk: badge('building…', 'amber', 'timer') } },
+          { show: ['cj', 'bk', 'ci'], edges: [e('cj', 'bk'), e('bk', 'ci', 'push if main')], flows: [go(['bk', 'ci'], 'handshake', { count: 2, period: 1800 })], states: { ci: 'ok' }, badges: { ci: badge('sha tag pushed') } },
+        ],
+        lines: ['- uses: docker/login-action@v3', '  with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }', '- uses: docker/build-push-action@v7', '  with:', '    push: ${{ github.ref == \'refs/heads/main\' }}', '    tags: ghcr.io/acme/web:${{ github.sha }}'],
+        event: 'push to main', duration: '1m 05s',
+      }),
+      step({
+        short: 'Layer cache', tag: 'insight', title: 'Layer order and the build cache',
+        timeline: [
+          ['Warm layers', 'An unchanged Dockerfile and lockfile let the builder reuse the earlier layers.', good('reused'), ['$ docker build --progress=plain .', 0, 1]],
+          ['Source edit', 'Changing application source invalidates COPY and the build step after it.', warn('rebuilding'), ['$ docker build --progress=plain .', 0, 1, 2, 3], '40s'],
+          ['Export cache', 'A CI cache backend preserves reusable layers for later runner instances.', good('exported'), ['$ cat .github/workflows/image.yml', '# Build step inputs:', '    cache-from: type=gha', '    cache-to: type=gha,mode=max'], '45s'],
+        ],
+        body: [
+          'Each Dockerfile instruction becomes a <b>layer</b>. Docker reuses a layer when its instruction and inputs did not change, but once one layer changes, <b>every layer after it is rebuilt</b>.',
+          'So put slow, rarely changing steps first: copy <code>package*.json</code> and run <code>npm ci</code> <i>before</i> copying the rest of the source. Edit one file and only the last two layers rebuild.',
+        ],
+        note: ['key', 'Order layers from least to most frequently changed. In CI, also export the cache (<code>cache-to: type=gha</code>) because every job starts on a fresh machine.'],
+        changes: [['~', 'Build time 3m 40s → 40s after a source-only change']],
+        beats: [
+          { show: ['l1', 'l2', 'l3', 'l4', 'l5'], edges: [e('l1', 'l2'), e('l2', 'l3'), e('l3', 'l4'), e('l4', 'l5')], states: { l1: 'ok', l2: 'ok', l3: 'ok', l4: 'ok', l5: 'ok' }, badges: { l3: badge('CACHED', 'green', 'check') } },
+          { show: ['l1', 'l2', 'l3', 'l4', 'l5'], edges: [e('l1', 'l2'), e('l2', 'l3'), e('l3', 'l4'), e('l4', 'l5')], states: { l1: 'ok', l2: 'ok', l3: 'ok', l4: 'hot', l5: 'hot' },
+            badges: { l3: badge('CACHED · saved 2m 50s', 'green', 'check'), l4: badge('src changed → rebuild', 'amber', 'timer'), l5: badge('rebuild', 'amber', 'timer') },
+            flows: [go(['l4', 'l5'], 'request', { count: 2, period: 1800 })] },
+          { show: ['l1', 'l2', 'l3', 'l4', 'l5', 'layerStore'],
+            edges: [e('l1', 'l2'), e('l2', 'l3'), e('l3', 'l4'), e('l4', 'l5'), e('l5', 'layerStore', 'export')],
+            flows: [go(['l5', 'layerStore'], 'handshake')], states: { layerStore: 'ok' },
+            badges: { layerStore: badge('cache exported') } },
+        ],
+        lines: ['=> CACHED [2/5] COPY package*.json ./', '=> CACHED [3/5] RUN npm ci', '=> [4/5] COPY . .                 0.3s', '=> [5/5] RUN npm run build        11.8s', '# you edited src/app.js: only layers 4-5 re-ran'],
+        event: 'git push', duration: '40 s',
+      }),
+      step({
+        short: 'Push & tag', tag: 'technique', title: 'Tags and pushing',
+        timeline: [
+          ['Tag image', 'A commit tag and a version tag both point at the image built in CI.', 'tagged', ['$ docker tag web ghcr.io/acme/web:3f2a9c1', 0, '# Example commit tag: 3f2a9c1']],
+          ['Push tags', 'Pushing the release publishes its tags and returns a digest.', good('published'), ['$ docker push ghcr.io/acme/web:3f2a9c1', 1, 2], '12s'],
+          ['Pin deploy', 'The deployment requests the exact tested image by digest instead of a mutable tag.', good('pinned'), ['$ kubectl set image deployment/web "web=$TESTED_IMAGE"', '# TESTED_IMAGE is the registry image plus its full sha256 digest']],
+        ],
+        body: [
+          'A tag is a movable label; a <b>digest</b> (<code>sha256:…</code>) is the immutable fingerprint of the exact content. Tag every image with the commit SHA, and with the semantic version on a release.',
+          'Avoid deploying <code>:latest</code>: it changes meaning without notice and makes rollback guesswork. Use a commit tag to find the build and the digest to pin the deployment.',
+        ],
+        note: ['warn', 'A tag can be re-pointed to different content; a digest cannot. Production should reference what you tested, not a name someone can move.'],
+        changes: [['+', 'Tags: 3f2a9c1 and 1.4.2'], ['+', 'Deploy pins the digest']],
+        beats: [
+          { show: ['tm', 'tg'], edges: [e('tm', 'tg', 'docker tag')], badges: { tg: badge('3f2a9c1 · 1.4.2', 'green', 'check') } },
+          { show: ['tm', 'tg', 'tr'], edges: [e('tm', 'tg'), e('tg', 'tr', 'docker push')], flows: [go(['tg', 'tr'], 'handshake', { count: 2, period: 1800 })], states: { tr: 'ok' } },
+          { show: ['tm', 'tg', 'tr', 'td'], edges: [e('tg', 'tr'), e('tr', 'td', '@sha256:9f2c…')], flows: [go(['tr', 'td'], 'handshake', { count: 2, period: 1800 })], states: { td: 'ok' }, badges: { td: badge('same bytes as tested') } },
+        ],
+        lines: ['$ docker tag web ghcr.io/acme/web:1.4.2', '$ docker push ghcr.io/acme/web:1.4.2', '1.4.2: digest: sha256:9f2c1b7e… size: 1782', '$ kubectl set image deploy/web web=ghcr.io/acme/web@sha256:9f2c1b7e…'],
+        event: 'tag v1.4.2', duration: '12 s',
+      }),
+      step({
+        short: 'Scan', tag: 'technique', title: 'Scan the image before you ship',
+        timeline: [
+          ['Run Trivy', 'Trivy scans the image that is being considered for promotion.', warn('scanning'), [0, '# Image tag is illustrative']],
+          ['Findings', 'The report shows two HIGH and zero CRITICAL findings.', bad('high findings'), [0, 1, 2], '33s'],
+          ['Block promotion', 'The configured exit code fails the job so this image is not promoted.', bad('blocked'), [0, 2, 3], '35s'],
+          ['Nightly rescan', 'A scheduled scan checks the stored digest again against updated advisories.', 'scheduled', ['$ trivy image --severity HIGH,CRITICAL --exit-code 1 "$TESTED_IMAGE"', '# Run this on a schedule using the saved full digest'], '—', { event: 'nightly schedule' }],
+        ],
+        body: [
+          'Scan the image <b>before</b> pushing it to production repositories. Trivy lists known vulnerabilities in OS packages and language libraries and can exit non-zero when it finds severe ones.',
+          'Scan on every build and again on a schedule: a clean image today can have a published vulnerability tomorrow, with no code change at all.',
+        ],
+        note: ['tip', 'A smaller base image (alpine, distroless) has fewer packages and therefore fewer findings. It is the cheapest fix there is.'],
+        changes: [['+', 'Build stops on HIGH or CRITICAL findings'], ['+', 'Nightly rescan of what is already deployed']],
+        beats: [
+          { show: ['vi', 'vt'], edges: [e('vi', 'vt', 'trivy image')], flows: [go(['vi', 'vt'], 'request', { count: 2, period: 1800 })] },
+          { show: ['vi', 'vt', 'vr'], edges: [e('vi', 'vt'), e('vt', 'vr')], badges: { vr: badge('2 HIGH · 0 CRITICAL', 'amber', 'alert') } },
+          { show: ['vi', 'vt', 'vr', 'vg'], edges: [e('vt', 'vr'), e('vr', 'vg')], states: { vg: 'down' }, flows: [go(['vr', 'vg'], 'fail', { count: 2, period: 1800 })], badges: { vg: badge('push blocked', 'red', 'lock') } },
+          { show: ['nightly', 'vi', 'vt'],
+            edges: [e('nightly', 'vt', 'nightly run'), e('vi', 'vt', 'stored digest')],
+            flows: [go(['nightly', 'vt'], 'request'), go(['vi', 'vt'], 'handshake')],
+            states: { vt: 'hot' }, badges: { vt: badge('updated advisory DB', 'amber', 'timer') } },
+        ],
+        lines: ['$ trivy image --severity HIGH,CRITICAL --exit-code 1 ghcr.io/acme/web:3f2a9c1', 'ghcr.io/acme/web:3f2a9c1 (alpine 3.19)', 'Total: 2 (HIGH: 2, CRITICAL: 0)', '# exit status 1 → job fails, image is not promoted'],
+        event: 'push', duration: '35 s',
+      }),
+      step({
+        short: 'Recap', tag: 'recap', title: 'Recap',
+        timeline: [
+          ['Build', 'The Dockerfile defines the image and the builder produces it.', good('built'), ['# Dockerfile → image', '# The image is built once'], '41s', { scene: 0, show: ['r1', 'r2'] }],
+          ['Cache and scan', 'The cache speeds up the build while policy checks gate the result.', good('checked'), ['# Cache restores reusable layers', '# Scan checks the final image'], '53s', { scene: 0, show: ['r1', 'r2', 'r3', 'r4'] }],
+          ['Publish', 'A passing image is pushed and referenced by its digest for deployment.', good('pushed'), [0, 1], '1m 05s', { scene: 0 }],
+        ],
+        body: [
+          'Write a small <b>multi-stage Dockerfile</b>, <b>build</b> it in CI, order layers to use the <b>cache</b>, <b>scan</b> it, then <b>push</b> it tagged by commit SHA and by version.',
+          'Next: managing those outputs as versioned artifacts and promoting them through environments.',
+        ],
+        note: ['key', 'One image per commit, built once, scanned, tagged and stored in a registry.'],
+        beats: [recap()],
+        lines: ['Dockerfile → build → cache → scan → push', '# deploy by digest, never by :latest'],
+        event: 'push', duration: '1m 05s',
+      }),
+    ],
+  }),
+
+  artifacts: lesson({
+    subtitle: 'Build once, version it clearly, store it in a repository and promote the same artifact through every environment.',
+    minutes: 10,
+    nodes: {
+      ab: n('worker', 'build', -440, 0, 'once'), aa: n('pkg', 'app-1.4.2', -130, 0, 'immutable'), ad: n('server', 'dev', 190, -130), as: n('server', 'staging', 190, 0), ap: n('server', 'production', 190, 130),
+      cur: n('pkg', '1.4.2', -440, 0, 'current'), pa: n('pkg', '1.4.3', -60, -155, 'bug fix'), mi: n('pkg', '1.5.0', -60, 0, 'new feature'), ma: n('pkg', '2.0.0', -60, 162, 'breaking change'),
+      rc: n('worker', 'CI', -440, 0, 'publish'), rr: n('storage', 'Artifact repository', -80, 0, 'Nexus · Artifactory · GHCR'), rd: n('user', 'Developers', 300, -100, 'npm install'), rs: n('server', 'Deploy job', 300, 100, 'docker pull'),
+      im: n('container', 'app', -440, 0, 'sha256:9f2c…'), t1: n('file', '3f2a9c1', -60, -130, 'commit SHA'), t2: n('file', '1.4.2', -60, 0, 'release'), t3: n('file', 'latest', -60, 130, 'moves'), pl: n('server', 'Deploy', 300, 0, 'pins the digest'),
+      pb: n('worker', 'CI build', -440, 0, 'once'), pd: n('server', 'dev', -150, 0), ps: n('server', 'staging', 140, 0), pp: n('server', 'production', 430, 0),
+      ...row5(['worker', 'pkg', 'storage', 'server', 'server'], ['build', 'version', 'store', 'promote', 'deploy']),
+    },
+    learn: [
+      { text: 'Build once, deploy many', at: 0 },
+      { text: 'Semantic versioning', at: 1 },
+      { text: 'Artifact repositories', at: 2 },
+      { text: 'Image tags and digests', at: 3 },
+      { text: 'Promote, do not rebuild', at: 4 },
+    ],
+    steps: [
+      step({
+        short: 'Overview', tag: 'problem', title: 'Build once, deploy many',
+        timeline: [
+          ['Publish', 'A build uploads a versioned archive before downstream environments use it.', good('stored'), [0, 1], '1m 10s'],
+          ['Test the file', 'Development and staging receive the same stored archive.', good('tested'), [0, 1, '# Example: dev and staging received the same checksum'], '10m', { scene: 1, show: ['ab', 'aa', 'ad', 'as'] }],
+          ['Reuse in production', 'Production runs the same file with its own configuration.', good('promoted'), [0, 1, 2, 3], '18m', { scene: 1 }],
+        ],
+        body: [
+          'If every environment rebuilds from source, you ship something nobody tested: a new dependency, a different compiler, a changed base image. The bug that appears in production never existed in staging.',
+          'Build the artifact <b>once</b>, give it a version, store it, and deploy that exact file everywhere. Only configuration differs between environments, never the binary.',
+        ],
+        note: ['key', 'Immutable artifact, external configuration. Same bytes in dev, staging and production.'],
+        changes: [['+', 'One build, three environments'], ['-', 'No per-environment rebuilds']],
+        beats: [
+          { show: ['ab', 'aa'], edges: [e('ab', 'aa', 'publish')], flows: [go(['ab', 'aa'], 'handshake', { count: 2, period: 1800 })], states: { aa: 'ok' }, badges: { aa: badge('app-1.4.2 · never changes') } },
+          { show: ['ab', 'aa', 'ad', 'as', 'ap'], edges: [e('aa', 'ad'), e('aa', 'as'), e('aa', 'ap')], flows: [go(['aa', 'ad'], 'handshake', { count: 2, period: 2000 }), go(['aa', 'as'], 'handshake', { count: 2, period: 2000, delay: 300 }), go(['aa', 'ap'], 'handshake', { count: 2, period: 2000, delay: 600 })],
+            states: { ad: 'ok', as: 'ok', ap: 'ok' } },
+        ],
+        lines: ['$ sha256sum app-1.4.2.tgz', '9f2c1b7e4a…  app-1.4.2.tgz', '# dev, staging and production all run this exact file', '# only APP_ENV and DATABASE_URL differ'],
+        event: 'build', duration: '1m 10s',
+      }),
+      step({
+        short: 'SemVer', tag: 'technique', title: 'Semantic versioning',
+        timeline: [
+          ['Patch', 'A backwards-compatible bug fix increments the patch number.', '1.4.3', ['# Starting from 1.4.2 in each example', 0]],
+          ['Minor', 'A backwards-compatible feature increments the minor number and resets patch.', '1.5.0', ['# Alternative to the patch example', 1]],
+          ['Major', 'A breaking public API change increments major and resets minor and patch.', '2.0.0', ['$ git tag -a v2.0.0 -m "Release 2.0.0"', '$ git push origin v2.0.0', 2], '3s'],
+        ],
+        body: [
+          '<b>MAJOR.MINOR.PATCH</b> tells consumers what changed. A <b>patch</b> (1.4.3) fixes a bug, a <b>minor</b> (1.5.0) adds a feature without breaking anyone, and a <b>major</b> (2.0.0) may break existing users.',
+          'Pipelines can pick the number for you. With <b>Conventional Commits</b>, <code>fix:</code> means patch, <code>feat:</code> means minor, and <code>feat!:</code> or a <code>BREAKING CHANGE:</code> footer means major.',
+        ],
+        note: ['tip', 'Add the commit SHA as build metadata (<code>1.4.2+3f2a9c1</code>) so any running artifact can be traced back to exact source.'],
+        changes: [['+', 'Version derived from commit messages'], ['+', 'Release tagged in Git: v1.4.2']],
+        beats: [
+          { show: ['cur', 'pa'], edges: [e('cur', 'pa', 'fix:')], flows: [go(['cur', 'pa'], 'request', { count: 2, period: 1800 })] },
+          { show: ['cur', 'pa', 'mi'], edges: [e('cur', 'pa'), e('cur', 'mi', 'feat:')], flows: [go(['cur', 'mi'], 'request', { count: 2, period: 1800 })] },
+          { show: ['cur', 'pa', 'mi', 'ma'], edges: [e('cur', 'pa'), e('cur', 'mi'), e('cur', 'ma', 'feat!: / BREAKING CHANGE')], flows: [go(['cur', 'ma'], 'request', { count: 2, period: 1800 })], badges: { ma: badge('breaking', 'amber', 'alert') } },
+        ],
+        lines: ['fix: handle empty cart            → 1.4.3', 'feat: add coupon codes             → 1.5.0', 'feat!: drop v1 checkout API        → 2.0.0', '$ git tag -a v1.4.2 -m "Release 1.4.2" && git push origin v1.4.2'],
+        event: 'merge to main', duration: '3 s',
+      }),
+      step({
+        short: 'Repositories', tag: 'technique', title: 'Artifact repositories',
+        timeline: [
+          ['Publish once', 'The CI writer publishes the version to the package repository.', good('stored'), [0, 1], '9s'],
+          ['Read only', 'Developers and deploy jobs can download a release with read-only access.', good('available'), ['$ npm view @acme/web@1.4.2 version --registry https://npm.pkg.github.com', '1.4.2']],
+          ['Keep the version', 'The repository’s write-once policy rejects replacing the same published version.', bad('duplicate rejected'), [0, '# Example: publishing 1.4.2 again', '! That name and version are already published']],
+        ],
+        body: [
+          'An <b>artifact repository</b> stores build outputs with their versions: Nexus, JFrog Artifactory, or the registry built into your platform (GitHub Packages, GitLab Package Registry, a container registry).',
+          'CI publishes to it; developers and deploy jobs pull from it. It also acts as a cache in front of public registries, so a left-pad style outage upstream does not stop your builds.',
+        ],
+        note: ['warn', 'Give CI a token that can publish and give everyone else read-only. And disable overwriting a released version: 1.4.2 must always mean the same bytes.'],
+        changes: [['+', 'Releases are write-once'], ['+', 'Proxy cache for public packages']],
+        beats: [
+          { show: ['rc', 'rr'], edges: [e('rc', 'rr', 'publish')], flows: [go(['rc', 'rr'], 'handshake', { count: 2, period: 1800 })], states: { rr: 'ok' }, badges: { rr: badge('web-1.4.2.tgz stored') } },
+          { show: ['rc', 'rr', 'rd', 'rs'], edges: [e('rc', 'rr'), e('rr', 'rd', 'read-only'), e('rr', 'rs', 'read-only')], flows: [go(['rr', 'rd'], 'response', { count: 2, period: 1800 }), go(['rr', 'rs'], 'response', { count: 2, period: 1800, delay: 400 })] },
+          { show: ['rc', 'rr', 'rd', 'rs'],
+            edges: [e('rc', 'rr', 'duplicate version', { style: 'dead' }), e('rr', 'rd'), e('rr', 'rs')],
+            flows: [go(['rc', 'rr'], 'fail')], states: { rc: 'down', rr: 'ok' },
+            badges: { rr: badge('original preserved') } },
+        ],
+        lines: ['$ npm publish --registry https://npm.pkg.github.com', '+ @acme/web@1.4.2', '$ docker pull ghcr.io/acme/web:1.4.2', '$ npm publish   # again, same version', '! npm ERR! 409 Conflict — cannot publish over the previously published version'],
+        event: 'tag v1.4.2', duration: '9 s',
+      }),
+      step({
+        short: 'Images', tag: 'technique', title: 'Container images as artifacts',
+        timeline: [
+          ['Two tags', 'The commit tag and the version tag can name the same image.', good('tagged'), [0, 1, 2, '# Digest is abbreviated in this example']],
+          ['Mutable alias', 'The latest alias can change to another image when a new version is published.', warn('mutable'), ['$ docker buildx imagetools inspect ghcr.io/acme/web:latest', '# The returned digest may change when the alias moves']],
+          ['Exact digest', 'The deployment pins the content digest instead of following an alias.', good('pinned'), ['$ kubectl set image deployment/web "web=$TESTED_IMAGE"', '# TESTED_IMAGE contains the full digest from the tested image'], '4s'],
+        ],
+        body: [
+          'An image has a human-friendly <b>tag</b> and a content <b>digest</b>. Tag it with the commit SHA (traceable) and the release version (readable). Keep <code>latest</code> for convenience, never for deployment.',
+          'The deploy step should use the digest. It is computed from the content, so if the bytes change, the digest changes, and a tampered image fails to match.',
+        ],
+        note: ['key', 'Tags describe, digests identify. Deploy by digest to be certain you run what you tested.'],
+        changes: [['+', 'SHA and version tags on one image'], ['+', 'Deploy references @sha256:…']],
+        beats: [
+          { show: ['im', 't1', 't2'], edges: [e('im', 't1'), e('im', 't2')], badges: { t1: badge('exact source'), t2: badge('human readable') } },
+          { show: ['im', 't1', 't2', 't3'], edges: [e('im', 't1'), e('im', 't2'), e('im', 't3', null, { style: 'long' })], badges: { t3: badge('can change any day', 'amber', 'alert') } },
+          { show: ['im', 't1', 't2', 't3', 'pl'], edges: [e('im', 'pl', '@sha256:9f2c…')], states: { pl: 'ok' }, flows: [go(['im', 'pl'], 'handshake', { count: 2, period: 1800 })], badges: { pl: badge('immutable reference') } },
+        ],
+        lines: ['$ docker buildx imagetools inspect ghcr.io/acme/web:1.4.2', 'Name:      ghcr.io/acme/web:1.4.2', 'Digest:    sha256:9f2c1b7e4a…', '$ kubectl set image deploy/web web=ghcr.io/acme/web@sha256:9f2c1b7e4a…'],
+        event: 'release', duration: '4 s',
+      }),
+      step({
+        short: 'Promotion', tag: 'technique', title: 'Environment promotion',
+        timeline: [
+          ['Dev', 'The built image passes smoke tests in development at the published digest.', good('tested'), ['$ kubectl -n dev get deployment web -o jsonpath="{.spec.template.spec.containers[0].image}"', 3, '# Example digest abbreviated']],
+          ['Staging', 'Staging tests the same image digest without rebuilding.', good('staged'), ['$ kubectl -n staging set image deployment/web "web=$TESTED_IMAGE"', '# Use the full digest verified in dev'], '1m 45s'],
+          ['Production', 'Approval promotes the tested digest to production.', good('promoted'), [2, 3, '# Example digest abbreviated'], '2m 30s'],
+        ],
+        body: [
+          '<b>Promotion</b> moves an artifact that already passed one environment’s checks to the next: dev → staging → production. The artifact does not change; the pipeline simply deploys it to the next place and runs the next set of tests.',
+          'Record what is promoted and who approved it. If production misbehaves, you know exactly which digest ran in staging and can redeploy the previous one.',
+        ],
+        note: ['warn', 'If your “promotion” step runs the build again, it is a rebuild, not a promotion. Check that the digest in production equals the digest that passed staging.'],
+        changes: [['+', 'Same digest in all three environments'], ['+', 'Production needs an approval']],
+        beats: [
+          { show: ['pb', 'pd'], edges: [e('pb', 'pd', 'deploy')], flows: [go(['pb', 'pd'], 'handshake', { count: 2, period: 1800 })], states: { pd: 'ok' }, badges: { pd: badge('sha256:9f2c · smoke ✓') } },
+          { show: ['pb', 'pd', 'ps'], edges: [e('pb', 'pd'), e('pd', 'ps', 'promote')], flows: [go(['pd', 'ps'], 'handshake', { count: 2, period: 1800 })], states: { pd: 'ok', ps: 'ok' }, badges: { pd: badge('sha256:9f2c · smoke ✓'), ps: badge('sha256:9f2c · e2e ✓') } },
+          { show: ['pb', 'pd', 'ps', 'pp'], edges: [e('pd', 'ps'), e('ps', 'pp', 'approved')], flows: [go(['ps', 'pp'], 'handshake', { count: 2, period: 1800 })], states: { pd: 'ok', ps: 'ok', pp: 'ok' }, badges: { pd: badge('sha256:9f2c'), ps: badge('sha256:9f2c'), pp: badge('sha256:9f2c · live') } },
+        ],
+        lines: ['$ docker buildx imagetools create -t ghcr.io/acme/web:staging ghcr.io/acme/web@sha256:9f2c1b7e…', '# retags the same digest, no rebuild', '$ kubectl -n production get deploy web -o jsonpath="{.spec.template.spec.containers[0].image}"', 'ghcr.io/acme/web@sha256:9f2c1b7e…'],
+        event: 'approval', duration: '2m 30s',
+      }),
+      step({
+        short: 'Recap', tag: 'recap', title: 'Recap',
+        timeline: [
+          ['Version', 'CI builds and gives the artifact a version before publishing.', 'versioned', ['# Build → assign version', '# Record the artifact checksum'], '—', { scene: 0, show: ['r1', 'r2'] }],
+          ['Store', 'The repository retains the artifact and gives it a stable reference.', good('stored'), ['# Store the artifact once', '# Promote the published reference'], '—', { scene: 0, show: ['r1', 'r2', 'r3', 'r4'] }],
+          ['Deploy', 'Every environment deploys the same artifact digest.', good('promoted'), [0, 1], '—', { scene: 0 }],
+        ],
+        body: [
+          '<b>Build once</b>, give the artifact a <b>semantic version</b>, store it in a <b>repository</b>, reference images by <b>digest</b>, and <b>promote</b> the same artifact through every environment.',
+          'Next: securing the pipeline itself, because it holds the keys to production.',
+        ],
+        note: ['key', 'Immutable, versioned, promoted artifacts. Environments differ in configuration, not in code.'],
+        beats: [recap()],
+        lines: ['build → version → store → promote → deploy', '# same digest everywhere'],
+        event: 'tag', duration: '—',
+      }),
+    ],
+  }),
+};

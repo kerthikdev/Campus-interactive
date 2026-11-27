@@ -1,0 +1,4 @@
+jobs:
+  checkout:
+    uses: acme/ci-templates/.github/workflows/node-ci.yml@v1
+    with: {node-version: '24'}

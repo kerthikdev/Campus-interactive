@@ -1,0 +1,333 @@
+{
+  "backup": "/Users/kerthik/Downloads/Playground/learnhub/appsail/runtime_private/pre-syllabus-delivery-20261116-195617.sqlite3",
+  "tables": {
+    "achievements": {
+      "rows": 4,
+      "sha256": "b49574a4d6b3e4ab1ebfa7db32d9977c0a9266a7e6419c9d659fbbbfceede55e"
+    },
+    "assignment_attachments": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "assignments": {
+      "rows": 52,
+      "sha256": "a5e8bdc7e6fa7d97185247ef88fdb88306cca16ecab52836da5900a9809e391f"
+    },
+    "attendance_submissions": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "batch_admission_policies": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "batch_enrollment_requests": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "batch_join_codes": {
+      "rows": 1,
+      "sha256": "e038564342381e633bcccf1d1df2f943edfd448304addccd28dcf1e11cba78f2"
+    },
+    "batch_onboarding": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "batch_session_details": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "batch_trainer_assignments": {
+      "rows": 2,
+      "sha256": "31896ed4fb575d1bb63f422d99e9ac7db2203222376abf4ce04c1e642b5462ff"
+    },
+    "blog_bookmarks": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "blog_categories": {
+      "rows": 1,
+      "sha256": "6ae64217838d2f2511718fff73e08327c94d1def8d11d304257ef39f6cb39a0a"
+    },
+    "blog_comments": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "blogs": {
+      "rows": 1,
+      "sha256": "bfa80ce991e0caaf0f3dec912381bbbd88163ce110eb3cbf0f4164a03046f5db"
+    },
+    "calendar_events": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "course_enrollments": {
+      "rows": 4,
+      "sha256": "b67d0b79129bf1f1087f8305497f41e8b96a3ee8df85e1c49bda1de517fbc325"
+    },
+    "course_tags": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "courses": {
+      "rows": 3,
+      "sha256": "e3b36623617eaa437c1614dd923ce1748a446de800364ffe1c7c26c87bb22363"
+    },
+    "feedback": {
+      "rows": 1,
+      "sha256": "0cd1e1cdf63eee096d9d030103943df93796c4e5f0a5aefda0e5dd458dcfab54"
+    },
+    "grades": {
+      "rows": 1,
+      "sha256": "3b93b6b8cad58b24f0d2e2d4ef2a9857d20c7a16c289e747732a52aa4b850e43"
+    },
+    "invitation_enrollment_targets": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "invitation_organizations": {
+      "rows": 3,
+      "sha256": "2fc08422242744934934fd86a82286c71bada1c814a3d54c98ee5220cd600cad"
+    },
+    "lessons": {
+      "rows": 16,
+      "sha256": "121f8b17de25ddc58f7ac1b12342dfb6218a90ad0a3650395e4c6a880d8d8efb"
+    },
+    "management_audit_events": {
+      "rows": 18,
+      "sha256": "55bdd8f28a1e65eab52a9c38c60cb0e7245ab2f2f8a430455adc40640f23f990"
+    },
+    "management_invoices": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "management_members": {
+      "rows": 1,
+      "sha256": "ff7d37ebd1709c541d6f01c3f0af2f0157383eb5a4be69392151575d81a6e52b"
+    },
+    "management_payments": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "modules": {
+      "rows": 1,
+      "sha256": "fec897e415d177e3e5082551a24478606a00b5555f400020c4f24dc9b4f2d28c"
+    },
+    "notifications": {
+      "rows": 2,
+      "sha256": "8e361d7c9e1f4fe2e1cf9a2aac3948b38814bf1d6f9e8a89359104be3ba9851b"
+    },
+    "organization_activity": {
+      "rows": 22,
+      "sha256": "c385c8a9ec97e0924c502457e1a26a88fc792d7830749d982dbab80a82a2c697"
+    },
+    "organization_admin_security": {
+      "rows": 1,
+      "sha256": "a387dd4697ff1d8054e3658959bcb86df86a0beddadec3da1874fdbda85f4337"
+    },
+    "organization_attendance": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "organization_batch_enrollments": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "organization_batches": {
+      "rows": 2,
+      "sha256": "56c98542ba4ff5656a037f56c24af0955924b288a23686dd9c2018841c553e87"
+    },
+    "organization_invite_policies": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "organization_learning_settings": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "organization_membership_revocations": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "organization_memberships": {
+      "rows": 2,
+      "sha256": "118d728dc35b320e4ccf255a6fc1bef80d8a75391efb7d0cd5f279c7a05243a5"
+    },
+    "organization_sessions": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "organization_student_profiles": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "organization_subscriptions": {
+      "rows": 1,
+      "sha256": "982e94eb5560f7de893768e310373020523464e9fa3bf63cf75bc440be85fa9c"
+    },
+    "organizations": {
+      "rows": 1,
+      "sha256": "1f3c05a08fec26b89a071414430eca7bfe4d17ad2113c7741f882c8825ad96d6"
+    },
+    "plan_versions": {
+      "rows": 1,
+      "sha256": "41dea5d6426ec5aff61816f8954886a29a683e2b237e16a023299a2ec912cc09"
+    },
+    "project_milestones": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "projects": {
+      "rows": 1,
+      "sha256": "5f6705fc2f8e8a1ab88562a2b04ccdf03441618d6ae874e775484971641994b8"
+    },
+    "roles": {
+      "rows": 3,
+      "sha256": "bdd2ae1c90c41da9dd19d003f93628e9c6f8827252a3978cefe790d80ab1b2e6"
+    },
+    "submissions": {
+      "rows": 2,
+      "sha256": "366d7c7555a2f83635a98b2f3d6ee5cedb73d867783683fee080f1f7f61ebd8c"
+    },
+    "subtasks": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tasks": {
+      "rows": 3,
+      "sha256": "56413c34f6747ee96a354ee309a83a59b9f008ac818a4e6a0a8f9e945000ed43"
+    },
+    "trainer_assessments": {
+      "rows": 2,
+      "sha256": "c54efe473151a013594b20ce786232c94d4074958b6d0a9e039a17013d86d68e"
+    },
+    "trainer_batch_join_requests": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trainer_directory_permissions": {
+      "rows": 1,
+      "sha256": "cc1f22f509baccee85d9600a39c8ca3f6aa14235994cd45f2498b8d1a314b239"
+    },
+    "trainer_submissions": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trainer_workspace_records": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "user_activity": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "users": {
+      "rows": 15,
+      "sha256": "8dbfcb13aa76a59bab6bce4c8e52ccf8a1896cb2337e9912e21afad59693184d"
+    },
+    "v3_account_memberships": {
+      "rows": 3,
+      "sha256": "eca7d84f559443b1a1571bd6897fd304e22a1bb6b4015d2cb317a8971886622b"
+    },
+    "v3_learning_progress": {
+      "rows": 2,
+      "sha256": "8789211428e2d49a7f5b4e3b658b5d0133fe30423141d43bf7d6247af26e893f"
+    },
+    "v3_referral_invites": {
+      "rows": 3,
+      "sha256": "62bfc0f3f43d67456efbca9b921e7df566689584d71e2ca7e0b7aad7671f2fbd"
+    },
+    "v4_batch_enrollment_periods": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "v4_batch_leave_requests": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "v4_batch_task_evidence": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "v4_batch_teaching_tasks": {
+      "rows": 1,
+      "sha256": "e534371dac0b9be7f7918fd986fd6d8df14d8857081d66feccbeff44b6ed1cf1"
+    },
+    "v4_invitation_batches": {
+      "rows": 1,
+      "sha256": "a64b601b885060f7437d9df3486c952563f3efc87ac5216433f80905782fa5bb"
+    },
+    "v5_login_attempts": {
+      "rows": 4,
+      "sha256": "db793f35d7732f6d3e4cba9771d3814765be79aa677d6fa728f5d797d8a725fc"
+    },
+    "v6_extensions": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "v6_milestone_states": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "v6_reviews": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "v6_submission_artifacts": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "v6_submission_attempts": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "v6_submission_drafts": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "v6_team_memberships": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "v6_teams": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "v6_work_assignments": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "v6_work_audit": {
+      "rows": 3,
+      "sha256": "b14e26c3e46c48a179f23d08c43b2d045fb7e5c417e02338ca2139dc630a7e12"
+    },
+    "v6_work_comments": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "v6_work_distributions": {
+      "rows": 3,
+      "sha256": "5811b5100607195674f420b482d84c711ba71ccee610acb250ede37111af0999"
+    },
+    "v6_work_item_versions": {
+      "rows": 3,
+      "sha256": "f3ae52b4658560d1690297854a18c11d5f0fe9cf43fc5e59e184711525d34b41"
+    },
+    "v6_work_items": {
+      "rows": 3,
+      "sha256": "66535c82467d669216ac169d1287412637375f858690167a61eaa03bb4f02320"
+    },
+    "v6_work_migrations": {
+      "rows": 3,
+      "sha256": "637d71d738cfbf9a7b5f8626c96595ccbadf98255f124af1d0c4861582602c3c"
+    },
+    "v6_work_notifications": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "v6_work_templates": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

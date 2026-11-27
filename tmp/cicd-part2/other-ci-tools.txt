@@ -1,0 +1,166 @@
+@Overview|Compare platforms through one checkout job|CI migration
+P Asha copies a working CI file into another tool and it fails to load. The two platforms differ in file structure and runner names, but checkout still needs a trigger, a Node.js 24 environment and a test result for the proposed change.
+P Write down the job requirements before translating the configuration. Ben checks the event, permissions, runtime, and outputs against the old pipeline, then runs the same checkout test to confirm the replacement.
+T Port the intent before translating the syntax.
+C + Record the checkout job’s trigger, compute and evidence
+N A file|Copied config|The original provider’s file contains assumptions the new platform cannot read.
+N B file|Job contract|The contract records the checkout input, runtime, access and test evidence the provider must support.
+N C gateway|Trigger|The event decides which checkout revision starts an automated run.
+N F worker|Compute|The runtime must support Node.js 24 and the dependency installation used by checkout.
+N E file|New config|Translate the job contract into the selected platform’s syntax.
+N D log|Evidence|Compare the run result with the requested checkout behavior before adopting the tool.
+L AB translate
+L BC event
+L CF compute
+L FE configure
+L ED compare
+F Error|Config rejected|The destination tool rejects a CI file copied directly from a different provider.|A|A|Foreign syntax|npmCheck|! Example platform validation: unsupported top-level keys
+F Contract|Job scoped|Write down checkout’s source revision, dependency install, test and required evidence.|AB|AB|Same intent|npmCheck|# Contract: install locked dependencies and test cart refresh
+F Trigger|Event chosen|Choose the repository event that should test the proposed checkout revision.|ABC|BC|Review event|npmCheck|# Example: on a proposed checkout change
+F Runner|Runtime set|Choose compatible compute and confirm Node.js 24 is the runtime used by the job.|ABCF|CF|Node 24|nodeVersion|v24.x.y (illustrative)
+F Config|Syntax ported|Write the destination configuration and use the same checkout commands in its test job.|ABCFE|FE|Native job config|npmCheck|# New CI config runs the same job contract
+F Evidence|Parity confirmed|The new tool records a passing result for the same checkout revision and cart test.|ABCFED|ED|Cart test passes|npmCheck|PASS cart survives refresh
+
+@CircleCI|Connect jobs in a CircleCI workflow|CircleCI workflow
+P CircleCI reads <code>.circleci/config.yml</code>. Configuration 2.1 declares jobs that run steps on an executor, such as a Node.js 24 Docker image, and workflows that decide when the jobs are eligible to start.
+P Put the checkout tests in a job and use <code>requires</code> so deploy waits for that job to succeed. Save the build output with <code>persist_to_workspace</code> and use <code>attach_workspace</code> in deploy to reuse it within that workflow.
+T A CircleCI workflow orders jobs, while a workspace carries files between them.
+C + Require checks before deployment
+C + Carry the same build output through the workspace
+N A file|Config 2.1|The project configuration declares the CircleCI version and contains the checkout jobs and workflow.
+N B container|Docker executor|The Docker executor supplies the Node.js 24 image that runs checkout’s steps.
+N C worker|Test job|The named job installs dependencies, runs tests and prepares the build output.
+N F gateway|Workflow|The workflow’s requires list blocks deploy if the named test job fails.
+N E storage|Workspace|The workspace carries the saved dist directory to a downstream job in the same run.
+N D server|Deploy job|The deployment receives the tested output after the job dependency is satisfied.
+L DF early|Error
+L AB choose
+L BC run
+L CF require
+L FE save
+L ED attach
+F Error|Tests bypassed|Deploy runs on its own and checkout publishes a build without a passing test.|DF|DF|No test dependency|circleValidate|! Example workflow allowed deploy to start without test
+F Version|Config parsed|Set the documented 2.1 configuration version in the checkout project file.|A|A|Version 2.1|circleValidate|# .circleci/config.yml~version: 2.1
+F Executor|Image selected|The job’s Docker executor uses a Node.js 24 image.|AB|AB|Node image|circleValidate|docker: [{image: 'node:24'}]
+F Job|Tests pass|Define the checkout test job and run the same dependency install and test script.|ABC|BC|Checkout tested|npmCheck|# CircleCI job step: run: npm ci && npm test
+F Order|Deploy gated|Under the workflow jobs list, make deploy depend on the test job.|ABCF|CF|Requires test|circleValidate|# Workflow job entry: deploy: {requires: [test]}
+F Files|Artifact reused|Persist dist in the build job and attach the workflow workspace in deploy.|ABCFED|ED|Same dist files|circleValidate|- persist_to_workspace: {root: '.', paths: [dist]}~- attach_workspace: {at: '.'}
+
+@Azure DevOps|Select an Azure Pipelines agent and task|Agent pool
+P Azure Pipelines reads <code>azure-pipelines.yml</code> in this example. Jobs run on an agent from a pool, and self-hosted pool demands can leave a job waiting when no agent matches the required capability.
+P The hosted example chooses an Ubuntu image, uses <code>UseNode@1</code> for Node.js 24 and publishes test results separately. For Azure Repos Git, pull request validation is configured as a branch build-validation policy. Deployment uses a separately authorized service connection.
+T Agents provide the environment, tasks execute work, and stages organize the delivery path.
+C + Match the checkout job to a suitable agent
+C + Publish test evidence and limit deployment access
+N A queue|Queued job|The job waits if no agent in the selected pool matches its demands.
+N B worker|Agent pool|The pool selects the hosted Ubuntu execution environment for this checkout example.
+N C pkg|UseNode task|The task puts the requested Node.js 24 version on PATH for later steps.
+N F shell|Test script|The checkout script installs locked dependencies and runs cart regression tests.
+N E log|Test results|The publish task reports a JUnit file produced by checkout’s configured test reporter.
+N D auth|Service link|A service connection authorizes a trusted deployment stage to access its target.
+L AB select
+L BC install
+L CF execute
+L FE publish
+L ED authorize
+F Error|No agent match|Checkout stays queued because the selected self-hosted pool has no agent matching its demand.|A|A|Demand unmatched|azureDiff|! Example: no agent matched the checkout job’s demand
+F Pool|Pool selected|Use a supported Microsoft-hosted image for the example instead of the mismatched private demand.|AB|AB|Image selected|azureDiff|pool: {vmImage: ubuntu-latest}
+F Runtime|Node selected|The UseNode task sets up Node.js 24 for the subsequent script.|ABC|BC|Node 24 on PATH|azureDiff|- task: UseNode@1~  inputs: {version: '24.x'}
+F Test|Checkout green|The agent runs npm ci and the checkout regression tests in its workspace.|ABCF|CF|Test succeeds|npmCheck|- script: npm ci && npm test
+F Report|Results posted|The publish task reads the JUnit file that the checkout test reporter produced.|ABCFE|FE|JUnit recorded|azureDiff|- task: PublishTestResults@2~  inputs: {testResultsFormat: JUnit, testResultsFiles: 'reports/junit.xml'}
+F Deploy|Access scoped|The deployment stage uses its authorized service connection. A branch build-validation policy requires the Azure Repos Git PR check.|ABCFED|ED|Trusted deploy|azureDiff|# Example: service connection authorized for the deploy stage
+
+@Bitbucket Pipelines|Check pull requests in Bitbucket Cloud|PR pipeline
+P Bitbucket Cloud searches the repository root for <code>bitbucket-pipelines.yml</code>. Configure a pull request pipeline and run the checkout tests inside a Node.js 24 image before an approved change merges.
+P Cache npm downloads to speed up installs and use artifacts to pass build outputs. Recommended merge checks can warn about missing results. Enforcing the setting that prevents merging with unresolved checks requires Bitbucket Cloud Premium.
+T Keep the pipeline config in the repository and verify how your plan enforces merge checks.
+C + Start checkout checks for pull requests
+C + Keep dependency downloads separate from release artifacts
+N A file|Pull request|The proposed checkout change needs a passing build status before the protected merge.
+N B file|Pipeline YAML|The tracked Bitbucket configuration defines a pull-requests pipeline for the repository.
+N C container|Node image|The selected image supplies the Node.js runtime to checkout’s PR test step.
+N F storage|npm cache|A custom cache reuses npm downloads, while npm ci still installs from the lockfile.
+N E pkg|Build output|The artifact carries dist files from the checkout build to later steps.
+N D gateway|Merge check|The configured check evaluates build status, and enforcement requires the applicable Premium setting.
+L AB trigger
+L BC load
+L CF reuse
+L FE save
+L ED check
+F Error|Unchecked merge|A checkout pull request merges without a passing build and the cart bug reaches main.|A|A|Build status absent|bitbucketDiff|! Example: no passing build attached to the PR revision
+F Trigger|PR rule added|Add a pull-requests pipeline in the repository YAML so PR activity runs a check.|AB|AB|Pull request rule|bitbucketDiff|# File: bitbucket-pipelines.yml~# Under pipelines: pull-requests
+F Image|Runtime set|Select the Node.js 24 image for the checkout step.|ABC|BC|Node 24 image|bitbucketDiff|image: 'node:24'
+F Cache|Downloads reused|Use a defined dependency cache and direct npm to that cache directory.|ABCF|CF|npm cache ready|npmCached|# definitions: {caches: {npm-downloads: .npm}}~# On the step: caches: [npm-downloads]
+F Output|Dist attached|Publish dist as a step artifact for downstream use in the pipeline.|ABCFE|FE|Build artifact|bitbucketDiff|artifacts: ['dist/**']
+F Check|Merge protected|Require a successful build and enable prevention of unresolved merges on a Premium workspace.|ABCFED|ED|Build required|bitbucketDiff|# Example branch settings: unresolved build check blocks merging
+
+@Tekton and Argo Workflows|Distinguish Kubernetes workflow engines|Kubernetes jobs
+P Different containers in a Pod have separate writable layers. In Tekton, declare a workspace, map it through the Pipeline, and bind it in a PipelineRun so tasks can use the same checkout files.
+P Argo Workflows can express checkout work as a directed acyclic graph, or DAG, with dependent tasks. The two lanes illustrate alternative Kubernetes workflow engines. Argo CD separately reconciles deployment state from Git.
+T Use a shared workspace for files in Tekton and explicit dependencies for tasks in Argo Workflows.
+C + Bind file storage for the Tekton run
+C + Verify the alternate Argo workflow and inspect logs
+N A worker|Tekton Task|The task defines one or more steps and declares any workspace it needs for checkout files.
+N B file|Tekton Pipeline|The pipeline wires named workspaces and task order together.
+N C container|PipelineRun|The run provides actual storage for the declared workspace and records task results.
+N D file|Argo Workflow|The workflow is a Kubernetes resource defining an entry point and templates.
+N E gateway|Argo DAG|The DAG declares how the build and checkout test tasks depend on one another.
+N F log|Workflow logs|Logs and status give evidence from the Tekton and Argo runs you inspect separately.
+L AB connect
+L BC bind
+L DE depend
+L EF inspect
+F Error|File missing|In the first Kubernetes Pod, one container writes the checkout result into its own layer. The next container cannot see it.|A|A|Unshared files|tektonLogs|! Example: second container cannot read dist/report.json
+F Task|Task defined|Declare the file-producing Tekton Task and its named workspace.|A|A|Workspace declared|tektonDiff|# Example Task: spec.workspaces: [{name: source}]
+F Pipeline|Tasks wired|Map the tasks to the same pipeline workspace and define the ordering dependency.|AB|AB|Shared workspace|tektonDiff|# Example: map Task workspace source to Pipeline workspace checkout
+F Run|Storage bound|In the PipelineRun, bind the workspace to real storage, then follow the test log.|ABC|BC|Workspace mounted|tektonLogs|PASS cart survives refresh
+F DAG|Argo lint passes|In the second lane, validate the Argo Workflow that orders checkout tasks as a DAG.|ABCDE|DE|Separate engine|argoLint|# Example DAG: test depends on build
+F Logs|Both runs proven|Submit and watch the Argo run, then inspect the result and workflow logs separately from Tekton.|ABCDEF|EF|Argo run passed|argoSubmit|Phase: Succeeded~# Example workflow log: PASS cart survives refresh
+
+@Choosing a tool|Match the platform to checkout’s constraints|Proof run
+P A popular hosted runner can still be the wrong fit if it cannot reach a private package registry. Start with the repository host, where the runner can operate, and the permissions needed to fetch dependencies and deploy.
+P Compare review requirements, operating work and runner capacity using the same checkout job. Try a small proof run with Node.js 24, check results and access boundaries, then choose based on evidence from your own environment.
+T Choose with a representative job and real access constraints.
+C + Compare execution, reuse and hosting responsibilities
+C + Prove the private dependency path on an eligible runner
+N A storage|Code host|Repository location determines how events and check results can be integrated.
+N B worker|Runner location|Compute placement determines whether the job can reach its approved private dependencies.
+N C auth|Access policy|Use least privilege and verify that secrets and private services are available only to trusted jobs.
+N F monitor|Operating cost|Estimate the capacity, maintenance and ownership relevant to the team’s environment.
+N E worker|Proof run|Run the same checkout job against the real constraints before adopting the platform.
+N D log|Decision record|Record how the candidate met or missed checkout’s requirements so others can review the decision.
+L AB locate
+L BC restrict
+L CF estimate
+L FE test
+L ED record
+H TOOL_COMPARISON
+F Error|Registry blocked|The first hosted runner cannot reach the private package registry checkout needs.|B|B|No private route|npmCheck|! Example install: private registry unreachable
+F Host|Host matched|Record where checkout lives and how the candidate CI platform receives events.|AB|A|Repo integration|npmCheck|# Fit check: can the tool publish results to the checkout PR?
+F Runner|Runner chosen|Choose a runner placement that can reach approved sources through the organization’s network.|AB|AB|Private runner|nodeVersion|# Example: authorised internal runner has Node 24
+F Access|Policy checked|Check job permissions, deployment identity and compliance rights with the platform owners.|ABC|BC|Least privilege|npmCheck|# Example: dependency read access only
+F Cost|Ops scoped|Record what the team must operate, including runner capacity, upgrades and support.|ABCF|CF|Ownership recorded|npmCheck|# Compare maintenance and expected runner load
+F Prove|Evidence saved|Run the checkout test with the chosen access path and attach the result to the decision.|ABCFED|ED|Private job green|npmCheck|PASS cart survives refresh
+
+@Recap|Recap|Portable checkout CI
+P Each tool needs a revision, an event to start work, and an eligible execution environment. Write those requirements down first and then use the chosen tool’s configuration to express them.
+P Checkout runs the same regression test across the examples and publishes its artifact and status. Review the pipeline definition, dependency boundaries and access requirements whenever the team moves the job.
+T Carry the same job evidence between providers.
+C + Trace a revision to its check result and retained artifact
+N A file|Revision|A reviewed checkout commit is the immutable source record for every run.
+N B gateway|Trigger|A configured event starts the job with the intended revision.
+N C worker|Compute|An eligible runner or Kubernetes execution environment supplies the job’s toolchain.
+N F worker|Checkout check|The same lockfile-backed install and cart regression test run in each example.
+N E pkg|Artifact|The tested output is saved separately from cached dependencies.
+N D log|Attached result|A recorded check connects the run’s result to the checkout revision it tested.
+L AB trigger
+L BC choose
+L CF test
+L FE store
+L ED attach
+F Error|No output|The first migration run uses unsupported syntax and creates no result for the checkout commit.|A|A|Config rejected|npmCheck|! Example config rejected before the runner could start
+F Event|Run scheduled|The new config starts the checkout job for the intended revision.|AB|AB|Revision located|npmCheck|# Same checkout commit reaches the new executor
+F Runtime|Compute ready|The eligible runner supplies Node.js 24 and access to approved dependencies.|ABC|BC|Runtime ready|nodeVersion|v24.x.y (illustrative)
+F Check|Tests pass|The same locked dependencies and regression test produce a passing result.|ABCF|CF|Cart test passes|npmCheck|PASS cart survives refresh
+F Save|Output stored|Save the build output using the provider’s workspace or artifact mechanism.|ABCFE|FE|Build retained|npmCheck|# Example artifact: checkout-1.4.1
+F Result|Result attached|The CI provider attaches the test result and artifact reference to the reviewed revision.|ABCFED|ED|Revision verified|npmCheck|# Example evidence: checkout 1.4.1 checks passed

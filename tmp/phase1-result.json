@@ -1,0 +1,66 @@
+{
+  "implemented": [
+    "hosted packaging verification",
+    "role-scoped notifications and persisted read status",
+    "shared student metrics with separate legacy history",
+    "lazy routes and startup bundle budget",
+    "reviewed dependency overrides"
+  ],
+  "validation": {
+    "at": "2026-11-17T12:43:54.690Z",
+    "checks": [
+      {
+        "name": "Hosted source packaging",
+        "passed": true,
+        "seconds": 1
+      },
+      {
+        "name": "Production build",
+        "passed": true,
+        "seconds": 22
+      },
+      {
+        "name": "Startup bundle budget",
+        "passed": true,
+        "seconds": 0
+      },
+      {
+        "name": "UI checks",
+        "passed": true,
+        "seconds": 4
+      },
+      {
+        "name": "Course catalog",
+        "passed": true,
+        "seconds": 1
+      },
+      {
+        "name": "Backend workflow and permissions",
+        "passed": true,
+        "seconds": 183
+      },
+      {
+        "name": "Hosted backend parity",
+        "passed": true,
+        "seconds": 209
+      }
+    ]
+  },
+  "uiTests": 135,
+  "catalogTests": 6,
+  "backendTestsPerCopy": 237,
+  "finalFocusedRegressionsPerCopy": 4,
+  "startupJSBytes": 244232,
+  "startupJSGzipBytes": 76968,
+  "npmProductionAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 2,
+    "high": 0,
+    "critical": 0,
+    "total": 2
+  },
+  "liveDatabaseModified": false,
+  "apiRestarted": false,
+  "deployed": false
+}

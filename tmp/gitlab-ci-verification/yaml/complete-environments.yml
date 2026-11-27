@@ -1,0 +1,26 @@
+default:
+  image: node:24
+stages: [test, staging, deploy]
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+test:
+  script: [npm ci, npm test]
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+deploy_staging:
+  stage: staging
+  script: [./deploy.sh staging]
+  environment: staging
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+deploy_production:
+  stage: deploy
+  script: [./deploy.sh production]
+  environment: { name: production, url: "https://shop.example" }
+  resource_group: production
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+      when: manual

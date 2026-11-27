@@ -1,0 +1,38 @@
+s1Old|Asha and Ben work on separate copies for too long, so their changes conflict when brought together.
+s1Copy|The manual copy bypasses the tests and releases a ZIP whose exact inputs are unknown.
+s1Commit|The reviewed commit carries both the cart change and its regression test into CI.
+s1Ci|Shared builds and tests qualify the commit before the workflow saves a release package.
+s1Artifact|The saved build output is the exact package used for staging and production.
+s1Stage|Staging exercises the release in an environment representative of production.
+s1Decision|The release policy decides whether to wait for a person or continue automatically after the checks pass.
+s1Prod|Production should receive the qualified checkout package and expose a health result to verify it.
+s2Asha|Asha pushes a small cart fix so CI can test its current commit while it is still easy to review.
+s2Ben|Ben reviews the proposed change and merges only after the current commit earns a passing check.
+s2Repo|The fix branch stores Asha’s proposed commits and triggers the configured workflow when updated.
+s2Build|The build job compiles checkout and produces a result for the exact revision it tested.
+s2Gate|A required check turns a test failure into a blocked merge until a corrected revision passes.
+s2Main|The shared main branch receives the reviewed and qualified cart change.
+s3Build|The green build packages the revision that passed CI so staging can verify its output.
+s3Artifact|The versioned archive preserves the build’s bytes for the next environment.
+s3Stage|Staging validates the same archive and checks basic checkout health before approval.
+s3Manual|Rebuilding on an operator’s machine can produce different bytes and bypass the staging evidence.
+s3Prod|Production runs the release after approval and exposes its health and version.
+s3Approval|A person decides when the staging-verified candidate can be released.
+s4Build|CI supplies a tested checkout candidate to the automated deployment workflow.
+s4Artifact|The archive is saved once so the health gate and live environment operate on the reviewed release.
+s4Stage|Staging runs automated tests against the candidate before the workflow considers promotion.
+s4Auto|The automated release gate uses the checks to decide whether the candidate can reach production.
+s4Prod|The running revision changes on promotion and can be restored if monitoring detects a failure.
+s4Monitor|The health policy detects the failed checkout release and instructs the workflow to trigger recovery.
+s5Before|This observation window captures the production releases and incidents before the workflow improvement.
+s5Compare|Comparable periods for the same service make before-and-after measures interpretable.
+s5Frequency|Deployment frequency counts how often checkout reaches production during the chosen window.
+s5Lead|Change lead time starts at the source commit and ends when that change reaches production.
+s5Failures|Change failure rate divides releases that need immediate intervention by all releases in the same window.
+s5Restore|Failed deployment recovery time measures the interval between a failed release and restored service.
+s6Change|The cart change and its regression test provide the shared input to integration.
+s6Ci|CI protects shared work by building and testing the proposed revision.
+s6Artifact|The passing build becomes a stored versioned package that downstream checks can verify.
+s6Stage|Staging checks the candidate and provides release evidence from a production-like environment.
+s6Gate|Delivery can wait for approval here, while deployment continues automatically after its configured checks.
+s6Prod|The live environment receives the package that survived the release path.

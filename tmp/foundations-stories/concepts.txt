@@ -1,0 +1,85 @@
+See how checkout moves from a shared commit to either an approved release or an automatic deployment. § 16
+@ Overview § From commit to production
++ Asha and Ben work for weeks on separate copies of checkout. Their changes collide, and a hand-built ZIP is copied to production before anyone verifies the cart refresh fix.
++ Continuous integration (CI) builds and tests shared changes frequently. Continuous delivery keeps the tested artifact, a saved build output, ready for release. Continuous deployment sends passing changes to production automatically.
+! Follow one revision through all three practices. Version checkout 1.4.1 comes from the same tested package throughout the flow.
+^ Automated checks and staging § The hand-built release copy § A verified artifact can be approved or deployed automatically
+N old file A "Long-lived work" § copy shell B "Manual copy" § commit file A "Shared commit" § ci worker B "Build and test" § artifact pkg C "Release package" § stage server F "Staging" § decision gateway E "Release policy" § prod server D "Production"
+E old copy "hand off" § copy prod "bypass" dead § commit ci "trigger" § ci artifact "qualify" § artifact stage "promote" § stage decision "verify" § decision prod "release"
+B Error! § old,copy,prod § copy,prod § Unverified ZIP § Checkout unavailable § 2 h § health § The long-lived change goes out in a hand-built ZIP. Production returns 503. § ! curl: (22) The requested URL returned error: 503
+B Merge § commit,ci § commit § Shared cart fix § Small change ready § 15 min § push § Asha sends the fix branch for review. Ben integrates it after the required checks. § # Cart fix and regression test are in one reviewed change
+B CI § commit,ci,artifact § commit,ci,artifact § Cart test passes § Build qualified § 45 s § test § Integration builds and tests the change before the pipeline saves a release artifact. § PASS cart survives refresh
+B Deliver § commit,ci,artifact,stage § artifact,stage § Same artifact § Ready to release § 30 s § stage § Delivery runs the tested package in staging, a production-like environment. § {"status":"ok","version":"1.4.1"}
+B Policy § commit,ci,artifact,stage,decision § stage,decision § Next action chosen § Checks verified § 10 s § stage § The release policy chooses between waiting for approval and deploying automatically. § # Delivery: wait for approval; deployment: continue on green
+B Deploy § commit,ci,artifact,stage,decision,prod § decision,prod § Checkout 1.4.1 live § Release verified § 40 s § health § With continuous deployment, passing automated checks send the same package to production. § {"status":"ok","version":"1.4.1"}
+
+@ CI § Continuous integration
++ Asha and Ben keep their branches small and merge often. A webhook, a message sent when a repository event happens, starts an automated build and tests for the branch under review.
++ A failed required check blocks the merge. Asha fixes the cart test failure, pushes a corrected revision, and waits for a result on that exact revision before Ben merges it.
+! A green result for an older commit does not qualify a newer change. Match the check to the commit it tested.
+^ A repeatable checkout build and test § The unchecked merge § The corrected commit earns its own green check
+N asha user A "Asha" § ben user D "Ben" § repo storage B "Fix branch" § build worker C "CI build" § gate gateway F "Required check" § main file E "Shared main"
+E asha repo "push" § ben repo "review" § repo build "webhook" § build gate "tests" § gate main "merge"
+B Error! § asha,repo,build,gate § build,gate § Cart test failed § Merge blocked § 38 s § checks § The first checkout build runs, but the cart test turns the required check red. § ! checkout-ci fail · cart empties after refresh
+B Integrate § asha,ben,repo § ben,repo § Small reviews § Change reviewed § 5 min § fetch § Ben reviews the small fix and checks for updates to the shared branch. § # Example branch under review: fix/cart-refresh
+B Trigger~ § asha,ben,repo,build § repo,build § New revision § Build started § 4 s § push § Asha pushes a correction. The webhook starts a new build for its commit. § # CI receives a new commit on fix/cart-refresh
+B Build § asha,ben,repo,build § build § Build complete § Tests can run § 25 s § build § The runner, the machine doing the work, builds the corrected checkout code. § checkout build complete
+B Test § asha,ben,repo,build,gate § build,gate § Regression passes § Required check green § 12 s § test § The regression test confirms the cart retains its item after a refresh. § PASS cart survives refresh
+B Merge § asha,ben,repo,build,gate,main § gate,main § Shared branch updated § CI green § 2 s § merge § Ben merges the corrected revision after its required check passes. § # Example: PR #42 merged
+
+@ Delivery § Continuous delivery
++ An operator rebuilds checkout by hand for production, so the result can differ from the green build. Continuous delivery saves the original green artifact and tests it in staging instead.
++ The passing package stays ready for production. A person approves when to release it, and production receives the same bytes that passed staging, including the cart fix in 1.4.1.
+! A digest is a fingerprint of the bytes. Compare the full recorded digest before promoting an artifact.
+^ A staged artifact and human approval § The untested production rebuild § Release timing becomes a deliberate decision
+N build worker A "Green build" § artifact pkg B "Saved archive" § stage server C "Staging" § manual shell D "Local rebuild" § prod server E "Production" § approval gateway F "Human approval"
+E build artifact "package" § artifact stage "same file" § stage approval "test" § approval prod "approve" § manual prod "untested" dead
+B Error! § manual,prod § manual,prod § Different bytes § Staging bypassed § 1 h § health § A manual rebuild reaches production without the staging tests and fails. § ! curl: (22) The requested URL returned error: 503
+B Build § build,artifact § build,artifact § Exact output saved § Artifact ready § 40 s § build § Save the output of the green CI build as checkout 1.4.1. § artifact: checkout-1.4.1.tgz
+B Verify § build,artifact,stage § artifact,stage § Digest matches § Same archive § 4 s § checksum § Verify the downloaded staging archive against its recorded SHA-256 checksum. § checkout-1.4.1.tgz: OK
+B Stage § build,artifact,stage,approval § artifact,stage § Smoke test passed § Staging green § 30 s § stage § Staging runs the verified archive and checks basic checkout health. § {"status":"ok","version":"1.4.1"}
+B Approve~ § build,artifact,stage,approval § stage,approval § Waiting for person § Ready, not released § 10 min § stage § Passing checks leave the release ready. A person still decides when it goes live. § # Production remains on the previous release until approval
+B Promote § build,artifact,stage,approval,prod § approval,prod § Same 1.4.1 package § Production healthy § 40 s § health § After approval, production uses the same staging archive and passes the smoke check. § {"status":"ok","version":"1.4.1"}
+
+@ Deployment § Continuous deployment
++ Continuous deployment promotes passing releases without a human approval gate. Checkout still builds once, checks the same artifact in staging, and releases the verified package.
++ Monitoring watches the rollout, the process of replacing the running version. This example’s release policy restores the previous revision if errors exceed the stated threshold. Kubernetes supplies the undo command, and the release workflow decides when to run it.
+! The approval gate is automatic in this scene. A rollback is a configured response to unhealthy production signals.
+^ Automated promotion and a rollback rule § The manual go-live click § Monitoring determines whether to keep the candidate
+N build worker A "CI build" § artifact pkg B "Saved archive" § stage server C "Staging" § auto gateway F "Auto gate" § prod server E "Production" § monitor monitor D "Health monitor"
+E build artifact "package" § artifact stage "promote" § stage auto "checks" § auto prod "ship" § monitor prod "watch / undo"
+B Error! § monitor,prod § monitor,prod § Smoke test failed § Bad rollout found § 1 min § health § An unsafe release reaches checkout and the health probe returns 503. § ! curl: (22) The requested URL returned error: 503
+B Prepare § build,artifact § build,artifact § Candidate saved § Package qualified § 42 s § build § Begin the automated path with one green build and its saved artifact. § # Example candidate: checkout 1.4.1
+B Gate § build,artifact,stage,auto § artifact,stage,auto § Policy passed § Deploy allowed § 25 s § stage § Staging checks pass and the automatic gate authorizes the exact artifact. § {"status":"ok","version":"1.4.1"}
+B Ship § build,artifact,stage,auto,prod § auto,prod § No manual wait § Rollout running § 40 s § rollout § The pipeline deploys automatically and waits for the rollout result. § deployment "checkout" successfully rolled out
+B Breach! § build,artifact,stage,auto,prod,monitor § monitor,prod § Error limit breached § Rollback triggered § 5 min § health § Production errors breach the example threshold. Monitoring triggers the release policy. § ! Example: errors exceed 1% for 5 min
+B Restore § build,artifact,stage,auto,prod,monitor § monitor,prod § Previous revision § Recovery initiated § 35 s § undo § The workflow restores the previous revision and checks the returned rollout. § deployment.apps/checkout rolled back
+B Verify § build,artifact,stage,auto,prod,monitor § monitor,prod § Healthy again § Recovery confirmed § 45 s § health § A fresh smoke test confirms the restored checkout service is responding. § {"status":"ok","version":"1.4.0"}
+
+@ Benefits § Benefits and DORA metrics
++ Compare checkout before and after smaller releases and safer rollouts. DORA started with four measures covering delivery speed, how often changes cause failures, and how long recovery takes.
++ Use the same service and observation window on both sides. Modern DORA also measures deployment rework rate, the share of deployments that are unplanned responses to production incidents.
+! All numbers here are fictional examples for checkout. They are neither research benchmarks nor universal goals.
+^ A comparable set of delivery measures § Guesswork about release performance § Review throughput and instability together
+N before storage A "Before window" § compare monitor B "Compare records" § frequency monitor C "Deploy frequency" § lead monitor F "Change lead time" § failures monitor E "Change fail rate" § restore monitor D "Recovery time"
+E before compare "compare" § compare frequency "count" § compare lead "elapsed" § compare failures "share" § compare restore "restore"
+B Error! § before,compare § before,compare § Missing timestamps § Cannot compare § 4 weeks § report § Manual releases were not recorded well enough to compare their performance. § ! Example report: recovery timestamps missing
+B Window § before,compare § before,compare § Same service § Two equal windows § 4 weeks § report § Asha and Ben collect four weeks before and four weeks after the change. § # Fictional checkout measures using comparable periods
+B Frequency § before,compare,frequency § compare,frequency § 4 → 12 deploys § Deploys per window § 4 weeks § report § Deployment frequency counts production releases over each four-week window. § Example deploys per window: 4 → 12
+B Lead time § before,compare,frequency,lead § compare,lead § 48 h → 8 h § Commit to live § 4 weeks § report § Change lead time measures how long a committed change takes to reach production. § Example typical lead time: 48 h → 8 h
+B Failure rate § before,compare,frequency,lead,failures § compare,failures § 1 of 4 → 1 of 12 § Intervention share § 4 weeks § report § Change fail rate counts deployments that need an immediate intervention. § Example change fail rate: 25% → about 8%
+B Restore time § before,compare,frequency,lead,failures,restore § compare,restore § 2 h → 15 min § Faster recovery § 4 weeks § report § Failed deployment recovery time measures how long the service takes to recover after a failed deployment. § Example recovery time: 2 h → 15 min
+
+@ Recap § Recap
++ A broken test is a reason to stop. CI protects shared work with build and test results, and continuous delivery keeps a passing package ready for a release decision.
++ Continuous deployment makes the promotion decision automatically when its checks pass. Next, Pipeline Anatomy opens the workflow and shows its triggers, jobs, runners, artifacts, and cache.
+! The route from fix to production stays traceable when checks, approval or automation, and the running version refer to the same package.
+^ One traceable route from change to release § The direct route around checks § Ready to release and automatically released are distinct outcomes
+N change file A "Cart fix" § ci worker B "Build and test" § artifact pkg C "Saved archive" § stage server F "Staging" § gate gateway E "Release policy" § prod server D "Production"
+E change ci "trigger" § ci artifact "qualify" § artifact stage "verify" § stage gate "ready" § gate prod "promote"
+B Error! § change,ci § change,ci § Cart test failed § Candidate rejected § 30 s § test § The uncorrected checkout change cannot advance after its required test fails. § ! FAIL cart refresh: expected 1 item, got 0
+B Integrate § change,ci § change,ci § Fixed revision § CI passed § 40 s § test § CI builds and tests the corrected change before anyone packages it. § PASS cart survives refresh
+B Package § change,ci,artifact § ci,artifact § One artifact § Archive saved § 5 s § build § The passing build supplies the single release artifact used in later environments. § artifact: checkout-1.4.1.tgz
+B Deliver § change,ci,artifact,stage,gate § artifact,stage,gate § Ready for approval § Delivery ready § 40 s § stage § Delivery leaves a verified release ready for a human decision. § # Delivery may wait at the gate
+B Deploy § change,ci,artifact,stage,gate,prod § gate,prod § Rule promotes § Deployment complete § 40 s § rollout § Deployment promotes the verified artifact when the automated rule passes. § deployment "checkout" successfully rolled out
+B Observe § change,ci,artifact,stage,gate,prod § prod § Checkout verified § Next: Pipeline Anatomy § 10 s § health § Record the production outcome and the delivery measures. Next, open Pipeline Anatomy. § {"status":"ok","version":"1.4.1"}

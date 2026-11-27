@@ -1,0 +1,21 @@
+{
+  "url": "http://127.0.0.1:5173/calendar",
+  "checks": {
+    "http://127.0.0.1:8000/api/health": 200,
+    "http://127.0.0.1:8000/api/ready": 200,
+    "http://127.0.0.1:5173/calendar": 200,
+    "http://127.0.0.1:5173/api/health": 200
+  },
+  "unauthenticatedCalendar": 401,
+  "calendarIntegrationTestsPerBackend": 6,
+  "existingSchedulingRegressionTests": 17,
+  "uiChecks": 139,
+  "productionBuild": "passed",
+  "startupBundleBudget": "passed",
+  "hostedSourcePackaging": "passed",
+  "accountAndPasswordUnchanged": true,
+  "priorDatabaseFilesUnchanged": true,
+  "workspaceBackup": "/Users/kerthik/Downloads/Playground/learnhub/backend/runtime_private/pre-calendar-activation-20261117T145927Z.sqlite3",
+  "liveApiPid": 38792,
+  "browserVisualInspection": "Unavailable: browser access host is unavailable"
+}

@@ -1,0 +1,45 @@
+{
+  "productionBuildPassed": true,
+  "uiChecksPassed": 132,
+  "courseCatalogChecksPassed": 6,
+  "studentWorkflowCheck": {
+    "studentActivityTypes": [
+      "assignment",
+      "project",
+      "task"
+    ],
+    "publishedRecipientAssignments": 3,
+    "privateTeachingNoteExcluded": true,
+    "disposableDatabase": true
+  },
+  "liveRecordPreservation": {
+    "protectedTablesCompared": [
+      "users",
+      "organizations",
+      "organization_memberships",
+      "organization_batches",
+      "organization_batch_enrollments",
+      "batch_trainer_assignments",
+      "v3_learning_progress"
+    ],
+    "changedTables": [],
+    "testDataAddedToLiveCampus": false
+  },
+  "browserVerified": [
+    "batch overview and actual pending counts",
+    "assignment/task/project separation",
+    "scoped task creation",
+    "student roster/profile",
+    "profile-to-batch review navigation",
+    "leave decision selection",
+    "private mentoring notes",
+    "published announcement audience",
+    "class filtering controls",
+    "syllabus-to-scoped task starter"
+  ],
+  "browserLimitation": "Window became unavailable before the final audience-step capture.",
+  "realNewBatchCreated": true,
+  "awaitingRealBatchDetails": [],
+  "localUrl": "http://127.0.0.1:5173/trainer/batches",
+  "realBatchId": "67b13282-faa8-4b4b-a238-bac5ce1f0a45"
+}

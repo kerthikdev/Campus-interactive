@@ -1,0 +1,46 @@
+{
+  "at": "2026-11-17T15:53:22.207390+00:00",
+  "backendTests": 261,
+  "hostedTests": 261,
+  "uiTests": 144,
+  "catalogTests": 6,
+  "productionBuild": true,
+  "hostedPackaging": true,
+  "startupBytes": 252949,
+  "startupGzipBytes": 79402,
+  "activation": {
+    "status": "passed",
+    "checks": [
+      {
+        "path": "/api/health",
+        "status": 200
+      },
+      {
+        "path": "/api/ready",
+        "status": 200
+      },
+      {
+        "path": "/api/classroom-plus/personal-boards",
+        "status": 401
+      },
+      {
+        "path": "/api/classroom-plus/ai/settings",
+        "status": 401
+      },
+      {
+        "path": "/api/classroom-plus/public-view",
+        "status": 404
+      }
+    ],
+    "usersPreserved": 15,
+    "existingTablesPreserved": 89,
+    "newTables": [
+      "classroom_ai_settings",
+      "classroom_collaboration_rooms",
+      "classroom_presence",
+      "classroom_public_snapshots"
+    ],
+    "originalDatabaseFilesUnchanged": true
+  },
+  "browserAcceptance": "Unavailable browser access host; actual capture/provider calls not exercised."
+}

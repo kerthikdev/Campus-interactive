@@ -1,0 +1,118 @@
+@Workflow file|Workflow syntax
+P A GitHub Actions workflow names its events under <code>on</code> and its jobs under <code>jobs</code>. Each job chooses a runner with <code>runs-on</code> and performs the actions and commands in its <code>steps</code> in order.
+P Separate jobs can run in parallel. Asha adds <code>needs: test</code> to the deploy job so the checkout test must succeed first. Compare the workflow and its run to see which job finishes before deploy starts.
+T Use needs to order jobs.
+C + Make deploy depend on the test job
+C + Verify job ordering in the run results
+N A server|Deploy job|Without a dependency, the deploy job can start while the tests are still running.
+N B file|on|The workflow trigger declares which events can start a checkout run.
+N C worker|test job|The test job is a named unit of work within the workflow’s jobs mapping.
+N F container|ubuntu-latest|The runner label requests a GitHub-hosted Ubuntu runner for the test job.
+N E log|steps|The job checks out the revision, configures Node and runs the test commands in order.
+N D gateway|needs: test|The deploy job cannot start on this run until the test job succeeds.
+F Race|Unsafe order|Deploy started before the tests finished.|No dependency|run|down|2 s|Deploy start||race|! Example: deploy started before test finished
+F Trigger|Configured|The on key declares which events start the workflow.|Push enabled|workflow|ok|6 s|Push|on|trigger|# Example workflow registered as ci.yml
+F Test|Queued|The jobs mapping defines the test job.|Test defined|workflow|ok|11 s|Job queued|jobs|jobs|test  queued
+F Runner|Assigned|The runs-on label selects the hosted Ubuntu runner.|Runner selected|run|ok|18 s|Assignment|runs-on|runner|# Example runner assigned: ubuntu-latest
+F Steps|Running|Steps check out the code and run the tests in order.|Checkout tests|run|hot|27 s|Step start|steps|steps|test  in progress
+F Order|Ordered|Deploy now waits for test to succeed.|After test|run|ok|39 s|Test passed|needs|needs|test  pass~deploy  started after test
+L declare|define|assign|execute|gate
+
+@Actions|Reusing actions
+P An action handles a reusable task inside a job. Checkout places the code in the workspace, setup-node selects Node.js 24 and can cache npm downloads, and upload-artifact saves the build output for inspection or later jobs.
+P A moving tag can point to different code next time checkout runs. Asha reviews the publisher, code and permissions, then pins each action to the reviewed full SHA. Ben can use the version comment to review later upgrades.
+T Use the full commit SHA as the immutable reference. Keep the release tag in a comment and update it through a reviewed pull request.
+C - Replace moving action references
+C + Review exact versions for checkout, setup and upload
+N A pkg|Third-party action|An action executes with the permissions of its job, so a moving tag can alter behavior without a workflow edit.
+N B file|Action source|The official repository shows the publisher, entry point, inputs and the code the team needs to review.
+N C file|actions/checkout|The checkout action puts the repository’s selected revision on the runner.
+N F worker|actions/setup-node|The setup-node action selects Node.js 24 and can cache npm downloads.
+N E pkg|actions/upload-artifact|The upload-artifact action stores the checkout build output as a named artifact.
+N D gateway|Commit SHA|The full SHA identifies the reviewed action revision, and the comment records its release version for future reviews.
+F Moving ref|Unexpected change|A moved tag changed what the job runs.|Tag moved|test|down|4 s|Job starts|||! Example: the action no longer behaves as reviewed
+F Review|Reviewed|Check the publisher, source and requested permissions.|Source reviewed|test|ok|12 s|Review|||# Check the official action repository and permission requirements
+F Checkout|Checked out|Place the repository on the runner.|Revision fetched|test|ok|17 s|Checkout|actions/checkout|checkout|# Example: checkout revision is present
+F Setup|Ready|Select Node.js 24 and cache npm downloads.|Node 24 ready|test|ok|22 s|Runtime setup|actions/setup-node|setupNode|# Setup caches npm downloads for the checkout lockfile
+F Upload|Uploaded|Save the build output for later jobs.|Build stored|test|ok|36 s|Artifact upload|actions/upload-artifact|upload|# Example artifact: checkout-1.4.1
+F Pin|Pinned|Pin each reviewed action to its full commit SHA.|Exact revisions|test|ok|48 s|Pins recorded|uses|pins|# Example: reviewed v6.0.0 commits recorded
+L review|fetch|prepare|save|pin
+
+@Secrets|Secrets and environments
+P Fork pull request workflows typically receive a read-only GitHub token and no deployment secrets. Checkout checks run without deployment credentials. A separate job runs trusted code and receives production secrets only after its environment’s protection rules pass.
+P On Free, Pro, and Team, GitHub documents required reviewers for public repositories only. Private or internal repositories need Enterprise for that protection rule. Where supported by the cloud provider, OIDC allows approved jobs to request short-lived access.
+T Keep untrusted pull request code out of pull_request_target jobs. Prefer OIDC for cloud access.
+C + Separate fork checks from the trusted deployment job
+C + Gate production access and verify the approved deployment
+N A file|Fork pull request|Fork pull request jobs do not receive the example production secret.
+N B worker|PR checks|The test job uses read access for checkout and runs without deployment credentials.
+N C auth|Environment secret|The production environment supplies the scoped DEPLOY_TOKEN secret to eligible jobs.
+N F gateway|Required reviewer|GitHub holds the job until an authorized production reviewer approves the environment deployment.
+N E server|Deploy job|The trusted job can receive its production secret and request OIDC access when configured.
+N D log|Job log|GitHub masks recognized values in logs, and the workflow avoids printing credentials in the first place.
+F No secret|Blocked|A deploy step fails because fork runs get no secrets.|Secret withheld|run|down|3 s|Fork PR|||! Example deploy stopped because DEPLOY_TOKEN is unavailable
+F Separate|Safe checks|Pull request checks run without secrets and with read access.|Read access only|run|ok|9 s|PR check|permissions|prAccess|# Example PR pipeline runs only checkout checks
+F Store|Stored|Save DEPLOY_TOKEN in the production environment.|Secret scoped|secret|ok|16 s|Secret saved|secrets|secret|# Example secret input is hidden
+F Gate|Waiting|The trusted deploy job waits for an authorized reviewer.|Awaiting approval|run|hot|23 s|Gate entered|environment|environment|# Example production reviewer needed
+F Approve|Deploying|After approval, the trusted deploy job can receive the production secret.|Protected job|run|ok|35 s|Approval|id-token|oidc|# Example alternative: cloud role via short-lived OIDC identity
+F Mask|Deployed|The log masks the value and the deploy result is checked.|Redacted result|run|ok|46 s|Deploy verified|||# Example redaction: ****~deploy  success
+L separate|scope|hold|approve|verify
+
+@Matrix|Matrix builds
+P Checkout passes its tests on Node.js 24, but a customer on Node.js 22 hits the cart regression. A matrix expands a single job into one run per supported Node version, so both environments get a check on the same revision.
+P Set <code>fail-fast: false</code> so a Node 22 failure leaves the Node 24 job running. Asha reads the failing log, corrects the version-specific code, and confirms both required check results before the next merge.
+T Test the versions you promise to support.
+C + Test Node.js 22 and 24 independently
+C + Require both results for the new revision
+N A user|Customer on Node 22|The cart regression affects a supported runtime the original workflow did not test.
+N B file|matrix|The matrix defines the version inputs that expand into separate test jobs.
+N C worker|Job 22|The Node 22 job reproduces the compatibility failure and exposes it in its test log.
+N F worker|Job 24|With fail-fast disabled, this job can finish and report even if the Node 22 job fails.
+N E file|Code fix|Asha removes the version-specific call so the same cart behavior works on both Node versions.
+N D gateway|Required checks|The branch rules require each matrix check to be successful before the revision merges.
+F Gap|Bug escaped|Tests passed on 24, but checkout fails on 22.|Node 22 untested|run|down|4 s|Cart report|||! Example: cart refresh fails in Node.js 22
+F Define|Configured|List Node.js 22 and 24 in the matrix.|Two versions|run|ok|10 s|Matrix expanded|matrix|matrix|# One job per supported runtime
+F Node 22|Failed|One job copy runs on Node 22 and fails.|Node 22 failed|failed|hot|21 s|Job 22 exit|matrix.node|matrixVersion|! Example: version-specific call is unavailable
+F Node 24|Passed|With fail-fast disabled, the other copy can finish.|Node 24 passed|run|ok|29 s|Job 24 exit|fail-fast|failFast|Node 24  pass
+F Fix|Fixed|Asha removes the version-specific call.|New revision|test|ok|36 s|Fix pushed|||PASS cart refresh on the corrected revision
+F Gate|All passed|Both matrix checks pass before merge.|Both checks pass|checks|ok|48 s|Merge gate|||Node 22  pass~Node 24  pass
+L expand|test 22|keep 24|fix|require
+
+@Reusable|Reusable workflows
+P A checkout fix reaches web and misses the duplicated API workflow. Move the common job into a reusable workflow with <code>workflow_call</code>, declare its inputs and secrets, and publish a reviewed reference both repositories can call.
+P Call the shared file at the job level and allow both callers in the repository’s Actions access settings when required. Pass only the secrets the reusable job needs. Composite actions bundle steps inside a job.
+T Use reusable workflows for jobs and composite actions for steps.
+C - Replace drifting workflow copies
+C + Call one reviewed version from web and API
+N A storage|api repository|The API repository has a stale copy of checkout CI and misses the patch that reached web.
+N B file|node-ci.yml|The shared workflow file contains the common checkout jobs.
+N C gateway|workflow_call|The event lets another workflow call the shared definition and send declared inputs or secrets.
+N F file|Tag v1|The tag marks the reviewed shared workflow release that its callers deliberately select.
+N E worker|web caller|The web workflow invokes the shared workflow as a job with Node.js 24 as an input.
+N D worker|api caller|The API workflow calls the same release and records its own passing checkout result.
+F Drift|API fails|A CI fix reached web but not the API repository.|Stale API copy|run|down|4 s|API run|||! Example API workflow missed the checkout fix
+F Extract|Shared|Move the shared job into one workflow.|Shared workflow|workflow|ok|10 s|File added|||# Example shared file: .github/workflows/node-ci.yml
+F Contract|Callable|Declare its inputs and the secrets the called workflow needs.|Input contract|workflow|ok|18 s|Contract review|workflow_call|workflowCall|# Node version is a required string input
+F Release|Released|Review and tag the shared workflow at v1.|Reviewed v1|workflow|ok|24 s|Tag release|||# Example approved library ref: v1
+F Call web|Passed|The web caller uses the shared v1 workflow and passes.|Web check green|run|ok|35 s|Web run|uses|caller|web checkout  pass
+F Call api|Consistent|API calls the same version and verifies its own result.|API check green|run|ok|45 s|API run|with|caller|API checkout  pass
+L extract|declare|version|use v1|same v1
+
+@Recap|From pull request to safe deploy
+P Start with the failed checkout check and fix the workflow through review. Put tests before deployment, pin actions to reviewed commit SHAs, and check the same revision on both Node.js 22 and Node.js 24.
+P Only a trusted job that passes production approval receives its deployment secret. After it deploys checkout 1.4.1, request the health endpoint and verify the running release independently of the workflow status.
+T Ordered jobs, pinned actions, protected secrets, tested versions, checked result.
+C + Trace a corrected pull request to a healthy checkout release
+N A log|Failed check|The failed check and its log point to the checkout regression before deployment.
+N B file|ci.yml|The reviewed workflow defines when tests run and makes deployment wait for success.
+N C pkg|Pinned actions|Each action entry resolves to a known commit reviewed by Asha and Ben.
+N F worker|Node 22 and 24|The matrix verifies both supported runtimes for the same checkout revision.
+N E auth|production|The production environment keeps the credential scoped to the approved deployment job.
+N D server|Checkout live|The health response confirms that checkout 1.4.1 is running and ready after deployment.
+F Failure|Investigating|Start from the failed check and inspect its log.|Red checkout check|failed|down|3 s|Test failure|||! Example cart regression found in test log
+F Workflow|Reviewed|Fix the workflow in a pull request and order deployment after tests.|Order reviewed|workflow|ok|10 s|PR review|needs|needs|# Example: deploy depends on test
+F Pin|Pinned|Actions come from reviewed commits.|Pins verified|workflow|ok|18 s|Pin review|uses|pins|# Example: full SHAs for reviewed releases
+F Matrix|Tested|Both supported Node versions pass on the same revision.|Matrix verified|run|ok|29 s|Matrix passed|matrix|matrix|Node 22 and 24  pass
+F Approve|Approved|An approved production job can receive the scoped secret.|Approval recorded|run|ok|37 s|Environment gate|environment|environment|# Example: authorized reviewer approved the job
+F Verify|Verified|Deploy checkout 1.4.1 and check its health.|1.4.1 healthy|health|ok|49 s|Health response|||{"status":"ok","version":"1.4.1"}
+L review|pin|test|approve|verify

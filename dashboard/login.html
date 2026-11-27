@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Sign in — LearnHub V2</title>
+    <meta name="description" content="LearnHub Version 2 student sign-in preview." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/login.css" />
+  </head>
+  <body>
+    <main class="login-shell">
+      <section class="login-intro" aria-labelledby="login-intro-title">
+        <a class="login-brand" href="./" aria-label="Return to Course Dashboard"><span aria-hidden="true"></span>LearnHub <mark>V2</mark></a>
+        <div>
+          <p class="login-eyebrow">STUDENT LEARNING SPACE</p>
+          <h1 id="login-intro-title">One place for systems thinking.</h1>
+          <p>Follow interactive learning paths across System Design, Linux, and Networking. Your progress and next lesson stay connected to your student account.</p>
+        </div>
+        <ul class="login-course-list" aria-label="Version 2 learning areas">
+          <li><b>01</b><span><strong>System Design</strong><small>Understand decisions, tradeoffs, and scale.</small></span></li>
+          <li><b>02</b><span><strong>Linux</strong><small>Build operating-system confidence through practice.</small></span></li>
+          <li><b>03</b><span><strong>Networking</strong><small>Trace each request from DNS to delivery.</small></span></li>
+        </ul>
+      </section>
+      <section class="login-panel" aria-labelledby="sign-in-title">
+        <div class="login-card">
+          <p class="login-eyebrow">VERSION 2 PREVIEW</p>
+          <h2 id="sign-in-title">Student sign in</h2>
+          <p class="login-muted">Authentication will connect to the LearnHub account service in the Version 2 backend.</p>
+          <form id="login-form" novalidate>
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="username" inputmode="email" placeholder="you@example.com" disabled />
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password" disabled />
+            <button type="submit" disabled>Sign in when available</button>
+          </form>
+          <p class="login-status" role="status">This preview does not collect or store credentials.</p>
+          <div class="login-divider"><span>Explore the course experience</span></div>
+          <a class="login-preview" href="./">Open the course dashboard <span aria-hidden="true">→</span></a>
+          <p class="login-help">Need access? Your training team will issue an invitation when Version 2 enrollment opens.</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

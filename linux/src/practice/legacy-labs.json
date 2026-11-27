@@ -1,0 +1,6938 @@
+[
+  {
+    "id": "learn-basics-1",
+    "topic": "basics",
+    "title": "Linux at a glance",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 1
+  },
+  {
+    "id": "learn-basics-2",
+    "topic": "basics",
+    "title": "The kernel runs the hardware",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 2
+  },
+  {
+    "id": "learn-basics-3",
+    "topic": "basics",
+    "title": "The shell is your interpreter",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "learn-basics-5",
+    "topic": "basics",
+    "title": "Same kernel, many distributions",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 5
+  },
+  {
+    "id": "learn-basics-6",
+    "topic": "basics",
+    "title": "The whole stack",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 8
+  },
+  {
+    "id": "audit-basics-identity",
+    "topic": "basics",
+    "title": "Identify the host and your effective user",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 1
+  },
+  {
+    "id": "audit-basics-files-and-licenses",
+    "topic": "basics",
+    "title": "Identify Linux components and case-sensitive names",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 5
+  },
+  {
+    "id": "audit-basics-trace",
+    "topic": "basics",
+    "title": "Trace a directory listing",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "guided-basics-running-release",
+    "topic": "basics",
+    "title": "Read only the kernel release",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "guided-basics-shell-pid",
+    "topic": "basics",
+    "title": "Identify the current shell process",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "guided-basics-syscall-trace",
+    "topic": "basics",
+    "title": "Find directory reads in a syscall trace",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "independent-basics-cpu-memory",
+    "topic": "basics",
+    "title": "Prepare a CPU and memory inventory",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 2
+  },
+  {
+    "id": "independent-basics-os-report",
+    "topic": "basics",
+    "title": "Save host and distro details in a report",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 5
+  },
+  {
+    "id": "work-basics-shift-handoff",
+    "topic": "basics",
+    "title": "Identify the training host",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 1
+  },
+  {
+    "id": "work-basics-ticket-build-info",
+    "topic": "basics",
+    "title": "Collect platform metadata",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 5
+  },
+  {
+    "id": "work-basics-kernel-flag",
+    "topic": "basics",
+    "title": "Recover from a bad kernel lookup",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 2
+  },
+  {
+    "id": "work-basics-case-mismatch",
+    "topic": "basics",
+    "title": "Resolve a case-sensitive filename",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 5
+  },
+  {
+    "id": "checkpoint-basics",
+    "topic": "basics",
+    "title": "Checkpoint · Document this Linux machine",
+    "level": "Intermediate",
+    "minutes": 25,
+    "step": 8
+  },
+  {
+    "id": "capstone-onboard-server",
+    "topic": "basics",
+    "title": "Onboard a new Linux server",
+    "level": "Advanced",
+    "minutes": 40,
+    "step": 8
+  },
+  {
+    "id": "topic-basics-everything-files-guided",
+    "topic": "basics",
+    "title": "Discard the message and print the kernel name.",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "topic-basics-everything-files-independent",
+    "topic": "basics",
+    "title": "Identify the file type of the null device.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "topic-basics-everything-files-troubleshooting",
+    "topic": "basics",
+    "title": "Recover the hostname from the configuration file.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "topic-basics-privileges-guided",
+    "topic": "basics",
+    "title": "Confirm that your shell runs with UID 1000.",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "topic-basics-privileges-independent",
+    "topic": "basics",
+    "title": "Verify a one-command elevation without switching the shell.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "topic-basics-privileges-troubleshooting",
+    "topic": "basics",
+    "title": "Read a protected maintenance marker as root.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "bridge-basics-shell-environment",
+    "topic": "basics",
+    "title": "Record the shell’s working environment",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "bridge-basics-kernel-cpu",
+    "topic": "basics",
+    "title": "Read CPU availability through the kernel",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "learn-commands-1",
+    "topic": "commands",
+    "title": "Reading the prompt",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "learn-commands-2",
+    "topic": "commands",
+    "title": "Find your location and files",
+    "level": "Beginner",
+    "minutes": 25,
+    "step": 2
+  },
+  {
+    "id": "learn-commands-3",
+    "topic": "commands",
+    "title": "cd: move around the directory tree",
+    "level": "Beginner",
+    "minutes": 25,
+    "step": 3
+  },
+  {
+    "id": "learn-commands-4",
+    "topic": "commands",
+    "title": "cat and echo: read, print and redirect",
+    "level": "Beginner",
+    "minutes": 20,
+    "step": 4
+  },
+  {
+    "id": "learn-commands-6",
+    "topic": "commands",
+    "title": "Bash history and exit codes",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 9
+  },
+  {
+    "id": "learn-commands-7",
+    "topic": "commands",
+    "title": "Put the commands together",
+    "level": "Beginner",
+    "minutes": 20,
+    "step": 11
+  },
+  {
+    "id": "audit-commands-wildcards",
+    "topic": "commands",
+    "title": "Preview a recursive tree and wildcard matches",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 6
+  },
+  {
+    "id": "audit-commands-paths",
+    "topic": "commands",
+    "title": "Read the current directory and environment",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "audit-commands-streams",
+    "topic": "commands",
+    "title": "Separate stdout, stderr and stdin",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 4
+  },
+  {
+    "id": "audit-commands-help",
+    "topic": "commands",
+    "title": "Look up a command and resolve an alias",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 8
+  },
+  {
+    "id": "audit-commands-status",
+    "topic": "commands",
+    "title": "Use exit status, history and command substitution",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 9
+  },
+  {
+    "id": "audit-commands-host-status",
+    "topic": "commands",
+    "title": "Collect a short host status report",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "guided-commands-hidden-files",
+    "topic": "commands",
+    "title": "Include hidden entries",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 2
+  },
+  {
+    "id": "guided-commands-manual-search",
+    "topic": "commands",
+    "title": "Find a manual by description",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 8
+  },
+  {
+    "id": "guided-commands-last-status",
+    "topic": "commands",
+    "title": "Read the status of a failed command",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 9
+  },
+  {
+    "id": "independent-commands-two-log-names",
+    "topic": "commands",
+    "title": "Extract just the single-letter log names",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 2
+  },
+  {
+    "id": "independent-commands-conditional-report",
+    "topic": "commands",
+    "title": "Record a release fallback",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 9
+  },
+  {
+    "id": "work-commands-release-worktree",
+    "topic": "commands",
+    "title": "Select the right release directory",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "work-commands-retain-summary",
+    "topic": "commands",
+    "title": "Extract a clean deployment summary",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "work-commands-missing-stderr",
+    "topic": "commands",
+    "title": "Capture the reason for a missing file",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 5
+  },
+  {
+    "id": "work-commands-quote-spaces",
+    "topic": "commands",
+    "title": "Read a report whose name contains spaces",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "checkpoint-commands",
+    "topic": "commands",
+    "title": "Checkpoint · Prepare a release handoff",
+    "level": "Intermediate",
+    "minutes": 25,
+    "step": 11
+  },
+  {
+    "id": "topic-commands-pipes-guided",
+    "topic": "commands",
+    "title": "Pipe the log into a filter and save both error lines.",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 5
+  },
+  {
+    "id": "topic-commands-pipes-independent",
+    "topic": "commands",
+    "title": "Append a marker to the existing todo file.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 5
+  },
+  {
+    "id": "topic-commands-pipes-troubleshooting",
+    "topic": "commands",
+    "title": "Capture only the missing-path diagnostic.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 5
+  },
+  {
+    "id": "topic-commands-wildcards-guided",
+    "topic": "commands",
+    "title": "Expand the single-letter log names and read their contents.",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "topic-commands-wildcards-independent",
+    "topic": "commands",
+    "title": "Save the result of reading the one filename with spaces.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "topic-commands-wildcards-troubleshooting",
+    "topic": "commands",
+    "title": "Recover the combined contents of just a.log and b.log.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "topic-commands-viewing-guided",
+    "topic": "commands",
+    "title": "Display the first two lines of the log.",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "topic-commands-viewing-independent",
+    "topic": "commands",
+    "title": "Save only the last two log lines to the handoff file.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "topic-commands-viewing-troubleshooting",
+    "topic": "commands",
+    "title": "Open the whole log in the pager to locate both the first and last markers.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "topic-commands-chaining-guided",
+    "topic": "commands",
+    "title": "Create the release directory, then record its location only after entering it.",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 10
+  },
+  {
+    "id": "topic-commands-chaining-independent",
+    "topic": "commands",
+    "title": "Create a shortcut called summary that displays the end of the log.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 10
+  },
+  {
+    "id": "topic-commands-chaining-troubleshooting",
+    "topic": "commands",
+    "title": "Keep the missing-file fallback notice in fallback.txt.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 10
+  },
+  {
+    "id": "bridge-commands-manual-shape",
+    "topic": "commands",
+    "title": "Read the usage for ls",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 8
+  },
+  {
+    "id": "bridge-commands-recap-handoff",
+    "topic": "commands",
+    "title": "Write a short Bash handoff report",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 11
+  },
+  {
+    "id": "c1-lab-lab1",
+    "topic": "files",
+    "title": "Lab 1 · File and directory operations",
+    "level": "Beginner",
+    "minutes": 30,
+    "step": 2
+  },
+  {
+    "id": "c1-lab-lab2",
+    "topic": "files",
+    "title": "Lab 2 · Hard links and symbolic links",
+    "level": "Beginner",
+    "minutes": 25,
+    "step": 3
+  },
+  {
+    "id": "c1-lab-lab3",
+    "topic": "files",
+    "title": "Lab 3 · File attributes",
+    "level": "Beginner",
+    "minutes": 30,
+    "step": 7
+  },
+  {
+    "id": "c1-lab-lab4",
+    "topic": "files",
+    "title": "Lab 4 · FHS exploration",
+    "level": "Beginner",
+    "minutes": 25,
+    "step": 9
+  },
+  {
+    "id": "c1-lab-lab5",
+    "topic": "files",
+    "title": "Lab 5 · Production deployment structure",
+    "level": "Beginner",
+    "minutes": 25,
+    "step": 6
+  },
+  {
+    "id": "c1-lab-lab6",
+    "topic": "files",
+    "title": "Lab 6 · Troubleshooting",
+    "level": "Beginner",
+    "minutes": 25,
+    "step": 9
+  },
+  {
+    "id": "l_2_guide-fixture-e7b449348ff1",
+    "topic": "files",
+    "title": "What is an inode?",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_2_guide-fixture-fac8d675cbee",
+    "topic": "files",
+    "title": "What is an inode?",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_2_guide-60ea81a61c5b",
+    "topic": "files",
+    "title": "Absolute and relative paths",
+    "level": "Beginner",
+    "minutes": 30,
+    "step": 1
+  },
+  {
+    "id": "l_2_guide-3e7027e9c71a",
+    "topic": "files",
+    "title": "Absolute and relative paths",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_2_guide-fixture-8beaa1b6389d",
+    "topic": "files",
+    "title": "Production best practice",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_2_guide-584e32c81c28",
+    "topic": "files",
+    "title": "Create an empty file",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_2_guide-a7617a0a0151",
+    "topic": "files",
+    "title": "Create an empty file",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_2_guide-dd712a9a3823",
+    "topic": "files",
+    "title": "Create an empty file",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_2_guide-d9e13ea42df9",
+    "topic": "files",
+    "title": "Create an empty file",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_2_guide-abd8f2ed8081",
+    "topic": "files",
+    "title": "Create files using a heredoc",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_2_guide-cb8c96427089",
+    "topic": "files",
+    "title": "Create directories",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 2
+  },
+  {
+    "id": "l_2_guide-b6cfc399a874",
+    "topic": "files",
+    "title": "Create directories",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 2
+  },
+  {
+    "id": "l_2_guide-08079145d9a6",
+    "topic": "files",
+    "title": "Create directories",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 2
+  },
+  {
+    "id": "l_2_guide-0c3a829f4fb3",
+    "topic": "files",
+    "title": "Create directories",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_2_guide-d647a481f82a",
+    "topic": "files",
+    "title": "Understand hidden files",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_2_guide-fixture-060fc98a3946",
+    "topic": "files",
+    "title": "Viewing and inspecting files",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_2_guide-fixture-6eed9c52036b",
+    "topic": "files",
+    "title": "Viewing and inspecting files",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_2_guide-fixture-1e1e2267ea27",
+    "topic": "files",
+    "title": "Viewing and inspecting files",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_2_guide-fixture-cf699ff609c3",
+    "topic": "files",
+    "title": "Viewing and inspecting files",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_2_guide-fixture-f9cc7af4bd17",
+    "topic": "files",
+    "title": "Viewing and inspecting files",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_2_guide-96c55db7563f",
+    "topic": "files",
+    "title": "Viewing and inspecting files",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_2_guide-fixture-28723a421ab9",
+    "topic": "files",
+    "title": "Understanding ls -l",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_2_guide-fixture-0faa40f84a72",
+    "topic": "files",
+    "title": "Basic cp",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_2_guide-fixture-3b7860d31e60",
+    "topic": "files",
+    "title": "Basic cp",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_2_guide-fixture-97490b557b3b",
+    "topic": "files",
+    "title": "Basic cp",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_2_guide-fixture-3d20583a8f45",
+    "topic": "files",
+    "title": "Copy directories",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_2_guide-fixture-46fc8a49a472",
+    "topic": "files",
+    "title": "Copy directories",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_2_guide-fixture-684112aaeeba",
+    "topic": "files",
+    "title": "Important cp options",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_2_guide-fixture-dabf024f3c73",
+    "topic": "files",
+    "title": "cp vs rsync",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_2_guide-fixture-3c475d68001e",
+    "topic": "files",
+    "title": "Moving and renaming files",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "l_2_guide-fixture-750a0063bd70",
+    "topic": "files",
+    "title": "Moving and renaming files",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "l_2_guide-fixture-cb955dce76aa",
+    "topic": "files",
+    "title": "Moving and renaming files",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "l_2_guide-fixture-a86c2b1f942a",
+    "topic": "files",
+    "title": "Moving and renaming files",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "l_2_guide-fixture-29db916d5132",
+    "topic": "files",
+    "title": "Delete a file",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 9
+  },
+  {
+    "id": "l_2_guide-fixture-0754942d6861",
+    "topic": "files",
+    "title": "Delete a file",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 9
+  },
+  {
+    "id": "l_2_guide-fixture-7b2c04fdf408",
+    "topic": "files",
+    "title": "Delete an empty directory",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 9
+  },
+  {
+    "id": "l_2_guide-fixture-998babdbd668",
+    "topic": "files",
+    "title": "Delete a directory recursively",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 9
+  },
+  {
+    "id": "l_2_guide-9f745eaf6fa9",
+    "topic": "files",
+    "title": "Delete a directory recursively",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 9
+  },
+  {
+    "id": "l_2_guide-f54edfe06cd9",
+    "topic": "files",
+    "title": "find",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 10
+  },
+  {
+    "id": "l_2_guide-0197cf552a99",
+    "topic": "files",
+    "title": "find",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 10
+  },
+  {
+    "id": "l_2_guide-87e073d01dd0",
+    "topic": "files",
+    "title": "find",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 10
+  },
+  {
+    "id": "l_2_guide-0b7386b694ad",
+    "topic": "files",
+    "title": "find",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 10
+  },
+  {
+    "id": "l_2_guide-a15dcbc7e213",
+    "topic": "files",
+    "title": "find",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 10
+  },
+  {
+    "id": "l_2_guide-fixture-192f571f2f6b",
+    "topic": "files",
+    "title": "find with safe actions",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 10
+  },
+  {
+    "id": "l_2_guide-5ad358626136",
+    "topic": "files",
+    "title": "which, type, and command -v",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_2_guide-5ede1f15ba40",
+    "topic": "files",
+    "title": "which, type, and command -v",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_2_guide-9c8fe427b4e0",
+    "topic": "files",
+    "title": "Hard links",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_2_guide-fixture-b82e8cff438c",
+    "topic": "files",
+    "title": "Hard links",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_2_guide-15ba06052a1c",
+    "topic": "files",
+    "title": "Symbolic links",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_2_guide-b48877b2ae18",
+    "topic": "files",
+    "title": "Real-world DevOps example: release symlinks",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_2_guide-fixture-01cb3bdd1653",
+    "topic": "files",
+    "title": "Inspect file attributes",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 9
+  },
+  {
+    "id": "l_2_guide-fixture-78dba270856c",
+    "topic": "files",
+    "title": "Immutable attribute (+i)",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 9
+  },
+  {
+    "id": "l_2_guide-fixture-ba353feebd72",
+    "topic": "files",
+    "title": "Immutable attribute (+i)",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 9
+  },
+  {
+    "id": "l_2_guide-fixture-b3eb4fc73141",
+    "topic": "files",
+    "title": "Immutable attribute (+i)",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 9
+  },
+  {
+    "id": "l_2_guide-fixture-315d9bd334de",
+    "topic": "files",
+    "title": "Append-only attribute (+a)",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 9
+  },
+  {
+    "id": "l_2_guide-fixture-2a252e92aa3f",
+    "topic": "files",
+    "title": "Append-only attribute (+a)",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 9
+  },
+  {
+    "id": "l_2_guide-7968a4464de2",
+    "topic": "files",
+    "title": "Other attributes",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 10
+  },
+  {
+    "id": "l_2_guide-bb7e290fa47f",
+    "topic": "files",
+    "title": "Troubleshooting: Operation not permitted",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 10
+  },
+  {
+    "id": "l_2_guide-fixture-d6bf696cd826",
+    "topic": "files",
+    "title": "File metadata and timestamps",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_2_guide-076dbb4fc1b2",
+    "topic": "files",
+    "title": "File metadata and timestamps",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_2_guide-4f2f2700c29d",
+    "topic": "files",
+    "title": "File metadata and timestamps",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_2_guide-fixture-8f15b099ef7a",
+    "topic": "files",
+    "title": "Scenario 1: Application fails because a directory is missing",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_2_guide-3c9c3a25f60d",
+    "topic": "files",
+    "title": "Scenario 4: Disk is full but du does not explain usage",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_2_guide-10a819147f23",
+    "topic": "files",
+    "title": "Scenario 4: Disk is full but du does not explain usage",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_2_guide-51a18ed34497",
+    "topic": "files",
+    "title": "Scenario 4: Disk is full but du does not explain usage",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_2_guide-fixture-f56e723a7f52",
+    "topic": "files",
+    "title": "Scenario 5: Copying files changes application permissions",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "ptask_2_1",
+    "topic": "files",
+    "title": "Task 1: Build a Software Company Directory",
+    "level": "Intermediate",
+    "minutes": 15,
+    "step": 2
+  },
+  {
+    "id": "ptask_2_2",
+    "topic": "files",
+    "title": "Task 2: File Organization Automation",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "ptask_2_3",
+    "topic": "files",
+    "title": "Task 3: File Link Management",
+    "level": "Intermediate",
+    "minutes": 25,
+    "step": 6
+  },
+  {
+    "id": "ptask_2_4",
+    "topic": "files",
+    "title": "Task 4: File Protection",
+    "level": "Intermediate",
+    "minutes": 20,
+    "step": 9
+  },
+  {
+    "id": "asgn_2_1",
+    "topic": "files",
+    "title": "Assignment 2.1 – Project Directory Creation",
+    "level": "easy",
+    "minutes": 40,
+    "step": 2
+  },
+  {
+    "id": "asgn_2_2",
+    "topic": "files",
+    "title": "Assignment 2.2 – Linux File System Exploration",
+    "level": "medium",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "asgn_2_3",
+    "topic": "files",
+    "title": "Assignment 2.3 – Links & File Attributes",
+    "level": "medium",
+    "minutes": 45,
+    "step": 6
+  },
+  {
+    "id": "audit-files-copy-metadata",
+    "topic": "files",
+    "title": "Preserve metadata and compare copies",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 6
+  },
+  {
+    "id": "audit-files-confirm-removal",
+    "topic": "files",
+    "title": "Preview and confirm removal of a scratch file",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 9
+  },
+  {
+    "id": "audit-files-indexed-search",
+    "topic": "files",
+    "title": "Compare an index with live file discovery",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 10
+  },
+  {
+    "id": "audit-files-write-and-archive",
+    "topic": "files",
+    "title": "Write input to a file and inspect an archive",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "guided-files-rename-document",
+    "topic": "files",
+    "title": "Rename a draft in place",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "independent-files-preserve-target",
+    "topic": "files",
+    "title": "Protect an existing destination while copying",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "independent-files-discover-dangling",
+    "topic": "files",
+    "title": "Report a dangling deployment link",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 8
+  },
+  {
+    "id": "work-files-assemble-release",
+    "topic": "files",
+    "title": "Stage a deployment tree",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 12
+  },
+  {
+    "id": "work-files-scan-logs",
+    "topic": "files",
+    "title": "Build a live log inventory",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 10
+  },
+  {
+    "id": "work-files-dangling-release",
+    "topic": "files",
+    "title": "Restore a broken current release link",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 8
+  },
+  {
+    "id": "work-files-cleanup-log",
+    "topic": "files",
+    "title": "Remove only an obsolete artifact",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 9
+  },
+  {
+    "id": "checkpoint-files",
+    "topic": "files",
+    "title": "Checkpoint · Stage and clean a release tree",
+    "level": "Intermediate",
+    "minutes": 25,
+    "step": 12
+  },
+  {
+    "id": "topic-files-inspect-guided",
+    "topic": "files",
+    "title": "Read the file type of run.txt despite its suffix.",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "topic-files-inspect-independent",
+    "topic": "files",
+    "title": "Record directory listing and numeric permissions for owned.txt.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "topic-files-inspect-troubleshooting",
+    "topic": "files",
+    "title": "Set immutable on owned.txt and inspect its flags.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "topic-files-editing-guided",
+    "topic": "files",
+    "title": "Use Nano to save a review note.",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 5
+  },
+  {
+    "id": "topic-files-editing-independent",
+    "topic": "files",
+    "title": "Write the ready marker to a new file through Vim.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 5
+  },
+  {
+    "id": "topic-files-editing-troubleshooting",
+    "topic": "files",
+    "title": "Replace the outdated setting and confirm the saved contents.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 5
+  },
+  {
+    "id": "topic-files-links-guided",
+    "topic": "files",
+    "title": "Make a symbolic link to the release note.",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 8
+  },
+  {
+    "id": "topic-files-links-independent",
+    "topic": "files",
+    "title": "Create one more hard-link name for the original note.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 8
+  },
+  {
+    "id": "topic-files-links-troubleshooting",
+    "topic": "files",
+    "title": "Repair the dangling current link and confirm it opens the note.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 8
+  },
+  {
+    "id": "topic-files-archive-guided",
+    "topic": "files",
+    "title": "Create a compressed tar archive of the project tree.",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 11
+  },
+  {
+    "id": "topic-files-archive-independent",
+    "topic": "files",
+    "title": "Compress notes.txt and keep the original.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 11
+  },
+  {
+    "id": "topic-files-archive-troubleshooting",
+    "topic": "files",
+    "title": "Recover the notes from a compressed copy without deleting the copy.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 11
+  },
+  {
+    "id": "bridge-files-recap-snapshot",
+    "topic": "files",
+    "title": "Build a clean project snapshot",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 12
+  },
+  {
+    "id": "c1-lab-users",
+    "topic": "users",
+    "title": "Lab 1 · Create and inspect users",
+    "level": "Beginner",
+    "minutes": 20,
+    "step": 3
+  },
+  {
+    "id": "c1-lab-passwords",
+    "topic": "users",
+    "title": "Lab 3 · Password and account policies",
+    "level": "Beginner",
+    "minutes": 20,
+    "step": 7
+  },
+  {
+    "id": "l_1_guide-fixture-dea7f1b88d71",
+    "topic": "users",
+    "title": "Understanding UID and GID",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_1_guide-000673c1a926",
+    "topic": "users",
+    "title": "The useradd command",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_1_guide-b589aec0dfc9",
+    "topic": "users",
+    "title": "The useradd command",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_1_guide-6ea95d6edcca",
+    "topic": "users",
+    "title": "The useradd command",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_1_guide-fixture-d8bfafedf22f",
+    "topic": "users",
+    "title": "The useradd command",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_1_guide-fixture-a94d6d28f1da",
+    "topic": "users",
+    "title": "The useradd command",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_1_guide-fixture-20ede1d1316a",
+    "topic": "users",
+    "title": "The useradd command",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_1_guide-fixture-1af066b05209",
+    "topic": "users",
+    "title": "The useradd command",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_1_guide-c6434e6f5b57",
+    "topic": "users",
+    "title": "Creating a user with a custom UID",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_1_guide-fixture-a6662aae871c",
+    "topic": "users",
+    "title": "Creating a user with a custom UID",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_1_guide-9c4938724580",
+    "topic": "users",
+    "title": "Creating a user with a custom home directory",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_1_guide-fixture-80242d7252f6",
+    "topic": "users",
+    "title": "Creating a user with a custom home directory",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_1_guide-81203ffbe342",
+    "topic": "users",
+    "title": "Creating a user without an interactive shell",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_1_guide-fixture-783b525351f9",
+    "topic": "users",
+    "title": "Modify an existing user",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_1_guide-fixture-43b3cf0bdf0c",
+    "topic": "users",
+    "title": "Modify an existing user",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_1_guide-fixture-2c0c18c7dc0e",
+    "topic": "users",
+    "title": "Modify an existing user",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_1_guide-fixture-bf046cfad616",
+    "topic": "users",
+    "title": "Modify an existing user",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_1_guide-fixture-77bc30b4711d",
+    "topic": "users",
+    "title": "Lock a user account",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "l_1_guide-fixture-0ecf13bc5dc1",
+    "topic": "users",
+    "title": "Lock a user account",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_1_guide-fixture-4029a9df5e91",
+    "topic": "users",
+    "title": "Lock a user account",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_1_guide-fixture-03fc83a6be0e",
+    "topic": "users",
+    "title": "Lock a user account",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "l_1_guide-fixture-c55ebc9a8352",
+    "topic": "users",
+    "title": "Lock a user account",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "l_1_guide-fixture-924736e38925",
+    "topic": "users",
+    "title": "Lock a user account",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "l_1_guide-fixture-9fb76a9bcc7f",
+    "topic": "users",
+    "title": "Delete a user",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 9
+  },
+  {
+    "id": "l_1_guide-fixture-069731373d41",
+    "topic": "users",
+    "title": "Delete a user",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 9
+  },
+  {
+    "id": "l_1_guide-fixture-37ec57b89fe8",
+    "topic": "users",
+    "title": "Shared team directory",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_1_guide-9d723d0c2897",
+    "topic": "users",
+    "title": "Shared team directory",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_1_guide-fixture-6108fb3d44ce",
+    "topic": "users",
+    "title": "Shared team directory",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_1_guide-c5bac94b4cb4",
+    "topic": "users",
+    "title": "/etc/passwd explained",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_1_guide-fixture-b69b276577e1",
+    "topic": "users",
+    "title": "/etc/passwd explained",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_1_guide-1cca74282704",
+    "topic": "users",
+    "title": "/etc/passwd explained",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_1_guide-fixture-24ad06af0fa7",
+    "topic": "users",
+    "title": "Set or change passwords",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_1_guide-49b7c03abc17",
+    "topic": "users",
+    "title": "Set or change passwords",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_1_guide-fixture-6a101dab7770",
+    "topic": "users",
+    "title": "Set or change passwords",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_1_guide-fixture-e5b68d344f28",
+    "topic": "users",
+    "title": "Force a password change at next login",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "l_1_guide-fixture-f35ea5f14871",
+    "topic": "users",
+    "title": "Force a password change at next login",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "l_1_guide-fixture-bdbfa7d03b03",
+    "topic": "users",
+    "title": "Configure password aging",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "l_1_guide-fixture-bad44912c99e",
+    "topic": "users",
+    "title": "Configure password aging",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "l_1_guide-c0f709dd29b3",
+    "topic": "users",
+    "title": "Password quality with pampwquality",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_1_guide-ec40ddb6fa1d",
+    "topic": "users",
+    "title": "What is sudo?",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_1_guide-fixture-95fd2bb38dcb",
+    "topic": "users",
+    "title": "Give a user sudo access",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_1_guide-97ebd2c2c8fc",
+    "topic": "users",
+    "title": "Give a user sudo access",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_1_guide-bc796137eb8e",
+    "topic": "users",
+    "title": "Grant limited sudo privileges",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_1_guide-03aa990880a2",
+    "topic": "users",
+    "title": "Configure SSH key authentication",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_1_guide-fixture-2b6c4f113bad",
+    "topic": "users",
+    "title": "Configure SSH key authentication",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_1_guide-00f5271102e1",
+    "topic": "users",
+    "title": "Why applications should not run as root",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_1_guide-fixture-820a39e0bf8a",
+    "topic": "users",
+    "title": "Why applications should not run as root",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_1_guide-fixture-2d61130c964e",
+    "topic": "users",
+    "title": "Why applications should not run as root",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_1_guide-fixture-1d797f86c4da",
+    "topic": "users",
+    "title": "Why applications should not run as root",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_1_guide-fixture-febe08e3c445",
+    "topic": "users",
+    "title": "Scenario 1: Permission denied (publickey)",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_1_guide-725f17da7a86",
+    "topic": "users",
+    "title": "Scenario 1: Permission denied (publickey)",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_1_guide-1487360391dc",
+    "topic": "users",
+    "title": "Scenario 6: User deleted but files remain",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 9
+  },
+  {
+    "id": "ptask_1_1",
+    "topic": "users",
+    "title": "Task 1: Company Employee Account Setup",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "ptask_1_2",
+    "topic": "users",
+    "title": "Task 2: Employee Access Control",
+    "level": "Intermediate",
+    "minutes": 20,
+    "step": 7
+  },
+  {
+    "id": "ptask_1_3",
+    "topic": "users",
+    "title": "Task 3: Employee Offboarding",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "ptask_1_4",
+    "topic": "users",
+    "title": "Task 4: User Management Automation",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "asgn_1_1",
+    "topic": "users",
+    "title": "Assignment 1.1 – Company User Management",
+    "level": "easy",
+    "minutes": 35,
+    "step": 3
+  },
+  {
+    "id": "asgn_1_2",
+    "topic": "users",
+    "title": "Assignment 1.2 – User Security Management",
+    "level": "medium",
+    "minutes": 45,
+    "step": 7
+  },
+  {
+    "id": "asgn_1_3",
+    "topic": "users",
+    "title": "Assignment 1.3 – Troubleshooting",
+    "level": "medium",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "audit-users-home-skeleton",
+    "topic": "users",
+    "title": "Create a service account with a custom home",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 10
+  },
+  {
+    "id": "audit-users-logins-and-policy",
+    "topic": "users",
+    "title": "Observe sessions and validate sudoers",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "guided-users-lookup-account",
+    "topic": "users",
+    "title": "Inspect a local account record",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "guided-users-single-command-as",
+    "topic": "users",
+    "title": "Run one command as Priya",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "independent-users-rename-account-home",
+    "topic": "users",
+    "title": "Reconcile a corrected login name",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "independent-users-expire-interactive-login",
+    "topic": "users",
+    "title": "Set a separation date for a temporary login",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 11
+  },
+  {
+    "id": "work-users-onboard-priya",
+    "topic": "users",
+    "title": "Onboard Priya to the platform team",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "work-users-aging-policy",
+    "topic": "users",
+    "title": "Apply password aging to an account",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 8
+  },
+  {
+    "id": "work-users-restore-login",
+    "topic": "users",
+    "title": "Unlock a valid login",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "work-users-offboard-priya",
+    "topic": "users",
+    "title": "Archive and remove a departing employee",
+    "level": "Intermediate",
+    "minutes": 15,
+    "step": 9
+  },
+  {
+    "id": "checkpoint-users",
+    "topic": "users",
+    "title": "Checkpoint · Prepare access for a service and its owner",
+    "level": "Intermediate",
+    "minutes": 25,
+    "step": 11
+  },
+  {
+    "id": "topic-users-account-files-guided",
+    "topic": "users",
+    "title": "Look up the home and login shell for Mei.",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 2
+  },
+  {
+    "id": "topic-users-account-files-independent",
+    "topic": "users",
+    "title": "Read the permissions on the protected shadow database.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 2
+  },
+  {
+    "id": "topic-users-account-files-troubleshooting",
+    "topic": "users",
+    "title": "Find the owning identity and numeric GID for the dev group.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 2
+  },
+  {
+    "id": "topic-users-sudoers-guided",
+    "topic": "users",
+    "title": "Validate the main sudoers file.",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 5
+  },
+  {
+    "id": "topic-users-sudoers-independent",
+    "topic": "users",
+    "title": "Confirm the root account retains its numeric UID.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 5
+  },
+  {
+    "id": "topic-users-sudoers-troubleshooting",
+    "topic": "users",
+    "title": "Repair and validate the drop-in for the simulated operator.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 5
+  },
+  {
+    "id": "topic-users-aging-guided",
+    "topic": "users",
+    "title": "Set Mei’s password maximum age to 90 days.",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 8
+  },
+  {
+    "id": "topic-users-aging-independent",
+    "topic": "users",
+    "title": "Give Mei seven days of advance warning.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 8
+  },
+  {
+    "id": "topic-users-aging-troubleshooting",
+    "topic": "users",
+    "title": "Correct the policy to 60 days with 14 days of warning.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 8
+  },
+  {
+    "id": "topic-users-service-accounts-guided",
+    "topic": "users",
+    "title": "Create a service user with a noninteractive shell.",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 10
+  },
+  {
+    "id": "topic-users-service-accounts-independent",
+    "topic": "users",
+    "title": "Create the metrics user with /opt/metrics as its declared home.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 10
+  },
+  {
+    "id": "topic-users-service-accounts-troubleshooting",
+    "topic": "users",
+    "title": "Remove interactive shell access from the existing app account.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 10
+  },
+  {
+    "id": "bridge-users-effective-mei",
+    "topic": "users",
+    "title": "Run a single verification as Mei",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "bridge-users-recap-account",
+    "topic": "users",
+    "title": "Hand off an archived account snapshot",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 11
+  },
+  {
+    "id": "c1-lab-groups",
+    "topic": "groups",
+    "title": "Lab 2 · Group-based collaboration",
+    "level": "Beginner",
+    "minutes": 25,
+    "step": 7
+  },
+  {
+    "id": "l_1_guide-fixture-4e784a373e4a",
+    "topic": "groups",
+    "title": "Primary vs supplementary groups",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_1_guide-fixture-9d5e61717ccf",
+    "topic": "groups",
+    "title": "Primary vs supplementary groups",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_1_guide-fixture-c4f5b893a7c8",
+    "topic": "groups",
+    "title": "Primary vs supplementary groups",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_1_guide-fixture-8fc0ee314e46",
+    "topic": "groups",
+    "title": "Primary vs supplementary groups",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_1_guide-3935fe2447ac",
+    "topic": "groups",
+    "title": "Primary vs supplementary groups",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 1
+  },
+  {
+    "id": "l_1_guide-d4895ca38304",
+    "topic": "groups",
+    "title": "Create a group",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_1_guide-a4145c442407",
+    "topic": "groups",
+    "title": "Create a group",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_1_guide-fixture-b515f7f27463",
+    "topic": "groups",
+    "title": "Add users to groups",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "l_1_guide-fixture-02c5edb0863c",
+    "topic": "groups",
+    "title": "Add users to groups",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "l_1_guide-fixture-72048d2247cd",
+    "topic": "groups",
+    "title": "Add users to groups",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "l_1_guide-fixture-29b61c828e3f",
+    "topic": "groups",
+    "title": "Remove a user from a group",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "l_1_guide-fixture-662ae00a43b8",
+    "topic": "groups",
+    "title": "Change a primary group",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "l_1_guide-fixture-4a5454bebe8e",
+    "topic": "groups",
+    "title": "Rename or delete groups",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_1_guide-fixture-382998440659",
+    "topic": "groups",
+    "title": "Rename or delete groups",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 8
+  },
+  {
+    "id": "l_1_guide-fixture-87e4eac96071",
+    "topic": "groups",
+    "title": "Scenario 3: Group membership changed but access still fails",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "l_1_guide-ca5aa719e0c5",
+    "topic": "groups",
+    "title": "Scenario 3: Group membership changed but access still fails",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "audit-groups-session-groups",
+    "topic": "groups",
+    "title": "Refresh supplementary groups safely",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 4
+  },
+  {
+    "id": "guided-groups-rename-group",
+    "topic": "groups",
+    "title": "Rename a group while retaining its GID",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "independent-groups-retire-group",
+    "topic": "groups",
+    "title": "Remove an unused role group",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 8
+  },
+  {
+    "id": "work-groups-team-workspace",
+    "topic": "groups",
+    "title": "Create a group-owned collaboration space",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "work-groups-audit-team",
+    "topic": "groups",
+    "title": "Record who belongs to the dev group",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "work-groups-missing-membership",
+    "topic": "groups",
+    "title": "Restore a missing supplementary group",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "work-groups-broken-shared-access",
+    "topic": "groups",
+    "title": "Restore collaboration permissions",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "checkpoint-groups",
+    "topic": "groups",
+    "title": "Checkpoint · Provision a collaborative project",
+    "level": "Intermediate",
+    "minutes": 25,
+    "step": 9
+  },
+  {
+    "id": "capstone-team-access",
+    "topic": "groups",
+    "title": "Team workspace and access control",
+    "level": "Advanced",
+    "minutes": 35,
+    "step": 9
+  },
+  {
+    "id": "topic-groups-group-files-guided",
+    "topic": "groups",
+    "title": "Read the dev group entry from the group database.",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 2
+  },
+  {
+    "id": "topic-groups-group-files-independent",
+    "topic": "groups",
+    "title": "Identify Mei’s group membership by numeric ID and name.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 2
+  },
+  {
+    "id": "topic-groups-group-files-troubleshooting",
+    "topic": "groups",
+    "title": "Verify dev membership for Mei using the correct spelling.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 2
+  },
+  {
+    "id": "topic-groups-newgrp-guided",
+    "topic": "groups",
+    "title": "Give Alex supplementary access to dev.",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 5
+  },
+  {
+    "id": "topic-groups-newgrp-independent",
+    "topic": "groups",
+    "title": "Remove Mei from dev and leave the group itself in place.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 5
+  },
+  {
+    "id": "topic-groups-newgrp-troubleshooting",
+    "topic": "groups",
+    "title": "Give Alex dev access and enter a shell with dev as the current group.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 5
+  },
+  {
+    "id": "bridge-groups-rename-ops",
+    "topic": "groups",
+    "title": "Rename the project group and keep its GID",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "bridge-groups-retire-ops",
+    "topic": "groups",
+    "title": "Remove the unused project group",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 8
+  },
+  {
+    "id": "bridge-groups-recap-group",
+    "topic": "groups",
+    "title": "Create group access and capture the member record",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 9
+  },
+  {
+    "id": "l_3_guide-37db561369b3",
+    "topic": "permissions",
+    "title": "Understanding ls -l",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_3_guide-fixture-7e9d0af1cd1e",
+    "topic": "permissions",
+    "title": "Permission example: 750",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "l_3_guide-fixture-9c06f2d7e6f9",
+    "topic": "permissions",
+    "title": "Numeric mode",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "l_3_guide-fixture-51ce2c6d9ca7",
+    "topic": "permissions",
+    "title": "Numeric mode",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "l_3_guide-fixture-3f0061841dac",
+    "topic": "permissions",
+    "title": "Numeric mode",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "l_3_guide-fixture-dc1cfd3f3d9e",
+    "topic": "permissions",
+    "title": "Numeric mode",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "l_3_guide-fixture-85762b6971d8",
+    "topic": "permissions",
+    "title": "Symbolic mode",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "l_3_guide-fixture-546baa1872df",
+    "topic": "permissions",
+    "title": "Symbolic mode",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "l_3_guide-fixture-bfc67859c235",
+    "topic": "permissions",
+    "title": "Symbolic mode",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "l_3_guide-fixture-1f8f9e0ce7d3",
+    "topic": "permissions",
+    "title": "Symbolic mode",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "l_3_guide-fixture-a06e59a9e70f",
+    "topic": "permissions",
+    "title": "Symbolic mode",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "l_3_guide-fixture-6aa2365d85a0",
+    "topic": "permissions",
+    "title": "Symbolic mode",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "l_3_guide-fixture-dd0b7d538c4f",
+    "topic": "permissions",
+    "title": "Symbolic mode",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "l_3_guide-73221c797aef",
+    "topic": "permissions",
+    "title": "chmod and scripts",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "l_3_guide-fixture-390b9979b628",
+    "topic": "permissions",
+    "title": "Basic syntax",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_3_guide-fixture-80ae78a0e259",
+    "topic": "permissions",
+    "title": "Basic syntax",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_3_guide-fixture-af54017b01f7",
+    "topic": "permissions",
+    "title": "Basic syntax",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_3_guide-fixture-b744b3cce882",
+    "topic": "permissions",
+    "title": "Recursive ownership",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_3_guide-fixture-47ca41130a36",
+    "topic": "permissions",
+    "title": "Real-world deployment example",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_3_guide-fixture-b048e63d6860",
+    "topic": "permissions",
+    "title": "Real-world deployment example",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_3_guide-fixture-7dc3501d1f5e",
+    "topic": "permissions",
+    "title": "Real-world deployment example",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_3_guide-fixture-6f07ac0d10f7",
+    "topic": "permissions",
+    "title": "chgrp — change group ownership",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_3_guide-fixture-49695ff64626",
+    "topic": "permissions",
+    "title": "chgrp — change group ownership",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_3_guide-fixture-4612a6a01f34",
+    "topic": "permissions",
+    "title": "chgrp — change group ownership",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_3_guide-fixture-3e62a8ec40d1",
+    "topic": "permissions",
+    "title": "chgrp — change group ownership",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_3_guide-ed82910a435e",
+    "topic": "permissions",
+    "title": "Inspect umask",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "l_3_guide-8549ef5c4a6e",
+    "topic": "permissions",
+    "title": "Inspect umask",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "l_3_guide-b54685672214",
+    "topic": "permissions",
+    "title": "Hands-on umask test",
+    "level": "Beginner",
+    "minutes": 30,
+    "step": 7
+  },
+  {
+    "id": "l_3_guide-6c79deae4a4d",
+    "topic": "permissions",
+    "title": "Default ACLs for directories",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_3_guide-e90b44860144",
+    "topic": "permissions",
+    "title": "SGID",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_3_guide-f43c47e17fbc",
+    "topic": "permissions",
+    "title": "Sticky bit",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 8
+  },
+  {
+    "id": "l_3_guide-fixture-6ca877e1d745",
+    "topic": "permissions",
+    "title": "Scenario 1: Permission denied while executing a script",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_3_guide-e19b02046495",
+    "topic": "permissions",
+    "title": "Scenario 1: Permission denied while executing a script",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_3_guide-fixture-168a890c79e2",
+    "topic": "permissions",
+    "title": "Scenario 2: Cannot write to application directory",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_3_guide-e0512edbadf8",
+    "topic": "permissions",
+    "title": "Scenario 2: Cannot write to application directory",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_3_guide-82b0e000143d",
+    "topic": "permissions",
+    "title": "Scenario 4: Permission denied even as root",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_3_guide-cd079cda45ae",
+    "topic": "permissions",
+    "title": "Scenario 5: New files have unexpected permissions",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "ptask_3_1",
+    "topic": "permissions",
+    "title": "Task 1: Shared Project Directory",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "ptask_3_2",
+    "topic": "permissions",
+    "title": "Task 2: Permission Automation",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "ptask_3_3",
+    "topic": "permissions",
+    "title": "Task 3: ACL-Based Access Management",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "ptask_3_4",
+    "topic": "permissions",
+    "title": "Task 4: Permission Troubleshooting",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "asgn_3_1",
+    "topic": "permissions",
+    "title": "Assignment 3.1 – Permission Configuration",
+    "level": "easy",
+    "minutes": 35,
+    "step": 6
+  },
+  {
+    "id": "asgn_3_2",
+    "topic": "permissions",
+    "title": "Assignment 3.2 – Advanced Permissions",
+    "level": "hard",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "asgn_3_3",
+    "topic": "permissions",
+    "title": "Assignment 3.3 – Permission Troubleshooting",
+    "level": "medium",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "audit-permissions-acl-mask",
+    "topic": "permissions",
+    "title": "Grant a named reader access with an ACL",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 9
+  },
+  {
+    "id": "audit-permissions-special-display",
+    "topic": "permissions",
+    "title": "Read special bits and traverse a path",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 8
+  },
+  {
+    "id": "guided-permissions-mode-readout",
+    "topic": "permissions",
+    "title": "Read the three file permission classes",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "independent-permissions-handoff-ownership",
+    "topic": "permissions",
+    "title": "Transfer a report to the approved team owner",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "independent-permissions-interpreter-vs-exec",
+    "topic": "permissions",
+    "title": "Run a readable script before making it executable",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 5
+  },
+  {
+    "id": "work-permissions-deploy-script",
+    "topic": "permissions",
+    "title": "Prepare a runnable deployment script",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 5
+  },
+  {
+    "id": "work-permissions-sticky-drop",
+    "topic": "permissions",
+    "title": "Create a safe shared drop zone",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 8
+  },
+  {
+    "id": "work-permissions-private-key",
+    "topic": "permissions",
+    "title": "Repair exposed test key permissions",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "work-permissions-report-readable",
+    "topic": "permissions",
+    "title": "Restore access to a private report",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "work-permissions-access-audit",
+    "topic": "permissions",
+    "title": "Inventory accounts and unsafe permissions",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 10
+  },
+  {
+    "id": "checkpoint-permissions",
+    "topic": "permissions",
+    "title": "Checkpoint · Repair a deployment’s permissions",
+    "level": "Intermediate",
+    "minutes": 25,
+    "step": 10
+  },
+  {
+    "id": "topic-permissions-access-checks-guided",
+    "topic": "permissions",
+    "title": "Inspect the permissions of each component of /srv/docs/readme.",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 2
+  },
+  {
+    "id": "topic-permissions-access-checks-independent",
+    "topic": "permissions",
+    "title": "Grant the dev group traversal without listing names.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 2
+  },
+  {
+    "id": "topic-permissions-access-checks-troubleshooting",
+    "topic": "permissions",
+    "title": "Restore Mei’s read access to the protected path.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 2
+  },
+  {
+    "id": "topic-permissions-umask-guided",
+    "topic": "permissions",
+    "title": "Set the current shell’s creation mask to 027.",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "topic-permissions-umask-independent",
+    "topic": "permissions",
+    "title": "Create a directory under mask 027 and verify mode 750.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "topic-permissions-umask-troubleshooting",
+    "topic": "permissions",
+    "title": "Make a fresh private profile file with mode 600 and retain mask 077.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "topic-permissions-special-bits-guided",
+    "topic": "permissions",
+    "title": "Add setgid to the shared directory while restoring full group access.",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 8
+  },
+  {
+    "id": "topic-permissions-special-bits-independent",
+    "topic": "permissions",
+    "title": "Create a scratch directory whose mode includes the sticky bit.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 8
+  },
+  {
+    "id": "topic-permissions-special-bits-troubleshooting",
+    "topic": "permissions",
+    "title": "Remove setuid from the inert demo fixture while retaining executable mode.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 8
+  },
+  {
+    "id": "topic-permissions-acls-guided",
+    "topic": "permissions",
+    "title": "Grant Mei read-only ACL access to memo.",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 9
+  },
+  {
+    "id": "topic-permissions-acls-independent",
+    "topic": "permissions",
+    "title": "Grant read access to the dev group and inspect the ACL.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 9
+  },
+  {
+    "id": "topic-permissions-acls-troubleshooting",
+    "topic": "permissions",
+    "title": "Remove the extra named ACL permission from memo.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 9
+  },
+  {
+    "id": "bridge-permissions-script-execute",
+    "topic": "permissions",
+    "title": "Grant the owner permission to run the check script",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 5
+  },
+  {
+    "id": "bridge-permissions-recap-read-access",
+    "topic": "permissions",
+    "title": "Prepare a private directory with a group-readable handoff",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 10
+  },
+  {
+    "id": "learn-processes-1",
+    "topic": "processes",
+    "title": "What is a Linux process?",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 1
+  },
+  {
+    "id": "learn-processes-2",
+    "topic": "processes",
+    "title": "Read a process snapshot with ps",
+    "level": "Beginner",
+    "minutes": 20,
+    "step": 3
+  },
+  {
+    "id": "learn-processes-3",
+    "topic": "processes",
+    "title": "Read the live view in top",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 4
+  },
+  {
+    "id": "learn-processes-4",
+    "topic": "processes",
+    "title": "Stop a process with signals",
+    "level": "Beginner",
+    "minutes": 25,
+    "step": 6
+  },
+  {
+    "id": "learn-processes-5",
+    "topic": "processes",
+    "title": "Adjust scheduling weight with nice",
+    "level": "Beginner",
+    "minutes": 20,
+    "step": 8
+  },
+  {
+    "id": "learn-processes-6",
+    "topic": "processes",
+    "title": "Control jobs in your Bash session",
+    "level": "Beginner",
+    "minutes": 25,
+    "step": 9
+  },
+  {
+    "id": "learn-processes-7",
+    "topic": "processes",
+    "title": "Find, inspect, adjust, and stop",
+    "level": "Beginner",
+    "minutes": 20,
+    "step": 12
+  },
+  {
+    "id": "l_4_guide-588c8c949295",
+    "topic": "processes",
+    "title": "PID, PPID, and process hierarchy",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_4_guide-749e3ea435c2",
+    "topic": "processes",
+    "title": "Process hierarchy",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_4_guide-11b09d9c4b0c",
+    "topic": "processes",
+    "title": "Process hierarchy",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_4_guide-39c8653902c6",
+    "topic": "processes",
+    "title": "Linux process states",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_4_guide-92c70cbe1ca8",
+    "topic": "processes",
+    "title": "Linux process states",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_4_guide-753ec0da56ff",
+    "topic": "processes",
+    "title": "Essential commands",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_4_guide-6e4f2f734899",
+    "topic": "processes",
+    "title": "Essential commands",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_4_guide-feceb7e59297",
+    "topic": "processes",
+    "title": "Essential commands",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_4_guide-f32719260376",
+    "topic": "processes",
+    "title": "Sort processes by CPU or memory",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_4_guide-cb2b32e9de88",
+    "topic": "processes",
+    "title": "Sort processes by CPU or memory",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_4_guide-a088b862d0c1",
+    "topic": "processes",
+    "title": "top — real-time process monitoring",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "l_4_guide-138ed6b1e9f9",
+    "topic": "processes",
+    "title": "Interactive top shortcuts",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "l_4_guide-cfe6a020b922",
+    "topic": "processes",
+    "title": "Interactive top shortcuts",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "l_4_guide-be534e77eb43",
+    "topic": "processes",
+    "title": "htop — interactive process monitoring",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_4_guide-9b4f4002fc8f",
+    "topic": "processes",
+    "title": "htop — interactive process monitoring",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_4_guide-fixture-93ea5a3a15ac",
+    "topic": "processes",
+    "title": "kill examples",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_4_guide-fixture-5c2213eb1e3a",
+    "topic": "processes",
+    "title": "kill examples",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_4_guide-fixture-63461201a5b4",
+    "topic": "processes",
+    "title": "kill examples",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_4_guide-fixture-2949f053ef83",
+    "topic": "processes",
+    "title": "kill examples",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_4_guide-fixture-f54a51f63641",
+    "topic": "processes",
+    "title": "kill examples",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_4_guide-fixture-18030f2e0dfe",
+    "topic": "processes",
+    "title": "kill examples",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_4_guide-b21f6e9a980a",
+    "topic": "processes",
+    "title": "kill examples",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_4_guide-985e4a82da00",
+    "topic": "processes",
+    "title": "Foreground process",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_4_guide-ed9464808e92",
+    "topic": "processes",
+    "title": "Start a background job",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 9
+  },
+  {
+    "id": "l_4_guide-2f3f7dcdc273",
+    "topic": "processes",
+    "title": "Start a background job",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 9
+  },
+  {
+    "id": "l_4_guide-44414c602f04",
+    "topic": "processes",
+    "title": "Suspend a foreground job",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 9
+  },
+  {
+    "id": "l_4_guide-33676fbcd417",
+    "topic": "processes",
+    "title": "disown",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_4_guide-fixture-df0b53d4b440",
+    "topic": "processes",
+    "title": "Change the priority of a running process",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 8
+  },
+  {
+    "id": "l_4_guide-05d1ae66553c",
+    "topic": "processes",
+    "title": "start vs enable",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_4_guide-504b15ab4483",
+    "topic": "processes",
+    "title": "start vs enable",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_4_guide-eedc33abadc0",
+    "topic": "processes",
+    "title": "start vs enable",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_4_guide-62ba9ee8e608",
+    "topic": "processes",
+    "title": "Understanding service status",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_4_guide-43362a01b6a3",
+    "topic": "processes",
+    "title": "Step 2 — Create the application directory",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_4_guide-a4dfbcbb326f",
+    "topic": "processes",
+    "title": "Step 4 — Create the systemd unit",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_4_guide-f7177e1dd47f",
+    "topic": "processes",
+    "title": "Step 5 — Load and start",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_4_guide-7b4247436ec4",
+    "topic": "processes",
+    "title": "Step 5 — Load and start",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_4_guide-5509620cb3bc",
+    "topic": "processes",
+    "title": "Step 5 — Load and start",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_4_guide-9b1aab80daf7",
+    "topic": "processes",
+    "title": "Step 7 — Test graceful shutdown",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_4_guide-46c39d41f0bc",
+    "topic": "processes",
+    "title": "Step 9 — Cleanup",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_4_guide-524af229ce62",
+    "topic": "processes",
+    "title": "Edit a service safely",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_4_guide-1a7242968133",
+    "topic": "processes",
+    "title": "Scenario 1 — Application consumes 100% CPU",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_4_guide-a74edabaac82",
+    "topic": "processes",
+    "title": "Scenario 2 — Process is killed by the OOM killer",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_4_guide-947bf41240ad",
+    "topic": "processes",
+    "title": "Scenario 3 — systemd service repeatedly restarts",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_4_guide-7a42fa3bfc66",
+    "topic": "processes",
+    "title": "Scenario 4 — Service is running but inaccessible",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_4_guide-891dc8640f12",
+    "topic": "processes",
+    "title": "Scenario 4 — Service is running but inaccessible",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_4_guide-262ce74908ce",
+    "topic": "processes",
+    "title": "Scenario 4 — Service is running but inaccessible",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_4_guide-21b91b69066a",
+    "topic": "processes",
+    "title": "Scenario 5 — Process remains in D state",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "ptask_4_1",
+    "topic": "processes",
+    "title": "Task 1: Process Investigation",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "ptask_4_2",
+    "topic": "processes",
+    "title": "Task 2: Background Process Management",
+    "level": "Intermediate",
+    "minutes": 25,
+    "step": 9
+  },
+  {
+    "id": "ptask_4_3",
+    "topic": "processes",
+    "title": "Task 3: Process Priority Management",
+    "level": "Intermediate",
+    "minutes": 15,
+    "step": 8
+  },
+  {
+    "id": "ptask_4_4",
+    "topic": "processes",
+    "title": "Task 4: Process Monitoring Script",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "asgn_4_1",
+    "topic": "processes",
+    "title": "Assignment 4.1 – Process Monitoring",
+    "level": "easy",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "asgn_4_2",
+    "topic": "processes",
+    "title": "Assignment 4.2 – Process Control",
+    "level": "medium",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "asgn_4_3",
+    "topic": "processes",
+    "title": "Assignment 4.3 – Process Troubleshooting",
+    "level": "medium",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "audit-processes-background-pid",
+    "topic": "processes",
+    "title": "Track a background PID after disown",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 10
+  },
+  {
+    "id": "audit-processes-stop-and-resume",
+    "topic": "processes",
+    "title": "Stop and resume a disposable process",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 6
+  },
+  {
+    "id": "guided-processes-parent-column",
+    "topic": "processes",
+    "title": "Read a worker’s PID and parent",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "guided-processes-top-sample",
+    "topic": "processes",
+    "title": "Sample live CPU use without an interactive screen",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "independent-processes-foreground-roundtrip",
+    "topic": "processes",
+    "title": "Resume a suspended job in the background",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 9
+  },
+  {
+    "id": "work-processes-batch-weight",
+    "topic": "processes",
+    "title": "Reduce a batch worker’s CPU priority",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 8
+  },
+  {
+    "id": "work-processes-detach-report",
+    "topic": "processes",
+    "title": "Keep a background report running",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 9
+  },
+  {
+    "id": "work-processes-runaway-worker",
+    "topic": "processes",
+    "title": "Stop a runaway worker gracefully",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "work-processes-unresponsive-worker",
+    "topic": "processes",
+    "title": "Recover from a worker that ignores TERM",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "checkpoint-processes",
+    "topic": "processes",
+    "title": "Checkpoint · Handle process pressure",
+    "level": "Intermediate",
+    "minutes": 25,
+    "step": 12
+  },
+  {
+    "id": "topic-processes-pid-tree-guided",
+    "topic": "processes",
+    "title": "Show the running worker’s PID, PPID and state.",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 2
+  },
+  {
+    "id": "topic-processes-pid-tree-independent",
+    "topic": "processes",
+    "title": "Identify the known unreaped process in state Z.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 2
+  },
+  {
+    "id": "topic-processes-pid-tree-troubleshooting",
+    "topic": "processes",
+    "title": "Find the zombie’s parent without signalling the child.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 2
+  },
+  {
+    "id": "topic-processes-proc-htop-guided",
+    "topic": "processes",
+    "title": "Read the Python process’s status file.",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 5
+  },
+  {
+    "id": "topic-processes-proc-htop-independent",
+    "topic": "processes",
+    "title": "Inspect a snapshot of running processes with htop.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 5
+  },
+  {
+    "id": "topic-processes-proc-htop-troubleshooting",
+    "topic": "processes",
+    "title": "Recover the live command name after trying a stale PID.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 5
+  },
+  {
+    "id": "topic-processes-pids-signals-guided",
+    "topic": "processes",
+    "title": "List the PID and command line for Python using an exact name match.",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "topic-processes-pids-signals-independent",
+    "topic": "processes",
+    "title": "Terminate only the lab sleep process by exact name.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "topic-processes-pids-signals-troubleshooting",
+    "topic": "processes",
+    "title": "Find the intended backup by an argument in its full command line.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "topic-processes-detach-guided",
+    "topic": "processes",
+    "title": "Start a background worker with SIGHUP ignored.",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 10
+  },
+  {
+    "id": "topic-processes-detach-independent",
+    "topic": "processes",
+    "title": "Disown the background job without stopping its process.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 10
+  },
+  {
+    "id": "topic-processes-detach-troubleshooting",
+    "topic": "processes",
+    "title": "Start the staged worker detached and verify nohup.out exists.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 10
+  },
+  {
+    "id": "topic-processes-runaway-guided",
+    "topic": "processes",
+    "title": "Identify the CPU-heavy Python job with a ranked process snapshot.",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 11
+  },
+  {
+    "id": "topic-processes-runaway-independent",
+    "topic": "processes",
+    "title": "Lower the Python worker’s CPU priority without stopping it.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 11
+  },
+  {
+    "id": "topic-processes-runaway-troubleshooting",
+    "topic": "processes",
+    "title": "Confirm and gracefully stop the actual runaway job.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 11
+  },
+  {
+    "id": "bridge-processes-recap-pids",
+    "topic": "processes",
+    "title": "Document a worker while reducing its CPU priority",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 12
+  },
+  {
+    "id": "learn-services-1",
+    "topic": "services",
+    "title": "Find the service manager",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "learn-services-2",
+    "topic": "services",
+    "title": "Check the SSH daemon",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 2
+  },
+  {
+    "id": "learn-services-3",
+    "topic": "services",
+    "title": "Stop and verify nginx",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 2
+  },
+  {
+    "id": "learn-services-4",
+    "topic": "services",
+    "title": "Reload nginx after a config check",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 4
+  },
+  {
+    "id": "learn-services-5",
+    "topic": "services",
+    "title": "Start and restart a stopped service",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 4
+  },
+  {
+    "id": "learn-services-6",
+    "topic": "services",
+    "title": "Enable nginx without starting it",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 5
+  },
+  {
+    "id": "learn-services-7",
+    "topic": "services",
+    "title": "Mask and recover a service",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 5
+  },
+  {
+    "id": "learn-services-8",
+    "topic": "services",
+    "title": "Find a recent nginx startup error",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 6
+  },
+  {
+    "id": "learn-services-9",
+    "topic": "services",
+    "title": "Compare current and previous boots",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "learn-services-10",
+    "topic": "services",
+    "title": "Create and load a Python service",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 7
+  },
+  {
+    "id": "learn-services-11",
+    "topic": "services",
+    "title": "Inspect the definition before starting",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 7
+  },
+  {
+    "id": "learn-services-12",
+    "topic": "services",
+    "title": "Restore an unavailable web service",
+    "level": "Beginner",
+    "minutes": 20,
+    "step": 11
+  },
+  {
+    "id": "l_8_guide-8f6dea7fe831",
+    "topic": "services",
+    "title": "How systemd works internally",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_8_guide-7f4d89f8ace5",
+    "topic": "services",
+    "title": "Start a service",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "l_8_guide-85bea6219617",
+    "topic": "services",
+    "title": "Start a service",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 2
+  },
+  {
+    "id": "l_8_guide-7e5dbf115f0c",
+    "topic": "services",
+    "title": "Stop a service",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 2
+  },
+  {
+    "id": "l_8_guide-a788c3cbc125",
+    "topic": "services",
+    "title": "Restart a service",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "l_8_guide-deb7334407f8",
+    "topic": "services",
+    "title": "Reload a service",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_8_guide-a6979db946b9",
+    "topic": "services",
+    "title": "Enable a service",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 5
+  },
+  {
+    "id": "l_8_guide-9d1fd5d312f1",
+    "topic": "services",
+    "title": "Disable a service",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 5
+  },
+  {
+    "id": "l_8_guide-73ae76b38314",
+    "topic": "services",
+    "title": "Enable and start together",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 5
+  },
+  {
+    "id": "l_8_guide-eb3aed83e1ec",
+    "topic": "services",
+    "title": "Enable and start together",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 5
+  },
+  {
+    "id": "l_8_guide-4f2918ef88d9",
+    "topic": "services",
+    "title": "Common service states",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_8_guide-d71ce0808972",
+    "topic": "services",
+    "title": "Listing services",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_8_guide-390df6165179",
+    "topic": "services",
+    "title": "Listing services",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_8_guide-3cc7714976e9",
+    "topic": "services",
+    "title": "Listing services",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_8_guide-482b440ad0ef",
+    "topic": "services",
+    "title": "Listing services",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_8_guide-58f90efc3da9",
+    "topic": "services",
+    "title": "View service logs",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_8_guide-26d987f7fcb7",
+    "topic": "services",
+    "title": "View service logs",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_8_guide-02ea0750fd35",
+    "topic": "services",
+    "title": "View service logs",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_8_guide-bc73d14fb6ef",
+    "topic": "services",
+    "title": "View logs for the current boot",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_8_guide-249e43c1818b",
+    "topic": "services",
+    "title": "View logs for the current boot",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_8_guide-eb51c08620cd",
+    "topic": "services",
+    "title": "Filter by time",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_8_guide-927b949704f9",
+    "topic": "services",
+    "title": "Filter by time",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_8_guide-8ef5bde94143",
+    "topic": "services",
+    "title": "Filter by priority",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_8_guide-35805e359cd4",
+    "topic": "services",
+    "title": "Journal storage",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_8_guide-0f9e09b1e853",
+    "topic": "services",
+    "title": "Step 1 — Install Python",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_8_guide-293b040ff657",
+    "topic": "services",
+    "title": "Step 2 — Create a dedicated service account",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_8_guide-92315f8be0d5",
+    "topic": "services",
+    "title": "Step 3 — Create the application directory",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 1
+  },
+  {
+    "id": "l_8_guide-a2d64524cbc7",
+    "topic": "services",
+    "title": "Step 7 — Reload systemd",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_8_guide-e14eaa69e492",
+    "topic": "services",
+    "title": "Step 9 — Test the health endpoint",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_8_guide-d69dfbedcb67",
+    "topic": "services",
+    "title": "Step 10 — Inspect logs",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_8_guide-60cb316ebe0b",
+    "topic": "services",
+    "title": "Step 10 — Inspect logs",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_8_guide-b30f0fb95752",
+    "topic": "services",
+    "title": "Step 12 — Test restart recovery",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_8_guide-f378d312f299",
+    "topic": "services",
+    "title": "Editing existing services safely",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_8_guide-af9def2062f5",
+    "topic": "services",
+    "title": "Scenario 1 — Service fails immediately",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_8_guide-fixture-072554d0b9fe",
+    "topic": "services",
+    "title": "Scenario 2 — status=203/EXEC",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 2
+  },
+  {
+    "id": "l_8_guide-51fb59b01d51",
+    "topic": "services",
+    "title": "Scenario 4 — Service starts manually but not at boot",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_8_guide-e4be6749896a",
+    "topic": "services",
+    "title": "Scenario 5 — Port already in use",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_8_guide-1eb4f4faeda6",
+    "topic": "services",
+    "title": "Scenario 6 — Service is active but API returns errors",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_8_guide-367e84c20f45",
+    "topic": "services",
+    "title": "Scenario 7 — Service killed due to memory limits",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "ptask_8_1",
+    "topic": "services",
+    "title": "Task 1: Nginx Service Administration",
+    "level": "Intermediate",
+    "minutes": 30,
+    "step": 2
+  },
+  {
+    "id": "ptask_8_2",
+    "topic": "services",
+    "title": "Task 2: Deploy a Custom Service",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "ptask_8_3",
+    "topic": "services",
+    "title": "Task 3: Service Dependency Management",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "ptask_8_4",
+    "topic": "services",
+    "title": "Task 4: Service Failure Simulation",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "asgn_8_1",
+    "topic": "services",
+    "title": "Assignment 8.1 – Service Administration",
+    "level": "easy",
+    "minutes": 45,
+    "step": 2
+  },
+  {
+    "id": "asgn_8_2",
+    "topic": "services",
+    "title": "Assignment 8.2 – Custom Systemd Service",
+    "level": "medium",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "asgn_8_3",
+    "topic": "services",
+    "title": "Assignment 8.3 – Service Troubleshooting",
+    "level": "medium",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "audit-services-boot-target",
+    "topic": "services",
+    "title": "Inspect boot defaults and the timer queue",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 5
+  },
+  {
+    "id": "guided-services-manager-pid",
+    "topic": "services",
+    "title": "Confirm which process manages units",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "independent-services-safe-reload",
+    "topic": "services",
+    "title": "Apply a verified nginx reload",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "work-services-enable-web",
+    "topic": "services",
+    "title": "Make nginx start now and on boot",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 5
+  },
+  {
+    "id": "work-services-app-unit",
+    "topic": "services",
+    "title": "Load a supervised application unit",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "work-services-port-in-use",
+    "topic": "services",
+    "title": "Restore nginx after a port conflict",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 11
+  },
+  {
+    "id": "work-services-on-call-journal",
+    "topic": "services",
+    "title": "Triage a failed service in three commands",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "work-services-least-privilege-app",
+    "topic": "services",
+    "title": "Prepare an application under a noninteractive identity",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 7
+  },
+  {
+    "id": "checkpoint-services",
+    "topic": "services",
+    "title": "Checkpoint · Recover and hand off nginx",
+    "level": "Intermediate",
+    "minutes": 25,
+    "step": 11
+  },
+  {
+    "id": "capstone-web-server",
+    "topic": "services",
+    "title": "Stand up a web server end to end",
+    "level": "Advanced",
+    "minutes": 35,
+    "step": 11
+  },
+  {
+    "id": "topic-services-unit-targets-guided",
+    "topic": "services",
+    "title": "List loaded targets and identify multi-user.target.",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "topic-services-unit-targets-independent",
+    "topic": "services",
+    "title": "Read the configured default target.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "topic-services-unit-targets-troubleshooting",
+    "topic": "services",
+    "title": "List failed services only and identify the failed unit.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "topic-services-restart-policy-guided",
+    "topic": "services",
+    "title": "Set the application restart policy to on-failure and inspect the loaded value.",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 8
+  },
+  {
+    "id": "topic-services-restart-policy-independent",
+    "topic": "services",
+    "title": "Disable automatic restarts for the demonstration unit.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 8
+  },
+  {
+    "id": "topic-services-restart-policy-troubleshooting",
+    "topic": "services",
+    "title": "Fix the intended policy without editing the packaged unit.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 8
+  },
+  {
+    "id": "topic-services-dependencies-guided",
+    "topic": "services",
+    "title": "Declare that the application starts after the network-online target.",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 9
+  },
+  {
+    "id": "topic-services-dependencies-independent",
+    "topic": "services",
+    "title": "Pull in the network-online target as a weak dependency.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 9
+  },
+  {
+    "id": "topic-services-dependencies-troubleshooting",
+    "topic": "services",
+    "title": "Add a required local unit without confusing it with an ordering rule.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 9
+  },
+  {
+    "id": "topic-services-edit-unit-guided",
+    "topic": "services",
+    "title": "Open the unit drop-in and set NoNewPrivileges to yes.",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 10
+  },
+  {
+    "id": "topic-services-edit-unit-independent",
+    "topic": "services",
+    "title": "Apply filesystem hardening through a drop-in.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 10
+  },
+  {
+    "id": "topic-services-edit-unit-troubleshooting",
+    "topic": "services",
+    "title": "Verify the exact drop-in path after writing the hardening change.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 10
+  },
+  {
+    "id": "learn-packages-1",
+    "topic": "packages",
+    "title": "Identify the package tools",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 1
+  },
+  {
+    "id": "learn-packages-2",
+    "topic": "packages",
+    "title": "Refresh an empty package index",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "learn-packages-3",
+    "topic": "packages",
+    "title": "Upgrade around a held package",
+    "level": "Beginner",
+    "minutes": 20,
+    "step": 3
+  },
+  {
+    "id": "learn-packages-4",
+    "topic": "packages",
+    "title": "Install htop and check its version",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 4
+  },
+  {
+    "id": "learn-packages-5",
+    "topic": "packages",
+    "title": "Preview and pin an nginx version",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 4
+  },
+  {
+    "id": "learn-packages-6",
+    "topic": "packages",
+    "title": "Remove nginx and preserve configuration",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 6
+  },
+  {
+    "id": "learn-packages-7",
+    "topic": "packages",
+    "title": "Purge configuration and clear downloads",
+    "level": "Beginner",
+    "minutes": 20,
+    "step": 6
+  },
+  {
+    "id": "learn-packages-8",
+    "topic": "packages",
+    "title": "Find a provider and install it with DNF",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 7
+  },
+  {
+    "id": "learn-packages-9",
+    "topic": "packages",
+    "title": "Compare a local RPM with DNF",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 7
+  },
+  {
+    "id": "learn-packages-10",
+    "topic": "packages",
+    "title": "Repair an unpacked Debian package",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "learn-packages-11",
+    "topic": "packages",
+    "title": "Install, verify, and retire a web server",
+    "level": "Beginner",
+    "minutes": 20,
+    "step": 10
+  },
+  {
+    "id": "l_5_guide-45b32a87156f",
+    "topic": "packages",
+    "title": "Identify your Linux distribution",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_5_guide-e53b2dce56a0",
+    "topic": "packages",
+    "title": "Update package metadata",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_5_guide-26a133f87265",
+    "topic": "packages",
+    "title": "Install packages",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "l_5_guide-a86f4d348260",
+    "topic": "packages",
+    "title": "Install packages",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "l_5_guide-7438e98a6c5f",
+    "topic": "packages",
+    "title": "Install packages",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "l_5_guide-a908b1dadcfe",
+    "topic": "packages",
+    "title": "Search for packages",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_5_guide-e89618f81694",
+    "topic": "packages",
+    "title": "Search for packages",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_5_guide-5ad9c89f2b3f",
+    "topic": "packages",
+    "title": "Search for packages",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "l_5_guide-908b9610f612",
+    "topic": "packages",
+    "title": "Search for packages",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "l_5_guide-d0b988022503",
+    "topic": "packages",
+    "title": "Upgrade packages",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_5_guide-d69fb511a824",
+    "topic": "packages",
+    "title": "Upgrade packages",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_5_guide-8149dea5506e",
+    "topic": "packages",
+    "title": "Remove packages",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_5_guide-985dabbefe13",
+    "topic": "packages",
+    "title": "Remove packages",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_5_guide-599e2947fe3f",
+    "topic": "packages",
+    "title": "Remove packages",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "l_5_guide-d6fde8a4f4a4",
+    "topic": "packages",
+    "title": "Clean package caches",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_5_guide-e108a587e500",
+    "topic": "packages",
+    "title": "Clean package caches",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_5_guide-84687e7ae58f",
+    "topic": "packages",
+    "title": "Check available upgrades",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_5_guide-23ae41744e9e",
+    "topic": "packages",
+    "title": "List installed packages",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "l_5_guide-4d262103025b",
+    "topic": "packages",
+    "title": "Repair incomplete package operations",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "l_5_guide-d83f97af7bc2",
+    "topic": "packages",
+    "title": "Create a virtual environment",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_5_guide-14b05039afab",
+    "topic": "packages",
+    "title": "Initialize a project",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_5_guide-9be9efb6d7a5",
+    "topic": "packages",
+    "title": "Scenario 1 — apt: command not found",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_5_guide-bd7e47ff8bfa",
+    "topic": "packages",
+    "title": "Scenario 2 — Package not found",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_5_guide-8c9b4cf22702",
+    "topic": "packages",
+    "title": "Scenario 6 — Python package installation fails",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "l_5_guide-04ae530aba0b",
+    "topic": "packages",
+    "title": "Scenario 7 — Application fails after a package upgrade",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "ptask_5_1",
+    "topic": "packages",
+    "title": "Task 1: Software Installation Environment",
+    "level": "Intermediate",
+    "minutes": 15,
+    "step": 4
+  },
+  {
+    "id": "ptask_5_2",
+    "topic": "packages",
+    "title": "Task 2: Package Maintenance",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "ptask_5_3",
+    "topic": "packages",
+    "title": "Task 3: Application Dependency Management",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "ptask_5_4",
+    "topic": "packages",
+    "title": "Task 4: Package Troubleshooting",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "asgn_5_1",
+    "topic": "packages",
+    "title": "Assignment 5.1 – APT Package Management",
+    "level": "easy",
+    "minutes": 35,
+    "step": 3
+  },
+  {
+    "id": "asgn_5_2",
+    "topic": "packages",
+    "title": "Assignment 5.2 – Multiple Package Managers",
+    "level": "medium",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "asgn_5_3",
+    "topic": "packages",
+    "title": "Assignment 5.3 – Package Troubleshooting",
+    "level": "medium",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "audit-packages-active-lock",
+    "topic": "packages",
+    "title": "Identify an APT lock holder",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "audit-packages-rpm-inventory",
+    "topic": "packages",
+    "title": "Identify the RPM host and query its packages",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "guided-packages-candidate-info",
+    "topic": "packages",
+    "title": "Read which package version APT would select",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "independent-packages-package-file-owner",
+    "topic": "packages",
+    "title": "Report the package responsible for the nginx binary",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "work-packages-baseline-tools",
+    "topic": "packages",
+    "title": "Install a baseline toolchain",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "work-packages-rpm-owner",
+    "topic": "packages",
+    "title": "Identify the owner of an RPM-installed file",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "work-packages-held-upgrade",
+    "topic": "packages",
+    "title": "Hold a package during a maintenance window",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 5
+  },
+  {
+    "id": "work-packages-config-left",
+    "topic": "packages",
+    "title": "Purge a retired nginx configuration",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "work-packages-patch-nginx",
+    "topic": "packages",
+    "title": "Apply patches and prove nginx stays up",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 3
+  },
+  {
+    "id": "checkpoint-packages",
+    "topic": "packages",
+    "title": "Checkpoint · Install and patch a tool baseline",
+    "level": "Intermediate",
+    "minutes": 25,
+    "step": 10
+  },
+  {
+    "id": "topic-packages-repo-trust-guided",
+    "topic": "packages",
+    "title": "Read the keyring selected by the Ubuntu source.",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 2
+  },
+  {
+    "id": "topic-packages-repo-trust-independent",
+    "topic": "packages",
+    "title": "Confirm the repository suite and keyring in the source configuration.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 2
+  },
+  {
+    "id": "topic-packages-repo-trust-troubleshooting",
+    "topic": "packages",
+    "title": "Record the trusted keyring path without changing the repository.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 2
+  },
+  {
+    "id": "topic-packages-holds-guided",
+    "topic": "packages",
+    "title": "Hold curl at the installed version.",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 5
+  },
+  {
+    "id": "topic-packages-holds-independent",
+    "topic": "packages",
+    "title": "Pin curl to the installed base version and verify the candidate.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 5
+  },
+  {
+    "id": "topic-packages-holds-troubleshooting",
+    "topic": "packages",
+    "title": "Remove the temporary curl hold and verify it is cleared.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 5
+  },
+  {
+    "id": "topic-packages-patching-guided",
+    "topic": "packages",
+    "title": "Preview the security upgrade without installing packages.",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 8
+  },
+  {
+    "id": "topic-packages-patching-independent",
+    "topic": "packages",
+    "title": "Record the pending upgrade inventory in a change ticket.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 8
+  },
+  {
+    "id": "topic-packages-patching-troubleshooting",
+    "topic": "packages",
+    "title": "Verify nginx stays active while previewing approved patches.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 8
+  },
+  {
+    "id": "topic-packages-language-pkgs-guided",
+    "topic": "packages",
+    "title": "Create an isolated Python environment in .venv.",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 9
+  },
+  {
+    "id": "topic-packages-language-pkgs-independent",
+    "topic": "packages",
+    "title": "Identify the installed Python requests version.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 9
+  },
+  {
+    "id": "topic-packages-language-pkgs-troubleshooting",
+    "topic": "packages",
+    "title": "Check the Node project’s actual installed top-level version.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 9
+  },
+  {
+    "id": "bridge-packages-recap-package",
+    "topic": "packages",
+    "title": "Install the tree tool and record its package status",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 10
+  },
+  {
+    "id": "learn-disks-1",
+    "topic": "disks",
+    "title": "Recognize virtual block devices",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "learn-disks-2",
+    "topic": "disks",
+    "title": "Find the unpartitioned disk",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "learn-disks-3",
+    "topic": "disks",
+    "title": "Choose a useful lsblk view",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 3
+  },
+  {
+    "id": "learn-disks-4",
+    "topic": "disks",
+    "title": "Discard an fdisk draft",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 5
+  },
+  {
+    "id": "learn-disks-5",
+    "topic": "disks",
+    "title": "Commit a GPT draft with fdisk",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 5
+  },
+  {
+    "id": "learn-disks-6",
+    "topic": "disks",
+    "title": "Create and align a partition with parted",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 6
+  },
+  {
+    "id": "learn-disks-7",
+    "topic": "disks",
+    "title": "Replace two slices with one larger partition",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 6
+  },
+  {
+    "id": "learn-disks-8",
+    "topic": "disks",
+    "title": "Get and verify the root filesystem UUID",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 8
+  },
+  {
+    "id": "learn-disks-9",
+    "topic": "disks",
+    "title": "Identify the raw GPT partition",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 8
+  },
+  {
+    "id": "learn-disks-10",
+    "topic": "disks",
+    "title": "Prepare and verify a newly attached disk",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 9
+  },
+  {
+    "id": "l_6_guide-87b72aa2944f",
+    "topic": "disks",
+    "title": "lsblk",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_6_guide-caf64368a15f",
+    "topic": "disks",
+    "title": "lsblk",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 3
+  },
+  {
+    "id": "l_6_guide-2d570114e6c8",
+    "topic": "disks",
+    "title": "findmnt",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_6_guide-9b07ab5d242c",
+    "topic": "disks",
+    "title": "findmnt",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_6_guide-aee9b96b2bb3",
+    "topic": "disks",
+    "title": "Create a partition — disposable disk only",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_6_guide-e36aa4681aa0",
+    "topic": "disks",
+    "title": "Partition management with parted",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_6_guide-cf0c999e4f72",
+    "topic": "disks",
+    "title": "Safe configuration procedure",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_6_guide-254ada39cd34",
+    "topic": "disks",
+    "title": "Safe configuration procedure",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_6_guide-a07a70bf7599",
+    "topic": "disks",
+    "title": "Create RAID 1 — disposable disks only",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_6_guide-05329991b90a",
+    "topic": "disks",
+    "title": "lsblk",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_6_guide-1900896e19f4",
+    "topic": "disks",
+    "title": "iostat",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_6_guide-7ae4d88e3b7e",
+    "topic": "disks",
+    "title": "Attach and discover a new EBS volume",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_6_guide-0e59f6f22692",
+    "topic": "disks",
+    "title": "Expand an EBS volume",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_6_guide-91afd1cf6fb1",
+    "topic": "disks",
+    "title": "Scenario 3 — Disk exists but application cannot access data",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "l_6_guide-8975ba6eb747",
+    "topic": "disks",
+    "title": "Scenario 4 — High disk latency",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "guided-disks-fdisk",
+    "topic": "disks",
+    "title": "List partition tables with fdisk",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 5
+  },
+  {
+    "id": "ptask_6_4",
+    "topic": "disks",
+    "title": "Task 4: Storage Failure Simulation",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "audit-disks-disk-bytes",
+    "topic": "disks",
+    "title": "Compare human-readable size with bytes",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "audit-disks-attach-evidence",
+    "topic": "disks",
+    "title": "Check attachment and health visibility",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 8
+  },
+  {
+    "id": "guided-disks-root-parent",
+    "topic": "disks",
+    "title": "Find the block device that supplies root",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "independent-disks-partition-preview",
+    "topic": "disks",
+    "title": "Save a disk geometry report before changes",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 5
+  },
+  {
+    "id": "work-disks-capacity-inventory",
+    "topic": "disks",
+    "title": "Capture exact spare-disk capacity",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "work-disks-gpt-data-slice",
+    "topic": "disks",
+    "title": "Create a GPT data partition",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "work-disks-reject-system-disk",
+    "topic": "disks",
+    "title": "Catch a wrong-disk request",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 5
+  },
+  {
+    "id": "work-disks-verify-signature",
+    "topic": "disks",
+    "title": "Find a missing filesystem signature",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 8
+  },
+  {
+    "id": "checkpoint-disks",
+    "topic": "disks",
+    "title": "Checkpoint · Prepare a verified data partition",
+    "level": "Intermediate",
+    "minutes": 25,
+    "step": 9
+  },
+  {
+    "id": "topic-disks-device-names-guided",
+    "topic": "disks",
+    "title": "List the NVMe namespace and its first partition.",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 2
+  },
+  {
+    "id": "topic-disks-device-names-independent",
+    "topic": "disks",
+    "title": "Distinguish the virtio disk from the SATA-style disk.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 2
+  },
+  {
+    "id": "topic-disks-device-names-troubleshooting",
+    "topic": "disks",
+    "title": "Identify the real first NVMe partition using its separator.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 2
+  },
+  {
+    "id": "topic-disks-tables-guided",
+    "topic": "disks",
+    "title": "Identify the MBR-style table on vda.",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "topic-disks-tables-independent",
+    "topic": "disks",
+    "title": "Compare the root and spare disk table types.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "topic-disks-tables-troubleshooting",
+    "topic": "disks",
+    "title": "Initialize only the empty lab spare with GPT.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "topic-disks-reread-guided",
+    "topic": "disks",
+    "title": "Ask the kernel to reread the spare disk’s partition table.",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "topic-disks-reread-independent",
+    "topic": "disks",
+    "title": "Read udev’s partition properties for sdb1.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "topic-disks-reread-troubleshooting",
+    "topic": "disks",
+    "title": "Refresh sdb and wait for the queued udev event.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "bridge-disks-recap-device",
+    "topic": "disks",
+    "title": "Give the isolated spare a GPT table",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 9
+  },
+  {
+    "id": "learn-filesystems-1",
+    "topic": "filesystems",
+    "title": "Recognize filesystem metadata",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 1
+  },
+  {
+    "id": "learn-filesystems-2",
+    "topic": "filesystems",
+    "title": "Distinguish a partition from a mount",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "learn-filesystems-3",
+    "topic": "filesystems",
+    "title": "Inventory the root tree",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 2
+  },
+  {
+    "id": "learn-filesystems-4",
+    "topic": "filesystems",
+    "title": "Identify the device holding root",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 2
+  },
+  {
+    "id": "learn-filesystems-5",
+    "topic": "filesystems",
+    "title": "Trace a command through merged /usr",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 3
+  },
+  {
+    "id": "learn-filesystems-6",
+    "topic": "filesystems",
+    "title": "Locate admin tools, libraries and local scripts",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 3
+  },
+  {
+    "id": "learn-filesystems-7",
+    "topic": "filesystems",
+    "title": "Find system settings and logs",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "learn-filesystems-8",
+    "topic": "filesystems",
+    "title": "Compare ordinary and administrative homes",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "learn-filesystems-9",
+    "topic": "filesystems",
+    "title": "Read CPU and memory from virtual files",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 5
+  },
+  {
+    "id": "learn-filesystems-10",
+    "topic": "filesystems",
+    "title": "Identify special devices and shared directories",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 5
+  },
+  {
+    "id": "learn-filesystems-11",
+    "topic": "filesystems",
+    "title": "Format a labeled ext4 partition",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 8
+  },
+  {
+    "id": "learn-filesystems-12",
+    "topic": "filesystems",
+    "title": "Validate an XFS overwrite decision",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 8
+  },
+  {
+    "id": "learn-filesystems-13",
+    "topic": "filesystems",
+    "title": "Create FAT32 and test the format guard",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 8
+  },
+  {
+    "id": "learn-filesystems-14",
+    "topic": "filesystems",
+    "title": "Identify the nearly full filesystem",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 9
+  },
+  {
+    "id": "learn-filesystems-15",
+    "topic": "filesystems",
+    "title": "Detect inode exhaustion",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 9
+  },
+  {
+    "id": "learn-filesystems-16",
+    "topic": "filesystems",
+    "title": "Compare temporary storage and totals",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 9
+  },
+  {
+    "id": "learn-filesystems-17",
+    "topic": "filesystems",
+    "title": "Find the largest log file",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 10
+  },
+  {
+    "id": "learn-filesystems-18",
+    "topic": "filesystems",
+    "title": "Measure a tree without crossing mounts",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 10
+  },
+  {
+    "id": "learn-filesystems-19",
+    "topic": "filesystems",
+    "title": "Investigate an open unlinked log",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 10
+  },
+  {
+    "id": "learn-filesystems-20",
+    "topic": "filesystems",
+    "title": "Mount read-only and verify the protection",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 11
+  },
+  {
+    "id": "learn-filesystems-21",
+    "topic": "filesystems",
+    "title": "Write and test a UUID fstab entry",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 11
+  },
+  {
+    "id": "learn-filesystems-22",
+    "topic": "filesystems",
+    "title": "Recover from an invalid fstab entry",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 11
+  },
+  {
+    "id": "learn-filesystems-23",
+    "topic": "filesystems",
+    "title": "Resolve a busy working directory",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 12
+  },
+  {
+    "id": "learn-filesystems-24",
+    "topic": "filesystems",
+    "title": "Release a process holding an open file",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 12
+  },
+  {
+    "id": "learn-filesystems-25",
+    "topic": "filesystems",
+    "title": "Verify that unmount reveals underlying files",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 12
+  },
+  {
+    "id": "learn-filesystems-26",
+    "topic": "filesystems",
+    "title": "Verify a clean filesystem offline",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 13
+  },
+  {
+    "id": "learn-filesystems-27",
+    "topic": "filesystems",
+    "title": "Repair a dirty ext filesystem",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 13
+  },
+  {
+    "id": "learn-filesystems-28",
+    "topic": "filesystems",
+    "title": "Unmount before checking a mounted volume",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 13
+  },
+  {
+    "id": "learn-filesystems-29",
+    "topic": "filesystems",
+    "title": "Build and verify a persistent data mount",
+    "level": "Beginner",
+    "minutes": 20,
+    "step": 15
+  },
+  {
+    "id": "learn-filesystems-30",
+    "topic": "filesystems",
+    "title": "Prove data persists across detach and reattach",
+    "level": "Beginner",
+    "minutes": 20,
+    "step": 15
+  },
+  {
+    "id": "l_6_guide-3168ef967410",
+    "topic": "filesystems",
+    "title": "Create a mount point",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 11
+  },
+  {
+    "id": "l_6_guide-c9ec00d09168",
+    "topic": "filesystems",
+    "title": "Mount a filesystem",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 11
+  },
+  {
+    "id": "l_6_guide-da00bc63c299",
+    "topic": "filesystems",
+    "title": "df",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 9
+  },
+  {
+    "id": "l_6_guide-21564350eb2d",
+    "topic": "filesystems",
+    "title": "df",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 9
+  },
+  {
+    "id": "l_6_guide-302b8ac02aed",
+    "topic": "filesystems",
+    "title": "du",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 10
+  },
+  {
+    "id": "l_6_guide-47cdd577820c",
+    "topic": "filesystems",
+    "title": "du",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 10
+  },
+  {
+    "id": "l_6_guide-3411bbfcbf90",
+    "topic": "filesystems",
+    "title": "du",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 10
+  },
+  {
+    "id": "l_6_guide-632d4df34096",
+    "topic": "filesystems",
+    "title": "Scenario 1 — No space left on device",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 9
+  },
+  {
+    "id": "l_6_guide-a9ffaa54b870",
+    "topic": "filesystems",
+    "title": "Scenario 2 — Filesystem becomes read-only",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 11
+  },
+  {
+    "id": "l_6_guide-09f93fe8ae72",
+    "topic": "filesystems",
+    "title": "Scenario 2 — Filesystem becomes read-only",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 11
+  },
+  {
+    "id": "l_6_guide-663f51e098ea",
+    "topic": "filesystems",
+    "title": "Scenario 5 — EBS volume expanded but filesystem remains small",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 9
+  },
+  {
+    "id": "ptask_6_1",
+    "topic": "filesystems",
+    "title": "Task 1: Disk Usage Investigation",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "ptask_6_2",
+    "topic": "filesystems",
+    "title": "Task 2: Partition Management",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "asgn_6_1",
+    "topic": "filesystems",
+    "title": "Assignment 6.1 – Disk Monitoring",
+    "level": "easy",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "asgn_6_2",
+    "topic": "filesystems",
+    "title": "Assignment 6.2 – Partition & Filesystem Management",
+    "level": "hard",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "audit-filesystems-ext-metadata",
+    "topic": "filesystems",
+    "title": "Inspect ext4 metadata without changing it",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 13
+  },
+  {
+    "id": "guided-filesystems-root-listing",
+    "topic": "filesystems",
+    "title": "Inspect the top of the filesystem tree",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 2
+  },
+  {
+    "id": "guided-filesystems-inode-report",
+    "topic": "filesystems",
+    "title": "Identify the inode counter",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "independent-filesystems-runtime-report",
+    "topic": "filesystems",
+    "title": "Record current memory and virtual mount evidence",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 5
+  },
+  {
+    "id": "independent-filesystems-busy-release",
+    "topic": "filesystems",
+    "title": "Free a busy mount and confirm it is detached",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 12
+  },
+  {
+    "id": "independent-filesystems-inspect-dirty-volume",
+    "topic": "filesystems",
+    "title": "Check a dirty ext4 filesystem without repair",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 13
+  },
+  {
+    "id": "guided-filesystems-configuration-vs-data",
+    "topic": "filesystems",
+    "title": "Distinguish system settings from persistent logs",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "independent-filesystems-confirm-volume-label",
+    "topic": "filesystems",
+    "title": "Create and verify a labeled ext4 spare",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 8
+  },
+  {
+    "id": "independent-filesystems-du-report",
+    "topic": "filesystems",
+    "title": "Save a ranked disk-usage report",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 10
+  },
+  {
+    "id": "independent-filesystems-identify-data-mount",
+    "topic": "filesystems",
+    "title": "Identify the backing filesystem by path",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 9
+  },
+  {
+    "id": "work-filesystems-directory-tour",
+    "topic": "filesystems",
+    "title": "Collect directory ownership evidence",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "work-filesystems-persistent-data",
+    "topic": "filesystems",
+    "title": "Persist an ext4 data mount",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 11
+  },
+  {
+    "id": "work-filesystems-var-full",
+    "topic": "filesystems",
+    "title": "Free space occupied by a retired log",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 10
+  },
+  {
+    "id": "work-filesystems-repair-fstab",
+    "topic": "filesystems",
+    "title": "Replace an invalid fstab entry",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 11
+  },
+  {
+    "id": "work-filesystems-three-command-disk-triage",
+    "topic": "filesystems",
+    "title": "Locate a full filesystem in three commands",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 10
+  },
+  {
+    "id": "checkpoint-filesystems",
+    "topic": "filesystems",
+    "title": "Checkpoint · Verify a persistent mount",
+    "level": "Intermediate",
+    "minutes": 25,
+    "step": 15
+  },
+  {
+    "id": "capstone-data-disk",
+    "topic": "filesystems",
+    "title": "Add and manage a data disk",
+    "level": "Advanced",
+    "minutes": 40,
+    "step": 15
+  },
+  {
+    "id": "capstone-incident-drill",
+    "topic": "filesystems",
+    "title": "Production incident drill",
+    "level": "Advanced",
+    "minutes": 35,
+    "step": 10
+  },
+  {
+    "id": "topic-filesystems-special-fs-guided",
+    "topic": "filesystems",
+    "title": "Identify the mounted filesystem types for /proc and /sys.",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "topic-filesystems-special-fs-independent",
+    "topic": "filesystems",
+    "title": "Mount a 16 MiB tmpfs at /mnt/scratch.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "topic-filesystems-special-fs-troubleshooting",
+    "topic": "filesystems",
+    "title": "Write temporary data and verify that unmounting discards it.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 6
+  },
+  {
+    "id": "topic-filesystems-inodes-xfs-guided",
+    "topic": "filesystems",
+    "title": "Confirm the root filesystem inode inventory.",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "topic-filesystems-inodes-xfs-independent",
+    "topic": "filesystems",
+    "title": "Identify the spare partition as XFS.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "topic-filesystems-inodes-xfs-troubleshooting",
+    "topic": "filesystems",
+    "title": "Inspect metadata on the ext4 root using the ext tools.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 7
+  },
+  {
+    "id": "topic-filesystems-resize-guided",
+    "topic": "filesystems",
+    "title": "Grow the ext4 data partition’s filesystem to its device size.",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 14
+  },
+  {
+    "id": "topic-filesystems-resize-independent",
+    "topic": "filesystems",
+    "title": "Mount the XFS data volume and grow it online.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 14
+  },
+  {
+    "id": "topic-filesystems-resize-troubleshooting",
+    "topic": "filesystems",
+    "title": "Grow ext4 and confirm the mounted data volume is still available.",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 14
+  },
+  {
+    "id": "l_6_guide-1993c6b33865",
+    "topic": "lvm",
+    "title": "Inspect existing LVM storage",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_6_guide-16da1b096a93",
+    "topic": "lvm",
+    "title": "Create an LVM volume — disposable lab disk only",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_6_guide-8476281133bd",
+    "topic": "lvm",
+    "title": "Create an LVM volume — disposable lab disk only",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "guided-lvm-vgdata",
+    "topic": "lvm",
+    "title": "Create a physical volume, volume group and logical volume",
+    "level": "Intermediate",
+    "minutes": 20,
+    "step": 2
+  },
+  {
+    "id": "ptask_6_3",
+    "topic": "lvm",
+    "title": "Task 3: LVM Storage Configuration",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "asgn_6_3",
+    "topic": "lvm",
+    "title": "Assignment 6.3 – Advanced Storage (LVM & RAID)",
+    "level": "hard",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "l_7_guide-b8b888a3527d",
+    "topic": "networking",
+    "title": "Inspect interfaces",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_7_guide-62f67c62edf9",
+    "topic": "networking",
+    "title": "Inspect interfaces",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_7_guide-d533f97ab8dc",
+    "topic": "networking",
+    "title": "Inspect interfaces",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_7_guide-24a03fcd8806",
+    "topic": "networking",
+    "title": "Inspect interfaces",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_7_guide-3e1334d6816f",
+    "topic": "networking",
+    "title": "Inspect interfaces",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_7_guide-dc7cf38a97b6",
+    "topic": "networking",
+    "title": "Loopback interface",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_7_guide-1c00d312bffd",
+    "topic": "networking",
+    "title": "Temporary IP configuration using ip",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_7_guide-23dd9e15d84c",
+    "topic": "networking",
+    "title": "Temporary IP configuration using ip",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_7_guide-5a35a53add9d",
+    "topic": "networking",
+    "title": "Important ip subcommands",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 1
+  },
+  {
+    "id": "l_7_guide-a48bfd1fbdd6",
+    "topic": "networking",
+    "title": "Inspect routes",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_7_guide-b419872e7432",
+    "topic": "networking",
+    "title": "Advanced routing: policy routing",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_7_guide-be90f8d9ad67",
+    "topic": "networking",
+    "title": "Inspect listening ports with ss",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_7_guide-45d185bc3379",
+    "topic": "networking",
+    "title": "Inspect listening ports with ss",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_7_guide-89585927a8b5",
+    "topic": "networking",
+    "title": "Inspect UFW",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_7_guide-ae7b90cf0cc6",
+    "topic": "networking",
+    "title": "Enable UFW",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_7_guide-2bc7871569e8",
+    "topic": "networking",
+    "title": "Allow web traffic",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_7_guide-de69819f1770",
+    "topic": "networking",
+    "title": "Allow web traffic",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_7_guide-a8cf84e35e2c",
+    "topic": "networking",
+    "title": "Deny traffic",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_7_guide-fb8466a2b13a",
+    "topic": "networking",
+    "title": "Deny traffic",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_7_guide-3f3444ae42fd",
+    "topic": "networking",
+    "title": "ss",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_7_guide-7be43cdd3412",
+    "topic": "networking",
+    "title": "Scenario 3 — Application runs but port is inaccessible",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_7_guide-d8fb126cdd3b",
+    "topic": "networking",
+    "title": "Scenario 3 — Application runs but port is inaccessible",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "ptask_7_1",
+    "topic": "networking",
+    "title": "Task 1: Network Investigation",
+    "level": "Intermediate",
+    "minutes": 20,
+    "step": 2
+  },
+  {
+    "id": "ptask_7_2",
+    "topic": "networking",
+    "title": "Task 2: Network Configuration",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "ptask_7_4",
+    "topic": "networking",
+    "title": "Task 4: Network Troubleshooting",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "asgn_7_1",
+    "topic": "networking",
+    "title": "Assignment 7.1 – Network Inspection",
+    "level": "easy",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "asgn_7_2",
+    "topic": "networking",
+    "title": "Assignment 7.2 – Network Configuration",
+    "level": "medium",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "asgn_7_3",
+    "topic": "networking",
+    "title": "Assignment 7.3 – Firewall & Network Troubleshooting",
+    "level": "hard",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "l_11_1-d85b39adcb6b",
+    "topic": "ssh",
+    "title": "SSH configuration",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "ptask_11_1",
+    "topic": "ssh",
+    "title": "Task 1: SSH Server Hardening",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "asgn_11_1",
+    "topic": "ssh",
+    "title": "Assignment 11.1 – SSH Security",
+    "level": "medium",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "l_16_1-67f4cfc4142d",
+    "topic": "scripting",
+    "title": "Bash scripting",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_16_3-8af25666c171",
+    "topic": "scripting",
+    "title": "Automation scripts",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 1
+  },
+  {
+    "id": "ptask_16_1",
+    "topic": "scripting",
+    "title": "Task 1: Bash Programming",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "ptask_16_2",
+    "topic": "scripting",
+    "title": "Task 2: Linux Automation Scripts",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "ptask_16_3",
+    "topic": "scripting",
+    "title": "Task 3: Advanced Bash Automation",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "ptask_16_4",
+    "topic": "scripting",
+    "title": "Task 4: Linux Administration Toolkit",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "asgn_16_1",
+    "topic": "scripting",
+    "title": "Assignment 16.1 – Bash Fundamentals",
+    "level": "medium",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "asgn_16_2",
+    "topic": "scripting",
+    "title": "Assignment 16.2 – Linux Automation Scripts",
+    "level": "hard",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "asgn_16_3",
+    "topic": "scripting",
+    "title": "Assignment 16.3 – Advanced Bash Scripting",
+    "level": "hard",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "l_13_2-fbdba54f0e63",
+    "topic": "scheduling",
+    "title": "At/batch jobs",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_13_4-3573c6fe504a",
+    "topic": "scheduling",
+    "title": "Checking cron logs",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "c1-crontab-editor",
+    "topic": "scheduling",
+    "title": "Schedule a health check with crontab",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 2
+  },
+  {
+    "id": "ptask_13_1",
+    "topic": "scheduling",
+    "title": "Task 1: Cron Scheduling",
+    "level": "Intermediate",
+    "minutes": 20,
+    "step": 3
+  },
+  {
+    "id": "ptask_13_2",
+    "topic": "scheduling",
+    "title": "Task 2: One-Time Scheduling",
+    "level": "Intermediate",
+    "minutes": 15,
+    "step": 4
+  },
+  {
+    "id": "ptask_13_3",
+    "topic": "scheduling",
+    "title": "Task 3: Automated Maintenance",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "ptask_13_4",
+    "topic": "scheduling",
+    "title": "Task 4: Cron Troubleshooting",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "asgn_13_1",
+    "topic": "scheduling",
+    "title": "Assignment 13.1 – Cron Scheduling",
+    "level": "easy",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "asgn_13_2",
+    "topic": "scheduling",
+    "title": "Assignment 13.2 – At & Batch Scheduling",
+    "level": "medium",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "asgn_13_3",
+    "topic": "scheduling",
+    "title": "Assignment 13.3 – Cron Troubleshooting",
+    "level": "medium",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-7b6478861479",
+    "topic": "logs",
+    "title": "/var/log directory structure",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-f02419a97b79",
+    "topic": "logs",
+    "title": "/var/log directory structure",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-b82a7a569993",
+    "topic": "logs",
+    "title": "/var/log directory structure",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-fixture-164631391faa",
+    "topic": "logs",
+    "title": "Reading text logs",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-fixture-3e537c3b87bc",
+    "topic": "logs",
+    "title": "Reading text logs",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-c7e940619c79",
+    "topic": "logs",
+    "title": "Configure persistent journaling",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-10a34354fe0f",
+    "topic": "logs",
+    "title": "Configure persistent journaling",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-b5da847b2daf",
+    "topic": "logs",
+    "title": "Configure persistent journaling",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-0104b4e78077",
+    "topic": "logs",
+    "title": "Configure persistent journaling",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-94a340249df6",
+    "topic": "logs",
+    "title": "Show all available logs",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-479b0ffe8caf",
+    "topic": "logs",
+    "title": "Show recent logs",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-1373b849e6e6",
+    "topic": "logs",
+    "title": "Follow logs in real time",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-b3c2433aee55",
+    "topic": "logs",
+    "title": "Filter by service",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-3e41e73a3031",
+    "topic": "logs",
+    "title": "Filter by service",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-4cf016c1baec",
+    "topic": "logs",
+    "title": "Filter by service",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-06f7387213f3",
+    "topic": "logs",
+    "title": "Filter by service",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-d03fe29c7a42",
+    "topic": "logs",
+    "title": "Filter by boot",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-151a5206a838",
+    "topic": "logs",
+    "title": "Filter by boot",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-ecf189fe2ffb",
+    "topic": "logs",
+    "title": "Filter by boot",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-8c600a24c5d9",
+    "topic": "logs",
+    "title": "Filter by time",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-fa3e44c4cf52",
+    "topic": "logs",
+    "title": "Filter by time",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-ee3803452e29",
+    "topic": "logs",
+    "title": "Filter by time",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-d58bbccfbf13",
+    "topic": "logs",
+    "title": "Filter by priority",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-b517ea751286",
+    "topic": "logs",
+    "title": "Filter by priority",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-22c0a1567f37",
+    "topic": "logs",
+    "title": "Filter by PID",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-094caf467bca",
+    "topic": "logs",
+    "title": "Filter by executable",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-51cf6613b2c9",
+    "topic": "logs",
+    "title": "Output formatting",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-18e6c1b3df3e",
+    "topic": "logs",
+    "title": "Output formatting",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-f3edd6e505c2",
+    "topic": "logs",
+    "title": "Output formatting",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-b35bfed3afbc",
+    "topic": "logs",
+    "title": "Output formatting",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-f8452db4f70d",
+    "topic": "logs",
+    "title": "Combine filters",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-4c4f37f0a328",
+    "topic": "logs",
+    "title": "Generate a test log with logger",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-56714f1020ed",
+    "topic": "logs",
+    "title": "Generate a test log with logger",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-fixture-52af1f57ae1c",
+    "topic": "logs",
+    "title": "Configuration locations",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-2ec3e5852b5b",
+    "topic": "logs",
+    "title": "Check journal disk usage",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-dc642c33b7c8",
+    "topic": "logs",
+    "title": "Vacuum old archived journal files",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-2af81cb9dbf8",
+    "topic": "logs",
+    "title": "Vacuum old archived journal files",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-bf34779173e6",
+    "topic": "logs",
+    "title": "Vacuum old archived journal files",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-818bf28fe919",
+    "topic": "logs",
+    "title": "Kernel logs using journalctl",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-f97a2dafa1a8",
+    "topic": "logs",
+    "title": "Kernel logs using journalctl",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-0aa3bde76882",
+    "topic": "logs",
+    "title": "Kernel logs using journalctl",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-bf146a27c67b",
+    "topic": "logs",
+    "title": "Scenario 1 — Application crashes repeatedly",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-15231b7b29fa",
+    "topic": "logs",
+    "title": "Scenario 2 — Disk full because of logs",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-de562cb5d34e",
+    "topic": "logs",
+    "title": "Scenario 4 — No logs appear for a service",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-63465d26b9f5",
+    "topic": "logs",
+    "title": "Scenario 5 — Kernel reports OOM kills",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-d7c724b9b399",
+    "topic": "logs",
+    "title": "Scenario 6 — Suspicious SSH login attempts",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-0a9393e0b179",
+    "topic": "logs",
+    "title": "Scenario 6 — Suspicious SSH login attempts",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_9_guide-ff6e9db27d45",
+    "topic": "logs",
+    "title": "Scenario 7 — Disk errors or filesystem corruption",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "ptask_9_1",
+    "topic": "logs",
+    "title": "Task 1: Log Exploration",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "ptask_9_2",
+    "topic": "logs",
+    "title": "Task 2: Log Analysis",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "ptask_9_3",
+    "topic": "logs",
+    "title": "Task 3: Log Rotation",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "ptask_9_4",
+    "topic": "logs",
+    "title": "Task 4: Log Monitoring Script",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "asgn_9_1",
+    "topic": "logs",
+    "title": "Assignment 9.1 – Linux Log Exploration",
+    "level": "easy",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "asgn_9_2",
+    "topic": "logs",
+    "title": "Assignment 9.2 – Journal Management",
+    "level": "medium",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "asgn_9_3",
+    "topic": "logs",
+    "title": "Assignment 9.3 – Log Troubleshooting",
+    "level": "hard",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "l_14_1-98272eb7f9cc",
+    "topic": "monitoring",
+    "title": "CPU load (uptime, top, mpstat)",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_14_2-058aa70fd317",
+    "topic": "monitoring",
+    "title": "Memory usage (free, vmstat)",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_14_3-cb5eb1313a9d",
+    "topic": "monitoring",
+    "title": "Disk I/O (iostat, dstat)",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_14_4-1bc5fbd7cba6",
+    "topic": "monitoring",
+    "title": "Network load (nload, iftop)",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "ptask_14_1",
+    "topic": "monitoring",
+    "title": "Task 1: System Performance Investigation",
+    "level": "Intermediate",
+    "minutes": 35,
+    "step": 2
+  },
+  {
+    "id": "ptask_14_2",
+    "topic": "monitoring",
+    "title": "Task 2: CPU & Memory Stress Testing",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "ptask_14_3",
+    "topic": "monitoring",
+    "title": "Task 3: Disk & Network Performance",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "ptask_14_4",
+    "topic": "monitoring",
+    "title": "Task 4: Performance Monitoring Script",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "asgn_14_1",
+    "topic": "monitoring",
+    "title": "Assignment 14.1 – CPU Monitoring",
+    "level": "easy",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "asgn_14_2",
+    "topic": "monitoring",
+    "title": "Assignment 14.2 – Memory & Disk Performance",
+    "level": "medium",
+    "minutes": 25,
+    "step": 3
+  },
+  {
+    "id": "asgn_14_3",
+    "topic": "monitoring",
+    "title": "Assignment 14.3 – Performance Troubleshooting",
+    "level": "hard",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "guided-selinux",
+    "topic": "security",
+    "title": "Read SELinux enforcement mode",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "ptask_11_3",
+    "topic": "security",
+    "title": "Task 3: Intrusion Protection",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "ptask_11_4",
+    "topic": "security",
+    "title": "Task 4: Security Audit Script",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "asgn_11_3",
+    "topic": "security",
+    "title": "Assignment 11.3 – Advanced Security (Fail2ban & MAC)",
+    "level": "hard",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "l_11_3-46ea7939b21c",
+    "topic": "firewall",
+    "title": "Firewall security rules",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "ptask_7_3",
+    "topic": "firewall",
+    "title": "Task 3: Firewall Configuration",
+    "level": "Intermediate",
+    "minutes": 30,
+    "step": 3
+  },
+  {
+    "id": "ptask_11_2",
+    "topic": "firewall",
+    "title": "Task 2: Firewall Security",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "asgn_11_2",
+    "topic": "firewall",
+    "title": "Assignment 11.2 – Linux Firewall Security",
+    "level": "medium",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "guided-grub",
+    "topic": "boot",
+    "title": "Regenerate GRUB configuration",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 3
+  },
+  {
+    "id": "guided-initramfs",
+    "topic": "boot",
+    "title": "Update initramfs",
+    "level": "Intermediate",
+    "minutes": 10,
+    "step": 4
+  },
+  {
+    "id": "ptask_15_1",
+    "topic": "boot",
+    "title": "Task 1: Linux Boot Investigation",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "ptask_15_3",
+    "topic": "boot",
+    "title": "Task 3: Boot Recovery Practice",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "ptask_15_4",
+    "topic": "boot",
+    "title": "Task 4: Kernel Documentation",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "asgn_15_1",
+    "topic": "boot",
+    "title": "Assignment 15.1 – Linux Boot Process",
+    "level": "hard",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "asgn_15_3",
+    "topic": "boot",
+    "title": "Assignment 15.3 – Boot Troubleshooting",
+    "level": "hard",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "l_15_2-02cb4afd14c3",
+    "topic": "kernel",
+    "title": "Kernel modules (lsmod, modprobe)",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 1
+  },
+  {
+    "id": "ptask_15_2",
+    "topic": "kernel",
+    "title": "Task 2: Kernel Module Management",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "asgn_15_2",
+    "topic": "kernel",
+    "title": "Assignment 15.2 – Kernel Module Management",
+    "level": "hard",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "c1-swap-usage",
+    "topic": "swap",
+    "title": "Inspect memory and swap usage",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 5
+  },
+  {
+    "id": "c1-backup-tar",
+    "topic": "backup",
+    "title": "tar, gzip, rsync",
+    "level": "Beginner",
+    "minutes": 15,
+    "step": 2
+  },
+  {
+    "id": "ptask_10_1",
+    "topic": "backup",
+    "title": "Task 1: Manual Backup",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "ptask_10_2",
+    "topic": "backup",
+    "title": "Task 2: Automated Backup",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "ptask_10_3",
+    "topic": "backup",
+    "title": "Task 3: Remote Backup",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "ptask_10_4",
+    "topic": "backup",
+    "title": "Task 4: Recovery Simulation",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "asgn_10_1",
+    "topic": "backup",
+    "title": "Assignment 10.1 – Backup Creation",
+    "level": "easy",
+    "minutes": 35,
+    "step": 2
+  },
+  {
+    "id": "asgn_10_2",
+    "topic": "backup",
+    "title": "Assignment 10.2 – Backup Automation",
+    "level": "medium",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "asgn_10_3",
+    "topic": "backup",
+    "title": "Assignment 10.3 – Remote Backup",
+    "level": "hard",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "l_12_1-4eed24962654",
+    "topic": "env",
+    "title": "PATH",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_12_2-47a9af7e1b1c",
+    "topic": "env",
+    "title": "bashrc, profile",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "l_12_4-0ede3d10a1fa",
+    "topic": "env",
+    "title": "Exporting variables",
+    "level": "Beginner",
+    "minutes": 10,
+    "step": 1
+  },
+  {
+    "id": "ptask_12_1",
+    "topic": "env",
+    "title": "Task 1: Environment Variable Setup",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "ptask_12_2",
+    "topic": "env",
+    "title": "Task 2: User-Level Environment Configuration",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "ptask_12_3",
+    "topic": "env",
+    "title": "Task 3: Application Configuration",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "ptask_12_4",
+    "topic": "env",
+    "title": "Task 4: Environment Troubleshooting",
+    "level": "Intermediate",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "asgn_12_1",
+    "topic": "env",
+    "title": "Assignment 12.1 – Environment Variables",
+    "level": "easy",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "asgn_12_2",
+    "topic": "env",
+    "title": "Assignment 12.2 – Environment Configuration",
+    "level": "medium",
+    "brief": true,
+    "step": 1
+  },
+  {
+    "id": "asgn_12_3",
+    "topic": "env",
+    "title": "Assignment 12.3 – Environment Troubleshooting",
+    "level": "medium",
+    "brief": true,
+    "step": 1
+  }
+]

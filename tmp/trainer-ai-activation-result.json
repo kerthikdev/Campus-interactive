@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "path": "/api/health",
+      "status": 200
+    },
+    {
+      "path": "/api/ready",
+      "status": 200
+    },
+    {
+      "path": "/api/trainer/planning-ai/settings",
+      "status": 401
+    },
+    {
+      "path": "/api/trainer/planning-ai/draft",
+      "status": 401
+    }
+  ],
+  "usersPreserved": 15,
+  "existingTablesPreserved": 93,
+  "newTables": [
+    "batch_class_plans"
+  ],
+  "originalDatabaseFilesUnchanged": true,
+  "realProviderRequests": 0,
+  "liveTrainingRecordsCreated": 0
+}

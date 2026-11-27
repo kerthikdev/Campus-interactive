@@ -1,0 +1,4 @@
+unit:
+  stage: test
+  needs: [build]
+  script: [npm ci, npm test]

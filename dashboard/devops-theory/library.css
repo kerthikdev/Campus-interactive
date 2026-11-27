@@ -1,0 +1,17 @@
+.theory-library-scroll { min-height: 0; overflow: auto; padding: 4px 12px 12px; flex: 1; }
+.theory-library-top { padding-inline: clamp(12px, 2.5vw, 32px); }
+.theory-library-main { max-width: 1460px; margin-inline: auto; overflow: visible; min-height: 100%; padding: clamp(12px, 2vw, 24px); }
+.theory-library-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 18px; }
+.theory-library-heading h1 { flex-basis: 100%; font-size: clamp(24px, 3vw, 38px); margin: 0; }
+.theory-library-heading p { color: var(--muted); margin: 0; }
+.theory-library-resume { margin-bottom: 14px; }
+.theory-library-outcome { min-height: 3.5em; color: var(--ink-2) !important; }
+.theory-library-main .theory-module { min-height: 185px; }
+@media (max-width: 750px) {
+  .theory-library-window { height: 100dvh; }
+  .theory-library-scroll { padding: 3px 9px 12px; }
+  .theory-library-top .brand { font-size: 14px; }
+  .theory-library-top .topbar__right { gap: 6px; }
+  .theory-library-top .btn--sm { padding-inline: 6px; font-size: 10px; }
+  .theory-library-outcome { min-height: 0; }
+}

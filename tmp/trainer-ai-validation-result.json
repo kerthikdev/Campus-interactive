@@ -1,0 +1,44 @@
+{
+  "at": "2026-11-17T16:11:54.924412+00:00",
+  "fullTestsPerBackend": 270,
+  "finalFocusedTestsPerBackend": 10,
+  "uiTests": 148,
+  "catalogTests": 6,
+  "productionBuild": true,
+  "hostedPackaging": true,
+  "startupBytes": 253097,
+  "startupGzipBytes": 79458,
+  "activation": {
+    "status": "passed",
+    "checks": [
+      {
+        "path": "/api/health",
+        "status": 200
+      },
+      {
+        "path": "/api/ready",
+        "status": 200
+      },
+      {
+        "path": "/api/trainer/planning-ai/settings",
+        "status": 401
+      },
+      {
+        "path": "/api/trainer/planning-ai/draft",
+        "status": 401
+      }
+    ],
+    "usersPreserved": 15,
+    "existingTablesPreserved": 93,
+    "newTables": [
+      "batch_class_plans"
+    ],
+    "originalDatabaseFilesUnchanged": true,
+    "realProviderRequests": 0,
+    "liveTrainingRecordsCreated": 0
+  },
+  "limitations": [
+    "Provider responses mocked; no credits used.",
+    "Interactive browser acceptance not exercised."
+  ]
+}

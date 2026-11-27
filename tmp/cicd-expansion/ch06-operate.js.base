@@ -1,0 +1,154 @@
+// CI/CD syllabus | Secure, observe and operate
+import { go, bad, warn, good, lesson, n, e, step } from './_kit.js';
+
+const badge = (text, tone = 'green', icon = 'check') => ({ text, tone, icon });
+// five nodes in a row, for recaps
+const row5 = (kind, labels) => Object.fromEntries(labels.map((l, i) => [`r${i + 1}`, n(kind[i] || 'worker', l, -460 + i * 230, 0)]));
+const recap = (ids = ['r1', 'r2', 'r3', 'r4', 'r5']) => ({ show: ids, edges: ids.slice(1).map((id, i) => e(ids[i], id)),
+  states: Object.fromEntries(ids.map((id) => [id, 'ok'])), flows: [go(ids, 'handshake', { count: 2, period: 3600 })] });
+
+export default {
+  'pipeline-security': lesson({
+    subtitle: 'The pipeline can deploy to production, so it is a target. Protect secrets, limit permissions, check dependencies, and prove what you built.',
+    minutes: 11,
+    nodes: {
+      sr: n('file', 'Source', -460, 0, 'leaked key'), sd: n('pkg', 'Dependencies', -230, 0, 'malicious package'), sp: n('worker', 'Pipeline', 0, 0, 'stolen token'), sg: n('storage', 'Registry', 230, 0, 'swapped image'), sv: n('server', 'Production', 460, 0),
+      kb: n('file', '.env in Git', -440, -105, 'token committed'), kj: n('worker', 'CI job', -440, 80, 'asks for access'), ko: n('auth', 'OIDC token', -60, 80, 'valid 15 min'), kc: n('server', 'Cloud', 300, 80, 'trusts this repo'),
+      lw: n('file', 'workflow', -440, 0), lt: n('auth', 'GITHUB_TOKEN', -60, -130, 'contents: read'), la: n('pkg', 'action@3f2a9c1', -60, 130, 'pinned by SHA'), lr: n('server', 'Repository', 330, 0, 'read-only'),
+      da: n('file', 'package-lock.json', -440, 0), ds: n('firewall', 'audit · Dependabot', -150, 0, 'scan'), db: n('db', 'Advisory DB', 140, 0, 'known CVEs'), dp: n('monitor', 'Fix PR', 430, 0, 'auto-opened'),
+      gi: n('container', 'image', -440, 0), gs: n('worker', 'syft', -150, 0, 'SBOM'), gc: n('auth', 'cosign sign', 140, 0, 'signature'), gv: n('gateway', 'verify', 430, 0, 'before deploy'),
+      ...row5(['auth', 'auth', 'pkg', 'auth', 'gateway'], ['secrets', 'permissions', 'dependencies', 'signing', 'verify']),
+    },
+    learn: [
+      { text: 'Where a pipeline can be attacked', at: 0 },
+      { text: 'Secrets: short-lived, never in code', at: 1 },
+      { text: 'Least privilege and pinned actions', at: 2 },
+      { text: 'Dependencies and known vulnerabilities', at: 3 },
+      { text: 'Sign artifacts and keep an SBOM', at: 4 },
+    ],
+    steps: [
+      step({
+        short: 'Overview', tag: 'problem', title: 'The pipeline is a target',
+        timeline: [
+          ['Review inputs', 'Source and dependencies are two inputs that need review and scanning.', warn('review inputs'), ['# Secret scanning protects source', '# Dependency audit checks the lockfile']],
+          ['Scope jobs', 'The pipeline token can perform only the operations its job needs.', warn('scope credentials'), ['# Use read-only defaults', '# Grant write access only to the specific job that needs it']],
+          ['Verify output', 'The registry and deployment gate link production to a verified artifact.', warn('verify artifact'), ['# Sign the image digest', '# Verify its identity and issuer before deployment']],
+        ],
+        body: [
+          'A pipeline can read your source, hold cloud credentials and push to production. Whoever controls it controls all of that, so attackers go after it instead of the app.',
+          'Each link is a way in: a key committed to the repo, a malicious dependency, a stolen CI token, a swapped image in the registry. This is called the <b>software supply chain</b>.',
+        ],
+        note: ['key', 'Treat CI like production. Secure each link: source, dependencies, the pipeline itself, the registry, the deploy.'],
+        beats: [
+          { show: ['sr', 'sd'], edges: [e('sr', 'sd')], badges: { sr: badge('key in the repo', 'red', 'alert'), sd: badge('typosquatted package', 'red', 'alert') } },
+          { show: ['sr', 'sd', 'sp'], edges: [e('sr', 'sd'), e('sd', 'sp')], badges: { sr: badge('key in the repo', 'red', 'alert'), sd: badge('typosquatted package', 'red', 'alert'), sp: badge('over-broad token', 'red', 'alert') } },
+          { show: ['sr', 'sd', 'sp', 'sg', 'sv'], edges: [e('sr', 'sd'), e('sd', 'sp'), e('sp', 'sg'), e('sg', 'sv')],
+            badges: { sr: badge('key in the repo', 'red', 'alert'), sd: badge('typosquatted package', 'red', 'alert'), sp: badge('over-broad token', 'red', 'alert'), sg: badge('unsigned image', 'red', 'alert'), sv: badge('compromised', 'red', 'alert') },
+            flows: [go(['sr', 'sd', 'sp', 'sg', 'sv'], 'fail', { count: 2, period: 3600 })] },
+        ],
+        lines: ['# five places a supply-chain attack lands', '1. secrets in source   2. bad dependency   3. over-privileged pipeline', '4. tampered artifact   5. unverified deploy'],
+        event: '—', duration: '—',
+      }),
+      step({
+        short: 'Secrets', tag: 'technique', title: 'Secrets: short-lived and never in code',
+        timeline: [
+          ['Remove static key', 'A leaked key needs rotation and removal from source.', bad('rotate key'), ['$ gitleaks git . --no-banner', '# Treat any committed credential as exposed']],
+          ['Request identity', 'The deploy job requests a signed OIDC token for its run.', 'token requested', ['$ cat .github/workflows/release.yml', '# Example job permissions:', 0]],
+          ['Exchange token', 'The provider checks the token claims and issues short-lived role credentials.', good('temporary'), ['$ cat .github/workflows/release.yml', '# Step excerpt, with illustrative account:', 1, 2], '2s'],
+        ],
+        body: [
+          'Keep secrets in the platform’s secret store, never in the repository, and scan commits for them. Assume anything printed to a log is public.',
+          'Better still, use <b>OIDC federation</b>: the job proves who it is with a short-lived token and the cloud exchanges it for temporary credentials. There is no long-lived key to steal.',
+        ],
+        note: ['warn', 'If a secret ever reaches Git, rotate it immediately. Removing the commit does not help: forks, caches and clones may already have it.'],
+        changes: [['-', 'Static access key stored in CI'], ['+', 'Temporary credentials via OIDC, about 15 minutes']],
+        beats: [
+          { show: ['kb'], badges: { kb: badge('rotate it, then remove', 'red', 'alert') } },
+          { show: ['kb', 'kj', 'ko'], edges: [e('kj', 'ko', 'request token')], flows: [go(['kj', 'ko'], 'handshake', { count: 2, period: 1800 })], badges: { kb: badge('rotate it, then remove', 'red', 'alert') } },
+          { show: ['kb', 'kj', 'ko', 'kc'], edges: [e('kj', 'ko'), e('ko', 'kc', 'assume role')], states: { kc: 'ok' }, flows: [go(['ko', 'kc'], 'handshake', { count: 2, period: 1800 })], badges: { kc: badge('no stored key') } },
+        ],
+        lines: ['permissions: { id-token: write, contents: read }', '- uses: aws-actions/configure-aws-credentials@v4', '  with: { role-to-assume: arn:aws:iam::123456789012:role/ci-deploy, aws-region: eu-west-1 }', '$ gitleaks detect --source . --no-banner     # in CI, every push'],
+        event: 'deploy', duration: '2 s',
+      }),
+      step({
+        short: 'Least privilege', tag: 'technique', title: 'Least privilege and pinned actions',
+        timeline: [
+          ['Read default', 'The workflow starts with read-only repository access.', good('read-only'), ['$ cat .github/workflows/ci.yml', 0, 1]],
+          ['Pin the action', 'A full verified commit SHA selects one immutable action revision.', good('pinned'), ['$ cat .github/workflows/ci.yml', '# Example step:', 6]],
+          ['Scope the job', 'Only the release job receives the write permission it requires.', good('scoped'), ['$ cat .github/workflows/ci.yml', 0, 1, 2, 3, 4]],
+        ],
+        body: [
+          'Give the pipeline only the access it needs. In GitHub Actions set <code>permissions: contents: read</code> at the top and grant more per job. In Jenkins and GitLab, scope credentials to the folders and protected branches that need them.',
+          'Third-party actions and orbs run inside your job. Pin them to a full commit SHA, so a hijacked tag cannot change what runs, and let Dependabot propose updates you review.',
+        ],
+        note: ['warn', 'Never run untrusted pull-request code with secrets. Forks get a read-only token and no secrets on purpose; keep it that way.'],
+        changes: [['~', 'Token is read-only by default'], ['+', 'Actions pinned by commit SHA']],
+        beats: [
+          { show: ['lw', 'lt'], edges: [e('lw', 'lt', 'permissions')], badges: { lt: badge('read-only by default') } },
+          { show: ['lw', 'lt', 'la'], edges: [e('lw', 'lt'), e('lw', 'la', 'uses @3f2a9c1…')], flows: [go(['lw', 'la'], 'request', { count: 2, period: 1800 })], badges: { la: badge('cannot be re-pointed') } },
+          { show: ['lw', 'lt', 'la', 'lr'], edges: [e('lt', 'lr', 'read only')], states: { lr: 'ok' }, flows: [go(['lt', 'lr'], 'response', { count: 2, period: 1800 })] },
+        ],
+        lines: ['permissions:', '  contents: read', 'jobs:', '  release:', '    permissions: { contents: write }   # only this job', '    steps:', '      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11   # v4.1.1'],
+        event: 'pull request', duration: '—',
+      }),
+      step({
+        short: 'Dependencies', tag: 'technique', title: 'Dependencies and known vulnerabilities',
+        timeline: [
+          ['Install lockfile', 'The lockfile records the dependency versions installed by CI.', good('installed'), [0, 1]],
+          ['Audit', 'The audit matches locked versions against known advisories.', warn('high advisory'), [2, 3], '40s'],
+          ['Review update', 'A dependency update bot opens a version bump for review and testing.', good('PR opened'), ['# Illustrative Dependabot pull request', 4]],
+        ],
+        body: [
+          'Most of your code is other people’s code. <b>Software composition analysis</b> compares your dependency list with databases of known vulnerabilities and tells you which libraries need an update.',
+          'Commit the lock file, install with <code>npm ci</code> so the build uses exactly those versions, and turn on Dependabot or Renovate so updates arrive as small, tested pull requests.',
+        ],
+        note: ['tip', 'Small, frequent updates are easier and safer than one huge upgrade after two years. Let the pipeline test each one.'],
+        changes: [['+', 'npm ci uses the exact lock file'], ['+', 'Updates arrive as pull requests']],
+        beats: [
+          { show: ['da', 'ds'], edges: [e('da', 'ds', 'scan')], flows: [go(['da', 'ds'], 'request', { count: 2, period: 1800 })] },
+          { show: ['da', 'ds', 'db'], edges: [e('da', 'ds'), e('ds', 'db', 'match')], flows: [go(['ds', 'db'], 'request', { count: 2, period: 1800 })], badges: { db: badge('1 match: lodash') } },
+          { show: ['da', 'ds', 'db', 'dp'], edges: [e('ds', 'db'), e('db', 'dp', 'patched version')], states: { dp: 'ok' }, flows: [go(['db', 'dp'], 'response', { count: 2, period: 1800 })], badges: { dp: badge('PR #218: bump lodash') } },
+        ],
+        lines: ['$ npm ci', 'added 812 packages from the lock file', '$ npm audit --audit-level=high', '1 high severity vulnerability — fix available via `npm audit fix`', '# Dependabot opened: "Bump lodash from 4.17.15 to 4.17.21"'],
+        event: 'schedule', duration: '40 s',
+      }),
+      step({
+        short: 'Signing & SBOM', tag: 'technique', title: 'Sign artifacts and keep an SBOM',
+        timeline: [
+          ['Inventory', 'Syft writes an SPDX inventory for the built image digest.', good('listed'), ['$ syft "$TESTED_IMAGE" -o spdx-json > sbom.json', '# TESTED_IMAGE contains the full digest']],
+          ['Sign', 'The workflow signs that digest with its CI identity.', good('signed'), ['$ cosign sign --yes "$TESTED_IMAGE"', '# Keep the SBOM with the release or attach it as an attestation']],
+          ['Verify', 'Deployment requires both a valid signature and the expected workflow identity.', good('verified'), ['$ cosign verify "$TESTED_IMAGE" \\', '  --certificate-identity "$EXPECTED_WORKFLOW" \\', '  --certificate-oidc-issuer https://token.actions.githubusercontent.com', '# EXPECTED_WORKFLOW is the trusted workflow identity'], '9s'],
+        ],
+        body: [
+          'A <b>signature</b> proves an artifact was built by your pipeline and not altered since. Sigstore’s <code>cosign</code> can sign keylessly using the pipeline’s own identity. Deploy only images whose signature verifies.',
+          'An <b>SBOM</b> (software bill of materials) lists every package inside the artifact. When a new vulnerability is announced you can answer “are we affected?” in seconds instead of days.',
+        ],
+        note: ['key', 'Build produces: artifact, signature, SBOM. Deploy verifies the signature before it runs anything.'],
+        changes: [['+', 'Image signed with cosign'], ['+', 'SBOM stored with the release']],
+        beats: [
+          { show: ['gi', 'gs'], edges: [e('gi', 'gs', 'inventory')], flows: [go(['gi', 'gs'], 'request', { count: 2, period: 1800 })], badges: { gs: badge('312 packages listed') } },
+          { show: ['gi', 'gs', 'gc'], edges: [e('gi', 'gs'), e('gs', 'gc', 'sign')], flows: [go(['gs', 'gc'], 'handshake', { count: 2, period: 1800 })], badges: { gc: badge('signed by the pipeline') } },
+          { show: ['gi', 'gs', 'gc', 'gv'], edges: [e('gs', 'gc'), e('gc', 'gv', 'verify')], states: { gv: 'ok' }, flows: [go(['gc', 'gv'], 'response', { count: 2, period: 1800 })], badges: { gv: badge('unsigned images refused', 'green', 'lock') } },
+        ],
+        lines: ['$ syft ghcr.io/acme/web:1.4.2 -o spdx-json > sbom.json', '$ cosign sign --yes ghcr.io/acme/web@sha256:9f2c1b7e…', '$ cosign verify ghcr.io/acme/web@sha256:9f2c1b7e… \\', '    --certificate-identity-regexp "^https://github.com/acme/web/" \\', '    --certificate-oidc-issuer https://token.actions.githubusercontent.com', 'Verification for ghcr.io/acme/web@sha256:9f2c… — The cosign claims were validated'],
+        event: 'release', duration: '9 s',
+      }),
+      step({
+        short: 'Recap', tag: 'recap', title: 'Recap',
+        timeline: [
+          ['Constrain', 'Short-lived credentials and scoped tokens limit what each job can access.', good('scoped'), ['# Limit permissions per job', '# Issue credentials only when the job needs them'], '—', { scene: 0, show: ['r1', 'r2'] }],
+          ['Protect inputs', 'Dependency review and signing link a checked build to its artifact.', good('signed'), ['# Audit locked dependencies', '# Sign the published digest'], '—', { scene: 0, show: ['r1', 'r2', 'r3', 'r4'] }],
+          ['Verify release', 'The deployment gate verifies the expected signature before promoting the image.', good('hardened'), [0, 1], '—', { scene: 0 }],
+        ],
+        body: [
+          'Keep <b>secrets</b> out of code and short-lived, give pipelines <b>least privilege</b> with pinned actions, scan <b>dependencies</b>, and <b>sign</b> what you build with an SBOM so deploys can verify it.',
+          'Last topic: how to release the verified artifact without breaking users.',
+        ],
+        note: ['key', 'Every link in the chain from source to production should be protected and verifiable.'],
+        beats: [recap()],
+        lines: ['secrets → permissions → dependencies → signing → verify', '# the pipeline is part of production'],
+        event: 'push', duration: '—',
+      }),
+    ],
+  }),
+};

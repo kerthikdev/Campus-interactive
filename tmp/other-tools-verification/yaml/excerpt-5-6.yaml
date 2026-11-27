@@ -1,0 +1,6 @@
+- name: run-tests
+  container:
+    image: "node:24"
+    workingDir: /work
+    volumeMounts: [{name: source, mountPath: /work}]
+    command: [sh, -c, "npm ci && npm test"]

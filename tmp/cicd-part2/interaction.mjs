@@ -1,0 +1,103 @@
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright';
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport:{width:1440,height:900} });
+const errors = [];
+page.on('pageerror', error => errors.push(error.message));
+page.on('console', entry => {if(entry.type()==='error') errors.push(entry.text());});
+const root = 'http://127.0.0.1:4195/cicd/';
+const route = root + '#/jenkins/1';
+const view = p => p.locator('#stage-svg').getAttribute('viewBox');
+try {
+  await page.goto(route);
+  await page.locator('#diagram-zoom').waitFor();
+  await page.keyboard.press('Space');
+  assert.equal(await page.locator('#pause-btn').getAttribute('aria-pressed'),'true');
+  const start = await view(page);
+  await page.keyboard.press('.');
+  const during = await view(page);
+  await page.waitForTimeout(650);
+  assert.notEqual(await view(page),start);
+  assert.notEqual(await view(page),during);
+
+  await page.locator('#zoom-in').click();
+  const zoomed = await view(page);
+  await page.locator('#next-beat').click();
+  await page.waitForTimeout(650);
+  assert.equal(await view(page),zoomed);
+  await page.locator('#zoom-fit').click();
+  await page.waitForTimeout(650);
+  assert.notEqual(await view(page),zoomed);
+  const repo = page.locator('.node[data-id=step1A]');
+  await repo.hover();
+  assert.match(await page.locator('.edge[data-from=step1A]').first().getAttribute('class'),/is-connected/);
+  await repo.click();
+  assert.match(await page.locator('#diagram-node-note').textContent(),/webhook/);
+  await page.keyboard.press('Escape');
+  assert.ok(await page.locator('#diagram-node-card').isHidden());
+
+  await page.locator('#learn-view').evaluate(pane=>pane.scrollTop=0);
+  const rect = await page.locator('#stage-svg').boundingBox();
+  const [x,y] = [rect.x + rect.width/2,rect.y + rect.height/2+45];
+  await page.mouse.move(x,y);
+  const fitted = await view(page);
+  await page.mouse.wheel(0,60);
+  await page.waitForTimeout(85);
+  assert.ok(await page.locator('#learn-view').evaluate(pane=>pane.scrollTop>0));
+  assert.equal(await view(page),fitted);
+  await page.keyboard.down('Control');
+  await page.mouse.wheel(0,-100);
+  await page.keyboard.up('Control');
+  await page.waitForTimeout(90);
+  const wheel = await view(page);
+  assert.notEqual(wheel,fitted);
+  await page.mouse.move(x,y);
+  await page.mouse.down();
+  await page.mouse.move(x+65,y+25,{steps:7});
+  await page.mouse.up();
+  assert.notEqual(await view(page),wheel);
+
+  await page.locator('#transcript-toggle').click();
+  assert.ok(await page.locator('#term-card').isVisible());
+  await page.reload();
+  assert.ok(await page.locator('#term-card').isVisible());
+  await page.locator('#transcript-toggle').click();
+  await page.locator('#diagram-speed').selectOption('1.5');
+  await page.locator('.beat-chip').nth(4).click();
+  const begin = Date.now();
+  await page.locator('#pause-btn').click();
+  await page.waitForFunction(()=>document.querySelector('#diagram-progress').value===6);
+  const elapsed = Date.now()-begin;
+  assert.ok(elapsed>1350&&elapsed<2400,'speed elapsed '+elapsed);
+  await page.locator('#pause-btn').getByText('Replay').waitFor();
+  await page.locator('#pause-btn').click();
+  assert.equal(await page.locator('#diagram-progress').getAttribute('value'),'1');
+
+  await page.locator('.beat-chip').last().click();
+  await page.locator('#full-btn').click();
+  await page.waitForFunction(()=>Boolean(document.fullscreenElement));
+  await page.waitForTimeout(620);
+  const full = await page.locator('#stage-svg').boundingBox();
+  assert.ok(full.height>=610);
+  await page.screenshot({ path:'tmp/cicd-part2/after/jenkins-fullscreen.png' });
+
+  const phone = await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true,reducedMotion:'reduce'});
+  phone.on('pageerror', error=>errors.push(error.message));
+  await phone.goto(route);
+  await phone.locator('.beat-chip').nth(1).tap();
+  const canvas = phone.locator('#stage-svg');
+  await canvas.scrollIntoViewIfNeeded();
+  const box = await canvas.boundingBox();
+  const initial = await view(phone);
+  const client = await phone.context().newCDPSession(phone);
+  const px = Math.round(box.x+box.width/2), py = Math.round(box.y+box.height/2);
+  await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:px-24,y:py,id:1},{x:px+24,y:py,id:2}]});
+  for(let i=1;i<=4;i++){
+    await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:px-24-i*11,y:py,id:1},{x:px+24+i*11,y:py,id:2}]});
+  }
+  await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  assert.notEqual(await view(phone),initial);
+  assert.equal(await phone.locator('.packet').count(),0);
+  assert.deepEqual(errors,[]);
+  console.log('Follow, click, hover, Fit, wheel, drag, pinch, transcript, speed, replay, reduced motion and fullscreen',full.height);
+} finally { await browser.close(); }

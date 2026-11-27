@@ -1,0 +1,164 @@
+@Overview|Workflows in your repository|Pull request
+P GitHub Actions runs workflows stored in <code>.github/workflows/</code>. An event such as a pull request starts a workflow, which contains jobs, and each job runs ordered steps on a hosted or self-hosted runner.
+P Asha’s checkout pull request must earn a passing status for its proposed revision. Ben makes that check required for main so a missing or failed result blocks merging, while healthy changes can proceed.
+T Events start workflows. Required status checks enforce the merge decision.
+C + Run checkout tests on pull requests
+C + Require their result before merging
+N A file|Pull request|The pull request supplies the proposed checkout revision and the event that can start CI.
+N B file|Workflow file|The tracked YAML declares the pull request trigger, job and runner image.
+N C worker|Hosted runner|GitHub provisions a runner for the job and captures the commands’ results.
+N F log|Job result|The check reports the test outcome for the proposed revision.
+N E gateway|Branch rule|The branch rule requires the named check and blocks a failing or missing result.
+L AB event
+L BC run
+L CF report
+L FE enforce
+F Error|No checks|An unchecked pull request merges and breaks the checkout refresh test.|AE|E|No required check|prChecks|! No checks found in example PR 42
+F File|CI defined|Asha adds a workflow under .github/workflows with a job that runs checkout tests.|AB|B|Tracked workflow|runList|# Example file: .github/workflows/ci.yml
+F Event|Run queued|Opening the updated pull request triggers the configured workflow.|AB|AB|PR event|runList|queued  checkout CI  pull_request  example run 4200
+F Runner|Job running|GitHub assigns the checkout job to a hosted Linux runner.|ABC|BC|Hosted Linux|runView|# Example runner: ubuntu-latest
+F Report|Check posted|The runner attaches its test result to the pull request’s current revision.|ABCF|CF|Result attached|prChecks|checkout-ci  pass
+F Protect|Merge guarded|Ben requires the checkout check for main. A different pull request with a failed test stays blocked.|ABCFE|FE|Required check|prChecks|checkout-ci  fail  (alternate PR, merge blocked)
+
+@Workflow file|Order workflow jobs explicitly|Workflow update
+P GitHub Actions workflow YAML uses <code>on</code> to select events and <code>jobs</code> to define units of work. Each job chooses a runner with <code>runs-on</code> and executes the ordered actions or commands in <code>steps</code>.
+P Separate jobs can run in parallel. Asha declares <code>needs: test</code> in the deploy job so it waits for a successful test result. The run view shows when test completes and whether deploy starts or skips.
+T Make a job dependency explicit with needs.
+C + Make deploy depend on the test job
+C + Verify the dependency in the run view
+N A file|Event|The workflow’s on key selects which repository events create a run.
+N B file|Jobs map|The jobs map names test and deploy as independently scheduled units.
+N C worker|Test job|The test job runs checkout commands in order on the declared runner.
+N F server|Deploy job|Deployment must wait for its named test dependency.
+N E gateway|Needs gate|The needs relationship admits deployment after the test job succeeds.
+N D log|Run view|The run records which jobs were scheduled, blocked, skipped or completed.
+L AB trigger
+L BC job
+L BF early
+L CE pass
+L EF unblock
+L ED verify
+F Error|Out of order|Deploy starts while tests are running because the jobs had no dependency.|BF|BF|Tests bypassed|runView|! Example job order: deploy started before test finished
+F Trigger|Event set|Select the push event for this checkout workflow.|AB|AB|Push selected|runView|on: [push]
+F Jobs|Jobs declared|Define the test and deploy job IDs under the same jobs map.|ABC|B|Test and deploy|runView|# YAML fragment: jobs: {test: …, deploy: …}
+F Steps|Test ready|Supply a hosted runner and the steps that run checkout tests.|ABC|BC|Ordered steps|runView|runs-on: ubuntu-latest~steps: [{run: npm test}]
+F Needs|Deploy waiting|Declare the direct test dependency in the deployment job before attempting release.|ABCEF|CE|Needs test|runView|# Inside the deploy job: needs: test
+F Check|Order verified|The example run confirms test finishes before the deploy job starts.|ABCDEF|ED|After test passes|runView|test     success~deploy   success (started after test)
+
+@Actions|Review and pin reusable actions|Action update
+P An action performs one task within a job. Checkout fetches the repository, setup-node selects a Node.js version and can cache npm downloads, and upload-artifact saves the build result for later inspection.
+P A moving tag can change the code your workflow executes. Review the action source, then use the full commit SHA for a reviewed revision. The displayed placeholder must be replaced with a real 40-character SHA from the action’s repository.
+T A full commit SHA pins the exact action revision you reviewed.
+C - Stop relying on tags that can move
+C + Fetch source, set up Node 24 and save the build with reviewed actions
+N A file|Action source|The repository shows the action code that will run and which revisions are available to pin.
+N B gateway|Review|Asha and Ben review the action’s behavior, permissions and source revision before adoption.
+N C file|Checkout|This action places the repository contents in the runner’s workspace.
+N F worker|Setup Node|This action selects Node.js 24 and can cache downloaded npm data.
+N E pkg|Artifact upload|This action stores the specified build output for later jobs or troubleshooting.
+N D storage|Pinned refs|Each action entry records the full SHA of its approved revision.
+L AB inspect
+L BC fetch
+L CF prep
+L FE save
+L ED pin
+F Error|Tag moved|An action tag points to different code and a formerly passing checkout job changes behavior.|A|A|Mutable tag|runView|! Example: action behavior changed after its tag moved
+F Review|Source checked|Inspect the action’s repository and record the intended commits for review.|AB|AB|Review revisions|runView|# Look up each full commit SHA in the action’s source
+F Checkout|Code fetched|The checkout action fetches the repository revision into the runner’s workspace.|ABC|BC|Source ready|runView|- uses: actions/checkout@<full-commit-sha>
+F Node|Node prepared|Set up Node.js 24 with npm download caching, then install from the lockfile.|ABCF|CF|Node 24 and npm|npmCi|- uses: actions/setup-node@<full-commit-sha>~  with: {node-version: '24', cache: npm}
+F Upload|Archive saved|Upload only the intended checkout dist output as an artifact.|ABCFE|FE|Dist retained|runView|- uses: actions/upload-artifact@<full-commit-sha>~  with: {name: checkout-1.4.1, path: dist/}
+F Pin|Refs approved|Record the three reviewed full SHAs so the next run can execute the same action revisions.|ABCFED|ED|Full SHA pins|runView|# Replace each placeholder with its action’s reviewed full commit SHA
+
+@Secrets|Keep deployment secrets behind approval|Production deploy
+P A fork pull request normally does not receive repository or environment secrets. Run tests without secrets on the pull request, then deploy from a trusted revision after merge in a separate job.
+P Scope a deployment secret to the production environment, with reviewer protection where supported, and grant the workflow only the permissions it needs. For compatible cloud services, prefer OpenID Connect so the approved job can request a short-lived identity.
+T Keep untrusted pull request code away from jobs that can use deployment credentials.
+C - Separate fork checks from credentialed deployment
+C + Require review for the protected production environment
+N A file|Fork PR|The fork contains outside code and must run with the limited privileges of an untrusted checkout check.
+N B worker|PR checks|The test job runs npm without deployment credentials or production access.
+N C auth|Env secret|The production environment supplies deployment credentials to a job after applicable protection rules pass.
+N F gateway|Reviewer gate|The workflow waits for separate approval before the trusted job can use production credentials.
+N E server|Deploy job|Only the trusted, approved deployment uses the environment identity.
+N D log|Run log|The console log shows a redacted example result while the job avoids printing credentials.
+L AB test
+L BC separate
+L CF protect
+L FE approve
+L ED audit
+F Error|Secret absent|An attempted deploy from a fork has no deployment token and is rejected.|A|A|Fork has no token|runView|! Example deploy stopped: DEPLOY_TOKEN unavailable
+F Split|PR safe|Keep fork checkout checks in a separate, secret-free test job.|AB|AB|Tests need no key|npmTest|# Example PR workflow: permissions: {contents: read}
+F Scope|Secret scoped|Store the token in the production environment from a trusted maintainer session.|ABC|C|Production scope|envSecret|# Example: secret input hidden
+F Review|Approval needed|The trusted deployment job declares its environment and waits for a reviewer.|ABCF|CF|Awaiting reviewer|runView|environment: production
+F Deploy|Approved|The approved job deploys using its scoped identity. Prefer a short-lived OIDC token where supported.|ABCFE|FE|Trusted revision|runView|# Example OIDC job permissions: id-token: write and contents: read
+F Audit|Log checked|Inspect the result without printing any token and confirm the final output contains only redaction.|ABCFED|ED|Redacted log|runView|# Example redaction: ****
+
+@Matrix|Test every supported runtime|Node matrix
+P Checkout’s tests pass on Node.js 24, but some users still run Node.js 22. A GitHub Actions matrix expands one job definition into separate jobs for each supported Node version.
+P Use <code>fail-fast: false</code> to keep the other matrix runs going after one fails. This gives Asha and Ben evidence about both runtimes before they fix the compatibility issue and rerun the tests.
+T Matrix-test the versions your project actually supports.
+C + Test checkout on Node 22 and Node 24
+C + Keep compatibility evidence from both jobs
+N A file|Workflow|The workflow declares the version list and matrix failure policy for checkout.
+N B gateway|Matrix|The matrix expands one test job into independent jobs for each Node version.
+N C worker|Node 24|This matrix job represents the newer checkout development runtime.
+N E worker|Node 22|This separate matrix job exposes the incompatible code on the older supported runtime.
+N F log|Both results|The run report shows the results of the two independently scheduled test jobs.
+L AB expand
+L BC 24
+L BE 22
+L CF report
+L EF report
+F Error|Coverage gap|One passing Node 24 job misses the checkout compatibility failure that Node 22 users hit.|A|A|Node 22 untested|runView|! Example support bug reproduced on Node 22
+F List|Matrix set|Declare Node.js 22 and 24 as the two supported versions to test.|AB|AB|Two versions|runView|strategy: {matrix: {node: [22, 24]}}
+F Fan|Jobs created|GitHub schedules a distinct checkout test job for each matrix value.|ABCE|BC|Node jobs start|runView|# setup-node input: node-version: ${{ matrix.node }}
+F Fail|One job red|The Node 22 job fails. With fail-fast disabled, GitHub lets the Node 24 result finish.|ABCEF|EF|Node 22 failed|runView|# Under strategy: fail-fast: false~Node 22 fail, Node 24 pass
+F Fix|Patch tested|Asha fixes the compatibility issue and reruns the two versions on the new revision.|ABCE|BE|New revision|npmTest|PASS cart refresh on corrected Node 22 build
+F Pass|Both green|Confirm that the Node 22 and Node 24 jobs pass for the same checkout revision.|ABCEF|CF|Both tests pass|runView|Node 22 success~Node 24 success
+
+@Reusable|Share a versioned workflow|Workflow reuse
+P Duplicate workflow files can drift across related repositories. A reusable workflow uses <code>workflow_call</code> to declare its inputs and secrets, then lets other workflows invoke it as a job.
+P Asha and Ben keep both checkout callers on the same reviewed version and test a new release before switching references. A composite action bundles steps inside a job, whereas a reusable workflow can define multiple jobs.
+T Reuse workflow jobs at the job boundary and composite actions at the step boundary.
+C - Replace duplicated workflow copies
+C + Promote a tested workflow version explicitly
+N A file|Web caller|The web workflow invokes the shared Node CI workflow as a job.
+N D file|API caller|The API workflow uses the same shared version and supplies its declared inputs.
+N B storage|Shared YAML|The reusable workflow declares workflow_call and defines the jobs for Node CI.
+N C gateway|Call contract|Named inputs and declared secrets define what callers can send to the shared workflow.
+N F worker|Caller runs|Check runs from both repositories prove that the shared workflow works for their code.
+N E file|New version|A reviewed release version can be rolled out by editing the pin in each caller.
+L AB calls
+L DB calls
+L BC define
+L CF execute
+L FE promote
+F Error|Copies drift|The web workflow gets the checkout patch but the copied API workflow still uses old logic.|AD|D|API copy stale|runList|! Example API workflow still runs stale tests
+F Share|Call enabled|Move common jobs to one reusable workflow file and declare the workflow_call trigger.|ABD|AB|Shared YAML|runView|on: {workflow_call: {}}
+F Contract|Inputs typed|Declare an input type and any secrets the workflow genuinely needs before adapting callers.|ABCD|BC|Inputs and secrets|runView|# Under workflow_call: inputs: {node: {type: string}}~# secrets: {deploy_token: {required: false}}
+F Call|Pins in place|Both repos call the shared file at v1 as a job and use declared values for their inputs.|ABCD|DB|Call as a job|runView|uses: org/repo/.github/workflows/node-ci.yml@v1~with: {node: '24'}
+F Verify|Both callers OK|Run both callers and verify that each obtains the shared workflow’s checks on its own revision.|ABCDF|CF|Two runs pass|runView|web checkout success~API checkout success
+F Upgrade|v2 reviewed|Test v2, then update the caller references deliberately through review.|ABCFED|FE|Version promoted|runView|# Example: callers roll from @v1 to reviewed @v2
+
+@Recap|Recap|Checkout CI
+P A pull request starts a workflow whose jobs declare their execution order. Review each action and pin its full SHA so a moving reference cannot silently change checkout’s release checks.
+P Use trusted workflows for protected environments, test all supported runtimes, and share reviewed workflow versions. With those pieces in place, Asha and Ben can trace checkout 1.4.1 through a consistent check in both repositories.
+T Trace the workflow from its event to reviewed, reproducible results.
+C + Keep checks ordered, pinned, protected and reusable
+N A file|Event|The event selects the checkout revision and causes a workflow run to be created.
+N B gateway|Ordered jobs|The needs relationship keeps deployment waiting for its required tests.
+N C pkg|Pinned action|The action’s full commit SHA preserves the revision reviewed by the team.
+N F auth|Protected secret|The credential is scoped to a trusted deployment job with environment protection.
+N E worker|Runtime matrix|Independent matrix jobs test the same checkout revision on the two supported Node versions.
+N D storage|Shared workflow|A versioned workflow gives both checkout repositories consistent CI results.
+L AB needs
+L BC use
+L CF protect
+L FE validate
+L ED reuse
+F Error|Bad run|The first workflow run starts deploy too early and its checkout regression check fails.|A|A|Release blocked|runView|! FAIL cart missing after refresh
+F Order|Dependency set|Require the test job’s result before the deployment job can proceed.|AB|AB|Test before deploy|runView|# In the deploy job: needs: test
+F Pin|Action reviewed|Pin the full SHA for the reviewed action source used by checkout jobs.|ABC|BC|Immutable pin|runView|uses: actions/checkout@<full-commit-sha>
+F Scope|Secret protected|An approved, trusted deployment job receives its environment scope.|ABCF|CF|Protected job|runView|environment: production
+F Matrix|Runtimes pass|The run verifies checkout on both Node.js 22 and Node.js 24.|ABCFE|FE|Two versions pass|runView|Node 22 success~Node 24 success
+F Share|Template verified|Both checkout callers pass with the reviewed shared workflow version.|ABCFED|ED|Both repos green|runList|# Example summary: checkout 1.4.1 checks passed in both callers

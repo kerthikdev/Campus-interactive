@@ -1,0 +1,6 @@
+kind: PipelineRun
+spec:
+  pipelineRef: {name: checkout}
+  workspaces:
+    - name: source
+      persistentVolumeClaim: {claimName: checkout-src}

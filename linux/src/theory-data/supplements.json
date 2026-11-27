@@ -1,0 +1,445 @@
+{
+  "m02": {
+    "m02/interactive-basics/s1": {
+      "markdown": "# Everything is a file\n\nLinux represents ordinary files, devices and many kernel interfaces as paths. Which path you open matters: a regular file stores bytes, while a device or virtual interface can produce or consume them.\n\nUse /dev/null to discard output and /proc to read live system information where it is available. Device files and virtual files can behave differently from regular files.\n\n$ echo discard > /dev/null; uname -s\nLinux\n\n$ stat -c %F /dev/null\ncharacter special file\n\n$ cat /etc/hostname\nweb01",
+      "headings": [
+        {
+          "depth": 2,
+          "id": "worked-examples",
+          "label": "Worked examples"
+        }
+      ],
+      "html": "<p>Linux represents ordinary files, devices and many kernel interfaces as paths. Which path you open matters: a regular file stores bytes, while a device or virtual interface can produce or consume them.</p><p>Use <code>/dev/null</code> to discard output and <code>/proc</code> to read live system information where it is available. Device files and virtual files can behave differently from regular files.</p><h2 id=\"worked-examples\">Worked examples</h2><pre><code>$ echo discard &gt; /dev/null; uname -s\nLinux\n\n$ stat -c %F /dev/null\ncharacter special file\n\n$ cat /etc/hostname\nweb01</code></pre><p><a href=\"#/basics/6\">Open the animated lesson and practice</a></p><p><a href=\"#/practice/theory/m02/p1/s1\">Read the related syllabus reference</a></p>"
+    },
+    "m02/interactive-commands/s1": {
+      "markdown": "# Pipes & redirection\n\nA pipe connects the standard output of one program to the standard input of the next. Redirection connects a stream to a file: > replaces it, >> appends, < reads it and 2> captures standard error.\n\nOperators are applied left to right, so >output 2>&1 sends both streams to the file. Check the intended destination before overwriting it.\n\n$ cat events.log | grep ERROR > errors.txt\n\n$ echo Reviewed >> todo.txt\n\n$ ls absent.txt 2> failure.txt",
+      "headings": [
+        {
+          "depth": 2,
+          "id": "worked-examples",
+          "label": "Worked examples"
+        }
+      ],
+      "html": "<p>A pipe connects the standard output of one program to the standard input of the next. Redirection connects a stream to a file: <code>&gt;</code> replaces it, <code>&gt;&gt;</code> appends, <code>&lt;</code> reads it and <code>2&gt;</code> captures standard error.</p><p>Operators are applied left to right, so <code>&gt;output 2&gt;&amp;1</code> sends both streams to the file. Check the intended destination before overwriting it.</p><h2 id=\"worked-examples\">Worked examples</h2><pre><code>$ cat events.log | grep ERROR &gt; errors.txt\n\n$ echo Reviewed &gt;&gt; todo.txt\n\n$ ls absent.txt 2&gt; failure.txt</code></pre><p><a href=\"#/commands/5\">Open the animated lesson and practice</a></p><p><a href=\"#/practice/theory/m02/p4/s1\">Read the related syllabus reference</a></p>"
+    },
+    "m02/interactive-commands/s2": {
+      "markdown": "# Wildcards & quoting\n\nBash expands unquoted *, ? and bracket patterns into matching pathnames before launching a command. Hidden names need an explicit leading dot unless shell options say otherwise.\n\nQuote a filename with spaces to pass one argument. Quoting a glob makes it literal. Verify the matches with a read-only command before using any wildcard to make changes.\n\n$ cat ?.log\nalpha\nbeta\n\n$ cat \"daily report.txt\" > summary.txt\n\n$ cat [ab].log > merged.txt",
+      "headings": [
+        {
+          "depth": 2,
+          "id": "worked-examples",
+          "label": "Worked examples"
+        }
+      ],
+      "html": "<p>Bash expands unquoted <code>*</code>, <code>?</code> and bracket patterns into matching pathnames before launching a command. Hidden names need an explicit leading dot unless shell options say otherwise.</p><p>Quote a filename with spaces to pass one argument. Quoting a glob makes it literal. Verify the matches with a read-only command before using any wildcard to make changes.</p><h2 id=\"worked-examples\">Worked examples</h2><pre><code>$ cat ?.log\nalpha\nbeta\n\n$ cat \"daily report.txt\" &gt; summary.txt\n\n$ cat [ab].log &gt; merged.txt</code></pre><p><a href=\"#/commands/6\">Open the animated lesson and practice</a></p><p><a href=\"#/practice/theory/m02/p8/s1\">Read the related syllabus reference</a></p>"
+    },
+    "m02/interactive-commands/s3": {
+      "markdown": "# Viewing files\n\nhead reads from the start and tail from the end. Use -n to choose the number of lines. Interactive less can page or search a large file without editing it.\n\nIn a real terminal use / to search in less and q to exit. The virtual lab returns the file text for inspection rather than running the full-screen pager.\n\n$ head -n 2 events.log\nBOOT\nINFO started\n\n$ tail -n 2 events.log > handoff.txt\n\n$ less events.log\nBOOT\nINFO started\nERROR disk\nERROR network\nREADY",
+      "headings": [
+        {
+          "depth": 2,
+          "id": "worked-examples",
+          "label": "Worked examples"
+        }
+      ],
+      "html": "<p><code>head</code> reads from the start and <code>tail</code> from the end. Use <code>-n</code> to choose the number of lines. Interactive <code>less</code> can page or search a large file without editing it.</p><p>In a real terminal use <kbd>/</kbd> to search in less and <kbd>q</kbd> to exit. The virtual lab returns the file text for inspection rather than running the full-screen pager.</p><h2 id=\"worked-examples\">Worked examples</h2><pre><code>$ head -n 2 events.log\nBOOT\nINFO started\n\n$ tail -n 2 events.log &gt; handoff.txt\n\n$ less events.log\nBOOT\nINFO started\nERROR disk\nERROR network\nREADY</code></pre><p><a href=\"#/commands/7\">Open the animated lesson and practice</a></p><p><a href=\"#/practice/theory/m02/p4/s1\">Read the related syllabus reference</a></p>"
+    },
+    "m02/interactive-commands/s4": {
+      "markdown": "# Chaining & shortcuts\n\n&& runs the next command only after success, || only after failure, and ; regardless of the earlier exit status. The shell evaluates these operators using exit codes.\n\nCreate interactive shortcuts with alias. In a real Bash session, Tab completes names, Ctrl+C interrupts the foreground command, Ctrl+D sends end-of-input, and Ctrl+L clears the display.\n\n$ mkdir build && cd build && pwd\n/home/alex/build\n\n$ alias summary='tail -n 2 events.log'\n$ summary\nERROR network\nREADY\n\n$ ls missing.txt || echo Missing > fallback.txt\n! ls: cannot access 'missing.txt': No such file or directory",
+      "headings": [
+        {
+          "depth": 2,
+          "id": "worked-examples",
+          "label": "Worked examples"
+        }
+      ],
+      "html": "<p><code>&amp;&amp;</code> runs the next command only after success, <code>||</code> only after failure, and <code>;</code> regardless of the earlier exit status. The shell evaluates these operators using exit codes.</p><p>Create interactive shortcuts with <code>alias</code>. In a real Bash session, Tab completes names, Ctrl+C interrupts the foreground command, Ctrl+D sends end-of-input, and Ctrl+L clears the display.</p><h2 id=\"worked-examples\">Worked examples</h2><pre><code>$ mkdir build &amp;&amp; cd build &amp;&amp; pwd\n/home/alex/build\n\n$ alias summary='tail -n 2 events.log'\n$ summary\nERROR network\nREADY\n\n$ ls missing.txt || echo Missing &gt; fallback.txt\n! ls: cannot access 'missing.txt': No such file or directory</code></pre><p><a href=\"#/commands/10\">Open the animated lesson and practice</a></p><p><a href=\"#/practice/theory/m02/p16/s1\">Read the related syllabus reference</a></p>"
+    },
+    "m02/interactive-files/s1": {
+      "markdown": "# Inspect: ls, stat & file\n\nls -l lists modes, owners and size. stat exposes exact metadata such as an inode and timestamps. file examines contents so a filename extension need not match the actual type.\n\nFilesystem flags add another control. lsattr shows flags such as immutable and append-only on supported filesystems. Use chattr only on the intended file and with the appropriate privileges.\n\n$ file run.txt\nrun.txt: script, ASCII text executable\n\n$ ls -l owned.txt\n$ stat -c %a owned.txt\n644\n\n$ sudo chattr +i owned.txt\n$ lsattr owned.txt\n----i---------e------- owned.txt",
+      "headings": [
+        {
+          "depth": 2,
+          "id": "worked-examples",
+          "label": "Worked examples"
+        }
+      ],
+      "html": "<p><code>ls -l</code> lists modes, owners and size. <code>stat</code> exposes exact metadata such as an inode and timestamps. <code>file</code> examines contents so a filename extension need not match the actual type.</p><p>Filesystem flags add another control. <code>lsattr</code> shows flags such as immutable and append-only on supported filesystems. Use <code>chattr</code> only on the intended file and with the appropriate privileges.</p><h2 id=\"worked-examples\">Worked examples</h2><pre><code>$ file run.txt\nrun.txt: script, ASCII text executable\n\n$ ls -l owned.txt\n$ stat -c %a owned.txt\n644\n\n$ sudo chattr +i owned.txt\n$ lsattr owned.txt\n----i---------e------- owned.txt</code></pre><p><a href=\"#/files/4\">Open the animated lesson and practice</a></p><p><a href=\"#/practice/theory/m02/p4/s1\">Read the related syllabus reference</a></p>"
+    },
+    "m02/interactive-files/s2": {
+      "markdown": "# Editing: nano & Vim\n\nNano is a modeless editor: type to edit, Ctrl+O writes the file and Ctrl+X exits. In Vim, i enters insert mode and Esc returns to normal mode. :wq writes and exits.\n\nCheck the file after saving and use :q! in Vim to discard unintended changes. The virtual terminal supports basic open/save work and a deterministic batch form for automated checking.\n\n$ printf '%s\\n' reviewed | nano notes-draft.txt\n\n$ printf '%s\\n' READY | vim -es -c 'read /dev/stdin' -c '1delete' -c wq status.txt\n\n$ printf '%s\\n' MODE=review | nano settings.env",
+      "headings": [
+        {
+          "depth": 2,
+          "id": "worked-examples",
+          "label": "Worked examples"
+        }
+      ],
+      "html": "<p>Nano is a modeless editor: type to edit, Ctrl+O writes the file and Ctrl+X exits. In Vim, <kbd>i</kbd> enters insert mode and <kbd>Esc</kbd> returns to normal mode. <code>:wq</code> writes and exits.</p><p>Check the file after saving and use <code>:q!</code> in Vim to discard unintended changes. The virtual terminal supports basic open/save work and a deterministic batch form for automated checking.</p><h2 id=\"worked-examples\">Worked examples</h2><pre><code>$ printf '%s\\n' reviewed | nano notes-draft.txt\n\n$ printf '%s\\n' READY | vim -es -c 'read /dev/stdin' -c '1delete' -c wq status.txt\n\n$ printf '%s\\n' MODE=review | nano settings.env</code></pre><p><a href=\"#/files/5\">Open the animated lesson and practice</a></p><p><a href=\"#/practice/theory/m02/p3/s1\">Read the related syllabus reference</a></p>"
+    },
+    "m02/interactive-files/s3": {
+      "markdown": "# Links: ln & ln -s\n\nA hard link adds a pathname for an existing inode on the same filesystem. Both names address the same bytes, and removing one name leaves the other usable.\n\nA symbolic link stores another path. A relative target is interpreted from the link’s directory. Removing or moving the target can leave the symbolic link dangling.\n\n$ ln -s notes.txt current-note\n\n$ ln notes.txt notes-alias\n$ stat -c %h notes-alias\n2\n\n$ ln -sfn notes.txt current\n$ cat current\nbuy milk\ndeploy at 5pm\ncall the bank",
+      "headings": [
+        {
+          "depth": 2,
+          "id": "worked-examples",
+          "label": "Worked examples"
+        }
+      ],
+      "html": "<p>A hard link adds a pathname for an existing inode on the same filesystem. Both names address the same bytes, and removing one name leaves the other usable.</p><p>A symbolic link stores another path. A relative target is interpreted from the link’s directory. Removing or moving the target can leave the symbolic link dangling.</p><h2 id=\"worked-examples\">Worked examples</h2><pre><code>$ ln -s notes.txt current-note\n\n$ ln notes.txt notes-alias\n$ stat -c %h notes-alias\n2\n\n$ ln -sfn notes.txt current\n$ cat current\nbuy milk\ndeploy at 5pm\ncall the bank</code></pre><p><a href=\"#/files/8\">Open the animated lesson and practice</a></p><p><a href=\"#/practice/theory/m02/p9/s1\">Read the related syllabus reference</a></p>"
+    },
+    "m02/interactive-files/s4": {
+      "markdown": "# Archive: tar & gzip\n\nTar bundles multiple paths and their metadata into one archive. Use tar -czf to create a gzip-compressed archive and tar -tzf to list it before extracting.\n\nGzip compresses a byte stream. -k keeps the original file. Extract untrusted archives in an isolated destination and review entries before writing them.\n\n$ tar -czf project.tar.gz projects\n\n$ gzip -k notes.txt\n\n$ gzip -k notes.txt\n$ gzip -dc notes.txt.gz > recovered.txt",
+      "headings": [
+        {
+          "depth": 2,
+          "id": "worked-examples",
+          "label": "Worked examples"
+        }
+      ],
+      "html": "<p>Tar bundles multiple paths and their metadata into one archive. Use <code>tar -czf</code> to create a gzip-compressed archive and <code>tar -tzf</code> to list it before extracting.</p><p>Gzip compresses a byte stream. <code>-k</code> keeps the original file. Extract untrusted archives in an isolated destination and review entries before writing them.</p><h2 id=\"worked-examples\">Worked examples</h2><pre><code>$ tar -czf project.tar.gz projects\n\n$ gzip -k notes.txt\n\n$ gzip -k notes.txt\n$ gzip -dc notes.txt.gz &gt; recovered.txt</code></pre><p><a href=\"#/files/11\">Open the animated lesson and practice</a></p><p><a href=\"#/practice/theory/m02/p14/s1\">Read the related syllabus reference</a></p>"
+    }
+  },
+  "m01": {
+    "m01/interactive-basics/s2": {
+      "markdown": "# Users & privileges\n\nYour shell commonly uses $ for a regular prompt and # for a root prompt, but the prompt is configurable. Check the effective UID with id -u. UID 0 is root.\n\nsudo attempts an authorized command as another user, root by default. Run the smallest necessary command and return to ordinary privileges for everything else.\n\n$ id -u\n1000\n\n$ sudo id -u\n0\n\n$ sudo cat /root/maintenance.txt\nmaintenance approved",
+      "headings": [
+        {
+          "depth": 2,
+          "id": "worked-examples",
+          "label": "Worked examples"
+        }
+      ],
+      "html": "<p>Your shell commonly uses <code>$</code> for a regular prompt and <code>#</code> for a root prompt, but the prompt is configurable. Check the effective UID with <code>id -u</code>. UID 0 is root.</p><p><code>sudo</code> attempts an authorized command as another user, root by default. Run the smallest necessary command and return to ordinary privileges for everything else.</p><h2 id=\"worked-examples\">Worked examples</h2><pre><code>$ id -u\n1000\n\n$ sudo id -u\n0\n\n$ sudo cat /root/maintenance.txt\nmaintenance approved</code></pre><p><a href=\"#/basics/7\">Open the animated lesson and practice</a></p><p><a href=\"#/practice/theory/m01/p8/s1\">Read the related syllabus reference</a></p>"
+    },
+    "m01/interactive-users/s1": {
+      "markdown": "# Account files\n\n/etc/passwd records names, UID, primary GID, home and login shell. /etc/group maps group names to GIDs and lists supplementary members. NSS can also look up accounts from external directories.\n\n/etc/shadow stores password-aging data and password hashes or lock markers. Ordinary readers should use getent passwd or passwd -S for the account fields they actually need.\n\n$ getent passwd mei\nmei:x:1201:1201::/home/mei:/bin/bash\n\n$ stat -c %a /etc/shadow\n640\n\n$ getent group dev\ndev:x:2300:mei",
+      "headings": [
+        {
+          "depth": 2,
+          "id": "worked-examples",
+          "label": "Worked examples"
+        }
+      ],
+      "html": "<p><code>/etc/passwd</code> records names, UID, primary GID, home and login shell. <code>/etc/group</code> maps group names to GIDs and lists supplementary members. NSS can also look up accounts from external directories.</p><p><code>/etc/shadow</code> stores password-aging data and password hashes or lock markers. Ordinary readers should use <code>getent passwd</code> or <code>passwd -S</code> for the account fields they actually need.</p><h2 id=\"worked-examples\">Worked examples</h2><pre><code>$ getent passwd mei\nmei:x:1201:1201::/home/mei:/bin/bash\n\n$ stat -c %a /etc/shadow\n640\n\n$ getent group dev\ndev:x:2300:mei</code></pre><p><a href=\"#/users/2\">Open the animated lesson and practice</a></p><p><a href=\"#/practice/theory/m01/p5/s1\">Read the related syllabus reference</a></p>"
+    },
+    "m01/interactive-users/s2": {
+      "markdown": "# sudo & sudoers\n\nSudo evaluates policy before running a command. Keep administration commands narrow and review the exact user, target identity and command in the policy.\n\nUse visudo to edit in production and visudo -c to validate. For isolated drop-ins use -f to check a named file as well as reviewing how the main file includes it.\n\n$ sudo visudo -c\n/etc/sudoers: parsed OK\n\n$ sudo id -u\n0\n\n$ printf '%s\\n' 'mei ALL=(root) /usr/bin/id' | sudo tee /etc/sudoers.d/40-lab\n$ sudo visudo -c -f /etc/sudoers.d/40-lab\n/etc/sudoers.d/40-lab: parsed OK",
+      "headings": [
+        {
+          "depth": 2,
+          "id": "worked-examples",
+          "label": "Worked examples"
+        }
+      ],
+      "html": "<p>Sudo evaluates policy before running a command. Keep administration commands narrow and review the exact user, target identity and command in the policy.</p><p>Use <code>visudo</code> to edit in production and <code>visudo -c</code> to validate. For isolated drop-ins use <code>-f</code> to check a named file as well as reviewing how the main file includes it.</p><h2 id=\"worked-examples\">Worked examples</h2><pre><code>$ sudo visudo -c\n/etc/sudoers: parsed OK\n\n$ sudo id -u\n0\n\n$ printf '%s\\n' 'mei ALL=(root) /usr/bin/id' | sudo tee /etc/sudoers.d/40-lab\n$ sudo visudo -c -f /etc/sudoers.d/40-lab\n/etc/sudoers.d/40-lab: parsed OK</code></pre><p><a href=\"#/users/5\">Open the animated lesson and practice</a></p><p><a href=\"#/practice/theory/m01/p8/s1\">Read the related syllabus reference</a></p>"
+    },
+    "m01/interactive-users/s3": {
+      "markdown": "# Password aging: chage\n\nUse chage -l to inspect local password aging, -M for the maximum age and -W for the warning period.\n\nchage -d 0 sets the last change date to force a password change on the next eligible login. An absolute account expiry date controls the account independently.\n\n$ sudo chage -M 90 mei\n\n$ sudo chage -W 7 mei\n\n$ sudo chage -M 60 -W 14 mei",
+      "headings": [
+        {
+          "depth": 2,
+          "id": "worked-examples",
+          "label": "Worked examples"
+        }
+      ],
+      "html": "<p>Use <code>chage -l</code> to inspect local password aging, <code>-M</code> for the maximum age and <code>-W</code> for the warning period.</p><p><code>chage -d 0</code> sets the last change date to force a password change on the next eligible login. An absolute account expiry date controls the account independently.</p><h2 id=\"worked-examples\">Worked examples</h2><pre><code>$ sudo chage -M 90 mei\n\n$ sudo chage -W 7 mei\n\n$ sudo chage -M 60 -W 14 mei</code></pre><p><a href=\"#/users/8\">Open the animated lesson and practice</a></p><p><a href=\"#/practice/theory/m01/p6/s1\">Read the related syllabus reference</a></p>"
+    },
+    "m01/interactive-users/s4": {
+      "markdown": "# Service accounts & nologin\n\nGive a daemon its own account to isolate files and privileges. An account can own application files and run a supervised process while using nologin as its login shell.\n\nCheck the account with getent passwd. Choose a home only if the application needs one. A shell that blocks logins does not remove ownership or stop a service.\n\n$ sudo useradd -r -s /usr/sbin/nologin reports\n\n$ sudo useradd -r -d /opt/metrics -s /usr/sbin/nologin metrics\n\n$ sudo usermod -s /usr/sbin/nologin collector",
+      "headings": [
+        {
+          "depth": 2,
+          "id": "worked-examples",
+          "label": "Worked examples"
+        }
+      ],
+      "html": "<p>Give a daemon its own account to isolate files and privileges. An account can own application files and run a supervised process while using <code>nologin</code> as its login shell.</p><p>Check the account with <code>getent passwd</code>. Choose a home only if the application needs one. A shell that blocks logins does not remove ownership or stop a service.</p><h2 id=\"worked-examples\">Worked examples</h2><pre><code>$ sudo useradd -r -s /usr/sbin/nologin reports\n\n$ sudo useradd -r -d /opt/metrics -s /usr/sbin/nologin metrics\n\n$ sudo usermod -s /usr/sbin/nologin collector</code></pre><p><a href=\"#/users/10\">Open the animated lesson and practice</a></p><p><a href=\"#/practice/theory/m01/p10/s1\">Read the related syllabus reference</a></p>"
+    },
+    "m01/interactive-groups/s1": {
+      "markdown": "# Group files, id & groups\n\n/etc/group stores each group’s name, numeric identifier and supplementary member list. A user’s primary GID comes from the passwd record and can be absent from the group member list.\n\ngroups lists names and id also reports numeric IDs. With a username argument they query the account database. With no username they inspect the running session credentials.\n\n$ getent group dev\ndev:x:2300:mei\n\n$ id mei\nuid=1201(mei) gid=1201(mei) groups=1201(mei),2300(dev)\n\n$ groups mei\nmei : mei dev",
+      "headings": [
+        {
+          "depth": 2,
+          "id": "worked-examples",
+          "label": "Worked examples"
+        }
+      ],
+      "html": "<p><code>/etc/group</code> stores each group’s name, numeric identifier and supplementary member list. A user’s primary GID comes from the passwd record and can be absent from the group member list.</p><p><code>groups</code> lists names and <code>id</code> also reports numeric IDs. With a username argument they query the account database. With no username they inspect the running session credentials.</p><h2 id=\"worked-examples\">Worked examples</h2><pre><code>$ getent group dev\ndev:x:2300:mei\n\n$ id mei\nuid=1201(mei) gid=1201(mei) groups=1201(mei),2300(dev)\n\n$ groups mei\nmei : mei dev</code></pre><p><a href=\"#/groups/2\">Open the animated lesson and practice</a></p><p><a href=\"#/practice/theory/m01/p5/s1\">Read the related syllabus reference</a></p>"
+    },
+    "m01/interactive-groups/s2": {
+      "markdown": "# gpasswd & newgrp\n\ngpasswd -a USER GROUP adds supplementary membership and -d removes it. An already running process keeps its credentials when the account database changes.\n\nOpen a new login or use newgrp GROUP to start a shell whose effective group is the selected group. Verify it with id -gn.\n\n$ sudo gpasswd -a alex dev\nAdding user alex to group dev\n\n$ sudo gpasswd -d mei dev\nRemoving user mei from group dev\n\n$ sudo gpasswd -a alex dev\n$ newgrp dev\n$ id -gn\ndev",
+      "headings": [
+        {
+          "depth": 2,
+          "id": "worked-examples",
+          "label": "Worked examples"
+        }
+      ],
+      "html": "<p><code>gpasswd -a USER GROUP</code> adds supplementary membership and <code>-d</code> removes it. An already running process keeps its credentials when the account database changes.</p><p>Open a new login or use <code>newgrp GROUP</code> to start a shell whose effective group is the selected group. Verify it with <code>id -gn</code>.</p><h2 id=\"worked-examples\">Worked examples</h2><pre><code>$ sudo gpasswd -a alex dev\nAdding user alex to group dev\n\n$ sudo gpasswd -d mei dev\nRemoving user mei from group dev\n\n$ sudo gpasswd -a alex dev\n$ newgrp dev\n$ id -gn\ndev</code></pre><p><a href=\"#/groups/5\">Open the animated lesson and practice</a></p><p><a href=\"#/practice/theory/m01/p4/s1\">Read the related syllabus reference</a></p>"
+    }
+  },
+  "m03": {
+    "m03/interactive-permissions/s1": {
+      "markdown": "# How Linux checks access\n\nFor a regular file, read, write and execute refer to its contents. For a directory, read lists names, write changes entries and execute allows traversal to a known name.\n\nThe path must be traversable down to the file. Use namei -l to inspect path components separately. Changing a readable file cannot fix a directory that blocks traversal.\n\n$ sudo namei -l /srv/docs/readme\nf: /srv/docs/readme\ndrwxr-xr-x root root /\ndrwxr-xr-x root root srv\ndrwx------ root dev docs\n-rw-r----- root dev readme\n\n$ sudo chmod 710 /srv/docs\n\n$ sudo chmod 710 /srv/docs\n$ sudo -u mei cat /srv/docs/readme\nRelease note",
+      "headings": [
+        {
+          "depth": 2,
+          "id": "worked-examples",
+          "label": "Worked examples"
+        }
+      ],
+      "html": "<p>For a regular file, read, write and execute refer to its contents. For a directory, read lists names, write changes entries and execute allows traversal to a known name.</p><p>The path must be traversable down to the file. Use <code>namei -l</code> to inspect path components separately. Changing a readable file cannot fix a directory that blocks traversal.</p><h2 id=\"worked-examples\">Worked examples</h2><pre><code>$ sudo namei -l /srv/docs/readme\nf: /srv/docs/readme\ndrwxr-xr-x root root /\ndrwxr-xr-x root root srv\ndrwx------ root dev docs\n-rw-r----- root dev readme\n\n$ sudo chmod 710 /srv/docs\n\n$ sudo chmod 710 /srv/docs\n$ sudo -u mei cat /srv/docs/readme\nRelease note</code></pre><p><a href=\"#/permissions/2\">Open the animated lesson and practice</a></p><p><a href=\"#/practice/theory/m03/p9/s1\">Read the related syllabus reference</a></p>"
+    },
+    "m03/interactive-permissions/s2": {
+      "markdown": "# umask\n\nA process’s umask clears permission bits when files and directories are created. Ordinary files usually start from a requested mode of 666 and directories from 777.\n\nWith mask 027 a normally created file has mode 640 and a directory has mode 750. Changing the mask has no effect on existing files.\n\n$ umask 027\n\n$ umask 027; mkdir drafts\n\n$ umask 077; touch new.profile",
+      "headings": [
+        {
+          "depth": 2,
+          "id": "worked-examples",
+          "label": "Worked examples"
+        }
+      ],
+      "html": "<p>A process’s <code>umask</code> clears permission bits when files and directories are created. Ordinary files usually start from a requested mode of 666 and directories from 777.</p><p>With mask 027 a normally created file has mode 640 and a directory has mode 750. Changing the mask has no effect on existing files.</p><h2 id=\"worked-examples\">Worked examples</h2><pre><code>$ umask 027\n\n$ umask 027; mkdir drafts\n\n$ umask 077; touch new.profile</code></pre><p><a href=\"#/permissions/7\">Open the animated lesson and practice</a></p><p><a href=\"#/practice/theory/m03/p6/s1\">Read the related syllabus reference</a></p>"
+    },
+    "m03/interactive-permissions/s3": {
+      "markdown": "# Special bits: SUID, SGID, sticky\n\nThe leading octal mode digit selects special bits. Setuid on a supported executable changes effective UID. Setgid on a directory lets new entries inherit its owning group.\n\nThe sticky bit on a writable shared directory limits removal and rename to authorized owners. The long listing may show uppercase S or T if the corresponding execute bit is clear.\n\n$ sudo chmod 2770 /srv/docs\n\n$ mkdir scratch; chmod 1777 scratch\n\n$ sudo chmod 0755 /usr/local/bin/demo-tool",
+      "headings": [
+        {
+          "depth": 2,
+          "id": "worked-examples",
+          "label": "Worked examples"
+        }
+      ],
+      "html": "<p>The leading octal mode digit selects special bits. Setuid on a supported executable changes effective UID. Setgid on a directory lets new entries inherit its owning group.</p><p>The sticky bit on a writable shared directory limits removal and rename to authorized owners. The long listing may show uppercase <code>S</code> or <code>T</code> if the corresponding execute bit is clear.</p><h2 id=\"worked-examples\">Worked examples</h2><pre><code>$ sudo chmod 2770 /srv/docs\n\n$ mkdir scratch; chmod 1777 scratch\n\n$ sudo chmod 0755 /usr/local/bin/demo-tool</code></pre><p><a href=\"#/permissions/8\">Open the animated lesson and practice</a></p><p><a href=\"#/practice/theory/m03/p8/s1\">Read the related syllabus reference</a></p>"
+    },
+    "m03/interactive-permissions/s4": {
+      "markdown": "# ACLs: setfacl & getfacl\n\nPOSIX ACLs let you grant access to a named user or group. setfacl -m u:mei:r-- FILE grants read access to Mei. Path traversal permissions still apply.\n\nThe ACL mask limits effective rights for named users and groups and for the owning group. Read the requested entry and mask with getfacl before widening permissions.\n\n$ setfacl -m u:mei:r-- memo\n\n$ getfacl memo\n# file: memo\n# owner: alex\n# group: alex\nuser::rw-\ngroup::---\n\n$ getfacl memo\n# file: memo\n# owner: alex\n# group: alex\nuser::rw-\ngroup::---",
+      "headings": [
+        {
+          "depth": 2,
+          "id": "worked-examples",
+          "label": "Worked examples"
+        }
+      ],
+      "html": "<p>POSIX ACLs let you grant access to a named user or group. <code>setfacl -m u:mei:r-- FILE</code> grants read access to Mei. Path traversal permissions still apply.</p><p>The ACL mask limits effective rights for named users and groups and for the owning group. Read the requested entry and mask with <code>getfacl</code> before widening permissions.</p><h2 id=\"worked-examples\">Worked examples</h2><pre><code>$ setfacl -m u:mei:r-- memo\n\n$ getfacl memo\n# file: memo\n# owner: alex\n# group: alex\nuser::rw-\ngroup::---\n\n$ getfacl memo\n# file: memo\n# owner: alex\n# group: alex\nuser::rw-\ngroup::---</code></pre><p><a href=\"#/permissions/9\">Open the animated lesson and practice</a></p><p><a href=\"#/practice/theory/m03/p7/s1\">Read the related syllabus reference</a></p>"
+    }
+  },
+  "m04": {
+    "m04/interactive-processes/s1": {
+      "markdown": "# Process states & the PID tree\n\nA PID names a running or recently exited process. Its PPID identifies its parent. Process states include running R, sleeping S, uninterruptible wait D, stopped T and zombie Z.\n\nA zombie already exited and is waiting for its parent to collect its status. Its parent relation matters when investigating reaping. A new process may reuse a PID later.\n\n$ ps -p 3120 -o pid,ppid,stat\nPID   PPID  STAT\n3120  2817  R\n\n$ ps -p 3891 -o pid,stat,comm\nPID   STAT  COMMAND\n3891  Z     report-worker\n\n$ ps -p 3891 -o pid,ppid,stat\nPID   PPID  STAT\n3891  2817  Z",
+      "headings": [
+        {
+          "depth": 2,
+          "id": "worked-examples",
+          "label": "Worked examples"
+        }
+      ],
+      "html": "<p>A PID names a running or recently exited process. Its PPID identifies its parent. Process states include running <code>R</code>, sleeping <code>S</code>, uninterruptible wait <code>D</code>, stopped <code>T</code> and zombie <code>Z</code>.</p><p>A zombie already exited and is waiting for its parent to collect its status. Its parent relation matters when investigating reaping. A new process may reuse a PID later.</p><h2 id=\"worked-examples\">Worked examples</h2><pre><code>$ ps -p 3120 -o pid,ppid,stat\nPID   PPID  STAT\n3120  2817  R\n\n$ ps -p 3891 -o pid,stat,comm\nPID   STAT  COMMAND\n3891  Z     report-worker\n\n$ ps -p 3891 -o pid,ppid,stat\nPID   PPID  STAT\n3891  2817  Z</code></pre><p><a href=\"#/processes/2\">Open the animated lesson and practice</a></p><p><a href=\"#/practice/theory/m04/p2/s1\">Read the related syllabus reference</a></p>"
+    },
+    "m04/interactive-processes/s2": {
+      "markdown": "# /proc & htop\n\n/proc/PID/status exposes fields such as Name, State and PPid. It is generated from kernel state and disappears when the process is gone.\n\nhtop is an interactive process viewer that can sort by resource use or display a tree. Installation is separate on many systems. The simulator displays a snapshot.\n\n$ cat /proc/3120/status\nName:\tpython\nState:\tR (running)\nPid:\t3120\nPPid:\t2817\n\n$ htop\ntop - 10:42:00 up 2 days, 1 user, load average: 1.21, 0.98, 0.71\nTasks: 6 total, 1 running, 5 sleeping, 0 stopped, 0 zombie\n%Cpu(s): 48.0 us, 0.0 sy, 0.0 ni, 52.0 id, 0.0 wa, 0.0 hi, 0.0 si, 0.0 st\nMiB Mem :  8192.0 total, 5780.0 free, 2412.0 used, 0.0 buff/cache\nMiB Swap:     0.0 total,    0.0 free,    0.0 used.\n\n$ cat /proc/3120/comm\npython",
+      "headings": [
+        {
+          "depth": 2,
+          "id": "worked-examples",
+          "label": "Worked examples"
+        }
+      ],
+      "html": "<p><code>/proc/PID/status</code> exposes fields such as Name, State and PPid. It is generated from kernel state and disappears when the process is gone.</p><p><code>htop</code> is an interactive process viewer that can sort by resource use or display a tree. Installation is separate on many systems. The simulator displays a snapshot.</p><h2 id=\"worked-examples\">Worked examples</h2><pre><code>$ cat /proc/3120/status\nName:\tpython\nState:\tR (running)\nPid:\t3120\nPPid:\t2817\n\n$ htop\ntop - 10:42:00 up 2 days, 1 user, load average: 1.21, 0.98, 0.71\nTasks: 6 total, 1 running, 5 sleeping, 0 stopped, 0 zombie\n%Cpu(s): 48.0 us, 0.0 sy, 0.0 ni, 52.0 id, 0.0 wa, 0.0 hi, 0.0 si, 0.0 st\nMiB Mem :  8192.0 total, 5780.0 free, 2412.0 used, 0.0 buff/cache\nMiB Swap:     0.0 total,    0.0 free,    0.0 used.\n\n$ cat /proc/3120/comm\npython</code></pre><p><a href=\"#/processes/5\">Open the animated lesson and practice</a></p><p><a href=\"#/practice/theory/m04/p11/s1\">Read the related syllabus reference</a></p>"
+    },
+    "m04/interactive-processes/s3": {
+      "markdown": "# pgrep & pkill\n\npgrep lists matching PIDs. The -x flag matches a process name exactly. -a displays arguments, while -f changes matching to the full command line.\n\npkill signals the matching processes. Preview the same selection with pgrep first to avoid signalling an adjacent workload.\n\n$ pgrep -ax python\n3120 python train.py\n\n$ pkill -TERM -x sleep\n\n$ pgrep -af backup.sh\n3301 /bin/bash backup.sh",
+      "headings": [
+        {
+          "depth": 2,
+          "id": "worked-examples",
+          "label": "Worked examples"
+        }
+      ],
+      "html": "<p><code>pgrep</code> lists matching PIDs. The <code>-x</code> flag matches a process name exactly. <code>-a</code> displays arguments, while <code>-f</code> changes matching to the full command line.</p><p><code>pkill</code> signals the matching processes. Preview the same selection with pgrep first to avoid signalling an adjacent workload.</p><h2 id=\"worked-examples\">Worked examples</h2><pre><code>$ pgrep -ax python\n3120 python train.py\n\n$ pkill -TERM -x sleep\n\n$ pgrep -af backup.sh\n3301 /bin/bash backup.sh</code></pre><p><a href=\"#/processes/7\">Open the animated lesson and practice</a></p><p><a href=\"#/practice/theory/m04/p7/s1\">Read the related syllabus reference</a></p>"
+    },
+    "m04/interactive-processes/s4": {
+      "markdown": "# nohup & disown\n\nnohup arranges for a process to ignore SIGHUP. When output is still a terminal it normally goes to nohup.out. Use & to start the command in the background.\n\ndisown removes a job from Bash’s job table without stopping it. For managed long-running production work prefer a supervisor that can report status and restart failures.\n\n$ nohup sleep 300 &\n[1] 3302\n! nohup: ignoring input and appending output to 'nohup.out'\n\n$ sleep 180 &\n$ disown %1\n\n$ nohup sleep 90 &\n$ ls nohup.out\nnohup.out",
+      "headings": [
+        {
+          "depth": 2,
+          "id": "worked-examples",
+          "label": "Worked examples"
+        }
+      ],
+      "html": "<p><code>nohup</code> arranges for a process to ignore SIGHUP. When output is still a terminal it normally goes to <code>nohup.out</code>. Use <code>&amp;</code> to start the command in the background.</p><p><code>disown</code> removes a job from Bash’s job table without stopping it. For managed long-running production work prefer a supervisor that can report status and restart failures.</p><h2 id=\"worked-examples\">Worked examples</h2><pre><code>$ nohup sleep 300 &amp;\n[1] 3302\n! nohup: ignoring input and appending output to 'nohup.out'\n\n$ sleep 180 &amp;\n$ disown %1\n\n$ nohup sleep 90 &amp;\n$ ls nohup.out\nnohup.out</code></pre><p><a href=\"#/processes/10\">Open the animated lesson and practice</a></p><p><a href=\"#/practice/theory/m04/p9/s1\">Read the related syllabus reference</a></p>"
+    },
+    "m04/interactive-processes/s5": {
+      "markdown": "# Troubleshoot a runaway process\n\nStart with a CPU-ranked snapshot and verify the target’s PID and command. A CPU percentage is an observation over a sampling interval, so compare the same workload before and after.\n\nA positive nice value lowers scheduling weight under contention. Prefer a graceful stop and verify that the exact process went away before escalating.\n\n$ ps aux --sort=-%cpu\nUSER  PID   %CPU  %MEM  VSZ     RSS     TTY    STAT  START  TIME  COMMAND\nalex  3120  92.0  6.1   724000  511705  pts/0  R     10:00  0:00  python train.py\nalex  3301  4.2   9.2   864000  771752  pts/0  S     10:00  0:00  /bin/bash backup.sh\nalex  2321  3.4   0.2   0       0       pts/0  S     10:00  0:00  gzip -c report.log\nroot  1     0.0   0.0   0       0       ?      Ss    10:00  0:00  /sbin/init\n\n$ renice -n 10 -p 3120\n3120 (process ID) old priority 0, new priority 10\n\n$ ps -p 3120 -o pid,comm\n$ kill -TERM 3120",
+      "headings": [
+        {
+          "depth": 2,
+          "id": "worked-examples",
+          "label": "Worked examples"
+        }
+      ],
+      "html": "<p>Start with a CPU-ranked snapshot and verify the target’s PID and command. A CPU percentage is an observation over a sampling interval, so compare the same workload before and after.</p><p>A positive nice value lowers scheduling weight under contention. Prefer a graceful stop and verify that the exact process went away before escalating.</p><h2 id=\"worked-examples\">Worked examples</h2><pre><code>$ ps aux --sort=-%cpu\nUSER  PID   %CPU  %MEM  VSZ     RSS     TTY    STAT  START  TIME  COMMAND\nalex  3120  92.0  6.1   724000  511705  pts/0  R     10:00  0:00  python train.py\nalex  3301  4.2   9.2   864000  771752  pts/0  S     10:00  0:00  /bin/bash backup.sh\nalex  2321  3.4   0.2   0       0       pts/0  S     10:00  0:00  gzip -c report.log\nroot  1     0.0   0.0   0       0       ?      Ss    10:00  0:00  /sbin/init\n\n$ renice -n 10 -p 3120\n3120 (process ID) old priority 0, new priority 10\n\n$ ps -p 3120 -o pid,comm\n$ kill -TERM 3120</code></pre><p><a href=\"#/processes/11\">Open the animated lesson and practice</a></p><p><a href=\"#/practice/theory/m04/p15/s1\">Read the related syllabus reference</a></p>"
+    }
+  },
+  "m08": {
+    "m08/interactive-services/s1": {
+      "markdown": "# List units & targets\n\nsystemctl list-units reports loaded units. Use --type=service or --type=target to narrow the list. list-unit-files reports installed unit files and enablement.\n\nTargets group units for an operational state. get-default reads the configured boot target and does not change it.\n\n$ systemctl list-units --type=target\nUNIT            LOAD   ACTIVE SUB     DESCRIPTION\nbasic.target    loaded active active basic.target\nmulti-user.target loaded active active multi-user.target\n\n$ systemctl get-default\nmulti-user.target\n\n$ systemctl --failed --type=service\nUNIT            LOAD   ACTIVE SUB     DESCRIPTION\nnginx.service   loaded failed failed A high performance web server",
+      "headings": [
+        {
+          "depth": 2,
+          "id": "worked-examples",
+          "label": "Worked examples"
+        }
+      ],
+      "html": "<p><code>systemctl list-units</code> reports loaded units. Use <code>--type=service</code> or <code>--type=target</code> to narrow the list. <code>list-unit-files</code> reports installed unit files and enablement.</p><p>Targets group units for an operational state. <code>get-default</code> reads the configured boot target and does not change it.</p><h2 id=\"worked-examples\">Worked examples</h2><pre><code>$ systemctl list-units --type=target\nUNIT            LOAD   ACTIVE SUB     DESCRIPTION\nbasic.target    loaded active active basic.target\nmulti-user.target loaded active active multi-user.target\n\n$ systemctl get-default\nmulti-user.target\n\n$ systemctl --failed --type=service\nUNIT            LOAD   ACTIVE SUB     DESCRIPTION\nnginx.service   loaded failed failed A high performance web server</code></pre><p><a href=\"#/services/3\">Open the animated lesson and practice</a></p><p><a href=\"#/practice/theory/m08/p5/s1\">Read the related syllabus reference</a></p>"
+    },
+    "m08/interactive-services/s2": {
+      "markdown": "# Restart policies\n\nRestart=on-failure requests another start after a qualifying failure. Clean exit and explicit administrative stops have different semantics. RestartSec= can give the dependency or resource time to recover.\n\nRate limits still apply. Inspect the effective Restart property after changing a unit and use the journal to diagnose repeated failures.\n\n$ sudo systemctl daemon-reload\n$ sudo mkdir -p /etc/systemd/system/myapp.service.d\n$ printf '%s\\n' '[Service]' 'Restart=on-failure' | sudo tee /etc/systemd/system/myapp.service.d/override.conf\n$ sudo systemctl daemon-reload\n$ systemctl show -p Restart myapp\nRestart=on-failure\n\n$ sudo cp myapp.service /etc/systemd/system/myapp.service\n$ sudo systemctl daemon-reload\n$ sudo mkdir -p /etc/systemd/system/myapp.service.d\n$ printf '%s\\n' '[Service]' 'Restart=no' | sudo tee /etc/systemd/system/myapp.service.d/override.conf\n$ sudo systemctl daemon-reload\n\n$ sudo systemctl daemon-reload\n$ sudo mkdir -p /etc/systemd/system/myapp.service.d\n$ printf '%s\\n' '[Service]' 'Restart=on-failure' | sudo tee /etc/systemd/system/myapp.service.d/override.conf\n$ sudo systemctl daemon-reload\n$ systemctl show -p Restart myapp\nRestart=on-failure",
+      "headings": [
+        {
+          "depth": 2,
+          "id": "worked-examples",
+          "label": "Worked examples"
+        }
+      ],
+      "html": "<p><code>Restart=on-failure</code> requests another start after a qualifying failure. Clean exit and explicit administrative stops have different semantics. <code>RestartSec=</code> can give the dependency or resource time to recover.</p><p>Rate limits still apply. Inspect the effective <code>Restart</code> property after changing a unit and use the journal to diagnose repeated failures.</p><h2 id=\"worked-examples\">Worked examples</h2><pre><code>$ sudo systemctl daemon-reload\n$ sudo mkdir -p /etc/systemd/system/myapp.service.d\n$ printf '%s\\n' '[Service]' 'Restart=on-failure' | sudo tee /etc/systemd/system/myapp.service.d/override.conf\n$ sudo systemctl daemon-reload\n$ systemctl show -p Restart myapp\nRestart=on-failure\n\n$ sudo cp myapp.service /etc/systemd/system/myapp.service\n$ sudo systemctl daemon-reload\n$ sudo mkdir -p /etc/systemd/system/myapp.service.d\n$ printf '%s\\n' '[Service]' 'Restart=no' | sudo tee /etc/systemd/system/myapp.service.d/override.conf\n$ sudo systemctl daemon-reload\n\n$ sudo systemctl daemon-reload\n$ sudo mkdir -p /etc/systemd/system/myapp.service.d\n$ printf '%s\\n' '[Service]' 'Restart=on-failure' | sudo tee /etc/systemd/system/myapp.service.d/override.conf\n$ sudo systemctl daemon-reload\n$ systemctl show -p Restart myapp\nRestart=on-failure</code></pre><p><a href=\"#/services/8\">Open the animated lesson and practice</a></p><p><a href=\"#/practice/theory/m08/p10/s1\">Read the related syllabus reference</a></p>"
+    },
+    "m08/interactive-services/s3": {
+      "markdown": "# Dependencies & ordering\n\nAfter= sets order when both units are in the transaction. Wants= adds a weak dependency and Requires= adds a stronger dependency. Ordering does not by itself pull in the other unit.\n\nInspect effective relationships with systemctl show -p After and systemctl list-dependencies. Network consumers that require an online network typically combine Wants and After for network-online.target.\n\n$ sudo systemctl daemon-reload\n$ sudo mkdir -p /etc/systemd/system/myapp.service.d\n$ printf '%s\\n' '[Unit]' 'After=network-online.target' | sudo tee /etc/systemd/system/myapp.service.d/override.conf\n$ sudo systemctl daemon-reload\n$ systemctl show -p After myapp\nAfter=network-online.target\n\n$ sudo mkdir -p /etc/systemd/system/myapp.service.d\n$ printf '%s\\n' '[Unit]' 'Wants=network-online.target' | sudo tee /etc/systemd/system/myapp.service.d/override.conf\n$ sudo systemctl daemon-reload\n$ systemctl list-dependencies myapp\nmyapp.service\nnetwork-online.target\n\n$ sudo systemctl daemon-reload\n$ sudo mkdir -p /etc/systemd/system/myapp.service.d\n$ printf '%s\\n' '[Unit]' 'Requires=nginx.service' | sudo tee /etc/systemd/system/myapp.service.d/override.conf\n$ sudo systemctl daemon-reload\n$ systemctl show -p Requires myapp\nRequires=nginx.service",
+      "headings": [
+        {
+          "depth": 2,
+          "id": "worked-examples",
+          "label": "Worked examples"
+        }
+      ],
+      "html": "<p><code>After=</code> sets order when both units are in the transaction. <code>Wants=</code> adds a weak dependency and <code>Requires=</code> adds a stronger dependency. Ordering does not by itself pull in the other unit.</p><p>Inspect effective relationships with <code>systemctl show -p After</code> and <code>systemctl list-dependencies</code>. Network consumers that require an online network typically combine Wants and After for <code>network-online.target</code>.</p><h2 id=\"worked-examples\">Worked examples</h2><pre><code>$ sudo systemctl daemon-reload\n$ sudo mkdir -p /etc/systemd/system/myapp.service.d\n$ printf '%s\\n' '[Unit]' 'After=network-online.target' | sudo tee /etc/systemd/system/myapp.service.d/override.conf\n$ sudo systemctl daemon-reload\n$ systemctl show -p After myapp\nAfter=network-online.target\n\n$ sudo mkdir -p /etc/systemd/system/myapp.service.d\n$ printf '%s\\n' '[Unit]' 'Wants=network-online.target' | sudo tee /etc/systemd/system/myapp.service.d/override.conf\n$ sudo systemctl daemon-reload\n$ systemctl list-dependencies myapp\nmyapp.service\nnetwork-online.target\n\n$ sudo systemctl daemon-reload\n$ sudo mkdir -p /etc/systemd/system/myapp.service.d\n$ printf '%s\\n' '[Unit]' 'Requires=nginx.service' | sudo tee /etc/systemd/system/myapp.service.d/override.conf\n$ sudo systemctl daemon-reload\n$ systemctl show -p Requires myapp\nRequires=nginx.service</code></pre><p><a href=\"#/services/9\">Open the animated lesson and practice</a></p><p><a href=\"#/practice/theory/m08/p11/s1\">Read the related syllabus reference</a></p>"
+    },
+    "m08/interactive-services/s4": {
+      "markdown": "# Edit a unit safely\n\nsudo systemctl edit NAME opens an administrator drop-in. A successful edit reloads unit definitions. Use systemctl cat NAME to show the main file and all loaded drop-in paths.\n\nProtectSystem=full makes system directories read-only for the service. NoNewPrivileges=yes prevents privilege gains through exec. Check requirements before applying hardening and restart affected services at the appropriate time.\n\n$ sudo systemctl daemon-reload\n$ sudo mkdir -p /etc/systemd/system/myapp.service.d\n$ printf '%s\\n' '[Service]' 'NoNewPrivileges=yes' | sudo tee /etc/systemd/system/myapp.service.d/override.conf\n$ sudo systemctl daemon-reload\n$ systemctl show -p NoNewPrivileges myapp\nNoNewPrivileges=yes\n\n$ sudo systemctl daemon-reload\n$ sudo mkdir -p /etc/systemd/system/myapp.service.d\n$ printf '%s\\n' '[Service]' 'ProtectSystem=full' | sudo tee /etc/systemd/system/myapp.service.d/override.conf\n$ sudo systemctl daemon-reload\n$ systemctl show -p ProtectSystem myapp\nProtectSystem=full\n\n$ systemctl cat myapp\n# /etc/systemd/system/myapp.service\n[Unit]\nDescription=My App\nAfter=network.target\n",
+      "headings": [
+        {
+          "depth": 2,
+          "id": "worked-examples",
+          "label": "Worked examples"
+        }
+      ],
+      "html": "<p><code>sudo systemctl edit NAME</code> opens an administrator drop-in. A successful edit reloads unit definitions. Use <code>systemctl cat NAME</code> to show the main file and all loaded drop-in paths.</p><p><code>ProtectSystem=full</code> makes system directories read-only for the service. <code>NoNewPrivileges=yes</code> prevents privilege gains through exec. Check requirements before applying hardening and restart affected services at the appropriate time.</p><h2 id=\"worked-examples\">Worked examples</h2><pre><code>$ sudo systemctl daemon-reload\n$ sudo mkdir -p /etc/systemd/system/myapp.service.d\n$ printf '%s\\n' '[Service]' 'NoNewPrivileges=yes' | sudo tee /etc/systemd/system/myapp.service.d/override.conf\n$ sudo systemctl daemon-reload\n$ systemctl show -p NoNewPrivileges myapp\nNoNewPrivileges=yes\n\n$ sudo systemctl daemon-reload\n$ sudo mkdir -p /etc/systemd/system/myapp.service.d\n$ printf '%s\\n' '[Service]' 'ProtectSystem=full' | sudo tee /etc/systemd/system/myapp.service.d/override.conf\n$ sudo systemctl daemon-reload\n$ systemctl show -p ProtectSystem myapp\nProtectSystem=full\n\n$ systemctl cat myapp\n# /etc/systemd/system/myapp.service\n[Unit]\nDescription=My App\nAfter=network.target\n</code></pre><p><a href=\"#/services/10\">Open the animated lesson and practice</a></p><p><a href=\"#/practice/theory/m08/p13/s1\">Read the related syllabus reference</a></p>"
+    }
+  },
+  "m05": {
+    "m05/interactive-packages/s1": {
+      "markdown": "# Repositories & trust\n\nAPT reads repositories from /etc/apt/sources.list and sources under /etc/apt/sources.list.d/. Ubuntu 24.04 uses the deb822 ubuntu.sources file by default. RHEL 9 uses DNF repositories.\n\nAPT verifies signed repository metadata and the hashes it publishes. A scoped Signed-By keyring controls whose signature can authorize a source. Review the publisher and key before trusting new repositories.\n\n$ grep Signed-By /etc/apt/sources.list.d/ubuntu.sources\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n\n$ cat /etc/apt/sources.list.d/ubuntu.sources\nTypes: deb\nURIs: http://archive.ubuntu.com/ubuntu/\nSuites: noble noble-updates\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n\n$ grep Signed-By /etc/apt/sources.list.d/ubuntu.sources > apt-trust.txt",
+      "headings": [
+        {
+          "depth": 2,
+          "id": "worked-examples",
+          "label": "Worked examples"
+        }
+      ],
+      "html": "<p>APT reads repositories from <code>/etc/apt/sources.list</code> and sources under <code>/etc/apt/sources.list.d/</code>. Ubuntu 24.04 uses the deb822 <code>ubuntu.sources</code> file by default. RHEL 9 uses DNF repositories.</p><p>APT verifies signed repository metadata and the hashes it publishes. A scoped <code>Signed-By</code> keyring controls whose signature can authorize a source. Review the publisher and key before trusting new repositories.</p><h2 id=\"worked-examples\">Worked examples</h2><pre><code>$ grep Signed-By /etc/apt/sources.list.d/ubuntu.sources\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n\n$ cat /etc/apt/sources.list.d/ubuntu.sources\nTypes: deb\nURIs: http://archive.ubuntu.com/ubuntu/\nSuites: noble noble-updates\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n\n$ grep Signed-By /etc/apt/sources.list.d/ubuntu.sources &gt; apt-trust.txt</code></pre><p><a href=\"#/packages/2\">Open the animated lesson and practice</a></p><p><a href=\"#/practice/theory/m05/p12/s1\">Read the related syllabus reference</a></p>"
+    },
+    "m05/interactive-packages/s2": {
+      "markdown": "# Holds & version pinning\n\napt-mark hold keeps a package at its installed version in routine upgrades. Use showhold to review holds and unhold after the compatibility issue is resolved.\n\nAPT preferences assign priorities to candidate versions. Inspect the selected version with apt-cache policy and document a removal date for temporary pins.\n\n$ sudo apt-mark hold curl\ncurl set on hold.\n\n$ sudo mkdir -p /etc/apt/preferences.d\n$ printf '%s\\n' 'Package: curl' 'Pin: version 8.5.0-2ubuntu10' 'Pin-Priority: 900' | sudo tee /etc/apt/preferences.d/70-curl\n$ apt-cache policy curl\ncurl:\n  Installed: 8.5.0-2ubuntu10\n  Candidate: 8.5.0-2ubuntu10\n\n$ sudo apt-mark hold curl\n$ sudo apt-mark unhold curl\n$ apt-mark showhold",
+      "headings": [
+        {
+          "depth": 2,
+          "id": "worked-examples",
+          "label": "Worked examples"
+        }
+      ],
+      "html": "<p><code>apt-mark hold</code> keeps a package at its installed version in routine upgrades. Use <code>showhold</code> to review holds and <code>unhold</code> after the compatibility issue is resolved.</p><p>APT preferences assign priorities to candidate versions. Inspect the selected version with <code>apt-cache policy</code> and document a removal date for temporary pins.</p><h2 id=\"worked-examples\">Worked examples</h2><pre><code>$ sudo apt-mark hold curl\ncurl set on hold.\n\n$ sudo mkdir -p /etc/apt/preferences.d\n$ printf '%s\\n' 'Package: curl' 'Pin: version 8.5.0-2ubuntu10' 'Pin-Priority: 900' | sudo tee /etc/apt/preferences.d/70-curl\n$ apt-cache policy curl\ncurl:\n  Installed: 8.5.0-2ubuntu10\n  Candidate: 8.5.0-2ubuntu10\n\n$ sudo apt-mark hold curl\n$ sudo apt-mark unhold curl\n$ apt-mark showhold</code></pre><p><a href=\"#/packages/5\">Open the animated lesson and practice</a></p><p><a href=\"#/practice/theory/m05/p11/s1\">Read the related syllabus reference</a></p>"
+    },
+    "m05/interactive-packages/s3": {
+      "markdown": "# Patch management\n\nDefine maintenance windows that account for service restarts and rollback. On Ubuntu, unattended-upgrades can select approved security origins. Inspect configured policy and preview before changing the host.\n\nCheck pending security updates, report the expected package changes, and verify service health after the maintenance window. A dry run should leave installed versions unchanged.\n\n$ sudo unattended-upgrade --dry-run\nPackages that will be upgraded: openssl\n\n$ apt list --upgradable > upgrade-plan.txt\n\n$ sudo unattended-upgrade --dry-run\n$ systemctl is-active nginx\nactive",
+      "headings": [
+        {
+          "depth": 2,
+          "id": "worked-examples",
+          "label": "Worked examples"
+        }
+      ],
+      "html": "<p>Define maintenance windows that account for service restarts and rollback. On Ubuntu, unattended-upgrades can select approved security origins. Inspect configured policy and preview before changing the host.</p><p>Check pending security updates, report the expected package changes, and verify service health after the maintenance window. A dry run should leave installed versions unchanged.</p><h2 id=\"worked-examples\">Worked examples</h2><pre><code>$ sudo unattended-upgrade --dry-run\nPackages that will be upgraded: openssl\n\n$ apt list --upgradable &gt; upgrade-plan.txt\n\n$ sudo unattended-upgrade --dry-run\n$ systemctl is-active nginx\nactive</code></pre><p><a href=\"#/packages/8\">Open the animated lesson and practice</a></p><p><a href=\"#/practice/theory/m05/p13/s1\">Read the related syllabus reference</a></p>"
+    },
+    "m05/interactive-packages/s4": {
+      "markdown": "# pip & npm\n\nUse a Python virtual environment to isolate pip dependencies from the system interpreter. pip show inspects what is already installed. Modern distro Python can protect the base environment from direct writes.\n\nNode projects use package.json and usually commit a lockfile. Inspect locally installed versions with npm ls --depth=0; use npm ci in a build to reproduce a compatible lockfile.\n\n$ python3 -m venv .venv\n\n$ python3 -m pip show requests\nName: requests\nVersion: 2.32.3\n\n$ npm ls --depth=0\ndashboard@1.0.0\nchalk@5.3.0",
+      "headings": [
+        {
+          "depth": 2,
+          "id": "worked-examples",
+          "label": "Worked examples"
+        }
+      ],
+      "html": "<p>Use a Python virtual environment to isolate pip dependencies from the system interpreter. <code>pip show</code> inspects what is already installed. Modern distro Python can protect the base environment from direct writes.</p><p>Node projects use <code>package.json</code> and usually commit a lockfile. Inspect locally installed versions with <code>npm ls --depth=0</code>; use <code>npm ci</code> in a build to reproduce a compatible lockfile.</p><h2 id=\"worked-examples\">Worked examples</h2><pre><code>$ python3 -m venv .venv\n\n$ python3 -m pip show requests\nName: requests\nVersion: 2.32.3\n\n$ npm ls --depth=0\ndashboard@1.0.0\nchalk@5.3.0</code></pre><p><a href=\"#/packages/9\">Open the animated lesson and practice</a></p><p><a href=\"#/practice/theory/m05/p8/s1\">Read the related syllabus reference</a></p>"
+    }
+  },
+  "m06": {
+    "m06/interactive-disks/s1": {
+      "markdown": "# Disk basics & naming\n\nsda commonly names a SCSI-style disk, including many SATA devices. vda is a common virtio-block name. NVMe devices use names such as nvme0n1.\n\nA partition on sda is named sda1, while an NVMe namespace uses a separator such as nvme0n1p1. Names can change across boots. Read the full device tree and use stable identifiers for persistent configuration.\n\n$ lsblk -o NAME,TYPE /dev/nvme0n1\nNAME         TYPE\nnvme0n1      disk\n└─nvme0n1p1  part\n\n$ lsblk -d -o NAME,TYPE /dev/vda /dev/sda\nNAME  TYPE\nsda   disk\nvda   disk\n\n$ lsblk -o NAME,TYPE /dev/nvme0n1p1\nNAME       TYPE\nnvme0n1p1  part",
+      "headings": [
+        {
+          "depth": 2,
+          "id": "worked-examples",
+          "label": "Worked examples"
+        }
+      ],
+      "html": "<p><code>sda</code> commonly names a SCSI-style disk, including many SATA devices. <code>vda</code> is a common virtio-block name. NVMe devices use names such as <code>nvme0n1</code>.</p><p>A partition on sda is named <code>sda1</code>, while an NVMe namespace uses a separator such as <code>nvme0n1p1</code>. Names can change across boots. Read the full device tree and use stable identifiers for persistent configuration.</p><h2 id=\"worked-examples\">Worked examples</h2><pre><code>$ lsblk -o NAME,TYPE /dev/nvme0n1\nNAME         TYPE\nnvme0n1      disk\n└─nvme0n1p1  part\n\n$ lsblk -d -o NAME,TYPE /dev/vda /dev/sda\nNAME  TYPE\nsda   disk\nvda   disk\n\n$ lsblk -o NAME,TYPE /dev/nvme0n1p1\nNAME       TYPE\nnvme0n1p1  part</code></pre><p><a href=\"#/disks/2\">Open the animated lesson and practice</a></p><p><a href=\"#/practice/theory/m06/p2/s1\">Read the related syllabus reference</a></p>"
+    },
+    "m06/interactive-disks/s2": {
+      "markdown": "# MBR vs GPT\n\nMBR stores primary entries in the first sector and permits four primary slots. An extended entry can contain logical partitions. The familiar 2 TiB addressing limit assumes 512-byte logical sectors.\n\nGPT uses primary and backup metadata and can hold more partition entries. Confirm firmware and interoperability constraints, then inspect the current table before choosing whether to change it.\n\n$ lsblk -d -o NAME,PTTYPE /dev/vda\nNAME  PTTYPE\nvda   dos\n\n$ lsblk -d -o NAME,PTTYPE /dev/sda /dev/vda\nNAME  PTTYPE\nsda   gpt\nvda   dos\n\n$ sudo parted -s /dev/sdb mklabel gpt",
+      "headings": [
+        {
+          "depth": 2,
+          "id": "worked-examples",
+          "label": "Worked examples"
+        }
+      ],
+      "html": "<p>MBR stores primary entries in the first sector and permits four primary slots. An extended entry can contain logical partitions. The familiar 2 TiB addressing limit assumes 512-byte logical sectors.</p><p>GPT uses primary and backup metadata and can hold more partition entries. Confirm firmware and interoperability constraints, then inspect the current table before choosing whether to change it.</p><h2 id=\"worked-examples\">Worked examples</h2><pre><code>$ lsblk -d -o NAME,PTTYPE /dev/vda\nNAME  PTTYPE\nvda   dos\n\n$ lsblk -d -o NAME,PTTYPE /dev/sda /dev/vda\nNAME  PTTYPE\nsda   gpt\nvda   dos\n\n$ sudo parted -s /dev/sdb mklabel gpt</code></pre><p><a href=\"#/disks/4\">Open the animated lesson and practice</a></p><p><a href=\"#/practice/theory/m06/p3/s1\">Read the related syllabus reference</a></p>"
+    },
+    "m06/interactive-disks/s3": {
+      "markdown": "# partprobe & udev\n\npartprobe asks the kernel to reread the partition table. It cannot make an unsafe layout change to a busy device safe. Diagnose a reread failure before continuing.\n\nUdev processes device events and can populate links and properties asynchronously. udevadm settle waits for queued events and udevadm info shows attributes on a particular device.\n\n$ sudo partprobe /dev/sdb\n\n$ udevadm info --query=property --name=/dev/sdb1\nDEVNAME=/dev/sdb1\nDEVTYPE=partition\n\n$ sudo partprobe /dev/sdb\n$ udevadm settle",
+      "headings": [
+        {
+          "depth": 2,
+          "id": "worked-examples",
+          "label": "Worked examples"
+        }
+      ],
+      "html": "<p><code>partprobe</code> asks the kernel to reread the partition table. It cannot make an unsafe layout change to a busy device safe. Diagnose a reread failure before continuing.</p><p>Udev processes device events and can populate links and properties asynchronously. <code>udevadm settle</code> waits for queued events and <code>udevadm info</code> shows attributes on a particular device.</p><h2 id=\"worked-examples\">Worked examples</h2><pre><code>$ sudo partprobe /dev/sdb\n\n$ udevadm info --query=property --name=/dev/sdb1\nDEVNAME=/dev/sdb1\nDEVTYPE=partition\n\n$ sudo partprobe /dev/sdb\n$ udevadm settle</code></pre><p><a href=\"#/disks/7\">Open the animated lesson and practice</a></p><p><a href=\"#/practice/theory/m06/p5/s1\">Read the related syllabus reference</a></p>"
+    },
+    "m06/interactive-filesystems/s1": {
+      "markdown": "# tmpfs & special filesystems\n\nprocfs exposes process and kernel information. sysfs exposes device and kernel objects. Neither is an ordinary disk volume.\n\ntmpfs stores files in virtual memory and can use swap. /run is commonly a tmpfs for runtime data. A temporary mount does not persist through reboot.\n\n$ findmnt /proc\n$ findmnt /sys\nTARGET  SOURCE  FSTYPE  OPTIONS\n/sys    sysfs   sysfs   rw,nosuid,nodev\n\n$ sudo mount -t tmpfs -o size=16m tmpfs /mnt/scratch\n\n$ sudo mount -t tmpfs -o size=16m tmpfs /mnt/scratch\n$ findmnt /mnt/scratch\n$ echo session > /mnt/scratch/session.txt\n$ cat /mnt/scratch/session.txt\n$ sudo umount /mnt/scratch",
+      "headings": [
+        {
+          "depth": 2,
+          "id": "worked-examples",
+          "label": "Worked examples"
+        }
+      ],
+      "html": "<p><code>procfs</code> exposes process and kernel information. <code>sysfs</code> exposes device and kernel objects. Neither is an ordinary disk volume.</p><p><code>tmpfs</code> stores files in virtual memory and can use swap. <code>/run</code> is commonly a tmpfs for runtime data. A temporary mount does not persist through reboot.</p><h2 id=\"worked-examples\">Worked examples</h2><pre><code>$ findmnt /proc\n$ findmnt /sys\nTARGET  SOURCE  FSTYPE  OPTIONS\n/sys    sysfs   sysfs   rw,nosuid,nodev\n\n$ sudo mount -t tmpfs -o size=16m tmpfs /mnt/scratch\n\n$ sudo mount -t tmpfs -o size=16m tmpfs /mnt/scratch\n$ findmnt /mnt/scratch\n$ echo session &gt; /mnt/scratch/session.txt\n$ cat /mnt/scratch/session.txt\n$ sudo umount /mnt/scratch</code></pre><p><a href=\"#/filesystems/6\">Open the animated lesson and practice</a></p><p><a href=\"#/practice/theory/m06/p7/s1\">Read the related syllabus reference</a></p>"
+    },
+    "m06/interactive-filesystems/s2": {
+      "markdown": "# ext4 vs XFS & inodes\n\nExt4 and XFS both track metadata through inodes. A file can fail to be created when no free inodes remain even if free data blocks are available.\n\ndf -i reports inode usage for mounted filesystems. Use lsblk -f to identify the filesystem type. tune2fs -l reads ext metadata and does not apply to XFS.\n\n$ df -i /\nFilesystem  Inodes   IUsed  IFree    IUse%  Mounted on\n/dev/sda2   3211198  105    3211093  1%     /\n\n$ lsblk -f /dev/sdb1\nNAME  FSTYPE  FSVER  LABEL  UUID                                  FSAVAIL  FSUSE%  MOUNTPOINTS\nsdb1  xfs     5      datax  1b2c4709-d2f0-423f-a8c7-51659f802001\n\n$ sudo tune2fs -l /dev/sda2\nFilesystem volume name:   rootfs\nFilesystem UUID:          3f2c3510-53de-45f3-8c2f-316587d7d221\nFilesystem state:         clean\nBlock count:              12844795\nBlock size:               4096",
+      "headings": [
+        {
+          "depth": 2,
+          "id": "worked-examples",
+          "label": "Worked examples"
+        }
+      ],
+      "html": "<p>Ext4 and XFS both track metadata through inodes. A file can fail to be created when no free inodes remain even if free data blocks are available.</p><p><code>df -i</code> reports inode usage for mounted filesystems. Use <code>lsblk -f</code> to identify the filesystem type. <code>tune2fs -l</code> reads ext metadata and does not apply to XFS.</p><h2 id=\"worked-examples\">Worked examples</h2><pre><code>$ df -i /\nFilesystem  Inodes   IUsed  IFree    IUse%  Mounted on\n/dev/sda2   3211198  105    3211093  1%     /\n\n$ lsblk -f /dev/sdb1\nNAME  FSTYPE  FSVER  LABEL  UUID                                  FSAVAIL  FSUSE%  MOUNTPOINTS\nsdb1  xfs     5      datax  1b2c4709-d2f0-423f-a8c7-51659f802001\n\n$ sudo tune2fs -l /dev/sda2\nFilesystem volume name:   rootfs\nFilesystem UUID:          3f2c3510-53de-45f3-8c2f-316587d7d221\nFilesystem state:         clean\nBlock count:              12844795\nBlock size:               4096</code></pre><p><a href=\"#/filesystems/7\">Open the animated lesson and practice</a></p><p><a href=\"#/practice/theory/m06/p6/s1\">Read the related syllabus reference</a></p>"
+    },
+    "m06/interactive-filesystems/s3": {
+      "markdown": "# Resize: resize2fs & xfs_growfs\n\nVerify the device is already larger before growing its filesystem. resize2fs operates on an ext filesystem’s device; ext4 can often grow mounted. Shrinking ext4 is an offline operation with separate checks.\n\nUse xfs_growfs on a mounted XFS filesystem. XFS does not support shrinking. Compare the device size and the mounted size after growth.\n\n$ sudo resize2fs /dev/sdb1\nThe filesystem on /dev/sdb1 is now 5242619 (4k) blocks long.\n\n$ sudo mkdir -p /mnt/data\n$ sudo mount /dev/sdb1 /mnt/data\n$ sudo xfs_growfs /mnt/data\ndata blocks changed from 1048576 to 5242619\n\n$ sudo resize2fs /dev/sdb1\n$ sudo mkdir -p /mnt/data\n$ sudo mount /dev/sdb1 /mnt/data\n$ df -h /mnt/data\nFilesystem  Size  Used  Avail  Use%  Mounted on\n/dev/sdb1   20G   16M   19G    1%    /mnt/data",
+      "headings": [
+        {
+          "depth": 2,
+          "id": "worked-examples",
+          "label": "Worked examples"
+        }
+      ],
+      "html": "<p>Verify the device is already larger before growing its filesystem. <code>resize2fs</code> operates on an ext filesystem’s device; ext4 can often grow mounted. Shrinking ext4 is an offline operation with separate checks.</p><p>Use <code>xfs_growfs</code> on a mounted XFS filesystem. XFS does not support shrinking. Compare the device size and the mounted size after growth.</p><h2 id=\"worked-examples\">Worked examples</h2><pre><code>$ sudo resize2fs /dev/sdb1\nThe filesystem on /dev/sdb1 is now 5242619 (4k) blocks long.\n\n$ sudo mkdir -p /mnt/data\n$ sudo mount /dev/sdb1 /mnt/data\n$ sudo xfs_growfs /mnt/data\ndata blocks changed from 1048576 to 5242619\n\n$ sudo resize2fs /dev/sdb1\n$ sudo mkdir -p /mnt/data\n$ sudo mount /dev/sdb1 /mnt/data\n$ df -h /mnt/data\nFilesystem  Size  Used  Avail  Use%  Mounted on\n/dev/sdb1   20G   16M   19G    1%    /mnt/data</code></pre><p><a href=\"#/filesystems/14\">Open the animated lesson and practice</a></p><p><a href=\"#/practice/theory/m06/p6/s3\">Read the related syllabus reference</a></p>"
+    }
+  }
+}

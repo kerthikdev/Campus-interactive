@@ -1,0 +1,36 @@
+[
+  ["Foundations", [
+    ["software-delivery", "Software Delivery Basics", ["SDLC and release flow", "Environments", "Manual vs automated releases", "DevOps and shift-left"]],
+    ["git-for-cicd", "Git for CI/CD", ["Branching strategies", "Pull requests and protection", "Conventional commits", "Webhooks", "Monorepo vs polyrepo"]],
+    ["concepts"], ["pipelines"],
+    ["build-systems", "Build Systems and Dependencies", ["Build tools", "Lockfiles and reproducibility", "Caching and mirrors", "Build once, run anywhere"]]
+  ]],
+  ["CI/CD tools", [
+    ["jenkins"], ["github-actions"], ["gitlab-ci"],
+    ["other-ci-tools", "Other CI/CD Tools", ["CircleCI", "Azure DevOps", "Bitbucket Pipelines", "Tekton and Argo Workflows", "Choosing a tool"]],
+    ["pipeline-as-code", "Pipeline as Code", ["YAML essentials", "Templates, includes and anchors", "Linting pipelines", "Running pipelines locally"]]
+  ]],
+  ["Quality and security gates", [
+    ["testing-in-ci", "Testing in CI", ["Test pyramid", "Unit and integration tests", "End-to-end and contract tests", "Smoke tests", "Flaky tests and parallelism", "Coverage"]],
+    ["code-quality", "Code Quality and Static Analysis", ["Linting and formatting", "SonarQube", "Quality gates", "Technical debt"]],
+    ["devsecops", "Security in CI (DevSecOps)", ["SAST", "SCA and dependency scanning", "Secret scanning", "DAST", "IaC scanning"]]
+  ]],
+  ["Build outputs", [
+    ["containers-ci"], ["artifacts"],
+    ["release-automation", "Release Automation", ["Changelogs and release notes", "semantic-release", "Tagging and GitHub Releases", "Hotfix flow"]],
+    ["pipeline-performance", "Pipeline Performance", ["Caching strategy", "Parallel jobs and matrix", "Incremental builds", "Runner sizing", "Fail fast"]]
+  ]],
+  ["Delivery", [
+    ["environments-config", "Environments and Configuration", ["Config vs secrets", "Per-environment config", "Ephemeral preview environments", "Database migrations"]],
+    ["deployment-strategies"],
+    ["kubernetes-from-ci", "Deploying to Kubernetes", ["kubectl apply from CI", "Helm in pipelines", "Kustomize overlays", "Rollout checks and verification"]],
+    ["gitops", "GitOps", ["GitOps principles", "Argo CD", "Flux", "Drift detection and self-healing", "Image updaters"]],
+    ["iac-pipelines", "Infrastructure as Code Pipelines", ["Terraform plan on PR", "Apply after approval", "State and locking", "Policy checks"]]
+  ]],
+  ["Secure, observe and operate", [
+    ["pipeline-security"],
+    ["observability-feedback", "Observability and Feedback", ["Pipeline metrics and DORA", "Notifications", "Deployment markers", "Post-deploy verification", "Automated rollback"]],
+    ["pipeline-operations", "Pipeline Operations and Governance", ["Self-hosted runner scaling", "Cost control", "Audit and compliance", "Reusable templates", "Troubleshooting failures"]],
+    ["capstone", "Capstone", ["End-to-end pipeline"]]
+  ]]
+]

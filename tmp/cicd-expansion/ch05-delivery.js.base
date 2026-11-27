@@ -1,0 +1,181 @@
+// CI/CD syllabus | Delivery
+import { go, bad, warn, good, lesson, n, e, step } from './_kit.js';
+
+const badge = (text, tone = 'green', icon = 'check') => ({ text, tone, icon });
+// five nodes in a row, for recaps
+const row5 = (kind, labels) => Object.fromEntries(labels.map((l, i) => [`r${i + 1}`, n(kind[i] || 'worker', l, -460 + i * 230, 0)]));
+const recap = (ids = ['r1', 'r2', 'r3', 'r4', 'r5']) => ({ show: ids, edges: ids.slice(1).map((id, i) => e(ids[i], id)),
+  states: Object.fromEntries(ids.map((id) => [id, 'ok'])), flows: [go(ids, 'handshake', { count: 2, period: 3600 })] });
+
+// Each serving slot changes version once its replacement is ready.
+function rollingPods(updated, hasSurge = false) {
+  const slots = ['p1', 'p2', 'p3', 'p4'];
+  const show = ['us', 'lb', ...slots, ...(hasSurge ? ['surge'] : [])];
+  const states = Object.fromEntries(slots.map((id) => [id, 'ok']));
+  const badges = Object.fromEntries(slots.map((id, index) => [id, badge(index < updated ? 'v2 ready' : 'v1 ready')]));
+  const edges = [e('us', 'lb'), ...slots.map((id) => e('lb', id))];
+  if (hasSurge) {
+    states.surge = 'hot';
+    badges.surge = badge('v2 starting', 'amber', 'timer');
+    edges.push(e('lb', 'surge', null, { style: 'off' }));
+  }
+  return { show, edges, states, badges, flows: [go(['us', 'lb', slots[Math.max(0, updated - 1)]], 'request')] };
+}
+
+export default {
+  'deployment-strategies': lesson({
+    subtitle: 'Ways to roll out a new version, from simple replacement to rolling, blue-green and canary, and how to undo one quickly.',
+    minutes: 11,
+    nodes: {
+      us: n('users', 'users', -440, 0), lb: n('lb', 'Load balancer', -150, 0), v1: n('server', 'v1', 200, -105, 'running'), v2: n('server', 'v2', 200, 105, 'new'),
+      p1: n('server', 'pod 1', 130, -130), p2: n('server', 'pod 2', 330, -130), p3: n('server', 'pod 3', 130, 130), p4: n('server', 'pod 4', 330, 130),
+      surge: n('server', 'Surge pod', -75, 170, 'waiting for readiness'),
+      bl: n('server', 'blue', 200, -105, 'v1 · live'), gr: n('server', 'green', 200, 105, 'v2 · ready'),
+      sv: n('server', 'stable', 150, -105, 'v1'), cn: n('server', 'canary', 150, 105, 'v2'), mo: n('monitor', 'error rate', 440, 105, 'watch it'),
+      bad: n('server', 'v2', 150, -105, 'errors 12%'), good: n('server', 'v1', 150, 105, 'known good'), fl: n('cache', 'flag: new-checkout', 440, 0, 'off'),
+      ...row5(['server', 'server', 'server', 'monitor', 'worker'], ['rolling', 'blue-green', 'canary', 'watch', 'rollback']),
+    },
+    learn: [
+      { text: 'Why not stop everything and replace it', at: 0 },
+      { text: 'Rolling updates', at: 1 },
+      { text: 'Blue-green switch', at: 2 },
+      { text: 'Canary release', at: 3 },
+      { text: 'Rollback and feature flags', at: 4 },
+    ],
+    steps: [
+      step({
+        short: 'Overview', tag: 'problem', title: 'Releasing without fear',
+        timeline: [
+          ['Healthy baseline', 'The old release is serving traffic before the deployment begins.', good('live'), ['$ systemctl is-active app', 'active']],
+          ['Stop first', 'Stopping the only live process leaves the router without a healthy backend.', bad('outage'), ['$ sudo systemctl stop app', '# Example: requests return HTTP 502'], '20s', { scene: 1, show: ['us', 'lb', 'v1'] }],
+          ['Wait for startup', 'Requests still fail until the replacement is ready.', warn('starting'), ['$ sudo systemctl start app', '# Example: 40 seconds before the replacement is ready'], '40s', { scene: 1 }],
+        ],
+        body: [
+          'The simplest release stops the old version and starts the new one. It is easy, but users see an outage while it happens, and if the new version is broken, everyone finds out at once.',
+          'A deployment <b>strategy</b> controls how traffic moves from the old version to the new: gradually, with an instant switch, or to a small group first. The right choice depends on how much risk and extra capacity you can afford.',
+        ],
+        note: ['key', 'Separate deploying from releasing: ship the code, then decide how many users get it and how fast.'],
+        changes: [['-', 'Downtime during the swap'], ['+', 'A choice of rollout shapes']],
+        beats: [
+          { show: ['us', 'lb', 'v1'], edges: [e('us', 'lb'), e('lb', 'v1')], flows: [go(['us', 'lb', 'v1'], 'request', { count: 2, period: 2400 })], states: { v1: 'ok' } },
+          { show: ['us', 'lb', 'v1', 'v2'], edges: [e('us', 'lb'), e('lb', 'v1', null, { style: 'dead' }), e('lb', 'v2')], states: { v1: 'down', v2: 'hot' }, badges: { v1: badge('stopped', 'red', 'alert'), v2: badge('starting… users get errors', 'amber', 'timer') },
+            flows: [go(['lb', 'v2'], 'fail', { count: 2, period: 1800 })] },
+        ],
+        lines: ['$ systemctl stop app && deploy v2 && systemctl start app', '# 40 seconds of 502 errors for every user', '# and if v2 is broken: another outage while you restore v1'],
+        event: 'deploy', duration: '40 s',
+      }),
+      step({
+        short: 'Rolling', tag: 'technique', title: 'Rolling updates',
+        timeline: [
+          ['Starting set', 'Four ready pods serve the old image before the rolling update.', good('4 ready'), ['$ kubectl get deployment web', 'NAME   READY   UP-TO-DATE   AVAILABLE', 'web    4/4     4            4']],
+          ['First replacement', 'With surge one, a new pod starts while the old ready pods keep serving.', warn('1 starting'), [1, '# maxSurge: 1 · maxUnavailable: 0'], '35s'],
+          ['Second replacement', 'Once the first new pod is ready, the next replacement can progress.', warn('2 updating'), [2, '# Example: The next updated pod is starting'], '1m 05s'],
+          ['Third replacement', 'Two replacements are ready and the third waits for its readiness check.', warn('3 updating'), [2, '# Example: The third updated pod is starting'], '1m 35s'],
+          ['Fourth replacement', 'The last old pod stays ready while the final replacement starts.', warn('4 updating'), [2, '# Example: the fourth updated pod is starting'], '1m 50s'],
+          ['All ready', 'All four pods have the new image and the rollout completes.', good('4 of 4 updated'), [2, 4], '2m 10s'],
+        ],
+        body: [
+          'A <b>rolling update</b> replaces instances a few at a time. New pods start, pass their readiness check and join the load balancer; old ones drain and stop. Capacity never drops to zero.',
+          'It is the default Deployment strategy in Kubernetes and uses the existing environment, with temporary capacity for surge pods. The trade-off is that for a while both versions serve traffic, so they must tolerate each other, for example database schema changes must be backward-compatible.',
+        ],
+        note: ['tip', 'Set <code>maxUnavailable: 0</code> and <code>maxSurge: 1</code> to keep full capacity while replacing one pod at a time. Add a readiness probe or traffic reaches pods that are not ready.'],
+        changes: [['~', 'v1 and v2 run side by side during the roll'], ['+', 'No downtime']],
+        beats: [
+          rollingPods(0), rollingPods(0, true), rollingPods(1, true),
+          rollingPods(2, true), rollingPods(3, true), rollingPods(4),
+        ],
+        lines: ['strategy: { type: RollingUpdate, rollingUpdate: { maxSurge: 1, maxUnavailable: 0 } }', '$ kubectl set image deploy/web web=ghcr.io/acme/web:1.5.0', '$ kubectl rollout status deploy/web', 'Waiting for deployment "web" rollout to finish: 2 of 4 updated replicas are available…', 'deployment "web" successfully rolled out'],
+        event: 'deploy 1.5.0', duration: '2m 10s',
+      }),
+      step({
+        short: 'Blue-green', tag: 'technique', title: 'Blue-green deployment',
+        timeline: [
+          ['Blue live', 'Blue serves the current release while the replacement is prepared.', good('blue live'), ['$ kubectl get service web -o jsonpath="{.spec.selector.color}"', 'blue']],
+          ['Smoke test green', 'Green deploys separately and gets a smoke test before public traffic moves.', good('green ready'), [0, 1, 2], '4m 55s'],
+          ['Flip the router', 'The service points at green and blue stays available for a quick switch back.', good('green live'), [3, 4], '1s switch'],
+        ],
+        body: [
+          'Run two identical environments. <b>Blue</b> serves users on the current version. Deploy the new version to <b>green</b>, test it with real configuration while nobody uses it, then flip the router to green in one step.',
+          'Blue stays untouched, so rollback is flipping the router back. The cost is double the capacity during the release, and care with shared databases.',
+        ],
+        note: ['warn', 'Both colours usually share one database. Make schema changes backward-compatible and migrate in separate steps, or the instant switch is not reversible.'],
+        changes: [['+', 'Instant switch, instant rollback'], ['-', 'Needs double capacity during the release']],
+        beats: [
+          { show: ['us', 'lb', 'bl'], edges: [e('us', 'lb'), e('lb', 'bl')], flows: [go(['us', 'lb', 'bl'], 'request', { count: 2, period: 2400 })], states: { bl: 'ok' } },
+          { show: ['us', 'lb', 'bl', 'gr'], edges: [e('us', 'lb'), e('lb', 'bl'), e('lb', 'gr', null, { style: 'long' })], states: { bl: 'ok', gr: 'hot' }, badges: { gr: badge('deployed + smoke tested, no traffic', 'amber', 'check') } },
+          { show: ['us', 'lb', 'bl', 'gr'], edges: [e('us', 'lb'), e('lb', 'bl', null, { style: 'long' }), e('lb', 'gr')], states: { bl: 'dim', gr: 'ok' }, flows: [go(['us', 'lb', 'gr'], 'request', { count: 2, period: 2400 })], badges: { bl: badge('kept for rollback', 'amber', 'timer'), gr: badge('v2 · live') } },
+        ],
+        lines: ['$ kubectl apply -f web-green.yaml && kubectl rollout status deploy/web-green', '$ curl -s https://green.internal/health   # smoke test', '{"status":"ok","version":"1.5.0"}', '$ kubectl patch svc web -p \'{"spec":{"selector":{"app":"web","color":"green"}}}\'', 'service/web patched'],
+        event: 'deploy 1.5.0', duration: '1 s',
+      }),
+      step({
+        short: 'Canary', tag: 'technique', title: 'Canary releases',
+        timeline: [
+          ['Send 5%', 'The router sends a small share of traffic to the new release.', warn('5% canary'), ['# Example routing policy', 'stable: 95%', 'canary: 5%'], '0m'],
+          ['Check metrics', 'Monitoring checks the canary error rate against the configured threshold.', good('healthy'), ['# Example rollout policy', 'canary HTTP 5xx: 0.2%', '# Abort above 1% for 5 minutes'], '5m'],
+          ['Send 25%', 'A healthy first window lets the canary handle a quarter of requests.', good('25% canary'), ['# Example routing policy', 'stable: 75%', 'canary: 25%'], '10m'],
+          ['Promote to 100%', 'A second healthy window lets the new release take all traffic.', good('100% new'), ['# Example routing policy', 'stable: 0%', 'new release: 100%'], '15m'],
+          ['Abort on breach', 'If the canary breaches the threshold, automation restores all traffic to the stable release.', bad('aborted'), ['# Alternate outcome for a failing canary', '! HTTP 5xx: 1.5% for 5 minutes', 'stable: 100%'], '15m'],
+        ],
+        body: [
+          'Send the new version to a <b>small slice of real users</b> first: 5%, then 25%, then 100%. Watch error rate and latency between each step; if the numbers drift, stop and send everyone back to stable.',
+          'It catches problems that tests never do, with a small blast radius. Tools such as Argo Rollouts, Flagger or an ingress with weights automate the steps and the checks.',
+        ],
+        note: ['key', 'A canary only helps if something is watching. Define the rollback condition (for example error rate above 1%) before you start.'],
+        changes: [['+', '5% of traffic to v2 first'], ['+', 'Automatic stop when metrics degrade']],
+        beats: [
+          { show: ['us', 'lb', 'sv', 'cn'], edges: [e('us', 'lb'), e('lb', 'sv', '95%'), e('lb', 'cn', '5%')], flows: [go(['lb', 'sv'], 'request', { count: 2, period: 2000 }), go(['lb', 'cn'], 'request', { count: 1, period: 2400 })], states: { sv: 'ok', cn: 'hot' } },
+          { show: ['us', 'lb', 'sv', 'cn', 'mo'], edges: [e('us', 'lb'), e('lb', 'sv', '95%'), e('lb', 'cn', '5%'), e('cn', 'mo')], states: { sv: 'ok', cn: 'ok', mo: 'ok' }, flows: [go(['cn', 'mo'], 'response', { count: 2, period: 1800 })], badges: { mo: badge('0.2% errors · within limit') } },
+          { show: ['us', 'lb', 'sv', 'cn', 'mo'], edges: [e('us', 'lb'), e('lb', 'sv', '75%'), e('lb', 'cn', '25%'), e('cn', 'mo')], states: { sv: 'ok', cn: 'ok', mo: 'ok' }, badges: { mo: badge('25% healthy') } },
+          { show: ['us', 'lb', 'sv', 'cn', 'mo'],
+            edges: [e('us', 'lb'), e('lb', 'sv', '0%', { style: 'off' }), e('lb', 'cn', '100%'), e('cn', 'mo')],
+            states: { sv: 'dim', cn: 'ok', mo: 'ok' }, badges: { cn: badge('new release live') },
+            flows: [go(['us', 'lb', 'cn'], 'request')] },
+          { show: ['us', 'lb', 'sv', 'cn', 'mo'],
+            edges: [e('us', 'lb'), e('lb', 'sv', '100%'), e('lb', 'cn', '0%', { style: 'dead' }), e('cn', 'mo', '5xx spike')],
+            states: { sv: 'ok', cn: 'down', mo: 'down' }, badges: { mo: badge('canary aborted', 'red', 'alert') },
+            flows: [go(['cn', 'mo'], 'fail'), go(['us', 'lb', 'sv'], 'request')] },
+        ],
+        lines: ['metadata.annotations:', '  nginx.ingress.kubernetes.io/canary: "true"', '  nginx.ingress.kubernetes.io/canary-weight: "5"', '# 5% → check metrics → 25% → 100%', '# abort if http 5xx rate > 1% for 5 minutes'],
+        event: 'deploy 1.5.0', duration: '15 min',
+      }),
+      step({
+        short: 'Rollback', tag: 'technique', title: 'Rollbacks and feature flags',
+        timeline: [
+          ['Alert', 'The live release crosses the error threshold and triggers an alert.', bad('errors 12%'), [0, 1, 2, 3]],
+          ['Undo rollout', 'The rollback points the deployment at a prior revision and waits for it to recover.', good('v1 restored'), [4, 5, '$ kubectl rollout status deployment/web'], '20s'],
+          ['Disable a flag', 'A feature flag also lets operators disable the feature independently of image rollout.', good('feature off'), ['# Example flag state after mitigation', 'checkout_v2 = false'], 'after alert'],
+        ],
+        body: [
+          'Plan the undo before the release. With Kubernetes, <code>kubectl rollout undo</code> returns to the previous ReplicaSet; with blue-green, flip the router; with an artifact repository, redeploy the previous digest.',
+          'A <b>feature flag</b> goes further: the new behaviour ships switched off and is turned on from a dashboard, then off again in seconds without any deployment. Deploy and release become two separate decisions.',
+        ],
+        note: ['tip', 'Practise rollback in staging. An untested rollback is a hope, not a plan. Also clean up old flags, or they pile up into hidden complexity.'],
+        changes: [['+', 'Rollback in one command'], ['+', 'Feature switched off without a deploy']],
+        beats: [
+          { show: ['us', 'lb', 'bad', 'good'], edges: [e('us', 'lb'), e('lb', 'bad'), e('lb', 'good', null, { style: 'long' })], states: { bad: 'down', good: 'dim' }, badges: { bad: badge('errors 12%', 'red', 'alert') }, flows: [go(['lb', 'bad'], 'fail', { count: 2, period: 1800 })] },
+          { show: ['us', 'lb', 'bad', 'good'], edges: [e('us', 'lb'), e('lb', 'bad', null, { style: 'dead' }), e('lb', 'good', 'rollout undo')], states: { bad: 'dim', good: 'ok' }, flows: [go(['us', 'lb', 'good'], 'request', { count: 2, period: 2400 })], badges: { good: badge('back on v1 in 20 s') } },
+          { show: ['us', 'lb', 'bad', 'good', 'fl'], edges: [e('lb', 'good'), e('fl', 'good')], states: { good: 'ok', fl: 'ok' }, badges: { fl: badge('off · no deploy needed', 'green', 'check') } },
+        ],
+        lines: ['$ kubectl rollout history deploy/web', 'REVISION  CHANGE-CAUSE', '7         release 1.4.2', '8         release 1.5.0', '$ kubectl rollout undo deploy/web', 'deployment.apps/web rolled back'],
+        event: 'alert fired', duration: '20 s',
+      }),
+      step({
+        short: 'Recap', tag: 'recap', title: 'Recap',
+        timeline: [
+          ['Choose a rollout', 'Rolling and blue-green decide how capacity changes during deployment.', 'strategy selected', ['# Rolling: replace pods gradually', '# Blue-green: switch between environments'], '—', { scene: 0, show: ['r1', 'r2'] }],
+          ['Watch the canary', 'A canary limits initial exposure and monitors the new release as it ramps up.', warn('observing'), ['# Canary: expose a small fraction', '# Check errors during each observation window'], '—', { scene: 0, show: ['r1', 'r2', 'r3', 'r4'] }],
+          ['Keep a recovery path', 'The rollout retains a known-good version so the team can recover quickly.', good('ready to recover'), [0, 1], '12m', { scene: 0 }],
+        ],
+        body: [
+          '<b>Rolling</b> replaces instances gradually; <b>blue-green</b> switches between two environments; <b>canary</b> exposes a small percentage first; <b>rollbacks</b> and <b>feature flags</b> let you undo fast.',
+          'Together with tested, versioned, signed artifacts, this is a complete delivery pipeline: you can ship often because shipping is safe.',
+        ],
+        note: ['key', 'Gradual rollouts, watched metrics, instant rollback. That is what makes frequent releases safe.'],
+        beats: [recap()],
+        lines: ['rolling → blue-green → canary → watch → rollback', '# ship small, watch closely, undo fast'],
+        event: 'merge to main', duration: '12 min',
+      }),
+    ],
+  }),
+};

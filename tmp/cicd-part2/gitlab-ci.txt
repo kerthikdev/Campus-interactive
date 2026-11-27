@@ -1,0 +1,140 @@
+@Overview|GitLab pipelines start from the tracked config|Repository push
+P GitLab reads <code>.gitlab-ci.yml</code> in the example repository root to decide which pipelines and jobs to create. If Asha commits a similarly named file without its leading dot, the default configuration lookup misses it.
+P Rename the file, validate it with GitLab’s CI lint service, and push the correction. Check the new pipeline and read the checkout job’s log after it runs on a matching runner.
+T One tracked GitLab CI file defines the example pipeline.
+C + Track the exact default filename
+C + Check pipeline status and job logs after the fix
+N A file|Config file|The default pipeline file is tracked as .gitlab-ci.yml at the root of checkout.
+N B gateway|CI lint|GitLab validates the configuration before the team queues another build.
+N C file|Repo push|Pushing the corrected file supplies the revision used for the new pipeline.
+N F worker|Job list|The pipeline shows the jobs that GitLab created from the corrected file.
+N E log|Job log|The checkout job log records Node setup, test commands and their result.
+L AB validate
+L BC push
+L CF create
+L FE read
+F Error|No pipeline|Checkout gets a push, but the GitLab CI file was committed without its leading dot.|A|A|Wrong filename|glStatus|! Example: no pipeline found for the new commit
+F Rename|File corrected|Asha renames the configuration to .gitlab-ci.yml at the repository root.|A|A|Default CI path|glRename|# Example corrected file: .gitlab-ci.yml
+F Lint|Config valid|GitLab’s lint service validates the corrected file.|AB|AB|Lint passes|glLint|Valid GitLab CI configuration
+F Push|Revision sent|Push the tracked rename and let GitLab read the corrected file for that revision.|ABC|BC|New revision|gitPush|# Example: branch with the tracked rename pushed
+F Jobs|Jobs listed|GitLab creates the checkout jobs and schedules the first matching runner.|ABCF|CF|Pipeline exists|glStatus|build  passed~unit   running
+F Logs|Test confirmed|Read the selected job log to confirm checkout’s regression test passes.|ABCFE|FE|Cart test passes|glTrace|PASS cart survives refresh
+
+@Stages|Keep unrelated work off the deploy path|Job dependency
+P With stage ordering alone, jobs in a later stage usually wait for all jobs in the earlier stages. In checkout, a slow unrelated report keeps deploy waiting even after the needed build and test work succeeds.
+P Declare the real dependency graph with <code>needs</code>. Unit and lint use the build as a shared prerequisite and can run in parallel. Deploy waits for the jobs it actually requires, and passes the build archive along when declared.
+T Stages define the default order. Needs expresses the dependencies a job actually has.
+C + Publish build output as an artifact
+C + Use explicit dependencies and bypass the unrelated report
+N A worker|Build job|Build creates the checkout artifact used by dependent jobs.
+N B worker|Unit check|The unit job tests the build and can run in parallel with lint once build finishes.
+N C worker|Deploy job|The deploy job waits for its actual needed results and build output.
+N D worker|Slow report|This unrelated report can remain running without blocking the revised deploy path.
+N E worker|Lint check|The lint job validates the same revision independently of the unit test.
+N F gateway|Needs graph|The dependency list records which jobs and artifacts deploy really waits for.
+L AB unit
+L AE lint
+L BF test
+L EF lint
+L FC deploy
+L DC stage wait|Error
+F Error|Deploy waits|A slow report blocks the deploy stage even though it provides no deployment inputs.|DC|DC|Report blocks|glStatus|! Example: deploy waiting for an unrelated report
+F Stages|Order mapped|Group the build, checks and deploy jobs into their normal stages.|AD|A|Stage ordering|glLint|stages: [build, test, deploy]
+F Build|Artifact ready|Build publishes checkout’s dist directory for later use.|AD|A|Archive saved|glStatus|stage: build~artifacts: {paths: [dist/]}
+F Fan|Checks run|Unit and lint both need the build and start independently after it completes.|ABDE|AB|Parallel checks|glLint|# Inside each check job: needs: [build]
+F Needs|Path narrowed|List build, unit and lint as deploy dependencies. Leave the independent report out.|ABDEF|EF|Required results|glLint|# Inside deploy: needs: [build, unit, lint]
+F Deploy|Release ready|Deploy proceeds once its dependencies succeed. The independent report can still run.|ABCDEF|FC|No report wait|glStatus|deploy  passed~report  running
+
+@Runners|Match job tags to a Docker executor|Pending job
+P Job tags tell GitLab which registered runners can pick up a job. A checkout job tagged docker and private waits until a runner with both tags is available to that project.
+P Create the runner in GitLab and set its tags there. Use its runner authentication token to register the runner process. A Docker executor then starts the job’s Node.js 24 image on a host with Docker available.
+T Tags select the runner. The executor decides how the job runs.
+C + Set docker and private tags on the runner in GitLab
+C + Register with an authentication token and verify the Node 24 job
+N A queue|Pending job|GitLab waits for an available project runner that advertises every tag the job requires.
+N B file|Job tags|The checkout job asks for both docker and private runner tags.
+N C gateway|Runner record|Create the runner and set its tags in GitLab before registering the runner process with its authentication token.
+N F container|Docker executor|The executor starts the job’s configured image or falls back to the runner’s default Docker image.
+N E worker|Checkout job|The matched runner runs the checkout tests inside the Node.js 24 container.
+L AB inspect
+L BC match
+L CF register
+L FE execute
+F Error|Job pending|No available GitLab runner matches the required tags, so checkout stays pending.|AB|AB|Tags unmatched|glStatus|! Pending: no available runner matches both tags
+F Tags|Tags known|Read the checkout job’s tags before choosing or creating a runner for it.|AB|B|Docker and private|glLint|tags: [docker, private]
+F Create|Record ready|Create the runner in GitLab with both tags and keep its runner authentication token private.|ABC|BC|Tags set in GitLab|glStatus|# Runner record: docker, private
+F Register|Runner online|Register the runner with that token and configure the Docker executor and default image.|ABCF|CF|Docker executor|glRegister|Runner registered successfully (example)
+F Start|Node ready|The Docker executor starts the eligible checkout job in the configured Node image.|ABCF|F|Node 24 image|nodeVersion|v24.x.y (illustrative)
+F Pass|Job passed|The matched runner executes the checkout regression test and returns its success result.|ABCFE|FE|Checkout green|glTrace|PASS cart survives refresh
+
+@Rules|Choose jobs when GitLab creates the pipeline|Pipeline rules
+P GitLab evaluates <code>rules</code> when it creates the pipeline. In the example, tests should run in permitted merge request and default-branch pipelines. Deployment should appear only in a default-branch pipeline.
+P Use <code>workflow: rules</code> to select the permitted pipeline types and avoid duplicate push and merge request runs. The job rule can compare the branch to <code>CI_DEFAULT_BRANCH</code>. <code>CI_COMMIT_BRANCH</code> is unavailable in merge request pipelines.
+T Rules decide which jobs exist when the pipeline is created.
+C - Remove deploy from feature pipelines
+C + Keep checks for merge requests and default-branch pushes
+N A file|Feature update|The feature branch contributes checkout changes that need tests before they can merge.
+N B file|Event variables|GitLab supplies the source and branch values that workflow and job rules evaluate.
+N C gateway|Rule filter|Workflow rules select the pipeline types. Job rules then decide which jobs are included.
+N F worker|Test job|The checkout test job runs in both allowed pipeline types and reports check evidence.
+N E server|Deploy job|The default-branch condition controls whether this job is added.
+N D file|Main update|A push to the default branch satisfies the example’s deployment rule.
+L AE deploy|Error
+L AB context
+L BC evaluate
+L CF tests
+L CE allow
+L DB context
+F Error|Bad deploy path|A feature pipeline includes deploy, even though that checkout revision has not reached main.|AE|AE|Feature can deploy|glStatus|! Example: deploy job appears in a feature pipeline
+F Inspect|Context read|Check the event source and branch variables before writing the workflow rules.|AB|AB|Source and ref|glLint|# Example variables: CI_PIPELINE_SOURCE and CI_DEFAULT_BRANCH
+F Filter|Types chosen|Allow merge request pipelines and pushes to the default branch as distinct pipeline sources.|ABC|BC|No extra push run|glLint|# workflow: rules for merge_request_event and default-branch push
+F Test|Tests included|The checkout check runs for both permitted pipeline types, including merge requests.|ABCF|CF|Both paths test|glStatus|test  created
+F Feature|Deploy omitted|The deployment condition is false in the merge request pipeline, so the deploy job does not exist there.|ABCF|C|Feature test only|glStatus|# Example merge request jobs: test
+F Main|Deploy included|A push to the default branch allows the deployment job to be created.|DBCFE|CE|Default only|glLint|if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'~# Example default-branch jobs: test, deploy
+
+@Environments|Serialize and protect production deploys|Checkout deploy
+P A named GitLab environment associates deployments with a destination and can show its URL and history. A <code>resource_group</code> serializes jobs touching that destination so two checkout deployments do not overlap.
+P Staging can deploy automatically after checks. Production can use a manual job tied to a protected environment, where the GitLab tier supports that control. GitLab records the deployed revision and can rerun an eligible previous deployment for rollback.
+T A manual button controls when a job starts. A protected environment controls who may deploy.
+C + Give production its own concurrency group
+C + Protect release access and record deployment history
+N A worker|Release job|A checkout pipeline creates a deployment job directed at a named environment.
+N B server|Environment|The environmental name and URL connect the deployment job with its destination and history.
+N C gateway|Deploy lock|A dedicated resource group allows one checkout production deployment at a time.
+N F server|Staging|Staging receives the tested build automatically in the example release path.
+N E gateway|Prod approval|The protected production environment limits who can start the manual deployment job.
+N D log|History|The rollout history records the revision and supports rollback when the deployment job can be rerun.
+L AB name
+L BC lock
+L CF stage
+L FE approve
+L ED log
+F Error|Deploys collide|Two checkout pipelines deploy to the same environment concurrently and leave its state uncertain.|AB|AB|Concurrent jobs|glStatus|! Example: two production deployments overlap
+F Name|Target tracked|Declare a named production environment and attach its example URL.|AB|B|Destination known|glLint|environment: {name: production, url: 'https://checkout.example'}
+F Lock|One at a time|Assign the production jobs to the same resource group so they cannot deploy concurrently.|ABC|BC|Group serialized|glLint|resource_group: production
+F Stage|Staging green|The separate staging job automatically deploys the tested checkout build after checks pass.|ABCF|CF|Staging verified|glStatus|deploy-staging  passed
+F Approve|Prod manual|Authorized release users can run the manual job on the protected production environment.|ABCFE|FE|Access protected|glLint|# Example production job: when: manual
+F Audit|History ready|Confirm the deployed revision in history and identify an eligible prior deployment for rollback.|ABCFED|ED|Version recorded|glStatus|# Example deployment history: checkout 1.4.1 live
+
+@Recap|Recap|GitLab release
+P A GitLab pipeline begins by reading the tracked configuration, checking stages and their dependencies, and selecting an eligible runner. Test logs identify what happened to the exact checkout revision.
+P Choose which jobs exist with rules, then protect the environment where they deploy. The history records checkout 1.4.1 after the release, so the team can decide what to do if a later release fails.
+T Trace the release from the linted CI file to a recorded environment deployment.
+C + Make the job, runner and deployment decisions explicit
+N A gateway|Lint|The validator catches mistakes in the pipeline configuration before execution.
+N B worker|Stages|Stages and needs record the dependencies between checkout’s jobs.
+N C worker|Matching runner|A runner that meets both job tags executes the checkout test in the Node image.
+N F file|Rules|The rules include deploy only in the pipeline for the default branch.
+N E auth|Environment|Production combines authorized access with serialized deployment.
+N D log|History|The deployment history records the live checkout release and its prior versions.
+L AB validate
+L BC execute
+L CF select
+L FE protect
+L ED record
+F Error|Invalid config|GitLab rejects the example’s first checkout configuration, so no release starts.|A|A|CI lint failed|glLint|! Example: unknown stage in pipeline config
+F Stages|Jobs ordered|The corrected config orders the build, independent checks and dependent deployment.|AB|AB|Stage defined|glLint|# Checkout pipeline config valid
+F Runner|Job matched|A runner that has both required tags runs the checkout job.|ABC|BC|Node 24 runner|glStatus|test  passed
+F Rules|Branch checked|The default-branch job rule admits the production deployment only on the intended run.|ABCF|CF|Default branch|glStatus|# Deploy exists in the default-branch run
+F Protect|Release scoped|The protected environment and resource group control the production deployment.|ABCFE|FE|One authorized job|glStatus|deploy-production  passed
+F History|Release saved|The deployment history records checkout 1.4.1 and the prior release entry.|ABCFED|ED|Release traceable|glStatus|# Example environment history updated

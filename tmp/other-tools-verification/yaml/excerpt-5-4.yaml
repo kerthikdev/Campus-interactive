@@ -1,0 +1,6 @@
+spec:
+  entrypoint: checkout
+  volumes:
+    - {name: source, persistentVolumeClaim: {claimName: checkout-src}}
+  templates:
+    - name: checkout

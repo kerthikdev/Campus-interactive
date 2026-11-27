@@ -1,0 +1,37 @@
+s1Source|The checked-out cart fix is one build input and is identified by its Git revision.
+s1Lock|The dependency lock records the reviewed package versions and their relationships.
+s1Runtime|The toolchain includes the active runtime and the tools that turn source into an output.
+s1Compile|The build job checks its inputs and produces the checkout release in a repeatable runner.
+s1Output|The saved archive contains the versioned result of the build for later promotion.
+s1Proof|The output checksum lets downstream jobs confirm they received the archive that was actually built.
+s2Npm|The npm build command runs a project-defined script and can package the checkout frontend.
+s2Project|Project inputs describe the build’s source, dependencies, required versions and commands.
+s2Maven|The Maven wrapper runs the configured lifecycle through package and produces a JAR in this example.
+s2Gradle|The Gradle wrapper runs tasks such as compilation, checks and assembly through the project’s configured build.
+s2Wheel|A wheel is a Python distribution archive that can be installed on a compatible runtime and platform.
+s2Go|The Go example tests the packages before compiling the checkout executable for its target.
+s3Range|A dependency range permits multiple versions, so its choice can change as new versions are published.
+s3Older|One build selects the older permitted version and behaves as expected in that environment.
+s3Newer|A later install satisfies the same range with a newer package, producing different inputs.
+s3Lock|The reviewed lockfile records exact dependencies and must agree with the manifest during a clean install.
+s3Runner|The clean runner uses the recorded runtime and lockfile instead of inheriting a developer’s installed packages.
+s3Proof|Comparing output digests tests byte identity after the team controls versions and other build inputs.
+s4Upstream|The public package registry is the upstream source and can be unavailable even when the build definition is correct.
+s4Mirror|A trusted mirror or proxy can supply package bytes from an alternate endpoint.
+s4Cache|The local download cache reuses bytes already fetched for a compatible build environment.
+s4Lock|Hashing the lockfile gives the cache key a distinct value when the dependency selection changes.
+s4Runner|The runner installs from the committed lockfile and fetches anything missing from the cache or mirror.
+s4Integrity|The integrity check confirms that the downloaded dependencies or release artifact match the expected bytes.
+s5Build|CI produces the cart release once so staging and production can use the same verified output.
+s5Artifact|The checkout archive is promoted by its recorded digest, which identifies the exact bytes.
+s5Registry|The release registry stores the archive used by both environments.
+s5Rebuild|A fresh build for one environment can drift from staging because its inputs or tools differ.
+s5Config|Runtime settings can vary by environment without changing the archive that the tests approved.
+s5Prod|Production installs the staging-verified artifact and checks the live checkout version.
+s5Stage|Staging exercises the approved archive and provides evidence for its promotion.
+s6Source|The recorded source revision ties the released artifact back to the reviewed cart change.
+s6Lock|The locked dependencies give each clean build the same reviewed package selection.
+s6Tools|The recorded tools include runtime versions and relevant build settings.
+s6Runner|A clean runner combines the source, dependency lock and pinned tools to create the artifact.
+s6Artifact|Verification records the archive’s exact identity so later deployment can retrieve it again.
+s6Deploy|The live checkout service proves which release is running and whether it responds to its health check.

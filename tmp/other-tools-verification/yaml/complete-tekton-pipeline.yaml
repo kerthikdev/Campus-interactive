@@ -1,0 +1,13 @@
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata: {name: checkout, namespace: ci}
+spec:
+  workspaces: [{name: source}]
+  tasks:
+    - name: checkout
+      taskRef: {name: checkout-code}
+      workspaces: [{name: source, workspace: source}]
+    - name: test
+      runAfter: [checkout]
+      workspaces: [{name: source, workspace: source}]
+      taskRef: {name: checkout-test}

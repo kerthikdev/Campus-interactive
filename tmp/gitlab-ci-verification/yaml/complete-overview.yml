@@ -1,0 +1,4 @@
+default:
+  image: node:24
+test:
+  script: [npm ci, npm test]

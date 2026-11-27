@@ -1,0 +1,94 @@
+@ release-automation § Release Automation § Turn a reviewed change set into versioned notes, a release tag, and verifiable publication. § 15
+# Overview § Publish a release from verified evidence
++ A release should tell consumers what changed and let them trace downloads to a source revision. Publishing a label alone leaves that evidence disconnected.
++ Review the change range, use the project’s version policy, then attach the qualified artifact and final notes to the tagged release.
+! Review the change range, release version, and artifact identity before publishing.
+- Collect § file § Commit range § ready § selected § The previous release tag identifies the beginning of the change range. § $ git log --oneline v1.2.0..HEAD ¦ # Example prior tag: v1.2.0
+- Prepare § worker § Release candidate § running § packaging § The release job prepares notes and checks the existing build output. § $ sha256sum dist/app.tgz ¦ # Verify against the successful build
+- Record § pkg § Versioned release § passed § published § The versioned release ties the tag, artifact, and notes together. § # Example release: v1.3.0 ¦ release notes and checksum attached
+# Changelogs and release notes § Explain the change to its intended audience
++ A changelog is a maintained history. Release notes often summarize a single release for users and may describe upgrades, compatibility, or known issues.
++ Group related changes from the reviewed range, then edit the draft for impact and instructions. Keep commit references available for deeper investigation.
+! A commit list is an input to release notes; explain what changes for users.
+- Gather § file § Reviewed changes § ready § collected § The commit range gives authors a concrete record of included changes. § $ git log --format='%s' v1.2.0..HEAD ¦ # Working range after the last release
+- Describe § file § Release notes § running § drafting § The draft groups fixes and features and calls out migration steps. § # Example notes ¦ Fixed cart refresh ¦ Added saved lists ¦ Upgrade: rerun the client integration check
+- Confirm § gateway § Release review § passed § approved § Review confirms the notes match the released artifacts and versions. § # Notes reviewed against changes and deployment evidence
+# semantic-release § Preview an automated version decision
++ semantic-release evaluates commits since the last matching release tag using the configured analyzer and release branches. Its result depends on policy and tag history.
++ Preview the next version with dry-run on a configured test repository. Automated publishing belongs on an authorized release branch with scoped credentials.
+! Validate branch configuration, fetched tags, and the commit convention before publishing.
+- Analyze § file § Commit headers § ready § parsed § The tool reads the tagged history and release-relevant subjects. § $ git log --format=%s v1.2.0..HEAD ¦ feat(cart): add saved lists
+- Preview § worker § Release analyzer § running § calculating § Dry-run previews a version and notes while skipping publication hooks. § $ npx semantic-release --dry-run ¦ # Requires configured repo and permission verification
+- Gate § gateway § Release branch § passed § preview reviewed § The preview is reviewed against release policy before an authorized publish run. § # Illustrative preview: v1.3.0 ¦ # Review pending release notes
+# Tagging and GitHub Releases § Attach verified files to the exact tag
++ A Git tag names a revision. A GitHub Release adds published notes and downloadable assets associated with a tag.
++ Create an annotated tag after verifying the release revision. Check the full artifact checksum and require the tag to exist before creating the GitHub draft.
+! Keep the tag, asset checksum, and release notes aligned with the tested revision.
+- Tag § file § Annotated Git tag § ready § tagged § The annotated tag records a name, message, and target revision. § $ git tag -a v1.3.0 -m "Release v1.3.0" ¦ $ git rev-parse 'v1.3.0^{commit}'
+- Verify § pkg § Release asset § running § verifying § The candidate is checked against the checksum published by the build. § $ sha256sum -c dist/release.sha256 ¦ # Compare the exact archive you plan to attach
+- Attach § storage § GitHub draft § passed § draft prepared § With the tag uploaded, GitHub can attach the checked file and reviewed notes to a draft. § $ gh release create v1.3.0 dist/app.tgz --verify-tag --draft --notes-file RELEASE.md ¦ # Use a test repository with the published tag
+# Hotfix flow § Patch the deployed line and carry the fix forward
++ A production incident may need a fix before the next mainline release is ready. Starting from the deployed tag identifies the exact code production is running.
++ Build and qualify a focused patch, release it under the correct version, and merge or port the change back into the active development line.
+! A hotfix is complete when the verified patch reaches production and the maintained branches.
+- Branch § file § Production tag § ready § baseline known § The fix starts from the revision identified by the currently deployed tag. § $ git switch -c hotfix/cart v1.2.0 ¦ # Example deployed tag
+- Qualify § worker § Hotfix checks § running § validating § The focused regression test and normal release checks verify the patch. § $ npm test ¦ # Verify the new regression case
+- Forward § gateway § Mainline review § passed § carried forward § A follow-up PR applies the tested change to current development after review. § # Example release: v1.2.1 ¦ follow-up: port the fix to main
+# Recap § Publish only after the release can be traced
++ A version calculation identifies the planned release. Checksums, reviewed notes, and the Git tag establish what was actually delivered.
++ Keep a repeatable hotfix path as part of that process. The next lesson reduces pipeline duration while preserving the evidence that makes release automation safe.
+! Validate identity and release notes together before publication.
+- Derive § file § Release inputs § ready § versioned § The change range and version policy determine what release is planned. § $ git tag --list 'v1.*' ¦ # Compare the tags with the release branch
+- Check § worker § Verified assets § running § validating § The pipeline verifies remaining files and the notes linked to them. § $ sha256sum -c dist/release.sha256 ¦ # Validate the asset in the expected directory
+- Publish § storage § Release record § passed § complete § The published record carries the tag, asset, and release notes. § # Example: release v1.3.0 ¦ approved published asset with verified checksum
+
+@ pipeline-performance § Pipeline Performance § Reduce queue and run time with measured caching, parallelism, and reliable failure handling. § 16
+# Overview § Measure the delay before tuning it
++ A slow pipeline could be waiting on a runner, downloading packages, or spending time in a serial test phase. Faster compute helps only some of those causes.
++ Measure queue time and critical-path duration separately. Change one constraint, rerun comparable workloads, and verify that required checks still run.
+! Start with the longest delay on the path to usable feedback.
+- Time § monitor § Pipeline timeline § ready § baseline captured § The team separates time in queue from time executing jobs. § # Example: queue 20 s ¦ longest task chain: 6 min
+- Improve § worker § Bottleneck change § running § trial running § An experiment changes one measured constraint and reruns the same workload. § # Example: address repeated dependency downloads
+- Compare § gateway § Timing review § passed § improved § The comparison checks wall-clock time and the completeness of results. § # Example: checks unchanged ¦ cache restore saves 45 s
+# Caching strategy § Invalidate cache entries when inputs change
++ A cache can save downloads or reused build work. An overly broad key can restore artifacts for incompatible dependencies or runtime settings.
++ Separate dependency and build caches, key them with relevant versioned inputs, and test one cold run after changing the cache strategy.
+! Warm and cold runs should qualify the same expected output.
+- Fingerprint § file § Cache key § ready § scoped § The lockfile and environment dimensions select the cache key. § $ sha256sum package-lock.json ¦ # Combine with runtime and platform if relevant
+- Reuse § storage § Download cache § running § restored § Previously fetched packages accelerate install while the lock still controls resolution. § $ npm ci --cache .npm ¦ # Example: restore the .npm directory first
+- Verify § pkg § Clean output § passed § comparable § A cold reference run shows whether the optimization changed expected behavior. § # Example check: tests pass on warm and cold runners
+# Parallel jobs and matrix § Parallelize independent work
++ Splitting one suite can shorten wall-clock time if shards do not need each other and enough runners are available. A matrix covers several configurations from one definition.
++ Give each job independent fixtures and avoid uploading unrelated reports under the same name. Merge reports after the parallel jobs finish.
+! Shard the critical path and preserve identifiable reports for failed jobs.
+- Define § file § Matrix or shards § ready § selected § The configuration chooses environments or partitions for independent jobs. § # GitHub Actions excerpt ¦ strategy: ¦   matrix: ¦     node: [22, 24]
+- Execute § worker § Independent jobs § running § parallel § Separate jobs use distinct runtime or shard inputs. § $ npx playwright test --shard=1/2 ¦ # Run 2/2 in another job
+- Join § monitor § Combined results § passed § aggregated § The run combines reports while retaining the identity of each job. § # Example: report-1-of-2 + report-2-of-2 ¦ # Publish a merged test summary
+# Incremental builds § Reuse outputs only when task inputs match
++ Incremental builds avoid running work whose inputs and outputs are still valid. An omitted input can make stale results look successful.
++ Declare all relevant task inputs and outputs. Force a clean baseline regularly to detect undeclared dependencies or incorrect cache hits.
+! A skipped task should be explainable from its declared inputs and tracked outputs.
+- Inventory § file § Task inputs § ready § declared § The build identifies source, configuration, and toolchain inputs for each task. § # Example: compile task inputs include source and compiler flags
+- Reuse § worker § Incremental task § running § checking inputs § Gradle can report an up-to-date task or reuse cached outputs when configured and eligible. § $ ./gradlew build --build-cache ¦ # Example outcomes: UP-TO-DATE or FROM-CACHE
+- Compare § pkg § Clean reference § passed § consistent § A clean reference validates that the optimization leaves expected results intact. § $ ./gradlew clean build --no-build-cache ¦ # Compare test results with the warm run
+# Runner sizing § Fit the runner to the workload
++ More CPU can help compilation while memory pressure may need a larger memory class or fewer parallel jobs. Overprovisioned runners increase costs for small tasks.
++ Measure resource use and elapsed time using the same input. Compare vertical scaling with splitting independent work before choosing a size.
+! Benchmark the task on representative hardware and account for queue time and cost.
+- Observe § monitor § Resource baseline § ready § measured § Host measurements show available CPU and memory before a test run. § $ nproc ¦ $ free -h
+- Limit § worker § Sized build § running § benchmarking § A controlled concurrency setting tests how the workload behaves on the runner. § $ go test -p 2 ./... ¦ # Compare with another parallelism level
+- Choose § gateway § Runner policy § passed § sized § The team chooses the runner profile that fits runtime and cost targets. § # Example policy ¦ use standard runner for lint ¦ use measured build runner for compiles
+# Fail fast § Stop avoidable work while keeping useful feedback
++ A blocked installation makes later release steps pointless. For a matrix, however, you may want results from every runtime after one fails.
++ Fail early on prerequisites. Choose fail-fast settings per matrix and keep required reports or cleanup explicitly configured.
+! Cancel dependent work when it has no value and preserve independent evidence when it matters.
+- Check § worker § Required prerequisite § failed § invalid input § A nonzero prerequisite status means the dependent build cannot begin. § $ npm ci && npm run build ¦ ! Example: install failed and build command skipped
+- Skip § gateway § Dependent release § skipped § blocked § The release does not consume output that was never built and tested. § # Example: release job skipped after a required failure
+- Collect § monitor § Matrix evidence § passed § results retained § A separate matrix can retain independent outcomes when fail-fast is disabled. § # GitHub Actions example ¦ strategy: ¦   fail-fast: false § 0
+# Recap § Tune the path to trusted results
++ Observe where time is spent, make a targeted optimization, and verify that it keeps required checks and artifact identity intact.
++ Carry those observations into delivery. The deployment environment, configuration, and migration process carry their own timing and safety constraints.
+! Compare variants against the same inputs and quality gates.
+- Baseline § monitor § Queue and job times § ready § measured § The baseline separates wait from the actual delivery critical path. § # Example measurement: queue + dependency chain duration
+- Tune § worker § Cache and workers § running § optimizing § The team changes cache scope, parallelism, or runner sizing based on the baseline. § # Example change: split integration into two independent shards
+- Verify § gateway § Check parity § passed § trusted § The optimized path produces the same qualified evidence in less time. § # Example review ¦ required checks: unchanged ¦ elapsed time: improved

@@ -1,0 +1,2293 @@
+{
+  "testsRun": 270,
+  "passed": true,
+  "httpApiMethods": 267,
+  "methodsExercised": 238,
+  "successfulMethods": 225,
+  "routes": [
+    {
+      "method": "POST",
+      "path": "/api/v3/invitations",
+      "observedStatuses": {
+        "200": 37,
+        "403": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v3/invitations",
+      "observedStatuses": {
+        "200": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/invitations/{invite_id}/revoke",
+      "observedStatuses": {
+        "404": 1,
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/signup",
+      "observedStatuses": {
+        "422": 1
+      },
+      "successful": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "observedStatuses": {
+        "200": 639,
+        "400": 8,
+        "409": 4,
+        "422": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v3/team",
+      "observedStatuses": {
+        "200": 6,
+        "403": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/students",
+      "observedStatuses": {},
+      "successful": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/students/{student_id}",
+      "observedStatuses": {
+        "403": 1,
+        "401": 1
+      },
+      "successful": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/students/{student_id}/progress",
+      "observedStatuses": {
+        "200": 11,
+        "403": 5,
+        "401": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/students/{student_id}/progress",
+      "observedStatuses": {
+        "200": 16,
+        "403": 4,
+        "400": 3
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/invitations/preview",
+      "observedStatuses": {
+        "200": 12
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/organization/invitations/accept",
+      "observedStatuses": {
+        "200": 15,
+        "400": 3,
+        "409": 5,
+        "403": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/auth/profile",
+      "observedStatuses": {
+        "422": 1,
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/management/mfa/status",
+      "observedStatuses": {
+        "200": 4
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/management/mfa/setup",
+      "observedStatuses": {
+        "200": 2,
+        "409": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/management/mfa/verify",
+      "observedStatuses": {
+        "200": 2,
+        "400": 2,
+        "429": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/management/plans",
+      "observedStatuses": {
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/management/plans",
+      "observedStatuses": {
+        "200": 471
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/management/organizations",
+      "observedStatuses": {
+        "200": 251
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/management/organizations",
+      "observedStatuses": {
+        "403": 13,
+        "200": 4,
+        "401": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/management/organizations/{org_id}",
+      "observedStatuses": {
+        "200": 7
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/management/organizations/{org_id}/access",
+      "observedStatuses": {
+        "200": 4,
+        "409": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/management/organizations/{org_id}",
+      "observedStatuses": {
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/management/organizations/{org_id}/admin-invitations",
+      "observedStatuses": {
+        "200": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/management/admins",
+      "observedStatuses": {
+        "200": 5
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/management/organizations/{org_id}/admins/{membership_id}",
+      "observedStatuses": {
+        "200": 1,
+        "409": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/management/organizations/{org_id}/primary-admin",
+      "observedStatuses": {
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/management/invitations/{invite_id}/revoke",
+      "observedStatuses": {
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/management/subscriptions",
+      "observedStatuses": {
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/management/organizations/{org_id}/subscription",
+      "observedStatuses": {
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/management/invoices",
+      "observedStatuses": {
+        "200": 5
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/management/invoices",
+      "observedStatuses": {
+        "200": 3
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/management/invoices/{invoice_id}/document",
+      "observedStatuses": {
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/management/payments",
+      "observedStatuses": {
+        "200": 2,
+        "409": 3,
+        "400": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/management/payments",
+      "observedStatuses": {
+        "403": 2,
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/management/usage",
+      "observedStatuses": {
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/management/audit",
+      "observedStatuses": {
+        "200": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/management/overview",
+      "observedStatuses": {
+        "200": 5
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/management/team",
+      "observedStatuses": {
+        "403": 1,
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/management/team",
+      "observedStatuses": {
+        "200": 1,
+        "409": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/management/permissions",
+      "observedStatuses": {
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/management/settings",
+      "observedStatuses": {
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/management/organizations-export",
+      "observedStatuses": {
+        "200": 1,
+        "403": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/management/organizations/{org_id}/workflow",
+      "observedStatuses": {
+        "200": 2,
+        "403": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/context",
+      "observedStatuses": {
+        "200": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/mfa/setup",
+      "observedStatuses": {
+        "200": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/mfa/verify",
+      "observedStatuses": {
+        "200": 2,
+        "400": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/people",
+      "observedStatuses": {
+        "200": 3
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/invitations",
+      "observedStatuses": {
+        "200": 377,
+        "409": 2,
+        "403": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/invitations",
+      "observedStatuses": {
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/invitations/{invite_id}/revoke",
+      "observedStatuses": {
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/people/{user_id}/membership",
+      "observedStatuses": {
+        "200": 4,
+        "409": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/courses",
+      "observedStatuses": {
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/course-catalog",
+      "observedStatuses": {},
+      "successful": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/batches",
+      "observedStatuses": {
+        "200": 209,
+        "422": 1,
+        "400": 3,
+        "409": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/batches",
+      "observedStatuses": {
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/batches/{batch_id}",
+      "observedStatuses": {
+        "200": 27,
+        "404": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/batches/{batch_id}/delivery",
+      "observedStatuses": {
+        "200": 183
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/batches/{batch_id}/enrollments",
+      "observedStatuses": {
+        "200": 169,
+        "409": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/batches/{batch_id}/sessions",
+      "observedStatuses": {
+        "200": 20,
+        "409": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/sessions/{session_id}/status",
+      "observedStatuses": {
+        "200": 4
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/sessions/{session_id}/attendance",
+      "observedStatuses": {
+        "200": 4
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/sessions/{session_id}/attendance",
+      "observedStatuses": {
+        "200": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/reports",
+      "observedStatuses": {
+        "200": 4
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/dashboard",
+      "observedStatuses": {
+        "200": 5,
+        "403": 11,
+        "401": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/profile",
+      "observedStatuses": {
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/admin/profile",
+      "observedStatuses": {
+        "403": 1
+      },
+      "successful": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/usage",
+      "observedStatuses": {
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/billing",
+      "observedStatuses": {
+        "403": 1,
+        "200": 3
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/activity",
+      "observedStatuses": {
+        "200": 3
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/imports/preview",
+      "observedStatuses": {
+        "400": 2,
+        "200": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/imports/confirm",
+      "observedStatuses": {
+        "200": 3,
+        "403": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/person/{user_id}",
+      "observedStatuses": {
+        "400": 1,
+        "200": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/people-export",
+      "observedStatuses": {
+        "200": 1,
+        "403": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/batch-assignments",
+      "observedStatuses": {
+        "409": 1,
+        "404": 1,
+        "200": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/admin/batches/{bid}/courses",
+      "observedStatuses": {
+        "409": 2,
+        "200": 2,
+        "404": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/batches/{bid}/deletion-check",
+      "observedStatuses": {
+        "200": 4,
+        "404": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/admin/batches/{bid}",
+      "observedStatuses": {
+        "400": 1,
+        "200": 3,
+        "409": 3
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/workflow",
+      "observedStatuses": {
+        "200": 4,
+        "403": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/trainer/context",
+      "observedStatuses": {
+        "403": 1,
+        "200": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/trainer/batches",
+      "observedStatuses": {
+        "200": 5,
+        "403": 3
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/trainer/batches/{bid}",
+      "observedStatuses": {
+        "404": 6,
+        "200": 11
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/trainer/dashboard",
+      "observedStatuses": {
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/trainer/batches/{bid}/records",
+      "observedStatuses": {
+        "200": 20,
+        "409": 3,
+        "400": 3
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/trainer/sessions/{sid}/attendance",
+      "observedStatuses": {
+        "200": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/trainer/sessions/{sid}/attendance",
+      "observedStatuses": {
+        "200": 3,
+        "409": 2,
+        "400": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/trainer/sessions/{sid}/status",
+      "observedStatuses": {
+        "200": 4,
+        "409": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/trainer/batches/{bid}/assessments",
+      "observedStatuses": {
+        "200": 20,
+        "409": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/trainer/assessments/{aid}",
+      "observedStatuses": {
+        "200": 1,
+        "409": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/trainer/assessments/{aid}/status",
+      "observedStatuses": {
+        "409": 1,
+        "200": 3
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/trainer/submissions/{sid}/evaluation",
+      "observedStatuses": {
+        "400": 1,
+        "200": 7,
+        "409": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/trainer/workspace",
+      "observedStatuses": {
+        "200": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/trainer/curriculum",
+      "observedStatuses": {
+        "200": 6,
+        "403": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/trainer/invitations",
+      "observedStatuses": {
+        "200": 6
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/trainer/invitations",
+      "observedStatuses": {
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/trainer/invitations/{invite_id}/revoke",
+      "observedStatuses": {
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/trainer/batches/{bid}/control",
+      "observedStatuses": {
+        "404": 1,
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/trainer/batches/{bid}/tasks",
+      "observedStatuses": {
+        "200": 4
+      },
+      "successful": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/trainer/tasks/{tid}",
+      "observedStatuses": {
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/trainer/tasks/{tid}/status",
+      "observedStatuses": {
+        "200": 2,
+        "409": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/trainer/task-evidence/{eid}/review",
+      "observedStatuses": {
+        "200": 2,
+        "409": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/trainer/leaves/{lid}/decision",
+      "observedStatuses": {
+        "200": 2,
+        "409": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/trainer/batches/{bid}/sessions",
+      "observedStatuses": {
+        "200": 2,
+        "409": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/trainer/sessions/{sid}/schedule",
+      "observedStatuses": {
+        "200": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/trainer/sessions/{sid}/cancel",
+      "observedStatuses": {
+        "200": 3
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/trainer/batches/{bid}/students/{uid}",
+      "observedStatuses": {
+        "404": 2,
+        "200": 5,
+        "403": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/learning-work",
+      "observedStatuses": {
+        "200": 13
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/learning-work/assessments/{aid}/submit",
+      "observedStatuses": {
+        "409": 5,
+        "200": 9,
+        "400": 2,
+        "404": 3
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/learning-work/workspace",
+      "observedStatuses": {
+        "200": 18
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/learning-work/tasks/{tid}/evidence",
+      "observedStatuses": {
+        "404": 1,
+        "200": 2,
+        "409": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/learning-work/batches/{bid}/leaves",
+      "observedStatuses": {
+        "200": 3,
+        "409": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/learning-work/leaves/{lid}/cancel",
+      "observedStatuses": {
+        "200": 1,
+        "409": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/learning-work/batches/{bid}/control",
+      "observedStatuses": {
+        "200": 7,
+        "404": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/work-v6/items",
+      "observedStatuses": {
+        "200": 45,
+        "404": 1,
+        "400": 4
+      },
+      "successful": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/work-v6/items/{wid}/draft",
+      "observedStatuses": {
+        "200": 1,
+        "403": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/work-v6/items/{wid}/publish",
+      "observedStatuses": {
+        "200": 43,
+        "400": 1,
+        "403": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/work-v6/items/{wid}/state",
+      "observedStatuses": {
+        "403": 1
+      },
+      "successful": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/work-v6/assignments/{aid}/draft",
+      "observedStatuses": {
+        "200": 3,
+        "409": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/work-v6/assignments/{aid}/submit",
+      "observedStatuses": {
+        "200": 25,
+        "400": 2,
+        "409": 2,
+        "503": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/work-v6/attempts/{rid}/claim",
+      "observedStatuses": {
+        "200": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/work-v6/attempts/{rid}/review",
+      "observedStatuses": {
+        "200": 16,
+        "400": 1,
+        "409": 3
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/work-v6/assignments/{aid}/extension",
+      "observedStatuses": {
+        "200": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/work-v6/assignments/{aid}/reviewer",
+      "observedStatuses": {},
+      "successful": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/work-v6/teams",
+      "observedStatuses": {
+        "200": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/work-v6/teams/{tid}",
+      "observedStatuses": {
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/work-v6/assignments/{aid}/milestones/{mid}",
+      "observedStatuses": {},
+      "successful": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/work-v6/items/{wid}/comments",
+      "observedStatuses": {
+        "200": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/work-v6/items/{wid}/comments",
+      "observedStatuses": {
+        "404": 1,
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/work-v6/comments/{cid}/resolve",
+      "observedStatuses": {
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/work-v6/artifacts",
+      "observedStatuses": {
+        "200": 2,
+        "400": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/work-v6/artifacts/{aid}/download",
+      "observedStatuses": {
+        "404": 1
+      },
+      "successful": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/work-v6/templates",
+      "observedStatuses": {
+        "400": 1
+      },
+      "successful": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/work-v6/templates",
+      "observedStatuses": {},
+      "successful": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/work-v6/meta",
+      "observedStatuses": {
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/work-v6/assignments/{aid}",
+      "observedStatuses": {
+        "200": 27,
+        "404": 4
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/work-v6/items/{wid}",
+      "observedStatuses": {
+        "200": 2,
+        "404": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/work-v6/workspace",
+      "observedStatuses": {
+        "200": 60
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/work-v6/notifications/{nid}/read",
+      "observedStatuses": {
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/work-v6/reports/export",
+      "observedStatuses": {
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/work-v6/automation/run",
+      "observedStatuses": {
+        "200": 3
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/work-v6/audience-preview",
+      "observedStatuses": {
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/work-v6/items/{wid}/takeover",
+      "observedStatuses": {
+        "200": 1,
+        "403": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/work-v6/attempts/{rid}/moderation",
+      "observedStatuses": {
+        "200": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications/summary",
+      "observedStatuses": {
+        "200": 3
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "observedStatuses": {
+        "200": 39,
+        "403": 4,
+        "400": 1,
+        "422": 1,
+        "401": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/notifications/read-all",
+      "observedStatuses": {
+        "200": 2,
+        "400": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/notifications/{nid}/read",
+      "observedStatuses": {
+        "200": 4,
+        "404": 5
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/calendar",
+      "observedStatuses": {
+        "200": 15,
+        "404": 2,
+        "403": 3,
+        "400": 3
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/calendar/study-blocks",
+      "observedStatuses": {
+        "200": 2,
+        "400": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/calendar/study-blocks/{bid}",
+      "observedStatuses": {
+        "404": 1,
+        "200": 1,
+        "409": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/calendar/study-blocks/{bid}",
+      "observedStatuses": {
+        "404": 1,
+        "409": 1,
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/batches/{bid}/trainers",
+      "observedStatuses": {
+        "200": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/batches/{bid}/trainers",
+      "observedStatuses": {
+        "200": 8,
+        "404": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/batches/{bid}/trainers/{aid}/end",
+      "observedStatuses": {
+        "200": 5
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/trainers/{tid}/directory-access",
+      "observedStatuses": {
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/trainer/organization-students",
+      "observedStatuses": {
+        "403": 1,
+        "200": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/admin/batches/{bid}/enrollment-policy",
+      "observedStatuses": {},
+      "successful": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/batches/{bid}/settings",
+      "observedStatuses": {
+        "200": 7,
+        "403": 3,
+        "404": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/batches/{bid}/join-codes",
+      "observedStatuses": {
+        "200": 19
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/batches/{bid}/join-codes/{cid}/revoke",
+      "observedStatuses": {
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/batches/{bid}/join-codes/{cid}/regenerate",
+      "observedStatuses": {
+        "200": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/learning-work/join/preview",
+      "observedStatuses": {
+        "400": 4,
+        "200": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/learning-work/join/requests/{rid}/confirm",
+      "observedStatuses": {
+        "409": 2,
+        "200": 1,
+        "404": 1,
+        "400": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/learning-work/join/requests",
+      "observedStatuses": {
+        "200": 9,
+        "409": 1,
+        "403": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/learning-work/join/requests",
+      "observedStatuses": {
+        "200": 3
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/batches/{bid}/enrollment-requests/{rid}",
+      "observedStatuses": {
+        "200": 7,
+        "409": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/batches/{bid}/admission",
+      "observedStatuses": {
+        "404": 2,
+        "200": 3
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/students/intake",
+      "observedStatuses": {
+        "200": 4,
+        "409": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/register-student",
+      "observedStatuses": {
+        "200": 5
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/register-account",
+      "observedStatuses": {
+        "200": 44,
+        "422": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/batch-onboarding/preview",
+      "observedStatuses": {
+        "200": 4,
+        "400": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/batch-onboarding/connect",
+      "observedStatuses": {
+        "200": 37,
+        "409": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/batch-onboarding/status",
+      "observedStatuses": {},
+      "successful": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/batches/{bid}/trainer-requests/{rid}",
+      "observedStatuses": {
+        "200": 7,
+        "403": 1,
+        "404": 1,
+        "409": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/batches/{bid}/class-series",
+      "observedStatuses": {
+        "200": 2,
+        "400": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/trainer/batches/{bid}/class-series",
+      "observedStatuses": {
+        "200": 8,
+        "409": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/admin/sessions/{sid}/schedule",
+      "observedStatuses": {
+        "200": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/trainer/sessions/{sid}/occurrences",
+      "observedStatuses": {},
+      "successful": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/sessions/{sid}/attendance/finalize",
+      "observedStatuses": {},
+      "successful": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/trainer/sessions/{sid}/attendance/finalize",
+      "observedStatuses": {
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/sessions/{sid}/attendance/unlock",
+      "observedStatuses": {
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/learning-work/batches/{bid}/hub",
+      "observedStatuses": {
+        "404": 2,
+        "200": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/trainer/batches/{bid}/syllabus",
+      "observedStatuses": {
+        "200": 17,
+        "404": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/learning-work/batches/{bid}/syllabus",
+      "observedStatuses": {
+        "200": 4,
+        "404": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/trainer/classroom",
+      "observedStatuses": {
+        "200": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/trainer/classroom",
+      "observedStatuses": {
+        "200": 29,
+        "400": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/trainer/classroom/{board_id}",
+      "observedStatuses": {
+        "200": 2,
+        "404": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/trainer/classroom/{board_id}/settings",
+      "observedStatuses": {
+        "200": 1,
+        "409": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/trainer/classroom/{board_id}/scene",
+      "observedStatuses": {
+        "409": 4,
+        "200": 5,
+        "400": 3,
+        "403": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/trainer/classroom/{board_id}/state",
+      "observedStatuses": {
+        "200": 25,
+        "400": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/trainer/classroom/{board_id}/duplicate",
+      "observedStatuses": {
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/learning-work/classroom",
+      "observedStatuses": {
+        "200": 4
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/learning-work/classroom/{board_id}",
+      "observedStatuses": {
+        "404": 5,
+        "200": 8
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/classroom",
+      "observedStatuses": {
+        "200": 1,
+        "403": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/classroom/{board_id}",
+      "observedStatuses": {
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/trainer/classroom-space",
+      "observedStatuses": {
+        "200": 4,
+        "403": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/trainer/classroom-space",
+      "observedStatuses": {
+        "200": 3,
+        "409": 1,
+        "404": 2,
+        "400": 8
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/trainer/classroom/{bid}/checkpoints",
+      "observedStatuses": {
+        "200": 2,
+        "403": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/trainer/classroom/{bid}/checkpoints",
+      "observedStatuses": {
+        "200": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/trainer/classroom/{bid}/checkpoints/{cid}/restore",
+      "observedStatuses": {
+        "409": 2,
+        "200": 2,
+        "404": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/trainer/classroom/{bid}/comments",
+      "observedStatuses": {},
+      "successful": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/trainer/classroom/{bid}/comments",
+      "observedStatuses": {
+        "403": 1,
+        "200": 2,
+        "400": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/learning-work/classroom/{bid}/comments",
+      "observedStatuses": {
+        "200": 1,
+        "404": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/learning-work/classroom/{bid}/comments",
+      "observedStatuses": {
+        "200": 2,
+        "403": 1,
+        "400": 1,
+        "404": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/classroom/{bid}/comments",
+      "observedStatuses": {
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/trainer/classroom/{bid}/comments/{cid}/resolve",
+      "observedStatuses": {
+        "200": 1,
+        "409": 1,
+        "403": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/classroom-plus/personal-boards",
+      "observedStatuses": {},
+      "successful": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/classroom-plus/personal-boards",
+      "observedStatuses": {
+        "200": 5
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/classroom-plus/personal-boards/{bid}",
+      "observedStatuses": {
+        "404": 1
+      },
+      "successful": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/classroom-plus/personal-boards/{bid}/settings",
+      "observedStatuses": {},
+      "successful": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/classroom-plus/personal-boards/{bid}/scene",
+      "observedStatuses": {
+        "200": 5,
+        "409": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/classroom-plus/boards/{bid}/private-copy",
+      "observedStatuses": {
+        "404": 1,
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/classroom-plus/personal-boards/{bid}/duplicate",
+      "observedStatuses": {},
+      "successful": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/classroom-plus/personal-boards/{bid}/checkpoints",
+      "observedStatuses": {},
+      "successful": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/classroom-plus/personal-boards/{bid}/checkpoints",
+      "observedStatuses": {
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/classroom-plus/personal-boards/{bid}/checkpoints/{cid}/restore",
+      "observedStatuses": {
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/classroom-plus/boards/{bid}/room",
+      "observedStatuses": {
+        "200": 3,
+        "404": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/classroom-plus/boards/{bid}/room",
+      "observedStatuses": {
+        "200": 6,
+        "400": 1,
+        "403": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/classroom-plus/boards/{bid}/presence",
+      "observedStatuses": {
+        "200": 1,
+        "400": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/classroom-plus/boards/{bid}/scene",
+      "observedStatuses": {
+        "200": 6,
+        "403": 2,
+        "404": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/classroom-plus/space",
+      "observedStatuses": {
+        "200": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/classroom-plus/space",
+      "observedStatuses": {
+        "200": 1,
+        "409": 1,
+        "404": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/classroom-plus/boards/{bid}/public-snapshots",
+      "observedStatuses": {},
+      "successful": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/classroom-plus/boards/{bid}/public-snapshots",
+      "observedStatuses": {
+        "200": 3,
+        "409": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/classroom-plus/boards/{bid}/public-snapshots/{sid}",
+      "observedStatuses": {
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/classroom-plus/public-view",
+      "observedStatuses": {
+        "404": 4,
+        "200": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/classroom-plus/ai/settings",
+      "observedStatuses": {
+        "200": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/classroom-plus/ai/settings",
+      "observedStatuses": {
+        "200": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/classroom-plus/ai/settings",
+      "observedStatuses": {
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/classroom-plus/ai/generate",
+      "observedStatuses": {
+        "200": 6,
+        "429": 1,
+        "409": 1,
+        "502": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/trainer/planning-ai/settings",
+      "observedStatuses": {
+        "200": 1,
+        "403": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/trainer/planning-ai/settings",
+      "observedStatuses": {
+        "200": 9
+      },
+      "successful": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/trainer/planning-ai/settings",
+      "observedStatuses": {
+        "200": 1,
+        "403": 2
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/trainer/planning-ai/draft",
+      "observedStatuses": {
+        "200": 14,
+        "502": 3,
+        "409": 3,
+        "404": 2,
+        "429": 1,
+        "403": 2,
+        "400": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/certifications",
+      "observedStatuses": {
+        "200": 1,
+        "401": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/course-catalog",
+      "observedStatuses": {
+        "200": 1,
+        "401": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/ready",
+      "observedStatuses": {
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "observedStatuses": {},
+      "successful": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/sandbox/ssh/config",
+      "observedStatuses": {
+        "401": 1,
+        "200": 3
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/sandbox/ssh/config",
+      "observedStatuses": {
+        "200": 23,
+        "401": 1,
+        "422": 3,
+        "400": 3
+      },
+      "successful": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/sandbox/ssh/config",
+      "observedStatuses": {
+        "401": 1,
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/sandbox/ssh/test",
+      "observedStatuses": {
+        "401": 1,
+        "200": 3
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/sandbox/ssh/session",
+      "observedStatuses": {
+        "401": 1
+      },
+      "successful": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/sandbox/ssh/session/{session_id}/poll",
+      "observedStatuses": {
+        "401": 1,
+        "404": 1
+      },
+      "successful": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/sandbox/ssh/session/{session_id}/input",
+      "observedStatuses": {
+        "401": 1,
+        "404": 1
+      },
+      "successful": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/sandbox/ssh/session/{session_id}/close",
+      "observedStatuses": {
+        "401": 1,
+        "404": 1
+      },
+      "successful": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/sandbox/ssh/session/{session_id}",
+      "observedStatuses": {
+        "401": 1,
+        "404": 1,
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/sandbox/complete",
+      "observedStatuses": {
+        "401": 1
+      },
+      "successful": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/sandbox/status",
+      "observedStatuses": {
+        "401": 1
+      },
+      "successful": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/sandbox/exec",
+      "observedStatuses": {
+        "401": 1,
+        "200": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "observedStatuses": {
+        "200": 10,
+        "401": 20,
+        "429": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "observedStatuses": {
+        "200": 31
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/courses",
+      "observedStatuses": {},
+      "successful": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/courses/{course_id}",
+      "observedStatuses": {},
+      "successful": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/assignments",
+      "observedStatuses": {},
+      "successful": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/assignments/{assignment_id}/submit",
+      "observedStatuses": {},
+      "successful": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/submissions/{submission_id}/grade",
+      "observedStatuses": {},
+      "successful": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks",
+      "observedStatuses": {},
+      "successful": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/tasks",
+      "observedStatuses": {},
+      "successful": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/blogs",
+      "observedStatuses": {},
+      "successful": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/blogs/{blog_id}",
+      "observedStatuses": {},
+      "successful": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/users",
+      "observedStatuses": {},
+      "successful": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/calendar",
+      "observedStatuses": {
+        "200": 1,
+        "422": 1,
+        "400": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects",
+      "observedStatuses": {},
+      "successful": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "observedStatuses": {
+        "200": 39,
+        "403": 4,
+        "400": 1,
+        "422": 1,
+        "401": 1
+      },
+      "successful": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/notifications/{notification_id}/read",
+      "observedStatuses": {},
+      "successful": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/analytics",
+      "observedStatuses": {},
+      "successful": false
+    }
+  ]
+}

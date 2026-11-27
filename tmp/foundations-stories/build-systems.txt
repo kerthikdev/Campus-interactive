@@ -1,0 +1,84 @@
+Follow the inputs that build checkout 1.4.1 and promote the verified output across environments. § 17
+@ Overview § Inventory the inputs before compiling
++ Checkout builds on Asha’s laptop, but the CI runner has a different version of Node.js and fails the project’s runtime check. Matching source alone does not guarantee matching build results.
++ A build system combines source, dependencies, and a toolchain, the runtime and tools that do the build. Record those inputs, produce a versioned output, and verify what later jobs receive.
+! Record the source revision and build settings separately from the artifact’s fingerprint.
+^ A declared runtime and dependency lock § The workstation-only build assumption § The output can be traced to its inputs
+N source file A "Checkout source" § lock file B "Locked inputs" § runtime shell C "Toolchain" § compile worker F "Build job" § output pkg E "Versioned archive" § proof monitor D "Output identity"
+E source lock "manifest" § lock runtime "inputs" § runtime compile "execute" § compile output "package" § output proof "verify"
+B Error! § source,runtime,compile § runtime,compile § Wrong Node version § CI build fails § 10 s § npm § The CI runner uses a different runtime and the checkout script rejects it. § ! Example build preflight: checkout expects Node.js 24
+B Source § source,lock § source,lock § Same revision § Source recorded § 2 s § revision § Record the exact source commit and the corresponding dependency files. § # Example: record the checkout commit before building
+B Toolchain § source,lock,runtime § lock,runtime § Pinned runtime § Toolchain matches § 5 s § node § Pin the example Node version so the local and CI builds use the same runtime. § v24.0.0
+B Install § source,lock,runtime,compile § runtime,compile § Locked dependencies § Build inputs ready § 20 s § ci § Install the dependency graph selected by the checked-in lockfile. § # Example: clean dependency install completed
+B Build § source,lock,runtime,compile,output § compile,output § Archive saved § Output packaged § 35 s § npm § The reviewed script packages the checkout build as a versioned output. § artifact: checkout-1.4.1.tgz
+B Verify § source,lock,runtime,compile,output,proof § output,proof § Fingerprint verified § Ready to promote § 1 s § verify § Verify the saved artifact before it leaves the build workspace. § checkout-1.4.1.tgz: OK
+
+@ Build tools § Use the project’s native build contract
++ Build tools turn source into a usable output. Each ecosystem expresses the same general work differently: resolve inputs, run checks, and produce a bundle, archive, or executable.
++ Each example folder below uses its own tool. A wrapper is a project script that selects a documented build-tool distribution. Pin the language runtime too, since the wrapper alone does not choose it.
+! These are alternative implementations of checkout components. Use the command documented by the repository you are building.
+^ One reproducible command for each ecosystem § An unpinned toolchain § The output type changes with the language and build tool
+N npm worker A "npm bundle" § project file B "Project inputs" § maven worker C "Maven JAR" § gradle worker D "Gradle archive" § wheel pkg E "Python wheel" § go worker F "Go executable"
+E project npm "script" § project maven "package" § project gradle "tasks" § project wheel "wheel" § project go "compile"
+B Error! § npm,project § project,npm § Wrong tool version § Build stopped § 2 s § node § An older Node runtime fails the checkout project’s build preflight. § v20.19.0 § ! Example preflight: expected Node.js 24
+B npm § npm,project § project,npm § JS bundle § Web built § 18 s § npm § npm runs the web project’s build script and writes its configured bundle. § # Example output: dist/index.html
+B Maven § npm,project,maven § project,maven § JAR packaged § Maven build green § 20 s § maven § The Maven wrapper runs the package phase, including earlier lifecycle phases and tests by default. § [INFO] BUILD SUCCESS § # Example output: target/checkout-1.4.1.jar
+B Gradle § npm,project,maven,gradle § project,gradle § Build tasks passed § Gradle build green § 12 s § gradle § The Gradle wrapper runs the configured build task and its dependencies. § BUILD SUCCESSFUL in 12s § # Example output: build/libs/checkout-1.4.1.jar
+B pip § npm,project,maven,gradle,wheel § project,wheel § Installable wheel § Python packaged § 8 s § wheel § pip builds a wheel, the installable Python archive, from the local project. § Successfully built checkout
+B Go § npm,project,maven,gradle,wheel,go § project,go § Binary built § Go build green § 10 s § go § Go tests the module packages and then compiles the checkout command. § ok   example.org/checkout/cart § # Example output: checkout executable
+
+@ Lockfiles and reproducibility § Reproduce a known dependency graph
++ A version range can resolve to different versions on different days. A lockfile records the exact graph, meaning the dependencies and the dependencies they rely on. Review it with the package manifest, which declares what the project requests.
++ npm ci requires the manifest and lockfile to agree. Pin the runtime and build flags as well. A lockfile alone cannot guarantee identical bytes if timestamps, platform, tools, or other inputs differ.
+! Enforce the reviewed lockfile on CI. When a dependency changes intentionally, update and review both files together.
+^ A reviewed dependency graph and runtime § Time-dependent version selection § Compare output identity after controlling build inputs
+N range file A "Version range" § older pkg B "Older resolution" § newer pkg D "Newer resolution" § lock file C "Dependency lock" § runner worker F "Clean runner" § proof monitor E "Output comparison"
+E range older "resolve" § range newer "later" § older lock "record" § lock runner "install" § runner proof "compare"
+B Error! § range,older,newer § range,newer § Different versions § Builds diverged § 1 day § installed § Asha and Ben install the same range on different days and get different versions. § ! Example: cart-utils resolves to 2.3.1 vs 2.4.0
+B Lock § range,older,lock § older,lock § Exact graph § Lock created § 5 s § update § Record the reviewed dependency selection in package-lock.json. § # Review the manifest and lockfile diff together
+B Mismatch! § range,older,lock,runner § lock,runner § Manifest differs § Install refused § 2 s § ci § An unreviewed manifest change makes npm ci reject the mismatched lockfile. § ! npm error code EUSAGE § # Example: manifest and lockfile disagree
+B Sync § range,older,lock,runner § older,lock § Matching files § Lock synchronized § 5 s § update § Regenerate the lock for the intended change, then review the diff. § # Example: package.json and package-lock.json agree
+B Pin § range,older,lock,runner § lock,runner § Node version pinned § Clean install ready § 10 s § node § Record the runtime before installing the locked versions in a clean CI workspace. § v24.0.0
+B Compare § range,older,lock,runner,proof § runner,proof § Verify the bytes § Output checked § 3 s § verify § Compare the artifact identity. Matching dependency versions alone cannot prove reproducible bytes. § checkout-1.4.1.tgz: OK
+
+@ Caching and mirrors § Accelerate installs without changing their inputs
++ Checkout’s public registry becomes unreachable. A mirror supplies packages through a configured endpoint. A caching proxy can serve packages it already has, but an uncached package may still need the upstream registry.
++ A dependency cache stores local downloads for reuse. Key it with the lockfile hash and relevant runtime settings. npm still resolves from the lockfile and checks integrity when hashes are recorded.
+! A cache is local reuse. A mirror or proxy is a trusted package source. Configure both independently and keep integrity checks enabled.
+^ A trusted mirror and an integrity check § Dependence on one public endpoint § Cache hits affect speed while the lockfile controls versions
+N upstream storage A "Public registry" § mirror storage B "Trusted mirror" § cache cache C "Local downloads" § lock file D "Lockfile hash" § runner worker E "Clean install" § integrity gateway F "Integrity check"
+E upstream runner "download" dead § mirror runner "serve" § cache runner "reuse" § lock runner "select" § runner integrity "verify"
+B Error! § upstream,runner § upstream,runner § Registry unavailable § Install timed out § 2 min § ci § The public registry is unreachable, so the clean install cannot fetch a dependency. § ! Example: npm error code ETIMEDOUT
+B Mirror § mirror,runner § mirror,runner § Package source § Mirror selected § 3 s § registry § Checkout is configured to use a trusted internal mirror that already holds the required tarballs. § https://packages.checkout.example/npm/
+B Key § mirror,cache,lock,runner § lock,runner § Hash selects cache § Exact key chosen § 2 s § hash § Derive an exact cache key from the lockfile and record the relevant runtime and platform. § # Example key: linux-node24 plus package-lock.json hash
+B Reuse § mirror,cache,lock,runner § cache,runner § Reuse downloads § Cache restored § 5 s § cache § Restore reusable downloads without replacing the declared dependency graph. § # Example: download cache content verified
+B Verify § mirror,cache,lock,runner,integrity § runner,integrity § Integrity verified § Locked install green § 18 s § ci § npm checks packages against the recorded integrity values during the locked install. § # Example: locked packages installed with integrity checks
+B Build § mirror,cache,lock,runner,integrity § runner,integrity § Same inputs § Build packaged § 34 s § npm § Build checkout from the same inputs after the verified install, whether the cache was warm or cold. § # Example output: checkout-1.4.1.tgz
+
+@ Build once, run anywhere § Promote one artifact within its runtime contract
++ Rebuilding before each deployment can change the dependencies or compiler after testing. Build checkout 1.4.1 once, save the archive in a registry, and record its digest before promoting it.
++ Give staging and production separate runtime configuration while using the same tested bytes. Portability still depends on a supported operating system, architecture, and runtime. A binary built for one platform may fail on another.
+! Promote release identity, not another build. A version tells people what to look for. The full digest identifies the content.
+^ One versioned artifact and independent runtime settings § A rebuild in every environment § Promotion verifies the same bytes within a supported platform
+N build worker A "Build job" § artifact pkg B "Checkout archive" § registry storage C "Release registry" § rebuild shell D "Local rebuild" § config file D "Runtime config" § prod server E "Production" § stage server F "Staging"
+E rebuild prod "different" dead § build artifact "package" § artifact registry "publish" § registry stage "download" § stage prod "promote" § config prod "configure"
+B Error! § rebuild,prod § rebuild,prod § Untested bytes § Production drift § 4 min § verify § The production rebuild has a different checksum from the package that passed staging. § ! checkout-1.4.1.tgz: FAILED
+B Package § build,artifact § build,artifact § Built once § Candidate saved § 45 s § npm § The build job packages checkout 1.4.1 a single time. § artifact: checkout-1.4.1.tgz
+B Record § build,artifact,registry § artifact,registry § Digest recorded § Output traceable § 5 s § fingerprint § Record the checksum and publish the release output for later jobs. § # Example SHA-256 fingerprint abbreviated: a1b2…9f00
+B Stage § build,artifact,registry,stage § registry,stage § Same archive § Staging qualified § 35 s § verify § Staging verifies the published archive and tests it with supported runtime and architecture. § checkout-1.4.1.tgz: OK
+B Config § build,artifact,registry,stage,config § config § Inject on startup § Settings separate § 3 s § environment § Supply environment-specific settings at startup so the artifact remains unchanged. § production
+B Promote § build,artifact,registry,stage,config,prod § stage,prod § Original bytes live § Production verified § 45 s § health § Production installs the artifact that passed staging and reports checkout 1.4.1. § {"status":"ok","version":"1.4.1"}
+
+@ Recap § Provenance makes builds comparable
++ If checkout builds differ, compare source revision, resolved dependencies, and the toolchain and build settings. A cache can make the same inputs faster to install.
++ Provenance is the record of where an artifact came from. Store the artifact with its input details and verify its identity when a later stage consumes it. Next, Jenkins shows how a runner records these steps.
+! Record the exact inputs and output for checkout 1.4.1 so changes can be traced to the build that produced them.
+^ A release record tied to the verified artifact § The rebuild-after-testing habit § Caching improves speed without changing the source of truth
+N source file A "Source revision" § lock file B "Dependency lock" § tools shell C "Pinned tools" § runner worker F "Build runner" § artifact pkg E "Verified archive" § deploy server D "Checkout live"
+E source lock "declare" § lock tools "pin" § tools runner "execute" § runner artifact "package" § artifact deploy "promote"
+B Error! § tools,runner § tools,runner § Unpinned inputs § Build rejected § 5 s § node § The runner discovers that its runtime does not match the version the project expects. § ! Example: Node.js runtime is not the pinned version
+B Record § source,lock § source,lock § Inputs recorded § Source traceable § 2 s § revision § Link the source revision to the reviewed dependency files. § # Example: record the repository commit ID
+B Pin § source,lock,tools § lock,tools § Toolchain fixed § Runtime matched § 5 s § node § Select the project’s runtime before installing dependencies. § v24.0.0
+B Install § source,lock,tools,runner § tools,runner § Clean locked install § Build ready § 25 s § ci § Install locked inputs. A warm cache shortens the wait without choosing versions. § # Example: locked installation succeeded
+B Verify § source,lock,tools,runner,artifact § runner,artifact § One verified output § Artifact ready § 40 s § verify § Link the verified archive and its recorded inputs before promotion. § checkout-1.4.1.tgz: OK
+B Promote § source,lock,tools,runner,artifact,deploy § artifact,deploy § Same archive live § Next: Jenkins § 42 s § health § Promote the verified archive and check checkout. Next, open Jenkins. § {"status":"ok","version":"1.4.1"}

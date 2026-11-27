@@ -1,0 +1,4 @@
+deploy_staging:
+  stage: staging
+  script: [./deploy.sh staging]
+  environment: staging

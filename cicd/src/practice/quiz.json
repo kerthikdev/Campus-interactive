@@ -1,0 +1,1052 @@
+[
+  {
+    "topic": "concepts",
+    "questions": [
+      {
+        "id": "concepts-1",
+        "type": "single-choice",
+        "q": "What is a core result of continuous integration?",
+        "options": [
+          "Each integrated change is automatically checked",
+          "Every change immediately reaches production",
+          "Releases skip version control"
+        ],
+        "answer": 0,
+        "why": "CI gives fast feedback on small changes."
+      },
+      {
+        "id": "concepts-2",
+        "type": "single-choice",
+        "q": "What distinguishes continuous delivery from continuous deployment?",
+        "options": [
+          "Delivery can keep an explicit production decision",
+          "Delivery skips automated checks",
+          "Deployment rebuilds from source in production"
+        ],
+        "answer": 0,
+        "why": "Continuous deployment automatically releases changes that pass its checks."
+      },
+      {
+        "id": "concepts-3",
+        "type": "multi-select",
+        "q": "Which make automated releases safer?",
+        "options": [
+          "Promote the same tested artifact",
+          "Monitor production and retain a rollback path",
+          "Disable required checks on main"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "why": "Automated rollout relies on tested inputs and observable outcomes."
+      },
+      {
+        "id": "concepts-4",
+        "type": "command-output",
+        "q": "What if npm test exits 1?",
+        "options": [
+          "The build command is skipped",
+          "The build runs anyway",
+          "The shell returns success"
+        ],
+        "answer": 0,
+        "why": "The right side of && runs only after success.",
+        "code": "npm test && npm run build"
+      },
+      {
+        "id": "concepts-5",
+        "type": "single-choice",
+        "q": "What does DORA change lead time measure?",
+        "options": [
+          "Commit to successful production deployment",
+          "Time spent editing before commit",
+          "Time from incident to recovery"
+        ],
+        "answer": 0,
+        "why": "It measures the delivery interval from change to production."
+      },
+      {
+        "id": "concepts-6",
+        "type": "single-choice",
+        "q": "Why attach checks to a commit?",
+        "options": [
+          "Reviewers can identify the exact tested revision",
+          "Results then apply to all future commits",
+          "Checks change the commit author"
+        ],
+        "answer": 0,
+        "why": "Later revisions need their own checks."
+      },
+      {
+        "id": "concepts-7",
+        "type": "fix-config",
+        "q": "Which production promotion policy preserves what staging tested?",
+        "options": [
+          "Use the staged digest after checks and approval",
+          "Rebuild from main after approval",
+          "Deploy whichever tag was fetched last"
+        ],
+        "answer": 0,
+        "why": "The digest identifies the tested bytes."
+      },
+      {
+        "id": "concepts-8",
+        "type": "single-choice",
+        "q": "What does deployment frequency measure?",
+        "options": [
+          "How often deployments reach production",
+          "Number of tests per job",
+          "Number of production users"
+        ],
+        "answer": 0,
+        "why": "It is a throughput measure over an interval."
+      }
+    ]
+  },
+  {
+    "topic": "pipelines",
+    "questions": [
+      {
+        "id": "pipelines-1",
+        "type": "single-choice",
+        "q": "What is a pipeline trigger?",
+        "options": [
+          "An event or schedule that starts a run",
+          "The runner process itself",
+          "A stored job output"
+        ],
+        "answer": 0,
+        "why": "Triggers start runs and runners execute jobs."
+      },
+      {
+        "id": "pipelines-2",
+        "type": "single-choice",
+        "q": "What allows jobs in one stage to run concurrently?",
+        "options": [
+          "Runner capacity and a lack of dependency ordering",
+          "A longer artifact retention period",
+          "A single shell command for all work"
+        ],
+        "answer": 0,
+        "why": "Job dependencies and eligible runners affect scheduling."
+      },
+      {
+        "id": "pipelines-3",
+        "type": "multi-select",
+        "q": "Which are normally stored as artifacts?",
+        "options": [
+          "A release archive",
+          "A test report",
+          "The ephemeral runner itself"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "why": "Artifacts are outputs for later jobs or humans."
+      },
+      {
+        "id": "pipelines-4",
+        "type": "fix-config",
+        "q": "Which filters GitHub Actions pushes to changes under src?",
+        "options": [
+          "paths: [\"src/**\"] under push",
+          "needs: [src] under push",
+          "cache: src/** under push"
+        ],
+        "answer": 0,
+        "why": "paths is an event filter."
+      },
+      {
+        "id": "pipelines-5",
+        "type": "single-choice",
+        "q": "What normally belongs in a dependency cache key?",
+        "options": [
+          "A lockfile hash and relevant environment details",
+          "Reviewers’ names",
+          "A new random value per job"
+        ],
+        "answer": 0,
+        "why": "Keys describe the inputs to reusable data."
+      },
+      {
+        "id": "pipelines-6",
+        "type": "command-output",
+        "q": "If the archives contain the same bytes, what is printed?",
+        "options": [
+          "0",
+          "1",
+          "127"
+        ],
+        "answer": 0,
+        "why": "cmp returns success when the contents match.",
+        "code": "cmp -s staging/dist.tgz prod/dist.tgz; printf '%s\\n' \"$?\""
+      },
+      {
+        "id": "pipelines-7",
+        "type": "single-choice",
+        "q": "What does a job normally bundle?",
+        "options": [
+          "Steps run in one runner context",
+          "Every future release milestone",
+          "One DNS service"
+        ],
+        "answer": 0,
+        "why": "Steps execute the commands and actions of a job."
+      },
+      {
+        "id": "pipelines-8",
+        "type": "single-choice",
+        "q": "Which is a self-hosted runner responsibility?",
+        "options": [
+          "Patch and restrict which jobs can use it",
+          "Assume the provider replaces it every job",
+          "Let all forks use it by default"
+        ],
+        "answer": 0,
+        "why": "The runner owner maintains it and controls access."
+      }
+    ]
+  },
+  {
+    "topic": "jenkins",
+    "questions": [
+      {
+        "id": "jenkins-1",
+        "type": "single-choice",
+        "q": "What does a multibranch project discover?",
+        "options": [
+          "Eligible branches containing a Jenkinsfile",
+          "Every package on the controller",
+          "All identities with admin access"
+        ],
+        "answer": 0,
+        "why": "It indexes source branches to manage jobs for those branches."
+      },
+      {
+        "id": "jenkins-2",
+        "type": "single-choice",
+        "q": "Where should build work normally run?",
+        "options": [
+          "On suitable agents",
+          "On the controller by default regardless of policy",
+          "In the webhook server"
+        ],
+        "answer": 0,
+        "why": "The controller schedules work and agents execute it."
+      },
+      {
+        "id": "jenkins-3",
+        "type": "multi-select",
+        "q": "Which help keep credentials scoped?",
+        "options": [
+          "Bind only around steps that need them",
+          "Restrict edits to credentialed pipelines",
+          "Print secrets to confirm binding"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "why": "Scoped bindings and review matter beyond masking."
+      },
+      {
+        "id": "jenkins-4",
+        "type": "fix-config",
+        "q": "Which condition uses main in a Declarative multibranch job?",
+        "options": [
+          "when { branch 'main' }",
+          "when { stage 'main' }",
+          "if { branch = main }"
+        ],
+        "answer": 0,
+        "why": "The when block selects whether a stage runs."
+      },
+      {
+        "id": "jenkins-5",
+        "type": "single-choice",
+        "q": "What can pipeline-level post { failure { ... } } do?",
+        "options": [
+          "Run steps when the pipeline fails",
+          "Only create an agent",
+          "Delete non-main branches"
+        ],
+        "answer": 0,
+        "why": "The post condition is evaluated after the run."
+      },
+      {
+        "id": "jenkins-6",
+        "type": "command-output",
+        "q": "What does this block select?",
+        "options": [
+          "An eligible agent labeled linux",
+          "All controller executors",
+          "The Git branch linux"
+        ],
+        "answer": 0,
+        "why": "Label expressions choose an executor node.",
+        "code": "agent { label 'linux' }"
+      },
+      {
+        "id": "jenkins-7",
+        "type": "single-choice",
+        "q": "Why bind a volume to /var/jenkins_home?",
+        "options": [
+          "Persist controller data across container replacement",
+          "Make the controller a repository",
+          "Automatically add agents"
+        ],
+        "answer": 0,
+        "why": "Jenkins stores configuration and job state in its home."
+      },
+      {
+        "id": "jenkins-8",
+        "type": "single-choice",
+        "q": "What does @Library allow projects to reuse?",
+        "options": [
+          "Versioned Groovy helpers",
+          "Plaintext credentials",
+          "A single working directory for every run"
+        ],
+        "answer": 0,
+        "why": "Libraries share pipeline definitions across jobs."
+      }
+    ]
+  },
+  {
+    "topic": "github-actions",
+    "questions": [
+      {
+        "id": "github-actions-1",
+        "type": "single-choice",
+        "q": "Which directory holds workflow YAML?",
+        "options": [
+          ".github/workflows/",
+          ".git/hooks/",
+          ".github/actions/ only"
+        ],
+        "answer": 0,
+        "why": "GitHub discovers workflow files in .github/workflows."
+      },
+      {
+        "id": "github-actions-2",
+        "type": "fix-config",
+        "q": "Which field declares a job runner?",
+        "options": [
+          "runs-on: ubuntu-latest",
+          "on: ubuntu-latest",
+          "uses: ubuntu-latest"
+        ],
+        "answer": 0,
+        "why": "runs-on selects eligible compute."
+      },
+      {
+        "id": "github-actions-3",
+        "type": "multi-select",
+        "q": "What can the same matrix job vary?",
+        "options": [
+          "Runtime version",
+          "Operating system used in runs-on",
+          "Repository owner mid-run"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "why": "Use matrix values in the relevant job and step fields."
+      },
+      {
+        "id": "github-actions-4",
+        "type": "command-output",
+        "q": "How many combinations appear before filtering?",
+        "options": [
+          "Four",
+          "Two",
+          "Eight"
+        ],
+        "answer": 0,
+        "why": "The matrix takes the product of the two dimensions.",
+        "code": "matrix: { node: [22, 24], os: [ubuntu-latest, windows-latest] }"
+      },
+      {
+        "id": "github-actions-5",
+        "type": "single-choice",
+        "q": "What does fail-fast: false change?",
+        "options": [
+          "Other matrix jobs can continue after a failure",
+          "Failing tests now pass",
+          "Every job runs on the same runner"
+        ],
+        "answer": 0,
+        "why": "This changes cancellation, not the result of a failed job."
+      },
+      {
+        "id": "github-actions-6",
+        "type": "single-choice",
+        "q": "Which event declares a reusable workflow?",
+        "options": [
+          "workflow_call",
+          "workflow_run",
+          "check_suite"
+        ],
+        "answer": 0,
+        "why": "A caller references the reusable workflow under jobs.<id>.uses."
+      },
+      {
+        "id": "github-actions-7",
+        "type": "single-choice",
+        "q": "What can an environment reviewer delay?",
+        "options": [
+          "A protected deployment job and access to its environment secrets",
+          "A user's git clone",
+          "Any unrelated repository job"
+        ],
+        "answer": 0,
+        "why": "Protection rules apply to jobs naming the environment."
+      },
+      {
+        "id": "github-actions-8",
+        "type": "fix-config",
+        "q": "What pins an action to one reviewed revision?",
+        "options": [
+          "A verified full commit SHA",
+          "The moving main branch",
+          "An omitted ref"
+        ],
+        "answer": 0,
+        "why": "A full SHA identifies one revision."
+      }
+    ]
+  },
+  {
+    "topic": "gitlab-ci",
+    "questions": [
+      {
+        "id": "gitlab-ci-1",
+        "type": "single-choice",
+        "q": "Which default file defines GitLab CI jobs?",
+        "options": [
+          ".gitlab-ci.yml",
+          "github-actions.yml",
+          "Jenkinsfile"
+        ],
+        "answer": 0,
+        "why": "GitLab normally reads .gitlab-ci.yml from the project."
+      },
+      {
+        "id": "gitlab-ci-2",
+        "type": "single-choice",
+        "q": "What does script contain?",
+        "options": [
+          "Commands run by the job",
+          "GitLab role assignments",
+          "Every environment deployment record"
+        ],
+        "answer": 0,
+        "why": "script defines what the runner executes."
+      },
+      {
+        "id": "gitlab-ci-3",
+        "type": "multi-select",
+        "q": "Which affect runner eligibility?",
+        "options": [
+          "Matching required job tags",
+          "Runner scope and permitted refs",
+          "The author’s preferred prompt"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "why": "Both tags and runner policy constrain job assignment."
+      },
+      {
+        "id": "gitlab-ci-4",
+        "type": "fix-config",
+        "q": "What lets test start when build finishes without waiting for unrelated previous-stage jobs?",
+        "options": [
+          "needs: [build] on test",
+          "environment: build on test",
+          "when: delayed by itself"
+        ],
+        "answer": 0,
+        "why": "needs declares job-level dependencies."
+      },
+      {
+        "id": "gitlab-ci-5",
+        "type": "command-output",
+        "q": "Which stage does verify run in?",
+        "options": [
+          "test",
+          "verify",
+          "checked"
+        ],
+        "answer": 0,
+        "why": "stage names the phase; verify is the job name.",
+        "code": "verify: { stage: test, script: [echo checked] }"
+      },
+      {
+        "id": "gitlab-ci-6",
+        "type": "single-choice",
+        "q": "When are job rules evaluated?",
+        "options": [
+          "Pipeline creation",
+          "After every shell command",
+          "Only after environments stop"
+        ],
+        "answer": 0,
+        "why": "Rules determine whether and how jobs enter the pipeline."
+      },
+      {
+        "id": "gitlab-ci-7",
+        "type": "single-choice",
+        "q": "What can a named environment track?",
+        "options": [
+          "Deployments and history for a target",
+          "All files on the runner host",
+          "User shell startup files"
+        ],
+        "answer": 0,
+        "why": "environment associates deployment metadata with jobs."
+      },
+      {
+        "id": "gitlab-ci-8",
+        "type": "single-choice",
+        "q": "How can a deploy variable be limited to eligible protected refs?",
+        "options": [
+          "Mark it protected and configure appropriate masking",
+          "Echo it for comparison on each branch",
+          "Define it in the repository as plaintext"
+        ],
+        "answer": 0,
+        "why": "Protected variables and masking reduce two different forms of exposure."
+      }
+    ]
+  },
+  {
+    "topic": "quality-gates",
+    "questions": [
+      {
+        "id": "quality-gates-1",
+        "type": "single-choice",
+        "q": "Which test most directly checks a pure calculation?",
+        "options": [
+          "A controlled unit test",
+          "A whole browser journey",
+          "A production connectivity check"
+        ],
+        "answer": 0,
+        "why": "Unit tests exercise a behavior in isolation."
+      },
+      {
+        "id": "quality-gates-2",
+        "type": "single-choice",
+        "q": "Why add a database integration test?",
+        "options": [
+          "It checks schema and queries against a real service",
+          "It removes all unit tests",
+          "It checks registry credentials"
+        ],
+        "answer": 0,
+        "why": "Integration covers component interaction."
+      },
+      {
+        "id": "quality-gates-3",
+        "type": "multi-select",
+        "q": "What makes a required check useful?",
+        "options": [
+          "An exit status that reflects failure",
+          "Actionable failure logs",
+          "Automatic success whenever retries are used"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "why": "Required checks should report meaningful results."
+      },
+      {
+        "id": "quality-gates-4",
+        "type": "fix-config",
+        "q": "Which verifies formatting without rewriting?",
+        "options": [
+          "prettier --check .",
+          "prettier --write .",
+          "prettier --version"
+        ],
+        "answer": 0,
+        "why": "--check reports deviation without editing."
+      },
+      {
+        "id": "quality-gates-5",
+        "type": "command-output",
+        "q": "What status is printed?",
+        "options": [
+          "1",
+          "0",
+          "The test report path"
+        ],
+        "answer": 0,
+        "why": "A failing command has a nonzero status.",
+        "code": "false; printf '%s\\n' \"$?\""
+      },
+      {
+        "id": "quality-gates-6",
+        "type": "single-choice",
+        "q": "What can a new-code quality gate check?",
+        "options": [
+          "Coverage on changed code if configured",
+          "Author names on all past commits",
+          "Whether the repository has a DNS alias"
+        ],
+        "answer": 0,
+        "why": "A gate evaluates configured criteria."
+      },
+      {
+        "id": "quality-gates-7",
+        "type": "single-choice",
+        "q": "How should a flaky test be handled?",
+        "options": [
+          "Investigate the nondeterminism and document any temporary isolation",
+          "Mask its result forever",
+          "Replace it with a task that always reports success"
+        ],
+        "answer": 0,
+        "why": "Repair instability so the gate stays useful."
+      },
+      {
+        "id": "quality-gates-8",
+        "type": "single-choice",
+        "q": "How should a scanner network error be treated?",
+        "options": [
+          "An incomplete scan that needs investigation",
+          "A clean scan",
+          "An automatic promotion approval"
+        ],
+        "answer": 0,
+        "why": "Scanner errors and clean findings are distinct outcomes."
+      }
+    ]
+  },
+  {
+    "topic": "containers-ci",
+    "questions": [
+      {
+        "id": "containers-ci-1",
+        "type": "single-choice",
+        "q": "Why use a multi-stage Dockerfile?",
+        "options": [
+          "Copy chosen build outputs without runtime build tooling",
+          "Always run as root",
+          "Cache every instruction forever"
+        ],
+        "answer": 0,
+        "why": "Build and runtime stages can use different content."
+      },
+      {
+        "id": "containers-ci-2",
+        "type": "fix-config",
+        "q": "Which selects a non-root numeric runtime UID?",
+        "options": [
+          "USER 10001",
+          "RUN UID=10001",
+          "EXPOSE 10001"
+        ],
+        "answer": 0,
+        "why": "USER sets the default identity for the following stage instructions and runtime."
+      },
+      {
+        "id": "containers-ci-3",
+        "type": "multi-select",
+        "q": "Which improve a container release’s integrity?",
+        "options": [
+          "Scan the final image against policy",
+          "Record the full tested digest",
+          "Deploy an unrelated latest tag"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "why": "Scans and deployment must refer to the same content."
+      },
+      {
+        "id": "containers-ci-4",
+        "type": "single-choice",
+        "q": "Why copy a dependency lockfile before the application source?",
+        "options": [
+          "Reuse the install layer when only source changes",
+          "Replace dependency installation",
+          "Add a readiness probe"
+        ],
+        "answer": 0,
+        "why": "Isolated inputs improve cache reuse."
+      },
+      {
+        "id": "containers-ci-5",
+        "type": "command-output",
+        "q": "With USER 10001 and no override, what is printed?",
+        "options": [
+          "10001",
+          "0",
+          "The image digest"
+        ],
+        "answer": 0,
+        "why": "id -u prints the effective UID.",
+        "code": "docker run --rm demo:local id -u"
+      },
+      {
+        "id": "containers-ci-6",
+        "type": "single-choice",
+        "q": "How do image tags differ from digests?",
+        "options": [
+          "A tag can move; a digest identifies exact content",
+          "A digest changes whenever pulled",
+          "Both are author labels only"
+        ],
+        "answer": 0,
+        "why": "A full digest supports content addressing."
+      },
+      {
+        "id": "containers-ci-7",
+        "type": "single-choice",
+        "q": "Which exports BuildKit cache to the GitHub Actions cache backend?",
+        "options": [
+          "cache-to: type=gha",
+          "runs-on: type=gha",
+          "environment: gha-cache"
+        ],
+        "answer": 0,
+        "why": "cache-to sets the export backend."
+      },
+      {
+        "id": "containers-ci-8",
+        "type": "single-choice",
+        "q": "What can an image scan evaluate?",
+        "options": [
+          "Image packages against advisories and policy",
+          "Build time against bandwidth",
+          "DNS against volume names"
+        ],
+        "answer": 0,
+        "why": "Findings depend on image content and advisory data."
+      }
+    ]
+  },
+  {
+    "topic": "artifacts",
+    "questions": [
+      {
+        "id": "artifacts-1",
+        "type": "single-choice",
+        "q": "What distinguishes a release artifact from a dependency cache?",
+        "options": [
+          "The artifact is an identified build result",
+          "Both always use the same name",
+          "The cache is the only release copy"
+        ],
+        "answer": 0,
+        "why": "A cache is optional build acceleration."
+      },
+      {
+        "id": "artifacts-2",
+        "type": "single-choice",
+        "q": "Which version patches stable 1.4.2?",
+        "options": [
+          "1.4.3",
+          "1.5.0",
+          "2.0.0"
+        ],
+        "answer": 0,
+        "why": "SemVer increments patch for compatible bug fixes."
+      },
+      {
+        "id": "artifacts-3",
+        "type": "multi-select",
+        "q": "Which are useful release references?",
+        "options": [
+          "A source commit ID",
+          "The artifact checksum or digest",
+          "An author’s terminal tab name"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "why": "Commit and content IDs trace two different points in the release."
+      },
+      {
+        "id": "artifacts-4",
+        "type": "fix-config",
+        "q": "Which policy makes a published version dependable?",
+        "options": [
+          "Reject replacement publishes for existing versions",
+          "Let every rerun change the same version",
+          "Remove release checksums on each update"
+        ],
+        "answer": 0,
+        "why": "Write-once versions retain stable meanings."
+      },
+      {
+        "id": "artifacts-5",
+        "type": "command-output",
+        "q": "What happens if all listed checksums match?",
+        "options": [
+          "Listed files report OK",
+          "The archive is recreated",
+          "The checksum file is overwritten"
+        ],
+        "answer": 0,
+        "why": "-c verifies listed file names against their hashes.",
+        "code": "sha256sum -c release.sha256"
+      },
+      {
+        "id": "artifacts-6",
+        "type": "single-choice",
+        "q": "What kind of SemVer bump follows a breaking 1.x public API change?",
+        "options": [
+          "Major",
+          "Patch",
+          "Build metadata only"
+        ],
+        "answer": 0,
+        "why": "The major component marks incompatible API changes."
+      },
+      {
+        "id": "artifacts-7",
+        "type": "single-choice",
+        "q": "What should staging and production share?",
+        "options": [
+          "The tested artifact identity",
+          "Identical secrets and hostnames",
+          "The same runner machine"
+        ],
+        "answer": 0,
+        "why": "Use the same output with environment-specific settings."
+      },
+      {
+        "id": "artifacts-8",
+        "type": "single-choice",
+        "q": "Why use an annotated Git tag?",
+        "options": [
+          "It can associate a release name and message with a revision",
+          "It automatically deploys the release",
+          "It creates a tar file"
+        ],
+        "answer": 0,
+        "why": "Annotated tags are Git objects with their own metadata."
+      }
+    ]
+  },
+  {
+    "topic": "pipeline-security",
+    "questions": [
+      {
+        "id": "pipeline-security-1",
+        "type": "single-choice",
+        "q": "What can workload OIDC replace?",
+        "options": [
+          "Long-lived deployment keys stored in CI",
+          "Checks of token issuer and claims",
+          "The need to restrict role permissions"
+        ],
+        "answer": 0,
+        "why": "Short-lived identity exchange reduces static secret exposure."
+      },
+      {
+        "id": "pipeline-security-2",
+        "type": "fix-config",
+        "q": "Which GitHub Actions permission enables requesting an OIDC token?",
+        "options": [
+          "id-token: write",
+          "contents: write",
+          "packages: read"
+        ],
+        "answer": 0,
+        "why": "The id-token scope controls token issuance for the job."
+      },
+      {
+        "id": "pipeline-security-3",
+        "type": "multi-select",
+        "q": "What should an artifact verification gate check?",
+        "options": [
+          "Signature for the exact digest",
+          "Expected signing identity and issuer",
+          "Only that the filename contains release"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "why": "Trust depends on the subject of a signature and the signer."
+      },
+      {
+        "id": "pipeline-security-4",
+        "type": "single-choice",
+        "q": "Why use a verified full SHA for third-party actions?",
+        "options": [
+          "A moving tag cannot silently switch the pinned revision",
+          "It removes all need for review",
+          "It grants the action admin"
+        ],
+        "answer": 0,
+        "why": "A full SHA identifies reviewed content."
+      },
+      {
+        "id": "pipeline-security-5",
+        "type": "single-choice",
+        "q": "What does an SBOM inventory?",
+        "options": [
+          "Components found in a build or image",
+          "All CI secrets",
+          "The team’s documentation readers"
+        ],
+        "answer": 0,
+        "why": "It describes included software and its metadata."
+      },
+      {
+        "id": "pipeline-security-6",
+        "type": "command-output",
+        "q": "Which field is selected here?",
+        "options": [
+          "Package names",
+          "Package passwords",
+          "Deployment URLs"
+        ],
+        "answer": 0,
+        "why": "The expression selects each SPDX package’s name.",
+        "code": "jq -r '.packages[].name' sbom.json"
+      },
+      {
+        "id": "pipeline-security-7",
+        "type": "single-choice",
+        "q": "What to do first after discovering a real cloud key in a commit?",
+        "options": [
+          "Revoke or rotate it and investigate usage",
+          "Delete the file and assume all copies disappear",
+          "Print it in more logs"
+        ],
+        "answer": 0,
+        "why": "Existing history and clones can retain exposed material."
+      },
+      {
+        "id": "pipeline-security-8",
+        "type": "single-choice",
+        "q": "Which default workflow permission policy is appropriate?",
+        "options": [
+          "Minimum needed permissions with narrow job exceptions",
+          "Full admin for every branch",
+          "Access to all deployment credentials for fork tests"
+        ],
+        "answer": 0,
+        "why": "Grant only what each job needs."
+      }
+    ]
+  },
+  {
+    "topic": "deployment-strategies",
+    "questions": [
+      {
+        "id": "deployment-strategies-1",
+        "type": "single-choice",
+        "q": "What defines a rolling update?",
+        "options": [
+          "Gradually replace instances with ready replacements",
+          "Switch all traffic at once between complete environments",
+          "Create a new DNS domain for each user"
+        ],
+        "answer": 0,
+        "why": "Rollouts replace capacity in controlled increments."
+      },
+      {
+        "id": "deployment-strategies-2",
+        "type": "single-choice",
+        "q": "What can blue-green retain after switching?",
+        "options": [
+          "A previous environment that can receive traffic again",
+          "Guaranteed compatibility with every schema change",
+          "No running version until DNS expires"
+        ],
+        "answer": 0,
+        "why": "The previous environment provides a rollback target if it still works."
+      },
+      {
+        "id": "deployment-strategies-3",
+        "type": "multi-select",
+        "q": "What belongs in a canary policy?",
+        "options": [
+          "Candidate error rate over a defined window",
+          "A rollback action when the threshold is breached",
+          "Only the old version’s metrics"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "why": "Compare candidate health before expanding its share."
+      },
+      {
+        "id": "deployment-strategies-4",
+        "type": "fix-config",
+        "q": "Which rolling settings allow one extra pod with zero unavailable pods?",
+        "options": [
+          "maxSurge: 1 and maxUnavailable: 0",
+          "maxSurge: 0 and maxUnavailable: 1",
+          "replicas: 0 and maxSurge: 1"
+        ],
+        "answer": 0,
+        "why": "Surge provides space for a replacement before removing old capacity."
+      },
+      {
+        "id": "deployment-strategies-5",
+        "type": "command-output",
+        "q": "What does this command do?",
+        "options": [
+          "Waits for rollout completion or an error",
+          "Deletes the deployment",
+          "Always restores the previous revision"
+        ],
+        "answer": 0,
+        "why": "rollout status observes a rollout; it does not request a new revision.",
+        "code": "kubectl rollout status deployment/demo"
+      },
+      {
+        "id": "deployment-strategies-6",
+        "type": "single-choice",
+        "q": "What can an appropriate feature flag do during an incident?",
+        "options": [
+          "Disable a behavior without redeploying",
+          "Restore deleted data",
+          "Repair TLS certificates"
+        ],
+        "answer": 0,
+        "why": "A flag controls behavior in the running version."
+      },
+      {
+        "id": "deployment-strategies-7",
+        "type": "single-choice",
+        "q": "What should you check after rollback?",
+        "options": [
+          "Effective image, readiness and representative user behavior",
+          "Only audit-log timestamps",
+          "Only the manifest filename"
+        ],
+        "answer": 0,
+        "why": "Verify the original problem and the running state after the undo."
+      },
+      {
+        "id": "deployment-strategies-8",
+        "type": "single-choice",
+        "q": "What can make reverting an app image unsafe?",
+        "options": [
+          "An incompatible database change",
+          "The previous image having a digest",
+          "A good health check"
+        ],
+        "answer": 0,
+        "why": "Older code may not understand newly written data."
+      }
+    ]
+  }
+]

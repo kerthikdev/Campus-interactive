@@ -1,0 +1,6 @@
+jobs:
+  test:
+    docker: [{image: "cimg/node:24.0.0"}]
+    steps:
+      - checkout
+      - run: npm ci && npm test

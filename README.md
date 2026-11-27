@@ -7,11 +7,11 @@ The learning library now has **five main courses**: DevOps, Cloud, System Design
 
 # LearnHub – All-in-One Learning & Productivity Platform
 
-**LearnHub** is a modern, production-grade SaaS web application unifying Learning Management (LMS), assignment submission & grading, individual & team Kanban task management, technical knowledge hub with code highlighting, practical project tracking, centralized scheduling, performance analytics, and gamification streaks.
+A multi-course interactive DevOps and Cloud engineering training platform with hands-on practice, architecture diagrams, step-by-step challenges, terminal tasks, and devops theory.
 
 ---
 
-## 🌟 Key Features
+## 📚 Included Courses
 
 ### 1. Role-Based Dashboards & Access
 - **Student Dashboard:** Enrolled courses, pending assignments, upcoming deadlines, weekly study hours chart, learning streaks, and XP points.
@@ -54,36 +54,16 @@ The learning library now has **five main courses**: DevOps, Cloud, System Design
 
 ---
 
-## 🏗️ Technical Architecture
-
-### Frontend
-- **Framework:** React 18 with TypeScript
-- **Styling:** Tailwind CSS with custom Indigo theme
-- **Icons:** Lucide React
-- **Charts:** Recharts
-- **Router:** React Router v6
-- **Build Tool:** Vite 6
-
-### Backend
-- **Framework:** Python FastAPI
-- **Database:** SQLAlchemy ORM with PostgreSQL & SQLite compatibility
-- **Authentication:** JWT tokens with SHA-256 / bcrypt password security
-- **Data Validation:** Pydantic v2 schemas
-- **Database Migrations:** Full SQL migration script with 23 relational tables
-
----
-
-## 🚀 Getting Started
-
-### 1. Frontend Setup
+## 🛠️ Local Development
 
 ```bash
-cd learnhub
-
-# Install dependencies (already installed)
+# 1. Install dependencies
 npm install
 
-# Start Vite development server
+# 2. Build all courses into /site
+npm run build
+
+# 3. Start local development server
 npm run dev
 ```
 
@@ -97,15 +77,16 @@ See [Version 3 setup](VERSION3.md) for first-admin provisioning, referrals, lega
 
 ---
 
-### 2. Backend Setup (FastAPI & Database)
+## 🚀 Deployment (Vercel)
 
 For the configured existing/recovered local workspace, start from the project root with `python3 scripts/run-local-api.py`. It reads the private workspace profile and refuses to create an empty replacement if the selected database is missing. Use this command for local restarts; a bare Uvicorn launch below uses `backend/learnhub.db` unless `DATABASE_URL` is explicitly set.
 
 ```bash
 cd learnhub/backend
 
-# Activate the virtual environment
-source venv/bin/activate
+- **Build Command**: `node build.mjs`
+- **Output Directory**: `site`
+- **Clean URLs**: Enabled
 
 # Provision a campus admin first; see VERSION3.md.
 # Startup creates roles and additive V3 tables without seeding demo accounts.

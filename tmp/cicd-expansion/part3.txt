@@ -1,0 +1,152 @@
+@ testing-in-ci § Testing in CI § Choose tests by scope, make feedback fast, and attach evidence to each revision. § 20
+# Overview § Build confidence at several scopes
++ A passing unit test can coexist with a broken database query or checkout flow. Each test layer catches failures visible at its own scope.
++ Run fast focused tests first, then test component boundaries and a small number of critical user flows. Publish reports for failures and successes.
+! Match the test to the failure it can reveal and its cost to diagnose.
+- Focus § worker § Unit suite § passed § behavior passes § An isolated check proves a calculation against explicit cases. § $ node --test test/price.test.mjs ¦ # Example: discount calculation passes
+- Integrate § worker § Integration suite § running § checking edge § The integration suite checks the real database or service boundary. § $ npm run test:integration ¦ # Example repository script starts a disposable database
+- Confirm § monitor § Journey report § passed § evidence saved § A few user journeys confirm the system behaves as intended together. § $ npx playwright test checkout.spec.ts ¦ # Capture the run report
+# Test pyramid § Balance coverage with feedback cost
++ An end-to-end test can check broad behavior, but diagnosing it is slower than checking the responsible function directly.
++ Use many small tests for business rules, fewer integration checks for component boundaries, and targeted journeys for behavior that requires the whole system.
+! Use the pyramid as a design heuristic rather than a quota.
+- Base § worker § Focused unit tests § passed § fast layer § The broad base protects small behaviors with deterministic inputs. § # Example scope: validate each discount rule independently
+- Boundary § worker § Component tests § running § integration § Fewer tests verify interactions with dependencies at controlled boundaries. § # Example scope: real SQL query returns the expected row
+- Top § monitor § Critical journeys § passed § targeted § The top protects only critical user flows where broad coverage matters. § # Example scope: checkout places exactly one order
+# Unit and integration tests § Test rules and real component boundaries
++ A mock can make a SQL or HTTP bug invisible. Unit tests should verify focused logic under controlled inputs; use an integration test for behavior that depends on the real boundary.
++ Give the integration suite a disposable database, a defined schema, and isolated test data. Check both the behavior and the cleanup.
+! Test the real dependency at the boundary where its behavior matters.
+- Isolate § worker § Unit calculation § passed § rule verified § A deterministic unit test checks the calculation independently. § $ node --test test/price.test.mjs ¦ # Example: boundary values for discount percentages
+- Connect § server § Test database § running § preparing § A temporary database provides actual schema and transaction behavior. § # Start the configured PostgreSQL test service ¦ # Apply schema before executing integration tests
+- Assert § worker § Integration run § passed § boundary verified § The integration test verifies persistence against the prepared test database. § $ npm run test:integration ¦ # Example: order is persisted and read back
+# End-to-end and contract tests § Separate user journeys from API compatibility
++ An end-to-end test spans a user-visible path. A contract check focuses on what a consumer expects from a provider and can identify compatibility breaks sooner.
++ Protect a few essential journeys end to end and verify contracts for consumers at service boundaries. Use controlled test data with both approaches.
+! Selecting one kind of test does not remove the need to verify the other boundary.
+- Describe § file § Consumer contract § ready § agreed § The consumer records the response fields and behavior it relies on. § # Example contract ¦ GET /cart returns items and total
+- Verify § worker § Provider check § passed § compatible § The provider verifies the consumer’s expectations against its responses. § # Example provider verification ¦ required fields: present ¦ response status: 200
+- Exercise § worker § Browser journey § passed § flow verified § The full browser path checks checkout across actual components in the test environment. § $ npx playwright test checkout.spec.ts ¦ # Use the configured staging fixture
+# Smoke tests § Verify the minimum safe behavior after deployment
++ A deployment reports that processes started, but the actual application may still be unable to serve its critical dependency or path.
++ Run short, low-impact checks against a known environment. Verify response status and useful behavior rather than only a process or port.
+! A smoke check should be quick, stable, and specific enough to justify the next release decision.
+- Start § server § Staging deploy § ready § reachable § The candidate is running in staging before the verification begins. § # Example deploy result: pods available ¦ # Verify application behavior next
+- Probe § worker § Smoke request § running § probing § The request checks an expected response from a disposable local service. § $ curl --fail --silent --show-error http://127.0.0.1:8080/healthz ¦ # Start your example service first
+- Gate § gateway § Smoke verdict § passed § promotion ready § A passing response and app-level predicate qualify the candidate for promotion. § # Example: healthz 200 ¦ cart route: expected test fixture
+# Flaky tests and parallelism § Keep parallel runs independent
++ A suite passes when run alone but fails when shards share a database name or fixed port. Parallelism amplified an uncontrolled dependency.
++ Give each shard separate state and retain the first failure report. Use retries to collect evidence while investigating the cause.
+! A retry provides evidence about reliability and cannot replace fixing shared state.
+- Reproduce § worker § Concurrent shards § running § parallel § Independent jobs run test shards to reduce wall-clock time. § $ npx playwright test --shard=1/2 ¦ # Run shard 2/2 in another job
+- Diagnose § monitor § Failure evidence § failed § state collision § The first failure shows two shards trying to use the same fixture. § ! Example: conflicting test fixture account ¦ # Preserve trace and per-shard report
+- Isolate § storage § Separate fixtures § passed § stable § Unique state per shard prevents the collision without serializing the suite. § # Example allocation ¦ shard 1: db_ci_1 ¦ shard 2: db_ci_2
+# Coverage § Measure what the tests exercise
++ Line and branch coverage help reveal untested behavior. High coverage does not establish that assertions inspect the right outcome.
++ Inspect uncovered changed behavior and use a reviewed threshold where appropriate. Preserve reports by revision and assess missing assertions separately.
+! Use coverage as a review signal and look at the tests behind the percentage.
+- Collect § worker § Test runner § running § measuring § Tests run with instrumentation enabled for the relevant program. § $ node --test --experimental-test-coverage ¦ # Run in a Node version supporting this flag
+- Inspect § file § Coverage report § ready § gaps found § The report identifies lines or branches that did not execute. § # Example report ¦ src/discount.mjs: unused negative-input branch
+- Improve § gateway § Changed-code review § passed § reviewed § Review verifies that new tests assert useful edge-case behavior. § # Evidence: negative input rejected ¦ # Re-check report after adding the assertion
+# Recap § Build a reliable verification pipeline
++ Small tests give immediate feedback, integration tests cover dependencies, and smoke checks verify real behavior before or after release.
++ Retain reports from every layer. Use those reports to diagnose failures, inspect changed-code coverage, and justify promoting a specific candidate.
+! Save enough evidence to make the reason for a pass or failure clear.
+- Design § file § Test plan § ready § targeted § Each check has a clear scope and an expected result. § # Unit → integration → selected journey or smoke
+- Run § worker § CI verification § running § testing § CI runs the planned suites and captures logs and reports. § $ npm test ¦ # Use project scripts for additional suites
+- Record § monitor § Verification report § passed § qualified § The result qualifies the exact revision and shows which checks ran. § # Example: unit and integration passed ¦ smoke: passed in staging
+
+@ code-quality § Code Quality and Static Analysis § Catch maintainability problems before release and make policy decisions visible in reviews. § 15
+# Overview § Separate static checks from runtime tests
++ A test can pass while a change introduces hard-to-maintain code or inconsistent formatting. Static checks inspect text, syntax, or patterns without executing the application.
++ Run the repository’s static checks alongside runtime tests and record actionable findings at the pull request.
+! Keep formatting, lint, coverage, and release policy results distinguishable in the run.
+- Propose § file § Code change § ready § ready for checks § The revision contains code and versioned analysis settings. § $ git diff --stat origin/main...HEAD ¦ # Choose the exact diff under review
+- Analyze § worker § Static checks § running § analyzing § The analyzer reports issues that need review before merging. § $ npx eslint . ¦ # Use the project’s installed linter configuration
+- Report § gateway § Review evidence § passed § decision recorded § The team can see which checks are required and how to address findings. § # Example: lint passed ¦ formatting passed ¦ gate passed
+# Linting and formatting § Make check-only commands explicit
++ Fixing formatting inside CI can hide what the reviewer actually sees in Git. The job should report an unformatted revision and leave changes to a separate commit.
++ Use ESLint for rule findings and Prettier check mode for style agreement. Fix locally and rerun the same commands before pushing.
+! Run formatting in check mode during CI and write changes in an intentional edit.
+- Read § file § Source revision § ready § checked out § The runner examines the submitted files. § # Example: JS and Markdown formatting are part of the change
+- Gate § worker § Formatting check § failed § format differs § Prettier reports style drift through a failing check. § $ npx prettier --check . ¦ ! Example: code style issues found
+- Correct § gateway § Passing checks § passed § consistent § The corrected revision passes the formatting and lint gates. § $ npx prettier --check . ¦ $ npx eslint .
+# SonarQube § Publish analysis and wait for a quality verdict
++ Finishing a scanner command may only confirm that it submitted analysis. The server computes quality conditions separately.
++ Send analysis under the project key, import test coverage reports where supported, and configure CI to wait for the gate when it controls promotion.
+! Distinguish a submitted report from a passing quality gate.
+- Prepare § file § Analysis inputs § ready § collected § Source configuration and test reports are prepared before analysis. § # JavaScript example property ¦ sonar.javascript.lcov.reportPaths=coverage/lcov.info
+- Publish § worker § Sonar scanner § running § submitted § The scanner submits the report and waits for the configured gate. § $ sonar-scanner -Dsonar.qualitygate.wait=true ¦ # Requires configured server, project, and scoped identity
+- Decide § gateway § Quality verdict § passed § gate passed § The job can use the returned gate result to control its outcome. § # Example gate results ¦ new-code coverage: met ¦ new issues: within policy
+# Quality gates § Define conditions where they change a decision
++ A dashboard full of findings may never block a bad merge. A gate gives a result based on explicit conditions and assigns responsibility for responding.
++ Define conditions that the team can assess, decide which block promotion, and record exception expiry and owners. Begin with new code when appropriate.
+! Test the blocked path and keep a reason visible for any gate decision.
+- Define § file § Rule policy § ready § configured § The policy documents thresholds and an exception path. § # Example: required test and changed-code coverage ¦ # Exception owner and expiry required
+- Fail § gateway § Required gate § failed § below threshold § A candidate below the agreed threshold is held for review. § ! Illustrative result: changed-code coverage below configured target
+- Recheck § worker § Verified revision § passed § eligible § A new revision with the missing tests is evaluated against the same rule. § # Example rerun after adding tests ¦ quality gate: passed
+# Technical debt § Prioritize by impact and effort
++ Generated analysis estimates can help rank maintenance work, but a tool’s issue count alone says little about operational risk.
++ Classify an issue by affected behavior, how often the code changes, and the effort to fix it. Review new issues promptly and make older remediation work visible.
+! Treat estimates as planning inputs and judge the customer or operational impact.
+- Surface § monitor § Debt findings § ready § inventoried § Analysis surfaces duplication or maintainability issues for triage. § # Example finding: duplicated cart validation logic
+- Triage § file § Prioritized ticket § running § scoped § The team weighs regression risk against remediation effort. § # Example priority: validation changes frequently ¦ owner: checkout team
+- Improve § worker § Reviewed refactor § passed § reduced risk § A tested cleanup removes duplication and publishes its result. § $ npm test ¦ # Verify existing behavior after the refactor
+# Recap § Apply static analysis before release
++ Keep checks repeatable and stage-specific. A linter, formatter, server scanner, and gate each report a different kind of result.
++ Document what blocks a release and why. Security scanning next adds policy decisions about dependencies, credentials, and deployment configuration.
+! Pass results forward as evidence tied to one revision.
+- Check § worker § Repository checks § running § validating § Local check commands run in CI under the same project settings. § $ npx prettier --check . ¦ $ npx eslint .
+- Analyze § monitor § Analysis results § passed § assessed § Analysis reports new issues, coverage, and agreed thresholds. § # Example: server computed quality result
+- Enforce § gateway § Quality decision § passed § merge eligible § A passing gate makes the revision eligible under the team’s configured policy. § # Example required check: quality gate passed
+
+@ devsecops § Security in CI (DevSecOps) § Add defensive checks for source, dependencies, credentials, deployed behavior, and infrastructure configuration. § 18
+# Overview § Use several limited security signals
++ Source patterns, dependency advisories, exposed secrets, runtime headers, and infrastructure settings describe different risks. A single scan cannot replace the others.
++ Use fast checks close to the change, review the findings and affected resources, and set promotion rules that match the assurance you need.
+! Capture scope and reason for each security decision along with the revision.
+- Inspect § file § Reviewed inputs § ready § scoped § Review identifies source, dependency, and infrastructure paths for the checks. § # Example scope: app source, lockfile, deployment manifests
+- Scan § firewall § Defensive checks § running § scanning § Each configured scanner reports findings for its own scope. § # Example categories ¦ source rules ¦ dependencies ¦ credentials ¦ IaC
+- Decide § gateway § Release policy § passed § assessed § Reviewed results and runtime evidence determine whether promotion is allowed. § # Evidence: policy findings reviewed ¦ staging posture check recorded
+# SAST § Scan source for policy-relevant patterns
++ Static application security testing examines source or related artifacts for code patterns that deserve review. A finding is evidence to inspect in context.
++ Start with a reviewed ruleset, record the affected file and rule, and triage false positives before broadening what blocks a change.
+! Show reviewers a source location and a rule rationale they can act on.
+- Define § file § Checked-out source § ready § scoped § The run restricts analysis to the intended source and rule set. § # Example: repository source plus a reviewed Semgrep config
+- Analyze § firewall § Static scanner § running § assessing § Semgrep evaluates the configured patterns in the checkout. § $ semgrep scan --config ci/semgrep.yml --json -o semgrep.json ¦ # Use the team's checked-in rules
+- Review § gateway § Triage result § passed § assessed § The team reviews reported locations and applies its blocking policy. § # Example review fields: rule, path, line, disposition
+# SCA and dependency scanning § Prioritize relevant dependency advisories
++ Software composition analysis matches components and versions to known advisories. It helps identify affected dependency paths and update candidates.
++ Record the lockfile or inventory used, review severity and applicability, and test the updated graph before merging dependency changes.
+! A dependency fix needs both advisory evidence and a successful application check.
+- Enumerate § file § Dependency graph § ready § input locked § A lockfile supplies the selected dependency versions for the scan. § $ git diff -- package-lock.json ¦ # Review changes in direct and transitive versions
+- Identify § firewall § Dependency audit § failed § finding reported § npm audit reports advisories for the dependency tree. § $ npm audit --audit-level=high ¦ ! Example: a dependency exceeds the configured threshold
+- Resolve § worker § Updated checks § passed § remediated § The updated lockfile is verified by the audit and the project tests. § $ npm audit --audit-level=high ¦ $ npm test
+# Secret scanning § Find and handle accidental credential exposure
++ Tokens can appear in a diff or historical commit. A secret detection result should be redacted in the pipeline and handled as an exposure until reviewed.
++ Scope scans to the repository and approved history policy. If a real credential is discovered, revoke or rotate it and investigate where it was used.
+! A removed line cannot invalidate a credential that was already exposed.
+- Scope § file § Repository history § ready § selected § The scanner reads authorized repository history within the team’s policy. § # Example: scan the checkout’s available Git history
+- Detect § firewall § Redacted scan § failed § review needed § The scanner reports a location while redacting the candidate secret. § $ gitleaks git . --redact ¦ ! Example: candidate credential reported with value redacted
+- Respond § auth § Credential owner § passed § rotated § The owner rotates the confirmed credential and records the incident action. § # Example incident evidence ¦ compromised key revoked ¦ replacement delivered through secret store
+# DAST § Verify behavior on a running staging target
++ Dynamic application security testing examines a running application. Staging checks must stay within the team’s authorized scope and defined impact limits.
++ Start with a passive baseline against your own staging service and review signals such as response headers or transport settings. Preserve the scope and the report.
+! Treat a baseline as a limited observation of running behavior.
+- Select § server § Owned staging service § ready § approved scope § The team chooses a disposable, explicitly authorized staging target. § # Example scope: local test service on 127.0.0.1:8080
+- Observe § firewall § Passive header check § running § inspecting § A normal request lets the checker review response security metadata. § $ curl --head --silent --show-error http://127.0.0.1:8080/ ¦ # Example: inspect the returned headers
+- Review § monitor § Runtime posture § passed § recorded § The report records what was observed and which settings need remediation. § # Example report ¦ supported routes checked ¦ header baseline reviewed
+# IaC scanning § Check infrastructure plans and configuration
++ Infrastructure configuration can grant broad access or omit required protection before any resource exists. Review proposed settings and plans in CI.
++ Scan Terraform or Kubernetes files against reviewed rules and block serious findings. Document exceptions with a responsible owner and an expiry.
+! Review the desired configuration before it reaches live infrastructure.
+- Collect § file § IaC change § ready § scoped § CI detects the proposed infrastructure changes. § $ git diff -- infra/ ¦ # Review access, encryption, and ownership changes
+- Scan § firewall § Terraform config scan § failed § review needed § Trivy checks the local IaC directory for configured misconfigurations. § $ trivy config --severity HIGH,CRITICAL --exit-code 1 infra/ ¦ ! Illustrative result: configuration policy violation
+- Verify § gateway § Policy recheck § passed § accepted § The corrected configuration passes the same review before apply. § $ trivy config --severity HIGH,CRITICAL --exit-code 1 infra/ ¦ # Retain the result with the reviewed revision
+# Recap § Gather security evidence before promotion
++ Source scans, dependency audits, secret scanning, runtime checks, and IaC checks cover different inputs and different points in delivery.
++ Correlate each result with the exact revision or artifact and assign ownership to findings. Promote only after the required review is complete.
+! Keep the scope, outcome, and responsible owner attached to each security report.
+- Identify § file § Build and config IDs § ready § traceable § A revision ties findings back to the source and configuration tested. § $ git rev-parse HEAD ¦ # Save the revision and image digest in the report
+- Evaluate § firewall § Reviewed evidence § running § triaging § Reviewers combine findings from each relevant defensive check. § # Example: check rule, affected component, scope, owner
+- Qualify § gateway § Promotion gate § passed § assessed § The gate records the disposition and releases the artifact when policy is satisfied. § # Example: required checks passed ¦ exception register: reviewed

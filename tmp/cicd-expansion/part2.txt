@@ -1,0 +1,94 @@
+@ other-ci-tools § Other CI/CD Tools § Compare how hosted and Kubernetes-native systems express and execute the same checks. § 16
+# Overview § Compare platforms through one job
++ Every CI platform has a way to name a job, pick a runtime, and report a result. Comparing the same small build makes those differences concrete.
++ Choose one workload and write down its trigger, runner needs, outputs, and access boundaries. Use those requirements to compare platforms.
+! Start the tool comparison with a real job and its constraints.
+- Specify § file § Job contract § ready § scoped § The comparison begins with the same test and output on each platform. § # Example: run npm test and keep the report
+- Execute § worker § Candidate runner § running § trial run § Each platform runs the test on an eligible execution environment. § $ npm test ¦ # Capture runtime and exit status
+- Compare § monitor § Evaluation sheet § passed § comparable § The team compares outcomes, queue time, and access controls for the same job. § # Example metrics ¦ queue time ¦ artifact retention ¦ credential scope
+# CircleCI § Connect jobs to a CircleCI workflow
++ CircleCI uses .circleci/config.yml to define jobs and workflows. A workflow calls the jobs and can order them through dependency requirements.
++ Select an appropriate executor, list the checkout and test steps, then validate the config. A valid configuration still needs a real run to test the workload.
+! Define the job once, then refer to it in a workflow.
+- Define § file § CircleCI config § ready § defined § The job declares its Docker image and test steps. § # .circleci/config.yml excerpt ¦ version: 2.1 ¦ jobs: ¦   tests: ¦     docker: [{image: "cimg/node:22.0"}] ¦     steps: [checkout, {run: "npm ci && npm test"}]
+- Order § worker § Test workflow § running § selected § The workflow names the tests job as work for the pipeline. § workflows: ¦   verify: ¦     jobs: [tests]
+- Check § gateway § Config validator § passed § valid § The CircleCI CLI checks the config against the platform’s rules. § $ circleci config validate ¦ # Example: config is valid
+# Azure DevOps § Select an Azure Pipelines agent and task
++ Azure Pipelines YAML can organize work into stages, jobs, and steps. A pool sets the execution environment, while built-in tasks or scripts run inside the job.
++ Start with one test task under a versioned YAML file. Use a Microsoft-hosted pool or a deliberately configured self-hosted pool based on the job requirements.
+! An agent pool supplies compute and a task still needs its project files and runtime.
+- Define § file § Azure pipeline § ready § declared § The YAML limits the trigger and defines an agent pool. § # azure-pipelines.yml excerpt ¦ trigger: [main] ¦ pool: ¦   vmImage: ubuntu-latest
+- Run § worker § .NET test task § running § testing § The .NET Core task calls the test command on the eligible agent. § steps: ¦ - task: DotNetCoreCLI@2 ¦   inputs: ¦     command: test ¦     projects: '**/*Tests.csproj'
+- Report § monitor § Test summary § passed § published § The run captures test results when publishing is enabled for the task. § # Example Azure run ¦ .NET test task: passed ¦ results: available on the run
+# Bitbucket Pipelines § Define a pull-request check in Bitbucket
++ Bitbucket Cloud reads bitbucket-pipelines.yml at the repository root. A pipeline maps matching events to ordered steps and each step runs a script.
++ Put a project’s runtime image and install/test commands in the configuration. Verify the trigger against a disposable pull request.
+! A pull-request pattern selects which source branches run a Bitbucket PR pipeline.
+- Select § file § Bitbucket YAML § ready § configured § The pull-requests map selects the example PR workflow. § image: node:22 ¦ pipelines: ¦   pull-requests: ¦     '**':
+- Test § worker § PR test step § running § testing § The selected step runs the package install and test script. §     - step: ¦         name: Verify ¦         script: ¦           - npm ci ¦           - npm test
+- Inspect § monitor § Pipeline result § passed § visible § Bitbucket reports the step result and logs on the run. § # Example PR pipeline ¦ Verify: passed
+# Tekton and Argo Workflows § Distinguish Kubernetes-native workflow engines
++ Tekton uses Tasks and Pipelines with corresponding runs in Kubernetes. Pipeline runs track the inputs and status of the tasks the pipeline starts.
++ Argo Workflows uses a Workflow resource with templates, including steps or a DAG. It is a separate execution engine from Argo CD.
+! Choose the execution model and inspect the run as a Kubernetes resource.
+- Schedule § worker § Tekton PipelineRun § running § reconciling § Tekton’s controller creates and tracks tasks for a pipeline run. § $ tkn pipelinerun list -n ci ¦ # Example namespace: ci
+- Compare § file § Argo Workflow § ready § validated § This separate engine accepts workflows defined with step or dependency templates. § $ argo lint workflow.yaml ¦ # Verify manifests before a test run § none
+- Inspect § monitor § Workflow status § passed § recorded § A submitted Argo Workflow reports its phases and task outcomes. § $ argo list -n ci ¦ # Use the namespace of the sample run
+# Choosing a tool § Match the platform to the team’s constraints
++ A repository-integrated service may simplify event wiring and review checks. Running on your own infrastructure offers control over networks and hardware and adds operating work.
++ Pilot one job with the intended trust boundary, validate artifact handling, and estimate who will own runner maintenance, costs, and incident response.
+! Measure total effort and isolation with the workload you actually need to run.
+- Require § file § Workload criteria § ready § specified § The team lists event, network, compliance, and runtime needs. § # Example constraints ¦ private package mirror ¦ Linux runner ¦ one required PR check
+- Pilot § worker § Test pipeline § running § comparing § Each candidate runs the same checked workload under the intended controls. § # Capture queue time and job runtime ¦ # Test a denied access case
+- Decide § gateway § Platform decision § passed § justified § A written decision records the tradeoffs and the team accountable for operations. § # Example decision record ¦ accepted: managed runners ¦ owner: delivery team
+# Recap § Carry the same evidence between tools
++ The platforms name and configure work differently, but the release still needs a verifiable input, eligible execution, and an attached result.
++ Move next to pipeline-as-code practices so it is easy to review how the chosen tool performs those tasks.
+! Compare the same workload, then standardize how changes to its pipeline are reviewed.
+- Version § file § Pipeline definition § ready § reviewed § The definition documents the trigger, runner, and jobs. § $ git diff --stat origin/main...HEAD ¦ # Review the pipeline change
+- Run § worker § Eligible executor § running § running § The runner processes the same chosen test and release inputs. § $ npm test ¦ # Use the project’s documented command
+- Inspect § monitor § Run evidence § passed § recorded § The team reviews output identity, results, and operating cost. § # Example comparison record ¦ outcome: passed ¦ artifact checksum: recorded
+
+@ pipeline-as-code § Pipeline as Code § Review workflow configuration, reuse tested definitions, and check syntax before hosted execution. § 15
+# Overview § Review the pipeline like application code
++ A release rule changed by clicking through a tool’s UI can be hard to review or reproduce. The team needs a revision history for the automation itself.
++ Store pipeline definitions next to the code or in a reviewed shared catalog. Run validation on changes and require a hosted dry run where platform behavior matters.
+! Version the release logic and verify the same revision that will execute.
+- Record § file § Workflow source § ready § tracked § The proposed change includes its workflow definition. § $ git diff -- .github/workflows/ci.yml ¦ # Review runner, trigger, steps, and permissions
+- Validate § worker § Config check § running § linting § The validator catches configuration defects before hosted execution. § $ actionlint .github/workflows/ci.yml ¦ # Run with actionlint installed
+- Confirm § gateway § Reviewed config § passed § accepted § A reviewed validation run qualifies the release definition. § # Example review ¦ configuration check: passed ¦ verified commit: current PR revision
+# YAML essentials § Read mappings, lists, and indentation
++ YAML indentation defines the structure, and a misplaced key can change the interpreted hierarchy even when the file is readable.
++ Use mappings for named settings, ordered lists for steps, and spaces for indentation. Validate with the CI platform’s schema after parsing.
+! A syntactically valid YAML file can still have an invalid workflow shape.
+- Map § file § Job mapping § ready § nested § A mapping creates the named test job under jobs. § # GitHub Actions excerpt ¦ jobs: ¦   test: ¦     runs-on: ubuntu-latest
+- Sequence § worker § Step list § running § ordered § The job reads the steps list in order. §     steps: ¦     - run: npm ci ¦     - run: npm test
+- Validate § gateway § Workflow schema § passed § checked § The platform-aware lint step validates the location and type of the fields. § $ actionlint .github/workflows/ci.yml ¦ # No diagnostics for a valid complete workflow
+# Templates, includes and anchors § Reuse definitions at the right boundary
++ Copying a release job across projects multiplies maintenance. YAML anchors reuse a node within one document; CI platform includes and templates can reuse reviewed definitions elsewhere.
++ Avoid assuming the same merge rules across tools. Review the rendered configuration and version any cross-repository dependency.
+! A reusable definition needs a stable interface and a reviewable version.
+- Local reuse § file § YAML anchor § ready § defined § An anchor can name a local sequence reused by a GitLab job. § .verify_script: &verify_script ¦   - npm test ¦ unit: ¦   script: *verify_script
+- Include § file § Shared template § running § resolved § A GitLab include can bring in another pipeline YAML file. § # Separate GitLab example ¦ include: ¦   - local: '/ci/common.yml'
+- Inspect § gateway § Expanded config § passed § reviewed § Review the merged result so job names and rules remain what you expect. § $ glab ci lint .gitlab-ci.yml ¦ # Use an authenticated checkout for platform validation
+# Linting pipelines § Catch configuration errors before queueing work
++ An unknown field or invalid expression can leave a workflow without the expected checks. Generic YAML parsing alone does not validate platform-specific rules.
++ Run actionlint for GitHub Actions and use GitLab’s CI Lint for GitLab configuration. Add a hosted smoke run for integration details.
+! Use the platform’s rules and check behavior in addition to syntax.
+- Find issue § file § Workflow diff § ready § pending § The change modifies the structural definition used by future runs. § # Example typo before validation ¦ runs_on: ubuntu-latest
+- Diagnose § worker § Platform lint § failed § invalid field § The validator flags the unsupported field name in the job definition. § $ actionlint .github/workflows/ci.yml ¦ ! Example: unexpected key runs_on
+- Fix § gateway § Corrected workflow § passed § valid § The canonical field passes validation when the complete workflow is correct. § runs-on: ubuntu-latest ¦ $ actionlint .github/workflows/ci.yml
+# Running pipelines locally § Use local feedback for the parts it can reproduce
++ act can list and emulate many GitHub Actions jobs with locally available container images. Hosted integrations, event payloads, and runner images may differ.
++ With GitLab, run job scripts in an equivalent local image and validate the configuration through CI Lint. A registered GitLab Runner runs jobs assigned by a GitLab server.
+! Local execution complements hosted checks that depend on event, token, and platform services.
+- List § file § Local workflow § ready § discovered § act lists GitHub Actions jobs for local inspection. § $ act -l ¦ # Use an owned test repository and local runtime
+- Reproduce § worker § Local job script § running § testing § Running the script’s commands gives quick feedback on dependency and test failures. § $ npm ci ¦ $ npm test
+- Validate § gateway § GitLab CI Lint § passed § verified § The hosted validator checks the GitLab pipeline while a registered runner handles execution. § $ glab ci lint .gitlab-ci.yml ¦ # gitlab-runner verify checks registration connectivity only
+# Recap § Validate code, configuration, and execution
++ A pipeline change is a code change. Review the source and the expanded definition, then check the live behavior of events, permissions, and runner environments.
++ Continue into testing to build fast feedback that catches mistakes at the appropriate scope.
+! Tie each validation result to the committed definition the production pipeline will execute.
+- Review § file § Reviewed YAML § ready § tracked § The change includes all referenced pipeline files. § $ git status --short ¦ # Include local files referenced by the workflow
+- Lint § worker § Config checks § running § validating § A tool validates provider-specific rules before a run is queued. § $ actionlint .github/workflows/ci.yml ¦ # Use the validator for the platform
+- Prove § monitor § Hosted evidence § passed § checked § A test run confirms the real trigger, runner, and permission boundary. § # Example: pull-request test workflow ¦ trigger: matched ¦ result: passed

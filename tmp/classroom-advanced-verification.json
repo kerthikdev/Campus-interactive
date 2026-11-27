@@ -1,0 +1,14 @@
+{
+  "buildPassed": true,
+  "uiChecks": 110,
+  "catalogChecks": 6,
+  "backendTestsPerSource": 190,
+  "backendSources": [
+    "backend",
+    "appsail"
+  ],
+  "campusDataPreserved": true,
+  "classroomUrl": "http://127.0.0.1:5173/trainer/classroom",
+  "exportCheck": "actual PDF page counts and PowerPoint image-slide contents passed",
+  "browserCheck": "isolated editable teaching frames, presentation entry and saved return; final download flow not observed"
+}

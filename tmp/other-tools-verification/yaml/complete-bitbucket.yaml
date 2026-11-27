@@ -1,0 +1,13 @@
+image: "node:24"
+definitions:
+  caches:
+    npm-downloads: ~/.npm
+pipelines:
+  pull-requests:
+    '**':
+      - step:
+          caches: [npm-downloads]
+          artifacts: ['dist/**']
+          script:
+            - npm ci && npm test
+            - npm run build

@@ -1,0 +1,3160 @@
+[
+  {
+    "topic": "basics",
+    "questions": [
+      {
+        "id": "basics-1",
+        "type": "single-choice",
+        "q": "Programs ask the kernel for privileged services using what interface?",
+        "options": [
+          "System calls",
+          "Shell aliases",
+          "Package manifests"
+        ],
+        "answer": 0,
+        "why": "System calls cross the user/kernel boundary through a defined interface."
+      },
+      {
+        "id": "basics-2",
+        "type": "multi-select",
+        "q": "Which components can differ between Linux distributions?",
+        "options": [
+          "Package manager",
+          "Default user-space utilities",
+          "Meaning of a file descriptor in the Linux kernel"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "why": "Distributions assemble different tools around a Linux kernel."
+      },
+      {
+        "id": "basics-3",
+        "type": "command-output",
+        "q": "On a Linux host, what does this print?",
+        "options": [
+          "Linux",
+          "The distribution version",
+          "The current login name"
+        ],
+        "answer": 0,
+        "why": "The -s flag prints the kernel name.",
+        "code": "uname -s"
+      },
+      {
+        "id": "basics-4",
+        "type": "single-choice",
+        "q": "Which part interprets a command such as cd?",
+        "options": [
+          "The shell",
+          "The storage controller",
+          "The package repository"
+        ],
+        "answer": 0,
+        "why": "cd is a shell built-in because it changes that shell’s working directory."
+      },
+      {
+        "id": "basics-5",
+        "type": "single-choice",
+        "q": "Which component schedules runnable threads?",
+        "options": [
+          "The kernel",
+          "The terminal emulator",
+          "The login shell"
+        ],
+        "answer": 0,
+        "why": "Scheduling is a kernel responsibility."
+      },
+      {
+        "id": "basics-6",
+        "type": "multi-select",
+        "q": "What is provided by a terminal emulator?",
+        "options": [
+          "Text display for command output",
+          "User input sent to the terminal session",
+          "Direct enforcement of file permissions"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "why": "The emulator presents the session; the kernel checks access."
+      },
+      {
+        "id": "basics-7",
+        "type": "single-choice",
+        "q": "What is a file descriptor?",
+        "options": [
+          "A process-local number for an open resource",
+          "A device’s serial number",
+          "An inode permission flag"
+        ],
+        "answer": 0,
+        "why": "A descriptor can refer to a file, pipe, terminal or socket."
+      },
+      {
+        "id": "basics-8",
+        "type": "fix-config",
+        "q": "Which first line selects /bin/bash for an executable script?",
+        "options": [
+          "#!/bin/bash",
+          "/bin/bash=1",
+          "bash: /bin/bash"
+        ],
+        "answer": 0,
+        "why": "A shebang gives the interpreter when the file is executed directly."
+      }
+    ]
+  },
+  {
+    "topic": "commands",
+    "questions": [
+      {
+        "id": "commands-1",
+        "type": "command-output",
+        "q": "If this Bash sequence succeeds, what is printed?",
+        "options": [
+          "/tmp, unless the shell resolves a different physical path by its settings",
+          "The prior directory",
+          "The contents of /tmp"
+        ],
+        "answer": 0,
+        "why": "pwd prints the working directory; logical and physical paths can differ with symlinks.",
+        "code": "cd /tmp && pwd"
+      },
+      {
+        "id": "commands-2",
+        "type": "command-output",
+        "q": "What appears on standard output?",
+        "options": [
+          "alpha and beta on separate lines",
+          "alpha beta on one line",
+          "The literal format string only"
+        ],
+        "answer": 0,
+        "why": "printf applies its format to each remaining argument.",
+        "code": "printf '%s\\n' alpha beta"
+      },
+      {
+        "id": "commands-3",
+        "type": "single-choice",
+        "q": "What does cd - select?",
+        "options": [
+          "The previous working directory",
+          "The parent directory",
+          "The root directory"
+        ],
+        "answer": 0,
+        "why": "cd - uses OLDPWD; cd .. uses the parent."
+      },
+      {
+        "id": "commands-4",
+        "type": "multi-select",
+        "q": "Which commands can identify how Bash will find a name?",
+        "options": [
+          "command -v name",
+          "type name",
+          "pwd -P"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "why": "command -v and type report resolution of a command name."
+      },
+      {
+        "id": "commands-5",
+        "type": "fix-config",
+        "q": "Which redirects standard output by appending to a log?",
+        "options": [
+          "printf 'ok\\n' >> app.log",
+          "printf 'ok\\n' > app.log",
+          "printf 'ok\\n' < app.log"
+        ],
+        "answer": 0,
+        "why": ">> opens the output file in append mode."
+      },
+      {
+        "id": "commands-6",
+        "type": "command-output",
+        "q": "What does the second command print?",
+        "options": [
+          "1",
+          "0",
+          "false"
+        ],
+        "answer": 0,
+        "why": "The previous command exited with status 1.",
+        "code": "false; printf '%s\\n' \"$?\""
+      },
+      {
+        "id": "commands-7",
+        "type": "single-choice",
+        "q": "What does ls -a include?",
+        "options": [
+          "Entries whose names start with a dot",
+          "Only files owned by root",
+          "File sizes rounded to GiB"
+        ],
+        "answer": 0,
+        "why": "-a includes hidden names and the . and .. entries."
+      },
+      {
+        "id": "commands-8",
+        "type": "single-choice",
+        "q": "Where does a path starting with a slash begin?",
+        "options": [
+          "At the process’s filesystem root",
+          "At the current working directory",
+          "At the user’s home by default"
+        ],
+        "answer": 0,
+        "why": "A leading slash makes the path absolute."
+      }
+    ]
+  },
+  {
+    "topic": "files",
+    "questions": [
+      {
+        "id": "files-1",
+        "type": "single-choice",
+        "q": "How do you create a nested data/archive path including missing parents?",
+        "options": [
+          "mkdir -p data/archive",
+          "touch data/archive",
+          "mkdir -r data/archive"
+        ],
+        "answer": 0,
+        "why": "mkdir -p creates missing parent directories."
+      },
+      {
+        "id": "files-2",
+        "type": "command-output",
+        "q": "In an empty directory, how many matching file paths are printed?",
+        "options": [
+          "One",
+          "Two",
+          "Zero"
+        ],
+        "answer": 0,
+        "why": "The file type and quoted name pattern both have to match.",
+        "code": "touch a.txt b.log; find . -type f -name '*.txt'"
+      },
+      {
+        "id": "files-3",
+        "type": "single-choice",
+        "q": "Which command keeps the original when making a backup copy?",
+        "options": [
+          "cp app.conf app.conf.bak",
+          "mv app.conf app.conf.bak",
+          "ln -s app.conf app.conf.bak"
+        ],
+        "answer": 0,
+        "why": "cp creates a separate copy at the destination."
+      },
+      {
+        "id": "files-4",
+        "type": "multi-select",
+        "q": "Which correctly describe symbolic links?",
+        "options": [
+          "They store a path to a target",
+          "They can point to a missing target",
+          "They always share the target inode"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "why": "A symbolic link is its own filesystem object."
+      },
+      {
+        "id": "files-5",
+        "type": "single-choice",
+        "q": "What does touch do to an existing file by default?",
+        "options": [
+          "Updates access and modification times",
+          "Empties its contents",
+          "Changes its owner"
+        ],
+        "answer": 0,
+        "why": "touch preserves existing contents unless another operation changes them."
+      },
+      {
+        "id": "files-6",
+        "type": "fix-config",
+        "q": "How can you review matches before removing expired files?",
+        "options": [
+          "find . -name '*.bak' -type f -print",
+          "find . -name '*.bak' -delete",
+          "rm -rf ."
+        ],
+        "answer": 0,
+        "why": "Listing the matched files first confirms the deletion scope."
+      },
+      {
+        "id": "files-7",
+        "type": "single-choice",
+        "q": "What happens when mv renames a file within the same filesystem?",
+        "options": [
+          "Directory entries change while the file keeps its inode",
+          "The file contents are always copied",
+          "A symbolic link is created"
+        ],
+        "answer": 0,
+        "why": "A same-filesystem rename updates names without duplicating file data."
+      },
+      {
+        "id": "files-8",
+        "type": "command-output",
+        "q": "A directory has only entries a and b besides . and ... What does this print?",
+        "options": [
+          "a and b, typically in sorted glob order",
+          "Literal *",
+          "The absolute paths to a and b"
+        ],
+        "answer": 0,
+        "why": "Bash expands the unquoted glob into matching names.",
+        "code": "printf '%s\\n' *"
+      }
+    ]
+  },
+  {
+    "topic": "users",
+    "questions": [
+      {
+        "id": "users-1",
+        "type": "single-choice",
+        "q": "Which command shows a named user’s numeric and group identities?",
+        "options": [
+          "id alice",
+          "pwd alice",
+          "stat alice"
+        ],
+        "answer": 0,
+        "why": "id reports UID, GID and group memberships."
+      },
+      {
+        "id": "users-2",
+        "type": "multi-select",
+        "q": "What is normally stored in /etc/passwd entries?",
+        "options": [
+          "Account home path",
+          "Login shell",
+          "The full password hash on shadowed systems"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "why": "With shadow passwords, /etc/passwd keeps account metadata and /etc/shadow holds hashes."
+      },
+      {
+        "id": "users-3",
+        "type": "fix-config",
+        "q": "Which appends alice to developers while retaining her existing supplementary groups?",
+        "options": [
+          "usermod -aG developers alice",
+          "usermod -G developers alice",
+          "usermod -g developers alice"
+        ],
+        "answer": 0,
+        "why": "-a with -G appends rather than replacing the list."
+      },
+      {
+        "id": "users-4",
+        "type": "single-choice",
+        "q": "Why test as the user before closing an administrator session?",
+        "options": [
+          "The user’s permissions and groups differ from the administrator’s",
+          "Root and user permissions always match",
+          "Testing changes the user’s password"
+        ],
+        "answer": 0,
+        "why": "An effective identity and fresh group list make the access check meaningful."
+      },
+      {
+        "id": "users-5",
+        "type": "single-choice",
+        "q": "Which command edits the account’s password interactively?",
+        "options": [
+          "passwd alice",
+          "chage -l alice",
+          "groups alice"
+        ],
+        "answer": 0,
+        "why": "passwd changes a password, while chage -l shows password age information."
+      },
+      {
+        "id": "users-6",
+        "type": "single-choice",
+        "q": "Does locking the password necessarily block SSH key authentication?",
+        "options": [
+          "No, key access requires separate verification",
+          "Yes, in every SSH configuration",
+          "Yes, until the system restarts"
+        ],
+        "answer": 0,
+        "why": "Password lock and public-key authorization are separate mechanisms."
+      },
+      {
+        "id": "users-7",
+        "type": "command-output",
+        "q": "What does this command print for the invoking account?",
+        "options": [
+          "Its numeric user ID",
+          "Its primary group name",
+          "Its home path"
+        ],
+        "answer": 0,
+        "why": "-u selects the effective user ID by default.",
+        "code": "id -u"
+      },
+      {
+        "id": "users-8",
+        "type": "single-choice",
+        "q": "Why use a nonlogin shell for a service account?",
+        "options": [
+          "To prevent ordinary interactive login through that shell",
+          "To force the process to run as root",
+          "To stop file ownership resolution"
+        ],
+        "answer": 0,
+        "why": "The service can run under the account without offering a normal interactive shell."
+      }
+    ]
+  },
+  {
+    "topic": "groups",
+    "questions": [
+      {
+        "id": "groups-1",
+        "type": "single-choice",
+        "q": "What is a supplementary group used for?",
+        "options": [
+          "Additional group-based permissions",
+          "Changing a user’s UID",
+          "Naming an executable"
+        ],
+        "answer": 0,
+        "why": "Supplementary groups are checked alongside the primary effective group."
+      },
+      {
+        "id": "groups-2",
+        "type": "single-choice",
+        "q": "What should learners do after changing their login group memberships?",
+        "options": [
+          "Start a fresh session and run id",
+          "Restart the whole machine every time",
+          "Change the user’s UID"
+        ],
+        "answer": 0,
+        "why": "Existing processes retain their group list."
+      },
+      {
+        "id": "groups-3",
+        "type": "multi-select",
+        "q": "Which tools show membership or group records?",
+        "options": [
+          "id alice",
+          "getent group developers",
+          "chmod g+w developers"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "why": "id shows user groups while getent can look up a group through NSS."
+      },
+      {
+        "id": "groups-4",
+        "type": "fix-config",
+        "q": "What mode gives a shared directory SGID, full access to owner/group and no access to others?",
+        "options": [
+          "2770",
+          "1770",
+          "0777"
+        ],
+        "answer": 0,
+        "why": "The leading 2 sets SGID; 770 restricts access."
+      },
+      {
+        "id": "groups-5",
+        "type": "single-choice",
+        "q": "What does SGID on a directory generally cause new children to inherit?",
+        "options": [
+          "The directory’s group",
+          "The directory owner’s UID",
+          "The parent file’s contents"
+        ],
+        "answer": 0,
+        "why": "New entries inherit the containing directory’s group."
+      },
+      {
+        "id": "groups-6",
+        "type": "command-output",
+        "q": "Assuming the effective gid matches developers, what is selected?",
+        "options": [
+          "developers",
+          "A numeric user ID",
+          "The current directory"
+        ],
+        "answer": 0,
+        "why": "-g selects the effective group and -n prints its name.",
+        "code": "id -gn"
+      },
+      {
+        "id": "groups-7",
+        "type": "single-choice",
+        "q": "How does the primary group commonly affect new files without SGID?",
+        "options": [
+          "It is normally the group assigned to new files",
+          "It forces read-only permissions",
+          "It controls the account shell"
+        ],
+        "answer": 0,
+        "why": "The process’s effective group is generally used."
+      },
+      {
+        "id": "groups-8",
+        "type": "single-choice",
+        "q": "What is a potential effect of renaming a group without changing its GID?",
+        "options": [
+          "Existing inode GIDs still refer to the same numeric group",
+          "File ownership is converted to usernames",
+          "Every file loses its group"
+        ],
+        "answer": 0,
+        "why": "Inodes store numeric IDs, so names are resolved separately."
+      }
+    ]
+  },
+  {
+    "topic": "permissions",
+    "questions": [
+      {
+        "id": "permissions-1",
+        "type": "command-output",
+        "q": "What symbolic permission bits correspond to mode 640 on a regular file?",
+        "options": [
+          "rw-r-----",
+          "rwxr-----",
+          "rw-rw----"
+        ],
+        "answer": 0,
+        "why": "6 is read+write; 4 is read; 0 is no permissions.",
+        "code": "chmod 640 report.txt"
+      },
+      {
+        "id": "permissions-2",
+        "type": "single-choice",
+        "q": "Which directory bit permits traversing it when other access conditions are met?",
+        "options": [
+          "Execute",
+          "Read",
+          "Sticky"
+        ],
+        "answer": 0,
+        "why": "On a directory, x means search/traverse."
+      },
+      {
+        "id": "permissions-3",
+        "type": "multi-select",
+        "q": "Which commands inspect information relevant to an access check?",
+        "options": [
+          "namei -l /srv/team/report",
+          "getfacl /srv/team/report",
+          "uname -r"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "why": "Path traversal permissions and ACLs can both affect effective access."
+      },
+      {
+        "id": "permissions-4",
+        "type": "fix-config",
+        "q": "Which grants execute permission only in the owner class without removing existing bits?",
+        "options": [
+          "chmod u+x script.sh",
+          "chmod a+x script.sh",
+          "chmod u=x script.sh"
+        ],
+        "answer": 0,
+        "why": "u+x adds a bit to the owner class instead of replacing it."
+      },
+      {
+        "id": "permissions-5",
+        "type": "single-choice",
+        "q": "What is umask 022 typically used to remove?",
+        "options": [
+          "Write permission from group and others on new entries",
+          "Read permission from the owner",
+          "All permissions on existing files"
+        ],
+        "answer": 0,
+        "why": "umask masks bits requested during creation."
+      },
+      {
+        "id": "permissions-6",
+        "type": "single-choice",
+        "q": "Which special bit limits deletion of other users’ entries in a shared writable directory?",
+        "options": [
+          "Sticky bit",
+          "SetUID",
+          "SetGID"
+        ],
+        "answer": 0,
+        "why": "In addition to write/search checks, a sticky directory restricts who may remove or rename entries."
+      },
+      {
+        "id": "permissions-7",
+        "type": "single-choice",
+        "q": "Which tool changes group ownership of a file?",
+        "options": [
+          "chgrp",
+          "chmod",
+          "umask"
+        ],
+        "answer": 0,
+        "why": "Group ownership and mode bits are separate metadata."
+      },
+      {
+        "id": "permissions-8",
+        "type": "single-choice",
+        "q": "A script is readable but returns Permission denied when run directly. What do you verify?",
+        "options": [
+          "Its execute bit and the directory and mount permissions",
+          "Only the script’s size",
+          "Only the file extension"
+        ],
+        "answer": 0,
+        "why": "Execution can be denied by file or path permissions or a noexec mount."
+      }
+    ]
+  },
+  {
+    "topic": "processes",
+    "questions": [
+      {
+        "id": "processes-1",
+        "type": "single-choice",
+        "q": "What does PPID identify?",
+        "options": [
+          "The parent process",
+          "The process’s primary group",
+          "Its loaded kernel module"
+        ],
+        "answer": 0,
+        "why": "PPID is the parent process ID."
+      },
+      {
+        "id": "processes-2",
+        "type": "single-choice",
+        "q": "Which signal is usually attempted before SIGKILL?",
+        "options": [
+          "SIGTERM",
+          "SIGSTOP",
+          "SIGCONT"
+        ],
+        "answer": 0,
+        "why": "SIGTERM lets a process handle graceful shutdown if it chooses."
+      },
+      {
+        "id": "processes-3",
+        "type": "multi-select",
+        "q": "Which are useful read-only sources for process diagnosis?",
+        "options": [
+          "ps fields such as stat and %cpu",
+          "/proc information for the target PID",
+          "Sending SIGKILL before collecting evidence"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "why": "ps and procfs expose observed state without killing anything."
+      },
+      {
+        "id": "processes-4",
+        "type": "command-output",
+        "q": "What does the final command print after the background job exits normally?",
+        "options": [
+          "0",
+          "The process ID",
+          "The name sleep"
+        ],
+        "answer": 0,
+        "why": "wait collects the normal successful exit of the background command.",
+        "code": "sleep 0 & wait \"$!\"; printf '%s\\n' \"$?\""
+      },
+      {
+        "id": "processes-5",
+        "type": "single-choice",
+        "q": "How does a higher nice number affect a standard Linux time-sharing job?",
+        "options": [
+          "It tends to receive less CPU priority",
+          "It runs as a more privileged user",
+          "It always runs faster"
+        ],
+        "answer": 0,
+        "why": "Increasing niceness makes a job more willing to yield CPU."
+      },
+      {
+        "id": "processes-6",
+        "type": "fix-config",
+        "q": "Which resumes the current stopped shell job in the foreground?",
+        "options": [
+          "fg",
+          "bg",
+          "nohup"
+        ],
+        "answer": 0,
+        "why": "fg brings the shell job into the foreground; bg resumes it in the background."
+      },
+      {
+        "id": "processes-7",
+        "type": "single-choice",
+        "q": "A process is in Z state. What is its parent expected to do?",
+        "options": [
+          "Collect the exited child’s status",
+          "Send SIGSTOP to collect its CPU usage",
+          "Change the child’s nice value"
+        ],
+        "answer": 0,
+        "why": "A zombie is an exited child with unreaped status."
+      },
+      {
+        "id": "processes-8",
+        "type": "single-choice",
+        "q": "What does pgrep -x match?",
+        "options": [
+          "The complete process name",
+          "Any capital letter in a command line",
+          "A user’s entire session tree"
+        ],
+        "answer": 0,
+        "why": "-x requests an exact match of the selected process name."
+      }
+    ]
+  },
+  {
+    "topic": "services",
+    "questions": [
+      {
+        "id": "services-1",
+        "type": "single-choice",
+        "q": "What is the distinction between systemctl start and enable?",
+        "options": [
+          "Start activates now; enable sets up activation links",
+          "Both do the same thing",
+          "Enable immediately restarts the service"
+        ],
+        "answer": 0,
+        "why": "enable configures future dependency activation and --now can pair that with starting."
+      },
+      {
+        "id": "services-2",
+        "type": "single-choice",
+        "q": "Which reads logs for one service?",
+        "options": [
+          "journalctl -u app.service",
+          "systemctl daemon-reload app.service",
+          "journalctl --boot app.service"
+        ],
+        "answer": 0,
+        "why": "-u filters by unit name."
+      },
+      {
+        "id": "services-3",
+        "type": "multi-select",
+        "q": "Which are useful before restarting a broken service?",
+        "options": [
+          "systemctl status app.service",
+          "journalctl -u app.service -b",
+          "Deleting the journal"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "why": "The current unit state and boot logs can show the first failure."
+      },
+      {
+        "id": "services-4",
+        "type": "fix-config",
+        "q": "You changed a unit file and need to re-read it and restart the service. Choose the sequence.",
+        "options": [
+          "systemctl daemon-reload; systemctl restart app.service",
+          "systemctl enable app.service",
+          "journalctl --rotate; systemctl status app.service"
+        ],
+        "answer": 0,
+        "why": "daemon-reload refreshes unit definitions; restart applies the changed process settings."
+      },
+      {
+        "id": "services-5",
+        "type": "single-choice",
+        "q": "What does After= alone specify in a unit?",
+        "options": [
+          "Ordering if both units are scheduled",
+          "A requirement that automatically pulls in the other unit",
+          "The restart delay"
+        ],
+        "answer": 0,
+        "why": "Ordering does not imply dependency activation."
+      },
+      {
+        "id": "services-6",
+        "type": "command-output",
+        "q": "If the service is active, what does this normally print?",
+        "options": [
+          "active",
+          "enabled",
+          "A PID"
+        ],
+        "answer": 0,
+        "why": "is-active reports runtime state; is-enabled reports enablement.",
+        "code": "systemctl is-active app.service"
+      },
+      {
+        "id": "services-7",
+        "type": "single-choice",
+        "q": "Which setting restarts a service after an unsuccessful exit as configured?",
+        "options": [
+          "Restart=on-failure",
+          "Wants=on-failure",
+          "Type=on-failure"
+        ],
+        "answer": 0,
+        "why": "Restart policies are declared in the service section."
+      },
+      {
+        "id": "services-8",
+        "type": "single-choice",
+        "q": "What command creates a unit override by default?",
+        "options": [
+          "systemctl edit app.service",
+          "systemctl show app.service",
+          "systemctl cat app.service"
+        ],
+        "answer": 0,
+        "why": "systemctl edit writes a drop-in by default when it succeeds."
+      }
+    ]
+  },
+  {
+    "topic": "packages",
+    "questions": [
+      {
+        "id": "packages-1",
+        "type": "single-choice",
+        "q": "On Debian, what does apt update refresh?",
+        "options": [
+          "Package indexes",
+          "The running kernel immediately",
+          "Only pip dependencies"
+        ],
+        "answer": 0,
+        "why": "It fetches metadata; upgrading installed packages is a separate action."
+      },
+      {
+        "id": "packages-2",
+        "type": "single-choice",
+        "q": "Which lists installed Debian packages with states?",
+        "options": [
+          "dpkg -l",
+          "apt update",
+          "rpm -qa"
+        ],
+        "answer": 0,
+        "why": "dpkg -l lists Debian package records; rpm -qa is for RPM."
+      },
+      {
+        "id": "packages-3",
+        "type": "multi-select",
+        "q": "Which affect the safety of a production upgrade?",
+        "options": [
+          "Review the transaction plan",
+          "Use trusted repositories and signatures",
+          "Disable verification to avoid delays"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "why": "Plan changes and preserve package trust checks."
+      },
+      {
+        "id": "packages-4",
+        "type": "fix-config",
+        "q": "How do you preview the changes for an apt install?",
+        "options": [
+          "apt-get -s install nginx",
+          "apt-get purge nginx",
+          "dpkg -r nginx"
+        ],
+        "answer": 0,
+        "why": "-s requests a simulated transaction."
+      },
+      {
+        "id": "packages-5",
+        "type": "single-choice",
+        "q": "How does purge differ from remove for packages with configuration files?",
+        "options": [
+          "Purge removes system configuration tracked by the package",
+          "Purge reboots after removal",
+          "Remove always deletes every user-created file"
+        ],
+        "answer": 0,
+        "why": "Package configuration and user data have different ownership and lifecycle."
+      },
+      {
+        "id": "packages-6",
+        "type": "single-choice",
+        "q": "Which tool normally resolves dependencies on a Fedora system?",
+        "options": [
+          "dnf",
+          "dpkg",
+          "pip"
+        ],
+        "answer": 0,
+        "why": "dnf manages repositories and dependency transactions for RPM packages."
+      },
+      {
+        "id": "packages-7",
+        "type": "single-choice",
+        "q": "Why pin a package version in a reproducible build?",
+        "options": [
+          "To control an input that otherwise changes",
+          "To avoid storing dependency metadata",
+          "To grant a package root privileges"
+        ],
+        "answer": 0,
+        "why": "Repeatable builds benefit from pinned inputs and a trusted repository."
+      },
+      {
+        "id": "packages-8",
+        "type": "command-output",
+        "q": "How many installed package versions can this request report if nginx exists in dpkg’s database?",
+        "options": [
+          "One version for the matched package record",
+          "The available versions from every mirror",
+          "All dependencies and their paths"
+        ],
+        "answer": 0,
+        "why": "The query looks at the local package database instead of remote package indexes.",
+        "code": "dpkg-query -W -f='${Version}\\n' nginx"
+      }
+    ]
+  },
+  {
+    "topic": "disks",
+    "questions": [
+      {
+        "id": "disks-1",
+        "type": "single-choice",
+        "q": "What does lsblk display by default?",
+        "options": [
+          "A tree of block devices and their relationships",
+          "Active network sockets",
+          "Process priority"
+        ],
+        "answer": 0,
+        "why": "It draws device/partition relationships using system metadata."
+      },
+      {
+        "id": "disks-2",
+        "type": "multi-select",
+        "q": "Which are read-only inspection commands for storage layout?",
+        "options": [
+          "lsblk -f",
+          "blkid",
+          "mkfs.ext4 /dev/test"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "why": "lsblk and blkid inspect; mkfs writes a filesystem."
+      },
+      {
+        "id": "disks-3",
+        "type": "single-choice",
+        "q": "What is GPT?",
+        "options": [
+          "A partition table format",
+          "A virtual memory type",
+          "A Linux logging daemon"
+        ],
+        "answer": 0,
+        "why": "GPT records disk partitions and differs from the older MBR format."
+      },
+      {
+        "id": "disks-4",
+        "type": "fix-config",
+        "q": "What is the safer first step before editing a partition table?",
+        "options": [
+          "Identify the intended device and inspect its mount/use state",
+          "Format the device so partitions are visible",
+          "Apply changes to the first device found"
+        ],
+        "answer": 0,
+        "why": "Confirm device identity and data ownership before any write."
+      },
+      {
+        "id": "disks-5",
+        "type": "single-choice",
+        "q": "How does a filesystem UUID help in /etc/fstab?",
+        "options": [
+          "It identifies a filesystem across device-name changes",
+          "It encrypts disk contents",
+          "It automatically increases free space"
+        ],
+        "answer": 0,
+        "why": "Device enumeration can change while the filesystem identifier is stable until changed."
+      },
+      {
+        "id": "disks-6",
+        "type": "command-output",
+        "q": "Which items are requested in this output?",
+        "options": [
+          "Device name, type and size",
+          "Mount options only",
+          "Free blocks and free inodes"
+        ],
+        "answer": 0,
+        "why": "-o chooses output columns.",
+        "code": "lsblk -o NAME,TYPE,SIZE"
+      },
+      {
+        "id": "disks-7",
+        "type": "single-choice",
+        "q": "What does partprobe ask the kernel to do?",
+        "options": [
+          "Re-read partition table changes",
+          "Format a partition",
+          "Grow an ext4 filesystem"
+        ],
+        "answer": 0,
+        "why": "partprobe informs the kernel of updated partition metadata."
+      },
+      {
+        "id": "disks-8",
+        "type": "single-choice",
+        "q": "Why might deleting a file not immediately reclaim blocks?",
+        "options": [
+          "A process still has it open",
+          "The disk needs a new partition table",
+          "lsblk caches filenames"
+        ],
+        "answer": 0,
+        "why": "A deleted file’s blocks remain allocated until all references are released."
+      }
+    ]
+  },
+  {
+    "topic": "filesystems",
+    "questions": [
+      {
+        "id": "filesystems-1",
+        "type": "single-choice",
+        "q": "Which command finds the mount containing /srv/app?",
+        "options": [
+          "findmnt -T /srv/app",
+          "ps /srv/app",
+          "lsmod /srv/app"
+        ],
+        "answer": 0,
+        "why": "findmnt -T selects the filesystem for the supplied path."
+      },
+      {
+        "id": "filesystems-2",
+        "type": "multi-select",
+        "q": "Which conditions can prevent creation of a new file?",
+        "options": [
+          "No free inodes",
+          "No free data blocks",
+          "An unused alternate mount"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "why": "Either exhausted filesystem resource can cause ENOSPC."
+      },
+      {
+        "id": "filesystems-3",
+        "type": "single-choice",
+        "q": "What does du normally summarize?",
+        "options": [
+          "Disk use associated with files and directories",
+          "Remaining memory by process",
+          "Total disk controller capacity"
+        ],
+        "answer": 0,
+        "why": "du traverses file entries; df queries the mounted filesystem."
+      },
+      {
+        "id": "filesystems-4",
+        "type": "fix-config",
+        "q": "Which is a safer process before checking a filesystem offline?",
+        "options": [
+          "Verify the device and unmount it after stopping users of the mount",
+          "Run fsck on a busy read-write mount",
+          "Force a new partition table first"
+        ],
+        "answer": 0,
+        "why": "Filesystem checks require filesystem-specific rules and a safe offline state."
+      },
+      {
+        "id": "filesystems-5",
+        "type": "single-choice",
+        "q": "Which grows mounted XFS using its mountpoint after the block device grows?",
+        "options": [
+          "xfs_growfs /mnt/data",
+          "resize2fs /mnt/data",
+          "xfs_repair /mnt/data"
+        ],
+        "answer": 0,
+        "why": "XFS is grown while mounted with xfs_growfs."
+      },
+      {
+        "id": "filesystems-6",
+        "type": "command-output",
+        "q": "What does this command ask df to summarize?",
+        "options": [
+          "Inode totals and use for the containing filesystem",
+          "The size of files in /var alone",
+          "Individual process file descriptor counts"
+        ],
+        "answer": 0,
+        "why": "-i displays filesystem inode usage.",
+        "code": "df -i /var"
+      },
+      {
+        "id": "filesystems-7",
+        "type": "single-choice",
+        "q": "Is a mountpoint directory required to be on the target filesystem before mounting?",
+        "options": [
+          "No, mounting attaches the target filesystem at a path",
+          "Yes, it must be on the target already",
+          "Only if the device is removable"
+        ],
+        "answer": 0,
+        "why": "A mount attaches a separate filesystem to a location in the tree."
+      },
+      {
+        "id": "filesystems-8",
+        "type": "single-choice",
+        "q": "What kind of filesystem is tmpfs?",
+        "options": [
+          "Virtual memory-backed storage with temporary contents",
+          "An on-disk journal format",
+          "A persistent backup archive"
+        ],
+        "answer": 0,
+        "why": "tmpfs uses virtual memory and typically does not survive reboot."
+      }
+    ]
+  },
+  {
+    "topic": "lvm",
+    "questions": [
+      {
+        "id": "lvm-1",
+        "type": "single-choice",
+        "q": "Which order describes the usual Linux LVM stack?",
+        "options": [
+          "Physical volume → volume group → logical volume",
+          "Logical volume → GPT → RAM",
+          "Mountpoint → swap → volume group"
+        ],
+        "answer": 0,
+        "why": "A VG pools PV capacity and allocates LVs."
+      },
+      {
+        "id": "lvm-2",
+        "type": "multi-select",
+        "q": "Which commands display LVM inventory?",
+        "options": [
+          "pvs",
+          "lvs",
+          "df -i"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "why": "pvs lists physical volumes and lvs lists logical volumes."
+      },
+      {
+        "id": "lvm-3",
+        "type": "single-choice",
+        "q": "What must a volume group have for an LV to grow without adding another PV?",
+        "options": [
+          "Enough free extents",
+          "An unused DNS name",
+          "An unmounted root filesystem in all cases"
+        ],
+        "answer": 0,
+        "why": "LV space is allocated from free extents in its volume group."
+      },
+      {
+        "id": "lvm-4",
+        "type": "fix-config",
+        "q": "Which extends a logical volume by 2 GiB and asks LVM to grow a supported filesystem?",
+        "options": [
+          "lvextend -r -L +2G vg/data",
+          "lvextend -L 2G vg/data",
+          "vgextend -r vg/data"
+        ],
+        "answer": 0,
+        "why": "The plus denotes an increment; -r requests filesystem resize."
+      },
+      {
+        "id": "lvm-5",
+        "type": "single-choice",
+        "q": "Why track space used by a snapshot?",
+        "options": [
+          "A classic snapshot can fill as original blocks are changed",
+          "A snapshot stops every write to the original",
+          "Snapshots are always full copies at creation"
+        ],
+        "answer": 0,
+        "why": "A copy-on-write snapshot requires space to remember older block contents."
+      },
+      {
+        "id": "lvm-6",
+        "type": "single-choice",
+        "q": "What comes after increasing block-device capacity if filesystem size has not changed?",
+        "options": [
+          "Use the filesystem’s supported grow operation",
+          "Mount the same device twice",
+          "Change the LVM group name"
+        ],
+        "answer": 0,
+        "why": "Block capacity and filesystem capacity are separate layers."
+      },
+      {
+        "id": "lvm-7",
+        "type": "command-output",
+        "q": "Which objects are reported by this command?",
+        "options": [
+          "Volume groups",
+          "Virtual switches",
+          "User groups"
+        ],
+        "answer": 0,
+        "why": "vgs reports the LVM volume groups and their capacity.",
+        "code": "vgs"
+      },
+      {
+        "id": "lvm-8",
+        "type": "single-choice",
+        "q": "Why keep backups in a separate failure domain from an LVM snapshot?",
+        "options": [
+          "A volume or host failure can affect the snapshot too",
+          "Snapshots disable backups",
+          "Snapshots cannot contain file data"
+        ],
+        "answer": 0,
+        "why": "A local snapshot alone cannot protect against loss of its underlying storage."
+      }
+    ]
+  },
+  {
+    "topic": "networking",
+    "questions": [
+      {
+        "id": "networking-1",
+        "type": "single-choice",
+        "q": "Which shows the route the kernel would select for an IPv4 destination?",
+        "options": [
+          "ip route get 192.0.2.25",
+          "ip link show 192.0.2.25",
+          "ss -lun 192.0.2.25"
+        ],
+        "answer": 0,
+        "why": "The RFC 5737 example address is used to query route selection without sending a probe."
+      },
+      {
+        "id": "networking-2",
+        "type": "single-choice",
+        "q": "What does an established TCP connection prove?",
+        "options": [
+          "A TCP handshake succeeded",
+          "DNS and all application logic are healthy",
+          "The firewall accepts every source address"
+        ],
+        "answer": 0,
+        "why": "Transport reachability does not prove application success."
+      },
+      {
+        "id": "networking-3",
+        "type": "multi-select",
+        "q": "Which checks help separate DNS from transport trouble?",
+        "options": [
+          "getent ahosts service.example.invalid",
+          "ss -ltn on the server",
+          "Reboot immediately"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "why": "Query name resolution separately from server socket state."
+      },
+      {
+        "id": "networking-4",
+        "type": "fix-config",
+        "q": "Which system stores a profile modified by nmcli connection modify?",
+        "options": [
+          "NetworkManager",
+          "systemd-journald",
+          "the ping binary"
+        ],
+        "answer": 0,
+        "why": "nmcli modifies NetworkManager connection profiles."
+      },
+      {
+        "id": "networking-5",
+        "type": "command-output",
+        "q": "What class of local sockets does this show?",
+        "options": [
+          "Listening TCP sockets with numeric names",
+          "UDP sockets for every state",
+          "Only DNS packets"
+        ],
+        "answer": 0,
+        "why": "-l listens, -t selects TCP, and -n disables names.",
+        "code": "ss -ltn"
+      },
+      {
+        "id": "networking-6",
+        "type": "single-choice",
+        "q": "Why can ping fail while HTTPS still works?",
+        "options": [
+          "ICMP can be filtered while TCP 443 is allowed",
+          "ping automatically tests TLS",
+          "Failure always means the host is off"
+        ],
+        "answer": 0,
+        "why": "Each protocol may be handled by a different policy."
+      },
+      {
+        "id": "networking-7",
+        "type": "single-choice",
+        "q": "What does the prefix /24 specify in IPv4?",
+        "options": [
+          "24 network prefix bits",
+          "Port 24",
+          "24 usable host addresses"
+        ],
+        "answer": 0,
+        "why": "IPv4 addresses have 32 bits; /24 fixes the first 24."
+      },
+      {
+        "id": "networking-8",
+        "type": "single-choice",
+        "q": "What does a default route do?",
+        "options": [
+          "Provides a fallback when no more specific route matches",
+          "Overrides all specific routes",
+          "Changes DNS search order"
+        ],
+        "answer": 0,
+        "why": "Route selection favors the longest matching prefix before resorting to default."
+      }
+    ]
+  },
+  {
+    "topic": "ssh",
+    "questions": [
+      {
+        "id": "ssh-1",
+        "type": "single-choice",
+        "q": "Which file is intended to list keys trusted for login to a remote account by default?",
+        "options": [
+          "The remote account’s ~/.ssh/authorized_keys",
+          "The client’s ~/.ssh/known_hosts",
+          "The remote account’s .profile"
+        ],
+        "answer": 0,
+        "why": "authorized_keys lists accepted client public keys for that account."
+      },
+      {
+        "id": "ssh-2",
+        "type": "single-choice",
+        "q": "What does known_hosts help verify?",
+        "options": [
+          "The identity of the server",
+          "The file transfer byte count",
+          "The client’s allowed sudo commands"
+        ],
+        "answer": 0,
+        "why": "The saved server key helps detect unexpected server identity changes."
+      },
+      {
+        "id": "ssh-3",
+        "type": "multi-select",
+        "q": "Which steps reduce the chance of locking yourself out when hardening a test server?",
+        "options": [
+          "Confirm a second key-authenticated session",
+          "Keep console access and validate the effective SSH configuration",
+          "Close all sessions before testing"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "why": "Independent verified access and syntax checks make rollback possible."
+      },
+      {
+        "id": "ssh-4",
+        "type": "fix-config",
+        "q": "What syntax gives a client alias named demo?",
+        "options": [
+          "Host demo followed by HostName vm.example.invalid",
+          "Server demo followed by DNS vm.example.invalid",
+          "User demo followed by ListenAddress vm.example.invalid"
+        ],
+        "answer": 0,
+        "why": "Host matches a client alias; HostName supplies the real destination."
+      },
+      {
+        "id": "ssh-5",
+        "type": "single-choice",
+        "q": "Which tool provides an interactive SSH file transfer session?",
+        "options": [
+          "sftp",
+          "traceroute",
+          "ssh-keygen"
+        ],
+        "answer": 0,
+        "why": "sftp works over the SSH transport and lets you browse and transfer files."
+      },
+      {
+        "id": "ssh-6",
+        "type": "command-output",
+        "q": "After a successful authentication, where does this command run uname?",
+        "options": [
+          "On the remote host matched by demo",
+          "On the local client before connecting",
+          "In the DNS resolver"
+        ],
+        "answer": 0,
+        "why": "Command arguments after the destination form a remote command.",
+        "code": "ssh demo uname -s"
+      },
+      {
+        "id": "ssh-7",
+        "type": "single-choice",
+        "q": "Which client option selects a private key file for authentication?",
+        "options": [
+          "-i",
+          "-p",
+          "-N"
+        ],
+        "answer": 0,
+        "why": "-i identifies the key file; -p chooses the port."
+      },
+      {
+        "id": "ssh-8",
+        "type": "single-choice",
+        "q": "What should be copied to the server when setting up public-key authentication?",
+        "options": [
+          "The public key",
+          "The private key",
+          "The client’s known_hosts file"
+        ],
+        "answer": 0,
+        "why": "The private key stays on the client; the server uses the public key to check authentication."
+      }
+    ]
+  },
+  {
+    "topic": "scripting",
+    "questions": [
+      {
+        "id": "scripting-1",
+        "type": "command-output",
+        "q": "What does echo print here?",
+        "options": [
+          "<ops team>",
+          "<ops> then <team>",
+          "The literal dollar sign and name"
+        ],
+        "answer": 0,
+        "why": "Quoting preserves the value as one argument.",
+        "code": "name='ops team'; printf '<%s>\\n' \"$name\""
+      },
+      {
+        "id": "scripting-2",
+        "type": "single-choice",
+        "q": "What does $# represent in Bash?",
+        "options": [
+          "The number of positional arguments",
+          "The current process’s exit status",
+          "The number of environment variables"
+        ],
+        "answer": 0,
+        "why": "$# counts the arguments supplied to the script or function."
+      },
+      {
+        "id": "scripting-3",
+        "type": "multi-select",
+        "q": "Which practices help prevent word splitting and glob expansion in shell scripts?",
+        "options": [
+          "Quote \"$path\" when using its value",
+          "Pass original arguments with \"$@\"",
+          "Use bare $* for arbitrary names"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "why": "Quoting preserves argument boundaries."
+      },
+      {
+        "id": "scripting-4",
+        "type": "fix-config",
+        "q": "Which guard checks the first argument is present before using it with set -u?",
+        "options": [
+          "test \"$#\" -ge 1 or handle the missing case first",
+          "test \"$1\" before checking argument count",
+          "Check only whether PATH is empty"
+        ],
+        "answer": 0,
+        "why": "Check the count before dereferencing a required positional argument."
+      },
+      {
+        "id": "scripting-5",
+        "type": "single-choice",
+        "q": "What changes when Bash pipefail is enabled?",
+        "options": [
+          "A pipeline returns the rightmost nonzero status, or zero if all succeed",
+          "All inputs are redirected to stderr",
+          "Pipelines skip their first command"
+        ],
+        "answer": 0,
+        "why": "The failure of an earlier stage can affect the final status."
+      },
+      {
+        "id": "scripting-6",
+        "type": "command-output",
+        "q": "If the first command fails, what is printed here?",
+        "options": [
+          "done",
+          "yes and done",
+          "No output"
+        ],
+        "answer": 0,
+        "why": "The && right side is skipped; the later separate command still runs.",
+        "code": "false && echo yes; echo done"
+      },
+      {
+        "id": "scripting-7",
+        "type": "single-choice",
+        "q": "How do you capture command output into a variable in Bash?",
+        "options": [
+          "output=$(command)",
+          "output: command",
+          "set output command"
+        ],
+        "answer": 0,
+        "why": "Command substitution writes the command’s stdout into the assignment value."
+      },
+      {
+        "id": "scripting-8",
+        "type": "single-choice",
+        "q": "Which flag checks Bash syntax without executing the script?",
+        "options": [
+          "bash -n script.sh",
+          "bash -x script.sh",
+          "bash -e script.sh"
+        ],
+        "answer": 0,
+        "why": "-n reads commands and checks syntax; -x traces commands during execution."
+      }
+    ]
+  },
+  {
+    "topic": "scheduling",
+    "questions": [
+      {
+        "id": "scheduling-1",
+        "type": "single-choice",
+        "q": "Which sequence lists the five time fields of a user crontab entry?",
+        "options": [
+          "Minute, hour, day of month, month, day of week",
+          "Second, minute, weekday, year, user",
+          "Hour, minute, month, day of week, day of month"
+        ],
+        "answer": 0,
+        "why": "Each time field has a specific position in a user crontab."
+      },
+      {
+        "id": "scheduling-2",
+        "type": "fix-config",
+        "q": "What schedule runs every day at 02:15?",
+        "options": [
+          "15 2 * * *",
+          "2 15 * * *",
+          "* 2 15 * *"
+        ],
+        "answer": 0,
+        "why": "Cron lists minutes before hours."
+      },
+      {
+        "id": "scheduling-3",
+        "type": "single-choice",
+        "q": "Which command class normally schedules a one-time run?",
+        "options": [
+          "at",
+          "crontab -l",
+          "uptime"
+        ],
+        "answer": 0,
+        "why": "The at service queues jobs for specified times."
+      },
+      {
+        "id": "scheduling-4",
+        "type": "multi-select",
+        "q": "Which commonly make scheduled jobs more predictable?",
+        "options": [
+          "Use explicit paths",
+          "Capture logs and exit status",
+          "Assume an interactive login shell environment"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "why": "Scheduled jobs often run with a limited environment."
+      },
+      {
+        "id": "scheduling-5",
+        "type": "single-choice",
+        "q": "What does Persistent=true commonly do for a systemd calendar timer?",
+        "options": [
+          "Can trigger once after a missed activation while off",
+          "Repeats every missed run simultaneously",
+          "Disables the related service"
+        ],
+        "answer": 0,
+        "why": "Persistent calendar timers record their last trigger time."
+      },
+      {
+        "id": "scheduling-6",
+        "type": "command-output",
+        "q": "Which job times match this pattern every hour?",
+        "options": [
+          "Minutes 0, 15, 30 and 45",
+          "Only minute 15",
+          "Every 15 hours"
+        ],
+        "answer": 0,
+        "why": "The step applies within the minute field.",
+        "code": "*/15 * * * *"
+      },
+      {
+        "id": "scheduling-7",
+        "type": "single-choice",
+        "q": "Which command lists known systemd timers?",
+        "options": [
+          "systemctl list-timers --all",
+          "systemctl daemon-reload",
+          "crontab -e"
+        ],
+        "answer": 0,
+        "why": "list-timers --all includes timers outside the default active view."
+      },
+      {
+        "id": "scheduling-8",
+        "type": "single-choice",
+        "q": "Which clock matters when verifying a calendar schedule?",
+        "options": [
+          "The actual scheduler timezone and calendar expression",
+          "The editor’s preferred date format",
+          "The tenant’s browser locale alone"
+        ],
+        "answer": 0,
+        "why": "Confirm the timezone and examples around clock changes."
+      }
+    ]
+  },
+  {
+    "topic": "logs",
+    "questions": [
+      {
+        "id": "logs-1",
+        "type": "single-choice",
+        "q": "Which filters the journal to ssh.service entries from the current boot?",
+        "options": [
+          "journalctl -b -u ssh.service",
+          "journalctl -f ssh.service",
+          "journalctl --rotate ssh.service"
+        ],
+        "answer": 0,
+        "why": "-b limits to a boot and -u selects a unit."
+      },
+      {
+        "id": "logs-2",
+        "type": "single-choice",
+        "q": "Which tool applies a log file retention/rotation policy?",
+        "options": [
+          "logrotate",
+          "modprobe",
+          "chmod"
+        ],
+        "answer": 0,
+        "why": "Rotation can move, retain and compress logs according to configuration."
+      },
+      {
+        "id": "logs-3",
+        "type": "multi-select",
+        "q": "What helps preserve chronology across hosts?",
+        "options": [
+          "Consistent timestamp handling",
+          "Synchronized clocks",
+          "Changing timestamps to local strings without offsets"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "why": "Timestamp offsets and clock alignment are needed for cross-host comparisons."
+      },
+      {
+        "id": "logs-4",
+        "type": "fix-config",
+        "q": "Which checks a logrotate policy without performing rotation?",
+        "options": [
+          "logrotate --debug /path/to/lab.conf",
+          "logrotate --force /path/to/lab.conf",
+          "journalctl --vacuum-time=1d"
+        ],
+        "answer": 0,
+        "why": "Debug mode reports intended actions without applying them."
+      },
+      {
+        "id": "logs-5",
+        "type": "single-choice",
+        "q": "Why might an app keep writing to a rotated log after a rename?",
+        "options": [
+          "Its open descriptor still points to the original file",
+          "The new pathname inherits its process ID",
+          "Compression changed the app UID"
+        ],
+        "answer": 0,
+        "why": "A process holds an open file descriptor, which survives renaming."
+      },
+      {
+        "id": "logs-6",
+        "type": "command-output",
+        "q": "What does this request after printing recent matching entries?",
+        "options": [
+          "Follow new entries for app.service",
+          "Rotate the unit’s log",
+          "List disabled unit files"
+        ],
+        "answer": 0,
+        "why": "-f follows new matching log events.",
+        "code": "journalctl -f -u app.service"
+      },
+      {
+        "id": "logs-7",
+        "type": "single-choice",
+        "q": "Which component can route and forward traditional syslog messages?",
+        "options": [
+          "rsyslog",
+          "mkfs.ext4",
+          "systemctl enable"
+        ],
+        "answer": 0,
+        "why": "rsyslog applies filtering and output rules to messages."
+      },
+      {
+        "id": "logs-8",
+        "type": "single-choice",
+        "q": "What issue appears if services log credential material?",
+        "options": [
+          "Logs can expose credentials to a wider audience",
+          "Confidentiality improves if logs are compressed",
+          "A restart makes all stored copies safe"
+        ],
+        "answer": 0,
+        "why": "Log data should omit secrets and follow redaction and access policies."
+      }
+    ]
+  },
+  {
+    "topic": "monitoring",
+    "questions": [
+      {
+        "id": "monitoring-1",
+        "type": "single-choice",
+        "q": "What does Linux load average reflect?",
+        "options": [
+          "Tasks runnable or in uninterruptible sleep, averaged over time",
+          "CPU utilization as a percentage",
+          "Only paused services"
+        ],
+        "answer": 0,
+        "why": "Runnable and uninterruptible tasks can both contribute to Linux load."
+      },
+      {
+        "id": "monitoring-2",
+        "type": "single-choice",
+        "q": "Which column helps estimate memory available for new applications without swapping?",
+        "options": [
+          "available from free",
+          "total from free",
+          "shared from free"
+        ],
+        "answer": 0,
+        "why": "available accounts for reclaimable memory as well as free memory."
+      },
+      {
+        "id": "monitoring-3",
+        "type": "multi-select",
+        "q": "Which sources help separate CPU activity from storage I/O delays?",
+        "options": [
+          "vmstat interval samples",
+          "iostat device statistics",
+          "DNS resolver search domain"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "why": "CPU wait and disk statistics should be correlated over time."
+      },
+      {
+        "id": "monitoring-4",
+        "type": "command-output",
+        "q": "What does this request?",
+        "options": [
+          "Five reports with 1-second delay between them",
+          "One report per five minutes",
+          "The memory usage of PID 5"
+        ],
+        "answer": 0,
+        "why": "The first report often summarizes since boot; later reports use the interval.",
+        "code": "vmstat 1 5"
+      },
+      {
+        "id": "monitoring-5",
+        "type": "fix-config",
+        "q": "Which is a suitable first pass for a CPU saturation alert?",
+        "options": [
+          "Compare load, CPU count and per-process CPU over a time window",
+          "Restart every active service",
+          "Clear all file caches before measuring"
+        ],
+        "answer": 0,
+        "why": "First establish evidence and find the process or resource under load."
+      },
+      {
+        "id": "monitoring-6",
+        "type": "single-choice",
+        "q": "What distinguishes top from a single ps snapshot?",
+        "options": [
+          "top refreshes process and system metrics repeatedly",
+          "top lists files only",
+          "ps always opens an interactive view"
+        ],
+        "answer": 0,
+        "why": "top continuously refreshes measurements by default."
+      },
+      {
+        "id": "monitoring-7",
+        "type": "single-choice",
+        "q": "Why capture a normal baseline?",
+        "options": [
+          "It makes incident measurements comparable for the same workload and host",
+          "It removes the need for alerts",
+          "It changes the scheduler’s CPU count"
+        ],
+        "answer": 0,
+        "why": "A baseline puts deviations into context."
+      },
+      {
+        "id": "monitoring-8",
+        "type": "single-choice",
+        "q": "What does a high device utilization statistic alone leave uncertain?",
+        "options": [
+          "Actual application impact and storage latency",
+          "The device’s name",
+          "Whether iostat can print numbers"
+        ],
+        "answer": 0,
+        "why": "Devices can handle concurrency; correlate utilization with latency and queue data."
+      }
+    ]
+  },
+  {
+    "topic": "security",
+    "questions": [
+      {
+        "id": "security-1",
+        "type": "single-choice",
+        "q": "What does least privilege mean for a maintenance identity?",
+        "options": [
+          "Grant the smallest permissions needed for the task",
+          "Give persistent admin access so jobs cannot fail",
+          "Share one admin account among all jobs"
+        ],
+        "answer": 0,
+        "why": "Narrow permissions limit mistakes and compromised-account impact."
+      },
+      {
+        "id": "security-2",
+        "type": "single-choice",
+        "q": "Why use visudo to edit sudo policy?",
+        "options": [
+          "It syntax-checks before accepting changes",
+          "It exports SSH keys",
+          "It reloads systemd services"
+        ],
+        "answer": 0,
+        "why": "visudo avoids saving many invalid sudoers changes."
+      },
+      {
+        "id": "security-3",
+        "type": "multi-select",
+        "q": "Which can constrain operations beyond ordinary mode bits?",
+        "options": [
+          "SELinux policy",
+          "AppArmor profiles",
+          "Shell prompt color"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "why": "These Linux security modules apply additional access policy."
+      },
+      {
+        "id": "security-4",
+        "type": "fix-config",
+        "q": "What is a better way to repair a legitimate service blocked by mandatory access control?",
+        "options": [
+          "Identify the denial and correct labeling or narrow policy",
+          "Permanently disable all policy",
+          "Make every service run as root"
+        ],
+        "answer": 0,
+        "why": "Review the logs and fix the specific access policy issue."
+      },
+      {
+        "id": "security-5",
+        "type": "single-choice",
+        "q": "Why keep reproducible package updates in a hardening plan?",
+        "options": [
+          "Known vulnerabilities need tracked remediation and rollback",
+          "SSH keys automatically patch the system",
+          "The package manager replaces runtime access controls"
+        ],
+        "answer": 0,
+        "why": "Updates and access controls address distinct sources of risk."
+      },
+      {
+        "id": "security-6",
+        "type": "command-output",
+        "q": "What does sudo -l request for the current user?",
+        "options": [
+          "A listing of permitted sudo operations, if the policy allows",
+          "A list of all local admin passwords",
+          "The login shell’s history"
+        ],
+        "answer": 0,
+        "why": "-l lists privileges and can require authentication.",
+        "code": "sudo -l"
+      },
+      {
+        "id": "security-7",
+        "type": "single-choice",
+        "q": "Which source helps diagnose an SELinux denial?",
+        "options": [
+          "Relevant AVC records in the audit log",
+          "Only a grep of DNS settings",
+          "Output of cd -"
+        ],
+        "answer": 0,
+        "why": "Audit records can name the source, target and denied operation."
+      },
+      {
+        "id": "security-8",
+        "type": "single-choice",
+        "q": "What is fail2ban typically configured to do?",
+        "options": [
+          "Respond to repeated log-matched failures according to a jail policy",
+          "Encrypt a file backup",
+          "Check a container image digest"
+        ],
+        "answer": 0,
+        "why": "A jail monitors a log pattern and applies a configured action."
+      }
+    ]
+  },
+  {
+    "topic": "firewall",
+    "questions": [
+      {
+        "id": "firewall-1",
+        "type": "single-choice",
+        "q": "What is a stateful firewall able to use when deciding on a packet?",
+        "options": [
+          "The packet’s relationship to a tracked connection",
+          "Only its physical cable label",
+          "A user’s interactive shell history"
+        ],
+        "answer": 0,
+        "why": "Connection state can allow return traffic without opening a service broadly."
+      },
+      {
+        "id": "firewall-2",
+        "type": "single-choice",
+        "q": "How do runtime rules differ from permanent configuration in firewalld?",
+        "options": [
+          "Runtime controls current traffic; permanent persists across reloads",
+          "Runtime is always persisted automatically",
+          "Permanent can only handle IPv6"
+        ],
+        "answer": 0,
+        "why": "Configure or reconcile both intentionally."
+      },
+      {
+        "id": "firewall-3",
+        "type": "multi-select",
+        "q": "Which are good practices when changing a remote firewall in a test environment?",
+        "options": [
+          "Keep an independent recovery path",
+          "Test expected allowed and denied cases",
+          "Remove management access first"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "why": "A recovery path and explicit tests reduce lockout risk."
+      },
+      {
+        "id": "firewall-4",
+        "type": "fix-config",
+        "q": "What single ingress rule best expresses private HTTP access?",
+        "options": [
+          "Allow the HTTP port only from the intended source network",
+          "Allow all ports from any address",
+          "Block only responses to HTTP"
+        ],
+        "answer": 0,
+        "why": "Scope the rule to the needed protocol, port and source."
+      },
+      {
+        "id": "firewall-5",
+        "type": "single-choice",
+        "q": "What is nftables?",
+        "options": [
+          "A Linux packet-filtering framework and rule interface",
+          "A package download mirror",
+          "An SSH key type"
+        ],
+        "answer": 0,
+        "why": "nftables manages packet-filter rules using tables, chains and expressions."
+      },
+      {
+        "id": "firewall-6",
+        "type": "command-output",
+        "q": "What does this command inspect?",
+        "options": [
+          "The currently loaded nftables ruleset",
+          "The system DNS cache",
+          "Every program installed from source"
+        ],
+        "answer": 0,
+        "why": "list ruleset prints nftables state without editing it.",
+        "code": "sudo nft list ruleset"
+      },
+      {
+        "id": "firewall-7",
+        "type": "single-choice",
+        "q": "Why test from an allowed and a disallowed source?",
+        "options": [
+          "One successful connection alone cannot identify an overly broad rule",
+          "A firewall must allow all connections during testing",
+          "It determines which application wrote its logs"
+        ],
+        "answer": 0,
+        "why": "Test the policy’s intended boundaries, not just reachability."
+      },
+      {
+        "id": "firewall-8",
+        "type": "single-choice",
+        "q": "Which firewalld object groups network interfaces or sources with policy?",
+        "options": [
+          "A zone",
+          "A PID namespace",
+          "A storage volume"
+        ],
+        "answer": 0,
+        "why": "Zones define levels of trust and their allowed services and ports."
+      }
+    ]
+  },
+  {
+    "topic": "boot",
+    "questions": [
+      {
+        "id": "boot-1",
+        "type": "single-choice",
+        "q": "What is a typical boot order on a Linux PC using GRUB?",
+        "options": [
+          "Firmware → bootloader → kernel and initramfs → user-space init",
+          "Shell → package manager → firmware → kernel",
+          "Journal → firewall → UEFI → filesystem"
+        ],
+        "answer": 0,
+        "why": "The initial firmware finds the bootloader, which prepares Linux startup."
+      },
+      {
+        "id": "boot-2",
+        "type": "single-choice",
+        "q": "What role can initramfs serve?",
+        "options": [
+          "Bring up storage drivers and mount the real root filesystem",
+          "Replace the network DNS search path",
+          "Store every user’s shell history"
+        ],
+        "answer": 0,
+        "why": "Early user space prepares what the kernel needs to reach root."
+      },
+      {
+        "id": "boot-3",
+        "type": "multi-select",
+        "q": "Which can help diagnose a previous boot?",
+        "options": [
+          "journalctl -b -1 when the previous journal exists",
+          "systemctl --failed for the current state",
+          "Creating a new partition table"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "why": "Boot logs and current failed units are observations useful for different parts of diagnosis."
+      },
+      {
+        "id": "boot-4",
+        "type": "fix-config",
+        "q": "Which systemd setting can you inspect to see the default boot target?",
+        "options": [
+          "systemctl get-default",
+          "systemctl isolate emergency.target",
+          "systemctl daemon-reload"
+        ],
+        "answer": 0,
+        "why": "get-default reports the target without changing the running system."
+      },
+      {
+        "id": "boot-5",
+        "type": "single-choice",
+        "q": "What is UEFI?",
+        "options": [
+          "A firmware interface used before the kernel runs",
+          "A Linux environment variable",
+          "A filesystem cache"
+        ],
+        "answer": 0,
+        "why": "UEFI initializes the platform and selects boot programs."
+      },
+      {
+        "id": "boot-6",
+        "type": "command-output",
+        "q": "On a host configured for text-mode multi-user boot, what would this normally print?",
+        "options": [
+          "multi-user.target",
+          "/boot/vmlinuz",
+          "runlevel 0"
+        ],
+        "answer": 0,
+        "why": "The command prints the configured default target unit name.",
+        "code": "systemctl get-default"
+      },
+      {
+        "id": "boot-7",
+        "type": "single-choice",
+        "q": "What is an appropriate use of rescue mode?",
+        "options": [
+          "Repair a service or filesystem in a controlled troubleshooting environment",
+          "Publish files on the public web",
+          "Force upgrades during normal traffic"
+        ],
+        "answer": 0,
+        "why": "Rescue mode gives reduced system functionality for recovery work."
+      },
+      {
+        "id": "boot-8",
+        "type": "single-choice",
+        "q": "Why preserve a known-good boot entry after a kernel update?",
+        "options": [
+          "It provides a recovery path if the new kernel fails",
+          "It prevents all future security updates",
+          "Every boot entry uses the same kernel file"
+        ],
+        "answer": 0,
+        "why": "A bootloader can select an earlier working kernel and initramfs."
+      }
+    ]
+  },
+  {
+    "topic": "kernel",
+    "questions": [
+      {
+        "id": "kernel-1",
+        "type": "command-output",
+        "q": "What version-related value does this request?",
+        "options": [
+          "The running kernel release",
+          "The version of the newest installed package",
+          "The distribution’s marketing name"
+        ],
+        "answer": 0,
+        "why": "-r reports the release of the currently running kernel.",
+        "code": "uname -r"
+      },
+      {
+        "id": "kernel-2",
+        "type": "single-choice",
+        "q": "What does lsmod show?",
+        "options": [
+          "Currently loaded kernel modules",
+          "Every module available on disk",
+          "All processes with root privileges"
+        ],
+        "answer": 0,
+        "why": "lsmod reports the contents of /proc/modules in formatted form."
+      },
+      {
+        "id": "kernel-3",
+        "type": "multi-select",
+        "q": "Which commands can inspect a driver or kernel parameter?",
+        "options": [
+          "modinfo module_name",
+          "sysctl kernel.hostname",
+          "chmod +x module_name"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "why": "modinfo shows module metadata; sysctl reads a kernel setting."
+      },
+      {
+        "id": "kernel-4",
+        "type": "fix-config",
+        "q": "Which is a typical location for a persistent sysctl setting?",
+        "options": [
+          "A .conf file under /etc/sysctl.d/",
+          "/tmp/kernel.alias",
+          "A shell variable with no loader"
+        ],
+        "answer": 0,
+        "why": "sysctl configuration is applied by system initialization tooling."
+      },
+      {
+        "id": "kernel-5",
+        "type": "single-choice",
+        "q": "How does modprobe differ from insmod?",
+        "options": [
+          "modprobe uses module dependency information",
+          "modprobe only lists modules",
+          "insmod requires a YAML workflow"
+        ],
+        "answer": 0,
+        "why": "modprobe resolves dependencies and module aliases."
+      },
+      {
+        "id": "kernel-6",
+        "type": "single-choice",
+        "q": "Why is removing a driver module risky on a running machine?",
+        "options": [
+          "Current devices or services may depend on it",
+          "It always creates a backup automatically",
+          "It only affects a single terminal"
+        ],
+        "answer": 0,
+        "why": "Verify module use and plan a maintenance or test environment before removal."
+      },
+      {
+        "id": "kernel-7",
+        "type": "single-choice",
+        "q": "Which tool can show recent kernel ring buffer messages when permitted?",
+        "options": [
+          "dmesg",
+          "crontab -l",
+          "free"
+        ],
+        "answer": 0,
+        "why": "dmesg prints kernel ring buffer messages with permissions determined by the host."
+      },
+      {
+        "id": "kernel-8",
+        "type": "single-choice",
+        "q": "Does installing a new kernel package immediately change uname -r?",
+        "options": [
+          "Usually no; uname reports the kernel currently booted",
+          "Yes as soon as the package installs",
+          "Yes only in an SSH shell"
+        ],
+        "answer": 0,
+        "why": "Installing files and booting a new kernel are separate operations."
+      }
+    ]
+  },
+  {
+    "topic": "swap",
+    "questions": [
+      {
+        "id": "swap-1",
+        "type": "single-choice",
+        "q": "What practical resource can Linux swap provide?",
+        "options": [
+          "Backing for some memory pages on configured storage",
+          "A second CPU scheduler",
+          "A storage backup copy"
+        ],
+        "answer": 0,
+        "why": "Swapping moves eligible pages between memory and configured swap space."
+      },
+      {
+        "id": "swap-2",
+        "type": "single-choice",
+        "q": "What does swappiness influence?",
+        "options": [
+          "Relative reclaim preference for swapping versus reclaiming file pages",
+          "Exact free-memory percentage at which all swapping starts",
+          "How much disk space is allocated to root"
+        ],
+        "answer": 0,
+        "why": "It tunes relative reclaim costs, not a universal threshold."
+      },
+      {
+        "id": "swap-3",
+        "type": "multi-select",
+        "q": "Which commands help observe swap?",
+        "options": [
+          "swapon --show",
+          "vmstat interval samples",
+          "lsmod -p"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "why": "swapon lists active swap; vmstat reports swap-in and swap-out rates."
+      },
+      {
+        "id": "swap-4",
+        "type": "fix-config",
+        "q": "Which /etc/fstab type names swap explicitly?",
+        "options": [
+          "swap",
+          "tmpfs",
+          "ext4"
+        ],
+        "answer": 0,
+        "why": "A swap entry’s type is swap; it is activated rather than mounted as files."
+      },
+      {
+        "id": "swap-5",
+        "type": "command-output",
+        "q": "What is printed for the swap row when no swap is configured?",
+        "options": [
+          "Zero total swap",
+          "Total equals all RAM",
+          "The old swap file’s path"
+        ],
+        "answer": 0,
+        "why": "free reports configured swap capacity and usage.",
+        "code": "free -h"
+      },
+      {
+        "id": "swap-6",
+        "type": "single-choice",
+        "q": "Why could heavy swapping accompany slow applications?",
+        "options": [
+          "Accessing pages on storage can add substantial latency",
+          "Swap makes RAM faster",
+          "Swap automatically adds CPU cores"
+        ],
+        "answer": 0,
+        "why": "Page-in operations can be slower than memory access."
+      },
+      {
+        "id": "swap-7",
+        "type": "single-choice",
+        "q": "Should swap be treated as a backup for service data?",
+        "options": [
+          "No, it is virtual memory backing",
+          "Yes, it contains a consistent application snapshot",
+          "Yes, for every process using more than 1 GiB"
+        ],
+        "answer": 0,
+        "why": "A normal backup retains consistent data independently of memory management."
+      },
+      {
+        "id": "swap-8",
+        "type": "single-choice",
+        "q": "What command enables a prepared swap area?",
+        "options": [
+          "swapon",
+          "mount -t ext4",
+          "rsync"
+        ],
+        "answer": 0,
+        "why": "swapon activates the swap device or prepared file."
+      }
+    ]
+  },
+  {
+    "topic": "backup",
+    "questions": [
+      {
+        "id": "backup-1",
+        "type": "single-choice",
+        "q": "What does the 3-2-1 rule describe?",
+        "options": [
+          "Three copies, two types of media, one offsite",
+          "Three disks, two partitions, one mountpoint",
+          "Three compressed copies on one disk"
+        ],
+        "answer": 0,
+        "why": "The rule separates failure domains."
+      },
+      {
+        "id": "backup-2",
+        "type": "command-output",
+        "q": "Which members are shown?",
+        "options": [
+          "Paths recorded inside the archive",
+          "Only recently modified files in the current directory",
+          "Current filesystem UUIDs"
+        ],
+        "answer": 0,
+        "why": "-t lists members, and -f identifies the file.",
+        "code": "tar -tf archive.tar"
+      },
+      {
+        "id": "backup-3",
+        "type": "multi-select",
+        "q": "Which steps help test a backup?",
+        "options": [
+          "Restore into an empty test directory",
+          "Compare restored checksum or contents",
+          "Treat archive existence as sufficient proof"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "why": "Recoverability requires checking that the restored data is usable."
+      },
+      {
+        "id": "backup-4",
+        "type": "fix-config",
+        "q": "Which previews an rsync update before making changes?",
+        "options": [
+          "rsync -an source/ dest/",
+          "rsync -a --delete source/ dest/",
+          "tar -cf dest.tar source/"
+        ],
+        "answer": 0,
+        "why": "-n is a dry run and -a enables archive mode."
+      },
+      {
+        "id": "backup-5",
+        "type": "single-choice",
+        "q": "What does a trailing slash on the rsync source directory normally indicate?",
+        "options": [
+          "Copy the contents of the directory",
+          "Ignore all files in the directory",
+          "Use the source path as a device name"
+        ],
+        "answer": 0,
+        "why": "Without the trailing slash, rsync normally includes the source directory by name."
+      },
+      {
+        "id": "backup-6",
+        "type": "single-choice",
+        "q": "What does gzip do to an input stream?",
+        "options": [
+          "Compress it",
+          "Calculate permissions for it",
+          "Copy it to an offsite host"
+        ],
+        "answer": 0,
+        "why": "Compression and offsite storage are separate operations."
+      },
+      {
+        "id": "backup-7",
+        "type": "single-choice",
+        "q": "What does recovery point objective express?",
+        "options": [
+          "The tolerable amount of data loss measured in time",
+          "The time needed to download a package",
+          "The maximum width of a storage volume"
+        ],
+        "answer": 0,
+        "why": "RPO is about data currency; RTO is about recovery time."
+      },
+      {
+        "id": "backup-8",
+        "type": "single-choice",
+        "q": "Which is a useful deliverable after a restore exercise?",
+        "options": [
+          "Restore timing and evidence of content integrity",
+          "One unused archive copied twice in the same directory",
+          "A screenshot of the host name only"
+        ],
+        "answer": 0,
+        "why": "Capture the results so others can repeat and evaluate them."
+      }
+    ]
+  },
+  {
+    "topic": "text",
+    "questions": [
+      {
+        "id": "text-1",
+        "type": "command-output",
+        "q": "What does this output?",
+        "options": [
+          "A count of 2",
+          "A count of 4",
+          "The letters a and b"
+        ],
+        "answer": 0,
+        "why": "wc -l counts newline characters.",
+        "code": "printf 'a\\nb\\n' | wc -l"
+      },
+      {
+        "id": "text-2",
+        "type": "single-choice",
+        "q": "What is grep -F used for?",
+        "options": [
+          "Matching a fixed literal pattern",
+          "Automatically sorting matches",
+          "Selecting a delimited field"
+        ],
+        "answer": 0,
+        "why": "-F disables regular expression interpretation of the pattern."
+      },
+      {
+        "id": "text-3",
+        "type": "multi-select",
+        "q": "Which tools can select text fields from structured delimited lines?",
+        "options": [
+          "cut -d: -f1",
+          "awk -F: '{print $1}'",
+          "uptime"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "why": "cut and awk can select fields when the format uses a known delimiter."
+      },
+      {
+        "id": "text-4",
+        "type": "command-output",
+        "q": "What does sort enable uniq to remove in this pipeline?",
+        "options": [
+          "The separated duplicate a",
+          "All occurrences of a",
+          "All non-numeric lines"
+        ],
+        "answer": 0,
+        "why": "Sort moves equal lines together; uniq operates on adjacent repeats.",
+        "code": "printf 'a\\nb\\na\\n' | sort | uniq"
+      },
+      {
+        "id": "text-5",
+        "type": "fix-config",
+        "q": "Which previews replacing old with new without editing the input?",
+        "options": [
+          "sed 's/old/new/g' report.txt",
+          "sed -i 's/old/new/g' report.txt",
+          "chmod new report.txt"
+        ],
+        "answer": 0,
+        "why": "The normal sed form writes to stdout, while -i changes the file."
+      },
+      {
+        "id": "text-6",
+        "type": "single-choice",
+        "q": "What does grep -c count in the usual output?",
+        "options": [
+          "Matching lines",
+          "Every match including repeats on one line",
+          "Bytes read"
+        ],
+        "answer": 0,
+        "why": "-c prints the number of selected input lines."
+      },
+      {
+        "id": "text-7",
+        "type": "single-choice",
+        "q": "Which prints the last ten lines by default?",
+        "options": [
+          "tail",
+          "head",
+          "cut"
+        ],
+        "answer": 0,
+        "why": "tail defaults to the end of its input."
+      },
+      {
+        "id": "text-8",
+        "type": "single-choice",
+        "q": "What should you do before choosing a delimiter for an unfamiliar file?",
+        "options": [
+          "Inspect representative lines and quoting rules",
+          "Assume every field uses a space",
+          "Rewrite the original before reading a sample"
+        ],
+        "answer": 0,
+        "why": "A sample helps verify whether the field parser matches the input format."
+      }
+    ]
+  },
+  {
+    "topic": "env",
+    "questions": [
+      {
+        "id": "env-1",
+        "type": "single-choice",
+        "q": "Why export a shell variable?",
+        "options": [
+          "Make it available to child processes",
+          "Make it a global kernel setting",
+          "Persist it across reboots automatically"
+        ],
+        "answer": 0,
+        "why": "export adds it to the environment for launched commands."
+      },
+      {
+        "id": "env-2",
+        "type": "command-output",
+        "q": "In a fresh shell where DEMO was unset, what does this child print?",
+        "options": [
+          "lab",
+          "Nothing",
+          "The PID of Bash"
+        ],
+        "answer": 0,
+        "why": "An assignment before a command places it in that command’s environment.",
+        "code": "DEMO=lab bash -c 'printf \"%s\\n\" \"$DEMO\"'"
+      },
+      {
+        "id": "env-3",
+        "type": "multi-select",
+        "q": "Which can help diagnose PATH resolution?",
+        "options": [
+          "printf '%s\\n' \"$PATH\"",
+          "command -v tool",
+          "chown \"$PATH\""
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "why": "Inspect both the search list and the resolved command."
+      },
+      {
+        "id": "env-4",
+        "type": "fix-config",
+        "q": "Which adds ~/bin before the current PATH safely in Bash?",
+        "options": [
+          "export PATH=\"$HOME/bin:$PATH\"",
+          "PATH=\"$HOME/bin\" with no previous value",
+          "export \"$PATH\"=\"/bin\""
+        ],
+        "answer": 0,
+        "why": "Keep existing entries and choose placement deliberately."
+      },
+      {
+        "id": "env-5",
+        "type": "single-choice",
+        "q": "Which Bash startup file is normally read for interactive non-login shells?",
+        "options": [
+          "~/.bashrc",
+          "/etc/fstab",
+          "~/.ssh/known_hosts"
+        ],
+        "answer": 0,
+        "why": "Bash uses different startup files for login and non-login modes."
+      },
+      {
+        "id": "env-6",
+        "type": "single-choice",
+        "q": "What is the effect of changing a child shell’s environment?",
+        "options": [
+          "The parent shell keeps its own environment",
+          "The parent automatically receives every change",
+          "All running processes share it instantly"
+        ],
+        "answer": 0,
+        "why": "Processes receive copies of environment data."
+      },
+      {
+        "id": "env-7",
+        "type": "single-choice",
+        "q": "Why should a secrets value generally be omitted from debug output?",
+        "options": [
+          "Environment-derived output can expose it to log readers",
+          "Environment variables are automatically masked by the kernel",
+          "They can only be read from an encrypted file"
+        ],
+        "answer": 0,
+        "why": "Redaction or avoiding output is needed even when a value starts in the environment."
+      },
+      {
+        "id": "env-8",
+        "type": "single-choice",
+        "q": "What does printenv HOME print?",
+        "options": [
+          "The exported HOME value if present",
+          "The result of resolving every symlink in the user home",
+          "A list of all home directories"
+        ],
+        "answer": 0,
+        "why": "printenv prints environment entries and can select an entry by name."
+      }
+    ]
+  },
+  {
+    "topic": "troubleshooting",
+    "questions": [
+      {
+        "id": "troubleshooting-1",
+        "type": "single-choice",
+        "q": "What is a good first action when alerted to a slow host?",
+        "options": [
+          "Record timeframe and measure before changing it",
+          "Reboot and discard logs",
+          "Delete all caches immediately"
+        ],
+        "answer": 0,
+        "why": "Establish evidence so the fix can be verified later."
+      },
+      {
+        "id": "troubleshooting-2",
+        "type": "single-choice",
+        "q": "If df -h shows free space but writes fail with ENOSPC, what next?",
+        "options": [
+          "Check inode usage and the actual mount path",
+          "Change the server hostname",
+          "Disable the firewall"
+        ],
+        "answer": 0,
+        "why": "Free data blocks do not imply available inodes."
+      },
+      {
+        "id": "troubleshooting-3",
+        "type": "multi-select",
+        "q": "Which can distinguish a service failure from network reachability?",
+        "options": [
+          "systemctl status for the service",
+          "ss -ltn for listening sockets",
+          "Only the server time zone"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "why": "Inspect process state and socket binding separately."
+      },
+      {
+        "id": "troubleshooting-4",
+        "type": "fix-config",
+        "q": "What is a sensible rollback check after reversing a configuration change?",
+        "options": [
+          "Validate the service and one representative user request",
+          "Assume a command exit of 0 proves application health",
+          "Check only free disk space"
+        ],
+        "answer": 0,
+        "why": "Confirm the original symptom has cleared and the service is healthy."
+      },
+      {
+        "id": "troubleshooting-5",
+        "type": "single-choice",
+        "q": "Why compare a metric with an earlier normal baseline?",
+        "options": [
+          "Normal ranges depend on the host and workload",
+          "Old metrics guarantee all future changes are safe",
+          "It replaces the need for observations"
+        ],
+        "answer": 0,
+        "why": "A baseline shows if observed behavior is unusual for that context."
+      },
+      {
+        "id": "troubleshooting-6",
+        "type": "command-output",
+        "q": "Which information is targeted here?",
+        "options": [
+          "Recent entries for app.service",
+          "Logs for every prior boot regardless of time",
+          "An active socket list"
+        ],
+        "answer": 0,
+        "why": "The unit filter and time filter apply together.",
+        "code": "journalctl -u app.service --since '10 minutes ago'"
+      },
+      {
+        "id": "troubleshooting-7",
+        "type": "single-choice",
+        "q": "Why is collecting a timeline useful?",
+        "options": [
+          "It helps correlate deployment, alerts and measurements",
+          "It automatically fixes the root cause",
+          "It determines process permissions"
+        ],
+        "answer": 0,
+        "why": "Event order can distinguish likely causes from consequences."
+      },
+      {
+        "id": "troubleshooting-8",
+        "type": "single-choice",
+        "q": "What does successful recovery evidence ideally include?",
+        "options": [
+          "A repeat of the failing operation and healthy measurements",
+          "Only a note saying fixed",
+          "Only a timestamp of a reboot"
+        ],
+        "answer": 0,
+        "why": "Verify the actual user-facing outcome after mitigation."
+      }
+    ]
+  },
+  {
+    "topic": "webserver",
+    "questions": [
+      {
+        "id": "webserver-1",
+        "type": "single-choice",
+        "q": "Which validates Nginx configuration before a reload?",
+        "options": [
+          "nginx -t",
+          "nginx -v",
+          "ss -ltn"
+        ],
+        "answer": 0,
+        "why": "-t checks configuration syntax and attempts to open referenced files."
+      },
+      {
+        "id": "webserver-2",
+        "type": "single-choice",
+        "q": "What is a reverse proxy’s role?",
+        "options": [
+          "Forward client requests to configured upstreams",
+          "Rotate kernel modules",
+          "Change local user passwords"
+        ],
+        "answer": 0,
+        "why": "A reverse proxy mediates access to application backends."
+      },
+      {
+        "id": "webserver-3",
+        "type": "multi-select",
+        "q": "Which help verify a new endpoint?",
+        "options": [
+          "An HTTP request checking status/body",
+          "A listener check for the configured port",
+          "A count of unrelated files in /tmp"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "why": "Verify both socket state and the served response."
+      },
+      {
+        "id": "webserver-4",
+        "type": "fix-config",
+        "q": "Which Apache directive maps a virtual host to a static directory?",
+        "options": [
+          "DocumentRoot",
+          "journalctl",
+          "ProxyTimeout followed by a path"
+        ],
+        "answer": 0,
+        "why": "DocumentRoot identifies the filesystem tree used for static content."
+      },
+      {
+        "id": "webserver-5",
+        "type": "command-output",
+        "q": "What does this select when the loopback server responds?",
+        "options": [
+          "The HTTP status code",
+          "The server’s process ID",
+          "A certificate fingerprint"
+        ],
+        "answer": 0,
+        "why": "-w formats the reported value after disposing of the response body.",
+        "code": "curl -s -o /dev/null -w '%{http_code}\\n' http://127.0.0.1:8086/"
+      },
+      {
+        "id": "webserver-6",
+        "type": "single-choice",
+        "q": "What does an HTTP 502 response from a proxy generally suggest?",
+        "options": [
+          "An invalid or failed upstream response",
+          "An HTTP redirect succeeded",
+          "The configuration file has the right owner"
+        ],
+        "answer": 0,
+        "why": "Check proxy logs and upstream reachability to find the precise cause."
+      },
+      {
+        "id": "webserver-7",
+        "type": "single-choice",
+        "q": "What should you verify when serving HTTPS?",
+        "options": [
+          "The certificate matches the client hostname and its trust chain validates",
+          "The site folder has an .https extension",
+          "The server’s hostname must equal root"
+        ],
+        "answer": 0,
+        "why": "TLS clients validate identity and trust independently of served content."
+      },
+      {
+        "id": "webserver-8",
+        "type": "single-choice",
+        "q": "Why use reload instead of a full stop and start when supported?",
+        "options": [
+          "A validated reload can apply config while retaining service continuity",
+          "A reload always bypasses syntax checks",
+          "A reload changes file ownership automatically"
+        ],
+        "answer": 0,
+        "why": "Many servers support graceful reloads, but verify behavior for that service."
+      }
+    ]
+  },
+  {
+    "topic": "containers",
+    "questions": [
+      {
+        "id": "containers-1",
+        "type": "single-choice",
+        "q": "What do Linux containers share with their host?",
+        "options": [
+          "The kernel",
+          "A separate guest kernel for each container",
+          "Every host file by default"
+        ],
+        "answer": 0,
+        "why": "Namespaces and cgroups isolate processes that use the host’s kernel."
+      },
+      {
+        "id": "containers-2",
+        "type": "single-choice",
+        "q": "What is a container image?",
+        "options": [
+          "Packaged filesystem layers and metadata used to start containers",
+          "An already running process",
+          "A network connection"
+        ],
+        "answer": 0,
+        "why": "An image is a starting artifact; a container has instance state."
+      },
+      {
+        "id": "containers-3",
+        "type": "multi-select",
+        "q": "Which practices improve traceability and persistence?",
+        "options": [
+          "Reference an image digest for exact identification",
+          "Put persistent service data on an appropriate volume",
+          "Write all critical state only into a disposable container layer"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "why": "A digest identifies content and volumes decouple data from the container lifecycle."
+      },
+      {
+        "id": "containers-4",
+        "type": "fix-config",
+        "q": "Which Docker publish argument binds host port 8080 on loopback to container port 80?",
+        "options": [
+          "-p 127.0.0.1:8080:80",
+          "-p 80:8080",
+          "--expose 8080:80"
+        ],
+        "answer": 0,
+        "why": "Publish syntax includes host address, host port and container port."
+      },
+      {
+        "id": "containers-5",
+        "type": "command-output",
+        "q": "What will match this list?",
+        "options": [
+          "Running and stopped containers",
+          "Only local image tags",
+          "Only volumes associated with running jobs"
+        ],
+        "answer": 0,
+        "why": "-a includes stopped container instances.",
+        "code": "docker ps -a"
+      },
+      {
+        "id": "containers-6",
+        "type": "single-choice",
+        "q": "Which Compose command renders the interpreted configuration?",
+        "options": [
+          "docker compose config",
+          "docker image ls",
+          "docker network inspect only"
+        ],
+        "answer": 0,
+        "why": "config resolves and displays the Compose model."
+      },
+      {
+        "id": "containers-7",
+        "type": "single-choice",
+        "q": "Why use a non-root USER in a runtime image when feasible?",
+        "options": [
+          "Reduce the process privileges relevant to a compromise or mistake",
+          "Force all dependences to reload",
+          "Make the host run as a different user"
+        ],
+        "answer": 0,
+        "why": "The process UID matters within its container and any mapped permissions."
+      },
+      {
+        "id": "containers-8",
+        "type": "single-choice",
+        "q": "What is a successful first explanation of Podman?",
+        "options": [
+          "It can run containers without a central daemon and supports rootless operation",
+          "It is a Linux initramfs generator",
+          "It replaces OCI images with filesystem mount tables"
+        ],
+        "answer": 0,
+        "why": "Podman manages OCI containers and can run rootlessly."
+      }
+    ]
+  },
+  {
+    "topic": "automation",
+    "questions": [
+      {
+        "id": "automation-1",
+        "type": "single-choice",
+        "q": "What does idempotence mean for a provisioning task?",
+        "options": [
+          "Repetition converges to the same intended state",
+          "Every repetition must create a new account",
+          "Repetition automatically ignores all errors"
+        ],
+        "answer": 0,
+        "why": "The result should be stable when inputs and desired state stay the same."
+      },
+      {
+        "id": "automation-2",
+        "type": "single-choice",
+        "q": "What does an Ansible inventory describe?",
+        "options": [
+          "Hosts, groups and related variables",
+          "Disk sectors",
+          "The shell history of every host"
+        ],
+        "answer": 0,
+        "why": "The inventory tells Ansible where and how to target work."
+      },
+      {
+        "id": "automation-3",
+        "type": "multi-select",
+        "q": "Which practices improve automation reviews?",
+        "options": [
+          "Scope changes to an explicit inventory or test target",
+          "Verify outcomes and report failures",
+          "Hide runtime errors from reviewers"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "why": "Scope and visible results make changes easier to audit."
+      },
+      {
+        "id": "automation-4",
+        "type": "fix-config",
+        "q": "Which Ansible module name commonly manages files and directories?",
+        "options": [
+          "ansible.builtin.file",
+          "ansible.builtin.ping",
+          "ansible.builtin.debug"
+        ],
+        "answer": 0,
+        "why": "The file module manages file properties, paths, links and states."
+      },
+      {
+        "id": "automation-5",
+        "type": "single-choice",
+        "q": "How does Ansible commonly connect to a managed Linux host?",
+        "options": [
+          "SSH, with required runtime dependencies for the task",
+          "An always-installed Ansible server agent",
+          "HTTP port 80 regardless of inventory settings"
+        ],
+        "answer": 0,
+        "why": "SSH is the common transport for Linux and many modules need Python."
+      },
+      {
+        "id": "automation-6",
+        "type": "command-output",
+        "q": "If the directory already exists, what happens here if access permissions allow the operation?",
+        "options": [
+          "It succeeds without creating a duplicate directory",
+          "It always fails",
+          "Linux deletes the existing directory"
+        ],
+        "answer": 0,
+        "why": "-p tolerates directories that already exist.",
+        "code": "mkdir -p workspace/data"
+      },
+      {
+        "id": "automation-7",
+        "type": "single-choice",
+        "q": "Why retain a dry-run or check-mode step when a tool supports it?",
+        "options": [
+          "It can preview expected changes before applying them",
+          "It guarantees every runtime condition will succeed",
+          "It replaces checking the final result"
+        ],
+        "answer": 0,
+        "why": "Preview is a useful review step with tool-specific limits."
+      },
+      {
+        "id": "automation-8",
+        "type": "single-choice",
+        "q": "What should a repeatable script do when a required input is missing?",
+        "options": [
+          "Exit with a clear error before making unrelated changes",
+          "Guess a production default silently",
+          "Report success and continue"
+        ],
+        "answer": 0,
+        "why": "Validate inputs before applying changes."
+      }
+    ]
+  }
+]

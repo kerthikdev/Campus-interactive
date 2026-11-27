@@ -1,0 +1,2800 @@
+{
+  "results": [
+    {
+      "lesson": "software-delivery",
+      "step": 1,
+      "beat": 1,
+      "width": 1920,
+      "height": 1080,
+      "diagram": 511.984375,
+      "cubes": {
+        "developer": 148.86500383005682,
+        "prod": 148.86500383005682
+      },
+      "major": [
+        16.95434108649344,
+        16.95434108649344
+      ],
+      "smallest": 15.190305597725336,
+      "view": "-694.8 -294.0 1316.3 522.4",
+      "scale": 0.9800197159822798,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 1,
+      "beat": 7,
+      "width": 1920,
+      "height": 1080,
+      "diagram": 511.984375,
+      "cubes": {
+        "customer": 152.8830756932357,
+        "ticket": 148.96299682930646,
+        "developer": 148.86500383005682,
+        "build": 148.86500383005682,
+        "test": 148.96299682930646,
+        "prod": 148.86500383005682
+      },
+      "major": [
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344
+      ],
+      "smallest": 15.190305597725336,
+      "view": "-694.8 -294.0 1316.3 522.4",
+      "scale": 0.9800197159822798,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 2,
+      "beat": 1,
+      "width": 1920,
+      "height": 1080,
+      "diagram": 511.984375,
+      "cubes": {
+        "develop": 148.86498887614266,
+        "operate": 148.86498887614266,
+        "release": 148.96299682930658
+      },
+      "major": [
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344
+      ],
+      "smallest": 15.190305597725336,
+      "view": "-703.1 -286.4 1316.3 522.4",
+      "scale": 0.9800197159822798,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 2,
+      "beat": 7,
+      "width": 1920,
+      "height": 1080,
+      "diagram": 511.984375,
+      "cubes": {
+        "design": 148.96299682930658,
+        "plan": 148.86498887614266,
+        "develop": 148.86498887614266,
+        "validate": 148.86498887614266,
+        "operate": 148.86498887614266,
+        "release": 148.96299682930658
+      },
+      "major": [
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344
+      ],
+      "smallest": 15.190305597725336,
+      "view": "-703.1 -286.4 1316.3 522.4",
+      "scale": 0.9800197159822798,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 3,
+      "beat": 1,
+      "width": 1920,
+      "height": 1080,
+      "diagram": 511.984375,
+      "cubes": {
+        "rebuilt": 148.86498887614255,
+        "live": 148.96299682930658
+      },
+      "major": [
+        16.95434108649344,
+        16.95434108649344
+      ],
+      "smallest": 15.190305597725336,
+      "view": "-615.5 -291.7 1316.3 522.4",
+      "scale": 0.9800197159822798,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 3,
+      "beat": 6,
+      "width": 1920,
+      "height": 1080,
+      "diagram": 511.984375,
+      "cubes": {
+        "devEnv": 148.96299682930658,
+        "package": 148.86498887614255,
+        "testEnv": 148.86498887614266,
+        "staging": 148.86498887614266,
+        "live": 148.96299682930658
+      },
+      "major": [
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344
+      ],
+      "smallest": 15.190305597725336,
+      "view": "-615.5 -291.7 1316.3 522.4",
+      "scale": 0.9800197159822798,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 4,
+      "beat": 1,
+      "width": 1920,
+      "height": 1080,
+      "diagram": 511.984375,
+      "cubes": {
+        "zip": 148.96299682930646,
+        "transfer": 148.96299682930658,
+        "manual": 148.96299682930658
+      },
+      "major": [
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344
+      ],
+      "smallest": 15.190305597725336,
+      "view": "-659.4 -289.9 1316.3 522.4",
+      "scale": 0.9800197159822798,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 4,
+      "beat": 7,
+      "width": 1920,
+      "height": 1080,
+      "diagram": 511.984375,
+      "cubes": {
+        "zip": 148.96299682930646,
+        "transfer": 148.96299682930658,
+        "manual": 148.96299682930658,
+        "pipelineChecks": 148.96299682930646,
+        "releaseApproval": 148.96299682930658,
+        "productionSmoke": 148.96299682930658
+      },
+      "major": [
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344
+      ],
+      "smallest": 15.190305597725336,
+      "view": "-659.4 -289.9 1316.3 522.4",
+      "scale": 0.9800197159822798,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 5,
+      "beat": 1,
+      "width": 1920,
+      "height": 1080,
+      "diagram": 511.984375,
+      "cubes": {
+        "observe": 148.96299682930658,
+        "releaseCheck": 148.86500383005682
+      },
+      "major": [
+        16.95434108649344,
+        16.95434108649344
+      ],
+      "smallest": 15.190305597725336,
+      "view": "-654.9 -286.5 1316.3 522.4",
+      "scale": 0.9800197159822798,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 5,
+      "beat": 7,
+      "width": 1920,
+      "height": 1080,
+      "diagram": 511.984375,
+      "cubes": {
+        "devTeam": 148.86500383005682,
+        "pr": 148.96299682930658,
+        "earlyChecks": 148.86500383005682,
+        "opsTeam": 148.86500383005682,
+        "observe": 148.96299682930658,
+        "releaseCheck": 148.86500383005682
+      },
+      "major": [
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344
+      ],
+      "smallest": 15.190305597725336,
+      "view": "-654.9 -286.5 1316.3 522.4",
+      "scale": 0.9800197159822798,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 6,
+      "beat": 1,
+      "width": 1920,
+      "height": 1080,
+      "diagram": 511.984375,
+      "cubes": {
+        "developer": 148.86500383005682,
+        "prod": 148.86500383005682
+      },
+      "major": [
+        16.95434108649344,
+        16.95434108649344
+      ],
+      "smallest": 15.190305597725336,
+      "view": "-661.5 -294.0 1316.3 522.4",
+      "scale": 0.9800197159822798,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 6,
+      "beat": 6,
+      "width": 1920,
+      "height": 1080,
+      "diagram": 511.984375,
+      "cubes": {
+        "customer": 152.8830756932357,
+        "ticket": 148.96299682930658,
+        "developer": 148.86500383005682,
+        "build": 148.86500383005682,
+        "test": 148.96299682930658,
+        "prod": 148.86500383005682
+      },
+      "major": [
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344
+      ],
+      "smallest": 15.190305597725336,
+      "view": "-661.5 -294.0 1316.3 522.4",
+      "scale": 0.9800197159822798,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 1,
+      "beat": 1,
+      "width": 1920,
+      "height": 1080,
+      "diagram": 511.984375,
+      "cubes": {
+        "step1B": 148.96299682930658
+      },
+      "major": [
+        16.95434108649344
+      ],
+      "smallest": 15.190305597725336,
+      "view": "-617.8 -289.9 1316.3 522.4",
+      "scale": 0.9800197159822798,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 1,
+      "beat": 6,
+      "width": 1920,
+      "height": 1080,
+      "diagram": 511.984375,
+      "cubes": {
+        "step1B": 148.96299682930658,
+        "step1A": 148.86498887614255,
+        "step1C": 148.86498887614266,
+        "step1F": 148.86498887614266,
+        "step1E": 148.96299682930658
+      },
+      "major": [
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344
+      ],
+      "smallest": 15.190305597725336,
+      "view": "-617.8 -289.9 1316.3 522.4",
+      "scale": 0.9800197159822798,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 2,
+      "beat": 1,
+      "width": 1920,
+      "height": 1080,
+      "diagram": 511.984375,
+      "cubes": {
+        "step2B": 148.96299682930658
+      },
+      "major": [
+        16.95434108649344
+      ],
+      "smallest": 15.190305597725336,
+      "view": "-659.4 -309.7 1316.3 522.4",
+      "scale": 0.9800197159822798,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 2,
+      "beat": 6,
+      "width": 1920,
+      "height": 1080,
+      "diagram": 511.984375,
+      "cubes": {
+        "step2B": 148.96299682930658,
+        "step2A": 148.86498887614255,
+        "step2C": 148.86498887614266,
+        "step2F": 148.86498887614266,
+        "step2E": 148.96299682930658
+      },
+      "major": [
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344
+      ],
+      "smallest": 15.190305597725336,
+      "view": "-659.4 -309.7 1316.3 522.4",
+      "scale": 0.9800197159822798,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 3,
+      "beat": 1,
+      "width": 1920,
+      "height": 1080,
+      "diagram": 511.984375,
+      "cubes": {
+        "step3A": 148.86498887614266
+      },
+      "major": [
+        16.95434108649344
+      ],
+      "smallest": 15.190305597725336,
+      "view": "-659.9 -289.9 1316.3 522.4",
+      "scale": 0.9800197159822798,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 3,
+      "beat": 6,
+      "width": 1920,
+      "height": 1080,
+      "diagram": 511.984375,
+      "cubes": {
+        "step3B": 148.96299682930658,
+        "step3A": 148.86498887614266,
+        "step3C": 148.86498887614266,
+        "step3F": 148.86498887614266,
+        "step3E": 148.96299682930658
+      },
+      "major": [
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344
+      ],
+      "smallest": 15.190305597725336,
+      "view": "-659.9 -289.9 1316.3 522.4",
+      "scale": 0.9800197159822798,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 4,
+      "beat": 1,
+      "width": 1920,
+      "height": 1080,
+      "diagram": 511.984375,
+      "cubes": {
+        "step4B": 148.96299682930658,
+        "step4A": 148.86498887614255
+      },
+      "major": [
+        16.95434108649344,
+        16.95434108649344
+      ],
+      "smallest": 15.190305597725336,
+      "view": "-658.2 -306.3 1316.3 522.4",
+      "scale": 0.9800197159822798,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 4,
+      "beat": 6,
+      "width": 1920,
+      "height": 1080,
+      "diagram": 511.984375,
+      "cubes": {
+        "step4B": 148.96299682930658,
+        "step4A": 148.86498887614255,
+        "step4C": 148.86498887614266,
+        "step4F": 148.86498887614266,
+        "step4E": 148.96299682930658
+      },
+      "major": [
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344
+      ],
+      "smallest": 15.190305597725336,
+      "view": "-658.2 -306.3 1316.3 522.4",
+      "scale": 0.9800197159822798,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 5,
+      "beat": 1,
+      "width": 1920,
+      "height": 1080,
+      "diagram": 511.984375,
+      "cubes": {
+        "step5A": 148.86498887614266
+      },
+      "major": [
+        16.95434108649344
+      ],
+      "smallest": 15.190305597725336,
+      "view": "-692.7 -289.9 1316.3 522.4",
+      "scale": 0.9800197159822798,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 5,
+      "beat": 6,
+      "width": 1920,
+      "height": 1080,
+      "diagram": 511.984375,
+      "cubes": {
+        "step5B": 148.96299682930658,
+        "step5A": 148.86498887614266,
+        "step5C": 148.86498887614266,
+        "step5F": 148.86498887614266,
+        "step5D": 148.86498887614266,
+        "step5E": 148.96299682930658
+      },
+      "major": [
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344
+      ],
+      "smallest": 15.190305597725336,
+      "view": "-692.7 -289.9 1316.3 522.4",
+      "scale": 0.9800197159822798,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 6,
+      "beat": 1,
+      "width": 1920,
+      "height": 1080,
+      "diagram": 511.984375,
+      "cubes": {
+        "step6A": 148.86498887614255,
+        "step6D": 148.86498887614255
+      },
+      "major": [
+        16.95434108649344,
+        16.95434108649344
+      ],
+      "smallest": 15.190305597725336,
+      "view": "-662.2 -309.8 1316.3 522.4",
+      "scale": 0.9800197159822798,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 6,
+      "beat": 6,
+      "width": 1920,
+      "height": 1080,
+      "diagram": 511.984375,
+      "cubes": {
+        "step6B": 148.96299682930658,
+        "step6A": 148.86498887614255,
+        "step6C": 148.86498887614266,
+        "step6D": 148.86498887614255,
+        "step6F": 148.86498887614266,
+        "step6E": 148.96299682930658
+      },
+      "major": [
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344
+      ],
+      "smallest": 15.190305597725336,
+      "view": "-662.2 -309.8 1316.3 522.4",
+      "scale": 0.9800197159822798,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 7,
+      "beat": 1,
+      "width": 1920,
+      "height": 1080,
+      "diagram": 511.984375,
+      "cubes": {
+        "step7A": 148.86498887614255
+      },
+      "major": [
+        16.95434108649344
+      ],
+      "smallest": 15.190305597725336,
+      "view": "-664.8 -286.4 1316.3 522.4",
+      "scale": 0.9800197159822798,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 7,
+      "beat": 6,
+      "width": 1920,
+      "height": 1080,
+      "diagram": 511.984375,
+      "cubes": {
+        "step7B": 148.96299682930658,
+        "step7A": 148.86498887614255,
+        "step7C": 148.86498887614266,
+        "step7F": 148.86498887614266,
+        "step7D": 148.86498887614255,
+        "step7E": 148.96299682930658
+      },
+      "major": [
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344,
+        16.95434108649344
+      ],
+      "smallest": 15.190305597725336,
+      "view": "-664.8 -286.4 1316.3 522.4",
+      "scale": 0.9800197159822798,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 1,
+      "beat": 1,
+      "width": 1440,
+      "height": 900,
+      "diagram": 415.984375,
+      "cubes": {
+        "developer": 133.6654072957865,
+        "prod": 133.6654072957865
+      },
+      "major": [
+        15.22324823465508,
+        15.22324823465508
+      ],
+      "smallest": 13.639326453014666,
+      "view": "-496.9 -269.1 920.5 472.7",
+      "scale": 0.8799565453557849,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 1,
+      "beat": 7,
+      "width": 1440,
+      "height": 900,
+      "diagram": 415.984375,
+      "cubes": {
+        "customer": 137.27322107550242,
+        "ticket": 133.7533948940793,
+        "developer": 133.6654072957865,
+        "build": 133.6654072957865,
+        "test": 133.7533948940793,
+        "prod": 133.6654072957865
+      },
+      "major": [
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508
+      ],
+      "smallest": 13.639326453014666,
+      "view": "-496.9 -269.1 920.5 472.7",
+      "scale": 0.8799565453557849,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 2,
+      "beat": 1,
+      "width": 1440,
+      "height": 900,
+      "diagram": 415.984375,
+      "cubes": {
+        "develop": 133.66539386871523,
+        "operate": 133.66539386871523,
+        "release": 133.7533948940793
+      },
+      "major": [
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508
+      ],
+      "smallest": 13.639326453014666,
+      "view": "-505.2 -261.6 920.5 472.7",
+      "scale": 0.8799565453557849,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 2,
+      "beat": 7,
+      "width": 1440,
+      "height": 900,
+      "diagram": 415.984375,
+      "cubes": {
+        "design": 133.7533948940793,
+        "plan": 133.66539386871523,
+        "develop": 133.66539386871523,
+        "validate": 133.66539386871523,
+        "operate": 133.66539386871523,
+        "release": 133.7533948940793
+      },
+      "major": [
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508
+      ],
+      "smallest": 13.639326453014666,
+      "view": "-505.2 -261.6 920.5 472.7",
+      "scale": 0.8799565453557849,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 3,
+      "beat": 1,
+      "width": 1440,
+      "height": 900,
+      "diagram": 415.984375,
+      "cubes": {
+        "rebuilt": 133.66539386871523,
+        "live": 133.7533948940793
+      },
+      "major": [
+        15.22324823465508,
+        15.22324823465508
+      ],
+      "smallest": 13.639326453014666,
+      "view": "-417.6 -266.9 920.5 472.7",
+      "scale": 0.8799565453557849,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 3,
+      "beat": 6,
+      "width": 1440,
+      "height": 900,
+      "diagram": 415.984375,
+      "cubes": {
+        "devEnv": 133.7533948940793,
+        "package": 133.66539386871523,
+        "testEnv": 133.66539386871523,
+        "staging": 133.66539386871523,
+        "live": 133.7533948940793
+      },
+      "major": [
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508
+      ],
+      "smallest": 13.639326453014666,
+      "view": "-417.6 -266.9 920.5 472.7",
+      "scale": 0.8799565453557849,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 4,
+      "beat": 1,
+      "width": 1440,
+      "height": 900,
+      "diagram": 415.984375,
+      "cubes": {
+        "zip": 133.7533948940793,
+        "transfer": 133.7533948940793,
+        "manual": 133.7533948940793
+      },
+      "major": [
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508
+      ],
+      "smallest": 13.639326453014666,
+      "view": "-461.5 -265.0 920.5 472.7",
+      "scale": 0.8799565453557849,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 4,
+      "beat": 7,
+      "width": 1440,
+      "height": 900,
+      "diagram": 415.984375,
+      "cubes": {
+        "zip": 133.7533948940793,
+        "transfer": 133.7533948940793,
+        "manual": 133.7533948940793,
+        "pipelineChecks": 133.7533948940793,
+        "releaseApproval": 133.7533948940793,
+        "productionSmoke": 133.7533948940793
+      },
+      "major": [
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508
+      ],
+      "smallest": 13.639326453014666,
+      "view": "-461.5 -265.0 920.5 472.7",
+      "scale": 0.8799565453557849,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 5,
+      "beat": 1,
+      "width": 1440,
+      "height": 900,
+      "diagram": 415.984375,
+      "cubes": {
+        "observe": 133.7533948940793,
+        "releaseCheck": 133.6654072957865
+      },
+      "major": [
+        15.22324823465508,
+        15.22324823465508
+      ],
+      "smallest": 13.639326453014666,
+      "view": "-457.0 -261.6 920.5 472.7",
+      "scale": 0.8799565453557849,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 5,
+      "beat": 7,
+      "width": 1440,
+      "height": 900,
+      "diagram": 415.984375,
+      "cubes": {
+        "devTeam": 133.6654072957865,
+        "pr": 133.7533948940793,
+        "earlyChecks": 133.6654072957865,
+        "opsTeam": 133.6654072957865,
+        "observe": 133.7533948940793,
+        "releaseCheck": 133.6654072957865
+      },
+      "major": [
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508
+      ],
+      "smallest": 13.639326453014666,
+      "view": "-457.0 -261.6 920.5 472.7",
+      "scale": 0.8799565453557849,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 6,
+      "beat": 1,
+      "width": 1440,
+      "height": 900,
+      "diagram": 415.984375,
+      "cubes": {
+        "developer": 133.6654072957865,
+        "prod": 133.6654072957865
+      },
+      "major": [
+        15.22324823465508,
+        15.22324823465508
+      ],
+      "smallest": 13.639326453014666,
+      "view": "-463.6 -269.1 920.5 472.7",
+      "scale": 0.8799565453557849,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 6,
+      "beat": 6,
+      "width": 1440,
+      "height": 900,
+      "diagram": 415.984375,
+      "cubes": {
+        "customer": 137.27322107550242,
+        "ticket": 133.7533948940793,
+        "developer": 133.6654072957865,
+        "build": 133.6654072957865,
+        "test": 133.7533948940793,
+        "prod": 133.6654072957865
+      },
+      "major": [
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508
+      ],
+      "smallest": 13.639326453014666,
+      "view": "-463.6 -269.1 920.5 472.7",
+      "scale": 0.8799565453557849,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 1,
+      "beat": 1,
+      "width": 1440,
+      "height": 900,
+      "diagram": 415.984375,
+      "cubes": {
+        "step1B": 133.7533948940793
+      },
+      "major": [
+        15.22324823465508
+      ],
+      "smallest": 13.639326453014666,
+      "view": "-419.8 -265.1 920.5 472.7",
+      "scale": 0.8799565453557849,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 1,
+      "beat": 6,
+      "width": 1440,
+      "height": 900,
+      "diagram": 415.984375,
+      "cubes": {
+        "step1B": 133.7533948940793,
+        "step1A": 133.66539386871523,
+        "step1C": 133.66539386871523,
+        "step1F": 133.66539386871523,
+        "step1E": 133.7533948940793
+      },
+      "major": [
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508
+      ],
+      "smallest": 13.639326453014666,
+      "view": "-419.8 -265.1 920.5 472.7",
+      "scale": 0.8799565453557849,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 2,
+      "beat": 1,
+      "width": 1440,
+      "height": 900,
+      "diagram": 415.984375,
+      "cubes": {
+        "step2B": 133.7533948940793
+      },
+      "major": [
+        15.22324823465508
+      ],
+      "smallest": 13.639326453014666,
+      "view": "-461.5 -284.8 920.5 472.7",
+      "scale": 0.8799565453557849,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 2,
+      "beat": 6,
+      "width": 1440,
+      "height": 900,
+      "diagram": 415.984375,
+      "cubes": {
+        "step2B": 133.7533948940793,
+        "step2A": 133.66539386871523,
+        "step2C": 133.66539386871523,
+        "step2F": 133.66539386871523,
+        "step2E": 133.7533948940793
+      },
+      "major": [
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508
+      ],
+      "smallest": 13.639326453014666,
+      "view": "-461.5 -284.8 920.5 472.7",
+      "scale": 0.8799565453557849,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 3,
+      "beat": 1,
+      "width": 1440,
+      "height": 900,
+      "diagram": 415.984375,
+      "cubes": {
+        "step3A": 133.66539386871523
+      },
+      "major": [
+        15.22324823465508
+      ],
+      "smallest": 13.639326453014666,
+      "view": "-462.0 -265.1 920.5 472.7",
+      "scale": 0.8799565453557849,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 3,
+      "beat": 6,
+      "width": 1440,
+      "height": 900,
+      "diagram": 415.984375,
+      "cubes": {
+        "step3B": 133.7533948940793,
+        "step3A": 133.66539386871523,
+        "step3C": 133.66539386871523,
+        "step3F": 133.66539386871523,
+        "step3E": 133.7533948940793
+      },
+      "major": [
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508
+      ],
+      "smallest": 13.639326453014666,
+      "view": "-462.0 -265.1 920.5 472.7",
+      "scale": 0.8799565453557849,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 4,
+      "beat": 1,
+      "width": 1440,
+      "height": 900,
+      "diagram": 415.984375,
+      "cubes": {
+        "step4B": 133.7533948940793,
+        "step4A": 133.66539386871523
+      },
+      "major": [
+        15.22324823465508,
+        15.22324823465508
+      ],
+      "smallest": 13.639326453014666,
+      "view": "-460.2 -281.4 920.5 472.7",
+      "scale": 0.8799565453557849,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 4,
+      "beat": 6,
+      "width": 1440,
+      "height": 900,
+      "diagram": 415.984375,
+      "cubes": {
+        "step4B": 133.7533948940793,
+        "step4A": 133.66539386871523,
+        "step4C": 133.66539386871523,
+        "step4F": 133.66539386871523,
+        "step4E": 133.7533948940793
+      },
+      "major": [
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508
+      ],
+      "smallest": 13.639326453014666,
+      "view": "-460.2 -281.4 920.5 472.7",
+      "scale": 0.8799565453557849,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 5,
+      "beat": 1,
+      "width": 1440,
+      "height": 900,
+      "diagram": 415.984375,
+      "cubes": {
+        "step5A": 133.66539386871523
+      },
+      "major": [
+        15.22324823465508
+      ],
+      "smallest": 13.639326453014666,
+      "view": "-494.8 -265.1 920.5 472.7",
+      "scale": 0.8799565453557849,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 5,
+      "beat": 6,
+      "width": 1440,
+      "height": 900,
+      "diagram": 415.984375,
+      "cubes": {
+        "step5B": 133.7533948940793,
+        "step5A": 133.66539386871523,
+        "step5C": 133.66539386871523,
+        "step5F": 133.66539386871523,
+        "step5D": 133.66539386871523,
+        "step5E": 133.7533948940793
+      },
+      "major": [
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508
+      ],
+      "smallest": 13.639326453014666,
+      "view": "-494.8 -265.1 920.5 472.7",
+      "scale": 0.8799565453557849,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 6,
+      "beat": 1,
+      "width": 1440,
+      "height": 900,
+      "diagram": 415.984375,
+      "cubes": {
+        "step6A": 133.66539386871523,
+        "step6D": 133.66539386871523
+      },
+      "major": [
+        15.22324823465508,
+        15.22324823465508
+      ],
+      "smallest": 13.639326453014666,
+      "view": "-464.2 -284.9 920.5 472.7",
+      "scale": 0.8799565453557849,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 6,
+      "beat": 6,
+      "width": 1440,
+      "height": 900,
+      "diagram": 415.984375,
+      "cubes": {
+        "step6B": 133.7533948940793,
+        "step6A": 133.66539386871523,
+        "step6C": 133.66539386871523,
+        "step6D": 133.66539386871523,
+        "step6F": 133.66539386871523,
+        "step6E": 133.7533948940793
+      },
+      "major": [
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508
+      ],
+      "smallest": 13.639326453014666,
+      "view": "-464.2 -284.9 920.5 472.7",
+      "scale": 0.8799565453557849,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 7,
+      "beat": 1,
+      "width": 1440,
+      "height": 900,
+      "diagram": 415.984375,
+      "cubes": {
+        "step7A": 133.66539386871523
+      },
+      "major": [
+        15.22324823465508
+      ],
+      "smallest": 13.639326453014666,
+      "view": "-466.9 -261.6 920.5 472.7",
+      "scale": 0.8799565453557849,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 7,
+      "beat": 6,
+      "width": 1440,
+      "height": 900,
+      "diagram": 415.984375,
+      "cubes": {
+        "step7B": 133.7533948940793,
+        "step7A": 133.66539386871523,
+        "step7C": 133.66539386871523,
+        "step7F": 133.66539386871523,
+        "step7D": 133.66539386871523,
+        "step7E": 133.7533948940793
+      },
+      "major": [
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508,
+        15.22324823465508
+      ],
+      "smallest": 13.639326453014666,
+      "view": "-466.9 -261.6 920.5 472.7",
+      "scale": 0.8799565453557849,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 1,
+      "beat": 1,
+      "width": 1280,
+      "height": 720,
+      "diagram": 320,
+      "cubes": {
+        "developer": 118.2880130669489,
+        "prod": 118.2880130669489
+      },
+      "major": [
+        13.471905877019317,
+        13.471905877019317
+      ],
+      "smallest": 12.070204687502857,
+      "view": "-454.0 -238.2 834.7 410.9",
+      "scale": 0.7787228830647004,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 1,
+      "beat": 7,
+      "width": 1280,
+      "height": 720,
+      "diagram": 320,
+      "cubes": {
+        "customer": 121.48076975809323,
+        "ticket": 118.36587822583442,
+        "developer": 118.2880130669489,
+        "build": 118.2880130669489,
+        "test": 118.36587822583442,
+        "prod": 118.2880130669489
+      },
+      "major": [
+        13.471905877019317,
+        13.471905877019317,
+        13.471905877019317,
+        13.471905877019317,
+        13.471905877019317
+      ],
+      "smallest": 12.070204687502857,
+      "view": "-454.0 -238.2 834.7 410.9",
+      "scale": 0.7787228830647004,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 2,
+      "beat": 1,
+      "width": 1280,
+      "height": 720,
+      "diagram": 320,
+      "cubes": {
+        "develop": 119.99011926564651,
+        "operate": 119.99011926564651,
+        "release": 120.06911692707058
+      },
+      "major": [
+        13.665761334462632,
+        13.665761334462632,
+        13.665761334462632
+      ],
+      "smallest": 12.243890212957849,
+      "view": "-456.4 -227.7 822.8 405.1",
+      "scale": 0.7899284008359903,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 2,
+      "beat": 7,
+      "width": 1280,
+      "height": 720,
+      "diagram": 320,
+      "cubes": {
+        "design": 120.06911692707058,
+        "plan": 119.99011926564651,
+        "develop": 119.99011926564651,
+        "validate": 119.99011926564651,
+        "operate": 119.99011926564651,
+        "release": 120.06911692707058
+      },
+      "major": [
+        13.665761334462632,
+        13.665761334462632,
+        13.665761334462632,
+        13.665761334462632,
+        13.665761334462632,
+        13.665761334462632
+      ],
+      "smallest": 12.243890212957849,
+      "view": "-456.4 -227.7 822.8 405.1",
+      "scale": 0.7899284008359903,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 3,
+      "beat": 1,
+      "width": 1280,
+      "height": 720,
+      "diagram": 320,
+      "cubes": {
+        "rebuilt": 117.72341672415041,
+        "live": 117.80092206103109
+      },
+      "major": [
+        13.407604945104206,
+        13.407604945104206
+      ],
+      "smallest": 12.012594025960416,
+      "view": "-376.7 -236.9 838.7 412.9",
+      "scale": 0.7750060661909945,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 3,
+      "beat": 6,
+      "width": 1280,
+      "height": 720,
+      "diagram": 320,
+      "cubes": {
+        "devEnv": 117.80092206103109,
+        "package": 117.72341672415041,
+        "testEnv": 117.72341672415041,
+        "staging": 117.72341672415041,
+        "live": 117.80092206103109
+      },
+      "major": [
+        13.407604945104206,
+        13.407604945104206,
+        13.407604945104206,
+        13.407604945104206,
+        13.407604945104206
+      ],
+      "smallest": 12.012594025960416,
+      "view": "-376.7 -236.9 838.7 412.9",
+      "scale": 0.7750060661909945,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 4,
+      "beat": 1,
+      "width": 1280,
+      "height": 720,
+      "diagram": 320,
+      "cubes": {
+        "zip": 120.06911692707052,
+        "transfer": 120.06911692707058,
+        "manual": 120.06911692707047
+      },
+      "major": [
+        13.665761334462632,
+        13.665761334462632,
+        13.665761334462632
+      ],
+      "smallest": 12.243890212957849,
+      "view": "-412.6 -231.2 822.8 405.1",
+      "scale": 0.7899284008359903,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 4,
+      "beat": 7,
+      "width": 1280,
+      "height": 720,
+      "diagram": 320,
+      "cubes": {
+        "zip": 120.06911692707052,
+        "transfer": 120.06911692707058,
+        "manual": 120.06911692707047,
+        "pipelineChecks": 120.06911692707052,
+        "releaseApproval": 120.06911692707058,
+        "productionSmoke": 120.06911692707047
+      },
+      "major": [
+        13.665761334462632,
+        13.665761334462632,
+        13.665761334462632,
+        13.665761334462632,
+        13.665761334462632,
+        13.665761334462632
+      ],
+      "smallest": 12.243890212957849,
+      "view": "-412.6 -231.2 822.8 405.1",
+      "scale": 0.7899284008359903,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 5,
+      "beat": 1,
+      "width": 1280,
+      "height": 720,
+      "diagram": 320,
+      "cubes": {
+        "observe": 116.85393258426961,
+        "releaseCheck": 116.77706203539651
+      },
+      "major": [
+        13.299822590183325,
+        13.299822590183325
+      ],
+      "smallest": 11.916026020106447,
+      "view": "-419.5 -233.4 845.5 416.2",
+      "scale": 0.768775872264932,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 5,
+      "beat": 7,
+      "width": 1280,
+      "height": 720,
+      "diagram": 320,
+      "cubes": {
+        "devTeam": 116.77706203539651,
+        "pr": 116.85393258426961,
+        "earlyChecks": 116.77706203539651,
+        "opsTeam": 116.77706203539651,
+        "observe": 116.85393258426961,
+        "releaseCheck": 116.77706203539651
+      },
+      "major": [
+        13.299822590183325,
+        13.299822590183325,
+        13.299822590183325,
+        13.299822590183325,
+        13.299822590183325,
+        13.299822590183325
+      ],
+      "smallest": 11.916026020106447,
+      "view": "-419.5 -233.4 845.5 416.2",
+      "scale": 0.768775872264932,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 6,
+      "beat": 1,
+      "width": 1280,
+      "height": 720,
+      "diagram": 320,
+      "cubes": {
+        "developer": 118.2880130669489,
+        "prod": 118.2880130669489
+      },
+      "major": [
+        13.471905877019317,
+        13.471905877019317
+      ],
+      "smallest": 12.070204687502857,
+      "view": "-420.7 -238.2 834.7 410.9",
+      "scale": 0.7787228830647004,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 6,
+      "beat": 6,
+      "width": 1280,
+      "height": 720,
+      "diagram": 320,
+      "cubes": {
+        "customer": 121.48076975809323,
+        "ticket": 118.36587822583442,
+        "developer": 118.2880130669489,
+        "build": 118.2880130669489,
+        "test": 118.36587822583442,
+        "prod": 118.2880130669489
+      },
+      "major": [
+        13.471905877019317,
+        13.471905877019317,
+        13.471905877019317,
+        13.471905877019317,
+        13.471905877019317
+      ],
+      "smallest": 12.070204687502857,
+      "view": "-420.7 -238.2 834.7 410.9",
+      "scale": 0.7787228830647004,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 1,
+      "beat": 1,
+      "width": 1280,
+      "height": 720,
+      "diagram": 320,
+      "cubes": {
+        "step1B": 119.36196319018404
+      },
+      "major": [
+        13.585276073619633
+      ],
+      "smallest": 12.171779141104295,
+      "view": "-373.4 -232.4 827.7 407.5",
+      "scale": 0.7852760736196319,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 1,
+      "beat": 6,
+      "width": 1280,
+      "height": 720,
+      "diagram": 320,
+      "cubes": {
+        "step1B": 119.36196319018404,
+        "step1A": 119.28343078987729,
+        "step1C": 119.28343078987734,
+        "step1F": 119.28343078987734,
+        "step1E": 119.36196319018404
+      },
+      "major": [
+        13.585276073619633,
+        13.585276073619633,
+        13.585276073619633,
+        13.585276073619633,
+        13.585276073619633
+      ],
+      "smallest": 12.171779141104295,
+      "view": "-373.4 -232.4 827.7 407.5",
+      "scale": 0.7852760736196319,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 2,
+      "beat": 1,
+      "width": 1280,
+      "height": 720,
+      "diagram": 320,
+      "cubes": {
+        "step2B": 120.06911692707058
+      },
+      "major": [
+        13.665761334462632
+      ],
+      "smallest": 12.243890212957849,
+      "view": "-412.6 -251.0 822.8 405.1",
+      "scale": 0.7899284008359903,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 2,
+      "beat": 6,
+      "width": 1280,
+      "height": 720,
+      "diagram": 320,
+      "cubes": {
+        "step2B": 120.06911692707058,
+        "step2A": 119.99011926564657,
+        "step2C": 119.99011926564651,
+        "step2F": 119.99011926564651,
+        "step2E": 120.06911692707058
+      },
+      "major": [
+        13.665761334462632,
+        13.665761334462632,
+        13.665761334462632,
+        13.665761334462632,
+        13.665761334462632
+      ],
+      "smallest": 12.243890212957849,
+      "view": "-412.6 -251.0 822.8 405.1",
+      "scale": 0.7899284008359903,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 3,
+      "beat": 1,
+      "width": 1280,
+      "height": 720,
+      "diagram": 320,
+      "cubes": {
+        "step3A": 119.28343078987729
+      },
+      "major": [
+        13.585276073619633
+      ],
+      "smallest": 12.171779141104295,
+      "view": "-415.6 -232.4 827.7 407.5",
+      "scale": 0.7852760736196319,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 3,
+      "beat": 6,
+      "width": 1280,
+      "height": 720,
+      "diagram": 320,
+      "cubes": {
+        "step3B": 119.36196319018404,
+        "step3A": 119.28343078987729,
+        "step3C": 119.28343078987723,
+        "step3F": 119.28343078987723,
+        "step3E": 119.36196319018404
+      },
+      "major": [
+        13.585276073619633,
+        13.585276073619633,
+        13.585276073619633,
+        13.585276073619633,
+        13.585276073619633
+      ],
+      "smallest": 12.171779141104295,
+      "view": "-415.6 -232.4 827.7 407.5",
+      "scale": 0.7852760736196319,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 4,
+      "beat": 1,
+      "width": 1280,
+      "height": 720,
+      "diagram": 320,
+      "cubes": {
+        "step4B": 120.06911692707058,
+        "step4A": 119.99011926564657
+      },
+      "major": [
+        13.665761334462632,
+        13.665761334462632
+      ],
+      "smallest": 12.243890212957849,
+      "view": "-411.4 -247.6 822.8 405.1",
+      "scale": 0.7899284008359903,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 4,
+      "beat": 6,
+      "width": 1280,
+      "height": 720,
+      "diagram": 320,
+      "cubes": {
+        "step4B": 120.06911692707058,
+        "step4A": 119.99011926564657,
+        "step4C": 119.99011926564651,
+        "step4F": 119.99011926564651,
+        "step4E": 120.06911692707058
+      },
+      "major": [
+        13.665761334462632,
+        13.665761334462632,
+        13.665761334462632,
+        13.665761334462632,
+        13.665761334462632
+      ],
+      "smallest": 12.243890212957849,
+      "view": "-411.4 -247.6 822.8 405.1",
+      "scale": 0.7899284008359903,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 5,
+      "beat": 1,
+      "width": 1280,
+      "height": 720,
+      "diagram": 320,
+      "cubes": {
+        "step5A": 119.28343078987729
+      },
+      "major": [
+        13.585276073619633
+      ],
+      "smallest": 12.171779141104295,
+      "view": "-448.4 -232.4 827.7 407.5",
+      "scale": 0.7852760736196319,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 5,
+      "beat": 6,
+      "width": 1280,
+      "height": 720,
+      "diagram": 320,
+      "cubes": {
+        "step5B": 119.36196319018404,
+        "step5A": 119.28343078987729,
+        "step5C": 119.28343078987734,
+        "step5F": 119.28343078987734,
+        "step5D": 119.28343078987729,
+        "step5E": 119.36196319018404
+      },
+      "major": [
+        13.585276073619633,
+        13.585276073619633,
+        13.585276073619633,
+        13.585276073619633,
+        13.585276073619633,
+        13.585276073619633
+      ],
+      "smallest": 12.171779141104295,
+      "view": "-448.4 -232.4 827.7 407.5",
+      "scale": 0.7852760736196319,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 6,
+      "beat": 1,
+      "width": 1280,
+      "height": 720,
+      "diagram": 320,
+      "cubes": {
+        "step6A": 119.99011926564657,
+        "step6D": 119.99011926564657
+      },
+      "major": [
+        13.665761334462632,
+        13.665761334462632
+      ],
+      "smallest": 12.243890212957849,
+      "view": "-415.4 -251.1 822.8 405.1",
+      "scale": 0.7899284008359903,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 6,
+      "beat": 6,
+      "width": 1280,
+      "height": 720,
+      "diagram": 320,
+      "cubes": {
+        "step6B": 120.06911692707058,
+        "step6A": 119.99011926564657,
+        "step6C": 119.99011926564651,
+        "step6D": 119.99011926564657,
+        "step6F": 119.99011926564651,
+        "step6E": 120.06911692707058
+      },
+      "major": [
+        13.665761334462632,
+        13.665761334462632,
+        13.665761334462632,
+        13.665761334462632,
+        13.665761334462632,
+        13.665761334462632
+      ],
+      "smallest": 12.243890212957849,
+      "view": "-415.4 -251.1 822.8 405.1",
+      "scale": 0.7899284008359903,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 7,
+      "beat": 1,
+      "width": 1280,
+      "height": 720,
+      "diagram": 320,
+      "cubes": {
+        "step7A": 119.99011926564657
+      },
+      "major": [
+        13.665761334462632
+      ],
+      "smallest": 12.243890212957849,
+      "view": "-418.0 -227.7 822.8 405.1",
+      "scale": 0.7899284008359903,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 7,
+      "beat": 6,
+      "width": 1280,
+      "height": 720,
+      "diagram": 320,
+      "cubes": {
+        "step7B": 120.06911692707058,
+        "step7A": 119.99011926564657,
+        "step7C": 119.99011926564651,
+        "step7F": 119.99011926564651,
+        "step7D": 119.99011926564657,
+        "step7E": 120.06911692707058
+      },
+      "major": [
+        13.665761334462632,
+        13.665761334462632,
+        13.665761334462632,
+        13.665761334462632,
+        13.665761334462632,
+        13.665761334462632
+      ],
+      "smallest": 12.243890212957849,
+      "view": "-418.0 -227.7 822.8 405.1",
+      "scale": 0.7899284008359903,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": true,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 1,
+      "beat": 1,
+      "width": 390,
+      "height": 844,
+      "diagram": 412,
+      "cubes": {
+        "developer": 90.52080134414204,
+        "prod": 90.52079566003619
+      },
+      "major": [
+        12.069439421338156,
+        12.069439421338156
+      ],
+      "smallest": 11.547920433996385,
+      "view": "-220.8 -306.8 464.4 553.0",
+      "scale": 0.7450271247739603,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": false,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 1,
+      "beat": 7,
+      "width": 390,
+      "height": 844,
+      "diagram": 412,
+      "cubes": {
+        "customer": 93.05388333698295,
+        "ticket": 90.52080134414204,
+        "developer": 90.52080134414204,
+        "build": 90.52079566003619,
+        "test": 90.52079566003619,
+        "prod": 90.52079566003619
+      },
+      "major": [
+        12.069439421338156,
+        12.069439421338156,
+        12.069439421338156,
+        12.069439421338156,
+        12.069439421338156
+      ],
+      "smallest": 11.547920433996385,
+      "view": "-220.8 -306.8 464.4 553.0",
+      "scale": 0.7450271247739603,
+      "problems": [
+        "Clipped text candidate",
+        "Clipped pill report",
+        "Clipped pill candidate"
+      ],
+      "horizontalOverflow": false,
+      "controlsFit": false,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 2,
+      "beat": 1,
+      "width": 390,
+      "height": 844,
+      "diagram": 412,
+      "cubes": {
+        "develop": 90.59530291979826,
+        "operate": 90.59529723569236,
+        "release": 90.59530291979826
+      },
+      "major": [
+        12.069439421338156,
+        12.069439421338156,
+        12.069439421338156
+      ],
+      "smallest": 11.547920433996385,
+      "view": "-239.4 -306.8 464.4 553.0",
+      "scale": 0.7450271247739603,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": false,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 2,
+      "beat": 7,
+      "width": 390,
+      "height": 844,
+      "diagram": 412,
+      "cubes": {
+        "design": 90.59530291979826,
+        "plan": 90.59530291979826,
+        "develop": 90.59530291979826,
+        "validate": 90.59529723569236,
+        "operate": 90.59529723569236,
+        "release": 90.59530291979826
+      },
+      "major": [
+        12.069439421338156,
+        12.069439421338156,
+        12.069439421338156,
+        12.069439421338156,
+        12.069439421338156,
+        12.069439421338156
+      ],
+      "smallest": 11.547920433996385,
+      "view": "-239.4 -306.8 464.4 553.0",
+      "scale": 0.7450271247739603,
+      "problems": [
+        "Clipped text passing",
+        "Clipped pill passing",
+        "Clipped pill deploy"
+      ],
+      "horizontalOverflow": false,
+      "controlsFit": false,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 3,
+      "beat": 1,
+      "width": 390,
+      "height": 844,
+      "diagram": 412,
+      "cubes": {
+        "rebuilt": 90.59529723569239,
+        "live": 90.59530291979829
+      },
+      "major": [
+        12.069439421338156,
+        12.069439421338156
+      ],
+      "smallest": 11.547920433996385,
+      "view": "-243.8 -302.5 464.4 553.0",
+      "scale": 0.7450271247739603,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": false,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 3,
+      "beat": 6,
+      "width": 390,
+      "height": 844,
+      "diagram": 412,
+      "cubes": {
+        "devEnv": 90.59530291979826,
+        "package": 90.59530291979826,
+        "testEnv": 90.59530291979826,
+        "staging": 90.59529723569239,
+        "live": 90.59530291979829
+      },
+      "major": [
+        12.069439421338156,
+        12.069439421338156,
+        12.069439421338156,
+        12.069439421338156,
+        12.069439421338156
+      ],
+      "smallest": 11.547920433996385,
+      "view": "-243.8 -302.5 464.4 553.0",
+      "scale": 0.7450271247739603,
+      "problems": [
+        "Clipped text same bytes",
+        "Clipped text approve",
+        "Clipped pill same bytes",
+        "Clipped pill approve"
+      ],
+      "horizontalOverflow": false,
+      "controlsFit": false,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 4,
+      "beat": 1,
+      "width": 390,
+      "height": 844,
+      "diagram": 412,
+      "cubes": {
+        "zip": 90.52080134414204,
+        "transfer": 90.52080134414204,
+        "manual": 90.52080134414204
+      },
+      "major": [
+        12.069439421338156,
+        12.069439421338156,
+        12.069439421338156
+      ],
+      "smallest": 11.547920433996385,
+      "view": "-220.8 -321.4 464.4 553.0",
+      "scale": 0.7450271247739603,
+      "problems": [
+        "Clipped text restart",
+        "Clipped pill upload",
+        "Clipped pill restart"
+      ],
+      "horizontalOverflow": false,
+      "controlsFit": false,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 4,
+      "beat": 7,
+      "width": 390,
+      "height": 844,
+      "diagram": 412,
+      "cubes": {
+        "zip": 90.52080134414204,
+        "transfer": 90.52080134414204,
+        "manual": 90.52080134414204,
+        "pipelineChecks": 90.52079566003619,
+        "releaseApproval": 90.52079566003619,
+        "productionSmoke": 90.52079566003619
+      },
+      "major": [
+        12.069439421338156,
+        12.069439421338156,
+        12.069439421338156,
+        12.069439421338156,
+        12.069439421338156,
+        12.069439421338156
+      ],
+      "smallest": 11.547920433996385,
+      "view": "-220.8 -321.4 464.4 553.0",
+      "scale": 0.7450271247739603,
+      "problems": [
+        "Clipped text restart",
+        "Clipped text pass only",
+        "Clipped pill upload",
+        "Clipped pill restart",
+        "Clipped pill pass only"
+      ],
+      "horizontalOverflow": false,
+      "controlsFit": false,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 5,
+      "beat": 1,
+      "width": 390,
+      "height": 844,
+      "diagram": 412,
+      "cubes": {
+        "observe": 90.52079566003616,
+        "releaseCheck": 90.52079566003616
+      },
+      "major": [
+        12.069439421338156,
+        12.069439421338156
+      ],
+      "smallest": 11.547920433996385,
+      "view": "-233.4 -301.0 464.4 553.0",
+      "scale": 0.7450271247739603,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": false,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 5,
+      "beat": 7,
+      "width": 390,
+      "height": 844,
+      "diagram": 412,
+      "cubes": {
+        "devTeam": 90.52080134414204,
+        "pr": 90.52080134414204,
+        "earlyChecks": 90.52080134414204,
+        "opsTeam": 90.52079566003616,
+        "observe": 90.52079566003616,
+        "releaseCheck": 90.52079566003616
+      },
+      "major": [
+        12.069439421338156,
+        12.069439421338156,
+        12.069439421338156,
+        12.069439421338156,
+        12.069439421338156,
+        12.069439421338156
+      ],
+      "smallest": 11.547920433996385,
+      "view": "-233.4 -301.0 464.4 553.0",
+      "scale": 0.7450271247739603,
+      "problems": [
+        "Clipped text run checks",
+        "Clipped text telemetry",
+        "Clipped pill run checks",
+        "Clipped pill telemetry"
+      ],
+      "horizontalOverflow": false,
+      "controlsFit": false,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 6,
+      "beat": 1,
+      "width": 390,
+      "height": 844,
+      "diagram": 412,
+      "cubes": {
+        "developer": 90.52080134414204,
+        "prod": 90.52079566003619
+      },
+      "major": [
+        12.069439421338156,
+        12.069439421338156
+      ],
+      "smallest": 11.547920433996385,
+      "view": "-220.8 -306.8 464.4 553.0",
+      "scale": 0.7450271247739603,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": false,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "software-delivery",
+      "step": 6,
+      "beat": 6,
+      "width": 390,
+      "height": 844,
+      "diagram": 412,
+      "cubes": {
+        "customer": 93.05388333698295,
+        "ticket": 90.52080134414204,
+        "developer": 90.52080134414204,
+        "build": 90.52079566003619,
+        "test": 90.52079566003619,
+        "prod": 90.52079566003619
+      },
+      "major": [
+        12.069439421338156,
+        12.069439421338156,
+        12.069439421338156,
+        12.069439421338156,
+        12.069439421338156
+      ],
+      "smallest": 11.547920433996385,
+      "view": "-220.8 -306.8 464.4 553.0",
+      "scale": 0.7450271247739603,
+      "problems": [
+        "Clipped text candidate",
+        "Clipped pill report",
+        "Clipped pill candidate"
+      ],
+      "horizontalOverflow": false,
+      "controlsFit": false,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 1,
+      "beat": 1,
+      "width": 390,
+      "height": 844,
+      "diagram": 412,
+      "cubes": {
+        "step1B": 90.59530860390413
+      },
+      "major": [
+        12.069439421338156
+      ],
+      "smallest": 11.547920433996385,
+      "view": "-233.4 -278.9 464.4 553.0",
+      "scale": 0.7450271247739603,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": false,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 1,
+      "beat": 6,
+      "width": 390,
+      "height": 844,
+      "diagram": 412,
+      "cubes": {
+        "step1B": 90.59530860390413,
+        "step1A": 90.5208070282479,
+        "step1C": 90.5208070282479,
+        "step1F": 90.52080134414203,
+        "step1E": 90.59530291979826
+      },
+      "major": [
+        12.069439421338156,
+        12.069439421338156,
+        12.069439421338156,
+        12.069439421338156,
+        12.069439421338156
+      ],
+      "smallest": 11.547920433996385,
+      "view": "-233.4 -278.9 464.4 553.0",
+      "scale": 0.7450271247739603,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": false,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 2,
+      "beat": 1,
+      "width": 390,
+      "height": 844,
+      "diagram": 412,
+      "cubes": {
+        "step2B": 93.37240164599868
+      },
+      "major": [
+        12.439413946018291
+      ],
+      "smallest": 11.90190840514096,
+      "view": "-232.6 -298.5 450.6 536.5",
+      "scale": 0.7678650583961909,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": false,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 2,
+      "beat": 6,
+      "width": 390,
+      "height": 844,
+      "diagram": 412,
+      "cubes": {
+        "step2B": 93.37240164599868,
+        "step2A": 93.29561631182816,
+        "step2C": 93.29561631182816,
+        "step2F": 93.29561045348271,
+        "step2E": 93.37239578765318
+      },
+      "major": [
+        12.439413946018291,
+        12.439413946018291,
+        12.439413946018291,
+        12.439413946018291,
+        12.439413946018291
+      ],
+      "smallest": 11.90190840514096,
+      "view": "-232.6 -298.5 450.6 536.5",
+      "scale": 0.7678650583961909,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": false,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 3,
+      "beat": 1,
+      "width": 390,
+      "height": 844,
+      "diagram": 412,
+      "cubes": {
+        "step3A": 91.44684701138483
+      },
+      "major": [
+        12.192911403583299
+      ],
+      "smallest": 11.66605720713217,
+      "view": "-216.2 -297.1 459.7 547.4",
+      "scale": 0.7526488520730432,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": false,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 3,
+      "beat": 6,
+      "width": 390,
+      "height": 844,
+      "diagram": 412,
+      "cubes": {
+        "step3B": 91.52211074814112,
+        "step3A": 91.44684701138483,
+        "step3C": 91.44684701138483,
+        "step3F": 91.44684126912975,
+        "step3E": 91.52210500588609
+      },
+      "major": [
+        12.192911403583299,
+        12.192911403583299,
+        12.192911403583299,
+        12.192911403583299,
+        12.192911403583299
+      ],
+      "smallest": 11.66605720713217,
+      "view": "-216.2 -297.1 459.7 547.4",
+      "scale": 0.7526488520730432,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": false,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 4,
+      "beat": 1,
+      "width": 390,
+      "height": 844,
+      "diagram": 412,
+      "cubes": {
+        "step4B": 90.59530860390413,
+        "step4A": 90.5208070282479
+      },
+      "major": [
+        12.069439421338156,
+        12.069439421338156
+      ],
+      "smallest": 11.547920433996385,
+      "view": "-249.9 -301.7 464.4 553.0",
+      "scale": 0.7450271247739603,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": false,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 4,
+      "beat": 6,
+      "width": 390,
+      "height": 844,
+      "diagram": 412,
+      "cubes": {
+        "step4B": 90.59530860390413,
+        "step4A": 90.5208070282479,
+        "step4C": 90.5208070282479,
+        "step4F": 90.52080134414203,
+        "step4E": 90.59530291979826
+      },
+      "major": [
+        12.069439421338156,
+        12.069439421338156,
+        12.069439421338156,
+        12.069439421338156,
+        12.069439421338156
+      ],
+      "smallest": 11.547920433996385,
+      "view": "-249.9 -301.7 464.4 553.0",
+      "scale": 0.7450271247739603,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": false,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 5,
+      "beat": 1,
+      "width": 390,
+      "height": 844,
+      "diagram": 412,
+      "cubes": {
+        "step5A": 90.5208070282479
+      },
+      "major": [
+        12.069439421338156
+      ],
+      "smallest": 11.547920433996385,
+      "view": "-231.2 -300.0 464.4 553.0",
+      "scale": 0.7450271247739603,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": false,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 5,
+      "beat": 6,
+      "width": 390,
+      "height": 844,
+      "diagram": 412,
+      "cubes": {
+        "step5B": 90.59530860390416,
+        "step5A": 90.5208070282479,
+        "step5C": 90.5208070282479,
+        "step5F": 90.52080134414206,
+        "step5D": 90.52080134414206,
+        "step5E": 90.59530291979826
+      },
+      "major": [
+        12.069439421338156,
+        12.069439421338156,
+        12.069439421338156,
+        12.069439421338156,
+        12.069439421338156,
+        12.069439421338156
+      ],
+      "smallest": 11.547920433996385,
+      "view": "-231.2 -300.0 464.4 553.0",
+      "scale": 0.7450271247739603,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": false,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 6,
+      "beat": 1,
+      "width": 390,
+      "height": 844,
+      "diagram": 412,
+      "cubes": {
+        "step6A": 90.53717503389552,
+        "step6D": 90.53716934876184
+      },
+      "major": [
+        12.071621821817091,
+        12.071621821817091
+      ],
+      "smallest": 11.550008533220057,
+      "view": "-241.6 -299.9 464.3 552.9",
+      "scale": 0.7451618408529069,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": false,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 6,
+      "beat": 6,
+      "width": 390,
+      "height": 844,
+      "diagram": 412,
+      "cubes": {
+        "step6B": 90.61169008095409,
+        "step6A": 90.53717503389552,
+        "step6C": 90.53717503389552,
+        "step6D": 90.53716934876184,
+        "step6F": 90.53716934876184,
+        "step6E": 90.61168439582042
+      },
+      "major": [
+        12.071621821817091,
+        12.071621821817091,
+        12.071621821817091,
+        12.071621821817091,
+        12.071621821817091,
+        12.071621821817091
+      ],
+      "smallest": 11.550008533220057,
+      "view": "-241.6 -299.9 464.3 552.9",
+      "scale": 0.7451618408529069,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": false,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 7,
+      "beat": 1,
+      "width": 390,
+      "height": 844,
+      "diagram": 412,
+      "cubes": {
+        "step7A": 90.5208070282479
+      },
+      "major": [
+        12.069439421338156
+      ],
+      "smallest": 11.547920433996385,
+      "view": "-231.2 -306.8 464.4 553.0",
+      "scale": 0.7450271247739603,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": false,
+      "transcriptClosed": true
+    },
+    {
+      "lesson": "jenkins",
+      "step": 7,
+      "beat": 6,
+      "width": 390,
+      "height": 844,
+      "diagram": 412,
+      "cubes": {
+        "step7B": 90.59530860390416,
+        "step7A": 90.5208070282479,
+        "step7C": 90.5208070282479,
+        "step7F": 90.52080134414206,
+        "step7D": 90.52080134414206,
+        "step7E": 90.59530291979826
+      },
+      "major": [
+        12.069439421338156,
+        12.069439421338156,
+        12.069439421338156,
+        12.069439421338156,
+        12.069439421338156,
+        12.069439421338156
+      ],
+      "smallest": 11.547920433996385,
+      "view": "-231.2 -306.8 464.4 553.0",
+      "scale": 0.7450271247739603,
+      "problems": [],
+      "horizontalOverflow": false,
+      "controlsFit": false,
+      "transcriptClosed": true
+    }
+  ],
+  "failures": [
+    "390×844 software-delivery/1 beat 7 Clipped text candidate",
+    "390×844 software-delivery/1 beat 7 Clipped pill report",
+    "390×844 software-delivery/1 beat 7 Clipped pill candidate",
+    "390×844 software-delivery/2 beat 7 Clipped text passing",
+    "390×844 software-delivery/2 beat 7 Clipped pill passing",
+    "390×844 software-delivery/2 beat 7 Clipped pill deploy",
+    "390×844 software-delivery/3 beat 6 Clipped text same bytes",
+    "390×844 software-delivery/3 beat 6 Clipped text approve",
+    "390×844 software-delivery/3 beat 6 Clipped pill same bytes",
+    "390×844 software-delivery/3 beat 6 Clipped pill approve",
+    "390×844 software-delivery/4 beat 1 Clipped text restart",
+    "390×844 software-delivery/4 beat 1 Clipped pill upload",
+    "390×844 software-delivery/4 beat 1 Clipped pill restart",
+    "390×844 software-delivery/4 beat 7 Clipped text restart",
+    "390×844 software-delivery/4 beat 7 Clipped text pass only",
+    "390×844 software-delivery/4 beat 7 Clipped pill upload",
+    "390×844 software-delivery/4 beat 7 Clipped pill restart",
+    "390×844 software-delivery/4 beat 7 Clipped pill pass only",
+    "390×844 software-delivery/5 beat 7 Clipped text run checks",
+    "390×844 software-delivery/5 beat 7 Clipped text telemetry",
+    "390×844 software-delivery/5 beat 7 Clipped pill run checks",
+    "390×844 software-delivery/5 beat 7 Clipped pill telemetry",
+    "390×844 software-delivery/6 beat 6 Clipped text candidate",
+    "390×844 software-delivery/6 beat 6 Clipped pill report",
+    "390×844 software-delivery/6 beat 6 Clipped pill candidate"
+  ],
+  "errors": []
+}

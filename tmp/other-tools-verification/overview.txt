@@ -1,0 +1,36 @@
+    {
+      short: "Overview", tag: "setup", title: "Compare platforms through one job",
+      body: [
+        "Ben copies YAML from one service into another and the new service rejects it. Asha lists what checkout 1.4.1 needs first: a pull request trigger, Node.js 24, a locked dependency install, a test result, and only the repository access the job needs.",
+        "Translate those requirements into the destination tool’s format and run <code>npm ci &amp;&amp; npm test</code>. Compare the results on the same commit, including whether the pull request links to the test log and any build output the job should retain.",
+      ],
+      note: ["key", "Every tool needs a trigger, compute, steps, and a result."],
+      changes: [["+", "Record the trigger, runtime, commands, outputs, and access"], ["+", "Verify the result against the commit under test"]],
+      nodes: {
+        A: ["file", "Copied config", "The destination rejects keys copied from a different CI system."],
+        B: ["file", "Requirements", "The requirements describe why the job runs, what it needs and what it must produce."],
+        C: ["gateway", "Pull request", "The review event starts a check for the proposed checkout change."],
+        F: ["worker", "Runner", "The runner supplies the environment for the Node.js 24 test job."],
+        E: ["file", "Tool config", "The destination configuration expresses the checkout test in the platform’s own syntax."],
+        D: ["log", "Test result", "The result links the executed test to the same commit under review."],
+      },
+      links: [["A", "B", "plan"], ["B", "C", "trigger"], ["C", "F", "assign"], ["F", "E", "translate"], ["E", "D", "verify"]],
+      workflow: {
+        beats: [
+          ["0 s", "Paste config"],
+          ["6 s", "List needs"],
+          ["12 s", "PR update"],
+          ["18 s", "Pick compute"],
+          ["28 s", "Save config", "jobs.test", ...otherToolsSnippets.circleJob, ".circleci/config.yml"],
+          ["45 s", "Review check"],
+        ],
+      },
+      frames: [
+        ["Copy fails", "Invalid", "Ben pasted another tool’s YAML and the destination rejected it.", "A", "A", "Unknown keys", "test", ["! Destination rejected the copied YAML before tests ran"], "down"],
+        ["Intent", "Listed", "List the trigger, runtime, commands, outputs, and access the job needs.", "AB", "AB", null, "test", ["# Plan the checkout job before choosing syntax"], "ok"],
+        ["Trigger", "Defined", "Choose a pull request event to start the test.", "ABC", "BC", null, "test", ["# Trigger: pull request update"], "ok"],
+        ["Compute", "Selected", "Choose a runner that supplies Node.js 24.", "ABCF", "CF", null, "test", ["# Runtime: Node.js 24"], "ok"],
+        ["Translate", "Valid", "Express the same test job using the destination tool’s own configuration.", "ABCFE", "FE", "Native config", "test", [], "ok"],
+        ["Evidence", "Passed", "Confirm that the test result is attached to the same commit.", "ABCFED", "ED", "Same commit", "test", ["PASS cart survives refresh", "# Result recorded for the tested commit"], "ok"],
+      ],
+    },
