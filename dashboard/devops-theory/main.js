@@ -27,7 +27,7 @@ const total = courses.reduce((sum, course) => sum + course.topics, 0);
 
 document.querySelector('#app').innerHTML = `<div class="window theory-library-window">
   <header class="topbar theory-library-top">
-    <a class="brand" href="#/" aria-label="DevOps Theory library">${icon('book', 20)} <span>DevOps <mark>Theory</mark></span></a>
+    <a class="brand" href="../#/devops" title="Back to dashboard" aria-label="Back to dashboard">${icon('book', 20)} <span>DevOps <mark>Theory</mark></span></a>
     <div class="topbar__right">
       <a class="btn btn--sm" href="../#/devops">${icon('left', 13)} DevOps dashboard</a>
       <button class="icon-btn" id="theme-btn" type="button" aria-label="Toggle dark mode"></button>

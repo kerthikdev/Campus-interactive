@@ -1,15 +1,16 @@
-// The CI/CD course: 30 sections, one topic each. Lessons live in ./lessons/ch*.js, each file
-// exporting { lessonId: lesson }.
+// The visible syllabus and archived bookmark share the original step renderer.
 import { OUTLINES } from './outlines.js';
-import { SECTIONS } from './sections.js';
-
-const modules = import.meta.glob('./lessons/ch*.js', { eager: true });
-const AUTHORED = Object.assign({}, ...Object.values(modules).map((m) => m.default));
+import { ARCHIVED_SECTION, PARTS, SECTIONS } from './sections.js';
+import { AUTHORED } from './lessons/catalog.js';
+import archived from './lessons/quality-gates-archive.js';
 
 const PALETTE = ['#d5b07a', '#2f86ce', '#4caf50', '#7c63d0', '#e8834d', '#2a9d8f', '#e3ae3c', '#d9577a', '#64728a', '#8c9a3c', '#a83a58', '#1f63a0'];
 
+const topicParts = new Map(PARTS.flatMap(([name, ids], index) =>
+  ids.map((id) => [id, { name, number: index + 1 }])));
+
 export const CHAPTERS = SECTIONS.map(([id, title, items], i) => ({
-  id, title, color: PALETTE[i % PALETTE.length], lessons: [[id, title]], items,
+  id, title, color: PALETTE[i % PALETTE.length], lessons: [[id, title]], items, part: topicParts.get(id),
 }));
 
 // A topic that only has an outline: one step per section, a simple you → shell → topic
@@ -56,7 +57,15 @@ CHAPTERS.forEach((ch, ci) => {
   });
 });
 
-export const lessonById = (id) => LESSONS.find((l) => l.id === id);
+const [archivedId, archivedTitle, archivedItems] = ARCHIVED_SECTION;
+const archivedLesson = {
+  ...archived[archivedId], id: archivedId, title: archivedTitle, archived: true,
+  chapter: { id: archivedId, title: archivedTitle, items: archivedItems },
+};
+const byId = new Map([...LESSONS, archivedLesson].map((lesson) => [lesson.id, lesson]));
+export const lessonById = (id) => byId.get(id);
+export const nextLessonAfter = (lesson) => lesson.archived ? lessonById('testing-in-ci') : LESSONS[LESSONS.indexOf(lesson) + 1];
+
 
 const CARRY = ['show', 'edges', 'flows', 'states', 'stats', 'badges', 'tags', 'crowds', 'labels', 'queues', 'zones', 'panels'];
 export function resolveStep(lesson, index) {

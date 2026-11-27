@@ -55,7 +55,7 @@ body { overflow-y: auto; }
 .pillx { font-size: 10px; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--line-strong); background: var(--card-2); color: var(--ink-2); }
 .course__chapters { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 16px 14px; font-size: 10.5px; }
 .course__chapters span { padding: 2px 7px; border-radius: 5px; background: var(--card-2); border: 1px solid var(--line); }
-.course__actions { margin-top: auto; display: flex; gap: 8px; padding: 12px 16px 16px; border-top: 1px dashed var(--line); }
+.course__actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px 16px; border-top: 1px dashed var(--line); }
 .course__actions .btn { text-decoration: none; }
 .course__actions .btn--primary { flex: 1; }
 

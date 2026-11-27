@@ -1,0 +1,189 @@
+[
+  {
+    "id": "ci-actions-matrix-cache",
+    "title": "GitHub Actions matrix and cache",
+    "level": "Intermediate",
+    "minutes": 110,
+    "scenario": "Maintain a small Node service across two supported runtime versions. Ship an understandable pull-request check and a reusable artifact.",
+    "architecture": "Push or PR → checkout → Node version matrix → tests\nlockfile → npm download cache · test results → artifact",
+    "requirements": [
+      "Create per-version matrix jobs and make the workflow pass actionlint.",
+      "Cache npm downloads against an existing lockfile.",
+      "Upload reports with unique artifact names per matrix job.",
+      "Record a controlled failing check and then fix it."
+    ],
+    "stretch": [
+      "Use a reusable workflow from a signed or reviewed ref.",
+      "Compare cold and warm examples."
+    ],
+    "deliverables": [
+      "Workflow file and green/red run links from a test repository.",
+      "A table of matrix outcomes and cache evidence."
+    ],
+    "rubric": [
+      "40% matrix and repeatable checks.",
+      "30% correct caching and artifacts.",
+      "30% readable failure evidence."
+    ],
+    "mistakes": [
+      "Using the same artifact name from concurrent upload jobs.",
+      "Skipping npm ci after a cache hit."
+    ],
+    "solution": "Split setup, install and tests into visible steps. Use the matrix version in the artifact name and pin action revisions appropriate to the repository."
+  },
+  {
+    "id": "ci-jenkins-multibranch",
+    "title": "Jenkins multibranch pipeline",
+    "level": "Intermediate",
+    "minutes": 120,
+    "scenario": "A service needs branch-level build and test results, with deployment reserved for main. Demonstrate branch discovery in a disposable Jenkins installation.",
+    "architecture": "Repository branches → multibranch scan → controller → labeled agent\nBuild → Test → main-only Deploy → post result",
+    "requirements": [
+      "Check in a declarative Jenkinsfile and configure a multibranch lab job.",
+      "Build and test from both main and a feature branch.",
+      "Show that only main reaches the deploy stage.",
+      "Add a post failure notification or explicit log message."
+    ],
+    "stretch": [
+      "Move common steps into a versioned shared library."
+    ],
+    "deliverables": [
+      "Jenkinsfile and sample results for two branches.",
+      "A diagram of controller, agent and credential boundaries."
+    ],
+    "rubric": [
+      "35% branch discovery.",
+      "35% correct gate and tests.",
+      "30% branch evidence and separation of duties."
+    ],
+    "mistakes": [
+      "Using branch conditions in an unrelated non-multibranch job.",
+      "Storing credentials directly in the Jenkinsfile."
+    ],
+    "solution": "Create the multibranch job, validate the Jenkinsfile with the declarative linter, assign a labeled agent, and use when { branch main } with proper Groovy quoting."
+  },
+  {
+    "id": "ci-gitlab-environments",
+    "title": "GitLab pipeline with environments",
+    "level": "Intermediate",
+    "minutes": 100,
+    "scenario": "A service owner needs visible staging and production release records. Add a test pipeline and leave production under explicit human control.",
+    "architecture": "Commit → build artifact → tests → staging → manual production\nGitLab eligible runner → job logs and environment records",
+    "requirements": [
+      "Validate .gitlab-ci.yml with build and test jobs.",
+      "Record automatic staging and manual production deployments.",
+      "Use distinct environments and a policy for protected variables.",
+      "Demonstrate an example rollback procedure against a previous test release."
+    ],
+    "stretch": [
+      "Demonstrate where needs changes the job graph."
+    ],
+    "deliverables": [
+      "YAML and pipeline evidence.",
+      "Environment history and documented rollback target."
+    ],
+    "rubric": [
+      "35% pipeline correctness.",
+      "35% production gate and environment history.",
+      "30% rollback procedure."
+    ],
+    "mistakes": [
+      "Calling a job production without setting environment.",
+      "Deploying a different artifact from the one tested."
+    ],
+    "solution": "Use a stable artifact and make the production job manual and blocking where that policy is desired. Record its relationship to staging and retain rollback assets."
+  },
+  {
+    "id": "ci-container-release",
+    "title": "Build, scan and publish a container",
+    "level": "Intermediate",
+    "minutes": 125,
+    "scenario": "Publish a repeatable container image for a test service, with scanning before promotion and traceable identity.",
+    "architecture": "Source → BuildKit multi-stage build → Trivy policy gate → test registry\nCommit tag + release tag → one tested digest",
+    "requirements": [
+      "Build from a multi-stage Dockerfile with a non-root runtime.",
+      "Set an explicit severity policy and archive the scanner report.",
+      "Publish only a passing image to an owned test repository.",
+      "Record its full digest and show that deployment refers to that digest."
+    ],
+    "stretch": [
+      "Publish an SPDX inventory for the same digest."
+    ],
+    "deliverables": [
+      "Dockerfile, build workflow and scan report.",
+      "Registry digest and policy evidence."
+    ],
+    "rubric": [
+      "35% reproducible build inputs.",
+      "35% quality gate and publish rules.",
+      "30% traceability."
+    ],
+    "mistakes": [
+      "Assuming a mutable tag is permanent.",
+      "Ignoring scanner acquisition errors."
+    ],
+    "solution": "Keep the build context minimal, scan the tested output, and gate promotion on a successful scan. Store build and scan evidence alongside the registry digest."
+  },
+  {
+    "id": "ci-cloud-oidc",
+    "title": "Replace static keys with cloud OIDC",
+    "level": "Advanced",
+    "minutes": 135,
+    "scenario": "A deployment job in a test repository uses a long-lived key. Move the workflow to short-lived role credentials with narrow trust.",
+    "architecture": "Ci job → trusted OIDC issuer → cloud identity exchange → limited deploy role\nRole policy → test resource only",
+    "requirements": [
+      "Create a role in a test account with a documented resource scope.",
+      "Constrain trust to the intended issuer, audience and repository/environment claims.",
+      "Give OIDC request permission only to the deployment job.",
+      "Verify an approved invocation and a denied invocation from a different branch or environment without printing tokens."
+    ],
+    "stretch": [
+      "Require an environment reviewer and collect audit events."
+    ],
+    "deliverables": [
+      "Redacted trust and permission policies.",
+      "Allowed/denied results and key removal checklist."
+    ],
+    "rubric": [
+      "40% restrictive trust.",
+      "30% limited role permissions.",
+      "30% audit and cleanup evidence."
+    ],
+    "mistakes": [
+      "Trusting every repository or branch.",
+      "Granting id-token: write to jobs that never deploy."
+    ],
+    "solution": "Check the provider’s OIDC guidance and set scoped trust and role permissions. Exercise the policy in the isolated account, inspect the resulting role identity, then remove unused static credentials."
+  },
+  {
+    "id": "ci-canary-rollback",
+    "title": "Canary rollout and rollback",
+    "level": "Advanced",
+    "minutes": 150,
+    "scenario": "Deploy a new version to a small test traffic share and demonstrate that a metric gate can stop the rollout.",
+    "architecture": "Client traffic → local test router → stable + canary Deployments\nCanary errors → metric gate → promote or revert",
+    "requirements": [
+      "Run stable and candidate versions in an isolated cluster.",
+      "Use a chosen weighted routing mechanism to send a small share to the candidate.",
+      "Define an error-rate threshold and observation window before starting.",
+      "Trigger a controlled unhealthy result, restore traffic to stable and verify recovery."
+    ],
+    "stretch": [
+      "Add an explicit feature flag to turn off risky behavior before redeploying."
+    ],
+    "deliverables": [
+      "Manifests, routing policy and change record.",
+      "Metrics, threshold decision and rollback evidence."
+    ],
+    "rubric": [
+      "35% correct routing and measured exposure.",
+      "35% meaningful gate and recovery.",
+      "30% traceable evidence."
+    ],
+    "mistakes": [
+      "Assuming Deployment replica counts alone enforce precise traffic weights.",
+      "Watching blended error rates that hide canary errors."
+    ],
+    "solution": "Use a router with explicit weights. Track candidate metrics separately, gate each traffic increase, and restore stable traffic when the tested threshold is crossed."
+  }
+]

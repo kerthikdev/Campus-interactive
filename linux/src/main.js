@@ -3,9 +3,14 @@ import { icon } from './icons.js';
 import { store, progress } from './store.js';
 import { CHAPTERS, LESSONS, lessonById, resolveStep } from './course.js';
 import { Stage } from './stage.js';
-import { renderLabs } from './labs.js';
+import { createPractice } from '../../shared/practice/shell.js';
+import { labAddress, practiceHome, practiceRoute } from '../../shared/practice/model.js';
+import { data, legacy } from './practice/data.js';
 import { theoryRouteFor } from './theory-map.js';
 import { renderPlayground, stopPlayground } from './playground.js';
+
+const renderCoursePractice = createPractice({ title: 'Linux', topics: LESSONS, store, data, legacy, playground: '#/play' });
+const legacyTopics = new Set(LESSONS.map(({ id }) => id));
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -34,7 +39,7 @@ $('#app').innerHTML = `
 <div class="window">
   <header class="topbar">
     <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open the course menu">${icon('menu', 18)}</button>
-    <a class="brand" href="#/" aria-label="Learn Linux — home">
+    <a class="brand" href="../#/devops" title="Back to dashboard" aria-label="Back to dashboard">
       <svg class="logo logo--term" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect x="2.5" y="4.5" width="27" height="23" rx="4" class="lt-bg"/><path d="M8 12l5 4-5 4" class="lt-prompt"/><path d="M15.5 21h8" class="lt-cursor"/></svg>
       <span>Learn <mark>Linux</mark></span>
     </a>
@@ -328,7 +333,7 @@ function renderStep() {
   if (!l) return;
   const i = state.step;
   const s = resolveStep(l, i);
-  $('#learn-practice').href = `#/practice/${l.id}?step=${i + 1}`;
+  $('#learn-practice').href = labAddress(null, { topic: l.id, step: i + 1 });
   const route = theoryRouteFor(l.id, s);
   const theory = $('#learn-theory');
   theory.hidden = !route;
@@ -502,10 +507,7 @@ function renderOther(view) {
         </section>`).join('')}</div>`;
     return;
   }
-  if (view === 'practice') {
-    const [path, query] = location.hash.split('?');
-    renderLabs(box, path.split('/').slice(2), new URLSearchParams(query));
-  }
+  if (view === 'practice') renderCoursePractice(box, practiceRoute(location.hash, { legacyTopics }));
   else if (view === 'play') renderPlayground(box);
 }
 
@@ -527,7 +529,7 @@ document.querySelector('.tabs').addEventListener('click', (e) => {
   const t = e.target.closest('.tab');
   if (!t) return;
   if (t.dataset.view === 'learn') location.hash = state.lesson ? `#/${state.lesson.id}/${state.step + 1}` : '#/';
-  else location.hash = `#/${t.dataset.view}`;
+  else location.hash = t.dataset.view === 'practice' ? practiceHome(store) : `#/${t.dataset.view}`;
 });
 
 // ---------------------------------------------------------------- search
@@ -596,10 +598,7 @@ function route() {
   if (/^#\/basics\/\d+\/\d+\/\d+$/.test(location.hash)) {
     history.replaceState(history.state, '', '#/basics/1');
   }
-  const practiceRoute = /^#\/practice(?:\/[\w-]+){0,2}$/;
-  const theoryRoute = /^#\/practice\/theory(?:\/m\d{2}(?:\/[\w-]+\/s\d+)?)?$/;
-  const practicePath = location.hash.split('?')[0];
-  if (practiceRoute.test(practicePath) || theoryRoute.test(practicePath)) {
+  if (practiceRoute(location.hash, { legacyTopics })) {
     setView('practice');
     renderTree();
     return;

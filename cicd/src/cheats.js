@@ -3,4 +3,6 @@ export const CHEATS = [
   ["GitHub Actions","github-actions",[["on: [push, pull_request]","triggers"],["runs-on: ubuntu-latest","runner"],["uses: actions/checkout@v4","get the code"],["${{ secrets.TOKEN }}","use a secret"],["strategy.matrix","many versions"]]],
   ["Jenkinsfile","jenkins",[["pipeline { agent any; stages { ... } }","declarative skeleton"],["stage('Test') { steps { sh 'make test' } }","a stage"],["withCredentials([...])","use a secret"],["post { failure { ... } }","on failure"]]],
   ["Strategies","deployment-strategies",[["Rolling","gradual replacement"],["Blue-green","flip traffic"],["Canary","small % first"],["Feature flag","release without deploy"]]],
+  ["Containers in CI","containers-ci",[["docker build -t ghcr.io/acme/web:$SHA .","build"],["docker push ghcr.io/acme/web:$SHA","push"],["trivy image --exit-code 1 --severity HIGH,CRITICAL IMG","scan"],["cache-from: type=gha","layer cache"]]],
+  ["Pipeline security","pipeline-security",[["permissions: contents: read","least privilege"],["uses: owner/action@<full-sha>","pin an action"],["cosign sign --yes IMG@DIGEST","sign"],["syft IMG -o spdx-json","SBOM"]]],
 ];

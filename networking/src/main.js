@@ -1,8 +1,15 @@
 import './styles.css';
+import { createPractice, renderPlaygroundUnavailable } from '../../shared/practice/shell.js';
+import { coursePracticeData, labAddress, practiceHome, practiceRoute } from '../../shared/practice/model.js';
 import { icon } from './icons.js';
 import { store, progress } from './store.js';
 import { CHAPTERS, LESSONS, GROUPS, lessonById, resolveStep } from './course.js';
 import { Stage } from './stage.js';
+
+const practiceData = coursePracticeData(import.meta.glob('./practice/{theory,labs,projects,quiz}.json', { eager: true, import: 'default' }));
+const renderCoursePractice = createPractice({
+  title: "Networking", topics: LESSONS, store, data: practiceData,
+});
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -32,13 +39,15 @@ $('#app').innerHTML = `
 <div class="window">
   <header class="topbar">
     <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open the course menu">${icon('menu', 18)}</button>
-    <a class="brand" href="#/" aria-label="Learn Networking — home">
+    <a class="brand" href="../#/devops" title="Back to dashboard" aria-label="Back to dashboard">
       <svg class="logo logo--net" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9v6M7 21v-4h18v4" class="ln-wire"/><circle cx="16" cy="7" r="4.5" class="ln-a"/><circle cx="7" cy="24" r="4.5" class="ln-b"/><circle cx="25" cy="24" r="4.5" class="ln-c"/></svg>
       <span>Learn <mark>Networking</mark></span>
     </a>
     <nav class="tabs" aria-label="Sections">
       <button class="tab" data-view="learn">${icon('book', 15)}<span>Learn</span></button>
-      <a class="btn btn--sm" href="../devops-theory/#/networking">${icon('book', 14)} Theory</a>
+      <button class="tab" data-view="practice">${icon('cog', 15)}<span>Practice</span></button>
+      <button class="tab" data-view="play">${icon('terminal', 15)}<span>Playground</span></button>
+      <button class="tab" data-view="cheats">${icon('grid', 15)}<span>Cheatsheets</span></button>
     </nav>
     <div class="topbar__right">
       <button class="search-trigger" id="search-open" aria-label="Search the course">
@@ -109,6 +118,7 @@ $('#app').innerHTML = `
       <section class="card learn-card">
         <span class="eyebrow">You’ll learn</span>
         <ul class="checklist" id="learn-list"></ul>
+            <a class="btn btn--sm learn-practice" id="learn-practice" href="#/practice/lab">Practice this step</a>
       </section>
     </aside>
 
@@ -244,6 +254,7 @@ function renderStep(instant = false) {
   if (!l) return;
   const i = state.step;
   const s = resolveStep(l, i);
+  $('#learn-practice').href = labAddress(null, { topic: l.id, step: i + 1 });
   progress.mark(l.id, i);
 
   stage.show({ ...s, panels: (s.panels || []).filter((p) => !p.term) }, { instant });
@@ -346,7 +357,7 @@ $('#full-btn').onclick = () => {
 
 // ---------------------------------------------------------------- other views
 
-const VIEWS = [];
+const VIEWS = ['play', 'cheats'];
 
 // [title, lesson to link, rows]
 const CHEATS = [
@@ -398,6 +409,8 @@ const CHEATS = [
 
 function renderOther(view) {
   const box = $('#other-view');
+  if (view === 'practice') { renderCoursePractice(box, practiceRoute(location.hash)); return; }
+  if (view === 'play') { renderPlaygroundUnavailable(box); return; }
   if (view === 'cheats') {
     box.innerHTML = `
       <section class="lesson-head"><div class="lesson-head__text"><h1>Cheatsheets</h1><p class="subtitle">The commands worth keeping at your fingertips.</p></div></section>
@@ -415,6 +428,7 @@ function setView(view) {
   document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('is-active', t.dataset.view === view));
   const learn = view === 'learn';
   document.body.classList.toggle('view-other', !learn);
+  document.body.classList.toggle('view-practice', view === 'practice');
   $('#learn-view').hidden = !learn;
   $('#guide').hidden = !learn;
   $('#other-view').hidden = learn;
@@ -425,7 +439,7 @@ document.querySelector('.tabs').addEventListener('click', (e) => {
   const t = e.target.closest('.tab');
   if (!t) return;
   if (t.dataset.view === 'learn') location.hash = state.lesson ? `#/${state.lesson.id}/${state.step + 1}` : '#/';
-  else location.hash = `#/${t.dataset.view}`;
+  else location.hash = t.dataset.view === 'practice' ? practiceHome(store) : `#/${t.dataset.view}`;
 });
 
 // ---------------------------------------------------------------- search
@@ -490,6 +504,11 @@ document.addEventListener('keydown', (e) => {
 // ---------------------------------------------------------------- routing: #/lesson-id/step
 
 function route() {
+  if (practiceRoute(location.hash)) {
+    setView('practice');
+    renderTree();
+    return;
+  }
   const m = /^#\/([\w-]+)(?:\/(\d+))?$/.exec(location.hash);
   if (m && VIEWS.includes(m[1])) {
     setView(m[1]);

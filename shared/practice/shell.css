@@ -1,0 +1,88 @@
+.view-practice .other-view { grid-column: 1 / -1; }
+@media (min-width: 1200px) { .view-practice .sidebar { display: none; } }
+.practice-shell { display: grid; gap: 14px; min-width: 0; }
+.practice-shell > *, .practice-shell .lab-content { min-width: 0; }
+.practice-toolbar { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.practice-toolbar h1 { margin: 0; font-size: 22px; }
+.practice-tabs {
+  display: flex; gap: 3px; align-items: center; max-width: 100%; min-width: 0;
+  width: max-content; overflow-x: auto; padding: 4px; border: 1px solid var(--line);
+  border-radius: 9px; background: var(--card); scrollbar-width: thin;
+}
+.practice-tabs button {
+  display: inline-flex; gap: 6px; align-items: center; padding: 6px 10px; min-height: 34px;
+  border: 1px solid transparent; border-radius: 6px; white-space: nowrap; font-weight: 700;
+}
+.practice-tabs button[aria-selected="true"] { color: var(--ink); background: var(--green); border-color: var(--green-ink); }
+.practice-tabs button:hover:not([aria-selected="true"]) { background: var(--card-2); }
+.practice-tabs button span, .practice-meta {
+  font-size: 10px; font-weight: 700; font-variant-numeric: tabular-nums;
+  border-radius: 999px; padding: 2px 6px; border: 1px solid var(--line-strong);
+  background: var(--sheet); color: var(--ink-2);
+}
+.practice-shell :focus-visible { outline: 2px solid var(--green-ink); outline-offset: 2px; }
+.practice-tabs button:focus-visible { outline-offset: -3px; }
+.practice-index, .practice-sheet { width: min(100%, 910px); margin-inline: auto; }
+.practice-index h2, .practice-sheet h2 { font-size: 20px; margin-block: 4px 10px; overflow-wrap: anywhere; }
+.practice-sheet { padding: clamp(14px, 3vw, 26px); }
+.practice-sheet h3 { font-size: 14px; margin-block: 20px 6px; }
+.practice-sheet > a:first-child, .practice-index > a:first-child, .practice-index p a { color: var(--green-ink); text-decoration: underline; text-underline-offset: 3px; }
+.practice-sheet__heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; }
+.practice-list, .practice-checklist { list-style: none; margin: 0; padding: 0; }
+.practice-list { display: grid; gap: 8px; }
+.practice-list__row { display: flex; align-items: center; gap: 10px; padding: 11px 13px; }
+.practice-list__row:hover { background: var(--card-2); border-color: var(--line-strong); }
+.practice-list__row div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.practice-list__row small { display: block; margin-top: 2px; color: var(--muted); }
+.practice-env { padding: 8px 10px; background: var(--sheet); border-left: 3px solid var(--green-ink); }
+.practice-steps { padding-inline-start: 24px; }
+.practice-steps li + li { margin-top: 12px; }
+.practice-steps li p { margin: 0 0 6px; }
+.practice-sheet pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 6px 0; padding: 9px; background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; }
+.practice-sheet pre code { border: 0; padding: 0; background: none; }
+.practice-code { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 6px; }
+.practice-code pre { flex: 1; min-width: 0; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.practice-sheet details { margin: 8px 0; border-bottom: 1px solid var(--line); padding-block: 6px; }
+.practice-sheet summary { font-weight: 700; cursor: pointer; }
+.practice-sheet > [data-practice-complete] { margin-top: 9px; }
+.practice-project__status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.practice-project__status select { color: var(--ink); background: var(--sheet); border: 1px solid var(--line-strong); padding: 6px 10px; font: inherit; border-radius: 5px; }
+.practice-checklist label, .practice-options label { display: flex; gap: 9px; align-items: baseline; padding: 6px 0; }
+.practice-shell input[type=checkbox], .practice-shell input[type=radio] { accent-color: var(--green-ink); flex: none; }
+.practice-question fieldset { border: 0; margin: 0 0 12px; padding: 0; min-width: 0; }
+.practice-question legend { font-weight: 700; font-size: 15px; }
+.practice-question legend small { display: block; color: var(--muted); margin: 6px 0; }
+.practice-options { display: grid; gap: 6px; margin: 8px 0; }
+.practice-options label { min-height: 40px; padding: 8px 10px; border: 1px solid var(--line-strong); border-radius: 6px; cursor: pointer; overflow-wrap: anywhere; }
+.practice-options label:has(input:checked) { background: var(--sheet); border-color: var(--green-ink); }
+.practice-feedback { padding: 8px 10px; border-left: 3px solid var(--line-strong); background: var(--sheet); white-space: pre-wrap; }
+.practice-feedback--correct { border-color: var(--green-ink); }
+.practice-feedback--incorrect { border-color: var(--red-ink); }
+.practice-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.practice-score { font-size: 23px; font-weight: 800; }
+@media (max-width: 959px) {
+  .window .topbar:has([data-view="practice"]) {
+    height: auto; min-height: 52px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: 50px auto; row-gap: 0; padding-bottom: 7px;
+  }
+  .window .topbar .tabs { display: flex; grid-column: 1 / -1; grid-row: 2; margin: 0; gap: 4px; overflow-x: auto; }
+  .window .topbar .tabs .tab { flex: 0 0 auto; padding-inline: 8px; }
+  .window .topbar .tabs .tab span { display: inline; }
+  .window .topbar .tabs .tab svg { display: none; }
+  .window .topbar .topbar__right { grid-column: 3; grid-row: 1; }
+}
+@media (max-width: 540px) {
+  .practice-toolbar { align-items: flex-start; flex-direction: column; gap: 5px; }
+  .practice-tabs button { padding-inline: 5px; gap: 4px; font-size: 12px; }
+  .practice-tabs button span { padding: 1px 4px; }
+  .practice-list__row { padding-inline: 10px; }
+}
+.learn-practice { margin: 6px 0 2px; }
+@media (max-width: 1199px) {
+  .topbar .course-theory-link { display: none; }
+}
+@media (max-width: 959px) {
+  .window .topbar .brand { min-width: 0; overflow: hidden; }
+  .window .topbar .brand > svg { flex-shrink: 0; }
+  .window .topbar .brand > span { overflow: hidden; text-overflow: ellipsis; }
+}

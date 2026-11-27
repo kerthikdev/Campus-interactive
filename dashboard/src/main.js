@@ -11,7 +11,8 @@ import * as LX from '../../linux/src/course.js';
 import * as NW from '../../networking/src/course.js';
 // every course made by scripts/create-course.mjs (Cloud, SRE, AI and DevOps courses 3–20)
 import { GENERATED } from './courses.generated.js';
-import { theoryReadKey, theoryProgress } from '../devops-theory/storage.js';
+import { practiceProgress, storageFor } from '../../shared/practice/model.js';
+import { projects as legacyLinuxProjects } from '../../linux/src/practice-data/index.json';
 
 // hand-built courses + generated ones
 const COURSES = [
@@ -61,7 +62,7 @@ const ui = { tab: read('hub:tab', 'cloud'), query: '' };
 
 // ------------------------------------------------------------------ stats
 const theoryId = (c) => c.id === 'lx' ? 'linux' : c.id === 'nw' ? 'networking' : c.id;
-const theoryLink = (c) => c.id === 'lx' ? './linux/#/practice/theory' : './devops-theory/#/' + theoryId(c);
+const theoryLink = (c) => c.id === 'lx' ? './linux/#/practice/theory/library' : './devops-theory/#/' + theoryId(c);
 
 function stats(c) {
   const progress = read(c.prefix + 'progress', {});
@@ -81,8 +82,7 @@ function stats(c) {
     lessons: lessons.length, stepsTotal, stepsDone, done, started, full, last, progress,
     pct: stepsTotal ? Math.round((stepsDone / stepsTotal) * 100) : 0,
     quizAnswered: quiz ? Object.keys(quiz).length : null,
-    theoryRead: c.group === 'devops' ? theoryProgress(read(theoryReadKey(theoryId(c)), [])) : null,
-    labsDone: c.id === 'lx' ? Object.values(read('lx:lab-progress', {}) ?? {}).filter((record) => record.completed).length : null,
+    ...practiceProgress(storageFor(c.prefix)).summary(c.id === 'lx' ? legacyLinuxProjects : []),
   };
 }
 
@@ -200,8 +200,10 @@ function courseCard(c, s, number) {
       <div><dt>Finished</dt><dd>${s.done} / ${s.lessons}</dd></div>
       <div><dt>Started</dt><dd>${s.started}</dd></div>
       <div><dt>Steps</dt><dd>${s.stepsDone} / ${s.stepsTotal}</dd></div>
-      ${s.labsDone != null ? `<div><dt>Labs done</dt><dd>${s.labsDone}</dd></div>` : ''}
-      ${s.theoryRead != null ? `<div><dt>Theory topics read</dt><dd>${s.theoryRead}</dd></div>` : ''}
+      <div><dt>Labs done</dt><dd>${s.labsDone}</dd></div>
+      <div><dt>Projects done</dt><dd>${s.projectsDone}</dd></div>
+      <div><dt>Quizzes passed</dt><dd>${s.quizzesPassed}</dd></div>
+      <div><dt>Theory read</dt><dd>${s.theoryRead}</dd></div>
       ${s.quizAnswered != null ? `<div><dt>Quiz answered</dt><dd>${s.quizAnswered}</dd></div>` : ''}
     </dl>
     <div class="course__tags">
@@ -212,6 +214,7 @@ function courseCard(c, s, number) {
     <div class="course__actions${c.group === 'devops' ? ' course__actions--theory' : ''}">
       <a class="btn btn--primary" href="${target}"><span>${s.started ? 'Continue' : 'Start course'}</span>${icon('right', 15)}</a>
       <a class="btn" href="${c.path}">${icon('book', 14)}<span>Open</span></a>
+      <a class="btn" href="${c.path}#/practice">${icon('cog', 14)}<span>Practice</span></a>
       ${c.group === 'devops' ? `<a class="btn" href="${theoryLink(c)}">${icon('file', 14)}<span>Theory</span></a>` : ''}
     </div>
   </article>`;

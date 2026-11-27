@@ -5,11 +5,17 @@
 // which packets ("flows") travel along which paths, plus per-node stats and badges.
 // The camera tweens its viewBox to fit whatever is visible.
 import { PATHS } from './icons.js';
+import { frameView, zoomView } from './diagram-camera.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const U = 34; // pixels per world unit
 const C30 = Math.cos(Math.PI / 6);
 const CHAR_W = 8.2; // JetBrains Mono at 13.5px — monospace makes pill widths predictable
+const LINK_LABEL_OFFSETS = [];
+for (let x = -144; x <= 144; x += 12) {
+  for (let y = -108; y <= 108; y += 12) LINK_LABEL_OFFSETS.push([x, y]);
+}
+LINK_LABEL_OFFSETS.sort(([ax, ay], [bx, by]) => Math.hypot(ax, ay) - Math.hypot(bx, by));
 
 export const iso = (x, y, z = 0) => [(x - y) * C30 * U, (x + y) * 0.5 * U - z * U];
 
@@ -65,7 +71,8 @@ function nestedIcon(parent, name, cx, cy, size) {
 }
 
 function pill(parent, text, cx, cy, cls = '', iconName) {
-  const w = text.length * CHAR_W + 26 + (iconName ? 20 : 0);
+  const enhanced = parent.ownerSVGElement?.classList.contains('has-interactive-diagram');
+  const w = text.length * (enhanced ? 8.9 : CHAR_W) + (enhanced ? 16 : 26) + (iconName ? 20 : 0);
   const g = el('g', { class: `pill ${cls}`, transform: `translate(${cx.toFixed(1)},${cy.toFixed(1)})` }, parent);
   el('rect', { x: -w / 2 + 2, y: -14 + 3, width: w, height: 28, rx: 14, class: 'pill__drop' }, g);
   el('rect', { x: -w / 2, y: -14, width: w, height: 28, rx: 14, class: 'pill__bg' }, g);
@@ -179,13 +186,13 @@ function roundPath(P, r) {
 let clipSeq = 0;
 
 // Node labels: long two-word names ("Load Balancer", "Web Server") wrap onto two lines.
-function setLabel(textEl, text) {
+function setLabel(textEl, text, labelLines) {
   textEl.textContent = '';
   const x = textEl.getAttribute('x');
   const words = String(text ?? '').split(' ');
-  const lines = text && text.length > 9 && words.length > 1
+  const lines = labelLines ?? (text && text.length > 9 && words.length > 1
     ? [words.slice(0, Math.ceil(words.length / 2)).join(' '), words.slice(Math.ceil(words.length / 2)).join(' ')]
-    : [text ?? ''];
+    : [text ?? '']);
   lines.forEach((line, i) => {
     const t = el('tspan', { x, dy: i ? '1.15em' : lines.length > 1 ? '-0.25em' : '0' }, textEl);
     t.textContent = line;
@@ -331,12 +338,14 @@ export class Stage {
     this.svg = svg;
     this.svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
     this.time = 0;
+    this.beatClock = 0;
+    this.speed = 1;
     this.paused = false;
     this.view = null; // current viewBox [x, y, w, h]
     this.target = null;
     this.layers = {};
     this.flows = [];
-    this.revealTimers = [];
+    this.motion = matchMedia('(prefers-reduced-motion: reduce)');
     this.lastTs = 0;
     this.loop = this.loop.bind(this);
     requestAnimationFrame(this.loop);
@@ -345,8 +354,17 @@ export class Stage {
   // Build the scene for a lesson: every node is created once, steps toggle them.
   load(lesson, { keepView = false } = {}) {
     this.lesson = lesson;
+    this.frames = [];
+    this.landscape = lesson.diagram === 'landscape';
+    this.interactive = Boolean(lesson.interactiveDiagram);
+    this.portrait = this.interactive && matchMedia('(max-width: 560px)').matches;
+    this.svg.classList.toggle('has-interactive-diagram', this.interactive);
+    this.svg.setAttribute('role', this.interactive ? 'group' : 'img');
     this.svg.innerHTML = '';
-    if (!keepView) this.view = null;
+    if (!keepView) {
+      this.view = null;
+      this.target = null;
+    }
     const L = this.layers;
     // arrowheads: one marker per edge style, ids unique per stage (several stages can exist)
     this.uid = this.uid || `s${++Stage.count}`;
@@ -358,6 +376,16 @@ export class Stage {
       el('path', { d: 'M0,0 L10,5 L0,10 z', class: `edge-head edge-head--${style}` }, m);
     }
     L.grid = el('g', { class: 'grid' }, this.svg);
+    this.gridMask = null;
+    if (lesson.gridFade) {
+      const gradient = el('radialGradient', { id: `${this.uid}-grid-fade` }, defs);
+      for (const [offset, opacity] of [['30%', 1], ['72%', 0.55], ['100%', 0]]) {
+        el('stop', { offset, 'stop-color': 'white', 'stop-opacity': opacity }, gradient);
+      }
+      const mask = el('mask', { id: `${this.uid}-grid-mask`, maskUnits: 'userSpaceOnUse' }, defs);
+      this.gridMask = el('rect', { fill: `url(#${gradient.id})` }, mask);
+      L.grid.setAttribute('mask', `url(#${mask.id})`);
+    }
     L.zones = el('g', { class: 'zones' }, this.svg);
     L.edges = el('g', { class: 'edges' }, this.svg);
     L.packets = el('g', { class: 'packets' }, this.svg);
@@ -372,7 +400,22 @@ export class Stage {
     }
     this.nodeEls = {};
     const entries = Object.entries(lesson.nodes).sort(([, a], [, b]) => a.x + a.y - (b.x + b.y));
-    for (const [id, n] of entries) this.nodeEls[id] = this.buildNode(id, n);
+    for (const [id, node] of entries) {
+      let n = node;
+      if (this.interactive) {
+        const kind = KINDS[node.kind] ?? KINDS.server;
+        n = { ...node, s: node.s ?? (kind.shape ? kind.s : 2.58) };
+        if (this.portrait) {
+          const [sx, sy] = iso(node.x, node.y);
+          // Turn the desktop lanes into columns while retaining their adjacency.
+          const px = sy * 0.89, py = sx * 0.87;
+          n.x = (px / (C30 * U) + py / (0.5 * U)) / 2;
+          n.y = (py / (0.5 * U) - px / (C30 * U)) / 2;
+          n.s *= 0.8;
+        }
+      }
+      this.nodeEls[id] = this.buildNode(id, n);
+    }
   }
 
   buildNode(id, n) {
@@ -400,7 +443,7 @@ export class Stage {
     let labelEl = null, clientLabel = null;
     if (kind.shape === 'client') {
       clientLabel = el('g', {}, deco);
-      if (n.label) pill(clientLabel, n.label, cx, bottomY + 20, 'pill--label', 'user');
+      if (n.label) pill(clientLabel, n.label, cx, bottomY + (this.interactive ? 16 : 20), 'pill--label', 'user');
     } else if (n.label === '') {
       // unlabelled (e.g. one of many small servers): icon only, scaled to the box
       nestedIcon(deco, n.icon ?? kind.icon, cx, cy - 2, Math.min(22, s * 9));
@@ -408,22 +451,22 @@ export class Stage {
       const small = s < 2.4;
       nestedIcon(deco, n.icon ?? kind.icon, cx, cy - (small ? 14 : 22), small ? 22 : 30);
       labelEl = el('text', { x: cx, y: cy + (small ? 10 : 14), 'text-anchor': 'middle', class: `node__label ${small ? 'node__label--sm' : ''}` }, deco);
-      setLabel(labelEl, n.label ?? id);
+      setLabel(labelEl, n.label ?? id, n.labelLines);
       if (n.sub) {
         const lines = labelEl.childNodes.length;
-        const st = el('text', { x: cx, y: cy + (small ? 26 : 32) + (lines > 1 ? 16 : 0), 'text-anchor': 'middle', class: 'node__sub' }, deco);
+        const st = el('text', { x: cx, y: cy + (small ? 26 : 32) + (lines > 1 ? 16 : 0) + (this.interactive ? 6 : 0), 'text-anchor': 'middle', class: 'node__sub' }, deco);
         st.textContent = n.sub;
       }
     }
-    // the down-state marker
-    const x = el('g', { class: 'node__x', transform: `translate(${cx},${cy})` }, g);
+    // Replace the node icon on failure so the label is still legible.
+    const markerY = labelEl ? cy - (s < 2.4 ? 14 : 22) : cy;
+    const x = el('g', { class: 'node__x', transform: `translate(${cx},${markerY})` }, g);
     el('circle', { r: 13 }, x);
     el('path', { d: 'M-5,-5 L5,5 M5,-5 L-5,5' }, x);
 
     const hud = el('g', { class: 'node__hud' }, g); // stats + badges, rebuilt per step
-    const bounds = { minX: iso(n.x - s / 2, n.y + s / 2)[0], maxX: iso(n.x + s / 2, n.y - s / 2)[0], minY: topY, maxY: bottomY };
     return {
-      g, hud, n, s, h, top: topY, cx, bottomY, bounds,
+      g, body, hud, n, s, h, top: topY, cx, bottomY,
       client: kind.shape === 'client', labelEl, clientLabel, labelText: n.label, fa: s / 2, fb: s / 2,
     };
   }
@@ -440,7 +483,6 @@ export class Stage {
     ne.cx = iso(n.x, n.y, h)[0];
     ne.bottomY = iso(n.x + a, n.y + b, 0)[1];
     ne.top = Math.min(topY, iso(n.x - a, n.y - b, h)[1]);
-    ne.bounds = { minX: iso(n.x - a, n.y + b)[0], maxX: iso(n.x + a, n.y - b)[0], minY: ne.top, maxY: ne.bottomY };
     ne.fa = a; ne.fb = b;
     if (label) pill(ne.deco, label, iso(n.x + a, n.y + b, 0)[0], ne.bottomY + 20, 'pill--label', 'users');
   }
@@ -462,8 +504,9 @@ export class Stage {
     // a box hides the ground behind it (screen-up): when an arrow touches a node's back
     // side, stop further out so the line and arrowhead stay visible
     const behind = ux + uy; // > 0: travelling towards the viewer
-    let ta = ext(a) + padA + (behind < 0 ? (a.h || 0) * 1.3 : 0);
-    let tb = ext(b) + padB + (behind > 0 ? (b.h || 0) * 1.3 : 0);
+    // Rounded world coordinates can give a level edge a tiny vertical slope.
+    let ta = ext(a) + padA + (behind < -0.01 ? (a.h || 0) * 1.3 : 0);
+    let tb = ext(b) + padB + (behind > 0.01 ? (b.h || 0) * 1.3 : 0);
     if (ta + tb > L - 0.4) { ta = 0; tb = 0; }
     return [iso(a.x + ux * ta, a.y + uy * ta), iso(b.x - ux * tb, b.y - uy * tb)];
   }
@@ -509,28 +552,57 @@ export class Stage {
     return k1 < k2 ? `${k1}|${k2}` : `${k2}|${k1}`;
   }
 
-  clearReveals() {
-    this.revealTimers.forEach((timer) => clearTimeout(timer));
-    this.revealTimers = [];
+  // Render all fixed-camera frames up front so the camera includes labels as well as nodes.
+  show(step, { instant = false, index } = {}) {
+    const { reveal = [], ...initial } = step;
+    this.frames = [initial, ...reveal.map((frame) => ({ ...initial, ...frame }))];
+    this.fixedBounds = null;
+    this.manualView = false;
+    this.finished = false;
+    this.lastScene = null;
+    if (step.fixedCamera && !this.interactive) {
+      this.svg.classList.add('is-measuring');
+      this.fixedBounds = this.sceneBounds(this.frames.flatMap((frame) => this.renderScene(frame)));
+    }
+    this.seek(index ?? (!this.interactive && this.motion.matches ? this.frames.length - 1 : 0), instant);
+    if (this.fixedBounds) this.svg.classList.remove('is-measuring');
   }
 
-  // Apply a resolved step (see resolveStep in course.js). A step may opt into a
-  // short staged reveal: this is useful for a first-time overview, where showing
-  // every layer at once hides the relationship learners should notice.
-  show(step, { instant = false } = {}) {
-    this.clearReveals();
-    this.currentStep = step;
-    const { reveal = [], ...initial } = step;
-    this.apply(initial, { instant });
-    for (const frame of reveal) {
-      const after = Math.max(0, Number(frame.after) || 0);
-      this.revealTimers.push(setTimeout(() => this.apply({ ...initial, ...frame }, { instant: false }), after));
-    }
+  seek(index, instant = !this.interactive) {
+    const frame = this.frames?.[index];
+    if (!frame) return;
+    this.beat = index;
+    this.finished = false;
+    this.beatClock = frame.after ?? 0;
+    this.apply(frame, { instant });
+    this.onBeat?.(index, this.frames.length, frame);
   }
 
   apply(step, { instant = false } = {}) {
+    const bounds = this.sceneBounds(this.renderScene(step));
+    if (this.interactive) {
+      const focus = this.nodeEls[step.selected ?? Object.keys(step.badges ?? {})[0] ?? Object.keys(step.tags ?? {})[0]];
+      this.fittedView = frameView(bounds, this.portrait, focus && [focus.cx, focus.top]);
+      if (!this.manualView) this.moveCamera(this.fittedView, instant || this.motion.matches);
+    } else {
+      this.fit(this.fixedBounds ?? bounds, instant || this.landscape || this.motion.matches);
+    }
+  }
+
+  renderScene(step) {
     const visible = new Set(step.show || []);
+    const visibleSlots = new Set([...visible].map((id) => this.nodeEls[id]?.n)
+      .filter(Boolean).map(({ x, y }) => `${x},${y}`));
     const labels = step.labels || {};
+    const focus = step.selected ?? Object.keys(step.badges ?? {})[0] ?? Object.keys(step.tags ?? {})[0];
+    const activeEdges = new Map();
+    if (this.interactive) {
+      this.activeRoutes = new Map();
+      for (const flow of step.flows ?? []) {
+        for (let i = 1; i < flow.path.length; i++) activeEdges.set(`${flow.path[i - 1]}|${flow.path[i]}`, flow.kind);
+      }
+    }
+    const edgeKeys = new Set();
     for (const [id, ne] of Object.entries(this.nodeEls)) {
       const label = labels[id] ?? ne.n.label;
       if (ne.users) {
@@ -541,12 +613,29 @@ export class Stage {
         if (ne.labelEl) setLabel(ne.labelEl, label);
         if (ne.clientLabel) {
           ne.clientLabel.innerHTML = '';
-          if (label) pill(ne.clientLabel, label, ne.cx, ne.bottomY + 20, 'pill--label', 'user');
+          if (label) pill(ne.clientLabel, label, ne.cx, ne.bottomY + (this.interactive ? 16 : 20), 'pill--label', 'user');
         }
       }
       const st = (step.states || {})[id];
-      ne.g.classList.toggle('is-hidden', !visible.has(id));
-      for (const c of ['is-dim', 'is-hot', 'is-down', 'is-ok', 'is-focus']) ne.g.classList.remove(c);
+      const hidden = !visible.has(id);
+      ne.g.classList.toggle('is-hidden', hidden);
+      if (this.interactive) {
+        ne.g.setAttribute('role', 'button');
+        ne.g.setAttribute('aria-label', label);
+        const changed = this.lastScene?.states?.[id] !== st || this.lastScene?.focus !== id;
+        ne.g.classList.toggle('is-arriving', !hidden && !this.lastScene?.visible.has(id));
+        ne.g.classList.toggle('is-pulsing', !hidden && focus === id && changed);
+        if (hidden) {
+          if (document.activeElement === ne.g) ne.g.blur();
+          ne.g.removeAttribute('tabindex');
+          ne.g.setAttribute('aria-hidden', 'true');
+        } else {
+          ne.g.setAttribute('tabindex', '0');
+          ne.g.removeAttribute('aria-hidden');
+        }
+      }
+      ne.g.classList.toggle('is-replaced', hidden && visibleSlots.has(`${ne.n.x},${ne.n.y}`));
+      for (const c of ['is-dim', 'is-hot', 'is-down', 'is-ok', 'is-focus', 'is-omitted']) ne.g.classList.remove(c);
       if (step.selected === id) ne.g.classList.add('is-focus');
       if (st && st !== 'focus') ne.g.classList.add(`is-${st}`);
       this.drawHud(ne, (step.stats || {})[id], (step.badges || {})[id], (step.tags || {})[id]);
@@ -579,9 +668,26 @@ export class Stage {
       const e = Array.isArray(raw) ? { from: raw[0], to: raw[1], style: raw[2], label: raw[3], tone: raw[4] } : raw;
       const a = this.endpoint(e.from), b = this.endpoint(e.to);
       if (!a || !b) continue;
-      const P = this.routed(a, b, e.route);
+      const P = this.routed(a, b, e.route ?? step.route);
       const style = e.style || 'base';
       const line = el('polyline', { points: pts(P), class: `edge edge--${style}` }, E);
+      if (this.interactive) {
+        line.dataset.from = e.from;
+        line.dataset.to = e.to;
+        const pair = `${e.from}|${e.to}`;
+        const key = `${pair}|${style}|${e.label ?? ''}`;
+        edgeKeys.add(key);
+        this.activeRoutes.set(pair, P);
+        if (!this.lastScene?.edges.has(key)) {
+          line.setAttribute('pathLength', '1');
+          line.classList.add('edge--revealing');
+        }
+        const kind = activeEdges.get(pair);
+        if (kind) {
+          line.classList.add('edge--active');
+          line.dataset.signal = kind;
+        }
+      }
       const heads = e.heads ?? 'end';
       if (heads !== 'none') line.setAttribute('marker-end', `url(#${this.uid}-${style})`);
       if (heads === 'both') line.setAttribute('marker-start', `url(#${this.uid}-${style})`);
@@ -593,7 +699,13 @@ export class Stage {
           if (l > bl) { bl = l; best = i; }
         }
         const p = P[best], q = P[best + 1], k = e.labelAt ?? 0.5;
-        pill(this.layers.labels, e.label, p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k - 20, `pill--flow pill--${e.tone || 'plain'}`);
+        const vertical = Math.abs(p[1] - q[1]) > Math.abs(p[0] - q[0]);
+        const offset = this.interactive ? (vertical ? 0 : e.labelBelow ? -68 : 20) : 20;
+        const { g } = pill(this.layers.labels, e.label, p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k - offset, `pill--flow pill--${e.tone || 'plain'}`);
+        if (this.interactive) {
+          g.dataset.from = e.from;
+          g.dataset.to = e.to;
+        }
       }
     }
 
@@ -617,15 +729,51 @@ export class Stage {
 
     // flows → packets (+ optional labels)
     this.layers.packets.innerHTML = '';
-    this.flows = (step.flows || []).map((f) => this.buildFlow(f)).filter(Boolean);
+    this.flows = this.interactive && this.motion.matches
+      ? [] : (step.flows || []).map((f) => this.buildFlow(f)).filter(Boolean);
     this.time = 0;
 
     // info panels floating in the scene
     const P = this.layers.panels;
     P.innerHTML = '';
-    for (const p of step.panels || []) extra.push(drawPanel(P, p));
+    for (const p of step.panels || []) {
+      if (!p.term) extra.push(drawPanel(P, p));
+    }
 
-    this.fit(visible, instant, extra);
+    if (this.landscape) extra.push(...this.placeLinkLabels(visible));
+    if (this.interactive) this.lastScene = { visible, edges: edgeKeys, states: step.states, focus };
+    for (const node of [...visible].map((id) => this.nodeEls[id]).filter(Boolean)) {
+      if (this.interactive) {
+        extra.push((node.body.querySelector('.node__outline') ?? node.body).getBBox());
+        extra.push(node.g.querySelector('.node__deco').getBBox());
+        if (node.hud.childElementCount) extra.push(node.hud.getBBox());
+      } else {
+        extra.push(node.g.getBBox());
+      }
+    }
+    for (const layer of this.interactive ? [E, Q] : [E, this.layers.labels, Q]) {
+      if (layer.childElementCount) extra.push(layer.getBBox());
+    }
+    return extra;
+  }
+
+  highlightNode(id) {
+    const active = this.nodeEls[id]?.g;
+    const focus = active && !active.classList.contains('is-hidden') ? id : undefined;
+    const neighbors = new Set([focus]);
+    for (const layer of [this.layers.edges, this.layers.labels]) {
+      for (const item of layer.children) {
+        const { from, to } = item.dataset;
+        const connected = focus && (from === focus || to === focus);
+        if (connected) neighbors.add(from === focus ? to : from);
+        item.classList.toggle('is-context-dim', Boolean(focus && !connected));
+        item.classList.toggle('is-connected', Boolean(connected));
+      }
+    }
+    for (const [node, { g }] of Object.entries(this.nodeEls)) {
+      g.classList.toggle('is-context-dim', Boolean(focus && !g.classList.contains('is-hidden') && !neighbors.has(node)));
+      g.classList.toggle('is-inspected', node === focus);
+    }
   }
 
   drawHud(ne, stats, badge, tag) {
@@ -661,7 +809,7 @@ export class Stage {
     // packets follow the same routed L-shapes as the links
     // (each point remembers which leg of the path it starts, so `kinds` still applies per leg)
     const points = [], legOf = [];
-    nodes.forEach((n, i) => {
+    if (!this.interactive) nodes.forEach((n, i) => {
       points.push(iso(n.x, n.y, 0.05)); legOf.push(i);
       const next = nodes[i + 1];
       // same path as the link between these two (if one is drawn), else the default L
@@ -676,6 +824,18 @@ export class Stage {
       segs.push({ a: points[i], b: points[i + 1], len, start: total, leg: legOf[i] });
       total += len;
     }
+    if (this.interactive) {
+      for (let leg = 0; leg < nodes.length - 1; leg++) {
+        const route = this.activeRoutes.get(`${f.path[leg]}|${f.path[leg + 1]}`) ?? this.trimmed(nodes[leg], nodes[leg + 1]);
+        for (let i = 1; i < route.length; i++) {
+          const a = route[i - 1], b = route[i];
+          const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+          segs.push({ a, b, len, start: total, leg });
+          total += len;
+        }
+      }
+    }
+    if (this.interactive && !segs.length) return null;
     const dur = f.dur ?? Math.max(900, (nodes.length - 1) * 900);
     const flow = {
       ...f, points, segs, total, dur,
@@ -735,34 +895,118 @@ export class Stage {
     }
   }
 
-  fit(visible, instant, extra = []) {
+  placeLinkLabels(visible) {
+    const occupied = [...visible].flatMap((id) => {
+      const node = this.nodeEls[id];
+      if (!node) return [];
+      // Shadows extend beyond the box and can hide labels that would fit beside it.
+      const solid = node.client ? node.body : node.body.querySelector('.node__outline') ?? node.body;
+      if (this.interactive) {
+        return [solid.getBBox(), node.g.querySelector('.node__deco').getBBox(),
+          ...(node.hud.childElementCount ? [node.hud.getBBox()] : [])];
+      }
+      return [solid.getBBox(), ...[...node.g.querySelectorAll('text')].map((text) => {
+        const box = text.getBBox();
+        const list = text.parentElement.transform?.baseVal;
+        const transform = list?.numberOfItems ? list.getItem(0) : null;
+        return { x: box.x + (transform?.matrix.e ?? 0), y: box.y + (transform?.matrix.f ?? 0),
+          width: box.width, height: box.height };
+      })];
+    });
+    const placed = [];
+    for (const label of [...this.layers.labels.children]) {
+      const transform = label.transform.baseVal.getItem(0).matrix;
+      const box = label.getBBox();
+      const x = transform.e, y = transform.f;
+      const slots = [[0, 0], [0, -24], [0, 24], [-30, -32], [30, -32], [0, -52], [0, 52], [-55, 25], [55, 25]];
+      if (this.interactive) slots.push(...LINK_LABEL_OFFSETS);
+      const slot = slots.find(([dx, dy]) => occupied.every((r) =>
+        box.x + x + dx + box.width + 4 <= r.x || r.x + r.width + 4 <= box.x + x + dx ||
+        box.y + y + dy + box.height + 4 <= r.y || r.y + r.height + 4 <= box.y + y + dy));
+      if (!slot) {
+        label.remove();
+        continue;
+      }
+      const [dx, dy] = slot;
+      label.setAttribute('transform', `translate(${x + dx},${y + dy})`);
+      const rect = { x: box.x + x + dx, y: box.y + y + dy, width: box.width, height: box.height };
+      occupied.push(rect);
+      if (this.interactive) placed.push(rect);
+    }
+    return placed;
+  }
+
+  sceneBounds(rects) {
     let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-    for (const r of extra) {
-      minX = Math.min(minX, r.minX); maxX = Math.max(maxX, r.maxX);
-      minY = Math.min(minY, r.minY); maxY = Math.max(maxY, r.maxY);
+    for (const r of rects) {
+      minX = Math.min(minX, r.minX ?? r.x);
+      minY = Math.min(minY, r.minY ?? r.y);
+      maxX = Math.max(maxX, r.maxX ?? r.x + r.width);
+      maxY = Math.max(maxY, r.maxY ?? r.y + r.height);
     }
-    for (const id of visible) {
-      const ne = this.nodeEls[id];
-      if (!ne) continue;
-      minX = Math.min(minX, ne.bounds.minX - 34);
-      maxX = Math.max(maxX, ne.bounds.maxX + 34);
-      minY = Math.min(minY, ne.top - 84);
-      maxY = Math.max(maxY, ne.bottomY + (ne.client ? 52 : 26));
-    }
-    if (!isFinite(minX)) [minX, minY, maxX, maxY] = [-200, -150, 200, 150];
-    let w = maxX - minX, h = maxY - minY;
-    const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
-    // never zoom in so far that a single node fills the stage
-    w = Math.max(w, 470);
-    h = Math.max(h, 300);
-    this.target = [cx - w / 2, cy - h / 2, w, h];
-    if (instant || !this.view) this.view = [...this.target];
+    if (!Number.isFinite(minX)) return [-200, -150, 200, 150];
+    return [minX, minY, maxX, maxY];
+  }
+
+  fit([minX, minY, maxX, maxY], instant) {
+    const w = Math.max(maxX - minX + 56, this.landscape ? 340 : 470);
+    const h = Math.max(maxY - minY + 44, this.landscape ? 170 : 300);
+    this.moveCamera([(minX + maxX - w) / 2, (minY + maxY - h) / 2, w, h], instant);
+  }
+
+  moveCamera(target, instant) {
+    this.target = target;
+    if (instant || !this.view) this.view = [...target];
     this.camFrom = [...this.view];
     this.camStart = performance.now();
+    this.updateView();
+  }
+
+  fitScene() {
+    if (!this.interactive || !this.fittedView) return;
+    this.manualView = false;
+    this.moveCamera(this.fittedView, this.motion.matches);
+  }
+
+  zoom(factor, anchor) {
+    if (!this.interactive || !this.view || !this.fittedView) return;
+    const [x, y, w, h] = this.view;
+    this.manualView = true;
+    this.moveCamera(zoomView(this.view, this.fittedView, factor, anchor ?? [x + w / 2, y + h / 2]), true);
+  }
+
+  pan(dx, dy) {
+    if (!this.interactive || !this.view) return;
+    const [x, y, w, h] = this.view;
+    this.manualView = true;
+    this.moveCamera([x + dx, y + dy, w, h], true);
+  }
+
+  moveBeat(delta) {
+    const index = this.beat + delta;
+    if (index < 0 || index >= this.frames.length) return;
+    this.setPaused(true);
+    this.seek(index);
+  }
+
+  setSpeed(speed) {
+    if ([0.5, 1, 1.5].includes(speed)) this.speed = speed;
+  }
+
+  updateView() {
+    this.svg.setAttribute('viewBox', this.view.map((v) => v.toFixed(1)).join(' '));
+    if (this.gridMask) {
+      const [x, y, width, height] = this.view;
+      for (const name of ['x', 'y', 'width', 'height']) {
+        const value = { x, y, width, height }[name];
+        this.gridMask.setAttribute(name, value);
+        this.gridMask.parentElement.setAttribute(name, value);
+      }
+    }
   }
 
   replay() {
-    if (this.currentStep) this.show(this.currentStep, { instant: true });
+    if (this.frames?.length) this.seek(0);
     else this.time = 0;
   }
 
@@ -772,7 +1016,6 @@ export class Stage {
 
   destroy() {
     this.dead = true;
-    this.clearReveals();
   }
 
   static count = 0;
@@ -781,14 +1024,28 @@ export class Stage {
     if (this.dead) return;
     const dt = this.lastTs ? Math.min(64, ts - this.lastTs) : 16;
     this.lastTs = ts;
-    if (!this.paused) this.time += dt;
-    if (this.target && this.view) {
-      const k = Math.min(1, (ts - this.camStart) / 750);
-      const e = 1 - Math.pow(1 - k, 3);
-      this.view = this.camFrom.map((v, i) => v + (this.target[i] - v) * e);
-      this.svg.setAttribute('viewBox', this.view.map((v) => v.toFixed(1)).join(' '));
+    if (!this.paused) {
+      const elapsed = this.interactive ? dt * this.speed : dt;
+      if (!this.motion.matches) this.time += elapsed;
+      this.beatClock += elapsed;
+      const next = this.frames?.[this.beat + 1];
+      if (next && this.beatClock >= next.after) this.seek(this.beat + 1);
+      if (this.interactive && !next && !this.finished && this.frames?.length > 1) {
+        const duration = this.frames[1].after;
+        if (this.beatClock >= this.frames[this.beat].after + duration) {
+          this.finished = true;
+          this.setPaused(true);
+          this.onFinish?.();
+        }
+      }
     }
-    if (this.flows.length) this.drawPackets();
+    if (this.target && this.view && this.view.some((value, i) => value !== this.target[i])) {
+      const k = Math.min(1, (ts - this.camStart) / (this.interactive ? 600 : 750));
+      const eased = 1 - Math.pow(1 - (this.interactive ? Math.max(0, k) : k), 3);
+      this.view = this.camFrom.map((v, i) => v + (this.target[i] - v) * eased);
+      this.updateView();
+    }
+    if (this.flows.length && (!this.interactive || !this.motion.matches)) this.drawPackets();
     requestAnimationFrame(this.loop);
   }
 }

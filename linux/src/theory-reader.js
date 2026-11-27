@@ -1,7 +1,7 @@
 import { icon } from './icons.js';
 import './theory.css';
 
-export function createTheoryReader({ modules, root, store, title, description, libraryHref, courseHref, loadModule, loadSearch, workspace = false }) {
+export function createTheoryReader({ modules, root, store, title, description, libraryHref, libraryLabel = 'All DevOps theory', courseHref, loadModule, loadSearch, workspace = false, autoRead = true }) {
   const cache = new Map();
   const allTopics = modules.flatMap((module) => module.parts.flatMap((part) =>
     part.topics.map((topic) => ({ ...topic, part, module }))));
@@ -40,6 +40,7 @@ export function createTheoryReader({ modules, root, store, title, description, l
   function home(seen) {
     const last = savedPosition(store.get('theory-last', null));
     return `<div class="theory-home">
+      <p class="theory-total" role="status">${seen.size} / ${allTopics.length} read</p>
       ${last ? `<section class="card theory-resume">
         <div><h2>Continue where you left off</h2><p>${esc(last.module.title)} · ${esc(last.title)}</p></div>
         <a class="btn btn--sm btn--primary" href="${address(last)}">Continue ${icon('right', 14)}</a>
@@ -65,8 +66,8 @@ export function createTheoryReader({ modules, root, store, title, description, l
     return `<div class="theory-crosslinks">
       <details><summary>Learn this</summary><ul>${module.related.map(({ id, title }) =>
         `<li><a href="#/${id}/1">${esc(title)}</a></li>`).join('')}</ul></details>
-      <details><summary>Practise this</summary><ul>${module.related.filter(({ count }) => count).map(({ id, title, count }) =>
-        `<li><a href="#/practice/${id}">${esc(title)} · ${count} labs</a></li>`).join('') || '<li><a href="#/practice">Browse labs</a></li>'}</ul></details>
+      <details><summary>Practise this</summary><ul>${module.related.filter(({ count }) => count).map(({ id, title, count, practiceHref }) =>
+        `<li><a href="${esc(practiceHref ?? `#/practice/lab?topic=${id}`)}">${esc(title)} · ${count} labs</a></li>`).join('') || '<li><a href="#/practice/lab">Browse labs</a></li>'}</ul></details>
     </div>`;
   }
 
@@ -84,8 +85,10 @@ export function createTheoryReader({ modules, root, store, title, description, l
   }
 
   function takeawayCard(notes) {
-    return notes?.takeaway ? `<section class="card theory-note theory-takeaway" data-takeaway>
-      <h3>Takeaway</h3><p>${esc(notes.takeaway)}</p>
+    const takeaways = notes?.takeaways ?? (notes?.takeaway ? [notes.takeaway] : []);
+    return takeaways.length ? `<section class="card theory-note theory-takeaway" data-takeaway>
+      <h3>${takeaways.length === 1 ? 'Takeaway' : 'Takeaways'}</h3>
+      ${takeaways.length === 1 ? `<p>${esc(takeaways[0])}</p>` : `<ul>${takeaways.map(takeaway => `<li>${esc(takeaway)}</li>`).join('')}</ul>`}
       ${notes.remember ? `<div class="theory-remember"><code>${esc(notes.remember)}</code>
         <button type="button" class="btn btn--sm" data-copy-theory aria-label="Copy the takeaway command">Copy</button></div>` : ''}
     </section>` : '';
@@ -120,7 +123,8 @@ export function createTheoryReader({ modules, root, store, title, description, l
           <h2 id="theory-topic-title"${workspace ? ' tabindex="-1"' : ''}>${esc(topic.title)}</h2>
           <div class="theory-reading__meta"><span>${topic.minutes} min read</span>
             ${workspace ? `<span>Topic ${topic.part.topics.findIndex(item => item.route === topic.route) + 1} of ${topic.part.topics.length}</span>` : ''}
-            <span id="theory-status" role="status">${finish.has(topic.route) ? '✓ Read' : 'In progress'}</span></div>
+            <span id="theory-status" role="status">${finish.has(topic.route) ? '✓ Read' : 'In progress'}</span>
+            ${workspace ? `<button type="button" class="btn btn--sm" data-mark-theory ${finish.has(topic.route) ? 'hidden' : ''}>Mark as read</button>` : ''}</div>
           ${workspace ? '' : links(topic.module)}
         </header>
         <div class="theory-prose">${body.html}</div>
@@ -182,7 +186,13 @@ export function createTheoryReader({ modules, root, store, title, description, l
   function markRead(box, topic) {
     const seen = readIds();
     seen.add(topic.route);
-    store.set('theory-read', [...seen]);
+    const persisted = store.get('theory-read', []);
+    store.set('theory-read', [...new Set([...(Array.isArray(persisted) ? persisted : []), topic.route])]);
+    const markButton = box.querySelector('[data-mark-theory]');
+    if (markButton) {
+      if (document.activeElement === markButton) box.querySelector('#theory-topic-title').focus({ preventScroll: true });
+      markButton.hidden = true;
+    }
     box.querySelector('#theory-status').textContent = '✓ Read';
     box.querySelectorAll('[data-theory-tick]').forEach(tick => {
       if (tick.dataset.theoryTick !== topic.route) return;
@@ -258,6 +268,10 @@ export function createTheoryReader({ modules, root, store, title, description, l
     const key = 'theory-scroll:' + topic.route;
     let scrollTimer;
     let completed = readIds().has(topic.route);
+    article.querySelector('[data-mark-theory]').addEventListener('click', () => {
+      completed = true;
+      markRead(box, topic);
+    }, { signal });
     let ready = false;
     let active;
     let stored = Number(store.get(key, 0));
@@ -287,13 +301,13 @@ export function createTheoryReader({ modules, root, store, title, description, l
       const next = atBottom ? headings.findLast(heading => heading.getBoundingClientRect().top < viewport.bottom) :
         headings.findLast(heading => heading.getBoundingClientRect().top <= viewport.top + 56);
       showHeading(next ?? headings[0]);
-      if (!completed && ready && !document.hidden && fraction >= .999) {
+      if (autoRead && !completed && ready && !document.hidden && fraction >= .999) {
         completed = true;
         markRead(box, topic);
       }
     }
 
-    title.focus({ preventScroll: true });
+    if (!document.activeElement?.matches('[role="tab"]')) title.focus({ preventScroll: true });
     const tree = box.querySelector('.theory-desktop-contents');
     if (tree.clientWidth) tree.querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'nearest' });
     currentScroller().scrollTop = stored;
@@ -352,7 +366,7 @@ export function createTheoryReader({ modules, root, store, title, description, l
     if (!toolbar) box.closest('.labs')?.classList.remove('labs--theory-topic');
     const controls = `<div class="theory-controls">
       <div><h2>${esc(title)}</h2><p>${esc(description)}</p>
-        ${libraryHref ? `<a class="theory-library-link" href="${esc(libraryHref)}">All DevOps theory ${icon('right', 12)}</a>` : ''}</div>
+        ${libraryHref ? `<a class="theory-library-link" href="${esc(libraryHref)}">${esc(libraryLabel)} ${icon('right', 12)}</a>` : ''}</div>
       <button type="button" class="btn btn--sm theory-contents-button">${icon('list', 14)} Contents</button>
       <div class="theory-search"><label for="theory-search">Search theory</label>
         <input id="theory-search" type="search" placeholder="${toolbar ? 'Search theory' : 'Search topics or commands…'}" autocomplete="off" />
@@ -360,7 +374,7 @@ export function createTheoryReader({ modules, root, store, title, description, l
       </div>
     </div>`;
     if (toolbar) toolbar.innerHTML = controls;
-    box.innerHTML = `<section class="theory" aria-label="Linux theory">
+    box.innerHTML = `<section class="theory" aria-label="${esc(title)}">
       <a class="theory-skip" href="#theory-reading">Skip to reading</a>
       ${toolbar ? '' : controls}
       <dialog class="card theory-drawer" aria-label="Theory contents">

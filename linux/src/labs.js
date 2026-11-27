@@ -1,6 +1,7 @@
 import { icon } from './icons.js';
 import { store } from './store.js';
-import { renderPractice as renderQuiz } from './practice.js';
+import { copyable, connectCopy } from '../../shared/practice/shell.js';
+import { labAddress } from '../../shared/practice/model.js';
 import { checkpointProgress, openLab, gradeLab } from './shell/checks.js';
 import { sections, projects } from './practice-data/index.json';
 import './labs.css';
@@ -12,7 +13,7 @@ const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (match) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[match]);
 const getProgress = () => store.get('lab-progress', {}) ?? {};
-const url = (id, lab) => '#/practice/' + id + (lab ? '/' + lab : '');
+const url = (id, lab) => labAddress(lab, { topic: id });
 const sessionKey = (lab) => 'lab-session:' + lab.id;
 const status = (lab, progress) => progress[lab.id]?.completed ? 'Done' : progress[lab.id]?.started ? 'In progress' : 'Not started';
 const sectionDone = (section, progress) => Object.values(progress).filter((record) => record.section === section && record.completed).length;
@@ -27,7 +28,7 @@ const tracks = [
   ['Course exercises', (lab) => !lab.kind],
 ];
 const labelFor = (lab) => tracks.find(([, contains]) => contains(lab))?.[0];
-const milestoneUrl = ({ section, id, goal }) => url(section, id) + (goal == null ? '' : '?goal=' + (goal + 1));
+const milestoneUrl = ({ section, id, goal }) => labAddress(id, { topic: section, goal: goal == null ? undefined : goal + 1 });
 
 function sectionList(sectionId, labId, labs, progress) {
   return sections.map((section, i) => {
@@ -85,68 +86,9 @@ function briefView(section, brief) {
     <a class="btn btn--sm" href="${esc(brief.learnLink)}">Review the lesson</a>
   </article>`;
 }
-function projectList(progress) {
-  return `<div class="lab-projects">${[...projects].sort((a, b) => Number(b.kind === 'capstone') - Number(a.kind === 'capstone')).map((project) => {
-    const capstone = project.kind === 'capstone';
-    const stageStatus = (stage) => stage.goal == null ? status(stage, progress) : progress[stage.id]?.goals?.[stage.goal] ? 'Done' :
-      progress[stage.id]?.goals?.slice(0, stage.goal).every(Boolean) && progress[stage.id]?.started ? 'In progress' : 'Not started';
-    const done = project.stages.filter((stage) => stageStatus(stage) === 'Done').length;
-    return `<article class="card lab-project">
-      <span class="eyebrow">${capstone ? 'Capstone' : 'Mini project'} · ${done}/${project.stages.length} ${capstone ? 'milestones' : 'practice stages'}</span>
-      <h2>${esc(project.title)}</h2><p>${esc(project.scenario)}</p>
-      ${capstone ? `<p class="lab-architecture">${esc(project.architecture)}</p>
-        <a class="btn btn--sm btn--primary" href="${milestoneUrl(project.stages.find((stage) => stageStatus(stage) !== 'Done') ?? project.stages[0])}">${done ? 'Open workspace' : 'Start capstone'}</a>` :
-        `<details><summary>Project requirements</summary><ul>${project.requirements.map((requirement) => `<li>${esc(requirement)}</li>`).join('')}</ul>
-         ${project.deliverable ? `<p>${esc(project.deliverable)}</p>` : ''}</details>`}
-      ${project.stages.length ? `<h3>${capstone ? 'Milestones and definition of done' : 'Related simulator practice'}</h3><ol>${project.stages.map((stage) => `<li>
-        <a href="${milestoneUrl(stage)}">${esc(stage.title)}</a>
-        <span class="lab-state lab-state--${slug(stageStatus(stage))}">${stageStatus(stage)}</span></li>`).join('')}</ol>` :
-        '<p>This project requires a separate Linux environment.</p>'}
-      ${capstone ? `<details><summary>What a real team would do next</summary><p>${esc(project.next)}</p></details>` : ''}
-    </article>`;
-  }).join('')}</div>`;
-}
-
-export async function renderLabs(box, path, options = new URLSearchParams()) {
-  const [sectionId = 'files', labId] = path;
-  const view = ['theory', 'projects', 'quiz'].includes(sectionId) ? sectionId : 'labs';
+export async function renderLinuxLab(content, sectionId, labId, options) {
   const progress = getProgress();
-  const topicView = view === 'theory' && Boolean(labId);
-  const head = `<header class="lesson-head lab-head">
-      <div class="lesson-head__text"><h1>Practice</h1><p class="subtitle">${view === 'theory' ? 'Read the course and explore related hands-on labs.' : 'Build Linux skills in a virtual terminal.'}</p></div>
-      <div class="lab-overall"><strong>${Object.values(progress).filter((record) => record.completed).length}</strong><span> labs done</span></div>
-    </header>`;
-  const tabs = `<nav class="lab-tabs" aria-label="Practice views">
-      ${[['Theory', '#/practice/theory', 'theory'], ['Labs', '#/practice', 'labs'], ['Projects', '#/practice/projects', 'projects'], ['Quiz', '#/practice/quiz', 'quiz']].map(([label, href, key]) =>
-        `<a class="btn btn--sm${view === key ? ' btn--primary' : ''}" href="${href}"${view === key ? ' aria-current="page"' : ''}>${label}</a>`).join('')}
-      <a class="btn btn--sm lab-play" href="#/play">${icon('terminal', 13)} Playground</a>
-    </nav>`;
-  box.innerHTML = `<div class="labs${topicView ? ' labs--theory-topic' : ''}">
-    ${topicView ? `<div class="theory-toolbar">${head}${tabs}<div class="theory-toolbar__tools"></div></div>` : head + tabs}
-    <div class="lab-content${view === 'quiz' ? ' lab-content--quiz' : ''}" aria-busy="true"></div>
-  </div>`;
-  const content = box.querySelector('.lab-content');
-  if (view === 'theory') {
-    try {
-      const { renderTheoryPane } = await import('./theory.js');
-      if (content.isConnected && !content.closest('[hidden]')) await renderTheoryPane(content, path.slice(1));
-    } catch {
-      content.removeAttribute('aria-busy');
-      content.innerHTML = '<p role="alert">Could not load Linux Theory. Reload the page to try again.</p>';
-    }
-    return;
-  }
-  if (view === 'quiz') {
-    renderQuiz(content);
-    content.removeAttribute('aria-busy');
-    return;
-  }
-  if (view === 'projects') {
-    content.innerHTML = projectList(progress);
-    content.removeAttribute('aria-busy');
-    return;
-  }
-
+  content.setAttribute('aria-busy', 'true');
   const section = sectionsById.get(sectionId) ?? sectionsById.get('files');
   let entries;
   try {
@@ -177,10 +119,10 @@ export async function renderLabs(box, path, options = new URLSearchParams()) {
   if (matchMedia('(min-width: 751px)').matches) catalog.open = true;
   const currentSection = content.querySelector('.lab-section--open');
   if (currentSection && catalog.open) catalog.querySelector('nav').scrollTop = Math.max(0, currentSection.offsetTop - catalog.querySelector('ol').offsetTop - 46);
-  if (lab) mountLab(content, lab, labs, section, box, options.get('goal'));
+  if (lab) mountLab(content, lab, labs, section, options.get('goal'));
 }
 
-function mountLab(content, lab, labs, section, box, requestedGoal) {
+function mountLab(content, lab, labs, section, requestedGoal) {
   const workspace = content.querySelector('.lab-workspace');
   const stored = store.get(sessionKey(lab), {}) ?? {};
   const capstone = lab.kind === 'capstone';
@@ -198,14 +140,14 @@ function mountLab(content, lab, labs, section, box, requestedGoal) {
   let shell = openLab(lab, variant);
   const next = labs[labs.indexOf(lab) + 1];
   const nextSection = sections.slice(sections.indexOf(section) + 1).find(({ count }) => count > 0);
-  const nextLink = next ? url(section.id, next.id) : nextSection ? url(nextSection.id) : '#/practice';
+  const nextLink = next ? url(section.id, next.id) : nextSection ? url(nextSection.id) : '#/practice/lab';
   workspace.innerHTML = `
     <section class="card lab-sheet lab-brief" aria-labelledby="lab-title">
       <div class="lab-brief__meta">
         <a href="${capstone ? '#/practice/projects' : url(section.id)}">${icon('left', 13)} ${esc(capstone ? 'Projects' : section.title)}</a>
         ${lab.transcripts || lab.kind ? `<span class="tag tag--technique">${lab.transcripts ? 'Guided simulation' : labelFor(lab)}</span>` : ''}
       </div>
-      <h2 id="lab-title">${esc(lab.title)}</h2><p>${esc(lab.brief ?? lab.scenario)}</p>
+      <h2 id="lab-title">${esc(lab.title)}</h2><p class="lab-state">${esc(lab.level)} · ${Math.max(10, lab.goals.length * 5)} min estimated</p><p>${esc(lab.brief ?? lab.scenario)}</p>
       ${project ? `<p class="lab-architecture">${esc(project.architecture)}</p>` : ''}
       ${lab.variantFixtures ? '<p class="lab-timer">Elapsed <time id="lab-timer" datetime="PT0S">0:00</time></p>' : ''}
       ${lab.budget ? '<p id="lab-budget" aria-live="polite"></p>' : ''}
@@ -220,13 +162,16 @@ function mountLab(content, lab, labs, section, box, requestedGoal) {
         <div id="lab-hint-text" aria-live="polite"></div>
         <button type="button" class="btn btn--sm" id="lab-hint">Show a nudge</button>
         <details class="lab-details"><summary>Verify and review</summary>
-          ${lab.verify.length ? `<h3>Verification commands</h3><pre>${esc(lab.verify.join('\n'))}</pre>` : ''}
+          ${lab.verify.length ? `<h3>Verification commands</h3>${copyable(lab.verify.join('\n'))}` : ''}
           <h3>Expected result</h3><pre>${esc(lab.expectedOutput)}</pre>
           ${lab.commonMistake ? `<h3>Common mistake</h3><pre>$ ${esc(lab.commonMistake.command)}${lab.commonMistake.message ? '\n' + esc(lab.commonMistake.message) : ''}\nExit ${lab.commonMistake.code}</pre>
             ${lab.commonMistake.unmetGoals?.length ? `<p>Goals still open</p><ul>${lab.commonMistake.unmetGoals.map(goal => `<li>${esc(goal)}</li>`).join('')}</ul>` : ''}` : ''}
           ${lab.requirements ? `<h3>Course requirements</h3><ol>${lab.requirements.map(({ text, checked }) => `<li>${esc(text)}
             ${checked ? '' : '<span class="lab-requirement-note">Complete separately</span>'}</li>`).join('')}</ol>` :
             lab.manual?.length ? `<h3>Discuss or try on a Linux machine</h3><ul>${lab.manual.map((item) => `<li>${esc(item)}</li>`).join('')}</ul>` : ''}
+        </details>
+        <details class="lab-details" id="lab-solution"><summary>Solution</summary>
+          ${copyable(lab.solution.join('\n'))}
         </details>
       </div>
     </details>
@@ -260,6 +205,7 @@ function mountLab(content, lab, labs, section, box, requestedGoal) {
     </form></dialog>`;
 
   const $ = (selector) => workspace.querySelector(selector);
+  connectCopy(workspace);
   if (matchMedia('(min-width: 751px)').matches) $('.lab-guide').open = true;
   const input = $('.lab-terminal textarea'), output = $('.lab-terminal__output');
   const hintGoal = $('#lab-hint-goal');
@@ -352,7 +298,6 @@ function mountLab(content, lab, labs, section, box, requestedGoal) {
       } else delete progress[lab.id];
       store.set('lab-progress', progress);
       content.querySelector('.lab-catalog ol').innerHTML = sectionList(section.id, lab.id, labs, progress);
-      box.querySelector('.lab-overall strong').textContent = Object.values(progress).filter((record) => record.completed).length;
     }
     $('.lab-goals').querySelectorAll('li').forEach((row, i) => {
       row.classList.toggle('lab-goal--done', goals[i]);
@@ -413,6 +358,12 @@ function mountLab(content, lab, labs, section, box, requestedGoal) {
     }
     submit(`crontab - <<'${marker}'\n${schedule}\n${marker}`);
     input.focus();
+  });
+  $('#lab-solution').addEventListener('toggle', (event) => {
+    if (!event.currentTarget.open) return;
+    hints = Object.fromEntries(lab.goals.map((_, index) => [index, 3]));
+    updateHint();
+    refresh(true);
   });
   $('.lab-terminal__form').addEventListener('submit', (event) => {
     event.preventDefault();
