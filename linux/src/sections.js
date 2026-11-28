@@ -1,6 +1,6 @@
 import { orderedSteps, topicOrder } from './lesson-order.js';
 
-// The 30 sections of the Linux course, in order. Each section is one topic (one lesson).
+// The 32 sections of the Linux course, in order. Each section is one topic (one lesson).
 // items = the sub-topics shown under it in the sidebar: [label, step index (0-based)].
 // Rules (enforced by tests/sections.test.mjs):
 //   - every item points at a real step, in ascending order, no two items on the same step
@@ -64,6 +64,10 @@ export const LEGACY_SECTIONS = [
     ['CPU', 1], ['Memory', 2], ['Disk', 3], ['Network', 4], ['Services', 5]]],
   ['webserver', 'Web Server Management', [
     ['Nginx', 1], ['Apache', 2], ['Reverse proxy', 3], ['HTTPS & TLS', 4]]],
+  ['namespaces', 'Linux Namespaces', [
+    ['lsns', 1], ['PID', 2], ['Mount', 3], ['Network', 4], ['UTS & IPC', 5], ['User', 6], ['unshare · nsenter', 7]]],
+  ['cgroups', 'Control Groups (cgroups)', [
+    ['Hierarchy', 1], ['Create & assign', 2], ['CPU', 3], ['Memory', 4], ['I/O', 5], ['PIDs', 6], ['systemd', 7], ['Monitor', 8]]],
   ['containers', 'Containers', [
     ['Docker', 1], ['Images & Dockerfiles', 2], ['Ports & volumes', 3], ['Docker Compose', 4], ['Podman', 5]]],
   ['automation', 'Linux Automation', [

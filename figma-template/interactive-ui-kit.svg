@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1024" viewBox="0 0 1440 1024" font-family="JetBrains Mono, monospace">
+  <!-- Background: Paper Light -->
+  <rect width="1440" height="1024" fill="#f4ebe0" />
+
+  <!-- Topbar -->
+  <rect width="1440" height="60" fill="#f9f2e8" stroke="#ddd3c5" stroke-width="1" />
+  <rect x="28" y="14" width="32" height="32" rx="8" fill="#cfe3b2" stroke="#1d1b18" stroke-width="1.5" />
+  <text x="72" y="35" font-size="15" font-weight="800" fill="#1d1b18">Orivian Campus V2 — Interactive UI Kit</text>
+  <rect x="1280" y="16" width="130" height="28" rx="99" fill="#cfe3b2" stroke="#1d1b18" stroke-width="1.5" />
+  <text x="1345" y="34" font-size="11" font-weight="700" text-anchor="middle" fill="#1d1b18">Paper &amp; Ink</text>
+
+  <!-- Section 1: Color Tokens (Light) -->
+  <text x="40" y="102" font-size="11" font-weight="700" fill="#6f6961" letter-spacing="1.2">01 / SURFACE &amp; INK TOKENS (LIGHT)</text>
+  <g transform="translate(40, 120)">
+    <rect x="0" y="0" width="120" height="64" rx="10" fill="#f4ebe0" stroke="#c6bbac" />
+    <text x="10" y="82" font-size="10" font-weight="700" fill="#1d1b18">--paper</text>
+    <text x="10" y="96" font-size="9" fill="#6f6961">#f4ebe0</text>
+
+    <rect x="136" y="0" width="120" height="64" rx="10" fill="#f9f2e8" stroke="#c6bbac" />
+    <text x="146" y="82" font-size="10" font-weight="700" fill="#1d1b18">--sheet</text>
+    <text x="146" y="96" font-size="9" fill="#6f6961">#f9f2e8</text>
+
+    <rect x="272" y="0" width="120" height="64" rx="10" fill="#f8f0e6" stroke="#c6bbac" />
+    <text x="282" y="82" font-size="10" font-weight="700" fill="#1d1b18">--card</text>
+    <text x="282" y="96" font-size="9" fill="#6f6961">#f8f0e6</text>
+
+    <rect x="408" y="0" width="120" height="64" rx="10" fill="#1d1b18" stroke="#1d1b18" />
+    <text x="418" y="82" font-size="10" font-weight="700" fill="#1d1b18">--ink</text>
+    <text x="418" y="96" font-size="9" fill="#6f6961">#1d1b18</text>
+
+    <rect x="544" y="0" width="120" height="64" rx="10" fill="#cfe3b2" stroke="#1d1b18" stroke-width="1.5" />
+    <text x="554" y="82" font-size="10" font-weight="700" fill="#1d1b18">--green</text>
+    <text x="554" y="96" font-size="9" fill="#6f6961">#cfe3b2</text>
+
+    <rect x="680" y="0" width="120" height="64" rx="10" fill="#fcdcbd" stroke="#e8b98b" />
+    <text x="690" y="82" font-size="10" font-weight="700" fill="#1d1b18">--orange</text>
+    <text x="690" y="96" font-size="9" fill="#6f6961">#fcdcbd</text>
+
+    <rect x="816" y="0" width="120" height="64" rx="10" fill="#e7ddf5" stroke="#c9b9e3" />
+    <text x="826" y="82" font-size="10" font-weight="700" fill="#1d1b18">--violet</text>
+    <text x="826" y="96" font-size="9" fill="#6f6961">#e7ddf5</text>
+
+    <rect x="952" y="0" width="120" height="64" rx="10" fill="#d6e5f6" stroke="#a9c5e8" />
+    <text x="962" y="82" font-size="10" font-weight="700" fill="#1d1b18">--blue</text>
+    <text x="962" y="96" font-size="9" fill="#6f6961">#d6e5f6</text>
+
+    <rect x="1088" y="0" width="120" height="64" rx="10" fill="#f8d5cf" stroke="#e5a196" />
+    <text x="1098" y="82" font-size="10" font-weight="700" fill="#1d1b18">--red</text>
+    <text x="1098" y="96" font-size="9" fill="#6f6961">#f8d5cf</text>
+  </g>
+
+  <!-- Section 2: Isometric Diagram Node Palette -->
+  <text x="40" y="264" font-size="11" font-weight="700" fill="#6f6961" letter-spacing="1.2">02 / SYSTEMS DIAGRAM NODE PALETTE (TOP / LEFT / RIGHT)</text>
+  <g transform="translate(40, 284)">
+    <g transform="translate(0, 0)">
+      <rect width="160" height="68" rx="10" fill="#f9f2e8" stroke="#ddd3c5" />
+      <rect x="12" y="12" width="28" height="28" rx="6" fill="#dce9f7" stroke="#46413b" stroke-width="1.5" />
+      <rect x="46" y="12" width="28" height="28" rx="6" fill="#c2d6ef" stroke="#46413b" stroke-width="1.5" />
+      <rect x="80" y="12" width="28" height="28" rx="6" fill="#a9c3e6" stroke="#46413b" stroke-width="1.5" />
+      <text x="12" y="56" font-size="10" font-weight="700" fill="#1d1b18">Server Node</text>
+    </g>
+    <g transform="translate(176, 0)">
+      <rect width="160" height="68" rx="10" fill="#f9f2e8" stroke="#ddd3c5" />
+      <rect x="12" y="12" width="28" height="28" rx="6" fill="#fde7b4" stroke="#46413b" stroke-width="1.5" />
+      <rect x="46" y="12" width="28" height="28" rx="6" fill="#f7d58d" stroke="#46413b" stroke-width="1.5" />
+      <rect x="80" y="12" width="28" height="28" rx="6" fill="#efc46e" stroke="#46413b" stroke-width="1.5" />
+      <text x="12" y="56" font-size="10" font-weight="700" fill="#1d1b18">DNS Node</text>
+    </g>
+    <g transform="translate(352, 0)">
+      <rect width="160" height="68" rx="10" fill="#f9f2e8" stroke="#ddd3c5" />
+      <rect x="12" y="12" width="28" height="28" rx="6" fill="#ebe2f7" stroke="#46413b" stroke-width="1.5" />
+      <rect x="46" y="12" width="28" height="28" rx="6" fill="#d6c7ee" stroke="#46413b" stroke-width="1.5" />
+      <rect x="80" y="12" width="28" height="28" rx="6" fill="#c3b0e4" stroke="#46413b" stroke-width="1.5" />
+      <text x="12" y="56" font-size="10" font-weight="700" fill="#1d1b18">Database Node</text>
+    </g>
+    <g transform="translate(528, 0)">
+      <rect width="160" height="68" rx="10" fill="#f9f2e8" stroke="#ddd3c5" />
+      <rect x="12" y="12" width="28" height="28" rx="6" fill="#e0f0d6" stroke="#46413b" stroke-width="1.5" />
+      <rect x="46" y="12" width="28" height="28" rx="6" fill="#c7e2b4" stroke="#46413b" stroke-width="1.5" />
+      <rect x="80" y="12" width="28" height="28" rx="6" fill="#afd496" stroke="#46413b" stroke-width="1.5" />
+      <text x="12" y="56" font-size="10" font-weight="700" fill="#1d1b18">Cache Node</text>
+    </g>
+    <g transform="translate(704, 0)">
+      <rect width="160" height="68" rx="10" fill="#f9f2e8" stroke="#ddd3c5" />
+      <rect x="12" y="12" width="28" height="28" rx="6" fill="#fde0c4" stroke="#46413b" stroke-width="1.5" />
+      <rect x="46" y="12" width="28" height="28" rx="6" fill="#f7c9a0" stroke="#46413b" stroke-width="1.5" />
+      <rect x="80" y="12" width="28" height="28" rx="6" fill="#efb47f" stroke="#46413b" stroke-width="1.5" />
+      <text x="12" y="56" font-size="10" font-weight="700" fill="#1d1b18">Load Balancer</text>
+    </g>
+    <g transform="translate(880, 0)">
+      <rect width="160" height="68" rx="10" fill="#f9f2e8" stroke="#ddd3c5" />
+      <rect x="12" y="12" width="28" height="28" rx="6" fill="#d6efea" stroke="#46413b" stroke-width="1.5" />
+      <rect x="46" y="12" width="28" height="28" rx="6" fill="#b6e0d8" stroke="#46413b" stroke-width="1.5" />
+      <rect x="80" y="12" width="28" height="28" rx="6" fill="#97d0c5" stroke="#46413b" stroke-width="1.5" />
+      <text x="12" y="56" font-size="10" font-weight="700" fill="#1d1b18">CDN Node</text>
+    </g>
+  </g>
+
+  <!-- Section 3: Course Card Component (Light) -->
+  <text x="40" y="400" font-size="11" font-weight="700" fill="#6f6961" letter-spacing="1.2">03 / COURSE CARD &amp; KPI COMPONENTS</text>
+  <g transform="translate(40, 420)">
+    <!-- Course Card -->
+    <rect width="380" height="290" rx="12" fill="#f8f0e6" stroke="#ddd3c5" stroke-width="1.5" />
+    <line x1="0" y1="76" x2="380" y2="76" stroke="#ddd3c5" />
+    <rect x="18" y="18" width="44" height="44" rx="11" fill="#f9f2e8" stroke="#1d1b18" stroke-width="1.5" />
+    <text x="76" y="34" font-size="9.5" font-weight="700" fill="#6f6961">TRACK 01</text>
+    <text x="76" y="54" font-size="18" font-weight="800" fill="#1d1b18">Linux Fundamentals</text>
+    <text x="18" y="104" font-size="11.5" fill="#34302b">Master filesystems, processes, systemd,</text>
+    <text x="18" y="122" font-size="11.5" fill="#34302b">permissions, and interactive shell labs.</text>
+
+    <!-- Progress bar -->
+    <rect x="18" y="142" width="344" height="8" rx="99" fill="#e6ddd0" stroke="#ddd3c5" />
+    <rect x="18" y="142" width="220" height="8" rx="99" fill="#7fc278" />
+
+    <!-- Pills -->
+    <rect x="18" y="168" width="84" height="22" rx="99" fill="#f3eadd" stroke="#c6bbac" />
+    <text x="60" y="183" font-size="10" text-anchor="middle" fill="#34302b">30 Topics</text>
+    <rect x="110" y="168" width="96" height="22" rx="99" fill="#f3eadd" stroke="#c6bbac" />
+    <text x="158" y="183" font-size="10" text-anchor="middle" fill="#34302b">Shell Labs</text>
+
+    <!-- Actions -->
+    <line x1="0" y1="224" x2="380" y2="224" stroke="#ddd3c5" stroke-dasharray="4 4" />
+    <rect x="18" y="238" width="230" height="36" rx="8" fill="#cfe3b2" stroke="#1d1b18" stroke-width="1.5" />
+    <text x="133" y="260" font-size="12" font-weight="700" text-anchor="middle" fill="#1d1b18">Continue Course →</text>
+    <rect x="258" y="238" width="104" height="36" rx="8" fill="#f9f2e8" stroke="#c6bbac" />
+    <text x="310" y="260" font-size="12" font-weight="600" text-anchor="middle" fill="#34302b">Theory</text>
+  </g>
+
+  <!-- Dark Mode Preview Card -->
+  <g transform="translate(460, 420)">
+    <rect width="520" height="290" rx="14" fill="#211e1a" stroke="#3a342c" stroke-width="1.5" />
+    <text x="24" y="34" font-size="10" font-weight="700" fill="#a3998b" letter-spacing="1">DARK MODE SURFACE (#211e1a)</text>
+
+    <rect x="24" y="54" width="220" height="84" rx="12" fill="#26231e" stroke="#3a342c" />
+    <text x="40" y="80" font-size="9.5" font-weight="700" fill="#a3998b">COMPLETED LABS</text>
+    <text x="40" y="114" font-size="24" font-weight="800" fill="#efe6d6">18 / 30</text>
+
+    <rect x="260" y="54" width="236" height="84" rx="12" fill="#28241f" stroke="#3a342c" />
+    <text x="276" y="80" font-size="9.5" font-weight="700" fill="#a3998b">ACTIVE STREAK</text>
+    <text x="276" y="114" font-size="24" font-weight="800" fill="#7fc278">12 Days</text>
+
+    <rect x="24" y="156" width="472" height="110" rx="12" fill="#28241f" stroke="#3a342c" />
+    <rect x="40" y="176" width="180" height="36" rx="8" fill="#3f4c2b" stroke="#efe6d6" stroke-width="1.5" />
+    <text x="130" y="198" font-size="12" font-weight="700" text-anchor="middle" fill="#efe6d6">Run Simulation</text>
+    <rect x="236" y="176" width="130" height="36" rx="8" fill="#4d3a28" stroke="#7a5a3c" />
+    <text x="301" y="198" font-size="12" font-weight="700" text-anchor="middle" fill="#ebd1ad">Pause Step</text>
+    <text x="40" y="242" font-size="11" fill="#a3998b">Font: JetBrains Mono · Paper/Ink/Terminal Visual Language</text>
+  </g>
+</svg>

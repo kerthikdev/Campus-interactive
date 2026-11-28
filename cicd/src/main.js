@@ -87,7 +87,7 @@ $('#app').innerHTML = `
         <div class="badges" id="badges"></div>
       </section>
 
-      <section class="card stage" id="stage-card">
+      <section class="card stage stage--medium" id="stage-card">
         <div class="stage__top">
           <div class="metrics" id="metrics"></div>
           <div class="stage__workflow-tools" id="stage-workflow-tools" hidden></div>
@@ -195,7 +195,7 @@ transcriptToggle.onclick = () => {
 };
 const portrait = matchMedia('(max-width: 560px)');
 portrait.addEventListener('change', () => {
-  if (!state.lesson?.interactiveDiagram) return;
+  if (!state.lesson) return;
   const index = stage.beat;
   const clock = stage.beatClock;
   const finished = stage.finished;
@@ -289,7 +289,7 @@ function openLesson(lesson, step) {
     const interactive = Boolean(lesson.interactiveDiagram);
     $('#stage-card').classList.toggle('stage--interactive', interactive);
     const transport = $('#stage-transport');
-    const workflow = lesson.id === 'github-actions' || lesson.id === 'gitlab-ci';
+    const workflow = ['github-actions', 'gitlab-ci', 'other-ci-tools'].includes(lesson.id);
     const workflowTools = $('#stage-workflow-tools');
     const controls = $('.stage__controls');
     transport.hidden = !interactive;
@@ -352,6 +352,15 @@ function renderStep(instant = false) {
   tag.textContent = TAGS[s.tag] || s.tag;
   $('#g-title').textContent = s.title;
   let body = s.body.map((p) => `<p>${p}</p>`).join('');
+  if (s.comparison) {
+    const { columns, rows } = s.comparison;
+    body += `<div class="tool-comparison" tabindex="0" role="region" aria-label="Tool comparison">
+      <table><caption>CI/CD tools at a glance</caption>
+      <thead><tr>${columns.map(column => `<th scope="col">${esc(column)}</th>`).join('')}</tr></thead>
+      <tbody>${rows.map(([tool, ...cells]) => `<tr><th scope="row">${esc(tool)}</th>${cells.map((cell, index) =>
+        `<td><span class="tool-comparison__field" aria-hidden="true">${esc(columns[index + 1])}</span>${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table></div>`;
+  }
   if (s.callout) {
     const c = CALLOUTS[s.callout.type] || CALLOUTS.key;
     body += `<div class="callout callout--${s.callout.type}"><span class="callout__icon">${icon(c.icon, 15)}</span><div><span class="eyebrow">${c.label}</span><p>${s.callout.text}</p></div></div>`;
@@ -359,20 +368,13 @@ function renderStep(instant = false) {
   if (s.changes?.length) {
     body += `<span class="eyebrow changes__title">What changed</span><ul class="changes">${s.changes.map((c) => `<li><b class="op op--${{ '+': 'add', '-': 'rem', '~': 'mod', '!': 'rem', '=': 'add' }[c.op] || 'mod'}">${esc(c.op)}</b>${esc(c.text)}</li>`).join('')}</ul>`;
   }
-  if (s.comparison) {
-    const { columns, rows } = s.comparison;
-    body += `<div class="tool-comparison" tabindex="0" role="region" aria-label="Tool comparison">
-      <table><caption>CI/CD tools at a glance</caption>
-      <thead><tr>${columns.map(column => `<th scope="col">${esc(column)}</th>`).join('')}</tr></thead>
-      <tbody>${rows.map(([tool, ...cells]) => `<tr><th scope="row">${esc(tool)}</th>${cells.map(cell => `<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody>
-      </table></div>`;
-  }
   if (s.commandGuide) {
     body += `<details class="command-guide" open><summary>Command walkthrough</summary><dl>${Object.entries(s.commandGuide).map(([command, detail]) =>
       `<dt><code>${esc(command)}</code></dt><dd>${esc(detail)}</dd>`).join('')}</dl></details>`;
   }
   if (s.nodeYaml) {
     const definitions = new Map(Object.values(s.nodeYaml).map(({ key, explanation }) => [key, explanation]));
+    for (const [key, detail] of Object.entries(s.configGuide ?? {})) definitions.set(key, detail);
     if (definitions.size) {
       body += `<details class="command-guide"><summary>YAML walkthrough</summary><dl>${[...definitions].map(([key, detail]) =>
         `<dt><code>${esc(key)}</code></dt><dd>${esc(detail)}</dd>`).join('')}</dl></details>`;
@@ -438,7 +440,7 @@ stage.onBeat = (index, total, s) => {
   // Keep the transcript outside the SVG so it stays readable at any zoom.
   const tp = (s.panels || []).find((p) => p.term);
   const tc = $('#term-card');
-  const hasDrawer = Boolean(state.lesson.interactiveDiagram && tp);
+  const hasDrawer = Boolean(tp);
   transcriptToggle.hidden = !hasDrawer;
   transcriptToggle.setAttribute('aria-expanded', String(hasDrawer && transcriptOpen));
   tc.hidden = !tp || (hasDrawer && !transcriptOpen);

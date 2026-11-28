@@ -1,0 +1,63 @@
+export const otherToolsCommands = {
+  test: ['npm ci && npm test', 'Install from the lockfile and run the checkout tests only if installation succeeds.'],
+  circleValidate: ['circleci config validate', 'Check the project’s .circleci/config.yml with the CircleCI CLI.'],
+  revision: ['git rev-parse HEAD', 'Print the commit hash of the revision currently checked out.'],
+  tektonLogs: ['tkn pipelinerun logs "$PIPELINE_RUN" -f -n ci', 'Follow logs for the named Tekton PipelineRun in the ci namespace.'],
+  argoLint: ['argo lint workflow.yaml -n ci', 'Validate the Argo manifest using the CLI context for the ci namespace.'],
+  argoSubmit: ['argo submit workflow.yaml -n ci --watch', 'Submit the manifest to Argo Workflows in ci and watch its status.'],
+  argoLogs: ['argo logs "$WORKFLOW" -n ci', 'Read the pod logs for the named Argo Workflow in ci.'],
+};
+
+export const otherToolsYaml = {
+  'jobs.test': 'Define the CircleCI job responsible for testing checkout.',
+  version: 'Select CircleCI configuration syntax version 2.1.',
+  docker: 'Choose the Docker images that supply the containers for this CircleCI job.',
+  'steps.run': 'Run shell commands in the job’s primary execution container.',
+  persist_to_workspace: 'Copy the selected paths into storage for downstream jobs in the workflow.',
+  attach_workspace: 'Restore the current workflow’s persisted files into the directory specified by at.',
+  requires: 'Make this CircleCI job wait for the named workflow jobs to succeed in this example.',
+  stages: 'Group Azure Pipelines jobs into named phases.',
+  'pool.vmImage': 'Select the Microsoft-hosted image that runs the Azure Pipelines job.',
+  'UseNode@1': 'Add the specified Node.js version to PATH for the remaining job steps.',
+  script: 'Run the checkout install and test commands in an Azure Pipelines script step.',
+  publish: 'Publish a file or directory as a Pipeline Artifact in Azure DevOps Services.',
+  pipelines: 'Declare the Bitbucket Pipelines entry points for this repository.',
+  'pull-requests': 'Define the Bitbucket steps to run for matching pull request source branches.',
+  step: 'Group the commands and their cache and artifact settings into one Bitbucket execution unit.',
+  image: 'Choose the default container image for the Bitbucket steps.',
+  caches: 'Reuse npm download data between pipeline runs.',
+  artifacts: 'Keep paths matching the build output glob available as artifacts of the completed step.',
+  workspaces: 'Pass a named Tekton workspace to tasks that need access to the same files.',
+  runAfter: 'Require the named Tekton pipeline tasks to complete before the current task starts.',
+  persistentVolumeClaim: 'Bind the Tekton run’s workspace to an existing PersistentVolumeClaim.',
+  templates: 'Describe the templates an Argo Workflow can invoke.',
+  'dag.tasks': 'Make the Argo test task depend on source preparation before reading the shared files.',
+  volumes: 'Make shared storage available to the pods that run the workflow templates.',
+  volumeMounts: 'Mount the workflow’s shared volume into this Argo task container.',
+};
+
+const circleImage = 'cimg/node:24.0.0';
+const npmTest = 'npm ci && npm test';
+
+export const otherToolsSnippets = {
+  circleJob: [['jobs:', '  test:', `    docker: [{image: "${circleImage}"}]`, '    steps:', '      - checkout', `      - run: ${npmTest}`], [1, 5]],
+  circleVersion: [['version: 2.1'], [0]],
+  circleDocker: [[`docker: [{image: "${circleImage}"}]`], [0]],
+  circleTest: [['- checkout', `- run: ${npmTest}`], [1]],
+  circleSave: [['- persist_to_workspace:', '    root: .', '    paths: [dist]'], [0, 2]],
+  circleOrder: [['workflows:', '  checkout:', '    jobs: [test, {deploy: {requires: [test]}}]', 'jobs:', '  deploy:', '    steps: [{attach_workspace: {at: .}}]'], [2, 5]],
+  azureStages: [['stages:', '- stage: Check', '  jobs:', '  - job: Test'], [0, 2]],
+  azurePool: [['pool: {vmImage: ubuntu-latest}'], [0]],
+  azureNode: [['- task: UseNode@1', "  inputs: {version: '24.x'}"], [0, 1]],
+  azureTest: [[`- script: ${npmTest}`], [0]],
+  azurePublish: [['- publish: dist', '  artifact: checkout'], [0, 1]],
+  bitbucketPipelines: [['pipelines:', '  pull-requests:', "    '**':", '      - step:', `          script: [${npmTest}]`], [0]],
+  bitbucketPull: [['pipelines:', '  pull-requests:', "    '**':", '      - step:', `          script: [${npmTest}]`], [1, 2]],
+  bitbucketImage: [['image: "node:24"'], [0]],
+  bitbucketOutputs: [['caches: [npm-downloads]', "artifacts: ['dist/**']"], [0, 1]],
+  tektonPipeline: [['spec:', '  workspaces: [{name: source}]', '  tasks:', '    - name: test', '      runAfter: [checkout]', '      workspaces: [{name: source, workspace: source}]'], [1, 4, 5]],
+  tektonRun: [['kind: PipelineRun', 'spec:', '  pipelineRef: {name: checkout}', '  workspaces:', '    - name: source', '      persistentVolumeClaim: {claimName: checkout-src}'], [3, 5]],
+  argoWorkflow: [['spec:', '  entrypoint: checkout', '  volumes:', '    - {name: source, persistentVolumeClaim: {claimName: checkout-src}}', '  templates:', '    - name: checkout'], [1, 3, 4]],
+  argoDAG: [['- name: checkout', '  dag:', '    tasks:', '      - {name: prepare, template: prepare-source}', '      - {name: test, template: run-tests, dependencies: [prepare]}'], [3, 4]],
+  argoMount: [['- name: run-tests', '  container:', '    image: "node:24"', '    workingDir: /work', '    volumeMounts: [{name: source, mountPath: /work}]', `    command: [sh, -c, "${npmTest}"]`], [4, 5]],
+};

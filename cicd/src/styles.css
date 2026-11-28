@@ -785,8 +785,6 @@ h1 { margin: 2px 0 4px; font-size: 27px; line-height: 1.2; font-weight: 800; let
 .stage--landscape .stage__top { position: relative; flex-wrap: wrap; gap: 8px; }
 .stage--landscape .metrics { flex: 1 1 370px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .stage--landscape .metric { min-width: 0; overflow-wrap: anywhere; }
-.stage--landscape .stage__svg { flex: 1 0 205px; height: 0; margin-top: 0; min-height: 205px; }
-.stage--story .stage__svg { min-height: clamp(255px, 35vh, 340px); }
 .stage__svg.is-measuring :is(.node, .face) { transition: none; }
 .stage__caption {
   margin: 0 12px 8px; padding: 9px 12px; line-height: 1.45;
@@ -815,8 +813,6 @@ h1 { margin: 2px 0 4px; font-size: 27px; line-height: 1.2; font-weight: 800; let
 
 @media (max-width: 959px) {
   .stage--landscape { flex: none; height: auto; }
-  .stage--landscape .stage__svg { flex: none; height: auto; min-height: 128px; max-height: 380px; }
-  .stage--story .stage__svg { min-height: 178px; }
   .stage--landscape .metrics { order: 0; flex-basis: 100%; }
   .stage--landscape .stage__controls { margin-left: 0; }
 }
@@ -848,26 +844,18 @@ h1 { margin: 2px 0 4px; font-size: 27px; line-height: 1.2; font-weight: 800; let
 }
 
 .stage--landscape:fullscreen { height: 100%; overflow: auto; }
-.stage--landscape:fullscreen .stage__svg { flex: 1 0 205px; height: 0; max-height: none; }
 .stage--landscape .legend { gap: 4px 14px; }
 
 .course-part { margin: 10px 6px 4px; padding-top: 8px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 11px; font-weight: 800; }
 .course-part:first-child { border-top: 0; padding-top: 0; margin-top: 4px; }
 
-/* The first five CI/CD lessons use a larger interactive diagram. */
+/* Interactive lesson controls. */
 .stage__canvas { display: contents; }
 .stage--interactive {
-  --diagram-height: clamp(460px, 62svh, 720px);
   flex: 0 0 auto;
 }
 .stage--interactive .stage__top { padding-bottom: 4px; }
 .stage--interactive .stage__canvas { display: block; position: relative; min-width: 0; }
-.stage--interactive .stage__svg {
-  display: block;
-  height: var(--diagram-height);
-  min-height: 0;
-  max-height: none;
-}
 .stage--interactive .stage__caption {
   margin-bottom: 6px;
   min-block-size: calc(2lh + 14px);
@@ -876,19 +864,9 @@ h1 { margin: 2px 0 4px; font-size: 27px; line-height: 1.2; font-weight: 800; let
 .stage--interactive .stage__transport { padding: 0 12px 8px; }
 .stage--interactive .beat-controls { padding-bottom: 8px; }
 .stage--interactive .stage__node-list { display: none; }
-.stage--interactive .transcript-toggle { align-self: flex-start; margin: 0 12px 8px; }
 .stage--interactive .term-card__body { min-block-size: 0; max-block-size: 160px; }
-.stage--interactive .has-interactive-diagram :is(.node__label--sm, .pill__text, .stat__text, .node__sub) { font-size: 14.5px; }
 .stage--interactive:fullscreen { width: 100%; height: 100%; background-color: var(--card); }
-.stage--interactive:fullscreen .stage__canvas { flex: 1 0 0; min-height: 180px; }
-.stage--interactive:fullscreen .stage__svg { height: 100%; }
 
-@media (max-width: 959px) {
-  .stage--interactive { --diagram-height: clamp(415px, 61svh, 540px); }
-}
-@media (max-width: 560px) {
-  .stage--interactive { --diagram-height: 520px; }
-}
 
 @media (min-width: 960px) and (max-height: 790px) {
   .main:has(.stage--interactive) .lesson-head {
@@ -901,7 +879,6 @@ h1 { margin: 2px 0 4px; font-size: 27px; line-height: 1.2; font-weight: 800; let
   .main:has(.stage--interactive) :is(#lesson-title, #lesson-sub) { grid-column: 1 / -1; }
   .main:has(.stage--interactive) #lesson-title { font-size: 22px; }
   .main:has(.stage--interactive) #badges { grid-column: 2; grid-row: 1; padding-top: 0; }
-  .stage--interactive { --diagram-height: max(330px, calc(100svh - 345px)); }
   .stage--interactive .metric { padding: 4px 8px; }
   .main:has(.stage--interactive) { gap: 8px; }
   .main:has(.stage--interactive) #lesson-sub { line-height: 1.3; }
@@ -985,6 +962,15 @@ h1 { margin: 2px 0 4px; font-size: 27px; line-height: 1.2; font-weight: 800; let
 .tool-comparison caption { padding: 8px; text-align: left; font-weight: 750; }
 .tool-comparison :is(th, td) { padding: 6px 8px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
 .tool-comparison thead { background: var(--card); }
+.tool-comparison__field { display: none; }
+@media (max-width: 560px) {
+  .tool-comparison table { min-inline-size: 0; width: 100%; }
+  .tool-comparison thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .tool-comparison tbody tr { display: block; }
+  .tool-comparison :is(th, td) { display: block; padding: 6px 10px; overflow-wrap: anywhere; }
+  .tool-comparison th { background: var(--card); }
+  .tool-comparison__field { display: block; font-weight: 750; }
+}
 
 .stage__workflow-tools {
   display: flex;
@@ -994,21 +980,8 @@ h1 { margin: 2px 0 4px; font-size: 27px; line-height: 1.2; font-weight: 800; let
 }
 .stage__workflow-tools .diagram-zoom { position: static; }
 .stage__workflow-tools .diagram-zoom .btn { min-width: 25px; padding-inline: 6px; }
-.stage--interactive:has(.stage__workflow-tools:not([hidden])) {
-  --diagram-height: clamp(460px, 62svh, 720px);
-}
 .stage--interactive:has(.stage__workflow-tools:not([hidden])) .term-card__body {
   max-block-size: none;
-}
-@media (min-width: 960px) and (max-height: 790px) {
-  .main:has(.stage__workflow-tools:not([hidden])) { padding-block-start: 8px; gap: 6px; }
-  .main:has(.stage__workflow-tools:not([hidden])) .lesson-head { grid-template-rows: auto; }
-  .main:has(.stage__workflow-tools:not([hidden])) .lesson-head :is(.crumbs, .subtitle) {
-    display: none;
-  }
-  .main:has(.stage__workflow-tools:not([hidden])) #lesson-title { grid-column: 1; grid-row: 1; margin-block: 0; }
-  .stage--interactive:has(.stage__workflow-tools:not([hidden])) .stage__top { padding-block: 5px 2px; }
-  .stage--interactive:has(.stage__workflow-tools:not([hidden])) .stage__caption { margin-bottom: 4px; padding-block: 4px; }
 }
 #diagram-seek {
   width: 100%;
@@ -1017,9 +990,61 @@ h1 { margin: 2px 0 4px; font-size: 27px; line-height: 1.2; font-weight: 800; let
   accent-color: var(--green-3);
   cursor: pointer;
 }
+.stage--medium {
+  --diagram-height: clamp(320px, calc(53.333svh - 64px), 512px);
+  --diagram-full-height: 702px;
+  --diagram-label-size: 17.3px;
+  --diagram-detail-size: 15.5px;
+  height: auto;
+  flex: 0 0 auto;
+}
+.stage--medium .transcript-toggle { align-self: flex-start; margin: 0 12px 8px; }
+.stage--medium .stage__svg {
+  flex: 0 0 auto;
+  height: var(--diagram-height);
+  margin-top: 0;
+  min-height: 0;
+  max-height: none;
+}
+.stage--medium .node__label { font-size: var(--diagram-label-size); }
+.stage--medium .stage__svg :is(.node__sub, .pill__text, .stat__text, .zone__label, .panel__title, .panel__line, .chart__label, .chart__mark) {
+  font-size: var(--diagram-detail-size);
+}
+.stage--medium .stage__svg .pill--label .pill__text { font-size: var(--diagram-label-size); }
+@media (max-width: 560px) {
+  .stage--medium { --diagram-height: 412px; --diagram-label-size: 16.2px; }
+}
+.stage--medium:fullscreen .stage__canvas {
+  display: flex;
+  flex: 1 0 0;
+  min-height: 180px;
+  justify-content: center;
+  align-items: center;
+}
+.stage--medium:fullscreen .stage__svg { height: 100%; max-height: var(--diagram-full-height); }
+@media (min-width: 960px) and (max-height: 790px) {
+  #learn-view { padding-block-start: 8px; gap: 6px; }
+  #learn-view .lesson-head { align-items: center; gap: 8px; }
+  #learn-view .lesson-head :is(.crumbs, .subtitle) { display: none; }
+  #learn-view #lesson-title { font-size: 22px; margin-block: 0; }
+  #learn-view #badges { padding-top: 0; }
+  .stage--medium .stage__top { padding-block: 5px 2px; }
+  .stage--medium .stage__caption { min-block-size: 0; margin-bottom: 4px; padding-block: 4px; }
+}
 .term-card__highlight {
   display: inline-block;
   min-width: 100%;
   background: #34482e;
   color: #f1ffd9;
+}
+
+/* Foundation node artwork shares the stage palette and playback controls. */
+.shape__detail { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.shape__lamp { fill: var(--green-3); }
+.has-foundation-shapes.is-paused :is(.edge, .node__body, .node__outline, .qdot) { animation-play-state: paused; }
+@media (prefers-reduced-motion: no-preference) {
+  .has-foundation-shapes .edge--revealing { animation-duration: calc(450ms / var(--foundation-rate, 1)); }
+  .has-foundation-shapes .node.is-arriving .node__body { animation-duration: calc(370ms / var(--foundation-rate, 1)); }
+  .has-foundation-shapes .node.is-pulsing.is-ok .node__outline { animation-duration: calc(700ms / var(--foundation-rate, 1)); }
+  .has-foundation-shapes .node.is-pulsing.is-down .node__body { animation-duration: calc(400ms / var(--foundation-rate, 1)); }
 }

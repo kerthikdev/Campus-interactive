@@ -190,7 +190,7 @@ export const FOUNDATION_GUIDES = {
     },
     Shell: {
       commandGuide: {
-        'lss -l /etc | head -2': 'Bash cannot find an executable called lss. The second program, head, receives no listing.',
+        'lss -l /etc | head -2': 'Bash cannot find an executable called lss. The second program, head, receives no listing and exits successfully. Bash reports the status of head unless pipefail is enabled.',
         'ls -l /etc | head -2': 'Bash resolves ls and head, then connects them through a pipe. The -l flag requests a long listing of /etc. The -2 flag tells head to print the first two lines, the total and first entry in this example.',
       },
       changes: [{ op: '-', text: 'Misspelled program name corrected' }, { op: '+', text: 'ls and head launched with a pipe between them' }, { op: '~', text: 'Terminal prints two lines and the prompt returns' }],

@@ -8,7 +8,7 @@ import { OUTLINES } from '../src/outlines.js';
 import { iso } from '../src/stage.js';
 
 const KINDS = new Set(['server', 'dns', 'db', 'cache', 'lb', 'cdn', 'queue', 'worker', 'gateway', 'auth', 'storage', 'monitor', 'shell', 'kernel', 'hw', 'file', 'dir', 'disk', 'proc', 'service', 'pkg', 'user', 'group', 'container', 'firewall', 'log', 'client', 'users']);
-const STATES = new Set(['ok', 'hot', 'down', 'dim', 'dead', 'focus']);
+const STATES = new Set(['ok', 'hot', 'down', 'dim', 'dead', 'focus', 'omitted']);
 const FLOW_KINDS = new Set(['request', 'response', 'fail', 'handshake']);
 const ICONS = new Set(['alert', 'check', 'timer', 'lock', 'key', 'shield', 'package', 'database', 'users', 'layers', 'trash', 'folder', 'file', 'zap']);
 

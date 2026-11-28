@@ -3,19 +3,39 @@
 // World coordinates (x, y) sit on the ground plane; z goes up. iso() projects them to
 // screen space. Each step says which nodes are visible, which edges connect them,
 // which packets ("flows") travel along which paths, plus per-node stats and badges.
-// The camera tweens its viewBox to fit whatever is visible.
+// One camera frame contains the geometry of the entire step.
 import { PATHS } from './icons.js';
-import { frameView, zoomView } from './diagram-camera.js';
+import { zoomView } from './diagram-camera.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const U = 34; // pixels per world unit
 const C30 = Math.cos(Math.PI / 6);
-const CHAR_W = 8.2; // JetBrains Mono at 13.5px — monospace makes pill widths predictable
+const MEDIUM_VIEW = {
+  phone: { scale: 0.83, minimum: 0.745 },
+  compact: { scale: 0.79, minimum: 0.76 },
+  desktop: { scale: 0.88, minimum: 0.82 },
+  wide: { scale: 0.98, minimum: 0.89 },
+  full: { scale: 1.20, minimum: 0.89 },
+  padding: 12,
+  cube: 2.58,
+  compactRows: 0.80,
+  phoneLayout: { x: 0.80, y: 0.65, size: 0.80, columnGap: 145, rowGap: 130 },
+  wideLayout: { columnGap: 166, rowGap: 185 },
+};
 const LINK_LABEL_OFFSETS = [];
 for (let x = -144; x <= 144; x += 12) {
   for (let y = -108; y <= 108; y += 12) LINK_LABEL_OFFSETS.push([x, y]);
 }
 LINK_LABEL_OFFSETS.sort(([ax, ay], [bx, by]) => Math.hypot(ax, ay) - Math.hypot(bx, by));
+
+export function mediumView([left, top, right, bottom], width, height, profile = MEDIUM_VIEW.desktop,
+  visible = [left, top, right, bottom]) {
+  const maxFit = Math.min((width - MEDIUM_VIEW.padding) / Math.max(1, right - left),
+    (height - MEDIUM_VIEW.padding) / Math.max(1, bottom - top));
+  const scale = Math.max(profile.minimum, Math.min(profile.scale, maxFit));
+  const w = width / scale, h = height / scale;
+  return [(visible[0] + visible[2] - w) / 2, (visible[1] + visible[3] - h) / 2, w, h];
+}
 
 export const iso = (x, y, z = 0) => [(x - y) * C30 * U, (x + y) * 0.5 * U - z * U];
 
@@ -28,8 +48,8 @@ export const KINDS = {
   lb: { icon: 'split', s: 3.0, h: 1.45 },
   cdn: { icon: 'globe', s: 3.0, h: 1.6 },
   queue: { icon: 'inbox', s: 3.0, h: 1.3 },
-  worker: { icon: 'cog', s: 2.8, h: 1.4, tone: 'cdn' },
-  gateway: { icon: 'shield', s: 2.8, h: 1.3, tone: 'lb' },
+  worker: { foundationShape: 'worker', icon: 'cog', s: 2.8, h: 1.4, tone: 'cdn' },
+  gateway: { foundationShape: 'gateway', icon: 'shield', s: 2.8, h: 1.3, tone: 'lb' },
   auth: { icon: 'lock', s: 3.0, h: 1.6, tone: 'queue' },
   storage: { icon: 'layers', s: 3.0, h: 1.6, tone: 'dns' },
   monitor: { icon: 'activity', s: 3.0, h: 1.6, tone: 'cache' },
@@ -37,7 +57,7 @@ export const KINDS = {
   shell: { icon: 'terminal', s: 2.8, h: 1.4, tone: 'dns' },
   kernel: { icon: 'cpu', s: 3.2, h: 1.7, tone: 'lb' },
   hw: { icon: 'hdd', s: 3.2, h: 1.1, tone: 'client' },
-  file: { icon: 'file', s: 2.2, h: 1.2, tone: 'server' },
+  file: { foundationShape: 'file', icon: 'file', s: 2.2, h: 1.2, tone: 'server' },
   dir: { icon: 'folder', s: 2.6, h: 1.3, tone: 'dns' },
   disk: { icon: 'hdd', s: 2.8, h: 1.4, tone: 'db' },
   proc: { icon: 'cog', s: 2.4, h: 1.25, tone: 'cdn' },
@@ -70,19 +90,34 @@ function nestedIcon(parent, name, cx, cy, size) {
   return s;
 }
 
+function wrappedLines(text, maximum) {
+  const lines = [];
+  let remaining = text;
+  while (remaining.length > maximum) {
+    const end = Math.max(remaining.lastIndexOf(' ', maximum), remaining.lastIndexOf('/', maximum), remaining.lastIndexOf('-', maximum));
+    const length = end >= maximum / 2 ? end + 1 : maximum;
+    lines.push(remaining.slice(0, length));
+    remaining = remaining.slice(length);
+  }
+  return [...lines, remaining];
+}
+
 function pill(parent, text, cx, cy, cls = '', iconName) {
-  const enhanced = parent.ownerSVGElement?.classList.contains('has-interactive-diagram');
-  const w = text.length * (enhanced ? 8.9 : CHAR_W) + (enhanced ? 16 : 26) + (iconName ? 20 : 0);
+  const lines = wrappedLines(text, 24);
+  const w = Math.max(...lines.map(line => line.trim().length)) * 9.4 + 16 + (iconName ? 20 : 0);
+  const h = 28 + (lines.length - 1) * 18;
   const g = el('g', { class: `pill ${cls}`, transform: `translate(${cx.toFixed(1)},${cy.toFixed(1)})` }, parent);
-  el('rect', { x: -w / 2 + 2, y: -14 + 3, width: w, height: 28, rx: 14, class: 'pill__drop' }, g);
-  el('rect', { x: -w / 2, y: -14, width: w, height: 28, rx: 14, class: 'pill__bg' }, g);
+  el('rect', { x: -w / 2 + 2, y: -h / 2 + 3, width: w, height: h, rx: 14, class: 'pill__drop' }, g);
+  el('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 14, class: 'pill__bg' }, g);
   let tx = 0;
   if (iconName) {
     nestedIcon(g, iconName, -w / 2 + 20, 0, 16);
     tx = 10;
   }
-  const t = el('text', { x: tx, y: 5, 'text-anchor': 'middle', class: 'pill__text' }, g);
-  t.textContent = text;
+  const t = el('text', { 'text-anchor': 'middle', class: 'pill__text' }, g);
+  lines.forEach((line, index) => {
+    el('tspan', { x: tx, y: 5 + (index - (lines.length - 1) / 2) * 18 }, t).textContent = line;
+  });
   return { g, w };
 }
 
@@ -202,12 +237,16 @@ function setLabel(textEl, text, labelLines) {
 // An isometric box drawn as a soft, rounded cube: three faces clipped to a rounded
 // hexagon silhouette, a light sheen on the top face, faint inner edges and a thick
 // outline. `sy` makes the footprint rectangular (users platform).
+function boxSilhouette(x, y, h, a, b, radius) {
+  return roundPath([iso(x - a, y - b, h), iso(x + a, y - b, h), iso(x + a, y - b, 0),
+    iso(x + a, y + b, 0), iso(x - a, y + b, 0), iso(x - a, y + b, h)], radius);
+}
+
 function drawBox(g, x, y, s, h, sy = s) {
   const a = s / 2, b = sy / 2;
   const R = Math.min(14, Math.max(6, s * 4.2));
   el('ellipse', { cx: iso(x + 0.7, y + 0.7)[0], cy: iso(x + 0.7, y + 0.7)[1], rx: ((s + sy) / 2) * U * 1.05, ry: ((s + sy) / 2) * U * 0.55, class: 'node__shadow' }, g);
-  const sil = [iso(x - a, y - b, h), iso(x + a, y - b, h), iso(x + a, y - b, 0), iso(x + a, y + b, 0), iso(x - a, y + b, 0), iso(x - a, y + b, h)];
-  const silD = roundPath(sil, R);
+  const silD = boxSilhouette(x, y, h, a, b, R);
   const id = `nclip${++clipSeq}`;
   el('path', { d: silD }, el('clipPath', { id }, g));
   const body = el('g', { 'clip-path': `url(#${id})` }, g);
@@ -223,6 +262,55 @@ function drawBox(g, x, y, s, h, sy = s) {
   el('polyline', { points: pts([iso(x - a, y + b, h), iso(x + a, y + b, h), iso(x + a, y - b, h)]), class: 'node__edge' }, body);
   el('line', { x1: iso(x + a, y + b, h)[0], y1: iso(x + a, y + b, h)[1], x2: iso(x + a, y + b, 0)[0], y2: iso(x + a, y + b, 0)[1], class: 'node__edge node__edge--soft' }, body);
   el('path', { d: silD, class: 'node__outline' }, g);
+}
+
+// Preview shapes share the existing node footprint and leave the label area free.
+function drawFile(g) {
+  el('path', { d: 'M-21,-20 -15,-24 14,-24 29,-10 29,18 23,22 -21,22Z', class: 'face face--right node__outline' }, g);
+  el('path', { d: 'M-21,-20H8L23,-6V22H-21Z', class: 'face face--top node__outline' }, g);
+  el('path', { d: 'M8,-20V-6H23', class: 'shape__detail' }, g);
+  const lines = [0, 7, 14].map((y, i) => el('path', {
+    d: `M-12,${y}h${i === 2 ? 15 : 24}`, class: 'shape__detail shape__code',
+  }, g));
+  return (elapsed, active) => lines.forEach((line, i) =>
+    line.setAttribute('opacity', !active || elapsed % 1200 >= i * 180 ? '1' : '0.15'));
+}
+
+function drawWorker(g) {
+  el('path', { d: 'M-35,3 -23,-5 35,-5 35,15 24,23 -35,23Z', class: 'face face--right node__outline' }, g);
+  el('path', { d: 'M-35,3H24V23H-35Z', class: 'face face--left node__outline' }, g);
+  el('path', { d: 'M-35,3 -23,-5H35L24,3Z', class: 'face face--top node__outline' }, g);
+  el('path', { d: 'M-24,13h15m5,0h8', class: 'shape__detail' }, g);
+  el('circle', { cx: 15, cy: 13, r: 2.4, class: 'shape__lamp' }, g);
+  const gear = el('g', { class: 'shape__gear' }, g);
+  nestedIcon(gear, 'cog', 0, -12, 34);
+  return (elapsed, active) => gear.setAttribute('transform', `rotate(${active ? elapsed % 1000 * 0.36 : 0},0,-12)`);
+}
+
+function drawGateway(g) {
+  for (const x of [-33, 22]) {
+    el('path', { d: `M${x},-12l6,-4h11v34l-6,4h-11Z`, class: 'face face--right node__outline' }, g);
+    el('path', { d: `M${x},-12h11v34h-11Z`, class: 'face face--left node__outline' }, g);
+  }
+  const arm = el('g', { class: 'shape__arm' }, g);
+  el('rect', { x: -27, y: -5, width: 53, height: 8, rx: 2, class: 'face face--top node__outline' }, arm);
+  el('path', { d: 'M-16,1l5,-4m7,4l5,-4m7,4l5,-4m7,4l5,-4', class: 'shape__detail' }, arm);
+  return (elapsed, active, state) => {
+    const open = state === 'ok' ? (active ? Math.min(1, elapsed / 380) : 1) : 0;
+    arm.setAttribute('transform', `rotate(${-24 * open},-27,-1)`);
+  };
+}
+
+function nodeBodyBounds(node) {
+  const outline = node.shapeBounds ?? node.body.querySelector('.node__outline') ?? node.body;
+  return outline.getBBox();
+}
+
+const FOUNDATION_SHAPES = { file: drawFile, worker: drawWorker, gateway: drawGateway };
+
+export function nodeShape(node, enabled) {
+  if (!enabled) return undefined;
+  return Object.hasOwn(FOUNDATION_SHAPES, node.shape) ? node.shape : KINDS[node.kind]?.foundationShape;
 }
 
 // A database cylinder standing on the ground.
@@ -247,12 +335,14 @@ function drawCylinder(g, x, y, s, h) {
 // the crowd. Returns the slab size so the caller can compute bounds.
 const PEOPLE = ['person--orange', 'person--green', 'person--blue', 'person--violet', 'person--yellow'];
 const SPACING = 0.82;
-function drawCrowd(g, x, y, h, count) {
+function drawCrowd(g, x, y, h, count, size) {
   count = Math.max(1, Math.min(40, Math.round(count)));
   const cols = Math.min(8, Math.max(2, Math.ceil(Math.sqrt(count * 1.4))));
   const rows = Math.ceil(count / cols);
-  const sx = Math.max(3.6, rows * SPACING + 1.6);
-  const sy = Math.max(3.6, cols * SPACING + 1.6);
+  const rowWidth = Math.max(3.6, rows * SPACING + 1.6);
+  const columnWidth = Math.max(3.6, cols * SPACING + 1.6);
+  const scale = size * 2 / (rowWidth + columnWidth);
+  const sx = rowWidth * scale, sy = columnWidth * scale;
   drawBox(g, x, y, sx, h, sy);
   const spots = [];
   for (let i = 0; i < count; i++) {
@@ -262,8 +352,8 @@ function drawCrowd(g, x, y, h, count) {
     const jx = (((i * 37) % 7) - 3) * 0.03, jy = (((i * 53) % 5) - 2) * 0.04;
     spots.push({
       // nudged forward: figures rise above their feet, so this keeps the crowd visually centred
-      px: x + 0.35 - ((rows - 1) * SPACING) / 2 + r * SPACING + jx,
-      py: y + 0.35 - ((inRow - 1) * SPACING) / 2 + c * SPACING + jy,
+      px: x + (0.35 - ((rows - 1) * SPACING) / 2 + r * SPACING + jx) * scale,
+      py: y + (0.35 - ((inRow - 1) * SPACING) / 2 + c * SPACING + jy) * scale,
       cls: PEOPLE[(i * 3 + r) % PEOPLE.length],
     });
   }
@@ -271,11 +361,11 @@ function drawCrowd(g, x, y, h, count) {
   let topY = Infinity;
   for (const p of spots) {
     const [sx2, sy2] = iso(p.px, p.py, h);
-    const person = el('g', { class: `person ${p.cls}`, transform: `translate(${sx2.toFixed(1)},${sy2.toFixed(1)})` }, g);
+    const person = el('g', { class: `person ${p.cls}`, transform: `translate(${sx2.toFixed(1)},${sy2.toFixed(1)}) scale(${scale})` }, g);
     el('ellipse', { cx: 1, cy: 0, rx: 8.5, ry: 4, class: 'person__shadow' }, person);
     el('rect', { x: -7, y: -23, width: 14, height: 23, rx: 7, class: 'person__body' }, person);
     el('circle', { cx: 0, cy: -29.5, r: 6.2, class: 'person__head' }, person);
-    topY = Math.min(topY, sy2 - 37);
+    topY = Math.min(topY, sy2 - 37 * scale);
   }
   return { sx, sy, topY };
 }
@@ -349,16 +439,26 @@ export class Stage {
     this.lastTs = 0;
     this.loop = this.loop.bind(this);
     requestAnimationFrame(this.loop);
+    this.resizeObserver = new ResizeObserver(() => this.refreshLayout());
+    this.resizeObserver.observe(svg);
+    document.fonts.ready.then(() => this.refreshLayout());
   }
 
   // Build the scene for a lesson: every node is created once, steps toggle them.
   load(lesson, { keepView = false } = {}) {
     this.lesson = lesson;
     this.frames = [];
+    this.fixedBounds = null;
     this.landscape = lesson.diagram === 'landscape';
     this.interactive = Boolean(lesson.interactiveDiagram);
-    this.portrait = this.interactive && matchMedia('(max-width: 560px)').matches;
+    this.portrait = matchMedia('(max-width: 560px)').matches;
     this.svg.classList.toggle('has-interactive-diagram', this.interactive);
+    this.svg.classList.toggle('has-foundation-shapes', Boolean(lesson.shapes));
+    if (lesson.shapes) {
+      this.svg.classList.toggle('is-paused', this.paused);
+      this.svg.style.setProperty('--foundation-rate', this.speed);
+    }
+    this.shapeMotion = null;
     this.svg.setAttribute('role', this.interactive ? 'group' : 'img');
     this.svg.innerHTML = '';
     if (!keepView) {
@@ -399,23 +499,63 @@ export class Stage {
       el('line', { x1: c[0], y1: c[1], x2: d[0], y2: d[1] }, L.grid);
     }
     this.nodeEls = {};
-    const entries = Object.entries(lesson.nodes).sort(([, a], [, b]) => a.x + a.y - (b.x + b.y));
-    for (const [id, node] of entries) {
-      let n = node;
-      if (this.interactive) {
-        const kind = KINDS[node.kind] ?? KINDS.server;
-        n = { ...node, s: node.s ?? (kind.shape ? kind.s : 2.58) };
-        if (this.portrait) {
-          const [sx, sy] = iso(node.x, node.y);
-          // Turn the desktop lanes into columns while retaining their adjacency.
-          const px = sy * 0.89, py = sx * 0.87;
-          n.x = (px / (C30 * U) + py / (0.5 * U)) / 2;
-          n.y = (py / (0.5 * U) - px / (C30 * U)) / 2;
-          n.s *= 0.8;
-        }
-      }
-      this.nodeEls[id] = this.buildNode(id, n);
+  }
+
+  // Keep replacement nodes in the same slot and compact older, wide layouts.
+  layoutStep() {
+    const ids = new Set(this.frames.flatMap(frame => frame.show ?? []));
+    const positions = new Map();
+    for (const id of ids) {
+      const node = this.lesson.nodes[id];
+      if (!node) continue;
+      const key = `${node.x},${node.y}`;
+      const slot = positions.get(key) ?? { point: iso(node.x, node.y), ids: [] };
+      slot.ids.push(id);
+      positions.set(key, slot);
     }
+
+    const slots = [...positions.values()];
+    const x = slots.map(slot => slot.point[0]);
+    const y = slots.map(slot => slot.point[1]);
+    const spanX = Math.max(...x) - Math.min(...x);
+    const spanY = Math.max(...y) - Math.min(...y);
+    const fold = this.portrait
+      ? !this.interactive && (slots.length > 3 || spanY > 65 || spanX > 510)
+      : spanX > 590 || spanY > 245;
+    if (fold) this.foldSlots(slots);
+
+    this.layers.nodes.replaceChildren();
+    this.nodeEls = {};
+    const phone = MEDIUM_VIEW.phoneLayout;
+    const projected = slots.flatMap(({ point: [sx, sy], ids }) => {
+      const px = !fold && this.portrait ? sy * phone.x : sx;
+      const py = fold ? sy : this.portrait ? sx * phone.y : sy * MEDIUM_VIEW.compactRows;
+      return ids.map(id => {
+        const node = this.lesson.nodes[id];
+        const cylinder = KINDS[node.kind]?.shape === 'cylinder';
+        const s = MEDIUM_VIEW.cube * (cylinder ? 1 / 0.92 : 1) * (this.portrait ? phone.size : 1);
+        const x = (px / (C30 * U) + py / (0.5 * U)) / 2;
+        const y = (py / (0.5 * U) - px / (C30 * U)) / 2;
+        return [id, { ...node, s, x, y }];
+      });
+    });
+    projected.sort(([, a], [, b]) => a.x + a.y - (b.x + b.y));
+    for (const [id, node] of projected) this.nodeEls[id] = this.buildNode(id, node);
+  }
+
+  foldSlots(slots) {
+    slots.sort((a, b) => Math.round(a.point[1] / 110) - Math.round(b.point[1] / 110)
+      || a.point[0] - b.point[0]);
+    const columns = this.portrait ? (slots.length > 6 ? 3 : 2) : Math.ceil(slots.length / 2);
+    const rows = Math.ceil(slots.length / columns);
+    const { columnGap, rowGap } = this.portrait ? MEDIUM_VIEW.phoneLayout : MEDIUM_VIEW.wideLayout;
+    slots.forEach((slot, index) => {
+      const row = Math.floor(index / columns);
+      const inRow = Math.min(columns, slots.length - row * columns);
+      const col = index % columns;
+      slot.point = [((row % 2 ? inRow - col - 1 : col) - (inRow - 1) / 2) * columnGap,
+        (row - (rows - 1) / 2) * rowGap];
+    });
   }
 
   buildNode(id, n) {
@@ -430,43 +570,62 @@ export class Stage {
       ne.hud = el('g', { class: 'node__hud' }, g);
       return ne;
     }
+    const shape = nodeShape(n, this.lesson.shapes);
     let cyl = null, clientTop = Infinity;
     if (kind.shape === 'client') clientTop = drawClient(body, n.x, n.y, s, h);
     else if (kind.shape === 'cylinder') cyl = drawCylinder(body, n.x, n.y, s, h);
-    else drawBox(body, n.x, n.y, s, h);
+    else if (!shape) drawBox(body, n.x, n.y, s, h);
 
     let [cx, cy] = iso(n.x, n.y, h / 2);
     let topY = Math.min(clientTop, iso(n.x - s / 2, n.y - s / 2, h)[1]);
     let bottomY = iso(n.x + s / 2, n.y + s / 2, 0)[1];
     if (cyl) { topY = cyl.top; bottomY = cyl.bottom; cy = (cyl.top + cyl.bottom) / 2 + 8; }
     const deco = el('g', { class: 'node__deco' }, g);
-    let labelEl = null, clientLabel = null;
+    let labelEl = null, clientLabel = null, iconY = cy;
     if (kind.shape === 'client') {
       clientLabel = el('g', {}, deco);
       if (n.label) pill(clientLabel, n.label, cx, bottomY + (this.interactive ? 16 : 20), 'pill--label', 'user');
     } else if (n.label === '') {
       // unlabelled (e.g. one of many small servers): icon only, scaled to the box
-      nestedIcon(deco, n.icon ?? kind.icon, cx, cy - 2, Math.min(22, s * 9));
+      iconY = cy - 2;
+      if (!shape) nestedIcon(deco, n.icon ?? kind.icon, cx, iconY, Math.min(22, s * 9));
     } else {
       const small = s < 2.4;
-      nestedIcon(deco, n.icon ?? kind.icon, cx, cy - (small ? 14 : 22), small ? 22 : 30);
-      labelEl = el('text', { x: cx, y: cy + (small ? 10 : 14), 'text-anchor': 'middle', class: `node__label ${small ? 'node__label--sm' : ''}` }, deco);
+      const detail = n.sub ? wrappedLines(n.sub, this.portrait ? 12 : 15) : [];
+      const baseline = cy + (small ? 10 : 14) - detail.length * 8;
+      iconY = baseline - (small ? 24 : 36);
+      if (!shape) nestedIcon(deco, n.icon ?? kind.icon, cx, iconY, small ? 22 : 30);
+      labelEl = el('text', { x: cx, y: baseline, 'text-anchor': 'middle', class: `node__label ${small ? 'node__label--sm' : ''}` }, deco);
       setLabel(labelEl, n.label ?? id, n.labelLines);
-      if (n.sub) {
-        const lines = labelEl.childNodes.length;
-        const st = el('text', { x: cx, y: cy + (small ? 26 : 32) + (lines > 1 ? 16 : 0) + (this.interactive ? 6 : 0), 'text-anchor': 'middle', class: 'node__sub' }, deco);
-        st.textContent = n.sub;
+      if (detail.length) {
+        const y = baseline + 25 + (labelEl.childNodes.length > 1 ? 16 : 0);
+        const sub = el('text', { 'text-anchor': 'middle', class: 'node__sub' }, deco);
+        detail.forEach((line, index) => {
+          el('tspan', { x: cx, y: y + index * 18 }, sub).textContent = line;
+        });
       }
     }
+    let animateShape, shapeBounds;
+    if (shape) {
+      // Reserve the original box for camera framing and collision checks.
+      shapeBounds = el('path', { d: boxSilhouette(n.x, n.y, h, s / 2, s / 2, Math.min(14, Math.max(6, s * 4.2))),
+        fill: 'none', stroke: 'none', 'pointer-events': 'none' }, body);
+      const labelTop = labelEl?.getBBox().y ?? bottomY;
+      const scale = Math.min(1.15, s / 2.1, Math.max(0.5, (labelTop - topY - 8) / 55));
+      const artY = labelTop - 6 - 23 * scale;
+      const art = el('g', { transform: `translate(${cx},${artY}) scale(${scale})`,
+        class: `shape shape--${shape}`, 'aria-hidden': 'true' }, body);
+      animateShape = FOUNDATION_SHAPES[shape](art);
+      animateShape(0, false);
+    }
     // Replace the node icon on failure so the label is still legible.
-    const markerY = labelEl ? cy - (s < 2.4 ? 14 : 22) : cy;
-    const x = el('g', { class: 'node__x', transform: `translate(${cx},${markerY})` }, g);
+    const x = el('g', { class: 'node__x', transform: `translate(${cx + (shape ? 34 : 0)},${iconY - (shape ? 19 : 0)})` }, g);
     el('circle', { r: 13 }, x);
     el('path', { d: 'M-5,-5 L5,5 M5,-5 L-5,5' }, x);
 
     const hud = el('g', { class: 'node__hud' }, g); // stats + badges, rebuilt per step
     return {
-      g, body, hud, n, s, h, top: topY, cx, bottomY,
+      g, body, hud, n, s, h, top: topY, cx, bottomY, shape, shapeBounds, animateShape,
       client: kind.shape === 'client', labelEl, clientLabel, labelText: n.label, fa: s / 2, fb: s / 2,
     };
   }
@@ -478,7 +637,7 @@ export class Stage {
     ne.labelText = label;
     ne.body.innerHTML = '';
     ne.deco.innerHTML = '';
-    const { sx, sy, topY } = drawCrowd(ne.body, n.x, n.y, h, count);
+    const { sx, sy, topY } = drawCrowd(ne.body, n.x, n.y, h, count, n.s);
     const a = sx / 2, b = sy / 2;
     ne.cx = iso(n.x, n.y, h)[0];
     ne.bottomY = iso(n.x + a, n.y + b, 0)[1];
@@ -560,33 +719,52 @@ export class Stage {
     this.manualView = false;
     this.finished = false;
     this.lastScene = null;
-    if (step.fixedCamera && !this.interactive) {
-      this.svg.classList.add('is-measuring');
-      this.fixedBounds = this.sceneBounds(this.frames.flatMap((frame) => this.renderScene(frame)));
-    }
+    this.prepareStep();
     this.seek(index ?? (!this.interactive && this.motion.matches ? this.frames.length - 1 : 0), instant);
-    if (this.fixedBounds) this.svg.classList.remove('is-measuring');
   }
 
-  seek(index, instant = !this.interactive) {
+  seek(index, instant = false) {
     const frame = this.frames?.[index];
     if (!frame) return;
     this.beat = index;
     this.finished = false;
     this.beatClock = frame.after ?? 0;
-    this.apply(frame, { instant });
+    const staticSeek = this.lesson?.shapes && this.paused;
+    this.apply(frame, instant || staticSeek);
+    if (staticSeek) {
+      for (const element of this.svg.querySelectorAll('.is-arriving, .is-pulsing, .edge--revealing')) {
+        element.classList.remove('is-arriving', 'is-pulsing', 'edge--revealing');
+      }
+    }
+    this.updateShapeMotion();
     this.onBeat?.(index, this.frames.length, frame);
   }
 
-  apply(step, { instant = false } = {}) {
-    const bounds = this.sceneBounds(this.renderScene(step));
-    if (this.interactive) {
-      const focus = this.nodeEls[step.selected ?? Object.keys(step.badges ?? {})[0] ?? Object.keys(step.tags ?? {})[0]];
-      this.fittedView = frameView(bounds, this.portrait, focus && [focus.cx, focus.top]);
-      if (!this.manualView) this.moveCamera(this.fittedView, instant || this.motion.matches);
-    } else {
-      this.fit(this.fixedBounds ?? bounds, instant || this.landscape || this.motion.matches);
-    }
+  apply(step, instant) {
+    this.visibleBounds = this.sceneBounds(this.renderScene(step));
+    this.fitMedium(instant || this.motion.matches || !this.interactive);
+  }
+
+  prepareStep() {
+    this.layoutStep();
+    this.measureStep();
+    this.lastScene = null;
+  }
+
+  refreshLayout() {
+    if (this.dead || !this.fixedBounds || !this.svg.clientWidth || !this.svg.clientHeight) return;
+    const frame = this.frames[this.beat];
+    this.measureStep();
+    this.apply(frame, true);
+  }
+
+  measureStep() {
+    const lastScene = this.lastScene;
+    this.svg.classList.add('is-measuring');
+    this.prepareLabelArea();
+    this.fixedBounds = this.sceneBounds(this.frames.flatMap(frame => this.renderScene(frame)));
+    this.lastScene = lastScene;
+    this.svg.classList.remove('is-measuring');
   }
 
   renderScene(step) {
@@ -595,6 +773,7 @@ export class Stage {
       .filter(Boolean).map(({ x, y }) => `${x},${y}`));
     const labels = step.labels || {};
     const focus = step.selected ?? Object.keys(step.badges ?? {})[0] ?? Object.keys(step.tags ?? {})[0];
+    this.shapeMotion = null;
     const activeEdges = new Map();
     if (this.interactive) {
       this.activeRoutes = new Map();
@@ -638,6 +817,11 @@ export class Stage {
       for (const c of ['is-dim', 'is-hot', 'is-down', 'is-ok', 'is-focus', 'is-omitted']) ne.g.classList.remove(c);
       if (step.selected === id) ne.g.classList.add('is-focus');
       if (st && st !== 'focus') ne.g.classList.add(`is-${st}`);
+      if (ne.animateShape && !hidden) {
+        ne.animateShape(0, false, st);
+        const motionState = ne.shape === 'gateway' ? 'ok' : 'hot';
+        if (focus === id && st === motionState) this.shapeMotion = { animate: ne.animateShape, state: st };
+      }
       this.drawHud(ne, (step.stats || {})[id], (step.badges || {})[id], (step.tags || {})[id]);
     }
 
@@ -740,18 +924,15 @@ export class Stage {
       if (!p.term) extra.push(drawPanel(P, p));
     }
 
-    if (this.landscape) extra.push(...this.placeLinkLabels(visible));
+    if (this.landscape) extra.push(...this.placeLabels(visible));
     if (this.interactive) this.lastScene = { visible, edges: edgeKeys, states: step.states, focus };
     for (const node of [...visible].map((id) => this.nodeEls[id]).filter(Boolean)) {
-      if (this.interactive) {
-        extra.push((node.body.querySelector('.node__outline') ?? node.body).getBBox());
-        extra.push(node.g.querySelector('.node__deco').getBBox());
-        if (node.hud.childElementCount) extra.push(node.hud.getBBox());
-      } else {
-        extra.push(node.g.getBBox());
-      }
+      extra.push(nodeBodyBounds(node));
+      if (node.client) extra.push(node.body.getBBox());
+      extra.push(node.g.querySelector('.node__deco').getBBox());
+      if (!this.landscape && node.hud.childElementCount) extra.push(node.hud.getBBox());
     }
-    for (const layer of this.interactive ? [E, Q] : [E, this.layers.labels, Q]) {
+    for (const layer of [E, Q]) {
       if (layer.childElementCount) extra.push(layer.getBBox());
     }
     return extra;
@@ -895,43 +1076,45 @@ export class Stage {
     }
   }
 
-  placeLinkLabels(visible) {
-    const occupied = [...visible].flatMap((id) => {
-      const node = this.nodeEls[id];
-      if (!node) return [];
-      // Shadows extend beyond the box and can hide labels that would fit beside it.
-      const solid = node.client ? node.body : node.body.querySelector('.node__outline') ?? node.body;
-      if (this.interactive) {
-        return [solid.getBBox(), node.g.querySelector('.node__deco').getBBox(),
-          ...(node.hud.childElementCount ? [node.hud.getBBox()] : [])];
-      }
-      return [solid.getBBox(), ...[...node.g.querySelectorAll('text')].map((text) => {
-        const box = text.getBBox();
-        const list = text.parentElement.transform?.baseVal;
-        const transform = list?.numberOfItems ? list.getItem(0) : null;
-        return { x: box.x + (transform?.matrix.e ?? 0), y: box.y + (transform?.matrix.f ?? 0),
-          width: box.width, height: box.height };
-      })];
-    });
+  placeLabels(visible) {
+    const nodes = [...visible].map(id => this.nodeEls[id]).filter(Boolean);
+    const occupied = nodes.flatMap(node => [
+      nodeBodyBounds(node),
+      node.g.querySelector('.node__deco').getBBox(),
+    ]);
+    const badges = nodes.flatMap(node => [...node.hud.children]);
     const placed = [];
-    for (const label of [...this.layers.labels.children]) {
+    for (const label of [...badges, ...this.layers.labels.children]) {
       const transform = label.transform.baseVal.getItem(0).matrix;
       const box = label.getBBox();
       const x = transform.e, y = transform.f;
       const slots = [[0, 0], [0, -24], [0, 24], [-30, -32], [30, -32], [0, -52], [0, 52], [-55, 25], [55, 25]];
-      if (this.interactive) slots.push(...LINK_LABEL_OFFSETS);
-      const slot = slots.find(([dx, dy]) => occupied.every((r) =>
-        box.x + x + dx + box.width + 4 <= r.x || r.x + r.width + 4 <= box.x + x + dx ||
-        box.y + y + dy + box.height + 4 <= r.y || r.y + r.height + 4 <= box.y + y + dy));
-      if (!slot) {
-        label.remove();
-        continue;
+      slots.push(...LINK_LABEL_OFFSETS);
+      const area = this.labelArea;
+      const fits = ([dx, dy]) => {
+        const left = box.x + x + dx, top = box.y + y + dy;
+        const right = left + box.width, bottom = top + box.height;
+        return (!area || (left >= area.left && right <= area.right && top >= area.top && bottom <= area.bottom))
+          && occupied.every(r => right + 4 <= r.x || r.x + r.width + 4 <= left
+            || bottom + 4 <= r.y || r.y + r.height + 4 <= top);
+      };
+      let slot = slots.find(fits);
+      if (!slot && area) {
+        const candidates = [];
+        for (let left = area.left; left + box.width <= area.right; left += 12) {
+          for (let top = area.top; top + box.height <= area.bottom; top += 12) {
+            const candidate = [left - box.x - x, top - box.y - y];
+            if (fits(candidate)) candidates.push(candidate);
+          }
+        }
+        slot = candidates.reduce((best, candidate) =>
+          !best || Math.hypot(...candidate) < Math.hypot(...best) ? candidate : best, undefined);
       }
-      const [dx, dy] = slot;
+      const [dx, dy] = slot ?? [0, 0];
       label.setAttribute('transform', `translate(${x + dx},${y + dy})`);
       const rect = { x: box.x + x + dx, y: box.y + y + dy, width: box.width, height: box.height };
       occupied.push(rect);
-      if (this.interactive) placed.push(rect);
+      placed.push(rect);
     }
     return placed;
   }
@@ -948,10 +1131,32 @@ export class Stage {
     return [minX, minY, maxX, maxY];
   }
 
-  fit([minX, minY, maxX, maxY], instant) {
-    const w = Math.max(maxX - minX + 56, this.landscape ? 340 : 470);
-    const h = Math.max(maxY - minY + 44, this.landscape ? 170 : 300);
-    this.moveCamera([(minX + maxX - w) / 2, (minY + maxY - h) / 2, w, h], instant);
+  cameraProfile() {
+    if (document.fullscreenElement?.contains(this.svg)) return MEDIUM_VIEW.full;
+    if (this.portrait) return MEDIUM_VIEW.phone;
+    if (innerWidth >= 1600) return MEDIUM_VIEW.wide;
+    return innerHeight <= 790 ? MEDIUM_VIEW.compact : MEDIUM_VIEW.desktop;
+  }
+
+  prepareLabelArea() {
+    const dimensions = Object.values(this.nodeEls).map(node =>
+      nodeBodyBounds(node));
+    const [left, top, right, bottom] = this.sceneBounds(dimensions);
+    const minimum = this.cameraProfile().minimum;
+    const width = (this.svg.clientWidth - MEDIUM_VIEW.padding) / minimum;
+    const height = (this.svg.clientHeight - MEDIUM_VIEW.padding) / minimum;
+    const centreX = (left + right) / 2;
+    const centreY = (top + bottom) / 2 - 18;
+    this.labelArea = { left: centreX - width / 2, top: centreY - height / 2,
+      right: centreX + width / 2, bottom: centreY + height / 2 };
+  }
+
+  fitMedium(instant) {
+    const width = this.svg.clientWidth, height = this.svg.clientHeight;
+    if (!width || !height) return;
+    const bounds = this.fixedBounds;
+    this.fittedView = mediumView(bounds, width, height, this.cameraProfile(), this.visibleBounds);
+    if (!this.manualView) this.moveCamera(this.fittedView, instant);
   }
 
   moveCamera(target, instant) {
@@ -990,7 +1195,9 @@ export class Stage {
   }
 
   setSpeed(speed) {
-    if ([0.5, 1, 1.5].includes(speed)) this.speed = speed;
+    if (![0.5, 1, 1.5].includes(speed)) return;
+    this.speed = speed;
+    if (this.lesson?.shapes) this.svg.style.setProperty('--foundation-rate', speed);
   }
 
   updateView() {
@@ -1012,22 +1219,34 @@ export class Stage {
 
   setPaused(p) {
     this.paused = p;
+    if (this.lesson?.shapes) this.svg.classList.toggle('is-paused', p);
+  }
+
+  updateShapeMotion() {
+    if (!this.shapeMotion) return;
+    const { animate, state } = this.shapeMotion;
+    const elapsed = this.beatClock - (this.frames[this.beat].after ?? 0);
+    animate(elapsed, !this.paused && !this.motion.matches, state);
   }
 
   destroy() {
     this.dead = true;
+    this.resizeObserver.disconnect();
   }
 
   static count = 0;
 
   loop(ts) {
     if (this.dead) return;
-    const dt = this.lastTs ? Math.min(64, ts - this.lastTs) : 16;
+    const frameTime = this.lastTs ? ts - this.lastTs : 16;
+    const dt = Math.min(64, frameTime);
+    if (this.lesson?.shapes && this.paused && this.target) this.camStart += frameTime;
     this.lastTs = ts;
     if (!this.paused) {
       const elapsed = this.interactive ? dt * this.speed : dt;
       if (!this.motion.matches) this.time += elapsed;
       this.beatClock += elapsed;
+      this.updateShapeMotion();
       const next = this.frames?.[this.beat + 1];
       if (next && this.beatClock >= next.after) this.seek(this.beat + 1);
       if (this.interactive && !next && !this.finished && this.frames?.length > 1) {
@@ -1039,7 +1258,7 @@ export class Stage {
         }
       }
     }
-    if (this.target && this.view && this.view.some((value, i) => value !== this.target[i])) {
+    if ((!this.lesson?.shapes || !this.paused) && this.target && this.view && this.view.some((value, i) => value !== this.target[i])) {
       const k = Math.min(1, (ts - this.camStart) / (this.interactive ? 600 : 750));
       const eased = 1 - Math.pow(1 - (this.interactive ? Math.max(0, k) : k), 3);
       this.view = this.camFrom.map((v, i) => v + (this.target[i] - v) * eased);

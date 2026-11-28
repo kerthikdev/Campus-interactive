@@ -332,6 +332,7 @@ const nodeNotes = {
 };
 
 export default lesson({
+  shapes: true,
   interactiveDiagram: true,
   nodeNotes,
   subtitle: "See how checkout moves from a shared commit to either an approved release or an automatic deployment.", minutes: 16, nodes, steps,

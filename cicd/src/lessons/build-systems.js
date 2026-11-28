@@ -326,6 +326,7 @@ const nodeNotes = {
 };
 
 export default lesson({
+  shapes: true,
   interactiveDiagram: true,
   nodeNotes,
   subtitle: "Follow the inputs that build checkout 1.4.1 and promote the verified output across environments.", minutes: 17, nodes, steps,

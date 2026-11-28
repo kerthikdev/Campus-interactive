@@ -47,6 +47,6 @@ export const gitlabSnippets = {
   deployRules: [['deploy:', '  stage: deploy', '  script: [./deploy.sh]', '  rules:', defaultBranchRule], [4]],
   production: [['environment: { name: production, url: "https://shop.example" }'], [0]],
   lock: [['resource_group: production'], [0]],
-  staging: [['deploy_staging:', '  stage: deploy', '  script: [./deploy.sh staging]', '  environment: staging'], [3]],
+  staging: [['deploy_staging:', '  stage: staging', '  script: [./deploy.sh staging]', '  environment: staging'], [3]],
   manual: [['rules:', defaultBranchRule.slice(2), '    when: manual'], [2]],
 };

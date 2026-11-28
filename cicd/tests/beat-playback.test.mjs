@@ -8,6 +8,7 @@ const stageWithoutSvg = () => Object.assign(Object.create(Stage.prototype), {
   time: 0,
   lastTs: 0,
   paused: false,
+  prepareStep() {},
   apply(frame) { this.drawn = frame; },
 });
 

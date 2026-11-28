@@ -297,6 +297,7 @@ const nodeNotes = {
 };
 
 export default lesson({
+  shapes: true,
   interactiveDiagram: true,
   nodeNotes,
   subtitle: 'Follow the checkout refresh bug from the first report to a verified release of checkout 1.4.1.',

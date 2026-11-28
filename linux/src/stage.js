@@ -5,6 +5,7 @@
 // which packets ("flows") travel along which paths, plus per-node stats and badges.
 // A step can keep its full route in view or make room before each reveal.
 import { PATHS } from './icons.js';
+import { renderSshScene, sshSceneIds } from './scenes/ssh.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const U = 34; // pixels per world unit
@@ -38,10 +39,10 @@ export const KINDS = {
   shell: { icon: 'terminal', s: 2.8, h: 1.4, tone: 'dns' },
   kernel: { icon: 'cpu', s: 3.2, h: 1.7, tone: 'lb' },
   hw: { icon: 'hdd', s: 3.2, h: 1.1, tone: 'client' },
-  file: { icon: 'file', s: 2.2, h: 1.2, tone: 'server' },
-  dir: { icon: 'folder', s: 2.6, h: 1.3, tone: 'dns' },
+  file: { pilotShape: 'file', icon: 'file', s: 2.2, h: 1.2, tone: 'server' },
+  dir: { pilotShape: 'dir', icon: 'folder', s: 2.6, h: 1.3, tone: 'dns' },
   disk: { icon: 'hdd', s: 2.8, h: 1.4, tone: 'db' },
-  proc: { icon: 'cog', s: 2.4, h: 1.25, tone: 'cdn' },
+  proc: { pilotShape: 'proc', icon: 'cog', s: 2.4, h: 1.25, tone: 'cdn' },
   service: { icon: 'zap', s: 2.6, h: 1.35, tone: 'cache' },
   pkg: { icon: 'package', s: 2.6, h: 1.35, tone: 'lb' },
   user: { icon: 'user', s: 2.4, h: 1.25, tone: 'server' },
@@ -237,6 +238,253 @@ function drawBox(g, x, y, s, h, sy = s) {
   el('path', { d: silD, class: 'node__outline' }, g);
 }
 
+function shapeFace(parent, d, tone) {
+  return el('path', { d, class: `face face--${tone} node__outline` }, parent);
+}
+
+function shapeDetail(parent, d, detail = '') {
+  return el('path', { d, class: `pilot-shape__detail ${detail}` }, parent);
+}
+
+function drawCommandCard(g) {
+  shapeFace(g, 'M-30,-13l6,-5h55v27l-6,5h-55Z', 'right');
+  shapeFace(g, 'M-30,-13h55v27h-55Z', 'top');
+  shapeDetail(g, 'M-21,-6l5,4-5,4');
+  shapeDetail(g, 'M-10,2h8', 'pilot-shape__cursor');
+  shapeDetail(g, 'M-21,8H16', 'pilot-shape__progress');
+}
+
+function drawFileSheet(g) {
+  shapeFace(g, 'M-18,-15l5,-4H11L23,-8V12l-5,4h-36Z', 'right');
+  shapeFace(g, 'M-18,-15H6L18,-4v20h-36Z', 'top');
+  shapeDetail(g, 'M6,-15v11h12');
+  for (const [i, y] of [1, 6, 11].entries()) {
+    shapeDetail(g, `M-11,${y}h${i === 2 ? 13 : 20}`, 'pilot-shape__line')
+      .style.setProperty('--line-delay', `${i * 130}ms`);
+  }
+}
+
+function drawFolder(g) {
+  shapeFace(g, 'M-28,-10l6,-5h18l6,5h25v22l-5,4h-50Z', 'right');
+  shapeFace(g, 'M-28,-10h18l6,5h26v21h-50Z', 'left');
+  const flap = el('g', { class: 'pilot-shape__flap' }, g);
+  shapeFace(flap, 'M-28,16l4,-17h51l-5,17Z', 'top');
+  shapeDetail(flap, 'M-17,5h10');
+}
+
+const PILOT_SHAPES = { proc: drawCommandCard, file: drawFileSheet, dir: drawFolder };
+
+const EXTENDED_SHAPES = {
+  shell(g) {
+    shapeFace(g, 'M-28,-11l5,-5h53v26l-5,5h-53Z', 'right');
+    shapeFace(g, 'M-28,-11h53v26h-53Z', 'top');
+    shapeDetail(g, 'M-21,-5l5,4-5,4m12,0h9', 'extended-shape__signal');
+    shapeDetail(g, 'M-21,9h37');
+  },
+  user(g) {
+    shapeFace(g, 'M-21,14v-7q0,-7 11,-7h20q11,0 11,7v7Z', 'left');
+    shapeFace(g, 'M-8,-7a8,8 0 1,1 16,0a8,8 0 1,1 -16,0Z', 'top');
+    shapeDetail(g, 'M-5,7h10', 'extended-shape__signal');
+  },
+  group(g) {
+    shapeFace(g, 'M-27,14v-27h54v27Z', 'top');
+    shapeDetail(g, 'M-18,7q0,-8 7,-8t7,8m8,0q0,-8 7,-8t7,8M-14,-6a3,3 0 1,1 6,0a3,3 0 1,1 -6,0m22,0a3,3 0 1,1 6,0a3,3 0 1,1 -6,0');
+    shapeDetail(g, 'M-3,9h6', 'extended-shape__signal');
+  },
+  service(g) {
+    shapeFace(g, 'M-18,-14l7,-4h29v28l-7,4h-29Z', 'right');
+    shapeFace(g, 'M-18,-14h29v28h-29Z', 'top');
+    shapeDetail(g, 'M-12,-3h17m-17,6h17');
+    shapeDetail(g, 'M-11,9h4', 'extended-shape__signal');
+  },
+  pkg(g) {
+    shapeFace(g, 'M-23,-9l8,-6h38v24l-8,6h-38Z', 'right');
+    shapeFace(g, 'M-23,-9h38v24h-38Z', 'top');
+    shapeDetail(g, 'M-9,-9l8,-6m-8,6v15h7V-9l8,-6');
+    shapeDetail(g, 'M4,8h6', 'extended-shape__signal');
+  },
+  netCard(g) {
+    shapeFace(g, 'M-28,-7l9,-6h45v18l-8,6h-46Z', 'right');
+    shapeFace(g, 'M-28,-7h46v18h-46Z', 'top');
+    shapeDetail(g, 'M-22,-2h14v8h-14Zm18,2h10m0,4h6', 'extended-shape__signal');
+  },
+  netSwitch(g) {
+    shapeFace(g, 'M-27,-6l9,-6h44v15l-9,6h-44Z', 'right');
+    shapeFace(g, 'M-27,-6h44V9h-44Z', 'top');
+    shapeDetail(g, 'M-22,-2h6v5h-6Zm9,0h6v5h-6Zm9,0h6v5h-6Zm9,0h6v5h-6Z', 'extended-shape__signal');
+  },
+  netRouter(g) {
+    shapeFace(g, 'M-26,-5l10,-9h42v14l-10,9h-42Z', 'right');
+    shapeFace(g, 'M-26,-5l10,-9h42L16,-5Z', 'top');
+    shapeDetail(g, 'M-19,-2v-14m33,13v-16M-19,3h3m5,0h3m5,0h3', 'extended-shape__signal');
+  },
+  netDns(g) {
+    EXTENDED_SHAPES.server(g);
+    shapeDetail(g, 'M-7,-3a7,7 0 1,0 14,0a7,7 0 1,0-14,0Zm0,0h14m-7,-7q-5,7 0,14m0,-14q5,7 0,14');
+  },
+  portDoor(g) {
+    shapeFace(g, 'M-15,-14l7,-5h24v28l-7,5h-24Z', 'right');
+    shapeFace(g, 'M-15,-14h24v28h-24Z', 'top');
+    shapeDetail(g, 'M-10,10v-18H4V9', 'extended-shape__signal');
+    shapeFace(el('g', { class: 'network-door' }, g), 'M-10,-8L1,-5V13L-10,10Z', 'left');
+  },
+  ttlCounter(g) {
+    EXTENDED_SHAPES.netCard(g);
+    shapeDetail(g, 'M-10,-3h17m-15,5h11');
+  },
+  pool(g) {
+    shapeFace(g, 'M-24,-8l9,-7h39v20l-9,8h-39Z', 'right');
+    shapeFace(g, 'M-24,-8h39v21h-39Z', 'left');
+    shapeFace(g, 'M-24,-8l9,-7h39l-9,7Z', 'top');
+    shapeDetail(g, 'M-16,-1h23m-23,5h23m-23,5h12', 'extended-shape__signal');
+  },
+  volume(g) {
+    shapeFace(g, 'M-18,-7l8,-7h30v20l-8,7h-30Z', 'right');
+    shapeFace(g, 'M-18,-7h30v20h-30Z', 'left');
+    shapeFace(g, 'M-18,-7l8,-7h30l-8,7Z', 'top');
+    shapeDetail(g, 'M-12,3h18');
+  },
+  volumeWide(g) {
+    const group = el('g', { transform: 'scale(1.38 1)' }, g);
+    EXTENDED_SHAPES.volume(group);
+  },
+  filesystem(g) {
+    EXTENDED_SHAPES.volume(g);
+    shapeDetail(g, 'M-13,-2h20v11h-20Zm7,0v11m7,-11v11m-14,-5h20', 'extended-shape__signal');
+  },
+  filesystemWide(g) {
+    const group = el('g', { transform: 'scale(1.38 1)' }, g);
+    EXTENDED_SHAPES.filesystem(group);
+  },
+  snapshot(g) {
+    EXTENDED_SHAPES.volume(g);
+    shapeDetail(g, 'M-10,2h7v7h-7Zm11,-1h7v7H1Z');
+  },
+  storageBlock(g) {
+    EXTENDED_SHAPES.volume(g);
+    shapeDetail(g, 'M-12,-1h18v10h-18Z');
+  },
+  storageGauge(g, node) {
+    shapeFace(g, 'M-26,-8l7,-5h48v20l-7,5h-48Z', 'right');
+    shapeFace(g, 'M-26,-8h48v20h-48Z', 'top');
+    shapeDetail(g, 'M-20,-3h36v10h-36Z');
+    el('rect', { x: -18, y: -1, width: 32 * node.fill, height: 6, rx: 1, class: 'storage-capacity' }, g);
+  },
+  physical(g) {
+    EXTENDED_SHAPES.disk(g);
+    shapeDetail(g, 'M3,-10h15v15H3Z M6,-3l3,3 6,-7', 'extended-shape__signal');
+  },
+  extents(g) {
+    shapeFace(g, 'M-27,-8l6,-4h48v21l-6,4h-48Z', 'right');
+    shapeFace(g, 'M-27,-8h48v21h-48Z', 'top');
+    shapeDetail(g, 'M-16,-3v11m10,-11v11m10,-11v11m10,-11v11', 'extended-shape__signal');
+  },
+  disk(g) {
+    shapeFace(g, 'M-28,-9l7,-5h49v23l-7,5h-49Z', 'right');
+    shapeFace(g, 'M-28,-9h49v23h-49Z', 'top');
+    shapeDetail(g, 'M-21,-3h33v8h-33Z');
+    shapeDetail(g, 'M-16,9h5m13,0h5', 'extended-shape__signal');
+  },
+  kernel(g) {
+    shapeFace(g, 'M-22,-10h44v22h-44Z', 'left');
+    shapeDetail(g, 'M-15,-15v5m10,-5v5m10,-5v5m10,-5v5M-15,12v5m10,-5v5m10,-5v5m10,-5v5');
+    shapeDetail(g, 'M-10,-4h20v9h-20Z', 'extended-shape__signal');
+  },
+  clock(parent) {
+    const g = el('g', { transform: 'translate(0,-6)' }, parent);
+    shapeFace(g, 'M-20,-20h38l5,5v36l-5,5h-38Z', 'right');
+    shapeFace(g, 'M-23,-23h41v41h-41Z', 'top');
+    shapeDetail(g, 'M-3,-18a16,16 0 1 1 0,32a16,16 0 1 1 0,-32Z M-3,-13v11l8,5');
+  },
+  schedule(g) {
+    drawFileSheet(g);
+    shapeDetail(g, 'M-13,-6h23m-23,6h23m-23,6h23m-15,-13v15m7,-15v15');
+  },
+  filter(g) {
+    shapeFace(g, 'M-22,-15l7,-6h40l-7,6Z', 'top');
+    shapeFace(g, 'M18,-15l7,-6v12L9,9v9l-7,6V9Z', 'right');
+    shapeFace(g, 'M-22,-15h40v11L2,9v15l-8,-4V9L-22,-4Z', 'left');
+    shapeDetail(g, 'M-15,-9h26m-20,6H5');
+  },
+  log(g) {
+    drawFileSheet(g);
+    shapeDetail(g, 'M-14,1h1m-1,5h1m-1,5h1');
+  },
+  server(g) {
+    shapeFace(g, 'M-17,-13l7,-5h29v27l-7,5h-29Z', 'right');
+    shapeFace(g, 'M-17,-13h29v27h-29Z', 'top');
+    shapeDetail(g, 'M-12,-4h19m-19,8h19');
+    shapeDetail(g, 'M-11,-8h3m-3,8h3m-3,9h3', 'extended-shape__signal');
+  },
+};
+
+export function nodeShape(node, enabled, extended = false) {
+  if (!enabled || ['db', 'client', 'users'].includes(node.kind) || node.shape === 'box') return undefined;
+  if (Object.hasOwn(PILOT_SHAPES, node.shape)) return node.shape;
+  if (extended) {
+    if (Object.hasOwn(EXTENDED_SHAPES, node.shape)) return node.shape;
+    if (Object.hasOwn(EXTENDED_SHAPES, node.kind)) return node.kind;
+  }
+  return KINDS[node.kind]?.pilotShape;
+}
+
+export function shapeFocus(scene, nodes, extended = false) {
+  const shown = scene.show ?? [];
+  const state = scene.states ?? {};
+  const eligible = id => nodes[id]?.shape && shown.includes(id) && !['hidden', 'down', 'dim'].includes(state[id]);
+  if (eligible(scene.selected)) return scene.selected;
+  const hot = shown.find(id => state[id] === 'hot' && eligible(id));
+  if (hot) return hot;
+  // These scenes communicate work through packets even when no node is marked hot.
+  for (const flow of scene.flows ?? []) {
+    const target = (extended && flow.path.findLast(id => nodes[id]?.shape !== 'shell' && eligible(id)))
+      || flow.path.findLast(eligible);
+    if (target) return target;
+  }
+  return undefined;
+}
+
+// Device art for the Kernel and Syscalls previews. The existing node bounds still
+// own the layout, link endpoints and labels.
+function drawBasicsDevice(node, shape, active) {
+  const [x, y] = iso(node.n.x, node.n.y, node.h / 2);
+  const scale = Math.min(1, node.s / 1.85);
+  const compactChip = shape === 'cpu';
+  const height = compactChip ? scale * 0.72 : scale;
+  const lift = compactChip ? 19 : 22;
+  const g = el('g', { 'aria-hidden': 'true', transform: `translate(${x},${y - lift}) scale(${scale},${height})`,
+    class: `basics-device basics-device--${shape}${active ? ' basics-device--active' : ''}` }, node.body);
+  if (shape === 'terminal') {
+    shapeFace(g, 'M-27,-10l5,-4h51v24l-5,4h-51Z', 'right');
+    shapeFace(g, 'M-27,-10h51v24h-51Z', 'top');
+    shapeDetail(g, 'M-20,-3l5,4-5,4m10,0h9');
+  } else if (shape === 'chip' || shape === 'cpu') {
+    shapeDetail(g, 'M-19,-15v5m12,-5v5m12,-5v5m12,-5v5M-19,10v5m12,-5v5m12,-5v5m12,-5v5M-29,-5h5m-5,10h5m48,-10h5m-5,10h5');
+    shapeFace(g, 'M-24,-10l4,-3h47v21l-4,3h-47Z', 'right');
+    shapeFace(g, 'M-24,-10h47v21h-47Z', 'top');
+    if (shape === 'cpu') {
+      for (const [i, x] of [-18, -8, 2, 12].entries()) {
+        const core = el('rect', { x, y: -5, width: 7, height: 11, rx: 1, class: 'device-core' }, g);
+        core.style.setProperty('--core-delay', `${i * 130}ms`);
+      }
+    } else {
+      shapeDetail(g, 'M-12,-3h24v7h-24Z');
+    }
+  } else if (shape === 'memory') {
+    shapeFace(g, 'M-28,-8l5,-4h52v20l-5,4h-52Z', 'right');
+    shapeFace(g, 'M-28,-8h52v20h-52Z', 'top');
+    shapeDetail(g, 'M-21,-2h39v8h-39Z');
+    el('rect', { x: -19, y: 0, width: 35, height: 4, rx: 1, class: 'device-capacity' }, g);
+  } else {
+    shapeFace(g, 'M-26,-9l6,-4h48v22l-6,4h-48Z', 'right');
+    shapeFace(g, 'M-26,-9h48v22h-48Z', 'top');
+    shapeDetail(g, 'M-19,-4h21v11h-21Z M-15,7v-4m6,4v-4m6,4v-4M10,-3h5m-5,7h5');
+  }
+  return g;
+}
+
+const CARGO_ICONS = { command: 'terminal', text: 'file', data: 'package' };
+
 // A database cylinder standing on the ground.
 function drawCylinder(g, x, y, s, h) {
   const [cx, cyTop] = iso(x, y, h);
@@ -373,9 +621,13 @@ export class Stage {
   }
 
   // Build the scene for a lesson: every node is created once, steps toggle them.
-  load(lesson) {
+  load(lesson, step) {
     this.lesson = lesson;
+    this.stageNodes = step?.sceneNodes;
+    this.routeBelowLabels = step?.routeBelowLabels;
     this.landscape = lesson.diagram === 'landscape';
+    this.shapes = Boolean(step?.shapes ?? lesson.shapes);
+    this.extendedShapes = Boolean(step?.extendedShapes ?? lesson.extendedShapes);
     this.svg.innerHTML = '';
     const L = this.layers;
     // arrowheads: one marker per edge style, ids unique per stage (several stages can exist)
@@ -411,7 +663,7 @@ export class Stage {
       el('line', { x1: c[0], y1: c[1], x2: d[0], y2: d[1] }, L.grid);
     }
     this.nodeEls = {};
-    const entries = Object.entries(lesson.nodes).sort(([, a], [, b]) => a.x + a.y - (b.x + b.y));
+    const entries = Object.entries(this.stageNodes ?? lesson.nodes).sort(([, a], [, b]) => a.x + a.y - (b.x + b.y));
     for (const [id, n] of entries) this.nodeEls[id] = this.buildNode(id, n);
   }
 
@@ -427,10 +679,11 @@ export class Stage {
       ne.hud = el('g', { class: 'node__hud' }, g);
       return ne;
     }
+    const shape = nodeShape(n, this.shapes, this.extendedShapes);
     let cyl = null, clientTop = Infinity;
     if (kind.shape === 'client') clientTop = drawClient(body, n.x, n.y, s, h);
     else if (kind.shape === 'cylinder') cyl = drawCylinder(body, n.x, n.y, s, h);
-    else drawBox(body, n.x, n.y, s, h);
+    else if (!shape) drawBox(body, n.x, n.y, s, h);
 
     let [cx, cy] = iso(n.x, n.y, h / 2);
     let topY = Math.min(clientTop, iso(n.x - s / 2, n.y - s / 2, h)[1]);
@@ -443,10 +696,10 @@ export class Stage {
       if (n.label) pill(clientLabel, n.label, cx, bottomY + 20, 'pill--label', 'user');
     } else if (n.label === '') {
       // unlabelled (e.g. one of many small servers): icon only, scaled to the box
-      nestedIcon(deco, n.icon ?? kind.icon, cx, cy - 2, Math.min(22, s * 9));
+      if (!shape) nestedIcon(deco, n.icon ?? kind.icon, cx, cy - 2, Math.min(22, s * 9));
     } else {
       const small = s < 2.4;
-      nestedIcon(deco, n.icon ?? kind.icon, cx, cy - (small ? 14 : 22), small ? 22 : 30);
+      if (!shape) nestedIcon(deco, n.icon ?? kind.icon, cx, cy - (small ? 14 : 22), small ? 22 : 30);
       labelEl = el('text', { x: cx, y: cy + (small ? 10 : 14), 'text-anchor': 'middle', class: `node__label ${small ? 'node__label--sm' : ''}` }, deco);
       setLabel(labelEl, n.label ?? id);
       if (n.sub) {
@@ -455,16 +708,40 @@ export class Stage {
         st.textContent = n.sub;
       }
     }
+    let shapeY;
+    if (shape) {
+      // Reserve room for two label lines, including labels supplied by later beats.
+      const labelTop = n.label === '' ? bottomY : cy + (s < 2.4 ? 10 : 14) - 23;
+      const scale = Math.min(1.2, s / 1.9, (labelTop - topY - 6) / 38);
+      const singleLineRoom = labelEl?.childNodes.length === 1
+        ? Math.max(0, Math.min(14, labelEl.getBBox().y - labelTop + 2)) : 0;
+      shapeY = labelTop - 4 - 16 * scale + singleLineRoom;
+      const artwork = el('g', { class: `pilot-shape pilot-shape--${shape}`,
+        transform: `translate(${cx},${shapeY}) scale(${scale})`, 'aria-hidden': 'true' }, body);
+      const draw = PILOT_SHAPES[shape] ?? EXTENDED_SHAPES[shape];
+      draw(this.routeBelowLabels ? el('g', { class: 'storage-art' }, artwork) : artwork, n);
+    }
     // the down-state marker
     const errorLift = this.landscape ? 23 : s < 2.4 ? 14 : 22;
-    const x = el('g', { class: 'node__x', transform: `translate(${cx},${cy - (n.label === '' ? 2 : errorLift)})` }, g);
+    const x = el('g', { class: 'node__x', transform: `translate(${cx},${shapeY ?? (cy - (n.label === '' ? 2 : errorLift))})` }, g);
     el('circle', { r: 13 }, x);
     el('path', { d: 'M-5,-5 L5,5 M5,-5 L-5,5' }, x);
 
     const hud = el('g', { class: 'node__hud' }, g); // stats + badges, rebuilt per step
     const bounds = { minX: iso(n.x - s / 2, n.y + s / 2)[0], maxX: iso(n.x + s / 2, n.y - s / 2)[0], minY: topY, maxY: bottomY };
+    let routeBounds;
+    if (this.stageNodes) {
+      const box = (shape ? body : body.querySelector('.node__outline') ?? body).getBBox();
+      routeBounds = { minX: box.x, maxX: box.x + box.width, minY: box.y, maxY: box.y + box.height };
+      if (this.routeBelowLabels && !kind.shape) {
+        const labelBounds = deco.getBBox();
+        routeBounds.maxY = Math.max(routeBounds.maxY, labelBounds.y + labelBounds.height);
+        routeBounds.minX = Math.min(routeBounds.minX, labelBounds.x);
+        routeBounds.maxX = Math.max(routeBounds.maxX, labelBounds.x + labelBounds.width);
+      }
+    }
     return {
-      g, body, hud, deco, n, s, h, top: topY, cx, bottomY, bounds,
+      g, body, hud, deco, n, s, h, top: topY, cx, bottomY, bounds, routeBounds, shape,
       client: kind.shape === 'client', labelEl, clientLabel, labelText: n.label, fa: s / 2, fb: s / 2,
     };
   }
@@ -489,7 +766,7 @@ export class Stage {
   // World position + footprint half-size of a node or zone (edges and flows can target either).
   endpoint(id) {
     const ne = this.nodeEls[id];
-    if (ne) return { x: ne.n.x, y: ne.n.y, fa: ne.fa, fb: ne.fb, h: ne.users ? 0.6 : ne.client ? 1.2 : ne.h, bounds: ne.bounds };
+    if (ne) return { x: ne.n.x, y: ne.n.y, fa: ne.fa, fb: ne.fb, h: ne.users ? 0.6 : ne.client ? 1.2 : ne.h, bounds: ne.routeBounds ?? ne.bounds };
     const z = this.zoneMap?.[id];
     if (z) return { x: (z.x0 + z.x1) / 2, y: (z.y0 + z.y1) / 2, fa: (z.x1 - z.x0) / 2, fb: (z.y1 - z.y0) / 2 };
     return null;
@@ -557,10 +834,18 @@ export class Stage {
   show(step, { replay = false, startAt = 0 } = {}) {
     this.cancelPlayback();
     this.lastTick = null;
+    if (this.stageNodes !== step.sceneNodes) this.load(this.lesson, step);
     this.currentStep = step;
+    this.customScene = sshSceneIds.includes(step.sshScene) ? renderSshScene : null;
+    this.svg.classList.toggle('has-lvm-scene', Boolean(this.customScene));
+    this.svg.classList.toggle('has-ssh-scene', this.customScene === renderSshScene);
+    this.svg.classList.toggle('has-storage-stage-preview', Boolean(this.stageNodes));
+    this.svg.setAttribute('role', this.customScene || this.stageNodes ? 'group' : 'img');
+    this.svg.setAttribute('aria-label', this.customScene ? step.title : 'Animated system diagram');
     this.progressiveCamera = this.landscape && !step.fixedCamera;
-    const { reveal = [], ...initial } = step;
-    this.pending = reveal.map((f, i) => ({ ...f, index: i + 1, after: Math.max(0, Number(f.after) || 0) })).sort((a, b) => a.after - b.after);
+    const { reveal = [], ...base } = step;
+    const initial = { ...base, ...base.stageFrame };
+    this.pending = reveal.map((f, i) => ({ ...f, ...f.stageFrame, index: i + 1, after: Math.max(0, Number(f.after) || 0) })).sort((a, b) => a.after - b.after);
     this.cameraFrames = [];
     const nodes = new Set();
     const extras = [];
@@ -588,7 +873,42 @@ export class Stage {
   renderBeat({ after, index, ...frame }) {
     this.activeFrame = frame;
     const scene = { ...this.beatInitial, ...frame };
-    this.renderScene(scene, true);
+    if (this.customScene) {
+      this.nodeCues = [];
+      const panels = this.layers.panels;
+      const focused = panels.contains(document.activeElement) ? document.activeElement.getAttribute('aria-label') : null;
+      panels.replaceChildren();
+      if (this.customScene === renderSshScene) {
+        renderSshScene(panels, scene, {
+          iso: (x, y, z) => iso(x / 34, y / 34, z / 34),
+          client: root => {
+            drawClient(el('g', { transform: 'translate(0 -15) scale(.50)' }, root), 0, 0, 2, .35);
+            root.querySelector('.node__shadow')?.remove();
+          },
+          terminal: root => drawCommandCard(el('g', { transform: 'translate(0 -13) scale(.68)' }, root)),
+          file: root => drawFileSheet(el('g', { transform: 'translate(0 -14) scale(.76)' }, root)),
+          folder: root => drawFolder(el('g', { transform: 'translate(0 -14) scale(.78)' }, root)),
+        });
+      } else this.customScene(panels, scene);
+      if (focused) {
+        const options = [...panels.querySelectorAll('[tabindex]')];
+        (options.find(item => item.getAttribute('aria-label') === focused) ?? options[0])?.focus({ preventScroll: true });
+      }
+    } else {
+      this.renderScene(scene, true);
+    }
+    if (this.shapes) {
+      const artwork = this.layers.nodes.querySelector('.is-working .pilot-shape');
+      for (const animation of artwork?.getAnimations({ subtree: true }) ?? []) animation.currentTime = 0;
+    }
+    if (this.stageNodes) {
+      for (const node of this.svg.querySelectorAll('[data-storage-motion]')) {
+        for (const animation of node.getAnimations({ subtree: true })) animation.currentTime = 0;
+      }
+    }
+    if (scene.listingMotion === 'path') {
+      for (const animation of this.nodeEls.cwd.labelEl.getAnimations()) animation.currentTime = 0;
+    }
     this.onBeat?.(index, this.beatTotal, scene.caption);
   }
 
@@ -596,6 +916,7 @@ export class Stage {
     const visible = new Set(step.show || []);
     const labels = step.labels || {};
     const cues = step.nodeCues || {};
+    const focus = live && this.shapes ? shapeFocus(step, this.nodeEls, this.extendedShapes) : undefined;
     let entrance = 0;
     for (const [id, ne] of Object.entries(this.nodeEls)) {
       const label = labels[id] ?? ne.n.label;
@@ -612,11 +933,33 @@ export class Stage {
       }
       const st = (step.states || {})[id];
       ne.g.classList.toggle('is-hidden', !visible.has(id));
+      if (this.stageNodes && live) {
+        ne.g.setAttribute('role', this.currentStep?.nodeDetails ? 'button' : 'img');
+        ne.g.setAttribute('aria-label', ne.n.description);
+        const shown = visible.has(id) && st !== 'hidden';
+        ne.g.setAttribute('aria-hidden', String(!shown));
+        if (shown) ne.g.setAttribute('tabindex', '0');
+        else ne.g.removeAttribute('tabindex');
+        if (!ne.g.querySelector(':scope > title')) el('title', {}, ne.g).textContent = ne.n.description;
+      }
       const entering = live && !this.motion.matches && visible.has(id) && !this.shown.has(id) &&
         st !== 'hidden' && cues[id]?.before !== 'hidden';
       ne.g.classList.toggle('is-entering', entering);
       if (entering) ne.g.style.setProperty('--enter-delay', `${entrance++ * 100}ms`);
       for (const c of ['is-dim', 'is-hot', 'is-down', 'is-ok', 'is-focus']) ne.g.classList.remove(c);
+      if (ne.shape) ne.g.classList.toggle('is-working', id === focus);
+      if (this.stageNodes) {
+        const motion = step.storageMotion?.[id];
+        if (live && motion) ne.g.setAttribute('data-storage-motion', motion);
+        else ne.g.removeAttribute('data-storage-motion');
+      }
+      if (live && (step.basicsVisuals?.[id] || ne.basicsArt)) {
+        ne.basicsArt?.remove();
+        const device = visible.has(id) && step.basicsVisuals?.[id];
+        ne.basicsArt = device ? drawBasicsDevice(ne, device, step.deviceFocus === id) : null;
+        ne.g.classList.toggle('has-basics-device', Boolean(device));
+      }
+      ne.g.classList.toggle('is-path-output', step.listingMotion === 'path' && id === 'cwd');
       if (step.selected === id) ne.g.classList.add('is-focus');
       if (st && st !== 'focus') ne.g.classList.add(`is-${st}`);
       this.drawHud(ne, (step.stats || {})[id], (step.badges || {})[id], (step.tags || {})[id]);
@@ -722,7 +1065,7 @@ export class Stage {
     if (live) this.shown = visible;
     this.time = 0;
     if (live) {
-      this.nodeCues = Object.entries(cues).map(([id, cue]) => ({ ...cue, node: this.nodeEls[id].g, end: step.states?.[id] }));
+      this.nodeCues = Object.entries(cues).map(([id, cue]) => ({ ...cue, node: this.nodeEls[id].g, end: cue.end ?? step.states?.[id] }));
       this.timedEdges = timedEdges;
       this.applyNodeCues();
     }
@@ -735,7 +1078,25 @@ export class Stage {
     }
 
     extra.push(...this.declutter(visible));
+    if (live && step.directoryRoute) this.drawDirectoryMarker(P, step.directoryRoute);
     return extra;
+  }
+
+  drawDirectoryMarker(parent, route) {
+    const stops = route.map(id => this.nodeEls[id]);
+    const end = stops.at(-1);
+    const x = end.cx - 24, y = end.top + 31;
+    const pin = el('g', { transform: `translate(${x},${y})`, 'aria-hidden': 'true' }, parent);
+    const graphic = el('g', { class: 'directory-marker' }, pin);
+    el('path', { d: 'M0,6C-2,2-6,0-6,-4a6,6 0 1,1 12,0C6,0 2,2 0,6Z' }, graphic);
+    el('circle', { cx: 0, cy: -4, r: 2 }, graphic);
+    if (stops.length === 1) return;
+    const offset = node => `${node.cx - end.cx}px, ${node.top - end.top}px`;
+    graphic.style.setProperty('--directory-start', offset(stops[0]));
+    graphic.style.setProperty('--directory-via', offset(stops.length === 3 ? stops[1] : stops[0]));
+    graphic.classList.add(stops.length === 3 ? 'directory-marker--via' : 'directory-marker--walk');
+    end.hud.classList.add('directory-arrival');
+    for (const animation of end.hud.getAnimations()) animation.currentTime = 0;
   }
 
   // Optional cues run on the same clock as their packet. Reduced motion applies the result immediately.
@@ -748,6 +1109,12 @@ export class Stage {
       cue.pending = before;
       if (cue.before) cue.node.classList.toggle(`is-${cue.before}`, before);
       if (cue.end) cue.node.classList.toggle(`is-${cue.end}`, !before);
+      if (this.stageNodes) {
+        const shown = !cue.node.classList.contains('is-hidden');
+        cue.node.setAttribute('aria-hidden', String(!shown));
+        if (shown) cue.node.setAttribute('tabindex', '0');
+        else cue.node.removeAttribute('tabindex');
+      }
     }
     if (!changed) return;
     for (const { line, ids } of this.timedEdges) {
@@ -834,6 +1201,7 @@ export class Stage {
 
   drawHud(ne, stats, badge, tag) {
     ne.hud.innerHTML = '';
+    ne.hud.classList.remove('directory-arrival');
     ne.hud.removeAttribute('transform');
     let y = ne.top - 26;
     const tags = !tag ? [] : Array.isArray(tag) ? tag : [tag];
@@ -891,8 +1259,13 @@ export class Stage {
     const segs = [];
     let total = 0;
     for (let i = 0; i < points.length - 1; i++) {
-      const len = Math.hypot(points[i + 1][0] - points[i][0], points[i + 1][1] - points[i][1]);
-      segs.push({ a: points[i], b: points[i + 1], len, start: total, leg: legOf[i] });
+      const leg = legOf[i];
+      const from = nodes[leg].bounds, to = nodes[leg + 1].bounds;
+      // Cargo stays on the visible link, clear of the labels at its endpoints.
+      const [a, b] = f.cargo && this.landscape && from && to
+        ? landscapeLink(from, to) : [points[i], points[i + 1]];
+      const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      segs.push({ a, b, len, start: total, leg });
       total += len;
     }
     const dur = this.landscape ? (nodes.length - 1) * (f.hopMs ?? HOP_MS) : (f.dur ?? (nodes.length - 1) * HOP_MS);
@@ -952,10 +1325,20 @@ export class Stage {
             : '<circle r="7"/>';
           if (f.movingNode) {
             const node = this.nodeEls[f.movingNode];
-            const [cx, cy] = center(node.bounds);
+            const box = node.shape ? node.body.getBBox() : null;
+            const [cx, cy] = box ? [box.x + box.width / 2, box.y + box.height / 2] : center(node.bounds);
             g.replaceChildren();
             const art = el('g', { class: 'node--server', transform: `scale(.55) translate(${-cx},${-cy})` }, g);
-            art.append(node.body.cloneNode(true), node.deco.querySelector('.node__icon').cloneNode(true));
+            art.append(node.body.cloneNode(true));
+            const icon = node.deco.querySelector('.node__icon');
+            if (icon) art.append(icon.cloneNode(true));
+          } else if (f.cargo) {
+            const cargo = f.cargo === 'return' ? (kind === 'response' ? 'text' : 'command') : f.cargo;
+            g.dataset.cargo = cargo;
+            g.innerHTML = '<circle r="9"/>';
+            if (cargo === 'error') el('path', { d: 'M-3,-3l6,6m-6,0l6,-6', class: 'packet__error' }, g);
+            else nestedIcon(g, CARGO_ICONS[cargo], 0, 0, 12);
+            if (f.cargoText) el('text', { y: -13, 'text-anchor': 'middle', class: 'storage-cargo-text' }, g).textContent = f.cargoText;
           } else if (f.file && kind === 'heavy') nestedIcon(g, 'file', 0, 0, 12);
         }
         g.style.display = '';
@@ -966,6 +1349,11 @@ export class Stage {
 
   frameBeat(index, { animate = false, beforeReveal = false } = {}) {
     this.framedBeat = index;
+    if (this.customScene) {
+      this.camera = null;
+      this.setViewBox([0, 0, 360, 210]);
+      return;
+    }
     const { nodes, extras } = this.cameraFrames[this.progressiveCamera ? index : 0];
     const rect = this.svg.getBoundingClientRect();
     if (!rect.width || !rect.height) return;

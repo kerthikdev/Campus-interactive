@@ -12,9 +12,9 @@ const AUTHORED = { ...ch01, ...ch02, ...ch03, ...ch04 };
 // step titles per topic, from the full lesson or from its outline
 const stepsOf = (id) => AUTHORED[id] ? expandLesson(id, AUTHORED[id]).steps.map((s) => s.title) : OUTLINES[id]?.map(([, t]) => t);
 
-test('the course has 30 unique sections', () => {
-  assert.equal(SECTIONS.length, 30);
-  assert.equal(new Set(SECTIONS.map(([id]) => id)).size, 30);
+test('the course has 32 unique sections', () => {
+  assert.equal(SECTIONS.length, 32);
+  assert.equal(new Set(SECTIONS.map(([id]) => id)).size, 32);
 });
 
 test('File Management has one sidebar destination per step, including Overview and Recap', () => {
@@ -137,3 +137,11 @@ for (const [id, title, items] of SECTIONS) {
     assert.equal(new Set(items.map(([l]) => l.toLowerCase())).size, items.length, 'duplicate labels');
   });
 }
+
+test('the two isolation sections appear between Web Server Management and Containers', () => {
+  const ids = SECTIONS.map(([id]) => id);
+  const index = ids.indexOf('webserver');
+  assert.deepEqual(ids.slice(index), ['webserver', 'namespaces', 'cgroups', 'containers', 'automation']);
+  assert.equal(OUTLINES.namespaces.length, 9);
+  assert.equal(OUTLINES.cgroups.length, 10);
+});

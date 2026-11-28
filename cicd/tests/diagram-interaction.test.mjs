@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Stage } from '../src/stage.js';
+import { mediumView, Stage } from '../src/stage.js';
 import { LESSONS, lessonById } from '../src/course.js';
 import { relatedCommand } from '../src/diagram-interaction.js';
-import { frameView, zoomView } from '../src/diagram-camera.js';
+import { zoomView } from '../src/diagram-camera.js';
 
 function stageForTest() {
   const stage = Object.create(Stage.prototype);
@@ -65,7 +65,7 @@ test('speed scales the playback clock and autoplay stops once after the final be
 });
 
 test('zoom keeps the pointer anchor, limits the zoom level, and Fit restores follow', () => {
-  const fitted = frameView([0, 0, 220, 180], false);
+  const fitted = mediumView([0, 0, 220, 180], 810, 416);
   const stage = stageForTest();
   stage.motion.matches = true;
   stage.fittedView = stage.view = fitted;
@@ -106,4 +106,17 @@ test('enhanced diagrams are limited to the authored interactive lessons and each
       }
     }
   }
+});
+
+test('medium framing preserves a comfortable scale and still contains a dense scene', () => {
+  const sparse = mediumView([-75, -65, 75, 65], 810, 416);
+  const dense = mediumView([-315, -186, 315, 186], 810, 416);
+  assert.equal(sparse[2], dense[2]);
+  assert.equal(sparse[3], dense[3]);
+  assert.equal(sparse[0] + sparse[2] / 2, 0);
+  assert.equal(sparse[1] + sparse[3] / 2, 0);
+  assert.ok(mediumView([-315, -220, 315, 220], 810, 416)[3] >= 440);
+  const early = mediumView([-315, -186, 315, 186], 810, 416, undefined, [-315, -186, -165, -64]);
+  assert.deepEqual(early.slice(2), dense.slice(2));
+  assert.equal(early[0] + early[2] / 2, -240);
 });

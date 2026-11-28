@@ -6,6 +6,7 @@ import { Stage } from './stage.js';
 import { createPractice } from '../../shared/practice/shell.js';
 import { labAddress, practiceHome, practiceRoute } from '../../shared/practice/model.js';
 import { data, legacy } from './practice/data.js';
+import { hasStepPractice, isLateCourseSection } from './lesson-practice-links.js';
 import { theoryRouteFor } from './theory-map.js';
 import { renderPlayground, stopPlayground } from './playground.js';
 
@@ -97,6 +98,7 @@ $('#app').innerHTML = `
             <div class="beat" id="beat" hidden aria-live="polite"><span class="beat__dots" id="beat-dots"></span><span class="beat__text" id="beat-text"></span></div>
           </div>
           <svg class="stage__svg" id="stage-svg" role="img" aria-label="Animated system diagram"></svg>
+          <output id="stage-node-detail" class="stage-node-detail" aria-live="polite" hidden></output>
           <div class="legend" id="legend"></div>
         </section>
         <section class="term-card" id="term-card" aria-label="Lesson terminal">
@@ -163,13 +165,32 @@ $('#app').innerHTML = `
 
 const stage = new Stage($('#stage-svg'));
 const beatControls = $('#beat-controls');
+const nodeDetail = $('#stage-node-detail');
+const stageSvg = $('#stage-svg');
+function showNodeDetail(event) {
+  if (!stage.currentStep?.nodeDetails) return;
+  const node = event.target.closest('.node[role="button"][tabindex="0"]');
+  if (!node) return;
+  if (event.type === 'keydown') {
+    if (event.key === 'Escape') { nodeDetail.hidden = true; return; }
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+  }
+  const detail = node.getAttribute('aria-label');
+  const alreadyOpen = !nodeDetail.hidden && nodeDetail.textContent === detail;
+  nodeDetail.textContent = detail;
+  nodeDetail.hidden = alreadyOpen;
+}
+stageSvg.addEventListener('click', showNodeDetail);
+stageSvg.addEventListener('keydown', showNodeDetail);
 // The caption follows the animation beat by beat (only for steps that
 // tell a story in beats — a step with a single static scene shows no caption)
 stage.onBeat = (index, total, caption) => {
+  nodeDetail.hidden = true;
   const step = stage.currentStep;
   const frame = stage.activeFrame;
   renderMetrics(step.metricDefinitions ?? state.lesson.metrics, { ...step.metrics, ...frame?.metrics });
-  renderTranscript(frame?.panels ?? step.panels);
+  renderTranscript(frame?.panels ?? step.panels, frame?.listingMotion, frame?.listingSizes);
   const box = $('#beat');
   box.hidden = !caption;
   if (!caption) return;
@@ -280,6 +301,7 @@ function openLesson(lesson, step) {
 function renderLessonHead() {
   const l = state.lesson;
   $('#stage-card').classList.toggle('stage--landscape', l.diagram === 'landscape');
+  $('#stage-card').dataset.lesson = l.id;
   $('#crumbs').innerHTML = `<span>${l.chapter.number}. ${esc(l.chapter.title)}</span><span class="sep">/</span><span>Section ${l.topic} of ${LESSONS.length}</span>`;
   $('#lesson-sub').textContent = l.subtitle;
   $('#badges').innerHTML = `
@@ -297,12 +319,35 @@ function renderMetrics(definitions, metrics) {
   }).join('');
 }
 
+// Keep the transcript text intact while revealing the output fields in order.
+function listingOutput(line, motion, row, sizes) {
+  const columns = (motion === 'columns' || motion === 'sizes') && /^[d-][rwx-]{9} /.test(line);
+  const entryNames = motion === 'entries' || motion === 'hidden';
+  if (!columns && !entryNames && motion !== 'path') return undefined;
+  const parts = motion === 'path' ? [line] : line.split(/( +)/);
+  const fields = ['Permissions', 'Links', 'Owner', 'Group', 'Size', 'Modified', 'Modified', 'Modified', 'Name'];
+  return parts.map((part, i) => {
+    if (i % 2) return esc(part);
+    const field = i / 2;
+    const size = motion === 'sizes' && field === 4;
+    const hidden = motion === 'hidden' && part.startsWith('.') && part.length > 2;
+    const useDelay = motion === 'hidden' ? (hidden ? 400 : 0) : row * 190 + field * (entryNames ? 300 : 65);
+    const title = columns && fields[field] ? ` title="${fields[field]}"` : '';
+    const previous = size && sizes?.[parts.at(-1)];
+    const value = previous ? `<span class="listing-size"><span class="listing-size__old" aria-hidden="true" data-previous="${esc(previous)}"></span><span class="listing-size__new">${esc(part)}</span></span>` : esc(part);
+    return `<span class="listing-field${size || hidden || motion === 'path' ? ' listing-field--focus' : ''}"${title} style="--listing-delay:${useDelay}ms">${value}</span>`;
+  }).join('');
+}
+
 let transcriptLines = [];
-function renderTranscript(panels) {
+function renderTranscript(panels, listingMotion, listingSizes) {
   const tp = panels?.find((p) => p.term);
   const lines = tp?.lines ?? [];
-  $('#term-shell').textContent = lines.length ? tp.title || 'bash' : '';
+  const terminalTitle = tp?.title || 'bash';
+  $('#term-shell').textContent = !lines.length ? '' : state.lesson?.id === 'basics'
+    ? terminalTitle + ' · Example output' : terminalTitle;
   const transcript = $('#term-transcript');
+  transcript.classList.toggle('has-listing-motion', Boolean(listingMotion));
   if (!lines.length) {
     transcript.innerHTML = '<span class="tc">This beat has no command to run.</span>';
     transcriptLines = [];
@@ -310,16 +355,17 @@ function renderTranscript(panels) {
   }
   let unchanged = 0;
   while (unchanged < lines.length && lines[unchanged] === transcriptLines[unchanged]) unchanged++;
-  if (unchanged === lines.length && unchanged === transcriptLines.length) return;
+  if (!listingMotion && unchanged === lines.length && unchanged === transcriptLines.length) return;
 
   const prompt = lines.findLastIndex(line => line === '$' || line.startsWith('$ '));
   transcript.innerHTML = lines.map((line, index) => {
     const command = line.startsWith('$ ');
-    const content = command ? '<span class="tp">$ </span><b>' + esc(line.slice(2)) + '</b>'
+    const listing = listingMotion && index > prompt ? listingOutput(line, listingMotion, index - prompt - 1, listingSizes) : undefined;
+    const content = listing ?? (command ? '<span class="tp">$ </span><b>' + esc(line.slice(2)) + '</b>'
       : line === '$' ? '<span class="tp">$</span>'
       : line.startsWith('# ') ? '<span class="tc">' + esc(line) + '</span>'
       : line.startsWith('! ') ? '<span class="te">' + esc(line.slice(2)) + '</span>'
-      : esc(line);
+      : esc(line));
     const printing = index >= unchanged;
     const delay = printing ? ` style="--print-delay:${(index - unchanged) * 75}ms"` : '';
     return `<span class="term-line${index === prompt ? ' has-caret' : ''}${printing ? ' is-printing' : ''}"${delay}>${content}</span>`;
@@ -333,7 +379,14 @@ function renderStep() {
   if (!l) return;
   const i = state.step;
   const s = resolveStep(l, i);
-  $('#learn-practice').href = labAddress(null, { topic: l.id, step: i + 1 });
+  const practice = $('#learn-practice');
+  practice.href = labAddress(null, { topic: l.id, step: i + 1 });
+  practice.hidden = isLateCourseSection(l.id);
+  if (practice.hidden) {
+    hasStepPractice(l.id, i + 1).then(matches => {
+      if (state.lesson === l && state.step === i) practice.hidden = !matches;
+    }).catch(() => {});
+  }
   const route = theoryRouteFor(l.id, s);
   const theory = $('#learn-theory');
   theory.hidden = !route;
@@ -588,7 +641,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowRight') go(1);
   else if (e.key === 'ArrowLeft') go(-1);
   else if (e.key.toLowerCase() === 'r' && !e.ctrlKey && !e.metaKey) { stage.replay(); setPaused(false); }
-  else if (e.key === ' ' && !e.target.matches('[data-beat], [data-step]')) { e.preventDefault(); setPaused(!state.paused); }
+  else if (e.key === ' ' && !e.target.closest('button, a[href], summary, [role=button], [contenteditable]')) { e.preventDefault(); setPaused(!state.paused); }
 });
 
 // ---------------------------------------------------------------- routing: #/lesson-id/step

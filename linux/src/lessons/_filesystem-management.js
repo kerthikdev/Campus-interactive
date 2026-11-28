@@ -1,3 +1,4 @@
+import { previewRootTree } from './_storage-stage-previews.js';
 import foundations, {
   SYSTEM, DEVICES, basicsAt, basicsBand, commandDir, commandFile, commandBeat, commandsScene,
   transcriptBeats, lessonRoundTrip,
@@ -303,7 +304,8 @@ const steps = stories.map(({ fixtures, frames, ...step }, stepIndex) => {
 export const filesystems = {
   diagram: 'landscape', gridFade: true,
   subtitle: 'Explore the Linux directory tree and manage filesystems on a disposable virtual disk.',
-  level: 'Beginner', minutes: 32, metrics: storageMetrics, legend: LEGEND, nodes, steps,
+  level: 'Beginner', minutes: 32, metrics: storageMetrics, legend: LEGEND, nodes,
+  steps: steps.map((step, index) => index === 1 ? previewRootTree(step) : step),
   learn: [
     'Describe filesystem metadata and the mount lifecycle', 'Read the standardized root tree', 'Locate commands, libraries and installed resources',
     'Locate configuration, logs, home directories and service data', 'Recognize virtual, runtime, boot and recovery paths',

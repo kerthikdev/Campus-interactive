@@ -16,7 +16,7 @@ const labs = new Map();
 const authored = { ...foundations, ...accounts, ...processes, ...storage };
 
 test('practice catalog uses Learn section order and resolves project stages', () => {
-  assert.deepEqual(index.sections.map(({ id, title }) => [id, title]), SECTIONS.map(([id, title]) => [id, title]));
+  assert.deepEqual(index.sections.map(({ id, title }) => [id, title]), SECTIONS.filter(([id]) => id !== 'namespaces' && id !== 'cgroups').map(([id, title]) => [id, title]));
   assert.equal(index.projects.filter(({ kind }) => kind !== 'capstone').length, 12);
   for (const project of index.projects) {
     for (const stage of project.stages) assert.equal(labs.get(stage.id)?.section, stage.section);

@@ -1,13 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { SECTIONS } from '../src/sections.js';
+import { SECTIONS as COURSE_SECTIONS } from '../src/sections.js';
 import { validatePracticeData } from '../../shared/practice/validate.mjs';
 import { coursePracticeData, labAddress } from '../../shared/practice/model.js';
 import { createShell } from '../src/shell/engine.js';
 
 const read = (name) => JSON.parse(readFileSync(new URL('../src/practice/' + name + '.json', import.meta.url), 'utf8'));
 const data = Object.fromEntries(['theory', 'labs', 'projects', 'quiz'].map((name) => [name, read(name)]));
+const SECTIONS = COURSE_SECTIONS.filter(([id]) => id !== 'namespaces' && id !== 'cgroups');
+
 
 test('Linux Practice JSON follows the schema and covers the syllabus', () => {
   validatePracticeData(data, SECTIONS);

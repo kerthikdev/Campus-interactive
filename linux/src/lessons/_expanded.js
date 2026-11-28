@@ -1,5 +1,6 @@
 import { orderedSteps, topicOrder, topicRoute, migrateLearnLink, migrateStep } from '../lesson-order.js';
 import { basicsAt, DEVICES, lessonRoundTrip } from './ch01-foundations.js';
+import { basicsTopicScenes } from './_basics-topics.js';
 import { good, term } from './_kit.js';
 import { withAuditNotes } from './_audit-content.js';
 import { openLab } from '../shell/checks.js';
@@ -46,7 +47,7 @@ function promoteRedirection(step) {
     changes: [{ op: '=', text: 'The file contents remain unchanged.' }] };
 }
 
-function makeStep(id, topic) {
+function makeStep(id, topic, scene) {
   const target = 'topic-' + id;
   const frames = topic.frames.map((frame, index) => {
     const action = target + '-' + index;
@@ -61,6 +62,7 @@ function makeStep(id, topic) {
       caption: '<b>' + (index + 1) + ' · ' + frame.label + '</b> — ' + frame.caption,
       metrics: { cmd: frame.command, layer: topic.subject, result: { v: result, tone: frame.code ? 'bad' : 'good' } },
       panels: [term(frame.lines)],
+      ...scene?.frames[index](action),
     };
   });
   const title = topic.title;
@@ -77,8 +79,11 @@ function makeStep(id, topic) {
   };
 }
 
+const extendedShapeSections = new Set(['users', 'groups', 'permissions', 'processes', 'services', 'packages', 'disks']);
+
 export function expandLesson(section, original) {
-  const lesson = withAuditNotes(section, original);
+  const audited = withAuditNotes(section, original);
+  const lesson = extendedShapeSections.has(section) ? { ...audited, shapes: true, extendedShapes: true } : audited;
   if (!topicOrder[section]) return lesson;
   const nodes = { ...lesson.nodes };
   const steps = orderedSteps(section).map((id, index, order) => {
@@ -92,13 +97,17 @@ export function expandLesson(section, original) {
     const topic = data[id];
     if (!topic) throw new Error('Missing authored sub-topic ' + id);
     const key = 'topic-' + id;
-    nodes[key] = { kind: 'file', ...basicsAt(DEVICES, .15), label: topic.subject, s: 1.85, h: 1.02 };
+    const scene = section === 'basics' ? basicsTopicScenes[id] : undefined;
+    // The subject node stands for a concept, rather than a file in the example.
+    nodes[key] = { kind: 'file', ...(lesson.shapes && { shape: 'box' }),
+      ...basicsAt(DEVICES, .15), label: topic.subject, s: 1.85, h: 1.02 };
     for (const [i, frame] of topic.frames.entries()) {
       const command = frame.command.split(/\s+/);
       const name = command[0] === 'sudo' ? command[1] : command[0];
-      nodes[key + '-' + i] = { kind: 'proc', ...basicsAt(4, .15), label: name, s: 1.7, h: 1.02 };
+      nodes[key + '-' + i] = { kind: 'proc', ...basicsAt(4, scene ? 1.45 : .15), label: name, s: 1.7, h: 1.02 };
     }
-    return makeStep(id, topic);
+    if (scene) Object.assign(nodes, scene.nodes);
+    return makeStep(id, topic, scene);
   });
   const learned = new Map(lesson.learn.map(entry => [migrateStep(section, entry.at), entry.text]));
   const learn = steps.map((step, at) => ({ text: step.subtopic ? step.title : learned.get(at) ?? step.title, at }));

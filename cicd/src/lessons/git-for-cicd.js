@@ -425,6 +425,7 @@ const nodeNotes = {
 };
 
 export default lesson({
+  shapes: true,
   interactiveDiagram: true,
   nodeNotes,
   subtitle: 'Follow Asha and Ben as a reviewed checkout fix becomes a CI run for release v1.4.1.',

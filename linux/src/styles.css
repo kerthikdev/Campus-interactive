@@ -992,6 +992,17 @@ h1 { margin: 2px 0 4px; font-size: 27px; line-height: 1.2; font-weight: 800; let
     overflow: hidden; clip-path: inset(50%); white-space: nowrap;
   }
 }
+@media (max-width: 699px) {
+  .stage[data-lesson="basics"] .stage__top { flex-wrap: wrap; }
+  .stage[data-lesson="basics"] .metrics {
+    flex: 0 0 100%;
+    grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+  }
+  .stage[data-lesson="basics"] .metric__value {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
 /* Account lessons include a fourth status tile. */
 .stage--landscape .metrics:has([data-metric="detail"]) {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr) minmax(58px, .55fr) minmax(0, 1.3fr);
@@ -1055,3 +1066,208 @@ h1 { margin: 2px 0 4px; font-size: 27px; line-height: 1.2; font-weight: 800; let
 .main--canvas:has(:is([data-metric="purpose"], [data-metric="use"])) .guide__nav .btn--primary svg { flex-shrink: 0; }
 /* a stopped node: the ✕ replaces its icon */
 .node.is-down .node__deco > .node__icon { opacity: 0; }
+
+/* Linux Basics, Commands and Files shape preview. */
+.pilot-shape__detail {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pilot-shape__progress { stroke: var(--green-ink); stroke-dasharray: 37; }
+.pilot-shape__flap { transform-box: fill-box; transform-origin: center bottom; transform: scaleY(.82); }
+@media (prefers-reduced-motion: no-preference) {
+  .node.is-working .pilot-shape__cursor { animation: pilot-cursor 1.4s steps(1) infinite; }
+  .node.is-working .pilot-shape__progress { animation: pilot-progress 1.4s ease-in-out infinite; }
+  .node.is-working .pilot-shape__line { animation: pilot-line 1.4s var(--line-delay) infinite both; }
+  .node.is-working .pilot-shape__flap { animation: pilot-folder 1.4s ease-in-out infinite; }
+  .stage__svg.is-suspended .pilot-shape * { animation-play-state: paused; }
+}
+@keyframes pilot-cursor { 35%, 70% { opacity: .2; } }
+@keyframes pilot-progress { 0%, 35% { stroke-dashoffset: 37; } 85%, 100% { stroke-dashoffset: 0; } }
+@keyframes pilot-line { 0% { opacity: .15; } 25%, 100% { opacity: 1; } }
+@keyframes pilot-folder { 0%, 100% { transform: scaleY(1); } 45%, 75% { transform: scaleY(.62); } }
+
+/* Directory traversal and output in the pwd, ls and cd beats. */
+.directory-marker path { fill: var(--green-ink); stroke: var(--card); stroke-width: 1.6; }
+.directory-marker circle { fill: var(--card); }
+.is-path-output .node__label { fill: var(--green-ink); text-decoration: underline; }
+.listing-field--focus { color: #9fe192; text-decoration: underline; text-underline-offset: .18em; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .directory-marker--walk { animation: directory-walk 760ms ease-in-out both; }
+  .directory-marker--via { animation: directory-via 760ms ease-in-out both; }
+  .directory-arrival { animation: listing-reveal 160ms ease-out 620ms both; }
+  .listing-field { animation: listing-reveal 220ms ease-out var(--listing-delay) both; }
+  .node.is-path-output .node__label { animation: listing-path 620ms ease-out both; }
+  .stage__svg.is-suspended :is(.directory-marker, .directory-arrival, .is-path-output .node__label),
+  .lesson-scene:has(.stage__svg.is-suspended) .has-listing-motion :is(.listing-field, .term-line),
+  .lesson-scene:has(.stage__svg.is-suspended) .has-listing-motion .term-line::after {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes listing-path { from { text-decoration-color: transparent; } }
+@keyframes listing-reveal { from { opacity: 0; } to { opacity: 1; } }
+@keyframes directory-walk { from { transform: translate(var(--directory-start)); } to { transform: translate(0, 0); } }
+@keyframes directory-via {
+  from { transform: translate(var(--directory-start)); }
+  50% { transform: translate(var(--directory-via)); }
+  to { transform: translate(0, 0); }
+}
+
+.listing-size { position: relative; }
+.listing-size__old { display: none; position: absolute; inset-inline-start: 0; user-select: none; }
+.listing-size__old::before { content: attr(data-previous); }
+@media (prefers-reduced-motion: no-preference) {
+  .listing-size__old { display: inline; animation: listing-size-out 240ms ease-in calc(var(--listing-delay) + 450ms) both; }
+  .listing-size__new { animation: listing-reveal 240ms ease-out calc(var(--listing-delay) + 450ms) both; }
+  .lesson-scene:has(.stage__svg.is-suspended) :is(.listing-size__old, .listing-size__new) { animation-play-state: paused; }
+}
+@keyframes listing-size-out { from { opacity: 1; } to { opacity: 0; } }
+
+/* Device art and cargo for the Kernel and Syscalls beats. */
+.has-basics-device .node__body > :not(.basics-device),
+.has-basics-device .node__deco > .node__icon { visibility: hidden; }
+.device-core, .device-capacity { fill: var(--green-ink); }
+.packet__error { fill: none; stroke: var(--edge); stroke-width: 2; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .basics-device--active .device-core { animation: device-core-on 260ms ease-out var(--core-delay) both; }
+  .basics-device--active .device-capacity {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: device-capacity-fill 850ms ease-out both;
+  }
+  .stage__svg.is-suspended :is(.device-core, .device-capacity) { animation-play-state: paused; }
+}
+@keyframes device-core-on { from { opacity: .15; } to { opacity: 1; } }
+@keyframes device-capacity-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .node.is-working .extended-shape__signal {
+    animation: extended-shape-signal 1.25s ease-in-out infinite;
+  }
+}
+@keyframes extended-shape-signal {
+  35% { opacity: .35; }
+  70% { opacity: 1; }
+}
+
+/* LVM diagrams use their own viewport while sharing the stage clock and theme. */
+.has-lvm-scene .grid { display: none; }
+.lvm-scene { font-family: var(--font); fill: var(--ink); font-size: 13px; }
+.lvm-tile > rect { fill: var(--card); stroke: var(--edge); stroke-width: 1.4; }
+.lvm-tile.lvm-good > rect { fill: var(--client-1); }
+.lvm-tile.lvm-warn > rect { fill: var(--down-1); }
+.lvm-tile:focus-visible { outline: none; }
+.lvm-tile:focus-visible > rect { stroke: var(--green-ink); stroke-width: 3; }
+.lvm-tile__label { font-size: 15px; font-weight: 800; }
+.lvm-tile__detail { font-size: 12px; fill: var(--ink-2); }
+.lvm-arrow { fill: none; stroke: var(--edge); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .lvm-arrive { animation: lvm-arrive 480ms ease-out both; }
+  .stage__svg.is-suspended .lvm-scene *,
+  .lesson-scene:has(.has-lvm-scene.is-suspended) .term-line,
+  .lesson-scene:has(.has-lvm-scene.is-suspended) .term-line::after { animation-play-state: paused; }
+}
+@keyframes lvm-arrive { from { opacity: .25; transform: translateY(-8px); } }
+
+.has-lvm-scene.has-ssh-scene .grid { display: block; opacity: .24; }
+.ssh-scene { font-family: var(--font); fill: var(--ink); }
+.ssh-object__art .face { stroke: var(--edge); stroke-width: 1.4; stroke-linejoin: round; }
+.ssh-object__art .node__outline { stroke-width: 2; }
+.ssh-shadow { fill: var(--edge); opacity: .12; }
+.ssh-label { font-size: 14px; font-weight: 800; }
+.ssh-detail-label { font-size: 12px; fill: var(--ink-2); }
+.ssh-object:focus-visible { outline: none; }
+.ssh-object:focus-visible > .ssh-shadow { stroke: var(--green-ink); stroke-width: 3; opacity: 1; fill: none; }
+.ssh-detail, .ssh-shackle { fill: none; stroke: var(--edge); stroke-width: 1.7; stroke-linecap: round; }
+.ssh-shackle { stroke-width: 4; }
+.ssh-led { fill: var(--green-ink); }
+.ssh-keyhole { fill: var(--card); stroke: var(--edge); stroke-width: 1; }
+.ssh-channel__shadow, .ssh-channel, .ssh-channel__highlight { fill: none; stroke-linecap: round; }
+.ssh-channel__shadow { stroke: var(--edge); opacity: .12; stroke-width: 16; transform: translateY(6px); }
+.ssh-channel { stroke: var(--edge); stroke-width: 10; opacity: .44; }
+.ssh-channel--locked { stroke: var(--green-ink); }
+.ssh-channel__highlight { stroke: var(--card); stroke-width: 5; opacity: .8; }
+.ssh-signal { fill: var(--hot-1); stroke: var(--edge); stroke-width: 1.2; }
+.ssh-payload .face { stroke: var(--edge); stroke-width: 2; stroke-linejoin: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .ssh-payload { animation: ssh-cross 1150ms ease-in-out both; }
+  .ssh-working { animation: ssh-settle 500ms ease-out both; }
+  .ssh-receiving { animation: listing-reveal 160ms ease-out 1100ms both; }
+  .stage__svg.is-suspended :is(.ssh-payload, .ssh-working, .ssh-receiving) { animation-play-state: paused; }
+}
+@keyframes ssh-cross { from { transform: translateX(var(--ssh-travel)); } }
+@keyframes ssh-settle { from { transform: translateY(-9px); opacity: .5; } }
+
+.node[tabindex]:focus-visible { outline: none; }
+.node[tabindex]:focus-visible .node__outline { stroke: var(--green-ink); stroke-width: 3.8; }
+
+.has-storage-stage-preview :is(.node__sub, .zone__label) { font-size: 15.5px; }
+
+.storage-capacity { fill: var(--green-ink); }
+.node.is-hot .storage-capacity { fill: var(--red-ink); }
+.storage-cargo-text { fill: var(--ink); stroke: var(--card); stroke-width: 3; paint-order: stroke; font: 800 14px var(--font); }
+@media (prefers-reduced-motion: no-preference) {
+  [data-storage-motion="grow"] .storage-art, [data-storage-motion="fill"] .storage-capacity {
+    transform-box: fill-box;
+    transform-origin: left;
+    animation: storage-stretch 700ms ease-out both;
+  }
+  [data-storage-motion="fill"] .storage-capacity { animation-name: storage-fill; }
+  [data-storage-motion="mark"] .storage-art { animation: storage-mark 650ms ease-out both; }
+  .stage__svg.is-suspended :is(.storage-art, .storage-capacity) { animation-play-state: paused; }
+}
+@keyframes storage-stretch { from { transform: scaleX(.72); } }
+@keyframes storage-fill { from { transform: scaleX(.07); } }
+@keyframes storage-mark { from { opacity: .3; transform: translateY(-5px); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .node[data-id="rtt"][data-storage-motion="fill"] .storage-capacity { animation-delay: 1160ms; }
+  .node.is-working .network-door {
+    transform-box: fill-box;
+    transform-origin: left;
+    animation: network-door-open 500ms ease-out both;
+  }
+  .stage__svg.is-suspended .network-door { animation-play-state: paused; }
+}
+@keyframes network-door-open { from { transform: scaleX(-1); } }
+
+.stage:is([data-lesson="scripting"], [data-lesson="scheduling"], [data-lesson="logs"], [data-lesson="monitoring"], [data-lesson="security"], [data-lesson="firewall"], [data-lesson="boot"], [data-lesson="kernel"], [data-lesson="swap"], [data-lesson="backup"], [data-lesson="text"], [data-lesson="env"], [data-lesson="troubleshooting"], [data-lesson="webserver"], [data-lesson="containers"], [data-lesson="automation"], [data-lesson="namespaces"], [data-lesson="cgroups"]) .metrics {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.stage:is([data-lesson="scripting"], [data-lesson="scheduling"], [data-lesson="logs"], [data-lesson="monitoring"], [data-lesson="security"], [data-lesson="firewall"], [data-lesson="boot"], [data-lesson="kernel"], [data-lesson="swap"], [data-lesson="backup"], [data-lesson="text"], [data-lesson="env"], [data-lesson="troubleshooting"], [data-lesson="webserver"], [data-lesson="containers"], [data-lesson="automation"], [data-lesson="namespaces"], [data-lesson="cgroups"]) .metric__value {
+  white-space: normal;
+}
+
+.stage-node-detail {
+  position: absolute;
+  z-index: 2;
+  inset: auto 12px 126px;
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  margin-inline: auto;
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--sheet);
+  color: var(--ink);
+  font-size: 13px;
+}
+.node[role="button"] { cursor: pointer; }
+.node[role="button"]:focus-visible .pilot-shape { filter: drop-shadow(0 0 4px var(--green-ink)); }
+
+.lesson-scene .stage:is([data-lesson="scripting"], [data-lesson="scheduling"], [data-lesson="logs"], [data-lesson="monitoring"], [data-lesson="security"], [data-lesson="firewall"], [data-lesson="boot"], [data-lesson="kernel"], [data-lesson="swap"], [data-lesson="backup"], [data-lesson="text"], [data-lesson="env"], [data-lesson="troubleshooting"], [data-lesson="webserver"], [data-lesson="containers"], [data-lesson="automation"], [data-lesson="namespaces"], [data-lesson="cgroups"])
+.stage__caption:has(.beat-controls:not([hidden])) {
+  flex-basis: auto;
+  min-height: 92px;
+  grid-template-rows: 34px auto;
+  overflow: visible;
+}
+
+.lesson-scene:has(.stage__svg.is-suspended) .term-line,
+.lesson-scene:has(.stage__svg.is-suspended) .term-line::after {
+  animation-play-state: paused;
+}

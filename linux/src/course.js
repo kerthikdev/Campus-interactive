@@ -1,4 +1,4 @@
-// The Linux course: 30 sections, one topic each. Lessons live in ./lessons/ch*.js, each file
+// The Linux course: 32 sections, one topic each. Lessons live in ./lessons/ch*.js, each file
 // exporting { lessonId: lesson }.
 import { OUTLINES } from './outlines.js';
 import { SECTIONS } from './sections.js';

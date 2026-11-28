@@ -383,6 +383,7 @@ const nodeNotes = {
 };
 
 export default lesson({
+  shapes: true,
   interactiveDiagram: true,
   nodeNotes,
   subtitle: "Open the checkout 1.4.1 workflow and follow an event through jobs, runners, artifacts, and caches.", minutes: 18, nodes, steps,

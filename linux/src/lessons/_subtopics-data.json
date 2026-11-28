@@ -10,7 +10,7 @@
     "frames": [
       {
         "label": "Pitfall",
-        "caption": "The command finishes and the repair goal is still open.",
+        "caption": "Reading /dev/null reaches end-of-file immediately and prints nothing.",
         "lines": [
           "$ cat /dev/null"
         ],
@@ -64,7 +64,7 @@
     "frames": [
       {
         "label": "Pitfall",
-        "caption": "The command exits before reaching the repair goal.",
+        "caption": "The regular user is denied access to the protected file.",
         "lines": [
           "$ cat /root/maintenance.txt",
           "! cat: /root/maintenance.txt: Permission denied"

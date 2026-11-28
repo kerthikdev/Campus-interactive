@@ -70,6 +70,7 @@ function basicsKernel() {
   const output = ['# Example host, memory varies', '4', 'Mem:           7.7Gi       2.3Gi       4.9Gi       240Mi       720Mi       5.4Gi'];
   return basicsStory({
     short: 'Kernel', tag: 'solution', title: 'The kernel runs the hardware',
+    basicsVisuals: { shell: 'terminal', kernel: 'chip', cpu: 'cpu', ram: 'memory', nic: 'network' },
     beatLabels: ['Error', 'Shell', 'Kernel', 'CPU', 'RAM', 'Result', 'Protection'],
     body: [
       '<code>nproc</code> counts the CPUs available to this process. If it succeeds, Bash runs <code>free -h</code> and pipes its output to <code>grep Mem</code>.',
@@ -81,32 +82,34 @@ function basicsKernel() {
     badges: { you: { text: 'Invalid option', tone: 'bad' } },
   }), [
     frame('Bash receives the corrected <b>command</b>.', shellPath, 'Shell', warn('Command read'), {
-      edges: [terminalToShell], flows: [go(shellPath)],
+      edges: [terminalToShell], flows: [go(shellPath, 'request', { cargo: 'command' })],
     }),
     frame('The <b>program</b> asks the kernel which CPUs it can use.', kernelPath, 'Kernel', warn('Checking CPUs'), {
-      edges: [terminalToShell, commandLink('shell', 'kernel', 'nproc')], flows: [go(['shell', 'kernel'])],
+      edges: [terminalToShell, commandLink('shell', 'kernel', 'nproc')], flows: [go(['shell', 'kernel'], 'request', { cargo: 'command' })],
     }),
     frame('The <b>scheduler</b> reports four available CPUs.', [...kernelPath, 'cpu'], 'Scheduler', good('4 CPUs'), {
-      edges: [terminalToShell, shellToKernel, cpuLink], flows: [rt(['kernel', 'cpu'])],
+      edges: [terminalToShell, shellToKernel, cpuLink], deviceFocus: 'cpu',
       tags: { kernel: { text: 'Scheduler' } },
       output: ['4'],
     }),
     frame('<code>free</code> reads the kernel’s <b>memory</b> information.', [...kernelPath, 'cpu', 'ram'], 'Memory', warn('Reading RAM'), {
-      edges: [terminalToShell, shellToKernel, cpuLink, memoryLink], flows: [rt(['kernel', 'ram'])],
+      edges: [terminalToShell, shellToKernel, cpuLink, memoryLink], deviceFocus: 'ram',
       tags: { kernel: { text: 'Memory manager' } },
       output: ['4'],
     }),
     frame('The <b>terminal</b> shows four CPUs and 7.7 GiB of total RAM.', [...kernelPath, 'cpu', 'ram'], 'Terminal', good('4 CPUs · 7.7 GiB'), {
       edges: [commandLink('kernel', 'shell', 'result'), commandLink('shell', 'you'), cpuLink, memoryLink],
-      flows: [go(['kernel', 'shell', 'you'], 'response')],
+      flows: [go(['kernel', 'shell', 'you'], 'response', { cargo: 'text' })],
       output,
     }),
-    frame('The <b>driver</b> sends backup traffic after direct access is blocked.', ['backup', 'kernel', 'nic'], 'Driver', good('Kernel path OK'), {
+    basicsFrame('In a separate example, the <b>driver</b> sends backup traffic after direct access is blocked.',
+      ['backup', 'kernel', 'nic'], 'No shell command', 'Driver', good('Kernel path OK'), {
       edges: [commandLink('backup', 'nic', 'denied', { style: 'dead' }), commandLink('backup', 'kernel', 'socket'), commandLink('kernel', 'nic', 'driver')],
-      flows: [go(['backup', 'nic'], 'fail'), go(['backup', 'kernel', 'nic'], 'response', { delay: 650 })],
+      flows: [go(['backup', 'nic'], 'fail', { cargo: 'error' }),
+        go(['backup', 'kernel', 'nic'], 'response', { cargo: 'data', delay: 950, hopMs: 720 })],
       tags: { kernel: { text: 'Drivers' } },
       badges: { backup: { text: 'Direct access blocked', tone: 'bad' }, nic: { text: 'Sent via kernel', tone: 'green' } },
-      output,
+      panels: [term(['$ ' + command, ...output, '# Separate illustration: backup traffic through the driver'])],
     }),
   ]);
 }
@@ -128,7 +131,7 @@ function basicsShell() {
       'The shell connects their file descriptors. <code>ls</code> writes into the pipe, <code>head</code> prints the first two lines, and Bash shows a fresh prompt.',
     ],
     callout: { type: 'tip', text: 'The pipe connects the two programs directly. Bash starts them and waits for them, while head writes the selected lines to the terminal.' },
-  }, basicsFrame('Bash cannot find <b>lss</b>, the misspelled program name.', ['you'], 'lss -l /etc | head -2', 'Terminal', bad('lss not found'), {
+  }, basicsFrame('Bash cannot find <b>lss</b>. With Bash’s default settings, the pipeline still exits 0 because <code>head</code> succeeds.', ['you'], 'lss -l /etc | head -2', 'Terminal', bad('lss not found'), {
     output: ['! bash: lss: command not found'],
     badges: { you: { text: 'Command not found', tone: 'bad' } },
   }), [
@@ -171,12 +174,16 @@ function basicsSyscalls() {
   const boundary = [BANDS.user, BANDS.kernel];
   const frame = (caption, show, layer, result, scene) => basicsFrame(caption, show, command, layer, result, scene);
   const syscall = (caption, name, count, result) => frame(caption, trace, 'Kernel', result, {
-    edges: [commandLink('you', 'programLs'), commandLink('programLs', 'kernel', name, { heads: 'both', labelLift: 44 })],
-    flows: [rt(['programLs', 'kernel'])],
+    edges: [commandLink('you', 'programLs'), commandLink('programLs', 'kernel', name, { heads: 'both', labelLift: 44 }),
+      ...(name === 'write' ? [commandLink('programLs', 'you', 'stdout')] : [])],
+    zones: boundary,
+    flows: [rt(['programLs', 'kernel'], { cargo: 'return' }),
+      ...(name === 'write' ? [go(['programLs', 'you'], 'response', { cargo: 'text', delay: 1650 })] : [])],
     output: ['# Selected calls', ...calls.slice(0, count)],
   });
   return basicsStory({
     short: 'Syscalls', tag: 'technique', title: 'Programs ask through system calls',
+    basicsVisuals: { kernel: 'chip' },
     beatLabels: ['Error', 'Trace', 'openat', 'getdents64', 'write', 'Boundary', 'SIGSEGV'],
     body: [
       '<code>strace</code> shows requests that <code>ls</code> makes to the kernel. Follow it opening <code>/etc</code>, reading directory entries, and writing the result.',
@@ -188,7 +195,7 @@ function basicsSyscalls() {
     badges: { you: { text: 'Unknown syscall', tone: 'bad' } },
   }), [
     frame('<code>strace</code> starts <b>ls</b> in user space.', program, 'User space', warn('Tracing ls'), {
-      edges: [commandLink('you', 'programLs')], flows: [go(program)],
+      edges: [commandLink('you', 'programLs')], flows: [go(program, 'request', { cargo: 'command' })],
     }),
     syscall('<b>openat</b> opens <code>/etc</code> and returns file descriptor 3.', 'openat', 1, good('Opened fd 3')),
     syscall('<b>getdents64</b> reads the directory entries from descriptor 3.', 'getdents64', 2, good('81 entries')),
@@ -196,13 +203,13 @@ function basicsSyscalls() {
     frame('Each call crosses the <b>boundary</b> and returns to user space.', trace, 'Access boundary', good('3 calls traced'), {
       zones: boundary,
       edges: [commandLink('programLs', 'kernel', 'syscall', { heads: 'both' }), commandLink('programLs', 'you', 'stdout')],
-      flows: [go(['kernel', 'programLs', 'you'], 'response')],
+      flows: [go(['kernel', 'programLs', 'you'], 'response', { cargo: 'text' })],
       output: ['# Selected calls', ...calls, '+++ exited with 0 +++'],
     }),
     frame('The buggy app gets <b>SIGSEGV</b> and the kernel keeps running.', ['buggy', 'kernel'], 'User space', good('Kernel running'), {
       zones: boundary,
       edges: [commandLink('buggy', 'kernel', 'fault', { style: 'dead', heads: 'both' })],
-      flows: [go(['buggy', 'kernel'], 'fail'), go(['kernel', 'buggy'], 'fail', { delay: 900 })],
+      flows: [go(['buggy', 'kernel'], 'fail', { cargo: 'error' }), go(['kernel', 'buggy'], 'fail', { cargo: 'error', delay: 900 })],
       states: { buggy: 'down' }, badges: { buggy: { text: 'SIGSEGV', tone: 'bad' } },
       tags: { kernel: { text: 'Still running', tone: 'green' } },
       output: ['# Selected calls', ...calls, '# Separate example: kernel delivers SIGSEGV'],
@@ -266,6 +273,7 @@ function basicsRecap() {
   const live = [rt(['you', 'shell', 'kernel'])];
   return {
     short: 'Recap', tag: 'recap', title: 'The whole stack',
+    beatLabels: ['Hardware', 'Kernel', 'User space', 'Distribution'],
     body: [
       '<b>Hardware</b> at the bottom. The <b>kernel</b> above it shares the CPU, hands out memory, drives devices and protects everything. <b>Programs</b> — including the <b>shell</b> you type into — live in user space and ask the kernel for everything through <b>system calls</b>.',
       'A <b>distribution</b> packages all of it with a package manager and a support policy. Next you’ll learn the commands you’ll type every day.',
@@ -377,13 +385,15 @@ function commandsPrompt() {
 
 function commandsList() {
   const children = ['projects', 'notes'];
-  const listing = (entries, tags, flows = [
-    ...commandExchange('cwd'),
-    ...entries.map((id, index) => commandPacket([id, 'cwd'], 'response', 980 + index * 240)),
-  ]) =>
-    commandsScene(['cwd', ...entries], [{ from: 'shell', to: 'cwd', heads: 'both' }, ...fan('cwd', entries)], flows, {
-      zones: [COMMAND_USER_BAND, COMMAND_FILES_BAND], tags, states: { cwd: 'ok' },
+  const listing = (listingMotion, entries, tags, nodeCues = {}) =>
+    commandsScene(['cwd', ...entries], [{ from: 'shell', to: 'cwd', heads: 'both' }, ...fan('cwd', entries)], [], {
+      zones: [COMMAND_USER_BAND, COMMAND_FILES_BAND], tags, states: { cwd: 'ok' }, listingMotion, nodeCues,
     });
+  const longRows = ['-rw-r--r-- 1 alex alex 1536 Nov 24 10:00 notes.txt', 'drwxr-xr-x 2 alex alex 4096 Nov 24 09:00 projects'];
+  const listingSizes = Object.fromEntries(longRows.map(row => {
+    const fields = row.split(' ');
+    return [fields.at(-1), fields[4]];
+  }));
   const here = { cwd: { text: 'Current dir', tone: 'green' } };
   return {
     short: 'pwd · ls', tag: 'solution', title: 'Find your location and files',
@@ -398,17 +408,17 @@ function commandsList() {
       zones: [COMMAND_USER_BAND, COMMAND_FILES_BAND], states: { cwd: 'ok' },
     }),
     reveal: commandStoryBeats(
-      commandBeat(1, 'pwd', 'The full path returns to the terminal.', listing([], here), 'pwd', ['$ pwd', '/home/alex']),
-      commandBeat(2, 'ls', 'The directory returns visible entries such as <code>notes.txt</code>.', listing(['notes'], {}), 'ls', ['$ ls', 'notes.txt  projects']),
-      commandBeat(3, 'ls -l', 'The long listing shows permissions, ownership, sizes, dates and names.', listing(children, {
+      commandBeat(1, 'pwd', 'The full path returns to the terminal.', listing('path', [], here), 'pwd', ['$ pwd', '/home/alex']),
+      commandBeat(2, 'ls', 'The directory returns visible entries such as <code>notes.txt</code>.', listing('entries', ['notes', 'projects'], {}, { notes: arrived(260), projects: arrived(620) }), 'ls', ['$ ls', 'notes.txt  projects']),
+      commandBeat(3, 'ls -l', 'The long listing shows permissions, ownership, sizes, dates and names.', listing('columns', children, {
         notes: { text: '-rw-r--r--', tone: 'amber' }, projects: { text: 'drwxr-xr-x' },
-      }), 'ls -l', ['$ ls -l', 'total 8', '-rw-r--r-- 1 alex alex 1536 Nov 24 10:00 notes.txt', 'drwxr-xr-x 2 alex alex 4096 Nov 24 09:00 projects']),
-      commandBeat(4, 'ls -a', 'Dotfiles such as <code>.bashrc</code> appear.', listing([...children, 'dotfile'], {
+      }), 'ls -l', ['$ ls -l', 'total 8', ...longRows]),
+      commandBeat(4, 'ls -a', 'Dotfiles such as <code>.bashrc</code> appear.', listing('hidden', [...children, 'dotfile'], {
         dotfile: { text: 'Hidden file', tone: 'amber' },
-      }), 'ls -a', ['$ ls -a', '.  ..  .bashrc  notes.txt  projects']),
-      commandBeat(5, 'ls -lh', 'File sizes use readable units.', listing(children, {
+      }, { dotfile: arrived(400) }), 'ls -a', ['$ ls -a', '.  ..  .bashrc  notes.txt  projects']),
+      commandBeat(5, 'ls -lh', 'File sizes use readable units.', { ...listing('sizes', children, {
         notes: { text: '1536 B → 1.5K', tone: 'green' },
-      }), 'ls -lh', ['$ ls -lh', 'total 8.0K', '-rw-r--r-- 1 alex alex 1.5K Nov 24 10:00 notes.txt', 'drwxr-xr-x 2 alex alex 4.0K Nov 24 09:00 projects']),
+      }), listingSizes }, 'ls -lh', ['$ ls -lh', 'total 8.0K', '-rw-r--r-- 1 alex alex 1.5K Nov 24 10:00 notes.txt', 'drwxr-xr-x 2 alex alex 4.0K Nov 24 09:00 projects']),
     ),
     panels: [term([])],
     metrics: commandStart(),
@@ -422,12 +432,13 @@ function commandsPaths() {
     { from: 'shell', to: 'root', heads: 'both' }, { from: 'root', to: 'etc', heads: 'both' },
     { from: 'root', to: 'home', heads: 'both' }, { from: 'home', to: 'alex', heads: 'both' },
   ];
-  const position = (id, flows, visible = branch.length) => commandsScene(branch.slice(0, visible), branchLinks.slice(0, visible), flows, {
-    zones: [COMMAND_USER_BAND, COMMAND_TREE_BAND], states: { [id]: 'ok' },
-    tags: { [id]: { text: 'You are here', tone: 'green' } },
-  });
-  const homeExchange = commandExchange('root', 'home');
-  const alexExchange = commandExchange('root', 'home', 'alex');
+  const position = (directoryRoute, visible = branch.length) => {
+    const id = directoryRoute.at(-1);
+    return commandsScene(branch.slice(0, visible), branchLinks.slice(0, visible), [], {
+      zones: [COMMAND_USER_BAND, COMMAND_TREE_BAND], states: { [id]: 'ok' },
+      tags: { [id]: { text: 'You are here', tone: 'green' } }, directoryRoute,
+    });
+  };
   return {
     short: 'cd', tag: 'technique', title: 'cd: move around the directory tree',
     fixedCamera: true,
@@ -437,16 +448,14 @@ function commandsPaths() {
     ],
     route: 'straight',
     caption: '<code>cd missing-dir</code> <b>fails</b>, so the marker stays in <code>/etc</code>.',
-    ...position('etc', [rt(['you', 'shell', 'root', 'etc'], {
-      kinds: ['request', 'request', 'request', 'fail', 'fail', 'fail'], dur: 2500, period: 3100,
-    })], 2),
+    ...position(['etc'], 2),
     badges: { shell: { text: 'Directory missing', tone: 'bad' } },
     reveal: commandStoryBeats(
-      commandBeat(1, 'Absolute', '<code>cd /home</code> starts at <code>/</code>.', position('home', homeExchange, 3), 'cd /home', [...failure, '$ cd /home'], { cwd: '/home' }),
-      commandBeat(2, 'Relative', '<code>cd alex</code> enters the child folder.', position('alex', alexExchange), 'cd alex', ['$ cd alex'], { cwd: '/home/alex' }),
-      commandBeat(3, 'Parent', '<code>cd ..</code> goes up to <code>/home</code>.', position('home', homeExchange), 'cd ..', ['$ cd ..'], { cwd: '/home' }),
-      commandBeat(4, 'Home', '<code>cd ~</code> returns to <code>/home/alex</code>.', position('alex', alexExchange), 'cd ~', ['$ cd ~'], { cwd: '/home/alex' }),
-      commandBeat(5, 'Previous', '<code>cd -</code> returns to <code>/home</code>.', position('home', homeExchange), 'cd -', ['$ cd -', '/home'], { cwd: '/home' }),
+      commandBeat(1, 'Absolute', '<code>cd /home</code> starts at <code>/</code>.', position(['etc', 'root', 'home'], 3), 'cd /home', [...failure, '$ cd /home'], { cwd: '/home' }),
+      commandBeat(2, 'Relative', '<code>cd alex</code> enters the child folder.', position(['home', 'alex']), 'cd alex', ['$ cd alex'], { cwd: '/home/alex' }),
+      commandBeat(3, 'Parent', '<code>cd ..</code> goes up to <code>/home</code>.', position(['alex', 'home']), 'cd ..', ['$ cd ..'], { cwd: '/home' }),
+      commandBeat(4, 'Home', '<code>cd ~</code> returns to <code>/home/alex</code>.', position(['home', 'alex']), 'cd ~', ['$ cd ~'], { cwd: '/home/alex' }),
+      commandBeat(5, 'Previous', '<code>cd -</code> returns to <code>/home</code>.', position(['alex', 'home']), 'cd -', ['$ cd -', '/home'], { cwd: '/home' }),
     ),
     panels: [term(failure)],
     metrics: { cwd: '/etc', cmd: 'cd missing-dir', exit: bad('1') },
@@ -1017,6 +1026,7 @@ export default {
   // ------------------------------------------------------------------ 1. Linux Basics
   // Leave room for the command and result to travel between the four layers.
   basics: {
+    shapes: true,
     diagram: 'landscape',
     gridFade: true,
     subtitle: 'What Linux actually is: the hardware, the kernel that runs it, the shell you type into, the system calls between them — and why there are so many distributions.',
@@ -1035,12 +1045,12 @@ export default {
       cpu: { kind: 'hw', ...basicsAt(DEVICES, -2.6), label: 'CPU', icon: 'cpu', s: 1.8, h: 1.03 },
       ram: { kind: 'hw', ...basicsAt(DEVICES, 2.3), label: 'RAM', icon: 'layers', s: 1.8, h: 1.03 },
       nic: { kind: 'hw', ...basicsAt(DEVICES, 3.3), label: 'Network', icon: 'globe', s: 1.75, h: 1.03 },
-      backup: { kind: 'proc', ...basicsAt(SHELL_COL, LANE), label: 'backup', s: 1.7, h: 1.04 },
+      backup: { kind: 'proc', shape: 'box', ...basicsAt(SHELL_COL, LANE), label: 'backup', s: 1.7, h: 1.04 },
       bin: { ...dirNode('/usr/bin', SYSTEM, -4), ...basicsAt(SYSTEM, -4) },
       ls: { kind: 'proc', ...basicsAt(SYSTEM, -.6), label: 'ls', s: 1.7, h: 1.04 },
       head: { kind: 'proc', ...basicsAt(DEVICES, 3.4), label: 'head', s: 1.7, h: 1.04 },
       programLs: { kind: 'proc', ...basicsAt(SHELL_COL, -.8), label: 'ls', s: 1.7, h: 1.04 },
-      buggy: { kind: 'proc', ...basicsAt(SHELL_COL, 1.9), label: 'Buggy app', s: 1.9, h: 1.04 },
+      buggy: { kind: 'proc', shape: 'box', ...basicsAt(SHELL_COL, 1.9), label: 'Buggy app', s: 1.9, h: 1.04 },
       ubuntu: { kind: 'pkg', ...basicsAt(SHELL_COL, -2.65), label: 'Ubuntu', s: 1.7, h: 1.04, tone: 'dns' },
       debian: { kind: 'pkg', ...basicsAt(SHELL_COL, 2.85), label: 'Debian', s: 1.7, h: 1.04, tone: 'dns' },
       fedora: { kind: 'pkg', ...basicsAt(DEVICES, -2.65), label: 'Fedora', s: 1.7, h: 1.04, tone: 'queue' },
@@ -1057,6 +1067,7 @@ export default {
     steps: withGuides('basics', [
       {
         short: 'Overview', tag: 'problem', title: 'Linux at a glance',
+        beatLabels: ['Invalid option', 'Shell', 'Kernel', 'Release'],
         body: [
           '<code>uname --release</code> fails with exit 1. The program rejects the option before asking the kernel. <code>uname -r</code> is the correct command for the running kernel release.',
           '<b>Linux</b> is the kernel that controls the machine’s hardware. Add a shell, GNU tools and applications, and you have the operating system you use every day.',
@@ -1084,6 +1095,7 @@ export default {
 
   // ------------------------------------------------------------------ 2. Linux Commands
   commands: {
+    shapes: true,
     diagram: 'landscape',
     gridFade: true,
     subtitle: 'Read the Bash prompt, explore directories, work with text, find help and check what happened.',
@@ -1101,7 +1113,7 @@ export default {
       cwd: commandDir('/home/alex', SYSTEM, .55),
       projects: commandDir('projects', DEVICES, -2.82),
       notes: { ...commandFile('notes.txt', DEVICES), hudBelow: true },
-      dotfile: { ...commandFile('.bashrc', DEVICES, 2.7), hudBelow: true },
+      dotfile: { ...commandFile('.bashrc', DEVICES, 3.5), hudBelow: true },
       root: commandDir('/', SYSTEM, .55),
       home: commandDir('/home', DEVICES, -1.7),
       etc: commandDir('/etc', DEVICES, 2.1),
@@ -1138,6 +1150,7 @@ export default {
 
   // ------------------------------------------------------------------ 3. File and Directory Management
   files: {
+    shapes: true,
     diagram: 'landscape',
     gridFade: true,
     subtitle: 'Create, copy, move, delete and find files and directories safely.',
