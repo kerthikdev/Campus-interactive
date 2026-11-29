@@ -1,0 +1,162 @@
+{
+  "basics": [
+    "Linux is the kernel at the center of the system. It schedules programs, manages memory and mediates access to devices. A distribution combines that kernel with tools, package sources and configuration. Use uname -r to identify the running kernel and /etc/os-release to identify the distribution. These answer different questions, especially in a container that shares the host kernel.",
+    "The terminal displays and sends text. The shell interprets the command line, expands arguments and runs builtins or external programs. Programs use system calls to request operations such as opening, reading and writing files. File-like endpoints also represent devices such as /dev/null, which discards writes and returns end of file on reads.",
+    "The kernel checks the identity behind an operation. Use id to identify your current user and groups. When policy permits, sudo can run a command with another identity. Check the identity, target and working directory before performing an administrative action."
+  ],
+  "commands": [
+    "Start a shell session by confirming your identity, host and working directory. The prompt can be customized, so rely on whoami, hostname and pwd when context matters. Use ls to inspect names, cd to move and relative paths for entries below your current location. A leading slash starts a path at the filesystem root.",
+    "The shell expands wildcards and variables before starting a command. Quote literal names and expansions that should stay one argument. Use head, tail or less to inspect part of a file. A pipe connects standard output to standard input. Redirect errors separately with 2> and check the target before using >, which can truncate it.",
+    "Use man, help or command-specific help to verify syntax. Inspect the exit status immediately when a step fails and use && or || when the next action depends on that result. Review commands recalled from history before running them again."
+  ],
+  "files": [
+    "Linux directories organize names. mkdir creates directories, touch creates a missing file or changes timestamps, and ls, stat and file expose different aspects of an entry. Check your location with pwd and quote paths containing spaces. Use a text editor on a copy when learning how to save and exit.",
+    "cp creates another copy and mv changes a name or location. A hard link gives an inode another name. A symbolic link stores a path and can dangle when that target disappears. Verify changes with ls, stat or readlink, depending on what you changed.",
+    "Preview a find query before attaching an action. rm removes entries without sending them to a desktop trash folder, so confirm the target and retain a backup. tar bundles files and gzip compresses bytes. List archive members before extraction and use an isolated destination for untrusted archives."
+  ],
+  "users": [
+    "An account identifies a person or service through a numeric UID, a primary GID, a home and a shell. getent queries configured identity sources, while id shows identity and group information. Local password state and aging are stored separately from ordinary account records.",
+    "Use account-management tools to create or modify local users, and request a home and shell explicitly when they matter. su can start a session under another identity. sudo applies a policy to a requested command, so verify the intended scope before making changes. A service account should have only the access its workload needs.",
+    "A locked password can leave SSH keys and existing sessions usable. Review alternate access, running jobs and file ownership when removing an account. Verify the final state through getent, id and password status checks as appropriate."
+  ],
+  "groups": [
+    "A Linux group lets multiple accounts share access to a resource. A user has one primary group and can belong to supplementary groups. getent group shows the configured group record, while id run inside a session shows the credentials the session actually has.",
+    "Use groupadd to create a local group and usermod -aG to append membership. Omitting -a can replace the existing supplementary list. A new session usually picks up membership changes. groupmod can rename a group while retaining its numeric ID.",
+    "For team directories, set the correct group and use the setgid bit when new entries should inherit it. Check the creation mode or default ACL if teammates still cannot edit files. Before removing a group, verify that it is no longer a primary group and review files that retain its GID."
+  ],
+  "permissions": [
+    "The mode bits are read, write and execute for the owner, group and others. On a directory, execute controls traversal. A readable file can remain inaccessible when a parent directory blocks traversal. Start by inspecting your own identity and each component of the path.",
+    "Use chmod to change mode and chown or chgrp to change ownership. A umask affects creation of new entries. ACL entries can add specific users or groups, and their mask can limit effective access. Special bits affect executables or shared-directory behavior in specific ways.",
+    "Avoid widening permissions as a quick fix. Inspect the exact path, make the smallest change and verify it from the affected session. Consider filesystem options or security policy when ordinary mode and ACL checks appear to allow the operation."
+  ],
+  "processes": [
+    "A process is a running program with a PID, owner, parent and state. ps shows a snapshot. top and htop help follow changing resource use, while /proc exposes details for visible processes. Check several samples before concluding a process is stuck or consuming too much CPU.",
+    "A process can handle TERM and perform cleanup. KILL ends it without that opportunity. Preview matching PIDs before signaling by name and verify a PID has not been reused. Niceness influences how ordinary tasks share CPU under contention.",
+    "Shell job controls manage foreground, background and stopped jobs in one session. nohup and disown can change hangup behavior, while a service manager can supervise a workload across sessions. Check the owning service and logs before terminating a production process."
+  ],
+  "services": [
+    "On a systemd host, a unit describes a managed resource. A service unit defines a process and its supervision. A target groups units and provides synchronization points. Use status and is-active to inspect runtime state, and inspect enablement separately for activation through install rules.",
+    "Start and restart change runtime state. Reload asks a supporting process to reread its configuration. daemon-reload rereads systemd unit definitions. Use a local drop-in when overriding a packaged unit, inspect the result with systemctl cat and check whether a restart is required.",
+    "Dependencies can pull in other units. Ordering controls the order of scheduled jobs and does not itself prove a service is ready. When a unit fails, inspect its journal and status before increasing restart limits. Confirm the service is usable from the client after the change."
+  ],
+  "packages": [
+    "A package manager tracks installed software and resolves dependencies from configured repositories. Ubuntu and Debian commonly use APT with .deb packages. RHEL-family systems commonly use DNF with RPM packages. Use dpkg-query or rpm queries to inspect the local package database.",
+    "Refreshing repository metadata differs from upgrading installed packages. Review the candidates and transaction plan, especially before removals or upgrades. Holds and version pins can protect compatibility but may delay security fixes. Keep verification enabled and investigate signature errors at the repository or key level.",
+    "Treat updates as an operational change. Test representative workloads, keep a recovery path and verify the installed version and service behavior. Keep Python and JavaScript project dependencies in project environments and use their lock or requirements files where appropriate."
+  ],
+  "disks": [
+    "A block device stores data. A partition table divides it into regions, a filesystem organizes files and a mount joins that filesystem to the directory tree. Use lsblk to inspect relationships and blkid or findmnt for signatures and active mounts. Verify the device by more than its current short name.",
+    "GPT and MBR are partition table formats. fdisk and parted can inspect and change partition tables. Begin with read-only listings and verify the device identity, capacity and mounted descendants. Keep a backup and practice writes only on a disposable disk.",
+    "After editing a table, verify the kernel sees the new layout. A reread can fail when partitions are busy. Recheck lsblk and confirm signatures separately. Creating a filesystem is a separate operation from creating a partition and can destroy its existing contents."
+  ],
+  "filesystems": [
+    "Linux presents mounted filesystems as one path tree. Paths such as /etc, /var and /usr serve different roles, while /proc and /sys expose kernel information. A filesystem type determines how the device stores data and which mount, repair and resize operations it supports.",
+    "Use findmnt to identify the active mount, df to see filesystem capacity and du to estimate usage for a path. Their numbers can differ because deleted files may remain open or because other paths and filesystem metadata consume space. Check inodes separately when creating files fails despite free bytes.",
+    "A mount is temporary unless configured for future activation. Prefer a verified stable identifier when configuring fstab. Check errors and recoverability before changing system mounts. Filesystem creation erases prior structure, and repair or resize needs a procedure appropriate to the filesystem and its mount state."
+  ],
+  "lvm": [
+    "LVM adds a layer between block devices and filesystems. A physical volume contributes storage to a volume group. A logical volume takes extents from that pool and appears as a new block device. Use pvs, vgs and lvs to inspect the layers separately.",
+    "Pool capacity, logical volume size and filesystem free space are separate measurements. Growing a logical volume gives the filesystem more underlying space. The filesystem still needs growth, either separately or through a supported combined operation.",
+    "A snapshot preserves a point-in-time view and can consume space as the origin changes. Monitor snapshot capacity and keep a separate backup. Before initializing a physical volume or shrinking storage, confirm which data is present and whether the filesystem supports the procedure."
+  ],
+  "networking": [
+    "A host needs an interface, address and route to send traffic. Name resolution turns names into addresses through the system’s configured sources. Use ip to inspect interfaces and routing, and the active network manager for settings that need to persist across reboots.",
+    "Diagnose in order. Check link and address state, routing, then name resolution. ping can measure response time when ICMP replies are allowed. A missing reply can reflect filtering rather than an offline host. Traceroute shows responding hops along one observed path.",
+    "Use ss to check whether a service is listening and on which address. A port open locally can still be unreachable remotely because of bind settings, routing or a firewall. Verify from the client path that actually needs access."
+  ],
+  "ssh": [
+    "SSH gives an encrypted remote session once the client has verified the server’s identity and the server has authenticated the user. Confirm an unfamiliar host key through a trusted source. Keep the private key on the client and install only the public key on the server.",
+    "Use client configuration aliases to make the target user, address and key selection explicit. SCP and SFTP transfer files through SSH. Check the destination path and verify the file after a transfer. The source remains available unless a separate action removes it.",
+    "Before changing server authentication, validate the configuration and prove the intended login works in a second session. Keep the working session available for recovery. Check server logs and key ownership and modes when an authorized login fails."
+  ],
+  "scripting": [
+    "A shell script runs commands in order through an interpreter. A shebang chooses the interpreter for direct execution. Quote variable expansions that should remain one argument, and give configuration and inputs clear names. Check required arguments before accessing files or changing state.",
+    "Conditionals test exit status or expressions. for iterates a list, while loops repeat while a check succeeds and functions group operations with their own arguments. Check the result of commands that may fail rather than assuming the previous line succeeded.",
+    "Read about errexit and pipeline behavior before relying on strict-mode options. They have context-sensitive rules. Test both success and failure paths in a scratch directory and use a shell linter to catch common mistakes. Log useful decisions without revealing secrets."
+  ],
+  "scheduling": [
+    "Scheduling separates when a job should start from how the job works. Cron runs on a repeating schedule, at queues a one-time job, and a systemd timer activates a unit. Choose the tool that matches the requirement and verify that the relevant scheduler is running.",
+    "Cron expressions name time fields, and the job may receive a smaller environment than an interactive shell. Use deliberate paths and make output visible through a log or another monitored destination. Check the job’s user and time zone before trusting the schedule.",
+    "For systemd, inspect the timer and associated service separately. A calendar timer can catch up on missed runs when configured appropriately. Verify the next activation and the last job result, and design repeated jobs to handle retries safely."
+  ],
+  "logs": [
+    "Logs capture events from programs and the system. Some records are written to files under /var/log, some go to the systemd journal and others go through syslog. The exact files, forwarding rules and retention depend on configuration and distribution.",
+    "Begin with a time range, then filter by service or severity. Compare events before and after the reported failure and check whether permissions or retention hide older entries. Correlate multiple sources by timestamp and request or process identifiers when available.",
+    "Rotation manages file lifecycle. It may rename a file, create a new one, compress old logs and delete expired copies. Verify that the application writes to the new destination after rotation. Limit who can read sensitive fields and preserve needed records before cleanup."
+  ],
+  "monitoring": [
+    "Use monitoring to connect symptoms with resource behavior. Load averages describe runnable and certain blocked work over time. Available memory is more useful for new workloads than the free column alone. Sampling repeatedly helps distinguish a temporary spike from sustained pressure.",
+    "Use vmstat for broad trends, iostat for device activity and top or htop for process-level clues. Check CPU, memory and storage together because one bottleneck can change another metric. Interpret averages and units against the workload and the machine’s normal baseline.",
+    "When a service slows, record the time and compare application logs with system readings. Identify the process or device before intervening. Verify improvement with the same measurements and from the client’s perspective."
+  ],
+  "security": [
+    "Start with least privilege, supported updates and deliberate account policy. Give services and people only the permissions required for their work. Audit privileged operations and verify sudo configuration safely before depending on a change.",
+    "Ordinary file access is one layer. SELinux can apply policy through labels, and AppArmor can apply program profiles. Review relevant denials and check the expected labeling or profile before modifying policy. Keep a recovery path for changes that can block administrative access.",
+    "Use layered defenses and monitor the results. Review access, patch status, logs and backups routinely. A fix is complete when authorized users and services can do their work and the original exposure or misconfiguration is resolved."
+  ],
+  "firewall": [
+    "A firewall evaluates network traffic against rules and policy. Linux commonly uses netfilter underneath tools such as nftables, firewalld or UFW. Determine which tool manages the host so changes persist in the intended configuration.",
+    "Before changing rules, identify the interface, protocol and endpoints for needed traffic. Keep an authorized recovery path for remote changes. Verify the effective rules and the intended service from the actual client network.",
+    "Runtime and saved settings can differ. Check both, and prove intended access after reload or restart in a safe maintenance window. Firewall policy complements service bind settings and authentication."
+  ],
+  "boot": [
+    "Firmware initializes enough hardware to start a boot path. The bootloader selects a kernel and typically supplies an initramfs. Early user space finds the root filesystem and prepares the transition to the installed system.",
+    "After mounting the real root, the init system brings up units and targets. Identify where startup stopped before changing configuration. A missing boot device, failed root discovery and a failed service require different evidence.",
+    "Review the previous boot journal when available. In a VM, practice recovery with snapshots and preserve a known working kernel and boot entry. Verify normal boot after any rescue repair."
+  ],
+  "kernel": [
+    "The kernel handles scheduling, memory, devices and the interfaces applications use to request system operations. uname identifies the running build. lsmod shows loaded modules and modprobe uses dependency information when loading modules.",
+    "Kernel parameters can affect network behavior, memory and other system policies. Read the current value before modifying one. A runtime sysctl change has a different lifecycle from a setting stored in configuration.",
+    "Use supported packages and keep a known working boot entry when updating a kernel. Review kernel messages when diagnosing driver or resource problems, and verify the intended hardware or service after a change."
+  ],
+  "swap": [
+    "Swap provides storage for memory pages that the kernel can move out of RAM. It helps absorb some memory pressure but is usually slower than physical memory. Inspect active swap and memory behavior before deciding whether capacity or tuning needs to change.",
+    "A swap area can be a suitable file or a partition. Confirm the exact device and contents before preparing an area. Check active usage before disabling it because the system needs room to move pages back.",
+    "Verify active capacity with swapon and observe actual swap activity over time. A configured area and an active area can differ. Test any persistent configuration in a controlled reboot."
+  ],
+  "backup": [
+    "A useful backup protects data from loss and allows recovery within a known time. Decide what must be saved and how much work can be lost. Keep protected copies separate from the system and account that can modify production.",
+    "Archives keep files together and incremental tools can transfer changes efficiently. A mirror can also copy mistakes or deletions. Preview destructive synchronization and check the source and destination before applying changes.",
+    "Test restores in an isolated location. Confirm that content, metadata and application operation meet the recovery requirement. Track retention and monitor backup jobs for failure."
+  ],
+  "text": [
+    "Linux text tools can form a pipeline that reads, selects, transforms and groups records. Inspect a small sample first. Then choose tools according to the work, such as grep for selection, sed for substitutions or awk for field-based processing.",
+    "Quoting determines which characters the shell passes through to a tool. Check delimiter, encoding and locale assumptions when output looks wrong. sort and uniq work together when duplicate lines need to be grouped.",
+    "Preview transformations before writing results back. Use a temporary output file or backup for edits. Verify the changed files or counts with an independent check rather than trusting that a command ran silently."
+  ],
+  "env": [
+    "The shell holds variables and passes exported values to child processes. Local shell variables and inherited environment are different scopes. PATH influences external command lookup, while shell startup files determine which settings are loaded in a particular session.",
+    "Use an explicit assignment or export for the scope you need. Verify the value in the process that consumes it. An interactive shell, scheduled job and service manager may see different environments.",
+    "Keep secrets out of shell history and shared configuration. Use a deliberate workflow for application configuration and review persistence before changing startup files or global defaults."
+  ],
+  "troubleshooting": [
+    "Begin with a concrete symptom, time and affected scope. Record recent changes and check the simplest explanation that fits the evidence. Compare failing and working cases before changing multiple settings.",
+    "Work from service state and logs to process, resource, storage and network checks as appropriate. Confirm the exact command, identity and path. Use a small reversible change to test a hypothesis and keep evidence from before and after.",
+    "Verify recovery through the original failing operation. Record the cause and any durable prevention, and remove temporary changes that are no longer needed."
+  ],
+  "webserver": [
+    "A web server can serve content directly or proxy requests to an application. The listener, hostname configuration and document root determine how a request is handled. On a proxy deployment, upstream availability and response behavior are part of the same path.",
+    "Check the effective configuration and validate its syntax before reloading. Inspect listening addresses and logs, then test locally and from a client. A successful local request does not establish that routing or policy allows remote access.",
+    "For HTTPS, confirm the certificate identity, lifetime and chain from the client. Verify renewal and reload behavior. Keep configuration changes small and check both static content and the upstream application after applying them."
+  ],
+  "namespaces": [
+    "A namespace gives processes a particular view of a kernel resource. PID namespaces change the visible process IDs, mount namespaces separate mount views and network namespaces provide distinct network stacks. UTS and IPC namespaces cover host names and interprocess communication. User namespaces map identities across a boundary.",
+    "Use namespace handles to compare two processes. A new PID namespace affects children and often needs a matching procfs view for process inspection. Mount propagation can let changes cross a namespace boundary when configured to share them. Test these relationships in a disposable Linux VM.",
+    "Containers commonly combine several namespaces. Namespace membership is only one part of isolation. Permissions, policy and resource limits still apply independently."
+  ],
+  "cgroups": [
+    "A control group organizes processes for accounting and resource control. On cgroup v2, controllers use one hierarchy and are enabled for descendants through the parent’s configuration. Use systemd resource properties on systemd-managed workloads and inspect the effective group afterwards.",
+    "CPU weights affect relative share under contention and quotas cap bandwidth across a period. Other controllers can constrain memory, I/O and task creation. Read current usage and event counters before applying hard limits because a limit can change application behavior.",
+    "Compare counters over time and correlate them with workload symptoms. Namespaces change what processes see while control groups account for or constrain what they use. A container commonly needs both."
+  ],
+  "containers": [
+    "A container runs processes with an image-derived filesystem and configured isolation. Images are packaged inputs and containers are runtime instances. Check an image’s origin and version before running it, and give the process only the privileges and resources it needs.",
+    "Published ports determine how clients reach a service. Volumes and bind mounts determine which data survives replacement or is shared with the host. Review these choices before removing a container or cleaning up storage.",
+    "Compose can describe a multi-service deployment. Docker and Podman have overlapping commands but their runtime and privilege models can differ. Verify actual health, connectivity and stored data after recreating a workload."
+  ],
+  "automation": [
+    "Automation turns repeatable operations into reviewed, reproducible changes. Start with a small workflow whose inputs, desired output and failure cases are clear. A shell script can tie together commands, and a configuration tool can apply desired state across managed hosts.",
+    "In Ansible, the inventory selects hosts and the playbook describes work. Use declarative modules where practical. Preview against a narrow group when supported, review changes and keep credentials separate from code and output.",
+    "Build for retries and partial failure. Record what changed, verify the outcome from the actual service or user path and expand rollout only after the first target behaves as intended."
+  ]
+}

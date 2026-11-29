@@ -25,6 +25,19 @@ const CHALLENGES = [
   ['Delete the ~/backup directory', () => shell.state.done[2] && !lookup(shell.state.fs, `${HOME}/backup`)],
 ];
 
+const challengeHints = [
+  'Use pwd to print the working directory.',
+  'The -a option includes names that start with a dot.',
+  'Use mkdir with ~/backup as the new directory.',
+  'Give cp the source file first and the backup directory second.',
+  'Send echo output to a file with >.',
+  'Create the file, then add owner execute permission with chmod u+x.',
+  'Try grep -c ERROR /var/log/syslog and read the resulting message.',
+  'Use cut with a colon delimiter and select the first field.',
+  'Use find with a quoted filename pattern so the shell passes it unchanged.',
+  'Inspect the backup directory before removing it. Work only in this sandbox.',
+];
+
 // ------------------------------------------------------------------ UI
 let cleanup = null;
 export function stopPlayground() { cleanup?.(); cleanup = null; }
@@ -47,9 +60,20 @@ export function renderPlayground(box) {
       <aside class="card play__side">
         <div class="play__head"><span class="eyebrow">Challenges</span><span class="small muted" id="ch-count"></span></div>
         <ul class="challenges" id="challenges"></ul>
+        <details class="play-help"><summary>Hint for the next challenge</summary><p id="play-challenge-hint"></p></details>
+        <details class="play-help"><summary>Command examples</summary>
+          <div>${['help', 'pwd', 'ls -a', 'cat notes.txt'].map(command => `<button class="btn btn--sm" type="button" data-example="${command}"><code>${command}</code></button>`).join('')}</div>
+        </details>
         <button class="btn btn--sm" id="play-reset">${icon('replay', 13)}<span>Reset playground</span></button>
       </aside>
-    </div>`;
+    </div>
+    <dialog class="card lab-dialog" id="play-reset-dialog" aria-labelledby="play-reset-title">
+      <form method="dialog"><h2 id="play-reset-title">Reset playground?</h2>
+        <p>This clears the saved playground filesystem, history and challenge progress.</p>
+        <div><button class="btn" value="cancel" autofocus>Cancel</button>
+          <button class="btn btn--primary" value="reset">Reset playground</button></div>
+      </form>
+    </dialog>`;
 
   const screen = box.querySelector('#term-screen');
   let histIdx = shell.state.history.length;
@@ -64,7 +88,7 @@ export function renderPlayground(box) {
 
   const inputLine = document.createElement('div');
   inputLine.className = 't-line t-input';
-  inputLine.innerHTML = `<span class="t-prompt"></span><input id="term-input" autocomplete="off" spellcheck="false" aria-label="Shell input" />`;
+  inputLine.innerHTML = `<span class="t-prompt"></span><input id="term-input" autocomplete="off" spellcheck="false" aria-label="Shell input" /><button class="lab-run" type="button">Run</button>`;
   screen.appendChild(inputLine);
   const input = inputLine.querySelector('input');
   const refreshPrompt = () => { inputLine.querySelector('.t-prompt').innerHTML = promptHTML(); };
@@ -76,49 +100,74 @@ export function renderPlayground(box) {
     CHALLENGES.forEach(([, test], i) => { if (!shell.state.done[i] && test()) shell.state.done[i] = true; });
     const n = CHALLENGES.filter((_, i) => shell.state.done[i]).length;
     box.querySelector('#ch-count').textContent = `${n} / ${CHALLENGES.length}`;
-    box.querySelector('#challenges').innerHTML = CHALLENGES.map(([t], i) => `<li class="${shell.state.done[i] ? 'is-checked' : ''}"><span class="box">${icon('check', 11)}</span>${t}</li>`).join('');
+    box.querySelector('#challenges').innerHTML = CHALLENGES.map(([title], i) => {
+      const done = shell.state.done[i];
+      return `<li class="${done ? 'is-checked' : ''}"><span class="box" aria-hidden="true">${icon('check', 11)}</span>
+        <span>${title}${done ? ' <small>· Done</small>' : ''}</span></li>`;
+    }).join('');
+    const next = CHALLENGES.findIndex((_, index) => !shell.state.done[index]);
+    box.querySelector('#play-challenge-hint').textContent = next < 0 ? 'All challenges complete.' : challengeHints[next];
     save();
   }
   renderChallenges();
 
+  function execute() {
+    const line = input.value.trim();
+    if (!line) return;
+    print(promptHTML() + escapeHtml(line));
+    input.value = '';
+    const res = run(line);
+    if (res.clear) screen.querySelectorAll('.t-line:not(.t-input)').forEach(node => node.remove());
+    if (res.out) print(escapeHtml(res.out));
+    if (res.err) print(escapeHtml(res.err), 't-err');
+    if (res.code) print('Exit ' + res.code, 't-err');
+    histIdx = shell.state.history.length;
+    refreshPrompt();
+    renderChallenges();
+    screen.scrollTop = screen.scrollHeight;
+  }
+
   input.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      const line = input.value;
-      print(promptHTML() + escapeHtml(line));
-      input.value = '';
-      const res = run(line);
-      if (res.clear) [...screen.querySelectorAll('.t-line:not(.t-input)')].forEach((n) => n.remove());
-      if (res.out) print(escapeHtml(res.out));
-      if (res.err) print(escapeHtml(res.err), 't-err');
-      histIdx = shell.state.history.length;
-      refreshPrompt();
-      renderChallenges();
-      screen.scrollTop = screen.scrollHeight;
-    } else if (e.key === 'ArrowUp') {
+    if (e.key === 'Enter') execute();
+    else if (e.key === 'ArrowUp') {
       if (histIdx > 0) input.value = shell.state.history[--histIdx];
       e.preventDefault();
     } else if (e.key === 'ArrowDown') {
       histIdx = Math.min(shell.state.history.length, histIdx + 1);
       input.value = shell.state.history[histIdx] ?? '';
       e.preventDefault();
-    } else if (e.key === 'Tab') {
-      e.preventDefault();
+    } else if (e.key === 'Tab' && !e.shiftKey && input.value.trim()) {
       const words = input.value.split(' ');
       const last = words.pop();
       const choices = last.includes('/') || words.length
         ? completePath(last)
         : shell.commands().filter((c) => c.startsWith(last));
-      if (choices.length === 1) input.value = [...words, choices[0]].join(' ');
-      else if (choices.length > 1) { print(promptHTML() + escapeHtml(input.value)); print(escapeHtml(choices.join('  '))); }
+      if (choices.length === 1 && choices[0] !== last) {
+        e.preventDefault();
+        input.value = [...words, choices[0]].join(' ');
+      }
     } else if (e.key === 'l' && e.ctrlKey) {
       e.preventDefault();
       [...screen.querySelectorAll('.t-line:not(.t-input)')].forEach((n) => n.remove());
     }
   });
   const focus = () => input.focus();
-  box.querySelector('#term').addEventListener('click', focus);
-  box.querySelector('#play-reset').onclick = () => { run('reset'); screen.querySelectorAll('.t-line:not(.t-input)').forEach((n) => n.remove()); print('<span class="t-dim">Playground reset.</span>'); refreshPrompt(); renderChallenges(); focus(); };
-  setTimeout(focus, 50);
+  inputLine.querySelector('button').onclick = () => { execute(); focus(); };
+  box.querySelectorAll('[data-example]').forEach(button => {
+    button.onclick = () => { input.value = button.dataset.example; focus(); };
+  });
+  const resetDialog = box.querySelector('#play-reset-dialog');
+  box.querySelector('#play-reset').onclick = () => { resetDialog.returnValue = 'cancel'; resetDialog.showModal(); };
+  resetDialog.addEventListener('close', () => {
+    if (resetDialog.returnValue !== 'reset') return;
+    run('reset');
+    screen.querySelectorAll('.t-line:not(.t-input)').forEach(node => node.remove());
+    print('<span class="t-dim">Playground reset.</span>');
+    histIdx = shell.state.history.length;
+    refreshPrompt();
+    renderChallenges();
+    focus();
+  });
   cleanup = () => {};
 }
 

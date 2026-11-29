@@ -46,3 +46,27 @@ test('courses without Practice content have four empty datasets', () => {
   assert.deepEqual(empty, { theory: [], labs: [], projects: [], quiz: [] });
   validatePracticeData(empty, []);
 });
+
+test('every Linux section has a long-form Theory summary', () => {
+  const summaries = read('theory-summaries');
+  assert.deepEqual(Object.keys(summaries), COURSE_SECTIONS.map(([id]) => id));
+  for (const [id, paragraphs] of Object.entries(summaries)) {
+    assert.equal(paragraphs.length, 3, id);
+    assert.ok(paragraphs.join(' ').split(/\s+/).length >= 75, id);
+  }
+});
+
+test('reviewed Linux questions keep IDs and answer indices and use balanced option lengths', async () => {
+  const { reviewQuizBanks } = await import('../src/practice/quiz-review.js');
+  const { isolationQuiz } = await import('../src/practice/isolation-quiz.js');
+  const original = data.quiz.flatMap(bank => bank.questions);
+  const reviewed = reviewQuizBanks(data.quiz).flatMap(bank => bank.questions);
+  assert.deepEqual(reviewed.map(({ id, answer }) => [id, answer]), original.map(({ id, answer }) => [id, answer]));
+  assert.ok(reviewed.every(question => new Set(question.options).size === question.options.length));
+  assert.ok(reviewed.every(question => !Number.isInteger(question.answer) ||
+    question.options[question.answer].length <= Math.max(...question.options.filter((_, index) => index !== question.answer).map(option => option.length))));
+  assert.deepEqual(isolationQuiz.map(bank => bank.topic), ['namespaces', 'cgroups']);
+  for (const bank of isolationQuiz) {
+    assert.deepEqual([...new Set(bank.questions.map(question => question.level))], ['basics', 'core', 'advanced']);
+  }
+});

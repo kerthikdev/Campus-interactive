@@ -1,0 +1,946 @@
+{
+  "parts": [
+    {
+      "id": "swap-masterclass",
+      "title": "Linux Administration Masterclass",
+      "topics": [
+        {
+          "route": "swap/masterclass/overview",
+          "title": "Linux Administration Masterclass — Module 23: Storage & Swap Management",
+          "minutes": 1
+        },
+        {
+          "route": "swap/masterclass/objectives",
+          "title": "Module 23 syllabus",
+          "minutes": 2
+        },
+        {
+          "route": "swap/masterclass/chapter-1",
+          "title": "1. Storage fundamentals",
+          "minutes": 2
+        },
+        {
+          "route": "swap/masterclass/chapter-2",
+          "title": "2. Identifying disks and partitions",
+          "minutes": 2
+        },
+        {
+          "route": "swap/masterclass/chapter-3",
+          "title": "3. Linux filesystems",
+          "minutes": 2
+        },
+        {
+          "route": "swap/masterclass/chapter-4",
+          "title": "4. Mount management",
+          "minutes": 2
+        },
+        {
+          "route": "swap/masterclass/chapter-5",
+          "title": "5. Disk usage and inode management",
+          "minutes": 2
+        },
+        {
+          "route": "swap/masterclass/chapter-6",
+          "title": "6. LVM — Logical Volume Management",
+          "minutes": 3
+        },
+        {
+          "route": "swap/masterclass/chapter-7",
+          "title": "7. What is swap memory?",
+          "minutes": 2
+        },
+        {
+          "route": "swap/masterclass/chapter-8",
+          "title": "8. Check existing swap",
+          "minutes": 1
+        },
+        {
+          "route": "swap/masterclass/chapter-9",
+          "title": "9. Creating a swap file",
+          "minutes": 2
+        },
+        {
+          "route": "swap/masterclass/chapter-10",
+          "title": "10. Swap partition management",
+          "minutes": 2
+        },
+        {
+          "route": "swap/masterclass/chapter-11",
+          "title": "11. Swap priority and multiple swap devices",
+          "minutes": 2
+        },
+        {
+          "route": "swap/masterclass/chapter-12",
+          "title": "12. Swappiness and memory tuning",
+          "minutes": 2
+        },
+        {
+          "route": "swap/masterclass/chapter-13",
+          "title": "13. Memory pressure, swapping, and the OOM killer",
+          "minutes": 3
+        },
+        {
+          "route": "swap/masterclass/chapter-14",
+          "title": "14. Storage performance monitoring",
+          "minutes": 2
+        },
+        {
+          "route": "swap/masterclass/chapter-15",
+          "title": "15. AWS storage architecture",
+          "minutes": 3
+        },
+        {
+          "route": "swap/masterclass/chapter-16",
+          "title": "16. Expanding an AWS EBS volume",
+          "minutes": 3
+        },
+        {
+          "route": "swap/masterclass/chapter-17",
+          "title": "17. Backup, snapshots, and recovery",
+          "minutes": 2
+        },
+        {
+          "route": "swap/masterclass/chapter-18",
+          "title": "18. Production troubleshooting scenarios",
+          "minutes": 3
+        },
+        {
+          "route": "swap/masterclass/chapter-19",
+          "title": "19. Hands-on storage and swap labs",
+          "minutes": 3
+        },
+        {
+          "route": "swap/masterclass/chapter-20",
+          "title": "20. Storage and swap interview questions",
+          "minutes": 2
+        },
+        {
+          "route": "swap/masterclass/chapter-21",
+          "title": "21. Essential command reference",
+          "minutes": 1
+        },
+        {
+          "route": "swap/masterclass/chapter-22",
+          "title": "22. Final capstone — Production EC2 storage and swap architecture",
+          "minutes": 2
+        }
+      ]
+    }
+  ],
+  "pages": {
+    "swap/masterclass/overview": {
+      "markdown": "# Linux Administration Masterclass — Module 23: Storage & Swap Management\n\nBeginner → Intermediate → Advanced → Production DevOps / Cloud / SRE\n\n**Linux Storage & Swap Management** is the process of organizing, allocating, monitoring, expanding, protecting, and troubleshooting the disk space and memory-backed storage used by Linux servers.\n\nFor a DevOps or Cloud Engineer, storage management is critical because problems involving filesystems, disks, RAM, and swap can cause application crashes, database corruption, failed deployments, and complete server outages.\n\nBy the end of this module, you should be able to manage Linux disks, partitions, filesystems, mount points, LVM, swap files, swap partitions, AWS EBS volumes, and storage-related production incidents.",
+      "html": "<h3 id=\"theory-linux-administration-masterclass-module-23-storage-swap-management\">Linux Administration Masterclass — Module 23: Storage &amp; Swap Management</h3><p>Beginner → Intermediate → Advanced → Production DevOps / Cloud / SRE</p>\n<p><strong>Linux Storage &amp; Swap Management</strong> is the process of organizing, allocating, monitoring, expanding, protecting, and troubleshooting the disk space and memory-backed storage used by Linux servers.</p>\n<p>For a DevOps or Cloud Engineer, storage management is critical because problems involving filesystems, disks, RAM, and swap can cause application crashes, database corruption, failed deployments, and complete server outages.</p>\n<p>By the end of this module, you should be able to manage Linux disks, partitions, filesystems, mount points, LVM, swap files, swap partitions, AWS EBS volumes, and storage-related production incidents.</p>\n",
+      "headings": [
+        {
+          "id": "theory-linux-administration-masterclass-module-23-storage-swap-management",
+          "label": "Linux Administration Masterclass — Module 23: Storage & Swap Management",
+          "depth": 1
+        }
+      ]
+    },
+    "swap/masterclass/objectives": {
+      "markdown": "## Module 23 syllabus\n\n| Section | Topic                      | Practical outcome                             |\n| ------- | -------------------------- | --------------------------------------------- |\n| 1       | Storage fundamentals       | Understand Linux storage architecture         |\n| 2       | Disks and partitions       | Identify and manage block devices             |\n| 3       | Filesystems                | Understand ext4, XFS, and filesystem behavior |\n| 4       | Mount management           | Configure persistent storage safely           |\n| 5       | Disk usage                 | Diagnose capacity and inode exhaustion        |\n| 6       | LVM                        | Manage flexible logical storage               |\n| 7       | Swap fundamentals          | Understand virtual memory and swap            |\n| 8       | Swap files and partitions  | Configure and manage swap                     |\n| 9       | Swappiness and tuning      | Understand memory reclaim policies            |\n| 10      | Memory pressure and OOM    | Investigate memory exhaustion                 |\n| 11      | Storage performance        | Measure IOPS, throughput, and latency         |\n| 12      | AWS EBS                    | Manage persistent cloud storage               |\n| 13      | Resizing storage           | Expand disks and filesystems safely           |\n| 14      | Backup and recovery        | Protect application data                      |\n| 15      | Production troubleshooting | Diagnose real-world failures                  |\n| 16      | Practical labs             | Build hands-on skills                         |\n| 17      | Interviews and capstone    | Demonstrate job readiness                     |",
+      "html": "<h3 id=\"theory-module-23-syllabus\">Module 23 syllabus</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Section</th>\n<th>Topic</th>\n<th>Practical outcome</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>1</td>\n<td>Storage fundamentals</td>\n<td>Understand Linux storage architecture</td>\n</tr>\n<tr>\n<td>2</td>\n<td>Disks and partitions</td>\n<td>Identify and manage block devices</td>\n</tr>\n<tr>\n<td>3</td>\n<td>Filesystems</td>\n<td>Understand ext4, XFS, and filesystem behavior</td>\n</tr>\n<tr>\n<td>4</td>\n<td>Mount management</td>\n<td>Configure persistent storage safely</td>\n</tr>\n<tr>\n<td>5</td>\n<td>Disk usage</td>\n<td>Diagnose capacity and inode exhaustion</td>\n</tr>\n<tr>\n<td>6</td>\n<td>LVM</td>\n<td>Manage flexible logical storage</td>\n</tr>\n<tr>\n<td>7</td>\n<td>Swap fundamentals</td>\n<td>Understand virtual memory and swap</td>\n</tr>\n<tr>\n<td>8</td>\n<td>Swap files and partitions</td>\n<td>Configure and manage swap</td>\n</tr>\n<tr>\n<td>9</td>\n<td>Swappiness and tuning</td>\n<td>Understand memory reclaim policies</td>\n</tr>\n<tr>\n<td>10</td>\n<td>Memory pressure and OOM</td>\n<td>Investigate memory exhaustion</td>\n</tr>\n<tr>\n<td>11</td>\n<td>Storage performance</td>\n<td>Measure IOPS, throughput, and latency</td>\n</tr>\n<tr>\n<td>12</td>\n<td>AWS EBS</td>\n<td>Manage persistent cloud storage</td>\n</tr>\n<tr>\n<td>13</td>\n<td>Resizing storage</td>\n<td>Expand disks and filesystems safely</td>\n</tr>\n<tr>\n<td>14</td>\n<td>Backup and recovery</td>\n<td>Protect application data</td>\n</tr>\n<tr>\n<td>15</td>\n<td>Production troubleshooting</td>\n<td>Diagnose real-world failures</td>\n</tr>\n<tr>\n<td>16</td>\n<td>Practical labs</td>\n<td>Build hands-on skills</td>\n</tr>\n<tr>\n<td>17</td>\n<td>Interviews and capstone</td>\n<td>Demonstrate job readiness</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-module-23-syllabus",
+          "label": "Module 23 syllabus",
+          "depth": 2
+        }
+      ]
+    },
+    "swap/masterclass/chapter-1": {
+      "markdown": "## 1. Storage fundamentals\n\nStorage is where an operating system and its applications keep data.\n\nExamples include:\n\n- Linux operating-system files.\n- Application code and configuration.\n- Databases.\n- Container images and volumes.\n- Logs.\n- Backups.\n- User uploads.\n- Temporary files.\n\n### 1.1 Linux storage architecture\n\n```\nApplications\n    |\n    v\nDirectories and files\n    |\n    v\nFilesystem (ext4 / XFS)\n    |\n    v\nBlock device\n    |\n    +-- Partition\n    |\n    +-- Logical volume (optional)\n    |\n    v\nPhysical or virtual storage\n    |\n    +-- SSD / HDD\n    +-- AWS EBS\n    +-- EC2 instance store\n```\n\nThis diagram is conceptual: LVM is generally positioned between partitions or block devices and the filesystem.\n\nA more precise LVM stack is:\n\n```\nApplication\n    |\nFilesystem\n    |\nLogical Volume\n    |\nVolume Group\n    |\nPhysical Volume\n    |\nDisk / Partition\n```\n\n### 1.2 Important terms\n\n| Term            | Explanation                                 | Example             |\n| --------------- | ------------------------------------------- | ------------------- |\n| Disk            | Physical or virtual block device            | `/dev/nvme1n1`      |\n| Partition       | Region of a disk                            | `/dev/nvme1n1p1`    |\n| Filesystem      | Organizes stored files and directories      | ext4, XFS           |\n| Mount point     | Directory exposing a mounted filesystem     | `/data`             |\n| Physical volume | Storage initialized for LVM                 | `/dev/nvme1n1`      |\n| Volume group    | Pool of LVM storage capacity                | `vgdata`            |\n| Logical volume  | Virtual block device allocated from a VG    | `/dev/vgdata/lvapp` |\n| Swap            | Disk-backed space for eligible memory pages | `/swapfile`         |\n\n### 1.3 Why storage matters in production\n\nImagine a Django application deployed on EC2.\n\nThe server uses:\n\n```\n/               Linux operating system\n/opt/app        Application code\n/var/log        Application and system logs\n/var/lib/docker Docker data\n/data           User uploads or database files\n```\n\nIf `/var/lib/docker` fills the root filesystem, the application may become unavailable even if its code is working correctly.\n\nThis is why understanding storage layout is a reliability requirement, not just a Linux administration skill.",
+      "html": "<h3 id=\"theory-1-storage-fundamentals\">1. Storage fundamentals</h3><p>Storage is where an operating system and its applications keep data.</p>\n<p>Examples include:</p>\n<ul>\n<li>Linux operating-system files.</li>\n<li>Application code and configuration.</li>\n<li>Databases.</li>\n<li>Container images and volumes.</li>\n<li>Logs.</li>\n<li>Backups.</li>\n<li>User uploads.</li>\n<li>Temporary files.</li>\n</ul>\n<h4 id=\"theory-1-1-linux-storage-architecture\">1.1 Linux storage architecture</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Applications\n    |\n    v\nDirectories and files\n    |\n    v\nFilesystem (ext4 / XFS)\n    |\n    v\nBlock device\n    |\n    +-- Partition\n    |\n    +-- Logical volume (optional)\n    |\n    v\nPhysical or virtual storage\n    |\n    +-- SSD / HDD\n    +-- AWS EBS\n    +-- EC2 instance store\n</code></pre></figure>\n<p>This diagram is conceptual: LVM is generally positioned between partitions or block devices and the filesystem.</p>\n<p>A more precise LVM stack is:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Application\n    |\nFilesystem\n    |\nLogical Volume\n    |\nVolume Group\n    |\nPhysical Volume\n    |\nDisk / Partition\n</code></pre></figure>\n<h4 id=\"theory-1-2-important-terms\">1.2 Important terms</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Term</th>\n<th>Explanation</th>\n<th>Example</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Disk</td>\n<td>Physical or virtual block device</td>\n<td><code>/dev/nvme1n1</code></td>\n</tr>\n<tr>\n<td>Partition</td>\n<td>Region of a disk</td>\n<td><code>/dev/nvme1n1p1</code></td>\n</tr>\n<tr>\n<td>Filesystem</td>\n<td>Organizes stored files and directories</td>\n<td>ext4, XFS</td>\n</tr>\n<tr>\n<td>Mount point</td>\n<td>Directory exposing a mounted filesystem</td>\n<td><code>/data</code></td>\n</tr>\n<tr>\n<td>Physical volume</td>\n<td>Storage initialized for LVM</td>\n<td><code>/dev/nvme1n1</code></td>\n</tr>\n<tr>\n<td>Volume group</td>\n<td>Pool of LVM storage capacity</td>\n<td><code>vgdata</code></td>\n</tr>\n<tr>\n<td>Logical volume</td>\n<td>Virtual block device allocated from a VG</td>\n<td><code>/dev/vgdata/lvapp</code></td>\n</tr>\n<tr>\n<td>Swap</td>\n<td>Disk-backed space for eligible memory pages</td>\n<td><code>/swapfile</code></td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-1-3-why-storage-matters-in-production\">1.3 Why storage matters in production</h4><p>Imagine a Django application deployed on EC2.</p>\n<p>The server uses:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/               Linux operating system\n/opt/app        Application code\n/var/log        Application and system logs\n/var/lib/docker Docker data\n/data           User uploads or database files\n</code></pre></figure>\n<p>If <code>/var/lib/docker</code> fills the root filesystem, the application may become unavailable even if its code is working correctly.</p>\n<p>This is why understanding storage layout is a reliability requirement, not just a Linux administration skill.</p>\n",
+      "headings": [
+        {
+          "id": "theory-1-storage-fundamentals",
+          "label": "1. Storage fundamentals",
+          "depth": 2
+        },
+        {
+          "id": "theory-1-1-linux-storage-architecture",
+          "label": "1.1 Linux storage architecture",
+          "depth": 3
+        },
+        {
+          "id": "theory-1-2-important-terms",
+          "label": "1.2 Important terms",
+          "depth": 3
+        },
+        {
+          "id": "theory-1-3-why-storage-matters-in-production",
+          "label": "1.3 Why storage matters in production",
+          "depth": 3
+        }
+      ]
+    },
+    "swap/masterclass/chapter-2": {
+      "markdown": "## 2. Identifying disks and partitions\n\n### 2.1 List block devices\n\n```\nlsblk\n```\n\nIllustrative output:\n\n```\nNAME         SIZE TYPE MOUNTPOINTS\nnvme0n1       30G disk\n├─nvme0n1p1   29G part /\n└─nvme0n1p15 100M part /boot/efi\nnvme1n1       50G disk\n```\n\nInterpretation:\n\n- `nvme0n1` is a disk.\n- `nvme0n1p1` is a partition.\n- `/` is the root filesystem mount point.\n- `nvme1n1` is another disk that may be available for data storage.\n\nThe example does not indicate whether the second disk contains valuable data. **Never assume an unmounted disk is empty.**\n\n### 2.2 Display filesystems and UUIDs\n\n```\nlsblk -f\n```\n\nDisplay additional fields:\n\n```\nlsblk -o NAME,SIZE,FSTYPE,UUID,MOUNTPOINTS\n```\n\n### 2.3 Inspect partition tables\n\n```\nsudo fdisk -l\n```\n\nFor a particular disk:\n\n```\nsudo fdisk -l /dev/nvme1n1\n```\n\n### 2.4 MBR vs GPT\n\n| Feature                 | MBR                                        | GPT                                        |\n| ----------------------- | ------------------------------------------ | ------------------------------------------ |\n| Type                    | Legacy partition table                     | Modern partition table                     |\n| Large disk support      | Constrained by traditional MBR limitations | Supports much larger disks                 |\n| Primary partition count | Four traditional primary entries           | Commonly many entries                      |\n| UEFI integration        | Not the typical UEFI layout                | Common with UEFI                           |\n| Production preference   | Legacy compatibility                       | Generally preferred for modern deployments |\n\nPartitioning is not always necessary for an additional data volume. Linux can format a whole block device when that layout is deliberately chosen.\n\n### 2.5 Important safety rules\n\nBefore modifying a disk:\n\n1. Identify the correct device using `lsblk`.\n2. Determine whether it has partitions, filesystems, or LVM metadata.\n3. Check whether it is mounted or used by another component.\n4. Confirm whether it contains important data.\n5. Create a verified backup or snapshot when appropriate.\n\nCommands such as `mkfs`, `wipefs`, and partition-table modification tools can destroy access to existing data.",
+      "html": "<h3 id=\"theory-2-identifying-disks-and-partitions\">2. Identifying disks and partitions</h3><h4 id=\"theory-2-1-list-block-devices\">2.1 List block devices</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsblk\n</code></pre></figure>\n<p>Illustrative output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>NAME         SIZE TYPE MOUNTPOINTS\nnvme0n1       30G disk\n├─nvme0n1p1   29G part /\n└─nvme0n1p15 100M part /boot/efi\nnvme1n1       50G disk\n</code></pre></figure>\n<p>Interpretation:</p>\n<ul>\n<li><code>nvme0n1</code> is a disk.</li>\n<li><code>nvme0n1p1</code> is a partition.</li>\n<li><code>/</code> is the root filesystem mount point.</li>\n<li><code>nvme1n1</code> is another disk that may be available for data storage.</li>\n</ul>\n<p>The example does not indicate whether the second disk contains valuable data. <strong>Never assume an unmounted disk is empty.</strong></p>\n<h4 id=\"theory-2-2-display-filesystems-and-uuids\">2.2 Display filesystems and UUIDs</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsblk -f\n</code></pre></figure>\n<p>Display additional fields:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsblk -o NAME,SIZE,FSTYPE,UUID,MOUNTPOINTS\n</code></pre></figure>\n<h4 id=\"theory-2-3-inspect-partition-tables\">2.3 Inspect partition tables</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo fdisk -l\n</code></pre></figure>\n<p>For a particular disk:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo fdisk -l /dev/nvme1n1\n</code></pre></figure>\n<h4 id=\"theory-2-4-mbr-vs-gpt\">2.4 MBR vs GPT</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Feature</th>\n<th>MBR</th>\n<th>GPT</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Type</td>\n<td>Legacy partition table</td>\n<td>Modern partition table</td>\n</tr>\n<tr>\n<td>Large disk support</td>\n<td>Constrained by traditional MBR limitations</td>\n<td>Supports much larger disks</td>\n</tr>\n<tr>\n<td>Primary partition count</td>\n<td>Four traditional primary entries</td>\n<td>Commonly many entries</td>\n</tr>\n<tr>\n<td>UEFI integration</td>\n<td>Not the typical UEFI layout</td>\n<td>Common with UEFI</td>\n</tr>\n<tr>\n<td>Production preference</td>\n<td>Legacy compatibility</td>\n<td>Generally preferred for modern deployments</td>\n</tr>\n</tbody></table>\n</div>\n<p>Partitioning is not always necessary for an additional data volume. Linux can format a whole block device when that layout is deliberately chosen.</p>\n<h4 id=\"theory-2-5-important-safety-rules\">2.5 Important safety rules</h4><p>Before modifying a disk:</p>\n<ol>\n<li>Identify the correct device using <code>lsblk</code>.</li>\n<li>Determine whether it has partitions, filesystems, or LVM metadata.</li>\n<li>Check whether it is mounted or used by another component.</li>\n<li>Confirm whether it contains important data.</li>\n<li>Create a verified backup or snapshot when appropriate.</li>\n</ol>\n<p>Commands such as <code>mkfs</code>, <code>wipefs</code>, and partition-table modification tools can destroy access to existing data.</p>\n",
+      "headings": [
+        {
+          "id": "theory-2-identifying-disks-and-partitions",
+          "label": "2. Identifying disks and partitions",
+          "depth": 2
+        },
+        {
+          "id": "theory-2-1-list-block-devices",
+          "label": "2.1 List block devices",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-2-display-filesystems-and-uuids",
+          "label": "2.2 Display filesystems and UUIDs",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-3-inspect-partition-tables",
+          "label": "2.3 Inspect partition tables",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-4-mbr-vs-gpt",
+          "label": "2.4 MBR vs GPT",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-5-important-safety-rules",
+          "label": "2.5 Important safety rules",
+          "depth": 3
+        }
+      ]
+    },
+    "swap/masterclass/chapter-3": {
+      "markdown": "## 3. Linux filesystems\n\nA filesystem organizes how data and metadata are represented on a storage device.\n\n### 3.1 Common filesystem types\n\n| Filesystem | Common usage                        | Important characteristic                              |\n| ---------- | ----------------------------------- | ----------------------------------------------------- |\n| ext4       | General-purpose Linux storage       | Mature, supports online expansion                     |\n| XFS        | Large filesystems, enterprise Linux | Supports online expansion; shrinking is not supported |\n| Btrfs      | Advanced filesystem features        | Copy-on-write, checksums, snapshots                   |\n| tmpfs      | Temporary memory-backed storage     | Uses RAM and may use swap                             |\n| OverlayFS  | Container storage                   | Combines filesystem layers                            |\n| NFS        | Network file sharing                | Depends on a remote server                            |\n| EFS        | AWS shared filesystem               | Managed network filesystem                            |\n\n### 3.2 ext4 vs XFS\n\n| Feature                  | ext4                                          | XFS                                 |\n| ------------------------ | --------------------------------------------- | ----------------------------------- |\n| General-purpose use      | Excellent                                     | Excellent                           |\n| Online filesystem growth | Supported                                     | Supported                           |\n| Filesystem shrinking     | Supported offline with appropriate procedures | Not supported                       |\n| Journaling               | Yes                                           | Yes                                 |\n| Linux server usage       | Common on Ubuntu                              | Common on RHEL-family distributions |\n\nChoose according to workload, operating-system support, management requirements, and recovery procedures.\n\n### 3.3 Inspect the root filesystem\n\n```\nfindmnt /\n```\n\n```\ndf -Th /\n```\n\nExample:\n\n```\nFilesystem       Type Size Used Avail Use% Mounted on\n/dev/nvme0n1p1   ext4  30G  12G   18G  40% /\n```\n\n### 3.4 What happens when an application writes a file?\n\nConsider:\n\n```\necho \"Hello DevOps\" > hello.txt\n```\n\nThe simplified process is:\n\n```\nShell opens file\n       |\n       v\nLinux VFS\n       |\n       v\nFilesystem implementation\n       |\n       v\nPage cache and writeback\n       |\n       v\nBlock I/O subsystem\n       |\n       v\nStorage device\n```\n\nA successful `write()` does not necessarily guarantee that all data has reached durable storage.\n\nDatabases and other stateful applications use appropriate synchronization and transactional mechanisms for durability.",
+      "html": "<h3 id=\"theory-3-linux-filesystems\">3. Linux filesystems</h3><p>A filesystem organizes how data and metadata are represented on a storage device.</p>\n<h4 id=\"theory-3-1-common-filesystem-types\">3.1 Common filesystem types</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Filesystem</th>\n<th>Common usage</th>\n<th>Important characteristic</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>ext4</td>\n<td>General-purpose Linux storage</td>\n<td>Mature, supports online expansion</td>\n</tr>\n<tr>\n<td>XFS</td>\n<td>Large filesystems, enterprise Linux</td>\n<td>Supports online expansion; shrinking is not supported</td>\n</tr>\n<tr>\n<td>Btrfs</td>\n<td>Advanced filesystem features</td>\n<td>Copy-on-write, checksums, snapshots</td>\n</tr>\n<tr>\n<td>tmpfs</td>\n<td>Temporary memory-backed storage</td>\n<td>Uses RAM and may use swap</td>\n</tr>\n<tr>\n<td>OverlayFS</td>\n<td>Container storage</td>\n<td>Combines filesystem layers</td>\n</tr>\n<tr>\n<td>NFS</td>\n<td>Network file sharing</td>\n<td>Depends on a remote server</td>\n</tr>\n<tr>\n<td>EFS</td>\n<td>AWS shared filesystem</td>\n<td>Managed network filesystem</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-3-2-ext4-vs-xfs\">3.2 ext4 vs XFS</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Feature</th>\n<th>ext4</th>\n<th>XFS</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>General-purpose use</td>\n<td>Excellent</td>\n<td>Excellent</td>\n</tr>\n<tr>\n<td>Online filesystem growth</td>\n<td>Supported</td>\n<td>Supported</td>\n</tr>\n<tr>\n<td>Filesystem shrinking</td>\n<td>Supported offline with appropriate procedures</td>\n<td>Not supported</td>\n</tr>\n<tr>\n<td>Journaling</td>\n<td>Yes</td>\n<td>Yes</td>\n</tr>\n<tr>\n<td>Linux server usage</td>\n<td>Common on Ubuntu</td>\n<td>Common on RHEL-family distributions</td>\n</tr>\n</tbody></table>\n</div>\n<p>Choose according to workload, operating-system support, management requirements, and recovery procedures.</p>\n<h4 id=\"theory-3-3-inspect-the-root-filesystem\">3.3 Inspect the root filesystem</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>findmnt /\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>df -Th /\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Filesystem       Type Size Used Avail Use% Mounted on\n/dev/nvme0n1p1   ext4  30G  12G   18G  40% /\n</code></pre></figure>\n<h4 id=\"theory-3-4-what-happens-when-an-application-writes-a-file\">3.4 What happens when an application writes a file?</h4><p>Consider:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>echo &quot;Hello DevOps&quot; &gt; hello.txt\n</code></pre></figure>\n<p>The simplified process is:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Shell opens file\n       |\n       v\nLinux VFS\n       |\n       v\nFilesystem implementation\n       |\n       v\nPage cache and writeback\n       |\n       v\nBlock I/O subsystem\n       |\n       v\nStorage device\n</code></pre></figure>\n<p>A successful <code>write()</code> does not necessarily guarantee that all data has reached durable storage.</p>\n<p>Databases and other stateful applications use appropriate synchronization and transactional mechanisms for durability.</p>\n",
+      "headings": [
+        {
+          "id": "theory-3-linux-filesystems",
+          "label": "3. Linux filesystems",
+          "depth": 2
+        },
+        {
+          "id": "theory-3-1-common-filesystem-types",
+          "label": "3.1 Common filesystem types",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-2-ext4-vs-xfs",
+          "label": "3.2 ext4 vs XFS",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-3-inspect-the-root-filesystem",
+          "label": "3.3 Inspect the root filesystem",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-4-what-happens-when-an-application-writes-a-file",
+          "label": "3.4 What happens when an application writes a file?",
+          "depth": 3
+        }
+      ]
+    },
+    "swap/masterclass/chapter-4": {
+      "markdown": "## 4. Mount management\n\nA filesystem must normally be mounted into the Linux directory tree to be accessed through its files.\n\n### 4.1 What is a mount point?\n\nSuppose a data volume contains an ext4 filesystem.\n\nYou mount it at:\n\n```\n/data\n```\n\nFiles on the volume become accessible under `/data`.\n\n### 4.2 Inspect mounted filesystems\n\n```\nfindmnt\n```\n\n```\nmount\n```\n\n```\ndf -h\n```\n\n### 4.3 Mount an existing filesystem\n\nOnly after confirming the block device is the intended one and contains a valid filesystem:\n\n```\nsudo mkdir -p /data\nsudo mount /dev/nvme1n1 /data\n```\n\nThis example assumes the entire device contains a filesystem rather than a partition table.\n\nVerify:\n\n```\nfindmnt /data\n```\n\n### 4.4 Unmount\n\n```\nsudo umount /data\n```\n\nIf the filesystem is busy, inspect which processes are using it:\n\n```\nsudo fuser -vm /data\n```\n\nDo not forcibly unmount active application data without understanding the consequences.\n\n### 4.5 Persistent mounting with `/etc/fstab`\n\nAn ordinary manual mount generally does not establish a persistent mount configuration.\n\nInspect:\n\n```\ncat /etc/fstab\n```\n\nFind the filesystem UUID:\n\n```\nsudo blkid\n```\n\nAn example entry:\n\n```\nUUID=YOUR_REAL_UUID /data ext4 defaults,nofail 0 2\n```\n\nReplace the placeholder with the UUID from the actual filesystem.\n\n### 4.6 Why use `nofail`?\n\nIf the disk is an optional data volume and is missing at boot, `nofail` can prevent the mount failure from blocking the intended boot target.\n\nBut `nofail`** does not mean application data is safe**.\n\nA database should not continue writing to an empty directory if its required storage volume fails to mount.\n\n### 4.7 Validate fstab\n\n```\nsudo findmnt --verify\n```\n\nAfter suitable review:\n\n```\nsudo systemctl daemon-reload\n```\n\nFor an appropriate lab:\n\n```\nsudo mount -a\n```\n\n`mount -a` is useful for testing mount declarations, but it is not a complete simulation of systemd boot-time dependency behavior.",
+      "html": "<h3 id=\"theory-4-mount-management\">4. Mount management</h3><p>A filesystem must normally be mounted into the Linux directory tree to be accessed through its files.</p>\n<h4 id=\"theory-4-1-what-is-a-mount-point\">4.1 What is a mount point?</h4><p>Suppose a data volume contains an ext4 filesystem.</p>\n<p>You mount it at:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/data\n</code></pre></figure>\n<p>Files on the volume become accessible under <code>/data</code>.</p>\n<h4 id=\"theory-4-2-inspect-mounted-filesystems\">4.2 Inspect mounted filesystems</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>findmnt\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>mount\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>df -h\n</code></pre></figure>\n<h4 id=\"theory-4-3-mount-an-existing-filesystem\">4.3 Mount an existing filesystem</h4><p>Only after confirming the block device is the intended one and contains a valid filesystem:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo mkdir -p /data\nsudo mount /dev/nvme1n1 /data\n</code></pre></figure>\n<p>This example assumes the entire device contains a filesystem rather than a partition table.</p>\n<p>Verify:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>findmnt /data\n</code></pre></figure>\n<h4 id=\"theory-4-4-unmount\">4.4 Unmount</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo umount /data\n</code></pre></figure>\n<p>If the filesystem is busy, inspect which processes are using it:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo fuser -vm /data\n</code></pre></figure>\n<p>Do not forcibly unmount active application data without understanding the consequences.</p>\n<h4 id=\"theory-4-5-persistent-mounting-with-etc-fstab\">4.5 Persistent mounting with <code>/etc/fstab</code></h4><p>An ordinary manual mount generally does not establish a persistent mount configuration.</p>\n<p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /etc/fstab\n</code></pre></figure>\n<p>Find the filesystem UUID:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo blkid\n</code></pre></figure>\n<p>An example entry:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>UUID=YOUR_REAL_UUID /data ext4 defaults,nofail 0 2\n</code></pre></figure>\n<p>Replace the placeholder with the UUID from the actual filesystem.</p>\n<h4 id=\"theory-4-6-why-use-nofail\">4.6 Why use <code>nofail</code>?</h4><p>If the disk is an optional data volume and is missing at boot, <code>nofail</code> can prevent the mount failure from blocking the intended boot target.</p>\n<p>But <code>nofail</code>** does not mean application data is safe**.</p>\n<p>A database should not continue writing to an empty directory if its required storage volume fails to mount.</p>\n<h4 id=\"theory-4-7-validate-fstab\">4.7 Validate fstab</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo findmnt --verify\n</code></pre></figure>\n<p>After suitable review:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl daemon-reload\n</code></pre></figure>\n<p>For an appropriate lab:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo mount -a\n</code></pre></figure>\n<p><code>mount -a</code> is useful for testing mount declarations, but it is not a complete simulation of systemd boot-time dependency behavior.</p>\n",
+      "headings": [
+        {
+          "id": "theory-4-mount-management",
+          "label": "4. Mount management",
+          "depth": 2
+        },
+        {
+          "id": "theory-4-1-what-is-a-mount-point",
+          "label": "4.1 What is a mount point?",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-2-inspect-mounted-filesystems",
+          "label": "4.2 Inspect mounted filesystems",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-3-mount-an-existing-filesystem",
+          "label": "4.3 Mount an existing filesystem",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-4-unmount",
+          "label": "4.4 Unmount",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-5-persistent-mounting-with-etc-fstab",
+          "label": "4.5 Persistent mounting with /etc/fstab",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-6-why-use-nofail",
+          "label": "4.6 Why use nofail?",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-7-validate-fstab",
+          "label": "4.7 Validate fstab",
+          "depth": 3
+        }
+      ]
+    },
+    "swap/masterclass/chapter-5": {
+      "markdown": "## 5. Disk usage and inode management\n\nStorage can fail in two fundamentally different ways:\n\n1. There is no available space for file data.\n2. There are no available inodes for creating more filesystem objects.\n\n### 5.1 Check filesystem capacity\n\n```\ndf -h\n```\n\nInspect the root filesystem:\n\n```\ndf -h /\n```\n\n### 5.2 Check inode usage\n\n```\ndf -i\n```\n\nExample:\n\n```\nFilesystem      Inodes   IUsed   IFree IUse% Mounted on\n/dev/nvme0n1p1  500000  499000    1000   99% /\n```\n\nEven if the filesystem has substantial free capacity, creating new files may fail because inodes are exhausted.\n\nFor ext4, inode availability is generally determined when the filesystem is created. XFS manages inodes differently and allocates them dynamically within filesystem constraints.\n\n### 5.3 Find large directories\n\n```\nsudo du -x -h --max-depth=1 /var | sort -h\n```\n\nFind large regular files:\n\n```\nsudo find /var -xdev -type f -size +500M -print\n```\n\n### 5.4 Why `df` and `du` can disagree\n\nExample:\n\n```\ndf: 28 GB used\ndu: 19 GB found\n```\n\nPossible causes include:\n\n- Deleted but still open files.\n- Filesystem metadata.\n- Files hidden beneath mount points.\n- Differences in traversal and permissions.\n\nCheck deleted open files:\n\n```\nsudo lsof +L1\n```\n\nA large deleted log can continue occupying storage until the process closes its file descriptor.\n\n### 5.5 Safe cleanup strategy\n\nNever start by running:\n\n```\nsudo rm -rf /var/log/*\n```\n\nInstead, identify the source of growth, apply an appropriate log-retention policy, and verify that cleanup does not destroy required operational or forensic records.\n\nFor a disposable directory, preview old files before deletion:\n\n```\nfind /tmp/lab-data -type f -mtime +7 -print\n```\n\nOnly after reviewing the exact results should you consider removing them.",
+      "html": "<h3 id=\"theory-5-disk-usage-and-inode-management\">5. Disk usage and inode management</h3><p>Storage can fail in two fundamentally different ways:</p>\n<ol>\n<li>There is no available space for file data.</li>\n<li>There are no available inodes for creating more filesystem objects.</li>\n</ol>\n<h4 id=\"theory-5-1-check-filesystem-capacity\">5.1 Check filesystem capacity</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>df -h\n</code></pre></figure>\n<p>Inspect the root filesystem:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>df -h /\n</code></pre></figure>\n<h4 id=\"theory-5-2-check-inode-usage\">5.2 Check inode usage</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>df -i\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Filesystem      Inodes   IUsed   IFree IUse% Mounted on\n/dev/nvme0n1p1  500000  499000    1000   99% /\n</code></pre></figure>\n<p>Even if the filesystem has substantial free capacity, creating new files may fail because inodes are exhausted.</p>\n<p>For ext4, inode availability is generally determined when the filesystem is created. XFS manages inodes differently and allocates them dynamically within filesystem constraints.</p>\n<h4 id=\"theory-5-3-find-large-directories\">5.3 Find large directories</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo du -x -h --max-depth=1 /var | sort -h\n</code></pre></figure>\n<p>Find large regular files:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo find /var -xdev -type f -size +500M -print\n</code></pre></figure>\n<h4 id=\"theory-5-4-why-df-and-du-can-disagree\">5.4 Why <code>df</code> and <code>du</code> can disagree</h4><p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>df: 28 GB used\ndu: 19 GB found\n</code></pre></figure>\n<p>Possible causes include:</p>\n<ul>\n<li>Deleted but still open files.</li>\n<li>Filesystem metadata.</li>\n<li>Files hidden beneath mount points.</li>\n<li>Differences in traversal and permissions.</li>\n</ul>\n<p>Check deleted open files:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo lsof +L1\n</code></pre></figure>\n<p>A large deleted log can continue occupying storage until the process closes its file descriptor.</p>\n<h4 id=\"theory-5-5-safe-cleanup-strategy\">5.5 Safe cleanup strategy</h4><p>Never start by running:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo rm -rf /var/log/*\n</code></pre></figure>\n<p>Instead, identify the source of growth, apply an appropriate log-retention policy, and verify that cleanup does not destroy required operational or forensic records.</p>\n<p>For a disposable directory, preview old files before deletion:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>find /tmp/lab-data -type f -mtime +7 -print\n</code></pre></figure>\n<p>Only after reviewing the exact results should you consider removing them.</p>\n",
+      "headings": [
+        {
+          "id": "theory-5-disk-usage-and-inode-management",
+          "label": "5. Disk usage and inode management",
+          "depth": 2
+        },
+        {
+          "id": "theory-5-1-check-filesystem-capacity",
+          "label": "5.1 Check filesystem capacity",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-2-check-inode-usage",
+          "label": "5.2 Check inode usage",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-3-find-large-directories",
+          "label": "5.3 Find large directories",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-4-why-df-and-du-can-disagree",
+          "label": "5.4 Why df and du can disagree",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-5-safe-cleanup-strategy",
+          "label": "5.5 Safe cleanup strategy",
+          "depth": 3
+        }
+      ]
+    },
+    "swap/masterclass/chapter-6": {
+      "markdown": "## 6. LVM — Logical Volume Management\n\nLVM provides an abstraction layer for allocating storage from one or more block devices.\n\nIt is useful when administrators need to manage logical storage capacity separately from physical disk layouts.\n\n### 6.1 LVM architecture\n\n```\nPhysical disks or partitions\n       |\n       v\nPhysical Volumes (PV)\n       |\n       v\nVolume Group (VG)\n       |\n       v\nLogical Volumes (LV)\n       |\n       v\nFilesystems\n       |\n       v\nMount points\n```\n\n### 6.2 Important LVM commands\n\n| Command     | Purpose                                   |\n| ----------- | ----------------------------------------- |\n| `pvs`       | Display physical volumes                  |\n| `vgs`       | Display volume groups                     |\n| `lvs`       | Display logical volumes                   |\n| `pvdisplay` | Detailed PV information                   |\n| `vgdisplay` | Detailed VG information                   |\n| `lvdisplay` | Detailed LV information                   |\n| `pvcreate`  | Initialize LVM metadata on a block device |\n| `vgcreate`  | Create a volume group                     |\n| `lvcreate`  | Create a logical volume                   |\n| `lvextend`  | Extend a logical volume                   |\n| `lvreduce`  | Reduce a logical volume                   |\n| `vgextend`  | Add storage to a VG                       |\n\n`pvcreate` and `lvreduce` are potentially destructive. Do not use them on existing production storage without a verified layout and recovery procedure.\n\n### 6.3 Inspect LVM\n\n```\nsudo pvs\nsudo vgs\nsudo lvs\n```\n\nInspect device relationships:\n\n```\nlsblk\n```\n\n### 6.4 Example LVM lab\n\nUse only an empty disposable lab disk, assumed here to be `/dev/nvme1n1`.\n\nFirst verify it:\n\n```\nlsblk -f\nsudo wipefs -n /dev/nvme1n1\n```\n\n`wipefs -n` previews recognized signatures without erasing them.\n\nIf the device is confirmed to be empty, unused, and designated for the lab, the typical commands are:\n\n```\nsudo pvcreate /dev/nvme1n1\nsudo vgcreate vg_lab /dev/nvme1n1\nsudo lvcreate -L 5G -n lv_data vg_lab\n```\n\nCreate an ext4 filesystem on the new LV:\n\n```\nsudo mkfs.ext4 /dev/vg_lab/lv_data\n```\n\nMount:\n\n```\nsudo mkdir -p /mnt/lvm-lab\nsudo mount /dev/vg_lab/lv_data /mnt/lvm-lab\n```\n\nVerify:\n\n```\ndf -h /mnt/lvm-lab\nsudo lvs\n```\n\nThese are creation commands, not commands to run against an existing volume containing data.\n\n### 6.5 Extend an LVM filesystem\n\nIf the volume group has sufficient free extents and the LV contains a supported filesystem, a common operation is:\n\n```\nsudo lvextend -r -L +2G /dev/vg_lab/lv_data\n```\n\nThe `-r` option asks LVM tooling to resize the filesystem as part of the LV operation using supported filesystem tools.\n\nVerify:\n\n```\nsudo lvs\ndf -h /mnt/lvm-lab\n```\n\n### 6.6 LVM snapshots\n\nLVM supports snapshot capabilities, but snapshot behavior depends on whether you are using traditional LVM snapshots or thin provisioning.\n\nAn LVM snapshot is not automatically a durable off-host backup.\n\nSnapshots can consume capacity, and some snapshot designs can fail or become unusable when their allocated space is exhausted.\n\nFor application-consistent backups, coordinate with the application or database and verify recovery.",
+      "html": "<h3 id=\"theory-6-lvm-logical-volume-management\">6. LVM — Logical Volume Management</h3><p>LVM provides an abstraction layer for allocating storage from one or more block devices.</p>\n<p>It is useful when administrators need to manage logical storage capacity separately from physical disk layouts.</p>\n<h4 id=\"theory-6-1-lvm-architecture\">6.1 LVM architecture</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Physical disks or partitions\n       |\n       v\nPhysical Volumes (PV)\n       |\n       v\nVolume Group (VG)\n       |\n       v\nLogical Volumes (LV)\n       |\n       v\nFilesystems\n       |\n       v\nMount points\n</code></pre></figure>\n<h4 id=\"theory-6-2-important-lvm-commands\">6.2 Important LVM commands</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Command</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>pvs</code></td>\n<td>Display physical volumes</td>\n</tr>\n<tr>\n<td><code>vgs</code></td>\n<td>Display volume groups</td>\n</tr>\n<tr>\n<td><code>lvs</code></td>\n<td>Display logical volumes</td>\n</tr>\n<tr>\n<td><code>pvdisplay</code></td>\n<td>Detailed PV information</td>\n</tr>\n<tr>\n<td><code>vgdisplay</code></td>\n<td>Detailed VG information</td>\n</tr>\n<tr>\n<td><code>lvdisplay</code></td>\n<td>Detailed LV information</td>\n</tr>\n<tr>\n<td><code>pvcreate</code></td>\n<td>Initialize LVM metadata on a block device</td>\n</tr>\n<tr>\n<td><code>vgcreate</code></td>\n<td>Create a volume group</td>\n</tr>\n<tr>\n<td><code>lvcreate</code></td>\n<td>Create a logical volume</td>\n</tr>\n<tr>\n<td><code>lvextend</code></td>\n<td>Extend a logical volume</td>\n</tr>\n<tr>\n<td><code>lvreduce</code></td>\n<td>Reduce a logical volume</td>\n</tr>\n<tr>\n<td><code>vgextend</code></td>\n<td>Add storage to a VG</td>\n</tr>\n</tbody></table>\n</div>\n<p><code>pvcreate</code> and <code>lvreduce</code> are potentially destructive. Do not use them on existing production storage without a verified layout and recovery procedure.</p>\n<h4 id=\"theory-6-3-inspect-lvm\">6.3 Inspect LVM</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo pvs\nsudo vgs\nsudo lvs\n</code></pre></figure>\n<p>Inspect device relationships:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsblk\n</code></pre></figure>\n<h4 id=\"theory-6-4-example-lvm-lab\">6.4 Example LVM lab</h4><p>Use only an empty disposable lab disk, assumed here to be <code>/dev/nvme1n1</code>.</p>\n<p>First verify it:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsblk -f\nsudo wipefs -n /dev/nvme1n1\n</code></pre></figure>\n<p><code>wipefs -n</code> previews recognized signatures without erasing them.</p>\n<p>If the device is confirmed to be empty, unused, and designated for the lab, the typical commands are:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo pvcreate /dev/nvme1n1\nsudo vgcreate vg_lab /dev/nvme1n1\nsudo lvcreate -L 5G -n lv_data vg_lab\n</code></pre></figure>\n<p>Create an ext4 filesystem on the new LV:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo mkfs.ext4 /dev/vg_lab/lv_data\n</code></pre></figure>\n<p>Mount:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo mkdir -p /mnt/lvm-lab\nsudo mount /dev/vg_lab/lv_data /mnt/lvm-lab\n</code></pre></figure>\n<p>Verify:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>df -h /mnt/lvm-lab\nsudo lvs\n</code></pre></figure>\n<p>These are creation commands, not commands to run against an existing volume containing data.</p>\n<h4 id=\"theory-6-5-extend-an-lvm-filesystem\">6.5 Extend an LVM filesystem</h4><p>If the volume group has sufficient free extents and the LV contains a supported filesystem, a common operation is:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo lvextend -r -L +2G /dev/vg_lab/lv_data\n</code></pre></figure>\n<p>The <code>-r</code> option asks LVM tooling to resize the filesystem as part of the LV operation using supported filesystem tools.</p>\n<p>Verify:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo lvs\ndf -h /mnt/lvm-lab\n</code></pre></figure>\n<h4 id=\"theory-6-6-lvm-snapshots\">6.6 LVM snapshots</h4><p>LVM supports snapshot capabilities, but snapshot behavior depends on whether you are using traditional LVM snapshots or thin provisioning.</p>\n<p>An LVM snapshot is not automatically a durable off-host backup.</p>\n<p>Snapshots can consume capacity, and some snapshot designs can fail or become unusable when their allocated space is exhausted.</p>\n<p>For application-consistent backups, coordinate with the application or database and verify recovery.</p>\n",
+      "headings": [
+        {
+          "id": "theory-6-lvm-logical-volume-management",
+          "label": "6. LVM — Logical Volume Management",
+          "depth": 2
+        },
+        {
+          "id": "theory-6-1-lvm-architecture",
+          "label": "6.1 LVM architecture",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-2-important-lvm-commands",
+          "label": "6.2 Important LVM commands",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-3-inspect-lvm",
+          "label": "6.3 Inspect LVM",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-4-example-lvm-lab",
+          "label": "6.4 Example LVM lab",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-5-extend-an-lvm-filesystem",
+          "label": "6.5 Extend an LVM filesystem",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-6-lvm-snapshots",
+          "label": "6.6 LVM snapshots",
+          "depth": 3
+        }
+      ]
+    },
+    "swap/masterclass/chapter-7": {
+      "markdown": "## 7. What is swap memory?\n\n**Swap is disk-backed space that Linux can use to store eligible memory pages that do not need to remain resident in physical RAM.**\n\nSwap is part of Linux virtual memory management.\n\nIt does not increase physical RAM or provide RAM-equivalent performance.\n\n### 7.1 RAM vs swap\n\n| Feature         | RAM                     | Swap                                                      |\n| --------------- | ----------------------- | --------------------------------------------------------- |\n| Medium          | Physical memory         | Disk-backed storage                                       |\n| Typical latency | Very low                | Much higher                                               |\n| Main purpose    | Active process memory   | Backing for reclaimable anonymous memory                  |\n| Capacity        | Installed/allocated RAM | Configured swap space                                     |\n| Performance     | High                    | Storage-dependent                                         |\n| Volatility      | Volatile                | Contents may persist on disk until overwritten or cleared |\n\n### 7.2 Why does Linux use swap?\n\nSuppose your EC2 instance has 4 GiB RAM.\n\nApplications, kernel memory, and filesystem cache compete for available memory.\n\nIf the kernel needs to reclaim memory, it can reclaim suitable file-backed pages or move eligible anonymous pages to swap, depending on memory pressure and reclaim policy.\n\nThis can preserve RAM for actively used data.\n\n### 7.3 Simple memory example\n\n```\nEC2 instance: 4 GiB RAM\n\nActive application pages:  2.5 GiB\nOther memory and cache:    1.5 GiB\n\nAdditional memory demand appears\n             |\n             v\nKernel attempts memory reclaim\n             |\n       +-----+------+\n       |            |\n   Reclaim cache   Swap eligible pages\n       |            |\n       +-----+------+\n             |\n       Memory availability\n```\n\nThe kernel does not simply fill RAM to 100% and then begin swapping. Its decisions depend on workload behavior, pressure, and tuning.\n\n### 7.4 Important distinction: Swap is not cache\n\nLinux's page cache and swap serve different purposes.\n\n**Page cache** stores file-backed data to reduce repeated storage reads.\n\n**Swap** provides backing storage for eligible anonymous memory pages.\n\nThe kernel can reclaim clean file cache without writing it to swap because the original file remains its backing store.",
+      "html": "<h3 id=\"theory-7-what-is-swap-memory\">7. What is swap memory?</h3><p><strong>Swap is disk-backed space that Linux can use to store eligible memory pages that do not need to remain resident in physical RAM.</strong></p>\n<p>Swap is part of Linux virtual memory management.</p>\n<p>It does not increase physical RAM or provide RAM-equivalent performance.</p>\n<h4 id=\"theory-7-1-ram-vs-swap\">7.1 RAM vs swap</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Feature</th>\n<th>RAM</th>\n<th>Swap</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Medium</td>\n<td>Physical memory</td>\n<td>Disk-backed storage</td>\n</tr>\n<tr>\n<td>Typical latency</td>\n<td>Very low</td>\n<td>Much higher</td>\n</tr>\n<tr>\n<td>Main purpose</td>\n<td>Active process memory</td>\n<td>Backing for reclaimable anonymous memory</td>\n</tr>\n<tr>\n<td>Capacity</td>\n<td>Installed/allocated RAM</td>\n<td>Configured swap space</td>\n</tr>\n<tr>\n<td>Performance</td>\n<td>High</td>\n<td>Storage-dependent</td>\n</tr>\n<tr>\n<td>Volatility</td>\n<td>Volatile</td>\n<td>Contents may persist on disk until overwritten or cleared</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-7-2-why-does-linux-use-swap\">7.2 Why does Linux use swap?</h4><p>Suppose your EC2 instance has 4 GiB RAM.</p>\n<p>Applications, kernel memory, and filesystem cache compete for available memory.</p>\n<p>If the kernel needs to reclaim memory, it can reclaim suitable file-backed pages or move eligible anonymous pages to swap, depending on memory pressure and reclaim policy.</p>\n<p>This can preserve RAM for actively used data.</p>\n<h4 id=\"theory-7-3-simple-memory-example\">7.3 Simple memory example</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>EC2 instance: 4 GiB RAM\n\nActive application pages:  2.5 GiB\nOther memory and cache:    1.5 GiB\n\nAdditional memory demand appears\n             |\n             v\nKernel attempts memory reclaim\n             |\n       +-----+------+\n       |            |\n   Reclaim cache   Swap eligible pages\n       |            |\n       +-----+------+\n             |\n       Memory availability\n</code></pre></figure>\n<p>The kernel does not simply fill RAM to 100% and then begin swapping. Its decisions depend on workload behavior, pressure, and tuning.</p>\n<h4 id=\"theory-7-4-important-distinction-swap-is-not-cache\">7.4 Important distinction: Swap is not cache</h4><p>Linux&#39;s page cache and swap serve different purposes.</p>\n<p><strong>Page cache</strong> stores file-backed data to reduce repeated storage reads.</p>\n<p><strong>Swap</strong> provides backing storage for eligible anonymous memory pages.</p>\n<p>The kernel can reclaim clean file cache without writing it to swap because the original file remains its backing store.</p>\n",
+      "headings": [
+        {
+          "id": "theory-7-what-is-swap-memory",
+          "label": "7. What is swap memory?",
+          "depth": 2
+        },
+        {
+          "id": "theory-7-1-ram-vs-swap",
+          "label": "7.1 RAM vs swap",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-2-why-does-linux-use-swap",
+          "label": "7.2 Why does Linux use swap?",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-3-simple-memory-example",
+          "label": "7.3 Simple memory example",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-4-important-distinction-swap-is-not-cache",
+          "label": "7.4 Important distinction: Swap is not cache",
+          "depth": 3
+        }
+      ]
+    },
+    "swap/masterclass/chapter-8": {
+      "markdown": "## 8. Check existing swap\n\n### 8.1 `free`\n\n```\nfree -h\n```\n\nIllustrative output:\n\n```\n               total    used    free   shared  buff/cache  available\nMem:           3.8Gi    2.5Gi   250Mi  100Mi     1.0Gi       900Mi\nSwap:          2.0Gi    128Mi   1.9Gi\n```\n\n### 8.2 `swapon`\n\n```\nswapon --show\n```\n\nExample:\n\n```\nNAME        TYPE SIZE USED PRIO\n/swapfile   file   2G 128M   -2\n```\n\n### 8.3 `/proc/swaps`\n\n```\ncat /proc/swaps\n```\n\nThis exposes currently configured swap areas.\n\n### 8.4 Swap utilization vs swap activity\n\nThe fact that swap is in use does not automatically mean the server is suffering.\n\nFor example:\n\n```\nSwap used:       800 MiB\nSwap-in rate:    0\nSwap-out rate:   0\nApplication:     Healthy\n```\n\nSome inactive pages may remain swapped out without causing ongoing performance problems.\n\nA more concerning pattern:\n\n```\nSwap used:          Increasing\nSwap-in activity:   High\nSwap-out activity:  High\nApplication latency: Increasing\n```\n\nThis can indicate memory pressure and expensive paging.",
+      "html": "<h3 id=\"theory-8-check-existing-swap\">8. Check existing swap</h3><h4 id=\"theory-8-1-free\">8.1 <code>free</code></h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>free -h\n</code></pre></figure>\n<p>Illustrative output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>               total    used    free   shared  buff/cache  available\nMem:           3.8Gi    2.5Gi   250Mi  100Mi     1.0Gi       900Mi\nSwap:          2.0Gi    128Mi   1.9Gi\n</code></pre></figure>\n<h4 id=\"theory-8-2-swapon\">8.2 <code>swapon</code></h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>swapon --show\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>NAME        TYPE SIZE USED PRIO\n/swapfile   file   2G 128M   -2\n</code></pre></figure>\n<h4 id=\"theory-8-3-proc-swaps\">8.3 <code>/proc/swaps</code></h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /proc/swaps\n</code></pre></figure>\n<p>This exposes currently configured swap areas.</p>\n<h4 id=\"theory-8-4-swap-utilization-vs-swap-activity\">8.4 Swap utilization vs swap activity</h4><p>The fact that swap is in use does not automatically mean the server is suffering.</p>\n<p>For example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Swap used:       800 MiB\nSwap-in rate:    0\nSwap-out rate:   0\nApplication:     Healthy\n</code></pre></figure>\n<p>Some inactive pages may remain swapped out without causing ongoing performance problems.</p>\n<p>A more concerning pattern:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Swap used:          Increasing\nSwap-in activity:   High\nSwap-out activity:  High\nApplication latency: Increasing\n</code></pre></figure>\n<p>This can indicate memory pressure and expensive paging.</p>\n",
+      "headings": [
+        {
+          "id": "theory-8-check-existing-swap",
+          "label": "8. Check existing swap",
+          "depth": 2
+        },
+        {
+          "id": "theory-8-1-free",
+          "label": "8.1 free",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-2-swapon",
+          "label": "8.2 swapon",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-3-proc-swaps",
+          "label": "8.3 /proc/swaps",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-4-swap-utilization-vs-swap-activity",
+          "label": "8.4 Swap utilization vs swap activity",
+          "depth": 3
+        }
+      ]
+    },
+    "swap/masterclass/chapter-9": {
+      "markdown": "## 9. Creating a swap file\n\nA swap file is often simpler to manage than a dedicated swap partition, especially on existing virtual machines.\n\nThe following example creates a **2 GiB swap file** on a disposable Linux server.\n\nFirst check:\n\n```\nfree -h\ndf -h /\nswapon --show\n```\n\nConfirm that the filesystem has sufficient available space and that additional swap is appropriate.\n\n### Step 1 — Choose a safe creation method\n\nOn a filesystem that supports it, a typical command is:\n\n```\nsudo fallocate -l 2G /swapfile\n```\n\nHowever, swap files have filesystem-specific restrictions.\n\nFiles with unsupported holes, copy-on-write behavior, or extent layouts may fail to activate. On Btrfs and some other configurations, special creation procedures are needed.\n\nFor a conventional ext4/XFS lab filesystem, using `dd` to write the swap file is a broadly compatible alternative:\n\n```\nsudo dd if=/dev/zero of=/swapfile bs=1M count=2048 status=progress\n```\n\nUse **one creation method**, not both.\n\nThe `dd` command writes approximately 2 GiB of data and can consume disk capacity. Ensure the destination path is correct and unused before executing it.\n\n### Step 2 — Restrict permissions\n\n```\nsudo chmod 600 /swapfile\n```\n\nVerify:\n\n```\nls -lh /swapfile\n```\n\nExpected permission pattern:\n\n```\n-rw-------\n```\n\nSwap can contain sensitive memory contents, so file permissions and storage encryption matter.\n\n### Step 3 — Create swap metadata\n\n```\nsudo mkswap /swapfile\n```\n\n### Step 4 — Activate swap\n\n```\nsudo swapon /swapfile\n```\n\n### Step 5 — Verify\n\n```\nswapon --show\nfree -h\n```\n\n### Step 6 — Configure persistence\n\nBack up `/etc/fstab`:\n\n```\nsudo cp -a /etc/fstab /etc/fstab.bak\n```\n\nEdit:\n\n```\nsudo nano /etc/fstab\n```\n\nAdd exactly one entry:\n\n```\n/swapfile none swap sw 0 0\n```\n\nEnsure the entry does not already exist.\n\nVerify the configured swap entry:\n\n```\ngrep -nF '/swapfile' /etc/fstab\n```\n\nAfter an appropriate maintenance and reboot test, confirm the swap file activates automatically.\n\n### Important production note\n\nCreating a swap file may improve resilience for certain memory pressure scenarios, but it can also introduce severe storage latency when heavily used.\n\nA production application that repeatedly swaps should generally be investigated for memory demand, capacity, or workload-design problems.",
+      "html": "<h3 id=\"theory-9-creating-a-swap-file\">9. Creating a swap file</h3><p>A swap file is often simpler to manage than a dedicated swap partition, especially on existing virtual machines.</p>\n<p>The following example creates a <strong>2 GiB swap file</strong> on a disposable Linux server.</p>\n<p>First check:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>free -h\ndf -h /\nswapon --show\n</code></pre></figure>\n<p>Confirm that the filesystem has sufficient available space and that additional swap is appropriate.</p>\n<h4 id=\"theory-step-1-choose-a-safe-creation-method\">Step 1 — Choose a safe creation method</h4><p>On a filesystem that supports it, a typical command is:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo fallocate -l 2G /swapfile\n</code></pre></figure>\n<p>However, swap files have filesystem-specific restrictions.</p>\n<p>Files with unsupported holes, copy-on-write behavior, or extent layouts may fail to activate. On Btrfs and some other configurations, special creation procedures are needed.</p>\n<p>For a conventional ext4/XFS lab filesystem, using <code>dd</code> to write the swap file is a broadly compatible alternative:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dd if=/dev/zero of=/swapfile bs=1M count=2048 status=progress\n</code></pre></figure>\n<p>Use <strong>one creation method</strong>, not both.</p>\n<p>The <code>dd</code> command writes approximately 2 GiB of data and can consume disk capacity. Ensure the destination path is correct and unused before executing it.</p>\n<h4 id=\"theory-step-2-restrict-permissions\">Step 2 — Restrict permissions</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo chmod 600 /swapfile\n</code></pre></figure>\n<p>Verify:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ls -lh /swapfile\n</code></pre></figure>\n<p>Expected permission pattern:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>-rw-------\n</code></pre></figure>\n<p>Swap can contain sensitive memory contents, so file permissions and storage encryption matter.</p>\n<h4 id=\"theory-step-3-create-swap-metadata\">Step 3 — Create swap metadata</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo mkswap /swapfile\n</code></pre></figure>\n<h4 id=\"theory-step-4-activate-swap\">Step 4 — Activate swap</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo swapon /swapfile\n</code></pre></figure>\n<h4 id=\"theory-step-5-verify\">Step 5 — Verify</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>swapon --show\nfree -h\n</code></pre></figure>\n<h4 id=\"theory-step-6-configure-persistence\">Step 6 — Configure persistence</h4><p>Back up <code>/etc/fstab</code>:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo cp -a /etc/fstab /etc/fstab.bak\n</code></pre></figure>\n<p>Edit:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo nano /etc/fstab\n</code></pre></figure>\n<p>Add exactly one entry:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/swapfile none swap sw 0 0\n</code></pre></figure>\n<p>Ensure the entry does not already exist.</p>\n<p>Verify the configured swap entry:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>grep -nF &#39;/swapfile&#39; /etc/fstab\n</code></pre></figure>\n<p>After an appropriate maintenance and reboot test, confirm the swap file activates automatically.</p>\n<h4 id=\"theory-important-production-note\">Important production note</h4><p>Creating a swap file may improve resilience for certain memory pressure scenarios, but it can also introduce severe storage latency when heavily used.</p>\n<p>A production application that repeatedly swaps should generally be investigated for memory demand, capacity, or workload-design problems.</p>\n",
+      "headings": [
+        {
+          "id": "theory-9-creating-a-swap-file",
+          "label": "9. Creating a swap file",
+          "depth": 2
+        },
+        {
+          "id": "theory-step-1-choose-a-safe-creation-method",
+          "label": "Step 1 — Choose a safe creation method",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-2-restrict-permissions",
+          "label": "Step 2 — Restrict permissions",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-3-create-swap-metadata",
+          "label": "Step 3 — Create swap metadata",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-4-activate-swap",
+          "label": "Step 4 — Activate swap",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-5-verify",
+          "label": "Step 5 — Verify",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-6-configure-persistence",
+          "label": "Step 6 — Configure persistence",
+          "depth": 3
+        },
+        {
+          "id": "theory-important-production-note",
+          "label": "Important production note",
+          "depth": 3
+        }
+      ]
+    },
+    "swap/masterclass/chapter-10": {
+      "markdown": "## 10. Swap partition management\n\nLinux can also use a dedicated block partition as swap.\n\n### 10.1 Swap partition vs swap file\n\n| Feature                | Swap file                         | Swap partition                |\n| ---------------------- | --------------------------------- | ----------------------------- |\n| Creation               | File on a supported filesystem    | Dedicated partition           |\n| Resizing               | Often easier                      | May require repartitioning    |\n| Typical cloud VM usage | Convenient                        | Less flexible                 |\n| Performance            | Depends on filesystem and storage | Depends on underlying storage |\n| Operational complexity | Relatively low                    | Usually higher                |\n\nThere is no universal performance advantage to using a swap partition instead of a properly configured swap file on equivalent storage.\n\n### 10.2 Configure an existing dedicated swap partition\n\nOn a disposable test VM, suppose `/dev/nvme1n1p2` is a new, verified, unused partition reserved for swap.\n\nInitialize it:\n\n```\nsudo mkswap /dev/nvme1n1p2\n```\n\nActivate:\n\n```\nsudo swapon /dev/nvme1n1p2\n```\n\nCheck:\n\n```\nswapon --show\n```\n\nObtain UUID:\n\n```\nsudo blkid /dev/nvme1n1p2\n```\n\nExample `/etc/fstab` entry:\n\n```\nUUID=YOUR_SWAP_UUID none swap sw 0 0\n```\n\n**Warning:** `mkswap` overwrites swap-area metadata on the specified device. Never run it on a root partition, database volume, or unverified block device.\n\n### 10.3 Disable swap safely\n\nTo deactivate a specific swap file:\n\n```\nsudo swapoff /swapfile\n```\n\nThis requires enough available memory or other suitable backing to accommodate pages that must be moved out of the swap area.\n\nIf memory is insufficient, `swapoff` may fail or contribute to serious memory pressure.\n\nBefore disabling:\n\n```\nfree -h\nswapon --show\n```\n\nDo not run `swapoff -a` blindly on a memory-constrained production server.\n\n### 10.4 Remove an unused lab swap file\n\nAfter confirming it is no longer needed:\n\n```\nsudo swapoff /swapfile\n```\n\nRemove the corresponding `/etc/fstab` entry.\n\nThen, and only then:\n\n```\nsudo rm -- /swapfile\n```\n\nVerify that the file was removed and no active swap entry refers to it.",
+      "html": "<h3 id=\"theory-10-swap-partition-management\">10. Swap partition management</h3><p>Linux can also use a dedicated block partition as swap.</p>\n<h4 id=\"theory-10-1-swap-partition-vs-swap-file\">10.1 Swap partition vs swap file</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Feature</th>\n<th>Swap file</th>\n<th>Swap partition</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Creation</td>\n<td>File on a supported filesystem</td>\n<td>Dedicated partition</td>\n</tr>\n<tr>\n<td>Resizing</td>\n<td>Often easier</td>\n<td>May require repartitioning</td>\n</tr>\n<tr>\n<td>Typical cloud VM usage</td>\n<td>Convenient</td>\n<td>Less flexible</td>\n</tr>\n<tr>\n<td>Performance</td>\n<td>Depends on filesystem and storage</td>\n<td>Depends on underlying storage</td>\n</tr>\n<tr>\n<td>Operational complexity</td>\n<td>Relatively low</td>\n<td>Usually higher</td>\n</tr>\n</tbody></table>\n</div>\n<p>There is no universal performance advantage to using a swap partition instead of a properly configured swap file on equivalent storage.</p>\n<h4 id=\"theory-10-2-configure-an-existing-dedicated-swap-partition\">10.2 Configure an existing dedicated swap partition</h4><p>On a disposable test VM, suppose <code>/dev/nvme1n1p2</code> is a new, verified, unused partition reserved for swap.</p>\n<p>Initialize it:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo mkswap /dev/nvme1n1p2\n</code></pre></figure>\n<p>Activate:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo swapon /dev/nvme1n1p2\n</code></pre></figure>\n<p>Check:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>swapon --show\n</code></pre></figure>\n<p>Obtain UUID:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo blkid /dev/nvme1n1p2\n</code></pre></figure>\n<p>Example <code>/etc/fstab</code> entry:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>UUID=YOUR_SWAP_UUID none swap sw 0 0\n</code></pre></figure>\n<p><strong>Warning:</strong> <code>mkswap</code> overwrites swap-area metadata on the specified device. Never run it on a root partition, database volume, or unverified block device.</p>\n<h4 id=\"theory-10-3-disable-swap-safely\">10.3 Disable swap safely</h4><p>To deactivate a specific swap file:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo swapoff /swapfile\n</code></pre></figure>\n<p>This requires enough available memory or other suitable backing to accommodate pages that must be moved out of the swap area.</p>\n<p>If memory is insufficient, <code>swapoff</code> may fail or contribute to serious memory pressure.</p>\n<p>Before disabling:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>free -h\nswapon --show\n</code></pre></figure>\n<p>Do not run <code>swapoff -a</code> blindly on a memory-constrained production server.</p>\n<h4 id=\"theory-10-4-remove-an-unused-lab-swap-file\">10.4 Remove an unused lab swap file</h4><p>After confirming it is no longer needed:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo swapoff /swapfile\n</code></pre></figure>\n<p>Remove the corresponding <code>/etc/fstab</code> entry.</p>\n<p>Then, and only then:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo rm -- /swapfile\n</code></pre></figure>\n<p>Verify that the file was removed and no active swap entry refers to it.</p>\n",
+      "headings": [
+        {
+          "id": "theory-10-swap-partition-management",
+          "label": "10. Swap partition management",
+          "depth": 2
+        },
+        {
+          "id": "theory-10-1-swap-partition-vs-swap-file",
+          "label": "10.1 Swap partition vs swap file",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-2-configure-an-existing-dedicated-swap-partition",
+          "label": "10.2 Configure an existing dedicated swap partition",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-3-disable-swap-safely",
+          "label": "10.3 Disable swap safely",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-4-remove-an-unused-lab-swap-file",
+          "label": "10.4 Remove an unused lab swap file",
+          "depth": 3
+        }
+      ]
+    },
+    "swap/masterclass/chapter-11": {
+      "markdown": "## 11. Swap priority and multiple swap devices\n\nLinux supports more than one swap area.\n\nFor example:\n\n```\n/swapfile1   2 GiB\n/swapfile2   4 GiB\n```\n\n### 11.1 Inspect priorities\n\n```\nswapon --show\n```\n\nExample:\n\n```\nNAME        TYPE SIZE USED PRIO\n/swapfile1  file   2G 100M   10\n/swapfile2  file   4G   0B    5\n```\n\nHigher-priority swap areas are preferred over lower-priority areas.\n\nSame-priority swap areas may be used in parallel according to kernel behavior.\n\n### 11.2 Configure priority\n\nExample fstab entry:\n\n```\n/swapfile none swap sw,pri=10 0 0\n```\n\nSwap priorities can be useful if different swap devices have different performance characteristics.\n\nHowever, they do not turn slow storage into RAM or solve a persistent memory-capacity problem.\n\n### 11.3 Swap on different storage types\n\n| Storage                  | Considerations                                               |\n| ------------------------ | ------------------------------------------------------------ |\n| Local SSD                | Low latency but may be ephemeral                             |\n| EBS volume               | Durable block storage, with provisioned performance and cost |\n| Dedicated swap partition | Explicit capacity reservation                                |\n| Swap file                | Easy configuration on supported filesystems                  |\n| zram                     | Compressed memory-backed swap device                         |\n\nFor cloud servers, evaluate availability, performance, encryption, and cost before choosing a swap backend.",
+      "html": "<h3 id=\"theory-11-swap-priority-and-multiple-swap-devices\">11. Swap priority and multiple swap devices</h3><p>Linux supports more than one swap area.</p>\n<p>For example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/swapfile1   2 GiB\n/swapfile2   4 GiB\n</code></pre></figure>\n<h4 id=\"theory-11-1-inspect-priorities\">11.1 Inspect priorities</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>swapon --show\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>NAME        TYPE SIZE USED PRIO\n/swapfile1  file   2G 100M   10\n/swapfile2  file   4G   0B    5\n</code></pre></figure>\n<p>Higher-priority swap areas are preferred over lower-priority areas.</p>\n<p>Same-priority swap areas may be used in parallel according to kernel behavior.</p>\n<h4 id=\"theory-11-2-configure-priority\">11.2 Configure priority</h4><p>Example fstab entry:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/swapfile none swap sw,pri=10 0 0\n</code></pre></figure>\n<p>Swap priorities can be useful if different swap devices have different performance characteristics.</p>\n<p>However, they do not turn slow storage into RAM or solve a persistent memory-capacity problem.</p>\n<h4 id=\"theory-11-3-swap-on-different-storage-types\">11.3 Swap on different storage types</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Storage</th>\n<th>Considerations</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Local SSD</td>\n<td>Low latency but may be ephemeral</td>\n</tr>\n<tr>\n<td>EBS volume</td>\n<td>Durable block storage, with provisioned performance and cost</td>\n</tr>\n<tr>\n<td>Dedicated swap partition</td>\n<td>Explicit capacity reservation</td>\n</tr>\n<tr>\n<td>Swap file</td>\n<td>Easy configuration on supported filesystems</td>\n</tr>\n<tr>\n<td>zram</td>\n<td>Compressed memory-backed swap device</td>\n</tr>\n</tbody></table>\n</div>\n<p>For cloud servers, evaluate availability, performance, encryption, and cost before choosing a swap backend.</p>\n",
+      "headings": [
+        {
+          "id": "theory-11-swap-priority-and-multiple-swap-devices",
+          "label": "11. Swap priority and multiple swap devices",
+          "depth": 2
+        },
+        {
+          "id": "theory-11-1-inspect-priorities",
+          "label": "11.1 Inspect priorities",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-2-configure-priority",
+          "label": "11.2 Configure priority",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-3-swap-on-different-storage-types",
+          "label": "11.3 Swap on different storage types",
+          "depth": 3
+        }
+      ]
+    },
+    "swap/masterclass/chapter-12": {
+      "markdown": "## 12. Swappiness and memory tuning\n\n`vm.swappiness` controls aspects of the kernel's preference for reclaiming anonymous memory through swapping relative to reclaiming file-backed pages.\n\n### 12.1 Check swappiness\n\n```\nsysctl vm.swappiness\n```\n\nExample:\n\n```\nvm.swappiness = 60\n```\n\nThe default varies by distribution and kernel configuration.\n\n### 12.2 Change temporarily\n\nIn a disposable lab:\n\n```\nsudo sysctl -w vm.swappiness=20\n```\n\nVerify:\n\n```\nsysctl vm.swappiness\n```\n\n### 12.3 Persist the setting\n\nCreate:\n\n```\nsudo nano /etc/sysctl.d/90-swap-tuning.conf\n```\n\nContent:\n\n```\nvm.swappiness = 20\n```\n\nApply the specific file:\n\n```\nsudo sysctl -p /etc/sysctl.d/90-swap-tuning.conf\n```\n\n### 12.4 What should swappiness be?\n\nThere is no universally optimal value.\n\n| Setting | General consideration                                                     |\n| ------- | ------------------------------------------------------------------------- |\n| Lower   | Tends to favor reclaiming file-backed pages over swapping anonymous pages |\n| Higher  | Tends to make swapping anonymous pages relatively more attractive         |\n| Default | Usually a reasonable starting point                                       |\n\nModern Linux kernels support swappiness values up to 200, and values above 100 can make sense for swap backends with favorable relative I/O characteristics.\n\nSwappiness is **not** a simple percentage threshold at which Linux starts swapping.\n\n### 12.5 Why blindly setting swappiness to zero is risky\n\nAn extremely low value can reduce some swap activity but may also cause aggressive page-cache reclaim or contribute to allocation pressure for certain workloads.\n\nIt does not guarantee that swapping will never occur.\n\nUse workload measurements instead of tuning based only on conventional recommendations.",
+      "html": "<h3 id=\"theory-12-swappiness-and-memory-tuning\">12. Swappiness and memory tuning</h3><p><code>vm.swappiness</code> controls aspects of the kernel&#39;s preference for reclaiming anonymous memory through swapping relative to reclaiming file-backed pages.</p>\n<h4 id=\"theory-12-1-check-swappiness\">12.1 Check swappiness</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sysctl vm.swappiness\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>vm.swappiness = 60\n</code></pre></figure>\n<p>The default varies by distribution and kernel configuration.</p>\n<h4 id=\"theory-12-2-change-temporarily\">12.2 Change temporarily</h4><p>In a disposable lab:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo sysctl -w vm.swappiness=20\n</code></pre></figure>\n<p>Verify:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sysctl vm.swappiness\n</code></pre></figure>\n<h4 id=\"theory-12-3-persist-the-setting\">12.3 Persist the setting</h4><p>Create:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo nano /etc/sysctl.d/90-swap-tuning.conf\n</code></pre></figure>\n<p>Content:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>vm.swappiness = 20\n</code></pre></figure>\n<p>Apply the specific file:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo sysctl -p /etc/sysctl.d/90-swap-tuning.conf\n</code></pre></figure>\n<h4 id=\"theory-12-4-what-should-swappiness-be\">12.4 What should swappiness be?</h4><p>There is no universally optimal value.</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Setting</th>\n<th>General consideration</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Lower</td>\n<td>Tends to favor reclaiming file-backed pages over swapping anonymous pages</td>\n</tr>\n<tr>\n<td>Higher</td>\n<td>Tends to make swapping anonymous pages relatively more attractive</td>\n</tr>\n<tr>\n<td>Default</td>\n<td>Usually a reasonable starting point</td>\n</tr>\n</tbody></table>\n</div>\n<p>Modern Linux kernels support swappiness values up to 200, and values above 100 can make sense for swap backends with favorable relative I/O characteristics.</p>\n<p>Swappiness is <strong>not</strong> a simple percentage threshold at which Linux starts swapping.</p>\n<h4 id=\"theory-12-5-why-blindly-setting-swappiness-to-zero-is-risky\">12.5 Why blindly setting swappiness to zero is risky</h4><p>An extremely low value can reduce some swap activity but may also cause aggressive page-cache reclaim or contribute to allocation pressure for certain workloads.</p>\n<p>It does not guarantee that swapping will never occur.</p>\n<p>Use workload measurements instead of tuning based only on conventional recommendations.</p>\n",
+      "headings": [
+        {
+          "id": "theory-12-swappiness-and-memory-tuning",
+          "label": "12. Swappiness and memory tuning",
+          "depth": 2
+        },
+        {
+          "id": "theory-12-1-check-swappiness",
+          "label": "12.1 Check swappiness",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-2-change-temporarily",
+          "label": "12.2 Change temporarily",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-3-persist-the-setting",
+          "label": "12.3 Persist the setting",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-4-what-should-swappiness-be",
+          "label": "12.4 What should swappiness be?",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-5-why-blindly-setting-swappiness-to-zero-is-risky",
+          "label": "12.5 Why blindly setting swappiness to zero is risky",
+          "depth": 3
+        }
+      ]
+    },
+    "swap/masterclass/chapter-13": {
+      "markdown": "## 13. Memory pressure, swapping, and the OOM killer\n\nWhen memory demand rises, Linux attempts to reclaim memory.\n\nA simplified sequence is:\n\n```\nApplication requests memory\n             |\n             v\nAvailable RAM sufficient?\n       /             \\\n     Yes              No\n      |                |\n Allocate         Memory reclaim\n                       |\n               +-------+-------+\n               |               |\n          Reclaim cache    Swap eligible pages\n               |               |\n               +-------+-------+\n                       |\n                 Enough memory?\n                   /       \\\n                 Yes        No\n                  |          |\n               Continue   Allocation failure /\n                          possible OOM action\n```\n\nThe actual Linux memory management system is considerably more complex, involving memory zones, allocation contexts, cgroups, reclaim algorithms, and kernel policies.\n\n### 13.1 Monitor swapping\n\n```\nvmstat 1 5\n```\n\nImportant fields:\n\n| Field   | Meaning                                |\n| ------- | -------------------------------------- |\n| `si`    | Swap-in rate                           |\n| `so`    | Swap-out rate                          |\n| `free`  | Free memory                            |\n| `buff`  | Buffer memory                          |\n| `cache` | Cache memory                           |\n| `r`     | Runnable tasks                         |\n| `b`     | Tasks blocked in uninterruptible sleep |\n| `wa`    | I/O wait accounting                    |\n\nOn common Linux `vmstat` implementations, `si` and `so` are displayed in KiB/s by default, but check the tool's units and options.\n\n### 13.2 Pressure Stall Information\n\nOn supported kernels:\n\n```\ncat /proc/pressure/memory\n```\n\nExample:\n\n```\nsome avg10=3.50 avg60=1.20 avg300=0.40 total=12345678\nfull avg10=0.20 avg60=0.05 avg300=0.01 total=123456\n```\n\nPSI reports the percentage of time tasks experienced resource stalls over the specified periods and cumulative stall information.\n\nIt is particularly useful when utilization percentages do not explain poor performance.\n\n### 13.3 Investigate OOM events\n\n```\nsudo journalctl -k -b |\ngrep -Ei 'out of memory|oom|killed process'\n```\n\nAlso check service memory restrictions:\n\n```\nsystemctl show myapp.service \\\n  -p MemoryCurrent \\\n  -p MemoryMax\n```\n\n### 13.4 Host OOM vs container OOM\n\nThese are different failure conditions.\n\n| Host OOM                              | Container/cgroup OOM                                    |\n| ------------------------------------- | ------------------------------------------------------- |\n| Memory exhaustion at host-level scope | Memory limit exceeded within a cgroup                   |\n| May affect unrelated host services    | May terminate processes inside the constrained workload |\n| Requires host-wide investigation      | Requires cgroup and container-level investigation       |\n\nA Docker container limited to 512 MiB may encounter a cgroup OOM even when the EC2 host has several GiB of free RAM.\n\n### 13.5 Docker swap controls\n\nDocker supports memory and swap-related options such as:\n\n```\ndocker run \\\n  --memory=512m \\\n  --memory-swap=1g \\\n  alpine:latest \\\n  sh -c 'echo Container started'\n```\n\nIn this configuration, Docker commonly interprets `--memory-swap=1g` as a combined memory-plus-swap allowance, with the precise behavior depending on the cgroup mode, host swap availability, and runtime support.\n\nDo not assume the container has an additional 1 GiB of swap on top of 512 MiB RAM.\n\n### 13.6 Kubernetes swap considerations\n\nKubernetes has version- and configuration-dependent support for Linux node swap behavior.\n\nDo not assume that enabling host swap is always supported or appropriate on Kubernetes worker nodes.\n\nValidate the Kubernetes version, kubelet configuration, container runtime, and node swap feature support before changing production nodes.",
+      "html": "<h3 id=\"theory-13-memory-pressure-swapping-and-the-oom-killer\">13. Memory pressure, swapping, and the OOM killer</h3><p>When memory demand rises, Linux attempts to reclaim memory.</p>\n<p>A simplified sequence is:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Application requests memory\n             |\n             v\nAvailable RAM sufficient?\n       /             \\\n     Yes              No\n      |                |\n Allocate         Memory reclaim\n                       |\n               +-------+-------+\n               |               |\n          Reclaim cache    Swap eligible pages\n               |               |\n               +-------+-------+\n                       |\n                 Enough memory?\n                   /       \\\n                 Yes        No\n                  |          |\n               Continue   Allocation failure /\n                          possible OOM action\n</code></pre></figure>\n<p>The actual Linux memory management system is considerably more complex, involving memory zones, allocation contexts, cgroups, reclaim algorithms, and kernel policies.</p>\n<h4 id=\"theory-13-1-monitor-swapping\">13.1 Monitor swapping</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>vmstat 1 5\n</code></pre></figure>\n<p>Important fields:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Field</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>si</code></td>\n<td>Swap-in rate</td>\n</tr>\n<tr>\n<td><code>so</code></td>\n<td>Swap-out rate</td>\n</tr>\n<tr>\n<td><code>free</code></td>\n<td>Free memory</td>\n</tr>\n<tr>\n<td><code>buff</code></td>\n<td>Buffer memory</td>\n</tr>\n<tr>\n<td><code>cache</code></td>\n<td>Cache memory</td>\n</tr>\n<tr>\n<td><code>r</code></td>\n<td>Runnable tasks</td>\n</tr>\n<tr>\n<td><code>b</code></td>\n<td>Tasks blocked in uninterruptible sleep</td>\n</tr>\n<tr>\n<td><code>wa</code></td>\n<td>I/O wait accounting</td>\n</tr>\n</tbody></table>\n</div>\n<p>On common Linux <code>vmstat</code> implementations, <code>si</code> and <code>so</code> are displayed in KiB/s by default, but check the tool&#39;s units and options.</p>\n<h4 id=\"theory-13-2-pressure-stall-information\">13.2 Pressure Stall Information</h4><p>On supported kernels:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /proc/pressure/memory\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>some avg10=3.50 avg60=1.20 avg300=0.40 total=12345678\nfull avg10=0.20 avg60=0.05 avg300=0.01 total=123456\n</code></pre></figure>\n<p>PSI reports the percentage of time tasks experienced resource stalls over the specified periods and cumulative stall information.</p>\n<p>It is particularly useful when utilization percentages do not explain poor performance.</p>\n<h4 id=\"theory-13-3-investigate-oom-events\">13.3 Investigate OOM events</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -k -b |\ngrep -Ei &#39;out of memory|oom|killed process&#39;\n</code></pre></figure>\n<p>Also check service memory restrictions:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl show myapp.service \\\n  -p MemoryCurrent \\\n  -p MemoryMax\n</code></pre></figure>\n<h4 id=\"theory-13-4-host-oom-vs-container-oom\">13.4 Host OOM vs container OOM</h4><p>These are different failure conditions.</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Host OOM</th>\n<th>Container/cgroup OOM</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Memory exhaustion at host-level scope</td>\n<td>Memory limit exceeded within a cgroup</td>\n</tr>\n<tr>\n<td>May affect unrelated host services</td>\n<td>May terminate processes inside the constrained workload</td>\n</tr>\n<tr>\n<td>Requires host-wide investigation</td>\n<td>Requires cgroup and container-level investigation</td>\n</tr>\n</tbody></table>\n</div>\n<p>A Docker container limited to 512 MiB may encounter a cgroup OOM even when the EC2 host has several GiB of free RAM.</p>\n<h4 id=\"theory-13-5-docker-swap-controls\">13.5 Docker swap controls</h4><p>Docker supports memory and swap-related options such as:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>docker run \\\n  --memory=512m \\\n  --memory-swap=1g \\\n  alpine:latest \\\n  sh -c &#39;echo Container started&#39;\n</code></pre></figure>\n<p>In this configuration, Docker commonly interprets <code>--memory-swap=1g</code> as a combined memory-plus-swap allowance, with the precise behavior depending on the cgroup mode, host swap availability, and runtime support.</p>\n<p>Do not assume the container has an additional 1 GiB of swap on top of 512 MiB RAM.</p>\n<h4 id=\"theory-13-6-kubernetes-swap-considerations\">13.6 Kubernetes swap considerations</h4><p>Kubernetes has version- and configuration-dependent support for Linux node swap behavior.</p>\n<p>Do not assume that enabling host swap is always supported or appropriate on Kubernetes worker nodes.</p>\n<p>Validate the Kubernetes version, kubelet configuration, container runtime, and node swap feature support before changing production nodes.</p>\n",
+      "headings": [
+        {
+          "id": "theory-13-memory-pressure-swapping-and-the-oom-killer",
+          "label": "13. Memory pressure, swapping, and the OOM killer",
+          "depth": 2
+        },
+        {
+          "id": "theory-13-1-monitor-swapping",
+          "label": "13.1 Monitor swapping",
+          "depth": 3
+        },
+        {
+          "id": "theory-13-2-pressure-stall-information",
+          "label": "13.2 Pressure Stall Information",
+          "depth": 3
+        },
+        {
+          "id": "theory-13-3-investigate-oom-events",
+          "label": "13.3 Investigate OOM events",
+          "depth": 3
+        },
+        {
+          "id": "theory-13-4-host-oom-vs-container-oom",
+          "label": "13.4 Host OOM vs container OOM",
+          "depth": 3
+        },
+        {
+          "id": "theory-13-5-docker-swap-controls",
+          "label": "13.5 Docker swap controls",
+          "depth": 3
+        },
+        {
+          "id": "theory-13-6-kubernetes-swap-considerations",
+          "label": "13.6 Kubernetes swap considerations",
+          "depth": 3
+        }
+      ]
+    },
+    "swap/masterclass/chapter-14": {
+      "markdown": "## 14. Storage performance monitoring\n\nDisk capacity is only one part of storage health.\n\nA filesystem can have plenty of free space but still perform poorly.\n\n### 14.1 Four important storage metrics\n\n| Metric      | Meaning                            |\n| ----------- | ---------------------------------- |\n| IOPS        | I/O operations per second          |\n| Throughput  | Bytes transferred per second       |\n| Latency     | Time needed to complete operations |\n| Queue depth | Outstanding I/O operations         |\n\n### 14.2 Install sysstat\n\nUbuntu:\n\n```\nsudo apt install -y sysstat\n```\n\nAmazon Linux 2023:\n\n```\nsudo dnf install -y sysstat\n```\n\n### 14.3 Monitor disk I/O\n\n```\niostat -xz 1 5\n```\n\nImportant fields:\n\n| Field     | Meaning                                          |\n| --------- | ------------------------------------------------ |\n| `r/s`     | Reads per second                                 |\n| `w/s`     | Writes per second                                |\n| `rkB/s`   | Read throughput                                  |\n| `wkB/s`   | Write throughput                                 |\n| `r_await` | Average read completion latency                  |\n| `w_await` | Average write completion latency                 |\n| `aqu-sz`  | Average outstanding I/O queue                    |\n| `%util`   | Percentage of sampling time with I/O in progress |\n\nMetric availability and field names can differ between `sysstat` versions.\n\n### 14.4 Inspect I/O-heavy processes\n\n```\npidstat -d 1 5\n```\n\nWhere available:\n\n```\nsudo iotop\n```\n\n### 14.5 Important distinction\n\nA high `%util` reading is not sufficient by itself to prove that modern NVMe or parallel SSD storage is saturated.\n\nExamine latency, queueing, throughput, workload patterns, and underlying cloud volume limits.\n\n### 14.6 Real-world example\n\nA PostgreSQL server has:\n\n```\nCPU usage:           30%\nMemory available:    2 GiB\nFilesystem usage:    48%\nDisk read latency:   95 ms\nQuery latency:       1.5 seconds\n```\n\nThis suggests a storage-related bottleneck may be worth investigating.\n\nPossible causes include inefficient queries, missing indexes, insufficient cache, provisioned storage limits, or excessive I/O contention.\n\nDo not immediately increase the EBS volume size; capacity expansion and performance provisioning are different decisions.",
+      "html": "<h3 id=\"theory-14-storage-performance-monitoring\">14. Storage performance monitoring</h3><p>Disk capacity is only one part of storage health.</p>\n<p>A filesystem can have plenty of free space but still perform poorly.</p>\n<h4 id=\"theory-14-1-four-important-storage-metrics\">14.1 Four important storage metrics</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Metric</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>IOPS</td>\n<td>I/O operations per second</td>\n</tr>\n<tr>\n<td>Throughput</td>\n<td>Bytes transferred per second</td>\n</tr>\n<tr>\n<td>Latency</td>\n<td>Time needed to complete operations</td>\n</tr>\n<tr>\n<td>Queue depth</td>\n<td>Outstanding I/O operations</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-14-2-install-sysstat\">14.2 Install sysstat</h4><p>Ubuntu:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apt install -y sysstat\n</code></pre></figure>\n<p>Amazon Linux 2023:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dnf install -y sysstat\n</code></pre></figure>\n<h4 id=\"theory-14-3-monitor-disk-i-o\">14.3 Monitor disk I/O</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>iostat -xz 1 5\n</code></pre></figure>\n<p>Important fields:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Field</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>r/s</code></td>\n<td>Reads per second</td>\n</tr>\n<tr>\n<td><code>w/s</code></td>\n<td>Writes per second</td>\n</tr>\n<tr>\n<td><code>rkB/s</code></td>\n<td>Read throughput</td>\n</tr>\n<tr>\n<td><code>wkB/s</code></td>\n<td>Write throughput</td>\n</tr>\n<tr>\n<td><code>r_await</code></td>\n<td>Average read completion latency</td>\n</tr>\n<tr>\n<td><code>w_await</code></td>\n<td>Average write completion latency</td>\n</tr>\n<tr>\n<td><code>aqu-sz</code></td>\n<td>Average outstanding I/O queue</td>\n</tr>\n<tr>\n<td><code>%util</code></td>\n<td>Percentage of sampling time with I/O in progress</td>\n</tr>\n</tbody></table>\n</div>\n<p>Metric availability and field names can differ between <code>sysstat</code> versions.</p>\n<h4 id=\"theory-14-4-inspect-i-o-heavy-processes\">14.4 Inspect I/O-heavy processes</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>pidstat -d 1 5\n</code></pre></figure>\n<p>Where available:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo iotop\n</code></pre></figure>\n<h4 id=\"theory-14-5-important-distinction\">14.5 Important distinction</h4><p>A high <code>%util</code> reading is not sufficient by itself to prove that modern NVMe or parallel SSD storage is saturated.</p>\n<p>Examine latency, queueing, throughput, workload patterns, and underlying cloud volume limits.</p>\n<h4 id=\"theory-14-6-real-world-example\">14.6 Real-world example</h4><p>A PostgreSQL server has:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>CPU usage:           30%\nMemory available:    2 GiB\nFilesystem usage:    48%\nDisk read latency:   95 ms\nQuery latency:       1.5 seconds\n</code></pre></figure>\n<p>This suggests a storage-related bottleneck may be worth investigating.</p>\n<p>Possible causes include inefficient queries, missing indexes, insufficient cache, provisioned storage limits, or excessive I/O contention.</p>\n<p>Do not immediately increase the EBS volume size; capacity expansion and performance provisioning are different decisions.</p>\n",
+      "headings": [
+        {
+          "id": "theory-14-storage-performance-monitoring",
+          "label": "14. Storage performance monitoring",
+          "depth": 2
+        },
+        {
+          "id": "theory-14-1-four-important-storage-metrics",
+          "label": "14.1 Four important storage metrics",
+          "depth": 3
+        },
+        {
+          "id": "theory-14-2-install-sysstat",
+          "label": "14.2 Install sysstat",
+          "depth": 3
+        },
+        {
+          "id": "theory-14-3-monitor-disk-i-o",
+          "label": "14.3 Monitor disk I/O",
+          "depth": 3
+        },
+        {
+          "id": "theory-14-4-inspect-i-o-heavy-processes",
+          "label": "14.4 Inspect I/O-heavy processes",
+          "depth": 3
+        },
+        {
+          "id": "theory-14-5-important-distinction",
+          "label": "14.5 Important distinction",
+          "depth": 3
+        },
+        {
+          "id": "theory-14-6-real-world-example",
+          "label": "14.6 Real-world example",
+          "depth": 3
+        }
+      ]
+    },
+    "swap/masterclass/chapter-15": {
+      "markdown": "## 15. AWS storage architecture\n\nAWS offers several storage services with different characteristics.\n\n### 15.1 EBS vs instance store vs EFS vs S3\n\n| Service            | Type                      | Typical use                              |\n| ------------------ | ------------------------- | ---------------------------------------- |\n| Amazon EBS         | Block storage             | EC2 root and application disks           |\n| EC2 instance store | Local block storage       | Temporary high-performance data          |\n| Amazon EFS         | Shared network filesystem | Shared files across compute resources    |\n| Amazon S3          | Object storage            | Backups, artifacts, uploads and archives |\n\nS3 is not a conventional block device or POSIX filesystem, even though tools can present an object bucket through filesystem-like interfaces.\n\n### 15.2 EBS\n\nAn EBS volume can be attached to a compatible EC2 instance and exposed to Linux as a block device.\n\nExample:\n\n```\nAWS EBS volume\n       |\n       v\nEC2 block device\n       |\n       v\nFilesystem\n       |\n       v\n/data\n```\n\n### 15.3 EBS persistence\n\nEBS storage has a lifecycle separate from EC2 compute.\n\nDepending on attachment, root-volume deletion settings, and administrative operations, an EBS volume can survive instance stop or termination.\n\nNever assume that a volume will or will not be deleted without checking the relevant lifecycle settings.\n\n### 15.4 Instance store\n\nInstance store provides local storage on supported EC2 instance types.\n\nIt can offer strong performance characteristics, but the data is ephemeral under relevant instance lifecycle events.\n\nIt should not be the only copy of important application data.\n\n### 15.5 EBS volume types\n\nCommon EBS categories include:\n\n| Type | Characteristic                                                                          | Common use                            |\n| ---- | --------------------------------------------------------------------------------------- | ------------------------------------- |\n| gp3  | General-purpose SSD with independently configurable performance within supported limits | General application storage           |\n| gp2  | Older general-purpose SSD model                                                         | Existing deployments                  |\n| io2  | Provisioned IOPS SSD                                                                    | Demanding database workloads          |\n| st1  | Throughput-optimized HDD                                                                | Large sequential workloads            |\n| sc1  | Cold HDD                                                                                | Infrequently accessed sequential data |\n\nAvailability, supported boot usage, provisioned performance, and pricing depend on volume type and AWS configuration.\n\n### 15.6 EBS monitoring\n\nCorrelate Linux metrics with AWS measurements.\n\nExamples:\n\n```\nLinux:\niostat\ndf\nlsblk\njournalctl\n\nAWS:\nEBS performance metrics\nEC2 EBS bandwidth limits\nCloudWatch alarms\nVolume configuration\n```\n\n### 15.7 Swap on EBS\n\nSwap files backed by EBS consume storage capacity and generate I/O.\n\nFor memory-intensive workloads, this can result in:\n\n- Higher application latency.\n- Additional EBS activity.\n- Increased storage provisioning requirements.\n- Additional operational cost.\n- Performance interference with application I/O if sharing a volume.\n\nDo not use swap as a substitute for sufficient RAM when an application continuously requires more memory than the instance provides.",
+      "html": "<h3 id=\"theory-15-aws-storage-architecture\">15. AWS storage architecture</h3><p>AWS offers several storage services with different characteristics.</p>\n<h4 id=\"theory-15-1-ebs-vs-instance-store-vs-efs-vs-s3\">15.1 EBS vs instance store vs EFS vs S3</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Service</th>\n<th>Type</th>\n<th>Typical use</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Amazon EBS</td>\n<td>Block storage</td>\n<td>EC2 root and application disks</td>\n</tr>\n<tr>\n<td>EC2 instance store</td>\n<td>Local block storage</td>\n<td>Temporary high-performance data</td>\n</tr>\n<tr>\n<td>Amazon EFS</td>\n<td>Shared network filesystem</td>\n<td>Shared files across compute resources</td>\n</tr>\n<tr>\n<td>Amazon S3</td>\n<td>Object storage</td>\n<td>Backups, artifacts, uploads and archives</td>\n</tr>\n</tbody></table>\n</div>\n<p>S3 is not a conventional block device or POSIX filesystem, even though tools can present an object bucket through filesystem-like interfaces.</p>\n<h4 id=\"theory-15-2-ebs\">15.2 EBS</h4><p>An EBS volume can be attached to a compatible EC2 instance and exposed to Linux as a block device.</p>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>AWS EBS volume\n       |\n       v\nEC2 block device\n       |\n       v\nFilesystem\n       |\n       v\n/data\n</code></pre></figure>\n<h4 id=\"theory-15-3-ebs-persistence\">15.3 EBS persistence</h4><p>EBS storage has a lifecycle separate from EC2 compute.</p>\n<p>Depending on attachment, root-volume deletion settings, and administrative operations, an EBS volume can survive instance stop or termination.</p>\n<p>Never assume that a volume will or will not be deleted without checking the relevant lifecycle settings.</p>\n<h4 id=\"theory-15-4-instance-store\">15.4 Instance store</h4><p>Instance store provides local storage on supported EC2 instance types.</p>\n<p>It can offer strong performance characteristics, but the data is ephemeral under relevant instance lifecycle events.</p>\n<p>It should not be the only copy of important application data.</p>\n<h4 id=\"theory-15-5-ebs-volume-types\">15.5 EBS volume types</h4><p>Common EBS categories include:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Type</th>\n<th>Characteristic</th>\n<th>Common use</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>gp3</td>\n<td>General-purpose SSD with independently configurable performance within supported limits</td>\n<td>General application storage</td>\n</tr>\n<tr>\n<td>gp2</td>\n<td>Older general-purpose SSD model</td>\n<td>Existing deployments</td>\n</tr>\n<tr>\n<td>io2</td>\n<td>Provisioned IOPS SSD</td>\n<td>Demanding database workloads</td>\n</tr>\n<tr>\n<td>st1</td>\n<td>Throughput-optimized HDD</td>\n<td>Large sequential workloads</td>\n</tr>\n<tr>\n<td>sc1</td>\n<td>Cold HDD</td>\n<td>Infrequently accessed sequential data</td>\n</tr>\n</tbody></table>\n</div>\n<p>Availability, supported boot usage, provisioned performance, and pricing depend on volume type and AWS configuration.</p>\n<h4 id=\"theory-15-6-ebs-monitoring\">15.6 EBS monitoring</h4><p>Correlate Linux metrics with AWS measurements.</p>\n<p>Examples:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Linux:\niostat\ndf\nlsblk\njournalctl\n\nAWS:\nEBS performance metrics\nEC2 EBS bandwidth limits\nCloudWatch alarms\nVolume configuration\n</code></pre></figure>\n<h4 id=\"theory-15-7-swap-on-ebs\">15.7 Swap on EBS</h4><p>Swap files backed by EBS consume storage capacity and generate I/O.</p>\n<p>For memory-intensive workloads, this can result in:</p>\n<ul>\n<li>Higher application latency.</li>\n<li>Additional EBS activity.</li>\n<li>Increased storage provisioning requirements.</li>\n<li>Additional operational cost.</li>\n<li>Performance interference with application I/O if sharing a volume.</li>\n</ul>\n<p>Do not use swap as a substitute for sufficient RAM when an application continuously requires more memory than the instance provides.</p>\n",
+      "headings": [
+        {
+          "id": "theory-15-aws-storage-architecture",
+          "label": "15. AWS storage architecture",
+          "depth": 2
+        },
+        {
+          "id": "theory-15-1-ebs-vs-instance-store-vs-efs-vs-s3",
+          "label": "15.1 EBS vs instance store vs EFS vs S3",
+          "depth": 3
+        },
+        {
+          "id": "theory-15-2-ebs",
+          "label": "15.2 EBS",
+          "depth": 3
+        },
+        {
+          "id": "theory-15-3-ebs-persistence",
+          "label": "15.3 EBS persistence",
+          "depth": 3
+        },
+        {
+          "id": "theory-15-4-instance-store",
+          "label": "15.4 Instance store",
+          "depth": 3
+        },
+        {
+          "id": "theory-15-5-ebs-volume-types",
+          "label": "15.5 EBS volume types",
+          "depth": 3
+        },
+        {
+          "id": "theory-15-6-ebs-monitoring",
+          "label": "15.6 EBS monitoring",
+          "depth": 3
+        },
+        {
+          "id": "theory-15-7-swap-on-ebs",
+          "label": "15.7 Swap on EBS",
+          "depth": 3
+        }
+      ]
+    },
+    "swap/masterclass/chapter-16": {
+      "markdown": "## 16. Expanding an AWS EBS volume\n\nOne of the most common Cloud Engineer tasks is expanding a Linux filesystem after increasing the size of an EBS volume.\n\n**Important:** Increasing the EBS volume size in AWS does not automatically guarantee that the partition and filesystem inside Linux will grow.\n\n### 16.1 Understand the layers\n\nSuppose an instance has a 20 GiB EBS root volume.\n\nYou expand the EBS volume to 40 GiB.\n\nInitially:\n\n```\nAWS EBS volume:      40 GiB\nLinux partition:     20 GiB\nLinux filesystem:    20 GiB\n```\n\nThe application can continue seeing only about 20 GiB until the appropriate guest-side layers are expanded.\n\n### 16.2 Identify the layout\n\n```\nlsblk\n```\n\n```\nlsblk -f\n```\n\n```\nfindmnt -no SOURCE,FSTYPE /\n```\n\n```\ndf -h /\n```\n\nYou need to determine whether the root filesystem resides directly on a block device, on a partition, or on an LVM logical volume.\n\n### 16.3 Before expanding\n\nVerify:\n\n- The correct EBS volume and EC2 instance.\n- The updated AWS volume size.\n- The current partition and filesystem layout.\n- Whether LVM is in use.\n- A recent usable backup or snapshot.\n- Sufficient permissions and a recovery path.\n\n### 16.4 Example: Non-LVM partition\n\nAssume your disposable test instance has:\n\n```\n/dev/nvme0n1       40G  disk\n└─/dev/nvme0n1p1   20G  part /\n```\n\nIf the partition layout supports online expansion and the `growpart` utility is installed, expand partition 1:\n\n```\nsudo growpart /dev/nvme0n1 1\n```\n\nNote the syntax: the disk path and partition number are separate arguments.\n\n### 16.5 Expand ext4\n\nFor a mounted ext4 filesystem:\n\n```\nsudo resize2fs /dev/nvme0n1p1\n```\n\n### 16.6 Expand XFS\n\nFor an XFS filesystem mounted at `/`:\n\n```\nsudo xfs_growfs /\n```\n\nXFS growth operates on the mounted filesystem.\n\n### 16.7 Verify\n\n```\nlsblk\ndf -h /\n```\n\nYou should now see the increased filesystem capacity if every required layer has been expanded successfully.\n\n### 16.8 What if the filesystem uses LVM?\n\nThe process includes additional steps.\n\nA typical LVM-backed expansion may require:\n\n```\nEBS volume expansion\n        |\n        v\nPartition expansion (if applicable)\n        |\n        v\nPhysical volume resize\n        |\n        v\nLogical volume resize\n        |\n        v\nFilesystem expansion\n```\n\nExample commands, only after identifying the correct actual devices:\n\n```\nsudo pvresize /dev/EXISTING_PV\n```\n\n```\nsudo lvextend -r -l +100%FREE /dev/VG_NAME/LV_NAME\n```\n\n`+100%FREE` allocates all currently free extents in the relevant volume group. This may not be desirable when several logical volumes need to share the capacity.\n\n**Production principle:** Identify the entire storage stack before expanding anything. Never assume all EC2 instances use the same root partition, filesystem, or LVM layout.",
+      "html": "<h3 id=\"theory-16-expanding-an-aws-ebs-volume\">16. Expanding an AWS EBS volume</h3><p>One of the most common Cloud Engineer tasks is expanding a Linux filesystem after increasing the size of an EBS volume.</p>\n<p><strong>Important:</strong> Increasing the EBS volume size in AWS does not automatically guarantee that the partition and filesystem inside Linux will grow.</p>\n<h4 id=\"theory-16-1-understand-the-layers\">16.1 Understand the layers</h4><p>Suppose an instance has a 20 GiB EBS root volume.</p>\n<p>You expand the EBS volume to 40 GiB.</p>\n<p>Initially:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>AWS EBS volume:      40 GiB\nLinux partition:     20 GiB\nLinux filesystem:    20 GiB\n</code></pre></figure>\n<p>The application can continue seeing only about 20 GiB until the appropriate guest-side layers are expanded.</p>\n<h4 id=\"theory-16-2-identify-the-layout\">16.2 Identify the layout</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsblk\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsblk -f\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>findmnt -no SOURCE,FSTYPE /\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>df -h /\n</code></pre></figure>\n<p>You need to determine whether the root filesystem resides directly on a block device, on a partition, or on an LVM logical volume.</p>\n<h4 id=\"theory-16-3-before-expanding\">16.3 Before expanding</h4><p>Verify:</p>\n<ul>\n<li>The correct EBS volume and EC2 instance.</li>\n<li>The updated AWS volume size.</li>\n<li>The current partition and filesystem layout.</li>\n<li>Whether LVM is in use.</li>\n<li>A recent usable backup or snapshot.</li>\n<li>Sufficient permissions and a recovery path.</li>\n</ul>\n<h4 id=\"theory-16-4-example-non-lvm-partition\">16.4 Example: Non-LVM partition</h4><p>Assume your disposable test instance has:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/dev/nvme0n1       40G  disk\n└─/dev/nvme0n1p1   20G  part /\n</code></pre></figure>\n<p>If the partition layout supports online expansion and the <code>growpart</code> utility is installed, expand partition 1:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo growpart /dev/nvme0n1 1\n</code></pre></figure>\n<p>Note the syntax: the disk path and partition number are separate arguments.</p>\n<h4 id=\"theory-16-5-expand-ext4\">16.5 Expand ext4</h4><p>For a mounted ext4 filesystem:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo resize2fs /dev/nvme0n1p1\n</code></pre></figure>\n<h4 id=\"theory-16-6-expand-xfs\">16.6 Expand XFS</h4><p>For an XFS filesystem mounted at <code>/</code>:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo xfs_growfs /\n</code></pre></figure>\n<p>XFS growth operates on the mounted filesystem.</p>\n<h4 id=\"theory-16-7-verify\">16.7 Verify</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsblk\ndf -h /\n</code></pre></figure>\n<p>You should now see the increased filesystem capacity if every required layer has been expanded successfully.</p>\n<h4 id=\"theory-16-8-what-if-the-filesystem-uses-lvm\">16.8 What if the filesystem uses LVM?</h4><p>The process includes additional steps.</p>\n<p>A typical LVM-backed expansion may require:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>EBS volume expansion\n        |\n        v\nPartition expansion (if applicable)\n        |\n        v\nPhysical volume resize\n        |\n        v\nLogical volume resize\n        |\n        v\nFilesystem expansion\n</code></pre></figure>\n<p>Example commands, only after identifying the correct actual devices:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo pvresize /dev/EXISTING_PV\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo lvextend -r -l +100%FREE /dev/VG_NAME/LV_NAME\n</code></pre></figure>\n<p><code>+100%FREE</code> allocates all currently free extents in the relevant volume group. This may not be desirable when several logical volumes need to share the capacity.</p>\n<p><strong>Production principle:</strong> Identify the entire storage stack before expanding anything. Never assume all EC2 instances use the same root partition, filesystem, or LVM layout.</p>\n",
+      "headings": [
+        {
+          "id": "theory-16-expanding-an-aws-ebs-volume",
+          "label": "16. Expanding an AWS EBS volume",
+          "depth": 2
+        },
+        {
+          "id": "theory-16-1-understand-the-layers",
+          "label": "16.1 Understand the layers",
+          "depth": 3
+        },
+        {
+          "id": "theory-16-2-identify-the-layout",
+          "label": "16.2 Identify the layout",
+          "depth": 3
+        },
+        {
+          "id": "theory-16-3-before-expanding",
+          "label": "16.3 Before expanding",
+          "depth": 3
+        },
+        {
+          "id": "theory-16-4-example-non-lvm-partition",
+          "label": "16.4 Example: Non-LVM partition",
+          "depth": 3
+        },
+        {
+          "id": "theory-16-5-expand-ext4",
+          "label": "16.5 Expand ext4",
+          "depth": 3
+        },
+        {
+          "id": "theory-16-6-expand-xfs",
+          "label": "16.6 Expand XFS",
+          "depth": 3
+        },
+        {
+          "id": "theory-16-7-verify",
+          "label": "16.7 Verify",
+          "depth": 3
+        },
+        {
+          "id": "theory-16-8-what-if-the-filesystem-uses-lvm",
+          "label": "16.8 What if the filesystem uses LVM?",
+          "depth": 3
+        }
+      ]
+    },
+    "swap/masterclass/chapter-17": {
+      "markdown": "## 17. Backup, snapshots, and recovery\n\nStorage management is incomplete without reliable recovery.\n\n### 17.1 Backup vs snapshot\n\n| Mechanism       | Purpose                                                       |\n| --------------- | ------------------------------------------------------------- |\n| File backup     | Capture selected files and directories                        |\n| Database backup | Capture database data using an appropriate consistency method |\n| EBS snapshot    | Point-in-time block-level snapshot of an EBS volume           |\n| LVM snapshot    | Snapshot of logical volume data/state                         |\n| Replication     | Maintain copies or synchronized data                          |\n| Restore test    | Confirm that recovery actually works                          |\n\n### 17.2 Consistency matters\n\nSuppose a PostgreSQL database is writing data while an EBS snapshot begins.\n\nA block-level snapshot does not automatically provide the same guarantees as an application-aware database backup.\n\nPossible consistency levels include:\n\n- Crash-consistent.\n- Filesystem-consistent.\n- Application-consistent.\n\nThe actual consistency depends on the backup method and coordination with applications.\n\n### 17.3 Recovery objectives\n\nTwo important concepts:\n\n**RPO (Recovery Point Objective):** Maximum acceptable data loss measured in time.\n\n**RTO (Recovery Time Objective):** Target time to restore service after an incident.\n\nExample:\n\n```\nRPO = 15 minutes\nRTO = 1 hour\n```\n\nThis means the architecture aims to limit data loss to 15 minutes and restore service within one hour.\n\nThese are design targets, not automatic guarantees.\n\n### 17.4 Restore testing\n\nA good backup procedure includes:\n\n```\nCreate backup\n     |\nVerify backup completed\n     |\nStore and protect it\n     |\nRestore into isolated environment\n     |\nValidate recovered data\n     |\nRecord recovery result\n```\n\nBackups that have never been restored should not be assumed to be recoverable.",
+      "html": "<h3 id=\"theory-17-backup-snapshots-and-recovery\">17. Backup, snapshots, and recovery</h3><p>Storage management is incomplete without reliable recovery.</p>\n<h4 id=\"theory-17-1-backup-vs-snapshot\">17.1 Backup vs snapshot</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Mechanism</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>File backup</td>\n<td>Capture selected files and directories</td>\n</tr>\n<tr>\n<td>Database backup</td>\n<td>Capture database data using an appropriate consistency method</td>\n</tr>\n<tr>\n<td>EBS snapshot</td>\n<td>Point-in-time block-level snapshot of an EBS volume</td>\n</tr>\n<tr>\n<td>LVM snapshot</td>\n<td>Snapshot of logical volume data/state</td>\n</tr>\n<tr>\n<td>Replication</td>\n<td>Maintain copies or synchronized data</td>\n</tr>\n<tr>\n<td>Restore test</td>\n<td>Confirm that recovery actually works</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-17-2-consistency-matters\">17.2 Consistency matters</h4><p>Suppose a PostgreSQL database is writing data while an EBS snapshot begins.</p>\n<p>A block-level snapshot does not automatically provide the same guarantees as an application-aware database backup.</p>\n<p>Possible consistency levels include:</p>\n<ul>\n<li>Crash-consistent.</li>\n<li>Filesystem-consistent.</li>\n<li>Application-consistent.</li>\n</ul>\n<p>The actual consistency depends on the backup method and coordination with applications.</p>\n<h4 id=\"theory-17-3-recovery-objectives\">17.3 Recovery objectives</h4><p>Two important concepts:</p>\n<p><strong>RPO (Recovery Point Objective):</strong> Maximum acceptable data loss measured in time.</p>\n<p><strong>RTO (Recovery Time Objective):</strong> Target time to restore service after an incident.</p>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>RPO = 15 minutes\nRTO = 1 hour\n</code></pre></figure>\n<p>This means the architecture aims to limit data loss to 15 minutes and restore service within one hour.</p>\n<p>These are design targets, not automatic guarantees.</p>\n<h4 id=\"theory-17-4-restore-testing\">17.4 Restore testing</h4><p>A good backup procedure includes:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Create backup\n     |\nVerify backup completed\n     |\nStore and protect it\n     |\nRestore into isolated environment\n     |\nValidate recovered data\n     |\nRecord recovery result\n</code></pre></figure>\n<p>Backups that have never been restored should not be assumed to be recoverable.</p>\n",
+      "headings": [
+        {
+          "id": "theory-17-backup-snapshots-and-recovery",
+          "label": "17. Backup, snapshots, and recovery",
+          "depth": 2
+        },
+        {
+          "id": "theory-17-1-backup-vs-snapshot",
+          "label": "17.1 Backup vs snapshot",
+          "depth": 3
+        },
+        {
+          "id": "theory-17-2-consistency-matters",
+          "label": "17.2 Consistency matters",
+          "depth": 3
+        },
+        {
+          "id": "theory-17-3-recovery-objectives",
+          "label": "17.3 Recovery objectives",
+          "depth": 3
+        },
+        {
+          "id": "theory-17-4-restore-testing",
+          "label": "17.4 Restore testing",
+          "depth": 3
+        }
+      ]
+    },
+    "swap/masterclass/chapter-18": {
+      "markdown": "## 18. Production troubleshooting scenarios\n\n### Scenario 1 — Disk shows 100% usage\n\n**Symptoms:**\n\n```\nNo space left on device\n```\n\nStart with:\n\n```\ndf -h\ndf -i\n```\n\nFind large directories:\n\n```\nsudo du -x -h --max-depth=1 /var | sort -h\n```\n\nCheck deleted open files:\n\n```\nsudo lsof +L1\n```\n\nPossible root causes:\n\n- Application log growth.\n- Docker images and writable layers.\n- Temporary files.\n- Database files.\n- Local backups.\n- Deleted files still held open.\n\n**Fix:** Recover space through an application-aware, verified cleanup or capacity expansion.\n\n**Prevention:** Log rotation, retention policies, monitoring, and capacity planning.\n\n### Scenario 2 — Disk has free space but file creation fails\n\nCheck:\n\n```\ndf -i\n```\n\nThe likely issue may be inode exhaustion.\n\nInvestigate directories containing extremely large numbers of files, such as caches or temporary-file storage.\n\n**Fix:** Remove only eligible files using safe, application-specific cleanup procedures.\n\n### Scenario 3 — Swap usage is high\n\nCheck:\n\n```\nfree -h\nswapon --show\nvmstat 1 5\n```\n\nInvestigate:\n\n- Whether swap activity is sustained.\n- Which processes consume memory.\n- Memory pressure metrics.\n- Application latency.\n- Recent workload changes.\n\nHigh swap occupancy without active paging is not necessarily an incident.\n\n### Scenario 4 — Python application terminated unexpectedly\n\nCheck for OOM:\n\n```\nsudo journalctl -k -b |\ngrep -Ei 'oom|out of memory|killed process'\n```\n\nThen:\n\n```\nfree -h\n```\n\nInspect the relevant service or container memory limits.\n\nPossible root cause: the workload exceeds its memory allocation.\n\n**Fix:** Identify whether it requires a code change, reduced concurrency, or greater memory capacity.\n\n### Scenario 5 — EBS volume expansion not visible\n\nSymptoms:\n\n```\nAWS EBS:      100 GiB\nLinux df:      50 GiB\n```\n\nInspect:\n\n```\nlsblk\ndf -Th\n```\n\nPossible causes:\n\n- Partition not expanded.\n- LVM PV not resized.\n- Logical volume not expanded.\n- Filesystem not grown.\n- Wrong attached volume modified.\n\n**Fix:** Expand the missing layer using supported tools.\n\n### Scenario 6 — Slow database despite low CPU usage\n\nCheck:\n\n```\niostat -xz 1 5\n```\n\n```\npidstat -d 1 5\n```\n\nPossible causes:\n\n- High disk I/O latency.\n- Storage IOPS/throughput limitations.\n- Database queries performing excessive I/O.\n- Background jobs competing for storage.\n\n**Fix:** Correlate storage behavior with query execution and provisioned cloud performance.\n\n### Scenario 7 — Missing EBS volume after reboot\n\nInspect:\n\n```\nlsblk -f\nfindmnt\n```\n\nReview:\n\n```\ncat /etc/fstab\n```\n\nCheck whether the volume is attached and whether the expected filesystem is available.\n\nFor NVMe-backed EC2 instances, Linux device names can change. Prefer validated filesystem UUIDs when appropriate.\n\n### Scenario 8 — A missing mount causes database corruption risk\n\nSuppose an application expects its database at:\n\n```\n/data/postgres\n```\n\nBut `/data` does not mount.\n\nIf the application begins writing to the underlying root filesystem directory, data may be placed on the wrong volume.\n\n**Prevention:** Make the database service depend on the required mount, validate the mount during startup, and fail closed if critical storage is unavailable.\n\nA useful systemd directive is:\n\n```\n[Unit]\nRequiresMountsFor=/data/postgres\n```\n\nThis helps establish required mount dependencies, but the application should still validate that the expected data and filesystem are present.",
+      "html": "<h3 id=\"theory-18-production-troubleshooting-scenarios\">18. Production troubleshooting scenarios</h3><h4 id=\"theory-scenario-1-disk-shows-100-usage\">Scenario 1 — Disk shows 100% usage</h4><p><strong>Symptoms:</strong></p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>No space left on device\n</code></pre></figure>\n<p>Start with:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>df -h\ndf -i\n</code></pre></figure>\n<p>Find large directories:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo du -x -h --max-depth=1 /var | sort -h\n</code></pre></figure>\n<p>Check deleted open files:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo lsof +L1\n</code></pre></figure>\n<p>Possible root causes:</p>\n<ul>\n<li>Application log growth.</li>\n<li>Docker images and writable layers.</li>\n<li>Temporary files.</li>\n<li>Database files.</li>\n<li>Local backups.</li>\n<li>Deleted files still held open.</li>\n</ul>\n<p><strong>Fix:</strong> Recover space through an application-aware, verified cleanup or capacity expansion.</p>\n<p><strong>Prevention:</strong> Log rotation, retention policies, monitoring, and capacity planning.</p>\n<h4 id=\"theory-scenario-2-disk-has-free-space-but-file-creation-fails\">Scenario 2 — Disk has free space but file creation fails</h4><p>Check:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>df -i\n</code></pre></figure>\n<p>The likely issue may be inode exhaustion.</p>\n<p>Investigate directories containing extremely large numbers of files, such as caches or temporary-file storage.</p>\n<p><strong>Fix:</strong> Remove only eligible files using safe, application-specific cleanup procedures.</p>\n<h4 id=\"theory-scenario-3-swap-usage-is-high\">Scenario 3 — Swap usage is high</h4><p>Check:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>free -h\nswapon --show\nvmstat 1 5\n</code></pre></figure>\n<p>Investigate:</p>\n<ul>\n<li>Whether swap activity is sustained.</li>\n<li>Which processes consume memory.</li>\n<li>Memory pressure metrics.</li>\n<li>Application latency.</li>\n<li>Recent workload changes.</li>\n</ul>\n<p>High swap occupancy without active paging is not necessarily an incident.</p>\n<h4 id=\"theory-scenario-4-python-application-terminated-unexpectedly\">Scenario 4 — Python application terminated unexpectedly</h4><p>Check for OOM:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -k -b |\ngrep -Ei &#39;oom|out of memory|killed process&#39;\n</code></pre></figure>\n<p>Then:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>free -h\n</code></pre></figure>\n<p>Inspect the relevant service or container memory limits.</p>\n<p>Possible root cause: the workload exceeds its memory allocation.</p>\n<p><strong>Fix:</strong> Identify whether it requires a code change, reduced concurrency, or greater memory capacity.</p>\n<h4 id=\"theory-scenario-5-ebs-volume-expansion-not-visible\">Scenario 5 — EBS volume expansion not visible</h4><p>Symptoms:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>AWS EBS:      100 GiB\nLinux df:      50 GiB\n</code></pre></figure>\n<p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsblk\ndf -Th\n</code></pre></figure>\n<p>Possible causes:</p>\n<ul>\n<li>Partition not expanded.</li>\n<li>LVM PV not resized.</li>\n<li>Logical volume not expanded.</li>\n<li>Filesystem not grown.</li>\n<li>Wrong attached volume modified.</li>\n</ul>\n<p><strong>Fix:</strong> Expand the missing layer using supported tools.</p>\n<h4 id=\"theory-scenario-6-slow-database-despite-low-cpu-usage\">Scenario 6 — Slow database despite low CPU usage</h4><p>Check:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>iostat -xz 1 5\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>pidstat -d 1 5\n</code></pre></figure>\n<p>Possible causes:</p>\n<ul>\n<li>High disk I/O latency.</li>\n<li>Storage IOPS/throughput limitations.</li>\n<li>Database queries performing excessive I/O.</li>\n<li>Background jobs competing for storage.</li>\n</ul>\n<p><strong>Fix:</strong> Correlate storage behavior with query execution and provisioned cloud performance.</p>\n<h4 id=\"theory-scenario-7-missing-ebs-volume-after-reboot\">Scenario 7 — Missing EBS volume after reboot</h4><p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsblk -f\nfindmnt\n</code></pre></figure>\n<p>Review:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /etc/fstab\n</code></pre></figure>\n<p>Check whether the volume is attached and whether the expected filesystem is available.</p>\n<p>For NVMe-backed EC2 instances, Linux device names can change. Prefer validated filesystem UUIDs when appropriate.</p>\n<h4 id=\"theory-scenario-8-a-missing-mount-causes-database-corruption-risk\">Scenario 8 — A missing mount causes database corruption risk</h4><p>Suppose an application expects its database at:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/data/postgres\n</code></pre></figure>\n<p>But <code>/data</code> does not mount.</p>\n<p>If the application begins writing to the underlying root filesystem directory, data may be placed on the wrong volume.</p>\n<p><strong>Prevention:</strong> Make the database service depend on the required mount, validate the mount during startup, and fail closed if critical storage is unavailable.</p>\n<p>A useful systemd directive is:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>[Unit]\nRequiresMountsFor=/data/postgres\n</code></pre></figure>\n<p>This helps establish required mount dependencies, but the application should still validate that the expected data and filesystem are present.</p>\n",
+      "headings": [
+        {
+          "id": "theory-18-production-troubleshooting-scenarios",
+          "label": "18. Production troubleshooting scenarios",
+          "depth": 2
+        },
+        {
+          "id": "theory-scenario-1-disk-shows-100-usage",
+          "label": "Scenario 1 — Disk shows 100% usage",
+          "depth": 3
+        },
+        {
+          "id": "theory-scenario-2-disk-has-free-space-but-file-creation-fails",
+          "label": "Scenario 2 — Disk has free space but file creation fails",
+          "depth": 3
+        },
+        {
+          "id": "theory-scenario-3-swap-usage-is-high",
+          "label": "Scenario 3 — Swap usage is high",
+          "depth": 3
+        },
+        {
+          "id": "theory-scenario-4-python-application-terminated-unexpectedly",
+          "label": "Scenario 4 — Python application terminated unexpectedly",
+          "depth": 3
+        },
+        {
+          "id": "theory-scenario-5-ebs-volume-expansion-not-visible",
+          "label": "Scenario 5 — EBS volume expansion not visible",
+          "depth": 3
+        },
+        {
+          "id": "theory-scenario-6-slow-database-despite-low-cpu-usage",
+          "label": "Scenario 6 — Slow database despite low CPU usage",
+          "depth": 3
+        },
+        {
+          "id": "theory-scenario-7-missing-ebs-volume-after-reboot",
+          "label": "Scenario 7 — Missing EBS volume after reboot",
+          "depth": 3
+        },
+        {
+          "id": "theory-scenario-8-a-missing-mount-causes-database-corruption-risk",
+          "label": "Scenario 8 — A missing mount causes database corruption risk",
+          "depth": 3
+        }
+      ]
+    },
+    "swap/masterclass/chapter-19": {
+      "markdown": "## 19. Hands-on storage and swap labs\n\nThese labs are designed for a disposable Ubuntu or Amazon Linux 2023 VM. Never practice filesystem creation, repartitioning, or destructive repairs on a production root volume.\n\n### Lab 1 — Linux storage discovery\n\n- Inspect disks with lsblk\n- Identify partitions and filesystems\n- Inspect filesystem UUIDs\n- Explain disks, partitions and mount points\n- Document the root storage layout\n\n### Lab 2 — Filesystem management\n\n- Create a disposable virtual disk or loop device\n- Create a test ext4 filesystem\n- Mount it at a test directory\n- Write and read test files\n- Unmount and clean up safely\n\n### Lab 3 — Persistent mounts\n\n- Inspect /etc/fstab\n- Identify the correct filesystem UUID\n- Create a test persistent mount entry\n- Validate the entry with findmnt\n- Test mount behavior and restore original settings\n\n### Lab 4 — Disk capacity\n\n- Inspect filesystem capacity using df\n- Inspect inode usage\n- Identify large files and directories\n- Investigate deleted-open-file behavior\n- Design a safe cleanup policy\n\n### Lab 5 — LVM\n\n- Inspect PV, VG and LV information\n- Create a disposable physical volume\n- Create a volume group and logical volume\n- Create and mount a filesystem\n- Extend the LV and verify capacity\n\n### Lab 6 — Swap fundamentals\n\n- Inspect RAM and swap using free\n- Inspect /proc/swaps\n- Explain page cache vs swap\n- Inspect swap-in and swap-out with vmstat\n- Compare swap occupancy with memory pressure\n\n### Lab 7 — Swap configuration\n\n- Create a disposable swap file\n- Set secure permissions\n- Initialize and activate swap\n- Configure and validate persistent activation\n- Deactivate and remove the lab swap file\n\n### Lab 8 — Memory pressure\n\n- Inspect vm.swappiness\n- Read /proc/pressure/memory\n- Analyze a simulated high-swap scenario\n- Investigate a sample OOM event\n- Document safe tuning decisions\n\n### Lab 9 — AWS EBS\n\n- Inspect an attached disposable EBS volume\n- Identify its Linux block-device name\n- Record filesystem and partition layout\n- Expand a test EBS filesystem\n- Verify capacity and performance after expansion\n\n### Lab 10 — Production recovery\n\n- Define backup RPO and RTO\n- Create a disposable backup\n- Verify backup integrity\n- Restore data into an isolated environment\n- Document recovery and incident prevention",
+      "html": "<h3 id=\"theory-19-hands-on-storage-and-swap-labs\">19. Hands-on storage and swap labs</h3><p>These labs are designed for a disposable Ubuntu or Amazon Linux 2023 VM. Never practice filesystem creation, repartitioning, or destructive repairs on a production root volume.</p>\n<h4 id=\"theory-lab-1-linux-storage-discovery\">Lab 1 — Linux storage discovery</h4><ul>\n<li>Inspect disks with lsblk</li>\n<li>Identify partitions and filesystems</li>\n<li>Inspect filesystem UUIDs</li>\n<li>Explain disks, partitions and mount points</li>\n<li>Document the root storage layout</li>\n</ul>\n<h4 id=\"theory-lab-2-filesystem-management\">Lab 2 — Filesystem management</h4><ul>\n<li>Create a disposable virtual disk or loop device</li>\n<li>Create a test ext4 filesystem</li>\n<li>Mount it at a test directory</li>\n<li>Write and read test files</li>\n<li>Unmount and clean up safely</li>\n</ul>\n<h4 id=\"theory-lab-3-persistent-mounts\">Lab 3 — Persistent mounts</h4><ul>\n<li>Inspect /etc/fstab</li>\n<li>Identify the correct filesystem UUID</li>\n<li>Create a test persistent mount entry</li>\n<li>Validate the entry with findmnt</li>\n<li>Test mount behavior and restore original settings</li>\n</ul>\n<h4 id=\"theory-lab-4-disk-capacity\">Lab 4 — Disk capacity</h4><ul>\n<li>Inspect filesystem capacity using df</li>\n<li>Inspect inode usage</li>\n<li>Identify large files and directories</li>\n<li>Investigate deleted-open-file behavior</li>\n<li>Design a safe cleanup policy</li>\n</ul>\n<h4 id=\"theory-lab-5-lvm\">Lab 5 — LVM</h4><ul>\n<li>Inspect PV, VG and LV information</li>\n<li>Create a disposable physical volume</li>\n<li>Create a volume group and logical volume</li>\n<li>Create and mount a filesystem</li>\n<li>Extend the LV and verify capacity</li>\n</ul>\n<h4 id=\"theory-lab-6-swap-fundamentals\">Lab 6 — Swap fundamentals</h4><ul>\n<li>Inspect RAM and swap using free</li>\n<li>Inspect /proc/swaps</li>\n<li>Explain page cache vs swap</li>\n<li>Inspect swap-in and swap-out with vmstat</li>\n<li>Compare swap occupancy with memory pressure</li>\n</ul>\n<h4 id=\"theory-lab-7-swap-configuration\">Lab 7 — Swap configuration</h4><ul>\n<li>Create a disposable swap file</li>\n<li>Set secure permissions</li>\n<li>Initialize and activate swap</li>\n<li>Configure and validate persistent activation</li>\n<li>Deactivate and remove the lab swap file</li>\n</ul>\n<h4 id=\"theory-lab-8-memory-pressure\">Lab 8 — Memory pressure</h4><ul>\n<li>Inspect vm.swappiness</li>\n<li>Read /proc/pressure/memory</li>\n<li>Analyze a simulated high-swap scenario</li>\n<li>Investigate a sample OOM event</li>\n<li>Document safe tuning decisions</li>\n</ul>\n<h4 id=\"theory-lab-9-aws-ebs\">Lab 9 — AWS EBS</h4><ul>\n<li>Inspect an attached disposable EBS volume</li>\n<li>Identify its Linux block-device name</li>\n<li>Record filesystem and partition layout</li>\n<li>Expand a test EBS filesystem</li>\n<li>Verify capacity and performance after expansion</li>\n</ul>\n<h4 id=\"theory-lab-10-production-recovery\">Lab 10 — Production recovery</h4><ul>\n<li>Define backup RPO and RTO</li>\n<li>Create a disposable backup</li>\n<li>Verify backup integrity</li>\n<li>Restore data into an isolated environment</li>\n<li>Document recovery and incident prevention</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-19-hands-on-storage-and-swap-labs",
+          "label": "19. Hands-on storage and swap labs",
+          "depth": 2
+        },
+        {
+          "id": "theory-lab-1-linux-storage-discovery",
+          "label": "Lab 1 — Linux storage discovery",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-2-filesystem-management",
+          "label": "Lab 2 — Filesystem management",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-3-persistent-mounts",
+          "label": "Lab 3 — Persistent mounts",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-4-disk-capacity",
+          "label": "Lab 4 — Disk capacity",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-5-lvm",
+          "label": "Lab 5 — LVM",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-6-swap-fundamentals",
+          "label": "Lab 6 — Swap fundamentals",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-7-swap-configuration",
+          "label": "Lab 7 — Swap configuration",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-8-memory-pressure",
+          "label": "Lab 8 — Memory pressure",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-9-aws-ebs",
+          "label": "Lab 9 — AWS EBS",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-10-production-recovery",
+          "label": "Lab 10 — Production recovery",
+          "depth": 3
+        }
+      ]
+    },
+    "swap/masterclass/chapter-20": {
+      "markdown": "## 20. Storage and swap interview questions\n\nUse these questions to review the preceding chapters.\n\n1. What is the difference between a disk and a partition?\n\n2. What is a filesystem?\n\n3. What is a mount point?\n\n4. What is the difference between ext4 and XFS?\n\n5. What does lsblk show?\n\n6. What is the difference between df and du?\n\n7. What are inodes?\n\n8. What is inode exhaustion?\n\n9. What is LVM?\n\n10. What is the difference between PV, VG and LV?\n\n11. What is swap memory?\n\n12. Does swap increase physical RAM?\n\n13. What is the difference between swap occupancy and swapping activity?\n\n14. What is vm.swappiness?\n\n15. What is the difference between swap file and swap partition?\n\n16. What is swap priority?\n\n17. What is an OOM killer?\n\n18. Can a Docker container be OOM-killed while the host has free RAM?\n\n19. What is the purpose of /etc/fstab?\n\n20. Why use filesystem UUIDs in fstab?\n\n21. What is Amazon EBS?\n\n22. What happens when an EBS volume is enlarged?\n\n23. Can XFS be shrunk?\n\n24. What is the difference between IOPS and throughput?\n\n25. What is the difference between a snapshot and a backup?\n\n26. Why should swap be used carefully on EC2?\n\n27. How would you investigate No space left on device?",
+      "html": "<h3 id=\"theory-20-storage-and-swap-interview-questions\">20. Storage and swap interview questions</h3><p>Use these questions to review the preceding chapters.</p>\n<ol>\n<li><p>What is the difference between a disk and a partition?</p>\n</li>\n<li><p>What is a filesystem?</p>\n</li>\n<li><p>What is a mount point?</p>\n</li>\n<li><p>What is the difference between ext4 and XFS?</p>\n</li>\n<li><p>What does lsblk show?</p>\n</li>\n<li><p>What is the difference between df and du?</p>\n</li>\n<li><p>What are inodes?</p>\n</li>\n<li><p>What is inode exhaustion?</p>\n</li>\n<li><p>What is LVM?</p>\n</li>\n<li><p>What is the difference between PV, VG and LV?</p>\n</li>\n<li><p>What is swap memory?</p>\n</li>\n<li><p>Does swap increase physical RAM?</p>\n</li>\n<li><p>What is the difference between swap occupancy and swapping activity?</p>\n</li>\n<li><p>What is vm.swappiness?</p>\n</li>\n<li><p>What is the difference between swap file and swap partition?</p>\n</li>\n<li><p>What is swap priority?</p>\n</li>\n<li><p>What is an OOM killer?</p>\n</li>\n<li><p>Can a Docker container be OOM-killed while the host has free RAM?</p>\n</li>\n<li><p>What is the purpose of /etc/fstab?</p>\n</li>\n<li><p>Why use filesystem UUIDs in fstab?</p>\n</li>\n<li><p>What is Amazon EBS?</p>\n</li>\n<li><p>What happens when an EBS volume is enlarged?</p>\n</li>\n<li><p>Can XFS be shrunk?</p>\n</li>\n<li><p>What is the difference between IOPS and throughput?</p>\n</li>\n<li><p>What is the difference between a snapshot and a backup?</p>\n</li>\n<li><p>Why should swap be used carefully on EC2?</p>\n</li>\n<li><p>How would you investigate No space left on device?</p>\n</li>\n</ol>\n",
+      "headings": [
+        {
+          "id": "theory-20-storage-and-swap-interview-questions",
+          "label": "20. Storage and swap interview questions",
+          "depth": 2
+        }
+      ]
+    },
+    "swap/masterclass/chapter-21": {
+      "markdown": "## 21. Essential command reference\n\n| Category             | Commands                              |\n| -------------------- | ------------------------------------- |\n| Disks and partitions | `lsblk`, `fdisk -l`, `blkid`          |\n| Filesystems          | `df -Th`, `findmnt`, `lsblk -f`       |\n| Mount management     | `mount`, `umount`, `findmnt --verify` |\n| Disk capacity        | `df -h`, `du -sh`, `find`             |\n| Inodes               | `df -i`                               |\n| Open deleted files   | `lsof +L1`                            |\n| LVM                  | `pvs`, `vgs`, `lvs`, `lvextend`       |\n| Memory               | `free -h`, `/proc/meminfo`            |\n| Swap status          | `swapon --show`, `/proc/swaps`        |\n| Swap creation        | `mkswap`, `swapon`                    |\n| Swap removal         | `swapoff`                             |\n| Swap tuning          | `sysctl vm.swappiness`                |\n| Memory activity      | `vmstat`                              |\n| Memory pressure      | `/proc/pressure/memory`               |\n| OOM events           | `journalctl -k`                       |\n| Storage performance  | `iostat -xz`, `pidstat -d`            |\n| EBS partition growth | `growpart`                            |\n| ext4 growth          | `resize2fs`                           |\n| XFS growth           | `xfs_growfs`                          |\n| LVM PV growth        | `pvresize`                            |",
+      "html": "<h3 id=\"theory-21-essential-command-reference\">21. Essential command reference</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Category</th>\n<th>Commands</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Disks and partitions</td>\n<td><code>lsblk</code>, <code>fdisk -l</code>, <code>blkid</code></td>\n</tr>\n<tr>\n<td>Filesystems</td>\n<td><code>df -Th</code>, <code>findmnt</code>, <code>lsblk -f</code></td>\n</tr>\n<tr>\n<td>Mount management</td>\n<td><code>mount</code>, <code>umount</code>, <code>findmnt --verify</code></td>\n</tr>\n<tr>\n<td>Disk capacity</td>\n<td><code>df -h</code>, <code>du -sh</code>, <code>find</code></td>\n</tr>\n<tr>\n<td>Inodes</td>\n<td><code>df -i</code></td>\n</tr>\n<tr>\n<td>Open deleted files</td>\n<td><code>lsof +L1</code></td>\n</tr>\n<tr>\n<td>LVM</td>\n<td><code>pvs</code>, <code>vgs</code>, <code>lvs</code>, <code>lvextend</code></td>\n</tr>\n<tr>\n<td>Memory</td>\n<td><code>free -h</code>, <code>/proc/meminfo</code></td>\n</tr>\n<tr>\n<td>Swap status</td>\n<td><code>swapon --show</code>, <code>/proc/swaps</code></td>\n</tr>\n<tr>\n<td>Swap creation</td>\n<td><code>mkswap</code>, <code>swapon</code></td>\n</tr>\n<tr>\n<td>Swap removal</td>\n<td><code>swapoff</code></td>\n</tr>\n<tr>\n<td>Swap tuning</td>\n<td><code>sysctl vm.swappiness</code></td>\n</tr>\n<tr>\n<td>Memory activity</td>\n<td><code>vmstat</code></td>\n</tr>\n<tr>\n<td>Memory pressure</td>\n<td><code>/proc/pressure/memory</code></td>\n</tr>\n<tr>\n<td>OOM events</td>\n<td><code>journalctl -k</code></td>\n</tr>\n<tr>\n<td>Storage performance</td>\n<td><code>iostat -xz</code>, <code>pidstat -d</code></td>\n</tr>\n<tr>\n<td>EBS partition growth</td>\n<td><code>growpart</code></td>\n</tr>\n<tr>\n<td>ext4 growth</td>\n<td><code>resize2fs</code></td>\n</tr>\n<tr>\n<td>XFS growth</td>\n<td><code>xfs_growfs</code></td>\n</tr>\n<tr>\n<td>LVM PV growth</td>\n<td><code>pvresize</code></td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-21-essential-command-reference",
+          "label": "21. Essential command reference",
+          "depth": 2
+        }
+      ]
+    },
+    "swap/masterclass/chapter-22": {
+      "markdown": "## 22. Final capstone — Production EC2 storage and swap architecture\n\n### Project objective\n\nDesign and operate a Linux EC2 server with reliable application storage, monitored memory, appropriately configured swap, and a tested recovery procedure.\n\n### Architecture\n\n```\n                      AWS EC2\n                         |\n              +----------+----------+\n              |                     |\n          Linux RAM              EBS storage\n              |                     |\n       Memory management      +------+------+\n              |               |             |\n          Page cache       Root volume    Data volume\n              |               |             |\n       Swap (if enabled)   Operating OS   Application data\n              |                             |\n       Memory monitoring             Filesystem / LVM\n              |                             |\n              +--------------+--------------+\n                             |\n                       CloudWatch\n                             |\n                    Alerts and dashboards\n                             |\n                       Backup system\n                             |\n                    Verified restore test\n```\n\n### Project requirements\n\n1. Launch a disposable EC2 instance.\n2. Inspect available RAM, swap, disks, and filesystems.\n3. Attach a separate test EBS data volume.\n4. Create a filesystem or LVM layout on the confirmed empty test volume.\n5. Mount it at `/data`.\n6. Configure persistent mounting and validate the configuration.\n7. Create a small swap file if appropriate for the test workload.\n8. Monitor swap activity using `vmstat`.\n9. Monitor memory pressure using PSI.\n10. Inspect disk I/O using `iostat`.\n11. Expand the test EBS volume.\n12. Extend the required Linux storage layers.\n13. Create a backup or snapshot using an appropriate consistency method.\n14. Restore a sample file or application dataset.\n15. Configure monitoring for filesystem capacity, memory pressure, and storage errors.\n\n### Production readiness criteria\n\nA successful implementation should demonstrate that you can safely identify storage devices, distinguish filesystem capacity from I/O performance, manage swap without causing memory exhaustion, expand EBS volumes correctly, diagnose storage-related application failures, and recover data from a verified backup.\n\n**Key engineering principle:** Storage reliability is not just about having enough disk space, and memory reliability is not just about having enough swap. Both require understanding workload behavior, capacity, performance, isolation, observability, and recoverability.\n\n**Next module: Module 24 — Linux Troubleshooting & Incident Response** — combining Linux networking, processes, memory, storage, kernel, logs, services, and security knowledge to investigate complex production incidents.",
+      "html": "<h3 id=\"theory-22-final-capstone-production-ec2-storage-and-swap-architecture\">22. Final capstone — Production EC2 storage and swap architecture</h3><h4 id=\"theory-project-objective\">Project objective</h4><p>Design and operate a Linux EC2 server with reliable application storage, monitored memory, appropriately configured swap, and a tested recovery procedure.</p>\n<h4 id=\"theory-architecture\">Architecture</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>                      AWS EC2\n                         |\n              +----------+----------+\n              |                     |\n          Linux RAM              EBS storage\n              |                     |\n       Memory management      +------+------+\n              |               |             |\n          Page cache       Root volume    Data volume\n              |               |             |\n       Swap (if enabled)   Operating OS   Application data\n              |                             |\n       Memory monitoring             Filesystem / LVM\n              |                             |\n              +--------------+--------------+\n                             |\n                       CloudWatch\n                             |\n                    Alerts and dashboards\n                             |\n                       Backup system\n                             |\n                    Verified restore test\n</code></pre></figure>\n<h4 id=\"theory-project-requirements\">Project requirements</h4><ol>\n<li>Launch a disposable EC2 instance.</li>\n<li>Inspect available RAM, swap, disks, and filesystems.</li>\n<li>Attach a separate test EBS data volume.</li>\n<li>Create a filesystem or LVM layout on the confirmed empty test volume.</li>\n<li>Mount it at <code>/data</code>.</li>\n<li>Configure persistent mounting and validate the configuration.</li>\n<li>Create a small swap file if appropriate for the test workload.</li>\n<li>Monitor swap activity using <code>vmstat</code>.</li>\n<li>Monitor memory pressure using PSI.</li>\n<li>Inspect disk I/O using <code>iostat</code>.</li>\n<li>Expand the test EBS volume.</li>\n<li>Extend the required Linux storage layers.</li>\n<li>Create a backup or snapshot using an appropriate consistency method.</li>\n<li>Restore a sample file or application dataset.</li>\n<li>Configure monitoring for filesystem capacity, memory pressure, and storage errors.</li>\n</ol>\n<h4 id=\"theory-production-readiness-criteria\">Production readiness criteria</h4><p>A successful implementation should demonstrate that you can safely identify storage devices, distinguish filesystem capacity from I/O performance, manage swap without causing memory exhaustion, expand EBS volumes correctly, diagnose storage-related application failures, and recover data from a verified backup.</p>\n<p><strong>Key engineering principle:</strong> Storage reliability is not just about having enough disk space, and memory reliability is not just about having enough swap. Both require understanding workload behavior, capacity, performance, isolation, observability, and recoverability.</p>\n<p><strong>Next module: Module 24 — Linux Troubleshooting &amp; Incident Response</strong> — combining Linux networking, processes, memory, storage, kernel, logs, services, and security knowledge to investigate complex production incidents.</p>\n",
+      "headings": [
+        {
+          "id": "theory-22-final-capstone-production-ec2-storage-and-swap-architecture",
+          "label": "22. Final capstone — Production EC2 storage and swap architecture",
+          "depth": 2
+        },
+        {
+          "id": "theory-project-objective",
+          "label": "Project objective",
+          "depth": 3
+        },
+        {
+          "id": "theory-architecture",
+          "label": "Architecture",
+          "depth": 3
+        },
+        {
+          "id": "theory-project-requirements",
+          "label": "Project requirements",
+          "depth": 3
+        },
+        {
+          "id": "theory-production-readiness-criteria",
+          "label": "Production readiness criteria",
+          "depth": 3
+        }
+      ]
+    }
+  }
+}

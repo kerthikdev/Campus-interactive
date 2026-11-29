@@ -1,0 +1,9 @@
+.cron-builder { border: 1px solid var(--line-strong); border-radius: 8px; padding: 14px; margin-block: 16px; min-width: 0; background: var(--card); }
+.cron-builder h3 { margin-top: 0; }
+.cron-builder__fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.cron-builder__fields label { display: grid; gap: 4px; font-size: 12px; font-weight: 700; min-width: 0; }
+.cron-builder__fields label:last-child { grid-column: 1 / -1; }
+.cron-builder__fields :is(input, select) { min-width: 0; width: 100%; padding: 6px; min-height: 40px; border: 1px solid var(--line-strong); border-radius: 5px; background: var(--sheet); color: var(--ink); font: inherit; }
+.cron-builder__fields :is(input, select):focus-visible { outline: 2px solid var(--green-ink); outline-offset: 2px; }
+.cron-builder p { font-size: 12px; color: var(--muted); }
+@media (max-width: 540px) { .cron-builder__fields { grid-template-columns: 1fr 1fr; } .cron-builder__fields label:first-child { grid-column: 1 / -1; } }

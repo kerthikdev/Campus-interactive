@@ -16,6 +16,9 @@ export const store = {
   set(key, value) {
     try {
       localStorage.setItem(PREFIX + key, JSON.stringify(value));
+      if (/^(theory-read|lab-progress|project-checks|project-progress|quiz-best|quiz-attempt:|journey-lab:|theory-module:)/.test(key)) {
+        queueMicrotask(() => window.dispatchEvent(new Event('linux-practice-progress')));
+      }
     } catch {}
   },
 };

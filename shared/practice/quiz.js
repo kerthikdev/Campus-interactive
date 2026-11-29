@@ -20,19 +20,32 @@ export function questionMarkup(question, order) {
   </form>`;
 }
 
-export function mountQuiz(box, { id, title, banks, progress }) {
-  const original = selectQuestions(banks, id === 'all' ? 12 : 15);
-  const results = new Map();
-  let queue = original;
-  let cursor = 0;
+export function mountQuiz(box, { id, title, banks, progress, topicTitles, attemptStore }) {
+  const key = 'quiz-attempt:' + id;
+  const saved = attemptStore?.get(key, null);
+  const questions = new Map(banks.flatMap(bank => bank.questions.map(question => [question.id, question])));
+  const restore = ids => Array.isArray(ids) && ids.length && ids.every(question => questions.has(question))
+    ? ids.map(question => questions.get(question)) : null;
+  const restored = restore(saved?.original);
+  const original = restored || selectQuestions(banks, id === 'all' ? 12 : 15);
+  const results = new Map(restored && Array.isArray(saved.results) ? saved.results : []);
+  const topicByQuestion = new Map(banks.flatMap(bank => bank.questions.map(question => [question.id, bank.topic])));
+  let queue = (restored && restore(saved.queue)) || original;
+  let cursor = restored && Number.isInteger(saved.cursor) ? Math.min(queue.length - 1, Math.max(0, saved.cursor)) : 0;
+  const saveAttempt = () => attemptStore?.set(key, {
+    original: original.map(question => question.id), queue: queue.map(question => question.id),
+    cursor, results: [...results],
+  });
 
   function showQuestion(focus = false) {
+    saveAttempt();
     const question = queue[cursor];
     const order = shuffle(question.options.map((_, i) => i));
     box.innerHTML = `<article class="card practice-sheet">
       <a href="#/practice/quiz">← All quizzes</a>
       <header class="practice-sheet__heading"><h2>${esc(title)}</h2>
         <span class="practice-meta">Question ${cursor + 1} / ${queue.length}</span></header>
+      ${topicTitles ? `<progress class="practice-quiz-progress" value="${cursor}" max="${queue.length}" aria-label="Questions answered"></progress>` : ''}
       ${questionMarkup(question, order)}
     </article>`;
     const form = box.querySelector('form');
@@ -72,20 +85,28 @@ export function mountQuiz(box, { id, title, banks, progress }) {
   function showScore() {
     const score = scoreQuiz(original, results);
     progress.saveQuiz(id, score);
+    attemptStore?.set(key, null);
     const best = progress.quiz()[id] ?? score;
     queue = original.filter(({ id: question }) => !results.get(question));
+    const weakTopics = [...new Set(queue.map(question => topicByQuestion.get(question.id)))];
     box.innerHTML = `<article class="card practice-sheet">
       <a href="#/practice/quiz">← All quizzes</a>
       <h2 tabindex="-1">${esc(title)}</h2>
       <p class="practice-score">${score.correct} / ${score.total} · ${score.percent}%</p>
       <p>${score.passed ? 'Passed' : 'Pass mark: 70%'} · Best: ${Math.round(100 * best.correct / best.total)}%</p>
+      ${topicTitles && weakTopics.length ? `<h3>Topics to revisit</h3><ul>
+        ${weakTopics.map(topic => `<li><a href="#/practice/theory/${esc(topic)}">${esc(topicTitles.get(topic) ?? topic)}</a></li>`).join('')}
+      </ul>` : ''}
       <div class="practice-actions">${queue.length ? `<button class="btn btn--primary" data-retry>Retry ${queue.length} missed</button>` : ''}
         <button class="btn" data-restart>New attempt</button></div>
     </article>`;
     box.querySelector('h2').focus();
     const retry = box.querySelector('[data-retry]');
     if (retry) retry.onclick = () => { cursor = 0; showQuestion(true); };
-    box.querySelector('[data-restart]').onclick = () => mountQuiz(box, { id, title, banks, progress });
+    box.querySelector('[data-restart]').onclick = () => {
+      attemptStore?.set(key, null);
+      mountQuiz(box, { id, title, banks, progress, topicTitles, attemptStore });
+    };
   }
 
   showQuestion();

@@ -3,14 +3,49 @@ import { icon } from './icons.js';
 import { store, progress } from './store.js';
 import { CHAPTERS, LESSONS, lessonById, resolveStep } from './course.js';
 import { Stage } from './stage.js';
+import { initialSearchIndex, guideSearchIndex, rankCourseSearch } from './practice/search-index.js';
 import { createPractice } from '../../shared/practice/shell.js';
-import { labAddress, practiceHome, practiceRoute } from '../../shared/practice/model.js';
+import { labAddress, practiceRoute } from '../../shared/practice/model.js';
 import { data, legacy } from './practice/data.js';
+import { overviewHref, overviewSidebar, referenceCells, renderJourney, sectionJourney } from './practice/journey.js';
+const journeyContext = { store, learnProgress: progress, data, legacy, labDetails: new Map() };
+const journeyDetails = new Map();
+let journeyGuides;
+function loadJourneyProgress(ids) {
+  journeyGuides ??= legacy.loadTheoryGuides().then(guides => { journeyContext.guides = guides; })
+    .catch(error => { journeyGuides = undefined; throw error; });
+  return Promise.all([journeyGuides, ...ids.map(id => {
+    if (!journeyDetails.has(id)) journeyDetails.set(id, import('./practice/topic-lab-details.js')
+      .then(({ loadTopicLabDetails }) => loadTopicLabDetails(id))
+      .then(details => journeyContext.labDetails.set(id, details))
+      .catch(error => { journeyDetails.delete(id); throw error; }));
+    return journeyDetails.get(id);
+  })]);
+}
+import { withConceptOpening } from './practice/learn-opening.js';
 import { hasStepPractice, isLateCourseSection } from './lesson-practice-links.js';
 import { theoryRouteFor } from './theory-map.js';
+import { renderCheatsheets } from './cheatsheets.js';
 import { renderPlayground, stopPlayground } from './playground.js';
 
-const renderCoursePractice = createPractice({ title: 'Linux', topics: LESSONS, store, data, legacy, playground: '#/play' });
+const renderCoursePractice = createPractice({ title: 'Linux', topics: LESSONS, store, data, legacy, playground: '#/play', async journeyLayout(box, context) {
+  box.textContent = 'Loading section progress…';
+  await loadJourneyProgress(LESSONS.map(lesson => lesson.id));
+  if (box.isConnected && !box.closest('[hidden]')) {
+    renderJourney(box, overviewSection(), LESSONS, journeyContext);
+    renderTree();
+  }
+}, catalogLayout: async (kind, box, context) => {
+  const { renderPracticeCatalog } = await import('./practice/catalog.js');
+  if (box.isConnected && !box.closest('[hidden]')) renderPracticeCatalog(kind, box, context);
+}, async topicLayout(box, context) {
+  const { renderTopicLabs } = await import('./practice/topic-labs.js');
+  const index = LESSONS.findIndex(lesson => lesson.id === context.topic);
+  if (box.isConnected && !box.closest('[hidden]')) {
+    return renderTopicLabs(box, { ...context, lesson: LESSONS[index], number: index + 1,
+      previous: LESSONS[index - 1], next: LESSONS[index + 1] });
+  }
+} });
 const legacyTopics = new Set(LESSONS.map(({ id }) => id));
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -39,7 +74,7 @@ const state = {
 $('#app').innerHTML = `
 <div class="window">
   <header class="topbar">
-    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open the course menu">${icon('menu', 18)}</button>
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open the course menu" aria-controls="sidebar" aria-expanded="false">${icon('menu', 18)}<span>Sections</span></button>
     <a class="brand" href="../#/devops" title="Back to dashboard" aria-label="Back to dashboard">
       <svg class="logo logo--term" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect x="2.5" y="4.5" width="27" height="23" rx="4" class="lt-bg"/><path d="M8 12l5 4-5 4" class="lt-prompt"/><path d="M15.5 21h8" class="lt-cursor"/></svg>
       <span>Learn <mark>Linux</mark></span>
@@ -60,6 +95,7 @@ $('#app').innerHTML = `
     </div>
   </header>
 
+  <nav class="section-mode" id="section-mode" aria-label="Section activities" hidden></nav>
   <div class="layout" id="layout">
     <div class="scrim" id="scrim"></div>
     <aside class="sidebar" id="sidebar">
@@ -67,6 +103,8 @@ $('#app').innerHTML = `
         <span class="sidebar__title">${icon('folder', 16)} Course</span>
         <span class="muted small">${LESSONS.length} sections</span>
       </div>
+      <button type="button" class="btn btn--sm" id="close-sections" hidden>Close sections</button>
+      <input id="overview-search" type="search" placeholder="Find a section" aria-label="Find a section" hidden>
       <nav class="tree" id="tree"></nav>
       <button class="progress-box" id="progress-box">
         <span>Progress</span><span id="progress-count"></span>${icon('chevron', 14)}
@@ -140,6 +178,7 @@ $('#app').innerHTML = `
           <details class="card learn-card" id="learn-checklist">
             <summary class="eyebrow">You’ll learn</summary>
             <ul class="checklist" id="learn-list"></ul>
+            <nav class="section-next" id="section-next" aria-label="Continue this section" hidden></nav>
             <a class="btn btn--sm learn-practice" id="learn-practice" href="#/practice">Practice this step</a>
             <a class="btn btn--sm learn-practice" id="learn-theory" href="#/practice/theory" hidden>Read theory</a>
           </details>
@@ -156,10 +195,10 @@ $('#app').innerHTML = `
   </div>
 </div>
 
-<div class="modal" id="search-modal" hidden>
+<div class="modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search Linux course" hidden>
   <div class="modal__panel" role="dialog" aria-label="Search">
-    <div class="modal__search">${icon('search', 17)}<input id="search-input" placeholder="Search topics & commands…" autocomplete="off" /><kbd>Esc</kbd></div>
-    <ul class="results" id="search-results"></ul>
+    <div class="modal__search">${icon('search', 17)}<input id="search-input" role="combobox" aria-expanded="true" aria-controls="search-results" aria-autocomplete="list" aria-label="Search Linux course" placeholder="Search topics & commands…" autocomplete="off" /><kbd>Esc</kbd></div>
+    <ul class="results" id="search-results" role="listbox" aria-label="Matches"></ul>
   </div>
 </div>`;
 
@@ -224,7 +263,24 @@ $('#theme-btn').onclick = () => setTheme(document.documentElement.dataset.theme 
 
 // ---------------------------------------------------------------- sidebar
 
+function overviewSection() {
+  const requested = /^#\/practice\/section\/([\w-]+)$/.exec(location.hash)?.[1];
+  return (lessonById(requested) ?? lessonById(store.get('overview-section', null)) ?? LESSONS[0]).id;
+}
+
 function renderTree() {
+  const overview = document.body.classList.contains('view-section-overview');
+  const search = $('#overview-search');
+  search.hidden = !overview;
+  $('#close-sections').hidden = !document.body.classList.contains('section-sidebar-overlay');
+  $('#sidebar .sidebar__head').hidden = overview;
+  $('#progress-box').hidden = overview;
+  if (overview) {
+    const selected = state.sectionId || overviewSection();
+    $('#tree').innerHTML = overviewSidebar(LESSONS, selected, journeyContext, search.value);
+    if (!search.value) $('#tree [aria-current="page"]')?.scrollIntoView({ block: 'nearest' });
+    return;
+  }
   const done = progress.all();
   const isDone = (l) => (done[l.id] ?? -1) >= l.steps.length - 1;
   // one folder per section; inside: Overview + the section's "what you learn" items,
@@ -235,16 +291,18 @@ function renderTree() {
     const subtopics = ch.items.filter(([label]) => label !== 'Recap');
     const itemsDone = subtopics.filter(([, st]) => reached >= st).length;
     const open = state.open[ch.id];
-    const here = state.lesson?.id === l.id;
+    const inPractice = state.view === 'practice';
+    const here = (inPractice ? state.sectionId : state.lesson?.id) === l.id;
     return `
       <div class="chapter ${open ? 'is-open' : ''} ${here ? 'is-here' : ''}">
         <button class="chapter__btn" data-chapter="${ch.id}" aria-expanded="${!!open}">
           ${icon('chevron', 14, 'chev')}
           <span class="folder" style="--folder:${ch.color}">${icon('folder', 17)}</span>
-          <span class="chapter__name">${ch.number}. ${esc(ch.title)}</span>
+          <span class="chapter__name" title="${esc(ch.title)}">${ch.number}. ${esc(ch.title)}</span>
           <span class="chapter__count">${isDone(l) ? icon('check', 12) : `${itemsDone}/${subtopics.length}`}</span>
         </button>
         <ul class="chapter__lessons">
+          ${inPractice ? `<li><a class="lesson-link" href="#/practice/section/${l.id}">${icon('book', 14)}<span>Section practice</span></a></li>` : ''}
           <li><a href="#/${l.id}/1" class="lesson-link ${here && state.step === 0 ? 'is-active' : ''} ${l.outline ? 'is-stub' : ''}">${icon('book', 14)}<span>Overview</span></a></li>
           ${ch.items.map(([label, st]) => `
             <li><a href="#/${l.id}/${st + 1}" class="lesson-link ${here && state.step === st ? 'is-active' : ''} ${reached >= st ? 'is-done' : ''} ${l.outline ? 'is-stub' : ''}">
@@ -257,10 +315,20 @@ function renderTree() {
   $('#tree .chapter.is-here')?.scrollIntoView({ block: 'nearest' });
 }
 
+$('#overview-search').addEventListener('input', renderTree);
 $('#tree').addEventListener('click', (e) => {
+  if (e.target.closest('.overview-sidebar__item')) closeDrawer();
   const btn = e.target.closest('[data-chapter]');
   if (btn) {
     const id = btn.dataset.chapter;
+    if (state.sectionMode && id !== state.sectionId) {
+      const activity = sectionJourney(lessonById(id), journeyContext).activities.find(item => item.title === state.sectionMode);
+      if (activity?.href) {
+        closeDrawer();
+        location.hash = activity.href;
+        return;
+      }
+    }
     state.open[id] = !state.open[id];
     store.set('open', state.open);
     renderTree();
@@ -277,9 +345,28 @@ $('#progress-box').onclick = () => {
   }
 };
 
-const closeDrawer = () => document.body.classList.remove('drawer-open');
-$('#menu-btn').onclick = () => document.body.classList.toggle('drawer-open');
-$('#scrim').onclick = closeDrawer;
+const closeDrawer = () => {
+  const wasOpen = document.body.classList.contains('drawer-open');
+  document.body.classList.remove('drawer-open');
+  const trigger = $('#section-sidebar-toggle');
+  trigger?.setAttribute('aria-expanded', 'false');
+  if (wasOpen && trigger && !trigger.closest('[hidden]')) trigger.focus({ preventScroll: true });
+  $('#menu-btn').setAttribute('aria-expanded', 'false');
+};
+$('#menu-btn').onclick = () => {
+  const open = document.body.classList.toggle('drawer-open');
+  $('#menu-btn').setAttribute('aria-expanded', String(open));
+  if (open && document.body.classList.contains('view-section-overview')) $('#overview-search').focus();
+};
+$('#scrim').onclick = $('#close-sections').onclick = closeDrawer;
+$('#sidebar').addEventListener('keydown', event => {
+  if (event.key !== 'Tab' || !document.body.matches('.section-sidebar-overlay.drawer-open')) return;
+  const items = [...$('#sidebar').querySelectorAll('button, input, a[href]')].filter(item => item.getClientRects().length);
+  const first = items[0], last = items.at(-1);
+  if (event.shiftKey ? event.target !== first : event.target !== last) return;
+  event.preventDefault();
+  (event.shiftKey ? last : first)?.focus();
+});
 
 // ---------------------------------------------------------------- lesson
 
@@ -289,6 +376,7 @@ function openLesson(lesson, step) {
   if (changed || nextStep !== state.step) $('#layout').scrollTop = 0;
   state.lesson = lesson;
   state.step = nextStep;
+  store.set("learn-position:" + lesson.id, nextStep);
   if (changed) {
     state.open[lesson.chapter.id] = true;
     stage.load(lesson);
@@ -378,7 +466,7 @@ function renderStep() {
   const l = state.lesson;
   if (!l) return;
   const i = state.step;
-  const s = resolveStep(l, i);
+  const s = withConceptOpening(resolveStep(l, i), l.id, i);
   const practice = $('#learn-practice');
   practice.href = labAddress(null, { topic: l.id, step: i + 1 });
   practice.hidden = isLateCourseSection(l.id);
@@ -387,7 +475,7 @@ function renderStep() {
       if (state.lesson === l && state.step === i) practice.hidden = !matches;
     }).catch(() => {});
   }
-  const route = theoryRouteFor(l.id, s);
+  const route = theoryRouteFor(l.id, s, i);
   const theory = $('#learn-theory');
   theory.hidden = !route;
   if (route) theory.href = route;
@@ -406,10 +494,14 @@ function renderStep() {
   // guide
   const n = l.steps.length;
   const tag = $('#g-tag');
-  tag.className = `tag tag--${s.tag}`;
-  tag.textContent = TAGS[s.tag] || s.tag;
+  const openingTag = s.openingPreview ? 'setup' : s.tag;
+  tag.className = `tag tag--${openingTag}`;
+  tag.textContent = s.openingPreview ? 'Concept' : TAGS[s.tag] || s.tag;
   $('#g-title').textContent = hasBeatControls ? 'Lesson notes' : s.title;
-  let body = s.body.map((p) => `<p>${p}</p>`).join('');
+  const relatesToMistake = text => /fails|denied|missing|reject|typo/i.test(text);
+  const paragraphs = s.openingPreview ? [s.openingPreview.caption, ...s.body.filter(text => !relatesToMistake(text))] : s.body;
+  let body = paragraphs.map(text => `<p>${text}</p>`).join('');
+  if (s.openingPreview) body += `<details class="command-guide"><summary>Common mistake</summary><p>${s.caption}</p>${s.body.filter(relatesToMistake).map(text => `<p>${text}</p>`).join('')}</details>`;
   if (s.callout) {
     const c = CALLOUTS[s.callout.type] || CALLOUTS.key;
     body += `<div class="callout callout--${s.callout.type}"><span class="callout__icon">${icon(c.icon, 15)}</span><div><span class="eyebrow">${c.label}</span><div class="callout__text">${s.callout.text}</div></div></div>`;
@@ -429,12 +521,26 @@ function renderStep() {
   bodyEl.classList.add('fade-in');
 
   const atEnd = i === n - 1;
-  const nextLesson = LESSONS[LESSONS.indexOf(l) + 1];
+  const nextActivity = atEnd && (sectionJourney(l, journeyContext).activities.slice(1).find(activity => !activity.done && activity.href)
+    ?? sectionJourney(l, journeyContext).activities[1]);
+  const sectionNext = $('#section-next');
+  sectionNext.hidden = !atEnd;
+  if (atEnd) {
+    const id = esc(l.id);
+    const quiz = data.quiz.some(bank => bank.topic === l.id);
+    sectionNext.innerHTML = `<a class="btn btn--sm" href="#/practice/theory/${id}">Theory</a>
+      <a class="btn btn--sm" href="#/practice/lab?topic=${id}">Lab</a>
+      ${quiz ? `<a class="btn btn--sm" href="#/practice/quiz/${id}">Quiz</a>` : ''}`;
+  }
   const nextLabel = atEnd
-    ? nextLesson ? `Next lesson` : 'Finish'
+    ? 'Next: ' + nextActivity.title
     : `Next: ${l.steps[i + 1].short}`;
-  for (const id of ['#next-btn', '#m-next']) $(id).innerHTML = `<span>${esc(nextLabel)}</span>${icon('right', 15)}`;
-  for (const id of ['#back-btn', '#m-back']) $(id).disabled = i === 0;
+  for (const id of ['#next-btn', '#m-next']) {
+    const button = $(id);
+    button.innerHTML = `<span>${esc(nextLabel)}</span>${icon('right', 15)}`;
+    button.onclick = nextActivity ? () => { location.hash = nextActivity.href; } : () => go(1);
+  }
+  for (const id of ['#back-btn', '#m-back']) $(id).disabled = i === 0 && l === LESSONS[0];
 
   // stepper
   const reached = progress.reached(l.id);
@@ -463,11 +569,14 @@ function go(delta) {
     if (next) location.hash = `#/${next.id}/1`;
     return;
   }
-  if (target < 0) return;
+  if (target < 0) {
+    const previous = LESSONS[LESSONS.indexOf(l) - 1];
+    if (previous) location.hash = `#/${previous.id}/${previous.steps.length}`;
+    return;
+  }
   location.hash = `#/${l.id}/${target + 1}`;
 }
 
-$('#next-btn').onclick = $('#m-next').onclick = () => go(1);
 $('#back-btn').onclick = $('#m-back').onclick = () => go(-1);
 $('#stepper').addEventListener('click', (e) => {
   const b = e.target.closest('[data-step]');
@@ -501,66 +610,19 @@ $('#reader-switch').onchange = (event) => {
 
 const VIEWS = ['practice', 'play', 'cheats'];
 
-// [title, lesson to link, rows]
-const CHEATS = [
-  ['Navigation & files', 'commands', [
-    ['pwd', 'print working directory'], ['ls -lah', 'list all, long, human sizes'], ['cd - / cd ~', 'previous dir / home'],
-    ['mkdir -p a/b/c', 'make nested directories'], ['cp -r src dst', 'copy a directory'], ['mv old new', 'move or rename'],
-    ['rm -i file', 'delete, ask first'], ['find . -name "*.log"', 'search by name'],
-  ]],
-  ['Viewing text', 'text', [
-    ['cat / less file', 'print / page through'], ['head -n 20 / tail -f', 'first lines / follow growth'], ['grep -rn "error" .', 'search recursively with line numbers'],
-    ['cut -d: -f1 /etc/passwd', 'pick a field'], ['sort | uniq -c', 'count duplicates'], ["awk '{print $1}'", 'print a column'], ["sed -i 's/a/b/g' f", 'replace in place'],
-  ]],
-  ['Users & permissions', 'permissions', [
-    ['sudo useradd -m -s /bin/bash bob', 'create a user'], ['sudo passwd bob', 'set password'], ['sudo usermod -aG docker bob', 'add to a group'],
-    ['id bob / groups bob', 'show ids & groups'], ['chmod 640 file', 'rw- r-- ---'], ['chmod u+x script.sh', 'make executable'],
-    ['chown alice:dev file', 'change owner & group'], ['umask 022', 'default: files 644, dirs 755'],
-  ]],
-  ['Permission numbers', 'permissions', [
-    ['r / w / x', '4 / 2 / 1'], ['7', 'rwx'], ['6', 'rw-'], ['5', 'r-x'], ['4', 'r--'], ['755', 'rwxr-xr-x (dirs, scripts)'], ['644', 'rw-r--r-- (files)'], ['600', 'rw------- (private keys)'],
-  ]],
-  ['Processes & services', 'services', [
-    ['ps aux | grep nginx', 'find a process'], ['top / htop', 'live view'], ['kill PID / kill -9 PID', 'ask nicely / force'],
-    ['nice -n 10 cmd', 'run at lower priority'], ['jobs, bg, fg', 'shell job control'], ['systemctl status nginx', 'service state'],
-    ['systemctl enable --now nginx', 'start + start at boot'], ['journalctl -u nginx -f', 'follow service logs'],
-  ]],
-  ['Packages', 'packages', [
-    ['apt update && apt upgrade', 'Debian / Ubuntu'], ['apt install nginx', 'install'], ['apt remove / purge', 'remove (+config)'],
-    ['dnf install nginx', 'Fedora / RHEL'], ['dpkg -l | grep ssl', 'installed .deb packages'], ['rpm -qa | grep ssl', 'installed .rpm packages'],
-  ]],
-  ['Disks & storage', 'filesystems', [
-    ['lsblk', 'block devices tree'], ['blkid', 'UUIDs & fs types'], ['df -h', 'free space per filesystem'], ['du -sh *', 'size of each item'],
-    ['mount /dev/sdb1 /data', 'attach a filesystem'], ['/etc/fstab', 'mounts at boot'], ['pvcreate · vgcreate · lvcreate', 'LVM setup'],
-    ['lvextend -r -L +10G vg/lv', 'grow LV + filesystem'], ['swapon --show', 'active swap'],
-  ]],
-  ['Networking & SSH', 'networking', [
-    ['ip a / ip r', 'addresses / routes'], ['ping -c 4 host', 'reachability'], ['ss -tulpn', 'listening ports'], ['traceroute host', 'path to host'],
-    ['dig example.com', 'DNS lookup'], ['curl -I https://site', 'HTTP headers'], ['ssh-keygen -t ed25519', 'make a key pair'],
-    ['ssh-copy-id user@host', 'install your key'], ['scp file user@host:/tmp', 'copy over SSH'],
-  ]],
-  ['Scheduling & logs', 'scheduling', [
-    ['crontab -e', 'edit your cron jobs'], ['*/5 * * * *', 'every 5 minutes'], ['0 2 * * 0', '02:00 every Sunday'], ['at now + 1 hour', 'run once later'],
-    ['systemctl list-timers', 'systemd timers'], ['/var/log/syslog, auth.log', 'classic logs'], ['journalctl -p err -b', 'errors since boot'],
-  ]],
-  ['Monitoring & troubleshooting', 'troubleshooting', [
-    ['uptime', 'load averages'], ['free -h', 'memory & swap'], ['vmstat 1', 'CPU, memory, IO per second'], ['iostat -x 1', 'disk utilisation'],
-    ['df -h / du -sh', 'disk full?'], ['dmesg -T | tail', 'kernel messages'], ['ss -tulpn / ping / dig', 'network checks'], ['systemctl --failed', 'broken services'],
-  ]],
-];
 
 function renderOther(view) {
   const box = $('#other-view');
   if (view === 'cheats') {
-    box.innerHTML = `
-      <section class="lesson-head"><div class="lesson-head__text"><h1>Cheatsheets</h1><p class="subtitle">The commands worth keeping at your fingertips.</p></div></section>
-      <div class="cheats">${CHEATS.map(([t, lesson, rows]) => `
-        <section class="card cheat"><div class="cheat__head"><span class="eyebrow">${esc(t)}</span><a class="question__lesson" href="#/${lesson}/1">${icon('book', 12)} lesson</a></div>
-          <dl>${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-        </section>`).join('')}</div>`;
+    renderCheatsheets(box);
     return;
   }
-  if (view === 'practice') renderCoursePractice(box, practiceRoute(location.hash, { legacyTopics }));
+  if (view === 'practice') {
+    const hub = /^#\/practice\/section\/([\w-]+)$/.exec(location.hash);
+    const home = hub || /^#\/practice(?:\/home)?\/?$/.test(location.hash);
+    renderCoursePractice(box, home ? { section: 'home', parts: hub ? [hub[1]] : [], query: new URLSearchParams() }
+      : practiceRoute(location.hash, { legacyTopics }));
+  }
   else if (view === 'play') renderPlayground(box);
 }
 
@@ -572,6 +634,31 @@ function setView(view) {
   const learn = view === 'learn';
   document.body.classList.toggle('view-other', !learn);
   document.body.classList.toggle('view-practice', view === 'practice');
+  const practice = view === 'practice' ? practiceRoute(location.hash, { legacyTopics }) : null;
+  const theory = practice?.section === 'theory';
+  const [itemId] = practice?.parts ?? [];
+  const workspace = Boolean(itemId && (practice.section === 'lab'
+    ? [...data.labs, ...legacy.labs].some(lab => lab.id === itemId)
+    : practice.section === 'projects' && [...data.projects, ...legacy.projects].some(project => project.id === itemId)));
+  document.body.classList.toggle('view-practice-workspace', workspace);
+  document.body.classList.toggle('view-theory', theory);
+  const reference = view === 'cheats';
+  const journeyHome = view === 'practice' && /^#\/practice(?:\/(?:home|section\/[\w-]+))?\/?$/.test(location.hash);
+  document.body.classList.toggle('view-journey-home', journeyHome);
+  document.body.classList.toggle('view-cheats', reference);
+  document.body.classList.toggle('view-playground', view === 'play');
+  const overview = journeyHome || (view === 'practice' && Boolean(state.sectionId)
+    && ['theory', 'lab', 'projects'].includes(practice?.section));
+  document.body.classList.toggle('view-section-overview', overview);
+  $('#menu-btn').setAttribute('aria-label', overview ? 'Sections' : 'Open the course menu');
+  $('#menu-btn').classList.toggle('menu-btn--sections', overview);
+  const drawerOnly = overview && !journeyHome;
+  document.body.classList.toggle('section-sidebar-overlay', drawerOnly);
+  const focusView = (theory || reference || workspace || view === 'play') && !overview;
+  $('#sidebar').hidden = focusView;
+  $('#menu-btn').hidden = focusView || drawerOnly;
+  if (focusView || overview) closeDrawer();
+  if (reference) document.title = 'Cheatsheets — Learn Linux';
   if (view === 'practice') document.title = 'Practice — Learn Linux';
   $('#learn-view').hidden = !learn;
   $('#other-view').hidden = learn;
@@ -581,43 +668,64 @@ function setView(view) {
 document.querySelector('.tabs').addEventListener('click', (e) => {
   const t = e.target.closest('.tab');
   if (!t) return;
-  if (t.dataset.view === 'learn') location.hash = state.lesson ? `#/${state.lesson.id}/${state.step + 1}` : '#/';
-  else location.hash = t.dataset.view === 'practice' ? practiceHome(store) : `#/${t.dataset.view}`;
+  if (t.dataset.view === 'learn') location.hash = sectionJourney(lessonById(state.sectionId || store.get('last', 'basics')) ?? LESSONS[0], journeyContext).activities[0].href;
+  else location.hash = t.dataset.view === 'practice' ? '#/practice/home' : `#/${t.dataset.view}`;
 });
 
 // ---------------------------------------------------------------- search
 
-const searchIndex = LESSONS.flatMap((l) => [
-  { lesson: l, step: 0, title: l.title, meta: `${l.chapter.number}. ${l.chapter.title}`, text: `${l.title} ${l.subtitle}`.toLowerCase(), kind: 'lesson' },
-  ...(l.stub ? [] : l.steps.map((s, i) => ({ lesson: l, step: i, title: s.title, meta: `${l.title} · step ${i + 1}`, text: `${s.title} ${s.short} ${s.body.join(' ')}`.toLowerCase().replace(/<[^>]+>/g, ''), kind: 'step' }))),
-]);
+const searchIndex = initialSearchIndex(LESSONS, data, legacy);
+let guideIndex = [];
+let guideIndexRequest;
 let results = [];
 let sel = 0;
+let searchOpener;
 
 function openSearch() {
+  if ($('#search-modal').hidden) searchOpener = document.activeElement;
   $('#search-modal').hidden = false;
   $('#search-input').value = '';
   runSearch();
   $('#search-input').focus();
+  guideIndexRequest ??= legacy.loadTheoryGuides().then(guides => {
+    guideIndex = guideSearchIndex(LESSONS, guides);
+    if (!$('#search-modal').hidden) runSearch();
+  }).catch(() => { guideIndexRequest = null; });
 }
-const closeSearch = () => { $('#search-modal').hidden = true; };
+const closeSearch = () => {
+  if ($('#search-modal').hidden) return;
+  $('#search-modal').hidden = true;
+  searchOpener?.focus({ preventScroll: true });
+};
 
 function runSearch() {
-  const q = $('#search-input').value.trim().toLowerCase();
-  const words = q.split(/\s+/).filter(Boolean);
-  results = (words.length ? searchIndex.filter((r) => words.every((w) => r.text.includes(w))) : searchIndex.filter((r) => r.kind === 'lesson')).slice(0, 12);
+  const ranked = rankCourseSearch([...searchIndex, ...guideIndex], $('#search-input').value);
+  const groups = new Map();
+  for (const item of ranked) {
+    if (!groups.has(item.type)) groups.set(item.type, []);
+    groups.get(item.type).push(item);
+  }
+  results = [...groups.values()].flat();
   sel = 0;
   drawResults();
 }
 function drawResults() {
+  let type;
   $('#search-results').innerHTML = results.length
-    ? results.map((r, k) => `<li class="${k === sel ? 'is-sel' : ''}" data-k="${k}">${icon(r.kind === 'lesson' ? 'book' : 'chevron', 14)}<span class="r__title">${esc(r.title)}</span><span class="r__meta">${esc(r.meta)}</span></li>`).join('')
-    : '<li class="empty">No matches</li>';
+    ? results.map((r, k) => {
+      const heading = type === r.type ? '' : `<li class="results__group" role="presentation">${esc(r.type)}</li>`;
+      type = r.type;
+      return heading + `<li id="search-option-${k}" role="option" aria-selected="${k === sel}" class="${k === sel ? 'is-sel' : ''}" data-k="${k}">${icon('book', 14)}<span class="r__title">${esc(r.title)}</span><span class="r__meta">${esc(r.meta ?? '')}</span></li>`;
+    }).join('')
+    : '<li class="empty" role="presentation">No matches. Try a section name or command.</li>';
+  const input = $('#search-input');
+  if (results.length) input.setAttribute('aria-activedescendant', 'search-option-' + sel);
+  else input.removeAttribute('aria-activedescendant');
 }
 function pick(r) {
   if (!r) return;
   closeSearch();
-  location.hash = `#/${r.lesson.id}/${r.step + 1}`;
+  location.hash = r.href;
 }
 $('#search-open').onclick = $('#search-open-2').onclick = openSearch;
 $('#search-input').addEventListener('input', runSearch);
@@ -627,8 +735,8 @@ $('#search-results').addEventListener('click', (e) => {
 });
 $('#search-modal').addEventListener('click', (e) => { if (e.target.id === 'search-modal') closeSearch(); });
 $('#search-input').addEventListener('keydown', (e) => {
-  if (e.key === 'ArrowDown') { sel = Math.min(results.length - 1, sel + 1); drawResults(); e.preventDefault(); }
-  else if (e.key === 'ArrowUp') { sel = Math.max(0, sel - 1); drawResults(); e.preventDefault(); }
+  if (e.key === 'ArrowDown' && results.length) { sel = Math.min(results.length - 1, sel + 1); drawResults(); $('#search-option-' + sel)?.scrollIntoView({ block: 'nearest' }); e.preventDefault(); }
+  else if (e.key === 'ArrowUp' && results.length) { sel = Math.max(0, sel - 1); drawResults(); $('#search-option-' + sel)?.scrollIntoView({ block: 'nearest' }); e.preventDefault(); }
   else if (e.key === 'Enter') pick(results[sel]);
 });
 
@@ -651,13 +759,32 @@ function route() {
   if (/^#\/basics\/\d+\/\d+\/\d+$/.test(location.hash)) {
     history.replaceState(history.state, '', '#/basics/1');
   }
-  if (practiceRoute(location.hash, { legacyTopics })) {
+  if (!location.hash || location.hash === '#/') {
+    history.replaceState(history.state, '', '#/practice/home');
+  }
+  const practice = practiceRoute(location.hash, { legacyTopics });
+  if (practice) {
+    if (/^#\/practice\/section\/[\w-]+$/.test(location.hash)) {
+      store.set('overview-section', overviewSection());
+    }
+    const [part] = practice.parts;
+    const project = data.projects.find(project => project.id === part);
+    const lab = [...data.labs, ...legacy.labs].find(lab => lab.id === part);
+    const requested = practice.query.get('topic');
+    const section = practice.section === 'projects' && project ? (project.sections?.includes(requested) ? requested : project.sections?.[0])
+      : practice.section === 'lab' ? lab?.topic ?? requested
+      : practice.section === 'theory' || practice.section === 'quiz' ? part : null;
+    const mode = { theory: 'Theory', lab: 'Lab', quiz: 'Quiz', projects: 'Project' }[practice.section];
+    const attempt = mode === 'Quiz' && store.get('quiz-attempt:' + section, null);
+    updateSection(section, mode, lab?.title ?? project?.title ?? (attempt ? 'Question ' + (attempt.cursor + 1) : mode));
+    if (lab) store.set('journey-lab:' + lab.topic, lab.id);
     setView('practice');
     renderTree();
     return;
   }
   const m = /^#\/([\w-]+)(?:\/(\d+))?$/.exec(location.hash);
   if (m && VIEWS.includes(m[1])) {
+    updateSection(null);
     setView(m[1]);
     renderTree();
     return;
@@ -667,6 +794,55 @@ function route() {
   setView('learn');
   store.set('last', lesson.id);
   openLesson(lesson, step);
+  updateSection(lesson.id, "Learn", "Step " + (state.step + 1) + " · " + lesson.steps[state.step].title);
 }
+function updateSection(id, mode, position) {
+  const lesson = id && lessonById(id);
+  state.sectionId = lesson?.id;
+  state.sectionMode = lesson && mode;
+  const bar = $('#section-mode');
+  bar.hidden = !lesson;
+  document.body.classList.toggle('has-section-mode', Boolean(lesson));
+  if (!lesson) return;
+  state.open[lesson.chapter.id] = true;
+  const section = sectionJourney(lesson, journeyContext);
+  const overview = ['Theory', 'Lab', 'Project'].includes(mode);
+  bar.hidden = !overview;
+  bar.classList.toggle('section-mode--reference', overview);
+  if (!overview) return;
+  bar.innerHTML = `<button type="button" class="btn btn--sm" id="section-sidebar-toggle" aria-controls="sidebar" aria-expanded="false">☰ Sections</button><a class="section-mode__home" href="${overviewHref(id)}">← Section overview</a>
+    <strong>${esc(section.title)}</strong><div class="journey__links"></div>`;
+  $('#section-sidebar-toggle').onclick = event => {
+    if (document.body.classList.contains('drawer-open')) { closeDrawer(); return; }
+    document.body.classList.add('drawer-open');
+    event.currentTarget.setAttribute('aria-expanded', 'true');
+    $('#close-sections').focus();
+  };
+  store.set('overview-section', id);
+  paintSectionProgress();
+  loadJourneyProgress([id]).then(paintSectionProgress).catch(() => {});
+  const href = mode === 'Theory'
+    ? (location.hash.split('?')[0].split('/').length > 4 ? location.hash : section.activities[1].href)
+    : location.hash;
+  const item = { section: id, mode, title: section.title, position, href };
+  store.set('overview-recent:' + id, item);
+  const recent = store.get('journey-recent', []);
+  store.set('journey-recent', [item, ...recent.filter(entry => entry.section !== id || entry.mode !== mode)].slice(0, 4));
+}
+function paintSectionProgress() {
+  const lesson = state.sectionId && lessonById(state.sectionId);
+  if (!lesson) return;
+  const section = sectionJourney(lesson, journeyContext);
+  const links = $('#section-mode .journey__links');
+  if ($('#section-mode').hidden || !links) return;
+  const markup = referenceCells(section, state.sectionMode);
+  if (links.innerHTML !== markup && links.dataset.markup !== markup) {
+    const focused = links.contains(document.activeElement) ? document.activeElement.getAttribute('aria-current') : null;
+    links.innerHTML = markup;
+    links.dataset.markup = markup;
+    if (focused) links.querySelector('[aria-current]')?.focus({ preventScroll: true });
+  }
+}
+window.addEventListener('linux-practice-progress', paintSectionProgress);
 window.addEventListener('hashchange', route);
 route();

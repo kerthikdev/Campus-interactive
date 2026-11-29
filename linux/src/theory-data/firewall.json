@@ -1,0 +1,827 @@
+{
+  "parts": [
+    {
+      "id": "firewall-masterclass",
+      "title": "Linux Administration Masterclass",
+      "topics": [
+        {
+          "route": "firewall/masterclass/overview",
+          "title": "Linux Administration Masterclass — Module 20: Firewall Management",
+          "minutes": 1
+        },
+        {
+          "route": "firewall/masterclass/objectives",
+          "title": "What you will learn",
+          "minutes": 2
+        },
+        {
+          "route": "firewall/masterclass/chapter-1",
+          "title": "1. What is a firewall?",
+          "minutes": 3
+        },
+        {
+          "route": "firewall/masterclass/chapter-2",
+          "title": "2. TCP, UDP, ports, and connection tracking",
+          "minutes": 2
+        },
+        {
+          "route": "firewall/masterclass/chapter-3",
+          "title": "3. Linux Netfilter architecture",
+          "minutes": 2
+        },
+        {
+          "route": "firewall/masterclass/chapter-4",
+          "title": "4. UFW — Ubuntu firewall management",
+          "minutes": 4
+        },
+        {
+          "route": "firewall/masterclass/chapter-5",
+          "title": "5. firewalld — Zone-based firewall management",
+          "minutes": 3
+        },
+        {
+          "route": "firewall/masterclass/chapter-6",
+          "title": "6. nftables — Modern Linux packet filtering",
+          "minutes": 3
+        },
+        {
+          "route": "firewall/masterclass/chapter-7",
+          "title": "7. iptables — Legacy and compatibility firewall management",
+          "minutes": 2
+        },
+        {
+          "route": "firewall/masterclass/chapter-8",
+          "title": "8. Designing production firewall policies",
+          "minutes": 3
+        },
+        {
+          "route": "firewall/masterclass/chapter-9",
+          "title": "9. AWS Security Groups vs Network ACLs",
+          "minutes": 3
+        },
+        {
+          "route": "firewall/masterclass/chapter-10",
+          "title": "10. Docker firewall management",
+          "minutes": 2
+        },
+        {
+          "route": "firewall/masterclass/chapter-11",
+          "title": "11. Kubernetes network security",
+          "minutes": 2
+        },
+        {
+          "route": "firewall/masterclass/chapter-12",
+          "title": "12. Firewall logging and monitoring",
+          "minutes": 2
+        },
+        {
+          "route": "firewall/masterclass/chapter-13",
+          "title": "13. Firewall troubleshooting — Root cause analysis",
+          "minutes": 3
+        },
+        {
+          "route": "firewall/masterclass/chapter-14",
+          "title": "14. Production firewall policy lab",
+          "minutes": 2
+        },
+        {
+          "route": "firewall/masterclass/chapter-15",
+          "title": "15. Hands-on Module 20 lab tracker",
+          "minutes": 2
+        },
+        {
+          "route": "firewall/masterclass/chapter-16",
+          "title": "16. Firewall management interview questions",
+          "minutes": 1
+        },
+        {
+          "route": "firewall/masterclass/chapter-17",
+          "title": "17. Essential command reference",
+          "minutes": 1
+        },
+        {
+          "route": "firewall/masterclass/chapter-18",
+          "title": "18. Final capstone — Production firewall architecture for an AWS application",
+          "minutes": 2
+        }
+      ]
+    }
+  ],
+  "pages": {
+    "firewall/masterclass/overview": {
+      "markdown": "# Linux Administration Masterclass — Module 20: Firewall Management\n\nBeginner → Intermediate → Advanced → Production DevOps / Cloud / SRE\n\n**Firewall management** is the process of defining, implementing, monitoring, and maintaining network traffic rules that protect Linux servers, applications, containers, and cloud infrastructure.\n\nA firewall decides which network packets are permitted, rejected, dropped, or forwarded based on rules.\n\nFor a DevOps or Cloud Engineer, knowing how to open port 80 or 443 is not enough. You must understand **packet flow, stateful filtering, firewall policies, network segmentation, Docker networking, AWS security groups, and safe rule changes on remote production servers**.",
+      "html": "<h3 id=\"theory-linux-administration-masterclass-module-20-firewall-management\">Linux Administration Masterclass — Module 20: Firewall Management</h3><p>Beginner → Intermediate → Advanced → Production DevOps / Cloud / SRE</p>\n<p><strong>Firewall management</strong> is the process of defining, implementing, monitoring, and maintaining network traffic rules that protect Linux servers, applications, containers, and cloud infrastructure.</p>\n<p>A firewall decides which network packets are permitted, rejected, dropped, or forwarded based on rules.</p>\n<p>For a DevOps or Cloud Engineer, knowing how to open port 80 or 443 is not enough. You must understand <strong>packet flow, stateful filtering, firewall policies, network segmentation, Docker networking, AWS security groups, and safe rule changes on remote production servers</strong>.</p>\n",
+      "headings": [
+        {
+          "id": "theory-linux-administration-masterclass-module-20-firewall-management",
+          "label": "Linux Administration Masterclass — Module 20: Firewall Management",
+          "depth": 1
+        }
+      ]
+    },
+    "firewall/masterclass/objectives": {
+      "markdown": "## What you will learn\n\n| Section | Topic                          | Practical outcome                              |\n| ------- | ------------------------------ | ---------------------------------------------- |\n| 1       | Firewall fundamentals          | Understand packet filtering                    |\n| 2       | TCP/IP and connection tracking | Explain how rules affect traffic               |\n| 3       | Netfilter architecture         | Understand Linux firewall internals            |\n| 4       | UFW                            | Manage Ubuntu firewall rules                   |\n| 5       | firewalld                      | Manage zone-based policies                     |\n| 6       | nftables                       | Implement advanced Linux filtering             |\n| 7       | iptables                       | Understand legacy and compatibility interfaces |\n| 8       | Default-deny policies          | Design least-privilege network access          |\n| 9       | AWS firewalls                  | Configure security groups and NACLs            |\n| 10      | Docker and Kubernetes          | Secure container networking                    |\n| 11      | Firewall logging               | Investigate denied connections                 |\n| 12      | Automation                     | Manage firewall rules as code                  |\n| 13      | Production troubleshooting     | Diagnose connectivity failures                 |\n| 14      | Practical labs                 | Build real operational skills                  |\n| 15      | Interview preparation          | Explain production firewall design             |",
+      "html": "<h3 id=\"theory-what-you-will-learn\">What you will learn</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Section</th>\n<th>Topic</th>\n<th>Practical outcome</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>1</td>\n<td>Firewall fundamentals</td>\n<td>Understand packet filtering</td>\n</tr>\n<tr>\n<td>2</td>\n<td>TCP/IP and connection tracking</td>\n<td>Explain how rules affect traffic</td>\n</tr>\n<tr>\n<td>3</td>\n<td>Netfilter architecture</td>\n<td>Understand Linux firewall internals</td>\n</tr>\n<tr>\n<td>4</td>\n<td>UFW</td>\n<td>Manage Ubuntu firewall rules</td>\n</tr>\n<tr>\n<td>5</td>\n<td>firewalld</td>\n<td>Manage zone-based policies</td>\n</tr>\n<tr>\n<td>6</td>\n<td>nftables</td>\n<td>Implement advanced Linux filtering</td>\n</tr>\n<tr>\n<td>7</td>\n<td>iptables</td>\n<td>Understand legacy and compatibility interfaces</td>\n</tr>\n<tr>\n<td>8</td>\n<td>Default-deny policies</td>\n<td>Design least-privilege network access</td>\n</tr>\n<tr>\n<td>9</td>\n<td>AWS firewalls</td>\n<td>Configure security groups and NACLs</td>\n</tr>\n<tr>\n<td>10</td>\n<td>Docker and Kubernetes</td>\n<td>Secure container networking</td>\n</tr>\n<tr>\n<td>11</td>\n<td>Firewall logging</td>\n<td>Investigate denied connections</td>\n</tr>\n<tr>\n<td>12</td>\n<td>Automation</td>\n<td>Manage firewall rules as code</td>\n</tr>\n<tr>\n<td>13</td>\n<td>Production troubleshooting</td>\n<td>Diagnose connectivity failures</td>\n</tr>\n<tr>\n<td>14</td>\n<td>Practical labs</td>\n<td>Build real operational skills</td>\n</tr>\n<tr>\n<td>15</td>\n<td>Interview preparation</td>\n<td>Explain production firewall design</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-what-you-will-learn",
+          "label": "What you will learn",
+          "depth": 2
+        }
+      ]
+    },
+    "firewall/masterclass/chapter-1": {
+      "markdown": "## 1. What is a firewall?\n\nA firewall is a security control that evaluates network traffic against configured rules.\n\nFor example, a Linux server may need to permit:\n\n- HTTPS on TCP port 443.\n- HTTP on TCP port 80, if required for redirects or application access.\n- SSH on TCP port 22, but only from approved administrator addresses.\n\nIt should normally block unnecessary inbound traffic to database and internal application ports.\n\n### 1.1 Example: Web application firewall policy\n\nConsider an EC2 instance running Nginx and a Python application.\n\n**Internet clients**\n\nHTTP, HTTPS, SSH connection attempts\n\n**Firewall policy**\n\nTCP 443 — HTTPS\n\n Allow\n\nTCP 22 — Trusted IP only\n\n Conditional\n\nTCP 5432 — Public access\n\n Deny\n\nTCP 8000 — Public access\n\n Deny\n\n**Protected Linux server**\n\nNginx → Python application → database\n\nThis illustrates the principle of **least-privilege network access**: permit only the traffic necessary for the system to function.\n\n### 1.2 Firewall actions\n\n| Action | Meaning                                                   |\n| ------ | --------------------------------------------------------- |\n| ACCEPT | Permit matching packets                                   |\n| DROP   | Silently discard matching packets                         |\n| REJECT | Refuse matching traffic with an appropriate response      |\n| LOG    | Record matching traffic, subject to logging configuration |\n| DNAT   | Modify destination address or port                        |\n| SNAT   | Modify source address or port                             |\n\nA packet may pass through multiple rules, chains, tables, and network controls before reaching an application.\n\n### 1.3 DROP vs REJECT\n\n**DROP** discards traffic without sending a rejection response.\n\n**REJECT** explicitly informs the sender that the traffic was rejected, usually through an ICMP response or TCP reset where appropriate.\n\nFor an administrator troubleshooting connectivity:\n\n- DROP often looks like a timeout.\n- REJECT can result in a quicker connection failure.\n\nHowever, timeouts and connection refusals can have other causes. The observed error alone does not prove which firewall action was used.\n\n### 1.4 Types of firewalls\n\n| Firewall type                  | Primary function                                         |\n| ------------------------------ | -------------------------------------------------------- |\n| Stateless packet filter        | Evaluate packets without tracking connection state       |\n| Stateful firewall              | Track connections and apply rules using connection state |\n| Host firewall                  | Protect a particular operating system                    |\n| Network firewall               | Filter traffic across network boundaries                 |\n| Web Application Firewall (WAF) | Inspect HTTP-related application-layer traffic           |\n| Cloud security group           | Control traffic to supported cloud resources             |\n\nA Linux host firewall and a web application firewall solve different problems.\n\nFor example, allowing TCP 443 does not protect an application from SQL injection or malicious HTTP requests.",
+      "html": "<h3 id=\"theory-1-what-is-a-firewall\">1. What is a firewall?</h3><p>A firewall is a security control that evaluates network traffic against configured rules.</p>\n<p>For example, a Linux server may need to permit:</p>\n<ul>\n<li>HTTPS on TCP port 443.</li>\n<li>HTTP on TCP port 80, if required for redirects or application access.</li>\n<li>SSH on TCP port 22, but only from approved administrator addresses.</li>\n</ul>\n<p>It should normally block unnecessary inbound traffic to database and internal application ports.</p>\n<h4 id=\"theory-1-1-example-web-application-firewall-policy\">1.1 Example: Web application firewall policy</h4><p>Consider an EC2 instance running Nginx and a Python application.</p>\n<p><strong>Internet clients</strong></p>\n<p>HTTP, HTTPS, SSH connection attempts</p>\n<p><strong>Firewall policy</strong></p>\n<p>TCP 443 — HTTPS</p>\n<p> Allow</p>\n<p>TCP 22 — Trusted IP only</p>\n<p> Conditional</p>\n<p>TCP 5432 — Public access</p>\n<p> Deny</p>\n<p>TCP 8000 — Public access</p>\n<p> Deny</p>\n<p><strong>Protected Linux server</strong></p>\n<p>Nginx → Python application → database</p>\n<p>This illustrates the principle of <strong>least-privilege network access</strong>: permit only the traffic necessary for the system to function.</p>\n<h4 id=\"theory-1-2-firewall-actions\">1.2 Firewall actions</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Action</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>ACCEPT</td>\n<td>Permit matching packets</td>\n</tr>\n<tr>\n<td>DROP</td>\n<td>Silently discard matching packets</td>\n</tr>\n<tr>\n<td>REJECT</td>\n<td>Refuse matching traffic with an appropriate response</td>\n</tr>\n<tr>\n<td>LOG</td>\n<td>Record matching traffic, subject to logging configuration</td>\n</tr>\n<tr>\n<td>DNAT</td>\n<td>Modify destination address or port</td>\n</tr>\n<tr>\n<td>SNAT</td>\n<td>Modify source address or port</td>\n</tr>\n</tbody></table>\n</div>\n<p>A packet may pass through multiple rules, chains, tables, and network controls before reaching an application.</p>\n<h4 id=\"theory-1-3-drop-vs-reject\">1.3 DROP vs REJECT</h4><p><strong>DROP</strong> discards traffic without sending a rejection response.</p>\n<p><strong>REJECT</strong> explicitly informs the sender that the traffic was rejected, usually through an ICMP response or TCP reset where appropriate.</p>\n<p>For an administrator troubleshooting connectivity:</p>\n<ul>\n<li>DROP often looks like a timeout.</li>\n<li>REJECT can result in a quicker connection failure.</li>\n</ul>\n<p>However, timeouts and connection refusals can have other causes. The observed error alone does not prove which firewall action was used.</p>\n<h4 id=\"theory-1-4-types-of-firewalls\">1.4 Types of firewalls</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Firewall type</th>\n<th>Primary function</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Stateless packet filter</td>\n<td>Evaluate packets without tracking connection state</td>\n</tr>\n<tr>\n<td>Stateful firewall</td>\n<td>Track connections and apply rules using connection state</td>\n</tr>\n<tr>\n<td>Host firewall</td>\n<td>Protect a particular operating system</td>\n</tr>\n<tr>\n<td>Network firewall</td>\n<td>Filter traffic across network boundaries</td>\n</tr>\n<tr>\n<td>Web Application Firewall (WAF)</td>\n<td>Inspect HTTP-related application-layer traffic</td>\n</tr>\n<tr>\n<td>Cloud security group</td>\n<td>Control traffic to supported cloud resources</td>\n</tr>\n</tbody></table>\n</div>\n<p>A Linux host firewall and a web application firewall solve different problems.</p>\n<p>For example, allowing TCP 443 does not protect an application from SQL injection or malicious HTTP requests.</p>\n",
+      "headings": [
+        {
+          "id": "theory-1-what-is-a-firewall",
+          "label": "1. What is a firewall?",
+          "depth": 2
+        },
+        {
+          "id": "theory-1-1-example-web-application-firewall-policy",
+          "label": "1.1 Example: Web application firewall policy",
+          "depth": 3
+        },
+        {
+          "id": "theory-1-2-firewall-actions",
+          "label": "1.2 Firewall actions",
+          "depth": 3
+        },
+        {
+          "id": "theory-1-3-drop-vs-reject",
+          "label": "1.3 DROP vs REJECT",
+          "depth": 3
+        },
+        {
+          "id": "theory-1-4-types-of-firewalls",
+          "label": "1.4 Types of firewalls",
+          "depth": 3
+        }
+      ]
+    },
+    "firewall/masterclass/chapter-2": {
+      "markdown": "## 2. TCP, UDP, ports, and connection tracking\n\nBefore writing firewall rules, understand what the rules are matching.\n\n### 2.1 Five-tuple\n\nA network flow is commonly identified using five values:\n\n```\nSource IP\nDestination IP\nSource port\nDestination port\nProtocol\n```\n\nExample:\n\n```\nSource IP:         203.0.113.10\nSource port:       52144\nDestination IP:    10.0.1.20\nDestination port:  443\nProtocol:          TCP\n```\n\nThe firewall uses these and potentially other packet, interface, and state attributes to make a decision.\n\n### 2.2 TCP connection establishment\n\nThe basic TCP handshake is:\n\n```\nClient                        Server\n  |                              |\n  | -------- SYN --------------> |\n  |                              |\n  | <------ SYN-ACK ------------ |\n  |                              |\n  | -------- ACK --------------> |\n  |                              |\n  |       TCP established        |\n```\n\nA stateful firewall can recognize packets belonging to existing connections.\n\n### 2.3 Connection tracking\n\nLinux commonly uses `conntrack` to track connection state.\n\nImportant states include:\n\n| State       | Meaning                                              |\n| ----------- | ---------------------------------------------------- |\n| NEW         | A new connection or flow is being established        |\n| ESTABLISHED | Traffic belongs to an established tracked connection |\n| RELATED     | Traffic is associated with an existing connection    |\n| INVALID     | Traffic cannot be classified as a valid tracked flow |\n\nA typical stateful rule permits established and related traffic:\n\n```\nct state established,related accept\n```\n\nThis is why a server can often send responses to allowed incoming requests without requiring a separate rule for every ephemeral client port.\n\n### 2.4 Inspect connection tracking\n\nIf installed:\n\n```\nsudo conntrack -L\n```\n\nCount connection-tracking entries:\n\n```\nsudo conntrack -C\n```\n\nDepending on your kernel, network configuration, and privileges, the connection-tracking table may be accessible through other interfaces as well.\n\n### 2.5 Why this matters in production\n\nSuppose a web server accepts incoming TCP 443.\n\nA client connects using source port 52144.\n\nA stateful firewall recognizes the response as part of the allowed connection.\n\nYou generally do not need a separate inbound rule permitting every possible client source port.\n\n**Interview insight:** Understand the difference between an inbound rule allowing a new connection and the return traffic for that established connection.",
+      "html": "<h3 id=\"theory-2-tcp-udp-ports-and-connection-tracking\">2. TCP, UDP, ports, and connection tracking</h3><p>Before writing firewall rules, understand what the rules are matching.</p>\n<h4 id=\"theory-2-1-five-tuple\">2.1 Five-tuple</h4><p>A network flow is commonly identified using five values:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Source IP\nDestination IP\nSource port\nDestination port\nProtocol\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Source IP:         203.0.113.10\nSource port:       52144\nDestination IP:    10.0.1.20\nDestination port:  443\nProtocol:          TCP\n</code></pre></figure>\n<p>The firewall uses these and potentially other packet, interface, and state attributes to make a decision.</p>\n<h4 id=\"theory-2-2-tcp-connection-establishment\">2.2 TCP connection establishment</h4><p>The basic TCP handshake is:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Client                        Server\n  |                              |\n  | -------- SYN --------------&gt; |\n  |                              |\n  | &lt;------ SYN-ACK ------------ |\n  |                              |\n  | -------- ACK --------------&gt; |\n  |                              |\n  |       TCP established        |\n</code></pre></figure>\n<p>A stateful firewall can recognize packets belonging to existing connections.</p>\n<h4 id=\"theory-2-3-connection-tracking\">2.3 Connection tracking</h4><p>Linux commonly uses <code>conntrack</code> to track connection state.</p>\n<p>Important states include:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>State</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>NEW</td>\n<td>A new connection or flow is being established</td>\n</tr>\n<tr>\n<td>ESTABLISHED</td>\n<td>Traffic belongs to an established tracked connection</td>\n</tr>\n<tr>\n<td>RELATED</td>\n<td>Traffic is associated with an existing connection</td>\n</tr>\n<tr>\n<td>INVALID</td>\n<td>Traffic cannot be classified as a valid tracked flow</td>\n</tr>\n</tbody></table>\n</div>\n<p>A typical stateful rule permits established and related traffic:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ct state established,related accept\n</code></pre></figure>\n<p>This is why a server can often send responses to allowed incoming requests without requiring a separate rule for every ephemeral client port.</p>\n<h4 id=\"theory-2-4-inspect-connection-tracking\">2.4 Inspect connection tracking</h4><p>If installed:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo conntrack -L\n</code></pre></figure>\n<p>Count connection-tracking entries:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo conntrack -C\n</code></pre></figure>\n<p>Depending on your kernel, network configuration, and privileges, the connection-tracking table may be accessible through other interfaces as well.</p>\n<h4 id=\"theory-2-5-why-this-matters-in-production\">2.5 Why this matters in production</h4><p>Suppose a web server accepts incoming TCP 443.</p>\n<p>A client connects using source port 52144.</p>\n<p>A stateful firewall recognizes the response as part of the allowed connection.</p>\n<p>You generally do not need a separate inbound rule permitting every possible client source port.</p>\n<p><strong>Interview insight:</strong> Understand the difference between an inbound rule allowing a new connection and the return traffic for that established connection.</p>\n",
+      "headings": [
+        {
+          "id": "theory-2-tcp-udp-ports-and-connection-tracking",
+          "label": "2. TCP, UDP, ports, and connection tracking",
+          "depth": 2
+        },
+        {
+          "id": "theory-2-1-five-tuple",
+          "label": "2.1 Five-tuple",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-2-tcp-connection-establishment",
+          "label": "2.2 TCP connection establishment",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-3-connection-tracking",
+          "label": "2.3 Connection tracking",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-4-inspect-connection-tracking",
+          "label": "2.4 Inspect connection tracking",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-5-why-this-matters-in-production",
+          "label": "2.5 Why this matters in production",
+          "depth": 3
+        }
+      ]
+    },
+    "firewall/masterclass/chapter-3": {
+      "markdown": "## 3. Linux Netfilter architecture\n\nLinux firewall functionality is primarily implemented through the kernel's **Netfilter** framework.\n\nUFW, firewalld, nftables, and iptables are not four unrelated firewall engines.\n\nThey are management tools and interfaces that configure packet filtering through Linux kernel networking facilities.\n\n### 3.1 Simplified architecture\n\nUFW\n\nfirewalld\n\nnft / iptables\n\n**Kernel firewall subsystem**\n\nNetfilter, nftables/iptables-compatible facilities, conntrack\n\n**Packet decision**\n\nAccept, drop, reject, log, translate or forward\n\n### 3.2 Important packet paths\n\nIn a simplified IPv4/IPv6 host networking model:\n\n- `INPUT` applies to packets destined for the local machine.\n- `OUTPUT` applies to locally generated packets.\n- `FORWARD` applies to packets routed through the machine.\n\nNetfilter also has earlier and later hooks such as `PREROUTING` and `POSTROUTING`.\n\n### 3.3 Why INPUT and FORWARD matter\n\nImagine a host running two workloads.\n\n**Workload A:** Nginx listens directly on the host.\n\nInbound traffic to Nginx commonly passes through the host's local input path.\n\n**Workload B:** A Docker container publishes a port using NAT.\n\nThe inbound packet may be translated and forwarded to the container rather than handled like traffic destined for an ordinary host process.\n\nConsequently, an `INPUT` firewall rule does not necessarily control the container-published port.\n\nThis distinction is fundamental to container security.\n\n### 3.4 Firewall management tools compared\n\n| Tool                | Typical environment                       | Best use                              |\n| ------------------- | ----------------------------------------- | ------------------------------------- |\n| UFW                 | Ubuntu                                    | Straightforward host filtering        |\n| firewalld           | RHEL-family and other Linux distributions | Zones, services, dynamic policy       |\n| nftables            | Modern Linux                              | Fine-grained packet filtering and NAT |\n| iptables            | Older deployments and compatibility use   | Legacy rule management                |\n| AWS security groups | AWS VPC                                   | Cloud resource traffic controls       |\n\n**Best practice:** Identify which firewall manager owns the active rules. Avoid independently changing nftables, iptables, UFW, and firewalld rules on the same host without understanding their interaction.",
+      "html": "<h3 id=\"theory-3-linux-netfilter-architecture\">3. Linux Netfilter architecture</h3><p>Linux firewall functionality is primarily implemented through the kernel&#39;s <strong>Netfilter</strong> framework.</p>\n<p>UFW, firewalld, nftables, and iptables are not four unrelated firewall engines.</p>\n<p>They are management tools and interfaces that configure packet filtering through Linux kernel networking facilities.</p>\n<h4 id=\"theory-3-1-simplified-architecture\">3.1 Simplified architecture</h4><p>UFW</p>\n<p>firewalld</p>\n<p>nft / iptables</p>\n<p><strong>Kernel firewall subsystem</strong></p>\n<p>Netfilter, nftables/iptables-compatible facilities, conntrack</p>\n<p><strong>Packet decision</strong></p>\n<p>Accept, drop, reject, log, translate or forward</p>\n<h4 id=\"theory-3-2-important-packet-paths\">3.2 Important packet paths</h4><p>In a simplified IPv4/IPv6 host networking model:</p>\n<ul>\n<li><code>INPUT</code> applies to packets destined for the local machine.</li>\n<li><code>OUTPUT</code> applies to locally generated packets.</li>\n<li><code>FORWARD</code> applies to packets routed through the machine.</li>\n</ul>\n<p>Netfilter also has earlier and later hooks such as <code>PREROUTING</code> and <code>POSTROUTING</code>.</p>\n<h4 id=\"theory-3-3-why-input-and-forward-matter\">3.3 Why INPUT and FORWARD matter</h4><p>Imagine a host running two workloads.</p>\n<p><strong>Workload A:</strong> Nginx listens directly on the host.</p>\n<p>Inbound traffic to Nginx commonly passes through the host&#39;s local input path.</p>\n<p><strong>Workload B:</strong> A Docker container publishes a port using NAT.</p>\n<p>The inbound packet may be translated and forwarded to the container rather than handled like traffic destined for an ordinary host process.</p>\n<p>Consequently, an <code>INPUT</code> firewall rule does not necessarily control the container-published port.</p>\n<p>This distinction is fundamental to container security.</p>\n<h4 id=\"theory-3-4-firewall-management-tools-compared\">3.4 Firewall management tools compared</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Tool</th>\n<th>Typical environment</th>\n<th>Best use</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>UFW</td>\n<td>Ubuntu</td>\n<td>Straightforward host filtering</td>\n</tr>\n<tr>\n<td>firewalld</td>\n<td>RHEL-family and other Linux distributions</td>\n<td>Zones, services, dynamic policy</td>\n</tr>\n<tr>\n<td>nftables</td>\n<td>Modern Linux</td>\n<td>Fine-grained packet filtering and NAT</td>\n</tr>\n<tr>\n<td>iptables</td>\n<td>Older deployments and compatibility use</td>\n<td>Legacy rule management</td>\n</tr>\n<tr>\n<td>AWS security groups</td>\n<td>AWS VPC</td>\n<td>Cloud resource traffic controls</td>\n</tr>\n</tbody></table>\n</div>\n<p><strong>Best practice:</strong> Identify which firewall manager owns the active rules. Avoid independently changing nftables, iptables, UFW, and firewalld rules on the same host without understanding their interaction.</p>\n",
+      "headings": [
+        {
+          "id": "theory-3-linux-netfilter-architecture",
+          "label": "3. Linux Netfilter architecture",
+          "depth": 2
+        },
+        {
+          "id": "theory-3-1-simplified-architecture",
+          "label": "3.1 Simplified architecture",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-2-important-packet-paths",
+          "label": "3.2 Important packet paths",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-3-why-input-and-forward-matter",
+          "label": "3.3 Why INPUT and FORWARD matter",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-4-firewall-management-tools-compared",
+          "label": "3.4 Firewall management tools compared",
+          "depth": 3
+        }
+      ]
+    },
+    "firewall/masterclass/chapter-4": {
+      "markdown": "## 4. UFW — Ubuntu firewall management\n\nUFW stands for **Uncomplicated Firewall**.\n\nIt provides a simpler interface for common Linux firewall configurations.\n\nUbuntu documents UFW as its standard firewall configuration tool, although availability and enabled status depend on the installation. \n\n\n\n\n\n### 4.1 Install UFW\n\n```\nsudo apt update\nsudo apt install -y ufw\n```\n\nCheck its status:\n\n```\nsudo ufw status verbose\n```\n\nExample:\n\n```\nStatus: inactive\n```\n\nAn inactive UFW configuration does not prove that there are no other firewall controls on the server.\n\n### 4.2 Configure the default policy\n\nCommon host policy:\n\n```\nsudo ufw default deny incoming\nsudo ufw default allow outgoing\n```\n\nThis blocks unsolicited inbound traffic unless an allow rule matches.\n\nIt generally permits outbound traffic.\n\nFor high-security environments, outbound access may also need restrictions, but this requires careful dependency analysis.\n\n### 4.3 Allow SSH from a trusted IP\n\nUse an address you actually control:\n\n```\nsudo ufw allow from 203.0.113.10 \\\n  to any port 22 proto tcp\n```\n\nThis documentation address must be replaced with your trusted administrative public IP.\n\nBefore enabling the firewall on an EC2 instance, verify you have a working management path and a way to recover if rules are incorrect.\n\n### 4.4 Allow HTTP and HTTPS\n\n```\nsudo ufw allow 80/tcp\nsudo ufw allow 443/tcp\n```\n\nIf HTTP is not required, do not open port 80 unnecessarily.\n\n### 4.5 Enable UFW\n\nOnly after establishing required access rules and a recovery route:\n\n```\nsudo ufw enable\n```\n\nVerify:\n\n```\nsudo ufw status numbered\n```\n\n### 4.6 Deny a specific port\n\n```\nsudo ufw deny 8000/tcp\n```\n\nNote that rule order and other allow rules can affect the final decision. For an internal application, preventing public exposure through its binding address and upstream security controls is often simpler.\n\n### 4.7 Delete a rule\n\nList numbered rules:\n\n```\nsudo ufw status numbered\n```\n\nThen:\n\n```\nsudo ufw delete 3\n```\n\nThe number is illustrative. Verify the actual rule carefully because numbering changes after deletions.\n\nAlternatively:\n\n```\nsudo ufw delete allow 443/tcp\n```\n\nThis removes a matching rule if present.\n\n### 4.8 Restrict traffic by source subnet\n\nAllow an internal application from a specific private subnet:\n\n```\nsudo ufw allow from 10.0.2.0/24 \\\n  to any port 8000 proto tcp\n```\n\nThis is useful when a private network contains approved application clients.\n\n### 4.9 Restrict by network interface\n\nExample:\n\n```\nsudo ufw allow in on eth0 to any port 443 proto tcp\n```\n\nReplace `eth0` with the actual interface name:\n\n```\nip -br link\n```\n\n### 4.10 UFW logging\n\nEnable logging:\n\n```\nsudo ufw logging on\n```\n\nInspect relevant logs:\n\n```\nsudo journalctl -k -b | grep 'UFW'\n```\n\nSome Ubuntu systems also write:\n\n```\n/var/log/ufw.log\n```\n\ndepending on logging configuration.\n\n### 4.11 UFW command summary\n\n| Command                     | Purpose                 |\n| --------------------------- | ----------------------- |\n| `ufw status`                | Display status          |\n| `ufw status numbered`       | List numbered rules     |\n| `ufw status verbose`        | Display detailed status |\n| `ufw allow 443/tcp`         | Allow HTTPS             |\n| `ufw deny 8000/tcp`         | Deny port               |\n| `ufw delete ...`            | Delete a rule           |\n| `ufw default deny incoming` | Default-deny inbound    |\n| `ufw logging on`            | Enable logging          |\n| `ufw reload`                | Reload UFW rules        |\n| `ufw enable`                | Enable UFW              |\n| `ufw disable`               | Disable UFW             |\n\nDisabling a firewall is not an acceptable routine solution to an application connectivity problem.",
+      "html": "<h3 id=\"theory-4-ufw-ubuntu-firewall-management\">4. UFW — Ubuntu firewall management</h3><p>UFW stands for <strong>Uncomplicated Firewall</strong>.</p>\n<p>It provides a simpler interface for common Linux firewall configurations.</p>\n<p>Ubuntu documents UFW as its standard firewall configuration tool, although availability and enabled status depend on the installation. </p>\n<h4 id=\"theory-4-1-install-ufw\">4.1 Install UFW</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apt update\nsudo apt install -y ufw\n</code></pre></figure>\n<p>Check its status:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ufw status verbose\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Status: inactive\n</code></pre></figure>\n<p>An inactive UFW configuration does not prove that there are no other firewall controls on the server.</p>\n<h4 id=\"theory-4-2-configure-the-default-policy\">4.2 Configure the default policy</h4><p>Common host policy:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ufw default deny incoming\nsudo ufw default allow outgoing\n</code></pre></figure>\n<p>This blocks unsolicited inbound traffic unless an allow rule matches.</p>\n<p>It generally permits outbound traffic.</p>\n<p>For high-security environments, outbound access may also need restrictions, but this requires careful dependency analysis.</p>\n<h4 id=\"theory-4-3-allow-ssh-from-a-trusted-ip\">4.3 Allow SSH from a trusted IP</h4><p>Use an address you actually control:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ufw allow from 203.0.113.10 \\\n  to any port 22 proto tcp\n</code></pre></figure>\n<p>This documentation address must be replaced with your trusted administrative public IP.</p>\n<p>Before enabling the firewall on an EC2 instance, verify you have a working management path and a way to recover if rules are incorrect.</p>\n<h4 id=\"theory-4-4-allow-http-and-https\">4.4 Allow HTTP and HTTPS</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ufw allow 80/tcp\nsudo ufw allow 443/tcp\n</code></pre></figure>\n<p>If HTTP is not required, do not open port 80 unnecessarily.</p>\n<h4 id=\"theory-4-5-enable-ufw\">4.5 Enable UFW</h4><p>Only after establishing required access rules and a recovery route:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ufw enable\n</code></pre></figure>\n<p>Verify:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ufw status numbered\n</code></pre></figure>\n<h4 id=\"theory-4-6-deny-a-specific-port\">4.6 Deny a specific port</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ufw deny 8000/tcp\n</code></pre></figure>\n<p>Note that rule order and other allow rules can affect the final decision. For an internal application, preventing public exposure through its binding address and upstream security controls is often simpler.</p>\n<h4 id=\"theory-4-7-delete-a-rule\">4.7 Delete a rule</h4><p>List numbered rules:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ufw status numbered\n</code></pre></figure>\n<p>Then:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ufw delete 3\n</code></pre></figure>\n<p>The number is illustrative. Verify the actual rule carefully because numbering changes after deletions.</p>\n<p>Alternatively:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ufw delete allow 443/tcp\n</code></pre></figure>\n<p>This removes a matching rule if present.</p>\n<h4 id=\"theory-4-8-restrict-traffic-by-source-subnet\">4.8 Restrict traffic by source subnet</h4><p>Allow an internal application from a specific private subnet:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ufw allow from 10.0.2.0/24 \\\n  to any port 8000 proto tcp\n</code></pre></figure>\n<p>This is useful when a private network contains approved application clients.</p>\n<h4 id=\"theory-4-9-restrict-by-network-interface\">4.9 Restrict by network interface</h4><p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ufw allow in on eth0 to any port 443 proto tcp\n</code></pre></figure>\n<p>Replace <code>eth0</code> with the actual interface name:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ip -br link\n</code></pre></figure>\n<h4 id=\"theory-4-10-ufw-logging\">4.10 UFW logging</h4><p>Enable logging:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ufw logging on\n</code></pre></figure>\n<p>Inspect relevant logs:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -k -b | grep &#39;UFW&#39;\n</code></pre></figure>\n<p>Some Ubuntu systems also write:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/var/log/ufw.log\n</code></pre></figure>\n<p>depending on logging configuration.</p>\n<h4 id=\"theory-4-11-ufw-command-summary\">4.11 UFW command summary</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Command</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>ufw status</code></td>\n<td>Display status</td>\n</tr>\n<tr>\n<td><code>ufw status numbered</code></td>\n<td>List numbered rules</td>\n</tr>\n<tr>\n<td><code>ufw status verbose</code></td>\n<td>Display detailed status</td>\n</tr>\n<tr>\n<td><code>ufw allow 443/tcp</code></td>\n<td>Allow HTTPS</td>\n</tr>\n<tr>\n<td><code>ufw deny 8000/tcp</code></td>\n<td>Deny port</td>\n</tr>\n<tr>\n<td><code>ufw delete ...</code></td>\n<td>Delete a rule</td>\n</tr>\n<tr>\n<td><code>ufw default deny incoming</code></td>\n<td>Default-deny inbound</td>\n</tr>\n<tr>\n<td><code>ufw logging on</code></td>\n<td>Enable logging</td>\n</tr>\n<tr>\n<td><code>ufw reload</code></td>\n<td>Reload UFW rules</td>\n</tr>\n<tr>\n<td><code>ufw enable</code></td>\n<td>Enable UFW</td>\n</tr>\n<tr>\n<td><code>ufw disable</code></td>\n<td>Disable UFW</td>\n</tr>\n</tbody></table>\n</div>\n<p>Disabling a firewall is not an acceptable routine solution to an application connectivity problem.</p>\n",
+      "headings": [
+        {
+          "id": "theory-4-ufw-ubuntu-firewall-management",
+          "label": "4. UFW — Ubuntu firewall management",
+          "depth": 2
+        },
+        {
+          "id": "theory-4-1-install-ufw",
+          "label": "4.1 Install UFW",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-2-configure-the-default-policy",
+          "label": "4.2 Configure the default policy",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-3-allow-ssh-from-a-trusted-ip",
+          "label": "4.3 Allow SSH from a trusted IP",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-4-allow-http-and-https",
+          "label": "4.4 Allow HTTP and HTTPS",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-5-enable-ufw",
+          "label": "4.5 Enable UFW",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-6-deny-a-specific-port",
+          "label": "4.6 Deny a specific port",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-7-delete-a-rule",
+          "label": "4.7 Delete a rule",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-8-restrict-traffic-by-source-subnet",
+          "label": "4.8 Restrict traffic by source subnet",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-9-restrict-by-network-interface",
+          "label": "4.9 Restrict by network interface",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-10-ufw-logging",
+          "label": "4.10 UFW logging",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-11-ufw-command-summary",
+          "label": "4.11 UFW command summary",
+          "depth": 3
+        }
+      ]
+    },
+    "firewall/masterclass/chapter-5": {
+      "markdown": "## 5. firewalld — Zone-based firewall management\n\n`firewalld` provides a dynamic firewall management interface used by several Linux distributions.\n\nIt supports zones, named services, ports, source-based rules, and more advanced policies.\n\n### 5.1 What is a zone?\n\nA zone defines a level of trust and associated filtering behavior for traffic associated with interfaces or sources.\n\nCommon zone names include:\n\n| Zone       | General purpose                                   |\n| ---------- | ------------------------------------------------- |\n| `public`   | Untrusted public networks                         |\n| `home`     | Home networks                                     |\n| `work`     | Workplace networks                                |\n| `internal` | Internal networks                                 |\n| `trusted`  | Highly trusted traffic                            |\n| `drop`     | Drop incoming traffic under its zone policy       |\n| `block`    | Reject unauthorized traffic under its zone policy |\n\nDo not assume a zone name guarantees a particular final rule set; zones can be customized.\n\n### 5.2 Install on Amazon Linux 2023 where appropriate\n\nCheck availability:\n\n```\nsudo dnf info firewalld\n```\n\nInstall:\n\n```\nsudo dnf install -y firewalld\n```\n\nBefore enabling it on a remotely managed server, review existing networking and Docker configuration.\n\nStart only when the intended rules and recovery path are ready:\n\n```\nsudo systemctl enable --now firewalld\n```\n\n### 5.3 Inspect zones\n\n```\nsudo firewall-cmd --state\n```\n\n```\nsudo firewall-cmd --get-active-zones\n```\n\n```\nsudo firewall-cmd --list-all\n```\n\n### 5.4 Allow HTTPS\n\nFirst determine which zone applies to the relevant interface.\n\nFor a host using the `public` zone:\n\n```\nsudo firewall-cmd --zone=public \\\n  --add-service=https\n```\n\nThis modifies the runtime configuration.\n\nPersist it:\n\n```\nsudo firewall-cmd --runtime-to-permanent\n```\n\nOr add it directly to the permanent configuration:\n\n```\nsudo firewall-cmd --permanent \\\n  --zone=public \\\n  --add-service=https\n```\n\nThen reload:\n\n```\nsudo firewall-cmd --reload\n```\n\nThe official firewalld documentation distinguishes runtime rules from permanent configuration. \n\n\n\n\n\n### 5.5 Open a custom port\n\nFor a lab application on TCP 8000:\n\n```\nsudo firewall-cmd --zone=public \\\n  --add-port=8000/tcp\n```\n\nAvoid opening internal application ports publicly in production unless required.\n\n### 5.6 Remove a port\n\n```\nsudo firewall-cmd --zone=public \\\n  --remove-port=8000/tcp\n```\n\nIf you also added it permanently, remove the permanent rule and reload.\n\n### 5.7 Allow SSH only from an approved source\n\nA rich rule can restrict SSH to an IP address:\n\n```\nsudo firewall-cmd --zone=public \\\n  --add-rich-rule='rule family=\"ipv4\" source address=\"203.0.113.10/32\" port port=\"22\" protocol=\"tcp\" accept'\n```\n\n**Critical:** This does not automatically remove an existing broad SSH allow rule.\n\nIf the zone already allows `ssh` from every source, you must carefully remove that broader access after confirming the restricted rule works.\n\nDo not perform this remotely without a recovery mechanism.\n\n### 5.8 View all rules\n\n```\nsudo firewall-cmd --zone=public --list-all\n```\n\nInspect rich rules:\n\n```\nsudo firewall-cmd --zone=public \\\n  --list-rich-rules\n```\n\n### 5.9 firewalld best practices\n\n- Identify active zones before editing.\n- Understand runtime vs permanent changes.\n- Prefer named services for well-known protocols when practical.\n- Restrict management access by source.\n- Avoid unplanned changes to interfaces or zone assignments.\n- Verify changes from a separate client.\n- Do not assume the host firewall controls Docker-published traffic exactly like ordinary host traffic.",
+      "html": "<h3 id=\"theory-5-firewalld-zone-based-firewall-management\">5. firewalld — Zone-based firewall management</h3><p><code>firewalld</code> provides a dynamic firewall management interface used by several Linux distributions.</p>\n<p>It supports zones, named services, ports, source-based rules, and more advanced policies.</p>\n<h4 id=\"theory-5-1-what-is-a-zone\">5.1 What is a zone?</h4><p>A zone defines a level of trust and associated filtering behavior for traffic associated with interfaces or sources.</p>\n<p>Common zone names include:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Zone</th>\n<th>General purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>public</code></td>\n<td>Untrusted public networks</td>\n</tr>\n<tr>\n<td><code>home</code></td>\n<td>Home networks</td>\n</tr>\n<tr>\n<td><code>work</code></td>\n<td>Workplace networks</td>\n</tr>\n<tr>\n<td><code>internal</code></td>\n<td>Internal networks</td>\n</tr>\n<tr>\n<td><code>trusted</code></td>\n<td>Highly trusted traffic</td>\n</tr>\n<tr>\n<td><code>drop</code></td>\n<td>Drop incoming traffic under its zone policy</td>\n</tr>\n<tr>\n<td><code>block</code></td>\n<td>Reject unauthorized traffic under its zone policy</td>\n</tr>\n</tbody></table>\n</div>\n<p>Do not assume a zone name guarantees a particular final rule set; zones can be customized.</p>\n<h4 id=\"theory-5-2-install-on-amazon-linux-2023-where-appropriate\">5.2 Install on Amazon Linux 2023 where appropriate</h4><p>Check availability:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dnf info firewalld\n</code></pre></figure>\n<p>Install:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dnf install -y firewalld\n</code></pre></figure>\n<p>Before enabling it on a remotely managed server, review existing networking and Docker configuration.</p>\n<p>Start only when the intended rules and recovery path are ready:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl enable --now firewalld\n</code></pre></figure>\n<h4 id=\"theory-5-3-inspect-zones\">5.3 Inspect zones</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo firewall-cmd --state\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo firewall-cmd --get-active-zones\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo firewall-cmd --list-all\n</code></pre></figure>\n<h4 id=\"theory-5-4-allow-https\">5.4 Allow HTTPS</h4><p>First determine which zone applies to the relevant interface.</p>\n<p>For a host using the <code>public</code> zone:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo firewall-cmd --zone=public \\\n  --add-service=https\n</code></pre></figure>\n<p>This modifies the runtime configuration.</p>\n<p>Persist it:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo firewall-cmd --runtime-to-permanent\n</code></pre></figure>\n<p>Or add it directly to the permanent configuration:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo firewall-cmd --permanent \\\n  --zone=public \\\n  --add-service=https\n</code></pre></figure>\n<p>Then reload:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo firewall-cmd --reload\n</code></pre></figure>\n<p>The official firewalld documentation distinguishes runtime rules from permanent configuration. </p>\n<h4 id=\"theory-5-5-open-a-custom-port\">5.5 Open a custom port</h4><p>For a lab application on TCP 8000:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo firewall-cmd --zone=public \\\n  --add-port=8000/tcp\n</code></pre></figure>\n<p>Avoid opening internal application ports publicly in production unless required.</p>\n<h4 id=\"theory-5-6-remove-a-port\">5.6 Remove a port</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo firewall-cmd --zone=public \\\n  --remove-port=8000/tcp\n</code></pre></figure>\n<p>If you also added it permanently, remove the permanent rule and reload.</p>\n<h4 id=\"theory-5-7-allow-ssh-only-from-an-approved-source\">5.7 Allow SSH only from an approved source</h4><p>A rich rule can restrict SSH to an IP address:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo firewall-cmd --zone=public \\\n  --add-rich-rule=&#39;rule family=&quot;ipv4&quot; source address=&quot;203.0.113.10/32&quot; port port=&quot;22&quot; protocol=&quot;tcp&quot; accept&#39;\n</code></pre></figure>\n<p><strong>Critical:</strong> This does not automatically remove an existing broad SSH allow rule.</p>\n<p>If the zone already allows <code>ssh</code> from every source, you must carefully remove that broader access after confirming the restricted rule works.</p>\n<p>Do not perform this remotely without a recovery mechanism.</p>\n<h4 id=\"theory-5-8-view-all-rules\">5.8 View all rules</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo firewall-cmd --zone=public --list-all\n</code></pre></figure>\n<p>Inspect rich rules:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo firewall-cmd --zone=public \\\n  --list-rich-rules\n</code></pre></figure>\n<h4 id=\"theory-5-9-firewalld-best-practices\">5.9 firewalld best practices</h4><ul>\n<li>Identify active zones before editing.</li>\n<li>Understand runtime vs permanent changes.</li>\n<li>Prefer named services for well-known protocols when practical.</li>\n<li>Restrict management access by source.</li>\n<li>Avoid unplanned changes to interfaces or zone assignments.</li>\n<li>Verify changes from a separate client.</li>\n<li>Do not assume the host firewall controls Docker-published traffic exactly like ordinary host traffic.</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-5-firewalld-zone-based-firewall-management",
+          "label": "5. firewalld — Zone-based firewall management",
+          "depth": 2
+        },
+        {
+          "id": "theory-5-1-what-is-a-zone",
+          "label": "5.1 What is a zone?",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-2-install-on-amazon-linux-2023-where-appropriate",
+          "label": "5.2 Install on Amazon Linux 2023 where appropriate",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-3-inspect-zones",
+          "label": "5.3 Inspect zones",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-4-allow-https",
+          "label": "5.4 Allow HTTPS",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-5-open-a-custom-port",
+          "label": "5.5 Open a custom port",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-6-remove-a-port",
+          "label": "5.6 Remove a port",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-7-allow-ssh-only-from-an-approved-source",
+          "label": "5.7 Allow SSH only from an approved source",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-8-view-all-rules",
+          "label": "5.8 View all rules",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-9-firewalld-best-practices",
+          "label": "5.9 firewalld best practices",
+          "depth": 3
+        }
+      ]
+    },
+    "firewall/masterclass/chapter-6": {
+      "markdown": "## 6. nftables — Modern Linux packet filtering\n\n`nftables` is the modern Linux framework for configuring packet filtering, classification, and network address translation through its userspace tool and kernel facilities.\n\nIt allows administrators to define tables, chains, sets, maps, and rules.\n\n### 6.1 nftables concepts\n\n| Concept | Meaning                                           |\n| ------- | ------------------------------------------------- |\n| Table   | Container for chains and related firewall objects |\n| Chain   | Ordered set of rules                              |\n| Rule    | Match criteria and associated action              |\n| Hook    | Packet-processing point                           |\n| Family  | Protocol family such as `ip`, `ip6`, or `inet`    |\n| Set     | Collection of values for efficient matching       |\n| Policy  | Default behavior for a base chain                 |\n\n### 6.2 Inspect rules\n\n```\nsudo nft list ruleset\n```\n\nDo this before modifying firewall rules.\n\n### 6.3 Simple nftables ruleset\n\nThis example is appropriate for a controlled **isolated lab**, not for blindly replacing a live production firewall.\n\n```\ntable inet lab_filter {\n    chain input {\n        type filter hook input priority 0;\n        policy drop;\n\n        iifname \"lo\" accept\n\n        ct state established,related accept\n\n        ip protocol icmp accept\n        ip6 nexthdr ipv6-icmp accept\n\n        ip saddr 203.0.113.10 tcp dport 22 accept\n\n        tcp dport { 80, 443 } accept\n    }\n\n    chain forward {\n        type filter hook forward priority 0;\n        policy drop;\n    }\n\n    chain output {\n        type filter hook output priority 0;\n        policy accept;\n    }\n}\n```\n\nThis example illustrates:\n\n- Default-deny incoming and forwarded packets.\n- Allowing loopback traffic.\n- Accepting established and related connections.\n- Permitting selected ICMP traffic.\n- Restricting SSH to an approved IPv4 source.\n- Allowing HTTP and HTTPS.\n- Allowing locally generated outbound traffic.\n\n**Important limitations:** Real hosts may require additional DHCP, IPv6 Neighbor Discovery, routing, VPN, monitoring, container, or service-specific rules. ICMPv6 handling especially requires care.\n\nThe nftables documentation explains hooks, tables, chains, and stateful connection matching. \n\n\n\n\n\n### 6.4 Validate syntax\n\nSave a lab ruleset to:\n\n```\n/tmp/lab-firewall.nft\n```\n\nCheck syntax without applying:\n\n```\nsudo nft -c -f /tmp/lab-firewall.nft\n```\n\nEven syntactically valid rules can block legitimate traffic.\n\n### 6.5 Do not flush production rules blindly\n\nAvoid executing:\n\n```\nsudo nft flush ruleset\n```\n\non a host where other systems manage firewall rules.\n\nThis can remove rules required by Docker, Kubernetes, VPN software, NAT, and security controls.\n\n### 6.6 nftables rule order\n\nA chain evaluates rules according to its configured ordering and verdict behavior.\n\nHowever, an `accept` verdict in one base chain does not necessarily override a `drop` verdict in another base chain that processes the same packet.\n\nFor complex systems, review the complete ruleset and all relevant hooks rather than assuming that one matching allow rule guarantees access.",
+      "html": "<h3 id=\"theory-6-nftables-modern-linux-packet-filtering\">6. nftables — Modern Linux packet filtering</h3><p><code>nftables</code> is the modern Linux framework for configuring packet filtering, classification, and network address translation through its userspace tool and kernel facilities.</p>\n<p>It allows administrators to define tables, chains, sets, maps, and rules.</p>\n<h4 id=\"theory-6-1-nftables-concepts\">6.1 nftables concepts</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Concept</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Table</td>\n<td>Container for chains and related firewall objects</td>\n</tr>\n<tr>\n<td>Chain</td>\n<td>Ordered set of rules</td>\n</tr>\n<tr>\n<td>Rule</td>\n<td>Match criteria and associated action</td>\n</tr>\n<tr>\n<td>Hook</td>\n<td>Packet-processing point</td>\n</tr>\n<tr>\n<td>Family</td>\n<td>Protocol family such as <code>ip</code>, <code>ip6</code>, or <code>inet</code></td>\n</tr>\n<tr>\n<td>Set</td>\n<td>Collection of values for efficient matching</td>\n</tr>\n<tr>\n<td>Policy</td>\n<td>Default behavior for a base chain</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-6-2-inspect-rules\">6.2 Inspect rules</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo nft list ruleset\n</code></pre></figure>\n<p>Do this before modifying firewall rules.</p>\n<h4 id=\"theory-6-3-simple-nftables-ruleset\">6.3 Simple nftables ruleset</h4><p>This example is appropriate for a controlled <strong>isolated lab</strong>, not for blindly replacing a live production firewall.</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>table inet lab_filter {\n    chain input {\n        type filter hook input priority 0;\n        policy drop;\n\n        iifname &quot;lo&quot; accept\n\n        ct state established,related accept\n\n        ip protocol icmp accept\n        ip6 nexthdr ipv6-icmp accept\n\n        ip saddr 203.0.113.10 tcp dport 22 accept\n\n        tcp dport { 80, 443 } accept\n    }\n\n    chain forward {\n        type filter hook forward priority 0;\n        policy drop;\n    }\n\n    chain output {\n        type filter hook output priority 0;\n        policy accept;\n    }\n}\n</code></pre></figure>\n<p>This example illustrates:</p>\n<ul>\n<li>Default-deny incoming and forwarded packets.</li>\n<li>Allowing loopback traffic.</li>\n<li>Accepting established and related connections.</li>\n<li>Permitting selected ICMP traffic.</li>\n<li>Restricting SSH to an approved IPv4 source.</li>\n<li>Allowing HTTP and HTTPS.</li>\n<li>Allowing locally generated outbound traffic.</li>\n</ul>\n<p><strong>Important limitations:</strong> Real hosts may require additional DHCP, IPv6 Neighbor Discovery, routing, VPN, monitoring, container, or service-specific rules. ICMPv6 handling especially requires care.</p>\n<p>The nftables documentation explains hooks, tables, chains, and stateful connection matching. </p>\n<h4 id=\"theory-6-4-validate-syntax\">6.4 Validate syntax</h4><p>Save a lab ruleset to:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/tmp/lab-firewall.nft\n</code></pre></figure>\n<p>Check syntax without applying:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo nft -c -f /tmp/lab-firewall.nft\n</code></pre></figure>\n<p>Even syntactically valid rules can block legitimate traffic.</p>\n<h4 id=\"theory-6-5-do-not-flush-production-rules-blindly\">6.5 Do not flush production rules blindly</h4><p>Avoid executing:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo nft flush ruleset\n</code></pre></figure>\n<p>on a host where other systems manage firewall rules.</p>\n<p>This can remove rules required by Docker, Kubernetes, VPN software, NAT, and security controls.</p>\n<h4 id=\"theory-6-6-nftables-rule-order\">6.6 nftables rule order</h4><p>A chain evaluates rules according to its configured ordering and verdict behavior.</p>\n<p>However, an <code>accept</code> verdict in one base chain does not necessarily override a <code>drop</code> verdict in another base chain that processes the same packet.</p>\n<p>For complex systems, review the complete ruleset and all relevant hooks rather than assuming that one matching allow rule guarantees access.</p>\n",
+      "headings": [
+        {
+          "id": "theory-6-nftables-modern-linux-packet-filtering",
+          "label": "6. nftables — Modern Linux packet filtering",
+          "depth": 2
+        },
+        {
+          "id": "theory-6-1-nftables-concepts",
+          "label": "6.1 nftables concepts",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-2-inspect-rules",
+          "label": "6.2 Inspect rules",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-3-simple-nftables-ruleset",
+          "label": "6.3 Simple nftables ruleset",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-4-validate-syntax",
+          "label": "6.4 Validate syntax",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-5-do-not-flush-production-rules-blindly",
+          "label": "6.5 Do not flush production rules blindly",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-6-nftables-rule-order",
+          "label": "6.6 nftables rule order",
+          "depth": 3
+        }
+      ]
+    },
+    "firewall/masterclass/chapter-7": {
+      "markdown": "## 7. iptables — Legacy and compatibility firewall management\n\n`iptables` remains important because many Linux environments, scripts, and tutorials still use its command-line interface.\n\nOn modern distributions, the `iptables` command may use an nftables-compatible backend rather than the older legacy backend.\n\nCheck:\n\n```\niptables --version\n```\n\n### 7.1 Inspect IPv4 filtering rules\n\n```\nsudo iptables -L -n -v\n```\n\nInspect rule syntax:\n\n```\nsudo iptables -S\n```\n\nInspect IPv6 rules:\n\n```\nsudo ip6tables -S\n```\n\n### 7.2 Common iptables chains\n\n| Chain   | Role                                |\n| ------- | ----------------------------------- |\n| INPUT   | Traffic destined for the local host |\n| OUTPUT  | Locally generated traffic           |\n| FORWARD | Traffic routed through the host     |\n\nOther tables, including NAT-related tables, have their own chains.\n\n### 7.3 Example allow rule\n\nIn a disposable lab:\n\n```\nsudo iptables -A INPUT -p tcp \\\n  --dport 443 -j ACCEPT\n```\n\n`-A` appends a rule.\n\nA rule appended below an earlier matching DROP or REJECT rule may never be reached.\n\n### 7.4 Stateful matching\n\n```\nsudo iptables -A INPUT \\\n  -m conntrack \\\n  --ctstate ESTABLISHED,RELATED \\\n  -j ACCEPT\n```\n\nAgain, rule position matters.\n\n### 7.5 Why learn iptables if nftables exists?\n\nBecause you'll encounter:\n\n- Older Linux servers.\n- Firewall troubleshooting guides.\n- Existing automation scripts.\n- Docker networking configurations.\n- Compatibility interfaces.\n- Legacy incident runbooks.\n\nFor new, low-level firewall designs, nftables is generally the more modern direction, but the correct choice should follow your distribution, orchestration system, and support requirements.",
+      "html": "<h3 id=\"theory-7-iptables-legacy-and-compatibility-firewall-management\">7. iptables — Legacy and compatibility firewall management</h3><p><code>iptables</code> remains important because many Linux environments, scripts, and tutorials still use its command-line interface.</p>\n<p>On modern distributions, the <code>iptables</code> command may use an nftables-compatible backend rather than the older legacy backend.</p>\n<p>Check:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>iptables --version\n</code></pre></figure>\n<h4 id=\"theory-7-1-inspect-ipv4-filtering-rules\">7.1 Inspect IPv4 filtering rules</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo iptables -L -n -v\n</code></pre></figure>\n<p>Inspect rule syntax:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo iptables -S\n</code></pre></figure>\n<p>Inspect IPv6 rules:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ip6tables -S\n</code></pre></figure>\n<h4 id=\"theory-7-2-common-iptables-chains\">7.2 Common iptables chains</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Chain</th>\n<th>Role</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>INPUT</td>\n<td>Traffic destined for the local host</td>\n</tr>\n<tr>\n<td>OUTPUT</td>\n<td>Locally generated traffic</td>\n</tr>\n<tr>\n<td>FORWARD</td>\n<td>Traffic routed through the host</td>\n</tr>\n</tbody></table>\n</div>\n<p>Other tables, including NAT-related tables, have their own chains.</p>\n<h4 id=\"theory-7-3-example-allow-rule\">7.3 Example allow rule</h4><p>In a disposable lab:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo iptables -A INPUT -p tcp \\\n  --dport 443 -j ACCEPT\n</code></pre></figure>\n<p><code>-A</code> appends a rule.</p>\n<p>A rule appended below an earlier matching DROP or REJECT rule may never be reached.</p>\n<h4 id=\"theory-7-4-stateful-matching\">7.4 Stateful matching</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo iptables -A INPUT \\\n  -m conntrack \\\n  --ctstate ESTABLISHED,RELATED \\\n  -j ACCEPT\n</code></pre></figure>\n<p>Again, rule position matters.</p>\n<h4 id=\"theory-7-5-why-learn-iptables-if-nftables-exists\">7.5 Why learn iptables if nftables exists?</h4><p>Because you&#39;ll encounter:</p>\n<ul>\n<li>Older Linux servers.</li>\n<li>Firewall troubleshooting guides.</li>\n<li>Existing automation scripts.</li>\n<li>Docker networking configurations.</li>\n<li>Compatibility interfaces.</li>\n<li>Legacy incident runbooks.</li>\n</ul>\n<p>For new, low-level firewall designs, nftables is generally the more modern direction, but the correct choice should follow your distribution, orchestration system, and support requirements.</p>\n",
+      "headings": [
+        {
+          "id": "theory-7-iptables-legacy-and-compatibility-firewall-management",
+          "label": "7. iptables — Legacy and compatibility firewall management",
+          "depth": 2
+        },
+        {
+          "id": "theory-7-1-inspect-ipv4-filtering-rules",
+          "label": "7.1 Inspect IPv4 filtering rules",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-2-common-iptables-chains",
+          "label": "7.2 Common iptables chains",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-3-example-allow-rule",
+          "label": "7.3 Example allow rule",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-4-stateful-matching",
+          "label": "7.4 Stateful matching",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-5-why-learn-iptables-if-nftables-exists",
+          "label": "7.5 Why learn iptables if nftables exists?",
+          "depth": 3
+        }
+      ]
+    },
+    "firewall/masterclass/chapter-8": {
+      "markdown": "## 8. Designing production firewall policies\n\nA production firewall policy should be driven by application architecture, not a random list of open ports.\n\n### 8.1 Example three-tier application\n\nSuppose you have:\n\n- A public web frontend.\n- A private application tier.\n- A private PostgreSQL database.\n\nThe required communication might be:\n\n```\nInternet\n   |\n   | HTTPS 443\n   v\nLoad Balancer\n   |\n   | Application port 8000\n   v\nPrivate application servers\n   |\n   | PostgreSQL 5432\n   v\nPrivate database\n```\n\n### 8.2 Firewall rule matrix\n\n| Source                 | Destination                 | Port                   | Action          |\n| ---------------------- | --------------------------- | ---------------------- | --------------- |\n| Internet               | Public load balancer        | TCP 443                | Allow           |\n| Approved admin network | Management endpoint         | TCP 22, if SSH is used | Allow           |\n| Load balancer          | Application servers         | TCP 8000               | Allow           |\n| Application servers    | Database                    | TCP 5432               | Allow           |\n| Internet               | Database                    | TCP 5432               | Deny            |\n| Internet               | Application server directly | TCP 8000               | Deny            |\n| Other sources          | Unapproved ports            | Any                    | Deny by default |\n\nA firewall rule matrix is a useful design artifact for infrastructure reviews.\n\n### 8.3 Inbound vs outbound traffic\n\n**Inbound rules** govern traffic entering a network interface or resource from another system.\n\n**Outbound rules** govern traffic leaving that interface or resource.\n\nIn production, outbound traffic may include:\n\n- DNS queries.\n- Software repository access.\n- Container image registry access.\n- Database connections.\n- Monitoring and logging exports.\n- AWS service API requests.\n\nBlocking all outbound traffic without understanding these dependencies can cause widespread failures.\n\n### 8.4 Default-deny rules\n\nA default-deny inbound policy is often appropriate.\n\nBut successful default-deny configuration requires explicitly allowing all necessary dependencies and management flows.\n\nIt also requires IPv4 and IPv6 review. Securing only IPv4 while leaving public IPv6 traffic unrestricted can create an unintended exposure.\n\n### 8.5 CIDR fundamentals\n\nCIDR notation defines IP address ranges.\n\nExamples:\n\n| CIDR              | Meaning                            |\n| ----------------- | ---------------------------------- |\n| `203.0.113.10/32` | One IPv4 address                   |\n| `10.0.2.0/24`     | 256 IPv4 addresses in the block    |\n| `10.0.0.0/16`     | 65,536 IPv4 addresses in the block |\n| `0.0.0.0/0`       | All IPv4 addresses                 |\n| `::/0`            | All IPv6 addresses                 |\n\nA `/32` restriction is useful for a stable trusted administrator address.\n\nA broad `0.0.0.0/0` rule may be appropriate for public HTTPS, but usually not for administrative SSH.",
+      "html": "<h3 id=\"theory-8-designing-production-firewall-policies\">8. Designing production firewall policies</h3><p>A production firewall policy should be driven by application architecture, not a random list of open ports.</p>\n<h4 id=\"theory-8-1-example-three-tier-application\">8.1 Example three-tier application</h4><p>Suppose you have:</p>\n<ul>\n<li>A public web frontend.</li>\n<li>A private application tier.</li>\n<li>A private PostgreSQL database.</li>\n</ul>\n<p>The required communication might be:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Internet\n   |\n   | HTTPS 443\n   v\nLoad Balancer\n   |\n   | Application port 8000\n   v\nPrivate application servers\n   |\n   | PostgreSQL 5432\n   v\nPrivate database\n</code></pre></figure>\n<h4 id=\"theory-8-2-firewall-rule-matrix\">8.2 Firewall rule matrix</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Source</th>\n<th>Destination</th>\n<th>Port</th>\n<th>Action</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Internet</td>\n<td>Public load balancer</td>\n<td>TCP 443</td>\n<td>Allow</td>\n</tr>\n<tr>\n<td>Approved admin network</td>\n<td>Management endpoint</td>\n<td>TCP 22, if SSH is used</td>\n<td>Allow</td>\n</tr>\n<tr>\n<td>Load balancer</td>\n<td>Application servers</td>\n<td>TCP 8000</td>\n<td>Allow</td>\n</tr>\n<tr>\n<td>Application servers</td>\n<td>Database</td>\n<td>TCP 5432</td>\n<td>Allow</td>\n</tr>\n<tr>\n<td>Internet</td>\n<td>Database</td>\n<td>TCP 5432</td>\n<td>Deny</td>\n</tr>\n<tr>\n<td>Internet</td>\n<td>Application server directly</td>\n<td>TCP 8000</td>\n<td>Deny</td>\n</tr>\n<tr>\n<td>Other sources</td>\n<td>Unapproved ports</td>\n<td>Any</td>\n<td>Deny by default</td>\n</tr>\n</tbody></table>\n</div>\n<p>A firewall rule matrix is a useful design artifact for infrastructure reviews.</p>\n<h4 id=\"theory-8-3-inbound-vs-outbound-traffic\">8.3 Inbound vs outbound traffic</h4><p><strong>Inbound rules</strong> govern traffic entering a network interface or resource from another system.</p>\n<p><strong>Outbound rules</strong> govern traffic leaving that interface or resource.</p>\n<p>In production, outbound traffic may include:</p>\n<ul>\n<li>DNS queries.</li>\n<li>Software repository access.</li>\n<li>Container image registry access.</li>\n<li>Database connections.</li>\n<li>Monitoring and logging exports.</li>\n<li>AWS service API requests.</li>\n</ul>\n<p>Blocking all outbound traffic without understanding these dependencies can cause widespread failures.</p>\n<h4 id=\"theory-8-4-default-deny-rules\">8.4 Default-deny rules</h4><p>A default-deny inbound policy is often appropriate.</p>\n<p>But successful default-deny configuration requires explicitly allowing all necessary dependencies and management flows.</p>\n<p>It also requires IPv4 and IPv6 review. Securing only IPv4 while leaving public IPv6 traffic unrestricted can create an unintended exposure.</p>\n<h4 id=\"theory-8-5-cidr-fundamentals\">8.5 CIDR fundamentals</h4><p>CIDR notation defines IP address ranges.</p>\n<p>Examples:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>CIDR</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>203.0.113.10/32</code></td>\n<td>One IPv4 address</td>\n</tr>\n<tr>\n<td><code>10.0.2.0/24</code></td>\n<td>256 IPv4 addresses in the block</td>\n</tr>\n<tr>\n<td><code>10.0.0.0/16</code></td>\n<td>65,536 IPv4 addresses in the block</td>\n</tr>\n<tr>\n<td><code>0.0.0.0/0</code></td>\n<td>All IPv4 addresses</td>\n</tr>\n<tr>\n<td><code>::/0</code></td>\n<td>All IPv6 addresses</td>\n</tr>\n</tbody></table>\n</div>\n<p>A <code>/32</code> restriction is useful for a stable trusted administrator address.</p>\n<p>A broad <code>0.0.0.0/0</code> rule may be appropriate for public HTTPS, but usually not for administrative SSH.</p>\n",
+      "headings": [
+        {
+          "id": "theory-8-designing-production-firewall-policies",
+          "label": "8. Designing production firewall policies",
+          "depth": 2
+        },
+        {
+          "id": "theory-8-1-example-three-tier-application",
+          "label": "8.1 Example three-tier application",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-2-firewall-rule-matrix",
+          "label": "8.2 Firewall rule matrix",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-3-inbound-vs-outbound-traffic",
+          "label": "8.3 Inbound vs outbound traffic",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-4-default-deny-rules",
+          "label": "8.4 Default-deny rules",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-5-cidr-fundamentals",
+          "label": "8.5 CIDR fundamentals",
+          "depth": 3
+        }
+      ]
+    },
+    "firewall/masterclass/chapter-9": {
+      "markdown": "## 9. AWS Security Groups vs Network ACLs\n\nIn AWS, network firewall management happens at multiple layers.\n\nThe two fundamental AWS VPC mechanisms are:\n\n- Security groups\n- Network access control lists (NACLs)\n\n### 9.1 Security groups\n\nSecurity groups control allowed inbound and outbound traffic for associated network interfaces.\n\nThey are **stateful**: response traffic for tracked connections is automatically permitted under the applicable connection-tracking behavior. \n\n\n\n\n\n### 9.2 Network ACLs\n\nNetwork ACLs operate at the subnet boundary.\n\nThey are **stateless**, so traffic in each direction must be explicitly permitted by the applicable rules. \n\n\n\n\n\n### 9.3 Comparison\n\n| Feature         | Security group                                      | Network ACL                  |\n| --------------- | --------------------------------------------------- | ---------------------------- |\n| Association     | Network interface                                   | Subnet                       |\n| Stateful        | Yes                                                 | No                           |\n| Rules           | Allow rules                                         | Allow and deny rules         |\n| Rule evaluation | Evaluate applicable rules together                  | Numbered rules, in order     |\n| Return traffic  | Generally automatically permitted for tracked flows | Must be explicitly permitted |\n| Common use      | Resource-level access control                       | Subnet-level filtering       |\n\n### 9.4 AWS EC2 firewall architecture\n\n**Internet client**\n\n**VPC route and subnet boundary**\n\nRouting + network ACL filtering\n\n**EC2 security group**\n\nAllows approved ingress and egress\n\n**Linux host firewall**\n\nUFW, firewalld or nftables\n\n**Application listener**\n\nFor example, Nginx on TCP 443\n\nThis is a simplified inbound path. Other components such as load balancers, NAT, VPC endpoints, and additional routing controls may also apply.\n\n### 9.5 Example security group policy\n\nFor an EC2 web server:\n\n| Type        | Protocol | Port | Source                       |\n| ----------- | -------- | ---- | ---------------------------- |\n| SSH         | TCP      | 22   | Approved admin address `/32` |\n| HTTP        | TCP      | 80   | `0.0.0.0/0`, if required     |\n| HTTPS       | TCP      | 443  | `0.0.0.0/0`                  |\n| Application | TCP      | 8000 | No direct public ingress     |\n| PostgreSQL  | TCP      | 5432 | No direct public ingress     |\n\nFor a load-balanced deployment, permit application traffic from the load balancer's security group rather than from the entire internet.\n\n### 9.6 Check security groups with AWS CLI\n\n```\naws ec2 describe-security-groups \\\n  --group-ids sg-0123456789abcdef0\n```\n\nThe group ID is illustrative.\n\nIn production, prefer applying changes through reviewed Terraform or another approved infrastructure-as-code workflow.\n\n### 9.7 NACLs and ephemeral ports\n\nBecause NACLs are stateless, return traffic must be considered explicitly.\n\nFor a client making a TCP connection, the response commonly travels to the client's ephemeral source port.\n\nThe required NACL rules depend on the direction of traffic, the client operating system, and the architecture.\n\nDon't copy a generic ephemeral port range without validating the client or server behavior and the actual flow.",
+      "html": "<h3 id=\"theory-9-aws-security-groups-vs-network-acls\">9. AWS Security Groups vs Network ACLs</h3><p>In AWS, network firewall management happens at multiple layers.</p>\n<p>The two fundamental AWS VPC mechanisms are:</p>\n<ul>\n<li>Security groups</li>\n<li>Network access control lists (NACLs)</li>\n</ul>\n<h4 id=\"theory-9-1-security-groups\">9.1 Security groups</h4><p>Security groups control allowed inbound and outbound traffic for associated network interfaces.</p>\n<p>They are <strong>stateful</strong>: response traffic for tracked connections is automatically permitted under the applicable connection-tracking behavior. </p>\n<h4 id=\"theory-9-2-network-acls\">9.2 Network ACLs</h4><p>Network ACLs operate at the subnet boundary.</p>\n<p>They are <strong>stateless</strong>, so traffic in each direction must be explicitly permitted by the applicable rules. </p>\n<h4 id=\"theory-9-3-comparison\">9.3 Comparison</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Feature</th>\n<th>Security group</th>\n<th>Network ACL</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Association</td>\n<td>Network interface</td>\n<td>Subnet</td>\n</tr>\n<tr>\n<td>Stateful</td>\n<td>Yes</td>\n<td>No</td>\n</tr>\n<tr>\n<td>Rules</td>\n<td>Allow rules</td>\n<td>Allow and deny rules</td>\n</tr>\n<tr>\n<td>Rule evaluation</td>\n<td>Evaluate applicable rules together</td>\n<td>Numbered rules, in order</td>\n</tr>\n<tr>\n<td>Return traffic</td>\n<td>Generally automatically permitted for tracked flows</td>\n<td>Must be explicitly permitted</td>\n</tr>\n<tr>\n<td>Common use</td>\n<td>Resource-level access control</td>\n<td>Subnet-level filtering</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-9-4-aws-ec2-firewall-architecture\">9.4 AWS EC2 firewall architecture</h4><p><strong>Internet client</strong></p>\n<p><strong>VPC route and subnet boundary</strong></p>\n<p>Routing + network ACL filtering</p>\n<p><strong>EC2 security group</strong></p>\n<p>Allows approved ingress and egress</p>\n<p><strong>Linux host firewall</strong></p>\n<p>UFW, firewalld or nftables</p>\n<p><strong>Application listener</strong></p>\n<p>For example, Nginx on TCP 443</p>\n<p>This is a simplified inbound path. Other components such as load balancers, NAT, VPC endpoints, and additional routing controls may also apply.</p>\n<h4 id=\"theory-9-5-example-security-group-policy\">9.5 Example security group policy</h4><p>For an EC2 web server:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Type</th>\n<th>Protocol</th>\n<th>Port</th>\n<th>Source</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>SSH</td>\n<td>TCP</td>\n<td>22</td>\n<td>Approved admin address <code>/32</code></td>\n</tr>\n<tr>\n<td>HTTP</td>\n<td>TCP</td>\n<td>80</td>\n<td><code>0.0.0.0/0</code>, if required</td>\n</tr>\n<tr>\n<td>HTTPS</td>\n<td>TCP</td>\n<td>443</td>\n<td><code>0.0.0.0/0</code></td>\n</tr>\n<tr>\n<td>Application</td>\n<td>TCP</td>\n<td>8000</td>\n<td>No direct public ingress</td>\n</tr>\n<tr>\n<td>PostgreSQL</td>\n<td>TCP</td>\n<td>5432</td>\n<td>No direct public ingress</td>\n</tr>\n</tbody></table>\n</div>\n<p>For a load-balanced deployment, permit application traffic from the load balancer&#39;s security group rather than from the entire internet.</p>\n<h4 id=\"theory-9-6-check-security-groups-with-aws-cli\">9.6 Check security groups with AWS CLI</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>aws ec2 describe-security-groups \\\n  --group-ids sg-0123456789abcdef0\n</code></pre></figure>\n<p>The group ID is illustrative.</p>\n<p>In production, prefer applying changes through reviewed Terraform or another approved infrastructure-as-code workflow.</p>\n<h4 id=\"theory-9-7-nacls-and-ephemeral-ports\">9.7 NACLs and ephemeral ports</h4><p>Because NACLs are stateless, return traffic must be considered explicitly.</p>\n<p>For a client making a TCP connection, the response commonly travels to the client&#39;s ephemeral source port.</p>\n<p>The required NACL rules depend on the direction of traffic, the client operating system, and the architecture.</p>\n<p>Don&#39;t copy a generic ephemeral port range without validating the client or server behavior and the actual flow.</p>\n",
+      "headings": [
+        {
+          "id": "theory-9-aws-security-groups-vs-network-acls",
+          "label": "9. AWS Security Groups vs Network ACLs",
+          "depth": 2
+        },
+        {
+          "id": "theory-9-1-security-groups",
+          "label": "9.1 Security groups",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-2-network-acls",
+          "label": "9.2 Network ACLs",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-3-comparison",
+          "label": "9.3 Comparison",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-4-aws-ec2-firewall-architecture",
+          "label": "9.4 AWS EC2 firewall architecture",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-5-example-security-group-policy",
+          "label": "9.5 Example security group policy",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-6-check-security-groups-with-aws-cli",
+          "label": "9.6 Check security groups with AWS CLI",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-7-nacls-and-ephemeral-ports",
+          "label": "9.7 NACLs and ephemeral ports",
+          "depth": 3
+        }
+      ]
+    },
+    "firewall/masterclass/chapter-10": {
+      "markdown": "## 10. Docker firewall management\n\nThis is one of the most important advanced firewall topics for DevOps Engineers.\n\n### 10.1 Publishing Docker ports\n\nConsider:\n\n```\ndocker run -d \\\n  --name myapp \\\n  -p 8000:8000 \\\n  myapp:latest\n```\n\nOn a typical Docker bridge configuration, omitting the host bind address publishes the port on all relevant host addresses by default.\n\nThat can make the container service accessible externally if upstream network controls permit it.\n\n### 10.2 Docker and UFW interaction\n\nDocker manages firewall and NAT rules for container networking.\n\nFor published ports, traffic may be redirected before it reaches the normal UFW INPUT filtering path.\n\nDocker's official documentation explicitly warns that published container ports can bypass UFW's expected filtering behavior. \n\n\n\n\n\n### 10.3 Safer localhost publishing\n\nIf Nginx runs on the EC2 host and proxies to Docker, bind the application port to loopback:\n\n```\ndocker run -d \\\n  --name myapp \\\n  -p 127.0.0.1:8000:8000 \\\n  myapp:latest\n```\n\nThen configure Nginx to reach:\n\n```\nhttp://127.0.0.1:8000\n```\n\nFor modern Docker releases, this generally avoids exposing that published port through the host's external addresses under standard bridge-network settings. Verify your Docker version and network configuration, particularly on older installations.\n\n### 10.4 Docker firewall troubleshooting\n\nInspect published ports:\n\n```\ndocker ps\n```\n\nInspect Docker's port mapping:\n\n```\ndocker port myapp\n```\n\nInspect listening sockets:\n\n```\nsudo ss -lntp\n```\n\nInspect complete relevant firewall configuration using the firewall tools active on the host.\n\n### 10.5 Docker-specific firewall policy\n\nDepending on the Docker backend and release, additional user filtering may be implemented through the supported `DOCKER-USER` chain or nftables-compatible policies.\n\nDo not blindly insert iptables rules without establishing which Docker firewall backend is active.\n\n**Production recommendation:** Combine restricted container port publishing with cloud security groups, approved Docker firewall configuration, and a reverse proxy or load balancer.",
+      "html": "<h3 id=\"theory-10-docker-firewall-management\">10. Docker firewall management</h3><p>This is one of the most important advanced firewall topics for DevOps Engineers.</p>\n<h4 id=\"theory-10-1-publishing-docker-ports\">10.1 Publishing Docker ports</h4><p>Consider:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>docker run -d \\\n  --name myapp \\\n  -p 8000:8000 \\\n  myapp:latest\n</code></pre></figure>\n<p>On a typical Docker bridge configuration, omitting the host bind address publishes the port on all relevant host addresses by default.</p>\n<p>That can make the container service accessible externally if upstream network controls permit it.</p>\n<h4 id=\"theory-10-2-docker-and-ufw-interaction\">10.2 Docker and UFW interaction</h4><p>Docker manages firewall and NAT rules for container networking.</p>\n<p>For published ports, traffic may be redirected before it reaches the normal UFW INPUT filtering path.</p>\n<p>Docker&#39;s official documentation explicitly warns that published container ports can bypass UFW&#39;s expected filtering behavior. </p>\n<h4 id=\"theory-10-3-safer-localhost-publishing\">10.3 Safer localhost publishing</h4><p>If Nginx runs on the EC2 host and proxies to Docker, bind the application port to loopback:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>docker run -d \\\n  --name myapp \\\n  -p 127.0.0.1:8000:8000 \\\n  myapp:latest\n</code></pre></figure>\n<p>Then configure Nginx to reach:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>http://127.0.0.1:8000\n</code></pre></figure>\n<p>For modern Docker releases, this generally avoids exposing that published port through the host&#39;s external addresses under standard bridge-network settings. Verify your Docker version and network configuration, particularly on older installations.</p>\n<h4 id=\"theory-10-4-docker-firewall-troubleshooting\">10.4 Docker firewall troubleshooting</h4><p>Inspect published ports:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>docker ps\n</code></pre></figure>\n<p>Inspect Docker&#39;s port mapping:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>docker port myapp\n</code></pre></figure>\n<p>Inspect listening sockets:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ss -lntp\n</code></pre></figure>\n<p>Inspect complete relevant firewall configuration using the firewall tools active on the host.</p>\n<h4 id=\"theory-10-5-docker-specific-firewall-policy\">10.5 Docker-specific firewall policy</h4><p>Depending on the Docker backend and release, additional user filtering may be implemented through the supported <code>DOCKER-USER</code> chain or nftables-compatible policies.</p>\n<p>Do not blindly insert iptables rules without establishing which Docker firewall backend is active.</p>\n<p><strong>Production recommendation:</strong> Combine restricted container port publishing with cloud security groups, approved Docker firewall configuration, and a reverse proxy or load balancer.</p>\n",
+      "headings": [
+        {
+          "id": "theory-10-docker-firewall-management",
+          "label": "10. Docker firewall management",
+          "depth": 2
+        },
+        {
+          "id": "theory-10-1-publishing-docker-ports",
+          "label": "10.1 Publishing Docker ports",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-2-docker-and-ufw-interaction",
+          "label": "10.2 Docker and UFW interaction",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-3-safer-localhost-publishing",
+          "label": "10.3 Safer localhost publishing",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-4-docker-firewall-troubleshooting",
+          "label": "10.4 Docker firewall troubleshooting",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-5-docker-specific-firewall-policy",
+          "label": "10.5 Docker-specific firewall policy",
+          "depth": 3
+        }
+      ]
+    },
+    "firewall/masterclass/chapter-11": {
+      "markdown": "## 11. Kubernetes network security\n\nKubernetes has a different networking model from a single Docker host.\n\nBy default, pod connectivity is influenced by the cluster networking implementation and any configured NetworkPolicies.\n\n### 11.1 Kubernetes NetworkPolicy\n\nA NetworkPolicy defines allowed traffic for selected pods.\n\nFor example, an application API may accept traffic only from frontend pods.\n\nSimplified policy:\n\n```\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: api-ingress\n  namespace: production\nspec:\n  podSelector:\n    matchLabels:\n      app: api\n  policyTypes:\n    - Ingress\n  ingress:\n    - from:\n        - podSelector:\n            matchLabels:\n              app: frontend\n      ports:\n        - protocol: TCP\n          port: 8000\n```\n\nThis policy selects pods labeled `app: api` and restricts their ingress to matching frontend pods in the same namespace on TCP port 8000, subject to other applicable policies.\n\n### 11.2 Important limitation\n\nKubernetes NetworkPolicy rules require enforcement by a compatible Container Network Interface implementation.\n\nSimply creating a policy object does not guarantee network isolation if the cluster networking solution does not implement the relevant policy features.\n\n### 11.3 Kubernetes firewall layers\n\n| Layer       | Security control                            |\n| ----------- | ------------------------------------------- |\n| Cloud VPC   | Security groups, NACLs, routing             |\n| Worker node | Host firewall and node networking           |\n| Pod network | Kubernetes NetworkPolicy                    |\n| Application | Authentication, authorization, TLS          |\n| Ingress     | Load balancer and ingress-controller policy |\n\nFor larger production clusters, tools such as Cilium or Calico may provide extended network policy and observability capabilities, depending on deployment.",
+      "html": "<h3 id=\"theory-11-kubernetes-network-security\">11. Kubernetes network security</h3><p>Kubernetes has a different networking model from a single Docker host.</p>\n<p>By default, pod connectivity is influenced by the cluster networking implementation and any configured NetworkPolicies.</p>\n<h4 id=\"theory-11-1-kubernetes-networkpolicy\">11.1 Kubernetes NetworkPolicy</h4><p>A NetworkPolicy defines allowed traffic for selected pods.</p>\n<p>For example, an application API may accept traffic only from frontend pods.</p>\n<p>Simplified policy:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>apiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: api-ingress\n  namespace: production\nspec:\n  podSelector:\n    matchLabels:\n      app: api\n  policyTypes:\n    - Ingress\n  ingress:\n    - from:\n        - podSelector:\n            matchLabels:\n              app: frontend\n      ports:\n        - protocol: TCP\n          port: 8000\n</code></pre></figure>\n<p>This policy selects pods labeled <code>app: api</code> and restricts their ingress to matching frontend pods in the same namespace on TCP port 8000, subject to other applicable policies.</p>\n<h4 id=\"theory-11-2-important-limitation\">11.2 Important limitation</h4><p>Kubernetes NetworkPolicy rules require enforcement by a compatible Container Network Interface implementation.</p>\n<p>Simply creating a policy object does not guarantee network isolation if the cluster networking solution does not implement the relevant policy features.</p>\n<h4 id=\"theory-11-3-kubernetes-firewall-layers\">11.3 Kubernetes firewall layers</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Layer</th>\n<th>Security control</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Cloud VPC</td>\n<td>Security groups, NACLs, routing</td>\n</tr>\n<tr>\n<td>Worker node</td>\n<td>Host firewall and node networking</td>\n</tr>\n<tr>\n<td>Pod network</td>\n<td>Kubernetes NetworkPolicy</td>\n</tr>\n<tr>\n<td>Application</td>\n<td>Authentication, authorization, TLS</td>\n</tr>\n<tr>\n<td>Ingress</td>\n<td>Load balancer and ingress-controller policy</td>\n</tr>\n</tbody></table>\n</div>\n<p>For larger production clusters, tools such as Cilium or Calico may provide extended network policy and observability capabilities, depending on deployment.</p>\n",
+      "headings": [
+        {
+          "id": "theory-11-kubernetes-network-security",
+          "label": "11. Kubernetes network security",
+          "depth": 2
+        },
+        {
+          "id": "theory-11-1-kubernetes-networkpolicy",
+          "label": "11.1 Kubernetes NetworkPolicy",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-2-important-limitation",
+          "label": "11.2 Important limitation",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-3-kubernetes-firewall-layers",
+          "label": "11.3 Kubernetes firewall layers",
+          "depth": 3
+        }
+      ]
+    },
+    "firewall/masterclass/chapter-12": {
+      "markdown": "## 12. Firewall logging and monitoring\n\nWhen a firewall blocks a connection, the operating system may not automatically produce a useful log entry for every packet.\n\nLogging must be configured deliberately.\n\n### 12.1 UFW logging\n\n```\nsudo ufw logging on\n```\n\nInspect:\n\n```\nsudo journalctl -k -b | grep 'UFW'\n```\n\nYou might see entries containing:\n\n```\n[UFW BLOCK] IN=eth0 SRC=203.0.113.10 DST=10.0.1.20 PROTO=TCP DPT=22\n```\n\nThis is illustrative output.\n\nInterpretation:\n\n| Field   | Meaning                 |\n| ------- | ----------------------- |\n| `IN`    | Incoming interface      |\n| `SRC`   | Source IP               |\n| `DST`   | Destination IP          |\n| `PROTO` | Protocol                |\n| `DPT`   | Destination port        |\n| `SPT`   | Source port, if present |\n\n### 12.2 nftables logging\n\nExample of a rate-limited logging rule within a suitable input chain:\n\n```\nlimit rate 5/second log prefix \"FW-DROP: \" drop\n```\n\nThis is a rule fragment, not a complete standalone ruleset.\n\nRate limiting is important because unrestricted firewall logging can generate enormous log volumes during scans or attacks.\n\n### 12.3 AWS VPC Flow Logs\n\nVPC Flow Logs can provide metadata about IP traffic to and from supported VPC network interfaces and related scopes.\n\nThey can help investigate:\n\n- Unexpected source addresses.\n- Unexpected destination ports.\n- Traffic acceptance or rejection.\n- Network connectivity patterns.\n\nFlow Logs are useful evidence, but they do not always identify the precise firewall rule responsible for a connection failure. They are also not packet payload captures.\n\n### 12.4 What to monitor\n\nA useful firewall monitoring strategy tracks rule changes, unexpected exposure, denied-traffic trends, configuration drift, and connectivity to critical dependencies.\n\nUse infrastructure monitoring and security auditing together.",
+      "html": "<h3 id=\"theory-12-firewall-logging-and-monitoring\">12. Firewall logging and monitoring</h3><p>When a firewall blocks a connection, the operating system may not automatically produce a useful log entry for every packet.</p>\n<p>Logging must be configured deliberately.</p>\n<h4 id=\"theory-12-1-ufw-logging\">12.1 UFW logging</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ufw logging on\n</code></pre></figure>\n<p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -k -b | grep &#39;UFW&#39;\n</code></pre></figure>\n<p>You might see entries containing:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>[UFW BLOCK] IN=eth0 SRC=203.0.113.10 DST=10.0.1.20 PROTO=TCP DPT=22\n</code></pre></figure>\n<p>This is illustrative output.</p>\n<p>Interpretation:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Field</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>IN</code></td>\n<td>Incoming interface</td>\n</tr>\n<tr>\n<td><code>SRC</code></td>\n<td>Source IP</td>\n</tr>\n<tr>\n<td><code>DST</code></td>\n<td>Destination IP</td>\n</tr>\n<tr>\n<td><code>PROTO</code></td>\n<td>Protocol</td>\n</tr>\n<tr>\n<td><code>DPT</code></td>\n<td>Destination port</td>\n</tr>\n<tr>\n<td><code>SPT</code></td>\n<td>Source port, if present</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-12-2-nftables-logging\">12.2 nftables logging</h4><p>Example of a rate-limited logging rule within a suitable input chain:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>limit rate 5/second log prefix &quot;FW-DROP: &quot; drop\n</code></pre></figure>\n<p>This is a rule fragment, not a complete standalone ruleset.</p>\n<p>Rate limiting is important because unrestricted firewall logging can generate enormous log volumes during scans or attacks.</p>\n<h4 id=\"theory-12-3-aws-vpc-flow-logs\">12.3 AWS VPC Flow Logs</h4><p>VPC Flow Logs can provide metadata about IP traffic to and from supported VPC network interfaces and related scopes.</p>\n<p>They can help investigate:</p>\n<ul>\n<li>Unexpected source addresses.</li>\n<li>Unexpected destination ports.</li>\n<li>Traffic acceptance or rejection.</li>\n<li>Network connectivity patterns.</li>\n</ul>\n<p>Flow Logs are useful evidence, but they do not always identify the precise firewall rule responsible for a connection failure. They are also not packet payload captures.</p>\n<h4 id=\"theory-12-4-what-to-monitor\">12.4 What to monitor</h4><p>A useful firewall monitoring strategy tracks rule changes, unexpected exposure, denied-traffic trends, configuration drift, and connectivity to critical dependencies.</p>\n<p>Use infrastructure monitoring and security auditing together.</p>\n",
+      "headings": [
+        {
+          "id": "theory-12-firewall-logging-and-monitoring",
+          "label": "12. Firewall logging and monitoring",
+          "depth": 2
+        },
+        {
+          "id": "theory-12-1-ufw-logging",
+          "label": "12.1 UFW logging",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-2-nftables-logging",
+          "label": "12.2 nftables logging",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-3-aws-vpc-flow-logs",
+          "label": "12.3 AWS VPC Flow Logs",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-4-what-to-monitor",
+          "label": "12.4 What to monitor",
+          "depth": 3
+        }
+      ]
+    },
+    "firewall/masterclass/chapter-13": {
+      "markdown": "## 13. Firewall troubleshooting — Root cause analysis\n\nWhen a connection fails, diagnose the network path systematically.\n\n### Scenario 1 — SSH connection times out\n\n**Symptoms:**\n\n```\nssh: connect to host SERVER_IP port 22: Connection timed out\n```\n\nCheck from the client:\n\n```\nnc -vz -w 5 SERVER_IP 22\n```\n\nCheck the server through an authorized alternative management path:\n\n```\nsudo ss -lntp | grep ':22'\n```\n\nCheck host filtering:\n\n```\nsudo ufw status verbose\n```\n\nor:\n\n```\nsudo firewall-cmd --list-all\n```\n\nThen check security groups, NACLs, routes, and public/private addressing.\n\n**Likely causes:** Denied inbound traffic, missing route, nonresponsive instance, or SSH service availability.\n\n### Scenario 2 — Connection refused\n\n**Symptoms:**\n\n```\nConnection refused\n```\n\nCheck:\n\n```\nsudo ss -lntp\n```\n\nConfirm the application is listening on the correct port and interface.\n\nA connection can be refused by the remote TCP stack when no service listens, or explicitly rejected by filtering rules.\n\n### Scenario 3 — Port 8000 works locally but not externally\n\nCheck:\n\n```\nsudo ss -lntp | grep ':8000'\n```\n\nIf the application listens only on:\n\n```\n127.0.0.1:8000\n```\n\nit is not directly accessible through the external interface.\n\nThis may be intentional and desirable when Nginx acts as a reverse proxy.\n\nDo not immediately change the application to bind on `0.0.0.0` without reviewing the architecture and security consequences.\n\n### Scenario 4 — Docker port accessible despite UFW deny\n\n**Possible cause:** Docker-published-port rules are handled through forwarding and NAT rather than the ordinary UFW INPUT path.\n\nInspect:\n\n```\ndocker ps\ndocker port myapp\nsudo nft list ruleset\n```\n\nInvestigate the active Docker firewall backend and relevant host exposure.\n\nA safer design may bind the published application port to loopback and use a controlled reverse proxy.\n\n### Scenario 5 — Database connection fails\n\nSuppose a Django application cannot connect to PostgreSQL on port 5432.\n\nDiagnose from the application server:\n\n```\nnc -vz -w 5 DB_HOST 5432\n```\n\nCheck:\n\n- DNS resolution.\n- Destination route.\n- Database security group.\n- Host firewall.\n- Database listener.\n- Database authentication and access policy.\n\nIf the TCP connection succeeds but authentication fails, that is not primarily a firewall problem.\n\n### Scenario 6 — DNS stops working after outbound rules change\n\nInspect:\n\n```\ngetent hosts example.com\n```\n\n```\ndig example.com\n```\n\nCheck whether the configured DNS resolver is reachable over the necessary protocol and port.\n\nDNS frequently uses UDP 53, but TCP 53 is also required in some circumstances.\n\nCloud environments can have special DNS behavior that differs from normal external traffic filtering.\n\n### Scenario 7 — Firewall changes lock administrators out\n\nPrevention matters more than emergency recovery:\n\n1. Maintain a working management session.\n2. Verify an approved out-of-band access method.\n3. Back up the existing configuration.\n4. Add the needed management allow rule before enabling default-deny.\n5. Apply changes through a reviewed process.\n6. Verify a new connection from the intended source.\n7. Confirm the policy persists after reboot.\n\nDo not rely only on an already-established SSH session. Stateful filtering can preserve an existing connection while blocking new ones.",
+      "html": "<h3 id=\"theory-13-firewall-troubleshooting-root-cause-analysis\">13. Firewall troubleshooting — Root cause analysis</h3><p>When a connection fails, diagnose the network path systematically.</p>\n<h4 id=\"theory-scenario-1-ssh-connection-times-out\">Scenario 1 — SSH connection times out</h4><p><strong>Symptoms:</strong></p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ssh: connect to host SERVER_IP port 22: Connection timed out\n</code></pre></figure>\n<p>Check from the client:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>nc -vz -w 5 SERVER_IP 22\n</code></pre></figure>\n<p>Check the server through an authorized alternative management path:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ss -lntp | grep &#39;:22&#39;\n</code></pre></figure>\n<p>Check host filtering:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ufw status verbose\n</code></pre></figure>\n<p>or:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo firewall-cmd --list-all\n</code></pre></figure>\n<p>Then check security groups, NACLs, routes, and public/private addressing.</p>\n<p><strong>Likely causes:</strong> Denied inbound traffic, missing route, nonresponsive instance, or SSH service availability.</p>\n<h4 id=\"theory-scenario-2-connection-refused\">Scenario 2 — Connection refused</h4><p><strong>Symptoms:</strong></p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Connection refused\n</code></pre></figure>\n<p>Check:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ss -lntp\n</code></pre></figure>\n<p>Confirm the application is listening on the correct port and interface.</p>\n<p>A connection can be refused by the remote TCP stack when no service listens, or explicitly rejected by filtering rules.</p>\n<h4 id=\"theory-scenario-3-port-8000-works-locally-but-not-externally\">Scenario 3 — Port 8000 works locally but not externally</h4><p>Check:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ss -lntp | grep &#39;:8000&#39;\n</code></pre></figure>\n<p>If the application listens only on:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>127.0.0.1:8000\n</code></pre></figure>\n<p>it is not directly accessible through the external interface.</p>\n<p>This may be intentional and desirable when Nginx acts as a reverse proxy.</p>\n<p>Do not immediately change the application to bind on <code>0.0.0.0</code> without reviewing the architecture and security consequences.</p>\n<h4 id=\"theory-scenario-4-docker-port-accessible-despite-ufw-deny\">Scenario 4 — Docker port accessible despite UFW deny</h4><p><strong>Possible cause:</strong> Docker-published-port rules are handled through forwarding and NAT rather than the ordinary UFW INPUT path.</p>\n<p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>docker ps\ndocker port myapp\nsudo nft list ruleset\n</code></pre></figure>\n<p>Investigate the active Docker firewall backend and relevant host exposure.</p>\n<p>A safer design may bind the published application port to loopback and use a controlled reverse proxy.</p>\n<h4 id=\"theory-scenario-5-database-connection-fails\">Scenario 5 — Database connection fails</h4><p>Suppose a Django application cannot connect to PostgreSQL on port 5432.</p>\n<p>Diagnose from the application server:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>nc -vz -w 5 DB_HOST 5432\n</code></pre></figure>\n<p>Check:</p>\n<ul>\n<li>DNS resolution.</li>\n<li>Destination route.</li>\n<li>Database security group.</li>\n<li>Host firewall.</li>\n<li>Database listener.</li>\n<li>Database authentication and access policy.</li>\n</ul>\n<p>If the TCP connection succeeds but authentication fails, that is not primarily a firewall problem.</p>\n<h4 id=\"theory-scenario-6-dns-stops-working-after-outbound-rules-change\">Scenario 6 — DNS stops working after outbound rules change</h4><p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>getent hosts example.com\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>dig example.com\n</code></pre></figure>\n<p>Check whether the configured DNS resolver is reachable over the necessary protocol and port.</p>\n<p>DNS frequently uses UDP 53, but TCP 53 is also required in some circumstances.</p>\n<p>Cloud environments can have special DNS behavior that differs from normal external traffic filtering.</p>\n<h4 id=\"theory-scenario-7-firewall-changes-lock-administrators-out\">Scenario 7 — Firewall changes lock administrators out</h4><p>Prevention matters more than emergency recovery:</p>\n<ol>\n<li>Maintain a working management session.</li>\n<li>Verify an approved out-of-band access method.</li>\n<li>Back up the existing configuration.</li>\n<li>Add the needed management allow rule before enabling default-deny.</li>\n<li>Apply changes through a reviewed process.</li>\n<li>Verify a new connection from the intended source.</li>\n<li>Confirm the policy persists after reboot.</li>\n</ol>\n<p>Do not rely only on an already-established SSH session. Stateful filtering can preserve an existing connection while blocking new ones.</p>\n",
+      "headings": [
+        {
+          "id": "theory-13-firewall-troubleshooting-root-cause-analysis",
+          "label": "13. Firewall troubleshooting — Root cause analysis",
+          "depth": 2
+        },
+        {
+          "id": "theory-scenario-1-ssh-connection-times-out",
+          "label": "Scenario 1 — SSH connection times out",
+          "depth": 3
+        },
+        {
+          "id": "theory-scenario-2-connection-refused",
+          "label": "Scenario 2 — Connection refused",
+          "depth": 3
+        },
+        {
+          "id": "theory-scenario-3-port-8000-works-locally-but-not-externally",
+          "label": "Scenario 3 — Port 8000 works locally but not externally",
+          "depth": 3
+        },
+        {
+          "id": "theory-scenario-4-docker-port-accessible-despite-ufw-deny",
+          "label": "Scenario 4 — Docker port accessible despite UFW deny",
+          "depth": 3
+        },
+        {
+          "id": "theory-scenario-5-database-connection-fails",
+          "label": "Scenario 5 — Database connection fails",
+          "depth": 3
+        },
+        {
+          "id": "theory-scenario-6-dns-stops-working-after-outbound-rules-change",
+          "label": "Scenario 6 — DNS stops working after outbound rules change",
+          "depth": 3
+        },
+        {
+          "id": "theory-scenario-7-firewall-changes-lock-administrators-out",
+          "label": "Scenario 7 — Firewall changes lock administrators out",
+          "depth": 3
+        }
+      ]
+    },
+    "firewall/masterclass/chapter-14": {
+      "markdown": "## 14. Production firewall policy lab\n\n### Lab goal\n\nSecure a disposable Ubuntu web server so that:\n\n- SSH is permitted only from a trusted IP.\n- HTTP and HTTPS are allowed.\n- Internal application port 8000 is not publicly accessible.\n- Unnecessary inbound traffic is blocked.\n\n### Step 1 — Inspect the network\n\n```\nip -br addr\nip route\nsudo ss -tulnp\n```\n\n### Step 2 — Check existing firewall configuration\n\n```\nsudo ufw status verbose\n```\n\n### Step 3 — Establish safe management access\n\nConfigure an allow rule using your real trusted source IP:\n\n```\nsudo ufw allow from YOUR_PUBLIC_IP \\\n  to any port 22 proto tcp\n```\n\n`YOUR_PUBLIC_IP` is a placeholder.\n\nEnsure your remote recovery mechanism is functional before proceeding.\n\n### Step 4 — Allow web traffic\n\n```\nsudo ufw allow 80/tcp\nsudo ufw allow 443/tcp\n```\n\n### Step 5 — Configure default-deny\n\n```\nsudo ufw default deny incoming\nsudo ufw default allow outgoing\n```\n\n### Step 6 — Inspect the proposed configuration\n\n```\nsudo ufw status numbered\n```\n\n### Step 7 — Enable in a disposable lab\n\nOnly after confirming management access and rollback options:\n\n```\nsudo ufw enable\n```\n\n### Step 8 — Validate from another client\n\nTest SSH from your approved address:\n\n```\nssh user@SERVER_IP\n```\n\nTest HTTPS when a web service is actually configured:\n\n```\ncurl -I https://YOUR_DOMAIN\n```\n\nTest an unapproved port from a separate authorized test host:\n\n```\nnc -vz -w 5 SERVER_IP 8000\n```\n\nA failed connection does not conclusively prove the firewall caused the failure. Correlate with listening sockets and the actual rules.\n\n### Step 9 — Inspect firewall logs\n\n```\nsudo journalctl -k -b | grep 'UFW'\n```\n\n### Step 10 — Document the rules\n\nRecord the purpose, allowed sources, port, protocol, owner, and validation result of each rule.\n\nThis creates an auditable firewall policy rather than an undocumented collection of commands.",
+      "html": "<h3 id=\"theory-14-production-firewall-policy-lab\">14. Production firewall policy lab</h3><h4 id=\"theory-lab-goal\">Lab goal</h4><p>Secure a disposable Ubuntu web server so that:</p>\n<ul>\n<li>SSH is permitted only from a trusted IP.</li>\n<li>HTTP and HTTPS are allowed.</li>\n<li>Internal application port 8000 is not publicly accessible.</li>\n<li>Unnecessary inbound traffic is blocked.</li>\n</ul>\n<h4 id=\"theory-step-1-inspect-the-network\">Step 1 — Inspect the network</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ip -br addr\nip route\nsudo ss -tulnp\n</code></pre></figure>\n<h4 id=\"theory-step-2-check-existing-firewall-configuration\">Step 2 — Check existing firewall configuration</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ufw status verbose\n</code></pre></figure>\n<h4 id=\"theory-step-3-establish-safe-management-access\">Step 3 — Establish safe management access</h4><p>Configure an allow rule using your real trusted source IP:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ufw allow from YOUR_PUBLIC_IP \\\n  to any port 22 proto tcp\n</code></pre></figure>\n<p><code>YOUR_PUBLIC_IP</code> is a placeholder.</p>\n<p>Ensure your remote recovery mechanism is functional before proceeding.</p>\n<h4 id=\"theory-step-4-allow-web-traffic\">Step 4 — Allow web traffic</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ufw allow 80/tcp\nsudo ufw allow 443/tcp\n</code></pre></figure>\n<h4 id=\"theory-step-5-configure-default-deny\">Step 5 — Configure default-deny</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ufw default deny incoming\nsudo ufw default allow outgoing\n</code></pre></figure>\n<h4 id=\"theory-step-6-inspect-the-proposed-configuration\">Step 6 — Inspect the proposed configuration</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ufw status numbered\n</code></pre></figure>\n<h4 id=\"theory-step-7-enable-in-a-disposable-lab\">Step 7 — Enable in a disposable lab</h4><p>Only after confirming management access and rollback options:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ufw enable\n</code></pre></figure>\n<h4 id=\"theory-step-8-validate-from-another-client\">Step 8 — Validate from another client</h4><p>Test SSH from your approved address:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ssh user@SERVER_IP\n</code></pre></figure>\n<p>Test HTTPS when a web service is actually configured:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>curl -I https://YOUR_DOMAIN\n</code></pre></figure>\n<p>Test an unapproved port from a separate authorized test host:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>nc -vz -w 5 SERVER_IP 8000\n</code></pre></figure>\n<p>A failed connection does not conclusively prove the firewall caused the failure. Correlate with listening sockets and the actual rules.</p>\n<h4 id=\"theory-step-9-inspect-firewall-logs\">Step 9 — Inspect firewall logs</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -k -b | grep &#39;UFW&#39;\n</code></pre></figure>\n<h4 id=\"theory-step-10-document-the-rules\">Step 10 — Document the rules</h4><p>Record the purpose, allowed sources, port, protocol, owner, and validation result of each rule.</p>\n<p>This creates an auditable firewall policy rather than an undocumented collection of commands.</p>\n",
+      "headings": [
+        {
+          "id": "theory-14-production-firewall-policy-lab",
+          "label": "14. Production firewall policy lab",
+          "depth": 2
+        },
+        {
+          "id": "theory-lab-goal",
+          "label": "Lab goal",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-1-inspect-the-network",
+          "label": "Step 1 — Inspect the network",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-2-check-existing-firewall-configuration",
+          "label": "Step 2 — Check existing firewall configuration",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-3-establish-safe-management-access",
+          "label": "Step 3 — Establish safe management access",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-4-allow-web-traffic",
+          "label": "Step 4 — Allow web traffic",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-5-configure-default-deny",
+          "label": "Step 5 — Configure default-deny",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-6-inspect-the-proposed-configuration",
+          "label": "Step 6 — Inspect the proposed configuration",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-7-enable-in-a-disposable-lab",
+          "label": "Step 7 — Enable in a disposable lab",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-8-validate-from-another-client",
+          "label": "Step 8 — Validate from another client",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-9-inspect-firewall-logs",
+          "label": "Step 9 — Inspect firewall logs",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-10-document-the-rules",
+          "label": "Step 10 — Document the rules",
+          "depth": 3
+        }
+      ]
+    },
+    "firewall/masterclass/chapter-15": {
+      "markdown": "## 15. Hands-on Module 20 lab tracker\n\n### Lab 1 — Firewall fundamentals\n\n- Identify TCP, UDP and ICMP traffic\n- Explain a network five-tuple\n- Compare DROP and REJECT\n- Understand INPUT, OUTPUT and FORWARD\n- Explain stateful connection tracking\n\n### Lab 2 — UFW on Ubuntu\n\n- Install and inspect UFW\n- Configure a safe inbound policy\n- Allow SSH from a trusted source\n- Allow HTTP and HTTPS\n- Verify and document effective rules\n\n### Lab 3 — firewalld\n\n- Install firewalld in a disposable lab\n- Identify active zones\n- Inspect allowed services\n- Add a temporary HTTPS rule\n- Test runtime vs permanent configuration\n\n### Lab 4 — nftables\n\n- List the existing ruleset\n- Understand tables and chains\n- Write an isolated lab ruleset\n- Validate configuration using nft -c\n- Test stateful filtering safely\n\n### Lab 5 — iptables\n\n- Inspect filter table rules\n- Identify active iptables backend\n- Explain rule ordering\n- Inspect connection-tracking matches\n- Compare iptables and nftables\n\n### Lab 6 — AWS VPC firewall\n\n- Inspect an EC2 security group\n- Design a least-privilege rule matrix\n- Compare security groups and NACLs\n- Test approved and blocked ports\n- Review VPC Flow Logs concepts\n\n### Lab 7 — Docker and Kubernetes\n\n- Inspect Docker-published ports\n- Test localhost-only publishing\n- Understand Docker firewall interaction\n- Create a test Kubernetes NetworkPolicy\n- Verify enforcement in a supported cluster\n\n### Lab 8 — Firewall logging\n\n- Enable logging in a lab\n- Generate controlled denied traffic\n- Inspect source and destination fields\n- Review log rate limiting\n- Document a firewall monitoring strategy\n\n### Lab 9 — Production troubleshooting\n\n- Diagnose a simulated SSH timeout\n- Investigate a refused TCP connection\n- Diagnose an inaccessible application port\n- Investigate a blocked database dependency\n- Write a firewall incident RCA\n\n### Lab 10 — Production capstone\n\n- Design a three-tier application firewall\n- Implement host firewall rules\n- Configure AWS security groups\n- Verify Docker port exposure\n- Document rollback and validation procedures",
+      "html": "<h3 id=\"theory-15-hands-on-module-20-lab-tracker\">15. Hands-on Module 20 lab tracker</h3><h4 id=\"theory-lab-1-firewall-fundamentals\">Lab 1 — Firewall fundamentals</h4><ul>\n<li>Identify TCP, UDP and ICMP traffic</li>\n<li>Explain a network five-tuple</li>\n<li>Compare DROP and REJECT</li>\n<li>Understand INPUT, OUTPUT and FORWARD</li>\n<li>Explain stateful connection tracking</li>\n</ul>\n<h4 id=\"theory-lab-2-ufw-on-ubuntu\">Lab 2 — UFW on Ubuntu</h4><ul>\n<li>Install and inspect UFW</li>\n<li>Configure a safe inbound policy</li>\n<li>Allow SSH from a trusted source</li>\n<li>Allow HTTP and HTTPS</li>\n<li>Verify and document effective rules</li>\n</ul>\n<h4 id=\"theory-lab-3-firewalld\">Lab 3 — firewalld</h4><ul>\n<li>Install firewalld in a disposable lab</li>\n<li>Identify active zones</li>\n<li>Inspect allowed services</li>\n<li>Add a temporary HTTPS rule</li>\n<li>Test runtime vs permanent configuration</li>\n</ul>\n<h4 id=\"theory-lab-4-nftables\">Lab 4 — nftables</h4><ul>\n<li>List the existing ruleset</li>\n<li>Understand tables and chains</li>\n<li>Write an isolated lab ruleset</li>\n<li>Validate configuration using nft -c</li>\n<li>Test stateful filtering safely</li>\n</ul>\n<h4 id=\"theory-lab-5-iptables\">Lab 5 — iptables</h4><ul>\n<li>Inspect filter table rules</li>\n<li>Identify active iptables backend</li>\n<li>Explain rule ordering</li>\n<li>Inspect connection-tracking matches</li>\n<li>Compare iptables and nftables</li>\n</ul>\n<h4 id=\"theory-lab-6-aws-vpc-firewall\">Lab 6 — AWS VPC firewall</h4><ul>\n<li>Inspect an EC2 security group</li>\n<li>Design a least-privilege rule matrix</li>\n<li>Compare security groups and NACLs</li>\n<li>Test approved and blocked ports</li>\n<li>Review VPC Flow Logs concepts</li>\n</ul>\n<h4 id=\"theory-lab-7-docker-and-kubernetes\">Lab 7 — Docker and Kubernetes</h4><ul>\n<li>Inspect Docker-published ports</li>\n<li>Test localhost-only publishing</li>\n<li>Understand Docker firewall interaction</li>\n<li>Create a test Kubernetes NetworkPolicy</li>\n<li>Verify enforcement in a supported cluster</li>\n</ul>\n<h4 id=\"theory-lab-8-firewall-logging\">Lab 8 — Firewall logging</h4><ul>\n<li>Enable logging in a lab</li>\n<li>Generate controlled denied traffic</li>\n<li>Inspect source and destination fields</li>\n<li>Review log rate limiting</li>\n<li>Document a firewall monitoring strategy</li>\n</ul>\n<h4 id=\"theory-lab-9-production-troubleshooting\">Lab 9 — Production troubleshooting</h4><ul>\n<li>Diagnose a simulated SSH timeout</li>\n<li>Investigate a refused TCP connection</li>\n<li>Diagnose an inaccessible application port</li>\n<li>Investigate a blocked database dependency</li>\n<li>Write a firewall incident RCA</li>\n</ul>\n<h4 id=\"theory-lab-10-production-capstone\">Lab 10 — Production capstone</h4><ul>\n<li>Design a three-tier application firewall</li>\n<li>Implement host firewall rules</li>\n<li>Configure AWS security groups</li>\n<li>Verify Docker port exposure</li>\n<li>Document rollback and validation procedures</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-15-hands-on-module-20-lab-tracker",
+          "label": "15. Hands-on Module 20 lab tracker",
+          "depth": 2
+        },
+        {
+          "id": "theory-lab-1-firewall-fundamentals",
+          "label": "Lab 1 — Firewall fundamentals",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-2-ufw-on-ubuntu",
+          "label": "Lab 2 — UFW on Ubuntu",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-3-firewalld",
+          "label": "Lab 3 — firewalld",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-4-nftables",
+          "label": "Lab 4 — nftables",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-5-iptables",
+          "label": "Lab 5 — iptables",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-6-aws-vpc-firewall",
+          "label": "Lab 6 — AWS VPC firewall",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-7-docker-and-kubernetes",
+          "label": "Lab 7 — Docker and Kubernetes",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-8-firewall-logging",
+          "label": "Lab 8 — Firewall logging",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-9-production-troubleshooting",
+          "label": "Lab 9 — Production troubleshooting",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-10-production-capstone",
+          "label": "Lab 10 — Production capstone",
+          "depth": 3
+        }
+      ]
+    },
+    "firewall/masterclass/chapter-16": {
+      "markdown": "## 16. Firewall management interview questions\n\nUse these questions to review the preceding chapters.\n\n1. What is a firewall?\n\n2. What is the difference between DROP and REJECT?\n\n3. What is stateful packet filtering?\n\n4. What is Netfilter?\n\n5. What is UFW?\n\n6. What is firewalld?\n\n7. What is a firewalld zone?\n\n8. What is nftables?\n\n9. What is the difference between INPUT and FORWARD?\n\n10. What is connection tracking?\n\n11. Why use default-deny inbound rules?\n\n12. What is the difference between UFW and nftables?\n\n13. What is the difference between AWS security groups and NACLs?\n\n14. Why are ephemeral ports important for NACLs?\n\n15. Why can Docker-published ports bypass UFW?\n\n16. How do you restrict access to a Docker application behind Nginx?\n\n17. What does a Kubernetes NetworkPolicy do?\n\n18. What is the difference between a WAF and a host firewall?\n\n19. How would you troubleshoot an SSH timeout?\n\n20. How should firewall changes be deployed to EC2?",
+      "html": "<h3 id=\"theory-16-firewall-management-interview-questions\">16. Firewall management interview questions</h3><p>Use these questions to review the preceding chapters.</p>\n<ol>\n<li><p>What is a firewall?</p>\n</li>\n<li><p>What is the difference between DROP and REJECT?</p>\n</li>\n<li><p>What is stateful packet filtering?</p>\n</li>\n<li><p>What is Netfilter?</p>\n</li>\n<li><p>What is UFW?</p>\n</li>\n<li><p>What is firewalld?</p>\n</li>\n<li><p>What is a firewalld zone?</p>\n</li>\n<li><p>What is nftables?</p>\n</li>\n<li><p>What is the difference between INPUT and FORWARD?</p>\n</li>\n<li><p>What is connection tracking?</p>\n</li>\n<li><p>Why use default-deny inbound rules?</p>\n</li>\n<li><p>What is the difference between UFW and nftables?</p>\n</li>\n<li><p>What is the difference between AWS security groups and NACLs?</p>\n</li>\n<li><p>Why are ephemeral ports important for NACLs?</p>\n</li>\n<li><p>Why can Docker-published ports bypass UFW?</p>\n</li>\n<li><p>How do you restrict access to a Docker application behind Nginx?</p>\n</li>\n<li><p>What does a Kubernetes NetworkPolicy do?</p>\n</li>\n<li><p>What is the difference between a WAF and a host firewall?</p>\n</li>\n<li><p>How would you troubleshoot an SSH timeout?</p>\n</li>\n<li><p>How should firewall changes be deployed to EC2?</p>\n</li>\n</ol>\n",
+      "headings": [
+        {
+          "id": "theory-16-firewall-management-interview-questions",
+          "label": "16. Firewall management interview questions",
+          "depth": 2
+        }
+      ]
+    },
+    "firewall/masterclass/chapter-17": {
+      "markdown": "## 17. Essential command reference\n\n| Category                  | Commands                              |\n| ------------------------- | ------------------------------------- |\n| Interfaces and routes     | `ip addr`, `ip route`, `ip route get` |\n| Listening ports           | `ss -tulnp`                           |\n| TCP connectivity          | `nc -vz`                              |\n| UFW status                | `ufw status verbose`                  |\n| UFW allow/deny            | `ufw allow`, `ufw deny`               |\n| UFW rules                 | `ufw status numbered`                 |\n| firewalld zones           | `firewall-cmd --get-active-zones`     |\n| firewalld rules           | `firewall-cmd --list-all`             |\n| firewalld persistence     | `firewall-cmd --runtime-to-permanent` |\n| nftables                  | `nft list ruleset`                    |\n| nftables validation       | `nft -c -f FILE`                      |\n| iptables                  | `iptables -L -n -v`, `iptables -S`    |\n| Connection tracking       | `conntrack -L`                        |\n| Firewall logs             | `journalctl -k`                       |\n| Packet inspection         | `tcpdump`                             |\n| Docker exposure           | `docker ps`, `docker port`            |\n| Kubernetes network policy | `kubectl get networkpolicy`           |\n| AWS security groups       | `aws ec2 describe-security-groups`    |",
+      "html": "<h3 id=\"theory-17-essential-command-reference\">17. Essential command reference</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Category</th>\n<th>Commands</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Interfaces and routes</td>\n<td><code>ip addr</code>, <code>ip route</code>, <code>ip route get</code></td>\n</tr>\n<tr>\n<td>Listening ports</td>\n<td><code>ss -tulnp</code></td>\n</tr>\n<tr>\n<td>TCP connectivity</td>\n<td><code>nc -vz</code></td>\n</tr>\n<tr>\n<td>UFW status</td>\n<td><code>ufw status verbose</code></td>\n</tr>\n<tr>\n<td>UFW allow/deny</td>\n<td><code>ufw allow</code>, <code>ufw deny</code></td>\n</tr>\n<tr>\n<td>UFW rules</td>\n<td><code>ufw status numbered</code></td>\n</tr>\n<tr>\n<td>firewalld zones</td>\n<td><code>firewall-cmd --get-active-zones</code></td>\n</tr>\n<tr>\n<td>firewalld rules</td>\n<td><code>firewall-cmd --list-all</code></td>\n</tr>\n<tr>\n<td>firewalld persistence</td>\n<td><code>firewall-cmd --runtime-to-permanent</code></td>\n</tr>\n<tr>\n<td>nftables</td>\n<td><code>nft list ruleset</code></td>\n</tr>\n<tr>\n<td>nftables validation</td>\n<td><code>nft -c -f FILE</code></td>\n</tr>\n<tr>\n<td>iptables</td>\n<td><code>iptables -L -n -v</code>, <code>iptables -S</code></td>\n</tr>\n<tr>\n<td>Connection tracking</td>\n<td><code>conntrack -L</code></td>\n</tr>\n<tr>\n<td>Firewall logs</td>\n<td><code>journalctl -k</code></td>\n</tr>\n<tr>\n<td>Packet inspection</td>\n<td><code>tcpdump</code></td>\n</tr>\n<tr>\n<td>Docker exposure</td>\n<td><code>docker ps</code>, <code>docker port</code></td>\n</tr>\n<tr>\n<td>Kubernetes network policy</td>\n<td><code>kubectl get networkpolicy</code></td>\n</tr>\n<tr>\n<td>AWS security groups</td>\n<td><code>aws ec2 describe-security-groups</code></td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-17-essential-command-reference",
+          "label": "17. Essential command reference",
+          "depth": 2
+        }
+      ]
+    },
+    "firewall/masterclass/chapter-18": {
+      "markdown": "## 18. Final capstone — Production firewall architecture for an AWS application\n\n### Project objective\n\nSecure a three-tier web application using AWS VPC network controls, Linux host firewalls, and appropriate application-level isolation.\n\n**Internet**\n\nPublic HTTPS requests\n\n**Public load balancer**\n\nAllow TCP 443 from approved client networks\n\n**Private EC2 application**\n\nAllow application traffic only from the load balancer\n\n**Private database**\n\nAllow TCP 5432 only from authorized application servers\n\n**Separate management access**\n\nSystems Manager, VPN or approved bastion\n\n### Required implementation\n\n1. Design the VPC, public/private subnets, and routing.\n2. Configure security groups for the load balancer, application, and database.\n3. Implement a reviewed host firewall policy where appropriate.\n4. Ensure application and database ports are not publicly exposed.\n5. Verify Docker publishing and any container network policies.\n6. Implement safe administrative access.\n7. Collect relevant firewall and network-flow evidence.\n8. Test allowed traffic from legitimate sources.\n9. Test denied traffic from unauthorized sources.\n10. Automate changes using Terraform and configuration management.\n11. Establish a documented rollback and remote-access recovery process.\n12. Validate the application remains healthy after applying restrictions.\n\n### Production readiness checklist\n\nAt the end of this module, you should be able to:\n\n- Explain Linux packet filtering and connection tracking.\n- Configure UFW and firewalld safely.\n- Read and validate nftables rules.\n- Interpret existing iptables configurations.\n- Understand AWS security groups versus NACLs.\n- Troubleshoot firewall-related connection failures.\n- Protect Docker-published services.\n- Design network segmentation for multi-tier applications.\n- Monitor firewall changes and denied traffic.\n- Apply firewall policies reproducibly without locking yourself out.\n\n**Key engineering principle:** A properly designed firewall does not simply block traffic. It enforces the application's intended communication boundaries while preserving required connectivity, observability, and recovery access.\n\n**Next topic: Linux Production Troubleshooting & Incident Response** — applying the knowledge from all 20 modules to diagnose real server failures, networking outages, application crashes, resource exhaustion, and infrastructure incidents.",
+      "html": "<h3 id=\"theory-18-final-capstone-production-firewall-architecture-for-an-aws-application\">18. Final capstone — Production firewall architecture for an AWS application</h3><h4 id=\"theory-project-objective\">Project objective</h4><p>Secure a three-tier web application using AWS VPC network controls, Linux host firewalls, and appropriate application-level isolation.</p>\n<p><strong>Internet</strong></p>\n<p>Public HTTPS requests</p>\n<p><strong>Public load balancer</strong></p>\n<p>Allow TCP 443 from approved client networks</p>\n<p><strong>Private EC2 application</strong></p>\n<p>Allow application traffic only from the load balancer</p>\n<p><strong>Private database</strong></p>\n<p>Allow TCP 5432 only from authorized application servers</p>\n<p><strong>Separate management access</strong></p>\n<p>Systems Manager, VPN or approved bastion</p>\n<h4 id=\"theory-required-implementation\">Required implementation</h4><ol>\n<li>Design the VPC, public/private subnets, and routing.</li>\n<li>Configure security groups for the load balancer, application, and database.</li>\n<li>Implement a reviewed host firewall policy where appropriate.</li>\n<li>Ensure application and database ports are not publicly exposed.</li>\n<li>Verify Docker publishing and any container network policies.</li>\n<li>Implement safe administrative access.</li>\n<li>Collect relevant firewall and network-flow evidence.</li>\n<li>Test allowed traffic from legitimate sources.</li>\n<li>Test denied traffic from unauthorized sources.</li>\n<li>Automate changes using Terraform and configuration management.</li>\n<li>Establish a documented rollback and remote-access recovery process.</li>\n<li>Validate the application remains healthy after applying restrictions.</li>\n</ol>\n<h4 id=\"theory-production-readiness-checklist\">Production readiness checklist</h4><p>At the end of this module, you should be able to:</p>\n<ul>\n<li>Explain Linux packet filtering and connection tracking.</li>\n<li>Configure UFW and firewalld safely.</li>\n<li>Read and validate nftables rules.</li>\n<li>Interpret existing iptables configurations.</li>\n<li>Understand AWS security groups versus NACLs.</li>\n<li>Troubleshoot firewall-related connection failures.</li>\n<li>Protect Docker-published services.</li>\n<li>Design network segmentation for multi-tier applications.</li>\n<li>Monitor firewall changes and denied traffic.</li>\n<li>Apply firewall policies reproducibly without locking yourself out.</li>\n</ul>\n<p><strong>Key engineering principle:</strong> A properly designed firewall does not simply block traffic. It enforces the application&#39;s intended communication boundaries while preserving required connectivity, observability, and recovery access.</p>\n<p><strong>Next topic: Linux Production Troubleshooting &amp; Incident Response</strong> — applying the knowledge from all 20 modules to diagnose real server failures, networking outages, application crashes, resource exhaustion, and infrastructure incidents.</p>\n",
+      "headings": [
+        {
+          "id": "theory-18-final-capstone-production-firewall-architecture-for-an-aws-application",
+          "label": "18. Final capstone — Production firewall architecture for an AWS application",
+          "depth": 2
+        },
+        {
+          "id": "theory-project-objective",
+          "label": "Project objective",
+          "depth": 3
+        },
+        {
+          "id": "theory-required-implementation",
+          "label": "Required implementation",
+          "depth": 3
+        },
+        {
+          "id": "theory-production-readiness-checklist",
+          "label": "Production readiness checklist",
+          "depth": 3
+        }
+      ]
+    }
+  }
+}

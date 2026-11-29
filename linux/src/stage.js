@@ -594,11 +594,12 @@ function drawClient(g, x, y, s, h) {
 }
 
 export class Stage {
-  constructor(svg) {
+  constructor(svg, { still = false } = {}) {
+    this.still = still;
     this.svg = svg;
     this.svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
     this.time = 0;
-    this.paused = false;
+    this.paused = still;
     this.layers = {};
     this.flows = [];
     this.pending = [];
@@ -843,14 +844,14 @@ export class Stage {
     this.svg.setAttribute('role', this.customScene || this.stageNodes ? 'group' : 'img');
     this.svg.setAttribute('aria-label', this.customScene ? step.title : 'Animated system diagram');
     this.progressiveCamera = this.landscape && !step.fixedCamera;
-    const { reveal = [], ...base } = step;
+    const { reveal = [], openingPreview, ...base } = step;
     const initial = { ...base, ...base.stageFrame };
     this.pending = reveal.map((f, i) => ({ ...f, ...f.stageFrame, index: i + 1, after: Math.max(0, Number(f.after) || 0) })).sort((a, b) => a.after - b.after);
     this.cameraFrames = [];
     const nodes = new Set();
     const extras = [];
     // Measure authored labels and bands before moving the camera toward them.
-    for (const frame of [{ index: 0 }, ...this.pending]) {
+    for (const frame of [{ ...openingPreview, index: 0 }, ...this.pending]) {
       const scene = { ...initial, ...frame };
       (scene.show || []).forEach(id => nodes.add(id));
       extras.push(...this.renderScene(scene));
@@ -862,7 +863,7 @@ export class Stage {
     this.beatTotal = reveal.length + 1;
     const requested = this.pending.find(frame => frame.index === startAt);
     const reducedEnd = this.motion.matches && !replay ? this.pending.at(-1) : undefined;
-    const start = requested ?? reducedEnd ?? { index: 0, after: 0 };
+    const start = requested ?? reducedEnd ?? { ...openingPreview, index: 0, after: 0 };
     this.beatClock = start.after;
     if (start.index) this.pending = this.pending.slice(this.pending.indexOf(start) + 1);
     this.frameBeat(start.index, { animate: !replay && this.canPlay() });
@@ -942,7 +943,7 @@ export class Stage {
         else ne.g.removeAttribute('tabindex');
         if (!ne.g.querySelector(':scope > title')) el('title', {}, ne.g).textContent = ne.n.description;
       }
-      const entering = live && !this.motion.matches && visible.has(id) && !this.shown.has(id) &&
+      const entering = live && !this.still && !this.motion.matches && visible.has(id) && !this.shown.has(id) &&
         st !== 'hidden' && cues[id]?.before !== 'hidden';
       ne.g.classList.toggle('is-entering', entering);
       if (entering) ne.g.style.setProperty('--enter-delay', `${entrance++ * 100}ms`);
@@ -1103,7 +1104,7 @@ export class Stage {
   applyNodeCues() {
     let changed = false;
     for (const cue of this.nodeCues) {
-      const before = !this.motion.matches && this.time < cue.at;
+      const before = !this.still && !this.motion.matches && this.time < cue.at;
       if (before === cue.pending) continue;
       changed = true;
       cue.pending = before;
@@ -1233,7 +1234,7 @@ export class Stage {
   buildFlow(f) {
     const nodes = f.path.map((id) => this.endpoint(id));
     if (nodes.length < 2 || nodes.some((n) => !n)) return null;
-    if (this.motion.matches) {
+    if (this.still || this.motion.matches) {
       for (let i = 0; i < nodes.length - 1; i++) {
         if (f.movingNode === f.path[i]) continue;
         const a = nodes[i], b = nodes[i + 1], key = this.routeKey(a, b);
@@ -1381,7 +1382,7 @@ export class Stage {
       // Spend spare room on margins without sacrificing the readable zoom target.
       w += Math.min(28, Math.max(0, rect.width / min - w));
       h += Math.min(36, Math.max(0, rect.height / min - h));
-      w += this.currentStep.diagramInset ?? 0;
+      w += (this.currentStep.diagramInset ?? 0) + (window.innerWidth < 600 ? 28 : 0);
     } else {
       w = Math.max(w, 470);
       h = Math.max(h, 300);

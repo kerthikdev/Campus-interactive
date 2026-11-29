@@ -1,0 +1,33 @@
+const pages = {
+  "webserver/masterclass/overview": ["Follow an HTTP request","A client request reaches the web server, which serves content or forwards it to a backend.","proc|HTTP client","gateway|Web server","service|Backend"],
+  "webserver/masterclass/chapter-1": ["Read a request and response","The browser requests /dashboard and the server returns an HTTP status and response body.","proc|Browser","file|GET /dashboard","server|Web server","file|HTTP response"],
+  "webserver/masterclass/chapter-2": ["Separate the three application tiers","The web tier handles HTTP, the application tier runs business logic, and the database stores application data.","gateway|Web server","service|App server","db|Database"],
+  "webserver/masterclass/chapter-3": ["Recognize server process roles","Compare Nginx’s master and workers with the processing model Apache uses.","proc|Nginx master","proc|Nginx workers","service|Apache MPM"],
+  "webserver/masterclass/chapter-4": ["Verify the Nginx service","Install through the correct package manager, then inspect the service and test the HTTP response.","pkg|Nginx package","service|nginx service","shell|curl"],
+  "webserver/masterclass/chapter-5": ["Read Nginx configuration scopes","Server blocks select a virtual host and location blocks select how to handle a URI within it.","file|http context","file|server block","file|location block"],
+  "webserver/masterclass/chapter-6": ["Serve files from the document root","Nginx maps a request to files under the configured root for the static site.","proc|Browser request","gateway|Nginx","dir|/var/www/devops-demo"],
+  "webserver/masterclass/chapter-7": ["Select a website by hostname","One server can route different hostnames to different server blocks.","file|HTTP hostname","gateway|Nginx server selection","dir|Site document root"],
+  "webserver/masterclass/chapter-8": ["Forward a request to an upstream","The selected Nginx location forwards the request to the configured backend using proxy_pass.","proc|Browser","gateway|Nginx proxy_pass","service|Upstream"],
+  "webserver/masterclass/chapter-9": ["Establish HTTPS before HTTP","The client connects to TCP 443, validates the certificate during TLS and then sends encrypted HTTP traffic.","proc|Client","auth|TLS handshake","file|Certificate","gateway|HTTPS endpoint"],
+  "webserver/masterclass/chapter-10": ["Route frontend and API traffic","Nginx serves the built React files and forwards API requests to the Django backend.","proc|Browser","gateway|Nginx","dir|React build","service|Django API"],
+  "webserver/masterclass/chapter-11": ["Inspect Apache’s active sites","Enable the intended virtual host and check Apache configuration and service state.","file|Virtual host","shell|apachectl configtest","service|Apache service"],
+  "webserver/masterclass/chapter-12": ["Distribute traffic among backends","Nginx chooses an upstream member according to the configured balancing method.","proc|Client requests","gateway|Nginx upstream","server|Backend pool"],
+  "webserver/masterclass/chapter-13": ["Correlate requests and errors","Use access.log to inspect request outcomes and error.log to diagnose the associated server issue.","file|Incoming request","log|access.log","log|error.log"],
+  "webserver/masterclass/chapter-14": ["Tune based on observations","Compare connection and workload measurements before and after an adjustment.","monitor|Baseline","file|Worker settings","monitor|Retest"],
+  "webserver/masterclass/chapter-15": ["Verify web server hardening","Apply scoped HTTP and TLS controls and verify the response delivered to clients.","file|Server policy","auth|HTTP and TLS controls","shell|Verify response"],
+  "webserver/masterclass/chapter-16": ["Find why Nginx failed","Test the configuration and inspect the service journal before restarting.","service|nginx failed","shell|nginx -t","log|Service journal"],
+  "webserver/masterclass/chapter-17": ["Verify the deployment workflow","The GitHub Actions workflow builds the release, deploys it and checks the running application.","file|GitHub push","proc|Build workflow","server|Deployment","monitor|Health check"],
+  "webserver/masterclass/chapter-18": ["Test serving and proxying in the lab","Compare a request for a static file with one forwarded to an application.","dir|Static lab files","gateway|Web server","service|Lab backend"],
+  "webserver/masterclass/chapter-19": ["Review layers and failure signals","Review routing, upstream behavior and TLS before the interview questions.","gateway|Routing","service|Upstream","auth|TLS"],
+  "webserver/masterclass/chapter-20": ["Select a web server diagnostic","Use config checks, HTTP probes and logs to inspect different parts of the stack.","shell|nginx -t","shell|curl","log|Server logs"],
+  "webserver/masterclass/chapter-21": ["Trace the production request path","Follow public clients through HTTPS and the EC2 web server to the application.","proc|Internet clients","auth|HTTPS","server|EC2 web server","service|Application"],
+  "webserver/overview": ["Identify the web server’s job","Read which host and path the HTTP request targets before inspecting its response.","file|Host and path","gateway|Request handler","file|Status and body"],
+  "webserver/nginx": ["Check Nginx before reloading","Validate Nginx syntax before reloading the service, then confirm the HTTP response.","shell|nginx -t","service|Nginx reload","shell|HTTP check"],
+  "webserver/apache": ["Check Apache’s virtual host configuration","Validate Apache configuration and inspect which sites handle requests.","shell|apachectl","file|Virtual hosts","service|Apache"],
+  "webserver/reverse-proxy": ["Separate the proxy and backend response","Compare the front-end request with the response from the proxied application.","proc|Client request","gateway|Reverse proxy","service|Backend response"],
+  "webserver/https-tls": ["Check the certificate and endpoint","Validate the server identity and encrypted request path when testing HTTPS.","proc|HTTPS client","file|Server certificate","auth|Verified TLS"],
+  "webserver/recap": ["Review the web serving stack","Check the listener, the selected site, the upstream and the resulting status.","hw|Listener","file|Selected site","service|Upstream","monitor|Response status"],
+};
+
+export const webserverDiagrams = Object.fromEntries(Object.entries(pages).map(([route, [title, caption, ...nodes]]) =>
+  [route, { title, caption, nodes }]));

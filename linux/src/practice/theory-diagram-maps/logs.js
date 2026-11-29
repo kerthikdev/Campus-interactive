@@ -1,0 +1,30 @@
+const pages = {
+  "logs/masterclass/overview": ["Follow an event to its record","A program emits an event, which a collector stores for later investigation.","service|Event source","log|Collector","file|Stored record"],
+  "logs/masterclass/objectives": ["Learn to collect and investigate","Collect events, narrow the search, and manage retention.","log|Collect","shell|Filter","storage|Retain"],
+  "logs/masterclass/chapter-1": ["Separate source, collector and destination","Service events may go to journald, a syslog daemon or application-managed files.","service|Application","log|Log collector","file|Destination"],
+  "logs/masterclass/chapter-2": ["Locate the right log file","Look in /var/log for applicable system or application logs, which vary by distribution.","dir|/var/log","log|System logs","log|App logs"],
+  "logs/masterclass/chapter-3": ["Store structured service events","journald records messages and adds metadata such as unit and priority.","service|Systemd unit","log|journald","file|Structured fields"],
+  "logs/masterclass/chapter-4": ["Narrow a journal query","journalctl can filter by unit, priority and time to focus the investigation.","log|Journal records","shell|journalctl filters","file|Matching entries"],
+  "logs/masterclass/chapter-5": ["Read kernel messages","dmesg reads the kernel message buffer where permissions allow.","kernel|Kernel events","log|Message buffer","shell|dmesg"],
+  "logs/masterclass/chapter-6": ["Route events using rsyslog","Rsyslog rules select events and can write them locally or forward them.","log|Syslog messages","file|Routing rules","server|Log destination"],
+  "logs/masterclass/chapter-7": ["Rotate active logs according to policy","Follow the configuration for rotation, compression and retention, and ensure the writer uses the active file.","log|Active file","file|Rotation policy","storage|Retained logs"],
+  "logs/masterclass/chapter-8": ["Produce useful app log records","Include context that lets an operator correlate events across a request.","service|Application","log|Event with context","monitor|Correlated request"],
+  "logs/masterclass/chapter-9": ["Investigate an authentication event","Match authentication messages with the time and identity being investigated.","user|Login attempt","log|Auth event","file|Filtered evidence"],
+  "logs/masterclass/chapter-10": ["Follow container log output","The runtime captures container stdout and stderr, which Kubernetes can surface through kubectl logs.","container|Container process","log|Runtime capture","shell|kubectl logs"],
+  "logs/masterclass/chapter-11": ["Centralize events from several hosts","Agents forward events to a shared collector, where operators can query them together.","server|Source hosts","service|Forwarding agent","storage|Central collector"],
+  "logs/masterclass/chapter-12": ["Reconstruct the failure timeline","Correlate entries around the incident before testing a proposed cause.","log|Incident window","file|Correlated events","monitor|Cause check"],
+  "logs/masterclass/chapter-13": ["Automate collection and retention","Run the log management task on a schedule and verify its results.","file|Scheduled policy","proc|Log task","log|Run result"],
+  "logs/masterclass/chapter-14": ["Verify a logging lab","Generate an event and check that it reaches the expected destination.","service|Lab event","log|Lab collector","file|Observed record"],
+  "logs/masterclass/chapter-15": ["Review log responsibilities","Review sources, routing and retention before answering the questions.","service|Event source","log|Routing","storage|Retention"],
+  "logs/masterclass/chapter-16": ["Select a log inspection command","Choose the command that reads the journal, kernel buffer or log file you need.","shell|journalctl","shell|dmesg","shell|tail"],
+  "logs/masterclass/chapter-17": ["Track production logs from EC2","Follow EC2 service events into the collection and investigation workflow.","server|EC2 source","log|Collection","storage|Central storage","monitor|Investigation"],
+  "logs/overview": ["Choose where to look first","Start with the affected service and look for its relevant system or application events.","service|Affected service","log|Event source","file|Relevant records"],
+  "logs/var-log": ["Find file-based logs","Review the files under /var/log that match the service and distribution.","dir|/var/log","log|Matching file","shell|Read file"],
+  "logs/journalctl": ["Filter the journal","Use journalctl to limit output to the relevant unit and incident time.","service|Selected unit","shell|journalctl","log|Incident window"],
+  "logs/rsyslog": ["Follow syslog destination rules","Inspect the matching rsyslog rule to determine where a message was sent.","log|Event metadata","service|rsyslog","file|Configured destination"],
+  "logs/logrotate": ["Check aged and active logs","Inspect rotation settings to understand when files are archived and removed.","log|Current log","file|logrotate config","storage|Archived files"],
+  "logs/recap": ["Review the log lifecycle","Trace how an event is written, routed, inspected and retained.","service|Write","log|Route","shell|Read","storage|Retain"],
+};
+
+export const logsDiagrams = Object.fromEntries(Object.entries(pages).map(([route, [title, caption, ...nodes]]) =>
+  [route, { title, caption, nodes }]));

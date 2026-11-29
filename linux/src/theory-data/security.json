@@ -1,0 +1,855 @@
+{
+  "parts": [
+    {
+      "id": "security-masterclass",
+      "title": "Linux Administration Masterclass",
+      "topics": [
+        {
+          "route": "security/masterclass/overview",
+          "title": "Linux Administration Masterclass — Module 19: Security Management & Server Hardening",
+          "minutes": 1
+        },
+        {
+          "route": "security/masterclass/objectives",
+          "title": "Module roadmap",
+          "minutes": 2
+        },
+        {
+          "route": "security/masterclass/chapter-1",
+          "title": "1. Linux security fundamentals",
+          "minutes": 2
+        },
+        {
+          "route": "security/masterclass/chapter-2",
+          "title": "2. Linux user and identity security",
+          "minutes": 2
+        },
+        {
+          "route": "security/masterclass/chapter-3",
+          "title": "3. SSH hardening",
+          "minutes": 2
+        },
+        {
+          "route": "security/masterclass/chapter-4",
+          "title": "4. Linux filesystem security",
+          "minutes": 3
+        },
+        {
+          "route": "security/masterclass/chapter-5",
+          "title": "5. Linux capabilities and privilege separation",
+          "minutes": 2
+        },
+        {
+          "route": "security/masterclass/chapter-6",
+          "title": "6. Firewall and network security",
+          "minutes": 2
+        },
+        {
+          "route": "security/masterclass/chapter-7",
+          "title": "7. SELinux and AppArmor",
+          "minutes": 2
+        },
+        {
+          "route": "security/masterclass/chapter-8",
+          "title": "8. PAM and password security",
+          "minutes": 2
+        },
+        {
+          "route": "security/masterclass/chapter-9",
+          "title": "9. Security logging and auditing",
+          "minutes": 2
+        },
+        {
+          "route": "security/masterclass/chapter-10",
+          "title": "10. Vulnerability management and patching",
+          "minutes": 3
+        },
+        {
+          "route": "security/masterclass/chapter-11",
+          "title": "11. Kernel and system hardening",
+          "minutes": 3
+        },
+        {
+          "route": "security/masterclass/chapter-12",
+          "title": "12. Docker and container security",
+          "minutes": 2
+        },
+        {
+          "route": "security/masterclass/chapter-13",
+          "title": "13. AWS EC2 security architecture",
+          "minutes": 2
+        },
+        {
+          "route": "security/masterclass/chapter-14",
+          "title": "14. Secrets management",
+          "minutes": 2
+        },
+        {
+          "route": "security/masterclass/chapter-15",
+          "title": "15. Linux security incident response",
+          "minutes": 3
+        },
+        {
+          "route": "security/masterclass/chapter-16",
+          "title": "16. Security automation and compliance",
+          "minutes": 2
+        },
+        {
+          "route": "security/masterclass/chapter-17",
+          "title": "17. Security troubleshooting scenarios",
+          "minutes": 2
+        },
+        {
+          "route": "security/masterclass/chapter-18",
+          "title": "18. Hands-on security labs",
+          "minutes": 3
+        },
+        {
+          "route": "security/masterclass/chapter-19",
+          "title": "19. Linux security interview questions",
+          "minutes": 1
+        },
+        {
+          "route": "security/masterclass/chapter-20",
+          "title": "20. Essential command reference",
+          "minutes": 1
+        },
+        {
+          "route": "security/masterclass/chapter-21",
+          "title": "21. Final capstone — Secure an AWS EC2 production application",
+          "minutes": 2
+        }
+      ]
+    }
+  ],
+  "pages": {
+    "security/masterclass/overview": {
+      "markdown": "# Linux Administration Masterclass — Module 19: Security Management & Server Hardening\n\nBeginner → Intermediate → Advanced → Production DevOps / Cloud / SRE\n\n**Linux Security Management** is the practice of protecting operating systems, applications, accounts, networks, and data against unauthorized access, vulnerabilities, and malicious activity.\n\nIn Module 11, we covered SSH security, firewalls, SELinux, AppArmor, and Fail2ban.\n\nIn **Module 19**, we will go deeper into production-grade Linux security: threat modeling, access control, OS hardening, auditing, vulnerability management, container security, cloud security, and incident response.\n\nThe goal is to become capable of **securing, auditing, troubleshooting, and maintaining Linux servers running real applications on AWS EC2 and other production infrastructure**.",
+      "html": "<h3 id=\"theory-linux-administration-masterclass-module-19-security-management-server-hardening\">Linux Administration Masterclass — Module 19: Security Management &amp; Server Hardening</h3><p>Beginner → Intermediate → Advanced → Production DevOps / Cloud / SRE</p>\n<p><strong>Linux Security Management</strong> is the practice of protecting operating systems, applications, accounts, networks, and data against unauthorized access, vulnerabilities, and malicious activity.</p>\n<p>In Module 11, we covered SSH security, firewalls, SELinux, AppArmor, and Fail2ban.</p>\n<p>In <strong>Module 19</strong>, we will go deeper into production-grade Linux security: threat modeling, access control, OS hardening, auditing, vulnerability management, container security, cloud security, and incident response.</p>\n<p>The goal is to become capable of <strong>securing, auditing, troubleshooting, and maintaining Linux servers running real applications on AWS EC2 and other production infrastructure</strong>.</p>\n",
+      "headings": [
+        {
+          "id": "theory-linux-administration-masterclass-module-19-security-management-server-hardening",
+          "label": "Linux Administration Masterclass — Module 19: Security Management & Server Hardening",
+          "depth": 1
+        }
+      ]
+    },
+    "security/masterclass/objectives": {
+      "markdown": "## Module roadmap\n\n| Section | Topic                              | Engineering outcome                      |\n| ------- | ---------------------------------- | ---------------------------------------- |\n| 1       | Linux security architecture        | Understand threats and security layers   |\n| 2       | User and identity security         | Apply least privilege                    |\n| 3       | SSH hardening                      | Secure administrative access             |\n| 4       | Filesystem security                | Protect files and sensitive data         |\n| 5       | Linux permissions and capabilities | Reduce privileged access                 |\n| 6       | Firewall and network security      | Restrict attack surfaces                 |\n| 7       | SELinux and AppArmor               | Enforce mandatory access control         |\n| 8       | PAM and password policies          | Control authentication                   |\n| 9       | Security auditing                  | Investigate security events              |\n| 10      | Patch and vulnerability management | Maintain secure software                 |\n| 11      | Kernel and system hardening        | Reduce OS attack surfaces                |\n| 12      | Docker and container security      | Protect containerized workloads          |\n| 13      | AWS EC2 security                   | Implement cloud defense in depth         |\n| 14      | Secrets management                 | Secure application credentials           |\n| 15      | Incident response                  | Detect, contain, investigate and recover |\n| 16      | Automation and compliance          | Standardize security controls            |\n| 17      | Hands-on labs                      | Practice production security             |\n| 18      | Interview preparation              | Apply security knowledge                 |",
+      "html": "<h3 id=\"theory-module-roadmap\">Module roadmap</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Section</th>\n<th>Topic</th>\n<th>Engineering outcome</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>1</td>\n<td>Linux security architecture</td>\n<td>Understand threats and security layers</td>\n</tr>\n<tr>\n<td>2</td>\n<td>User and identity security</td>\n<td>Apply least privilege</td>\n</tr>\n<tr>\n<td>3</td>\n<td>SSH hardening</td>\n<td>Secure administrative access</td>\n</tr>\n<tr>\n<td>4</td>\n<td>Filesystem security</td>\n<td>Protect files and sensitive data</td>\n</tr>\n<tr>\n<td>5</td>\n<td>Linux permissions and capabilities</td>\n<td>Reduce privileged access</td>\n</tr>\n<tr>\n<td>6</td>\n<td>Firewall and network security</td>\n<td>Restrict attack surfaces</td>\n</tr>\n<tr>\n<td>7</td>\n<td>SELinux and AppArmor</td>\n<td>Enforce mandatory access control</td>\n</tr>\n<tr>\n<td>8</td>\n<td>PAM and password policies</td>\n<td>Control authentication</td>\n</tr>\n<tr>\n<td>9</td>\n<td>Security auditing</td>\n<td>Investigate security events</td>\n</tr>\n<tr>\n<td>10</td>\n<td>Patch and vulnerability management</td>\n<td>Maintain secure software</td>\n</tr>\n<tr>\n<td>11</td>\n<td>Kernel and system hardening</td>\n<td>Reduce OS attack surfaces</td>\n</tr>\n<tr>\n<td>12</td>\n<td>Docker and container security</td>\n<td>Protect containerized workloads</td>\n</tr>\n<tr>\n<td>13</td>\n<td>AWS EC2 security</td>\n<td>Implement cloud defense in depth</td>\n</tr>\n<tr>\n<td>14</td>\n<td>Secrets management</td>\n<td>Secure application credentials</td>\n</tr>\n<tr>\n<td>15</td>\n<td>Incident response</td>\n<td>Detect, contain, investigate and recover</td>\n</tr>\n<tr>\n<td>16</td>\n<td>Automation and compliance</td>\n<td>Standardize security controls</td>\n</tr>\n<tr>\n<td>17</td>\n<td>Hands-on labs</td>\n<td>Practice production security</td>\n</tr>\n<tr>\n<td>18</td>\n<td>Interview preparation</td>\n<td>Apply security knowledge</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-module-roadmap",
+          "label": "Module roadmap",
+          "depth": 2
+        }
+      ]
+    },
+    "security/masterclass/chapter-1": {
+      "markdown": "## 1. Linux security fundamentals\n\nLinux security is built around several fundamental principles.\n\n### 1.1 The CIA triad\n\n**Confidentiality**\n\nPrevent unauthorized disclosure of information.\n\n**Integrity**\n\nPrevent unauthorized modification of systems and data.\n\n**Availability**\n\nKeep systems reliable and accessible.\n\nFor example, imagine a Linux server hosting a Django application.\n\n- An attacker steals database credentials: confidentiality failure.\n- An attacker modifies application code: integrity failure.\n- An attacker exhausts memory and crashes the application: availability failure.\n\nA secure architecture must address all three.\n\n### 1.2 Defense in depth\n\nSecurity should not depend on a single control.\n\n```\n                  INTERNET\n                     |\n              AWS SECURITY GROUP\n                     |\n                HOST FIREWALL\n                     |\n              SSH / HTTPS ACCESS\n                     |\n               USER AUTHENTICATION\n                     |\n                 AUTHORIZATION\n                     |\n             SELINUX / APPARMOR\n                     |\n            APPLICATION SECURITY\n                     |\n               DATA ENCRYPTION\n                     |\n           AUDITING AND MONITORING\n```\n\nThese controls complement one another rather than forming one mandatory execution sequence.\n\nFor example, an AWS security group can block unauthorized network traffic before it reaches the instance, while SELinux can restrict what a compromised application process can access.\n\n### 1.3 Important security principles\n\n| Principle            | Meaning                                           | Example                                    |\n| -------------------- | ------------------------------------------------- | ------------------------------------------ |\n| Least privilege      | Grant only required access                        | Application runs without root              |\n| Defense in depth     | Use independent security controls                 | Security group + firewall + authentication |\n| Secure defaults      | Deny unnecessary access                           | No public database port                    |\n| Separation of duties | Divide sensitive responsibilities                 | Developer cannot modify backup retention   |\n| Zero trust           | Verify access rather than trusting location alone | Identity-aware authorization               |\n| Auditability         | Record security-relevant operations               | SSH and sudo logs                          |\n| Recoverability       | Restore trusted operations after an incident      | Tested immutable backups                   |\n\n### 1.4 Threat modeling\n\nBefore hardening a server, ask:\n\n1. What assets are we protecting?\n2. Who or what might attack them?\n3. Which services are exposed?\n4. What privileges would a compromised process have?\n5. How would we detect malicious behavior?\n6. How would we restore a trusted state?\n\nThis avoids applying controls without understanding the actual risks.",
+      "html": "<h3 id=\"theory-1-linux-security-fundamentals\">1. Linux security fundamentals</h3><p>Linux security is built around several fundamental principles.</p>\n<h4 id=\"theory-1-1-the-cia-triad\">1.1 The CIA triad</h4><p><strong>Confidentiality</strong></p>\n<p>Prevent unauthorized disclosure of information.</p>\n<p><strong>Integrity</strong></p>\n<p>Prevent unauthorized modification of systems and data.</p>\n<p><strong>Availability</strong></p>\n<p>Keep systems reliable and accessible.</p>\n<p>For example, imagine a Linux server hosting a Django application.</p>\n<ul>\n<li>An attacker steals database credentials: confidentiality failure.</li>\n<li>An attacker modifies application code: integrity failure.</li>\n<li>An attacker exhausts memory and crashes the application: availability failure.</li>\n</ul>\n<p>A secure architecture must address all three.</p>\n<h4 id=\"theory-1-2-defense-in-depth\">1.2 Defense in depth</h4><p>Security should not depend on a single control.</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>                  INTERNET\n                     |\n              AWS SECURITY GROUP\n                     |\n                HOST FIREWALL\n                     |\n              SSH / HTTPS ACCESS\n                     |\n               USER AUTHENTICATION\n                     |\n                 AUTHORIZATION\n                     |\n             SELINUX / APPARMOR\n                     |\n            APPLICATION SECURITY\n                     |\n               DATA ENCRYPTION\n                     |\n           AUDITING AND MONITORING\n</code></pre></figure>\n<p>These controls complement one another rather than forming one mandatory execution sequence.</p>\n<p>For example, an AWS security group can block unauthorized network traffic before it reaches the instance, while SELinux can restrict what a compromised application process can access.</p>\n<h4 id=\"theory-1-3-important-security-principles\">1.3 Important security principles</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Principle</th>\n<th>Meaning</th>\n<th>Example</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Least privilege</td>\n<td>Grant only required access</td>\n<td>Application runs without root</td>\n</tr>\n<tr>\n<td>Defense in depth</td>\n<td>Use independent security controls</td>\n<td>Security group + firewall + authentication</td>\n</tr>\n<tr>\n<td>Secure defaults</td>\n<td>Deny unnecessary access</td>\n<td>No public database port</td>\n</tr>\n<tr>\n<td>Separation of duties</td>\n<td>Divide sensitive responsibilities</td>\n<td>Developer cannot modify backup retention</td>\n</tr>\n<tr>\n<td>Zero trust</td>\n<td>Verify access rather than trusting location alone</td>\n<td>Identity-aware authorization</td>\n</tr>\n<tr>\n<td>Auditability</td>\n<td>Record security-relevant operations</td>\n<td>SSH and sudo logs</td>\n</tr>\n<tr>\n<td>Recoverability</td>\n<td>Restore trusted operations after an incident</td>\n<td>Tested immutable backups</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-1-4-threat-modeling\">1.4 Threat modeling</h4><p>Before hardening a server, ask:</p>\n<ol>\n<li>What assets are we protecting?</li>\n<li>Who or what might attack them?</li>\n<li>Which services are exposed?</li>\n<li>What privileges would a compromised process have?</li>\n<li>How would we detect malicious behavior?</li>\n<li>How would we restore a trusted state?</li>\n</ol>\n<p>This avoids applying controls without understanding the actual risks.</p>\n",
+      "headings": [
+        {
+          "id": "theory-1-linux-security-fundamentals",
+          "label": "1. Linux security fundamentals",
+          "depth": 2
+        },
+        {
+          "id": "theory-1-1-the-cia-triad",
+          "label": "1.1 The CIA triad",
+          "depth": 3
+        },
+        {
+          "id": "theory-1-2-defense-in-depth",
+          "label": "1.2 Defense in depth",
+          "depth": 3
+        },
+        {
+          "id": "theory-1-3-important-security-principles",
+          "label": "1.3 Important security principles",
+          "depth": 3
+        },
+        {
+          "id": "theory-1-4-threat-modeling",
+          "label": "1.4 Threat modeling",
+          "depth": 3
+        }
+      ]
+    },
+    "security/masterclass/chapter-2": {
+      "markdown": "## 2. Linux user and identity security\n\nEvery process runs under a security identity.\n\nPoor account design can allow one compromised application to affect the entire server.\n\n### 2.1 Inspect users\n\n```\ncat /etc/passwd\n```\n\nFind the current identity:\n\n```\nid\n```\n\nInspect a specific user:\n\n```\nid deploy\n```\n\n### 2.2 Create a dedicated service user\n\nExample:\n\n```\nsudo useradd \\\n  --system \\\n  --home-dir /var/lib/myapp \\\n  --create-home \\\n  --shell /usr/sbin/nologin \\\n  myapp\n```\n\nThis creates a service account without an interactive login shell.\n\nVerify:\n\n```\nid myapp\n```\n\nThe nologin shell is only one control; other mechanisms can still execute processes under that account.\n\n### 2.3 Why should services not run as root?\n\nRoot can usually access and modify nearly every resource on the system.\n\nIf an application running as root has a remote code execution vulnerability, the impact can be catastrophic.\n\nRun services using dedicated identities whenever practical.\n\nExample systemd unit:\n\n```\n[Service]\nUser=myapp\nGroup=myapp\nWorkingDirectory=/opt/myapp\nExecStart=/usr/bin/python3 /opt/myapp/app.py\n```\n\nThe `myapp` group must exist before using it.\n\nFor production, ensure application code and executable files cannot be modified by the service's own unprivileged identity unless explicitly required.\n\n### 2.4 Least-privilege sudo\n\nInspect sudo permissions:\n\n```\nsudo -l\n```\n\nEdit sudoers safely:\n\n```\nsudo visudo\n```\n\nFor a dedicated policy file:\n\n```\nsudo visudo -f /etc/sudoers.d/deploy\n```\n\nExample:\n\n```\ndeploy ALL=(root) NOPASSWD: /usr/bin/systemctl restart myapp.service\n```\n\nThis grants the `deploy` account permission to execute one specified administrative command.\n\n**Security limitation:** A narrowly specified sudo command is not always harmless. If the user can modify the service's unit file, executable, or environment, the restart permission may become a privilege-escalation path.\n\nNever grant permissions based only on a command's appearance. Analyze what the command can control.\n\n### 2.5 Root access review\n\nCheck UID 0 accounts:\n\n```\nawk -F: '$3 == 0 {print $1}' /etc/passwd\n```\n\nOrdinarily, only approved privileged identities should have UID 0.\n\nReview sudo-enabled users and groups regularly.",
+      "html": "<h3 id=\"theory-2-linux-user-and-identity-security\">2. Linux user and identity security</h3><p>Every process runs under a security identity.</p>\n<p>Poor account design can allow one compromised application to affect the entire server.</p>\n<h4 id=\"theory-2-1-inspect-users\">2.1 Inspect users</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /etc/passwd\n</code></pre></figure>\n<p>Find the current identity:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>id\n</code></pre></figure>\n<p>Inspect a specific user:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>id deploy\n</code></pre></figure>\n<h4 id=\"theory-2-2-create-a-dedicated-service-user\">2.2 Create a dedicated service user</h4><p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo useradd \\\n  --system \\\n  --home-dir /var/lib/myapp \\\n  --create-home \\\n  --shell /usr/sbin/nologin \\\n  myapp\n</code></pre></figure>\n<p>This creates a service account without an interactive login shell.</p>\n<p>Verify:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>id myapp\n</code></pre></figure>\n<p>The nologin shell is only one control; other mechanisms can still execute processes under that account.</p>\n<h4 id=\"theory-2-3-why-should-services-not-run-as-root\">2.3 Why should services not run as root?</h4><p>Root can usually access and modify nearly every resource on the system.</p>\n<p>If an application running as root has a remote code execution vulnerability, the impact can be catastrophic.</p>\n<p>Run services using dedicated identities whenever practical.</p>\n<p>Example systemd unit:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>[Service]\nUser=myapp\nGroup=myapp\nWorkingDirectory=/opt/myapp\nExecStart=/usr/bin/python3 /opt/myapp/app.py\n</code></pre></figure>\n<p>The <code>myapp</code> group must exist before using it.</p>\n<p>For production, ensure application code and executable files cannot be modified by the service&#39;s own unprivileged identity unless explicitly required.</p>\n<h4 id=\"theory-2-4-least-privilege-sudo\">2.4 Least-privilege sudo</h4><p>Inspect sudo permissions:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo -l\n</code></pre></figure>\n<p>Edit sudoers safely:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo visudo\n</code></pre></figure>\n<p>For a dedicated policy file:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo visudo -f /etc/sudoers.d/deploy\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>deploy ALL=(root) NOPASSWD: /usr/bin/systemctl restart myapp.service\n</code></pre></figure>\n<p>This grants the <code>deploy</code> account permission to execute one specified administrative command.</p>\n<p><strong>Security limitation:</strong> A narrowly specified sudo command is not always harmless. If the user can modify the service&#39;s unit file, executable, or environment, the restart permission may become a privilege-escalation path.</p>\n<p>Never grant permissions based only on a command&#39;s appearance. Analyze what the command can control.</p>\n<h4 id=\"theory-2-5-root-access-review\">2.5 Root access review</h4><p>Check UID 0 accounts:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>awk -F: &#39;$3 == 0 {print $1}&#39; /etc/passwd\n</code></pre></figure>\n<p>Ordinarily, only approved privileged identities should have UID 0.</p>\n<p>Review sudo-enabled users and groups regularly.</p>\n",
+      "headings": [
+        {
+          "id": "theory-2-linux-user-and-identity-security",
+          "label": "2. Linux user and identity security",
+          "depth": 2
+        },
+        {
+          "id": "theory-2-1-inspect-users",
+          "label": "2.1 Inspect users",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-2-create-a-dedicated-service-user",
+          "label": "2.2 Create a dedicated service user",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-3-why-should-services-not-run-as-root",
+          "label": "2.3 Why should services not run as root?",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-4-least-privilege-sudo",
+          "label": "2.4 Least-privilege sudo",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-5-root-access-review",
+          "label": "2.5 Root access review",
+          "depth": 3
+        }
+      ]
+    },
+    "security/masterclass/chapter-3": {
+      "markdown": "## 3. SSH hardening\n\nSSH is a common administrative entry point into Linux servers.\n\nSecuring SSH reduces the risk of unauthorized access.\n\n### 3.1 Important SSH files\n\n```\n/etc/ssh/sshd_config\n/etc/ssh/sshd_config.d/\n~/.ssh/authorized_keys\n~/.ssh/known_hosts\n```\n\n### 3.2 Validate SSH configuration\n\n```\nsudo sshd -t\n```\n\nInspect effective settings:\n\n```\nsudo sshd -T\n```\n\n### 3.3 Example hardened configuration\n\n```\nPermitRootLogin no\nPubkeyAuthentication yes\nPasswordAuthentication no\nKbdInteractiveAuthentication no\nPermitEmptyPasswords no\nMaxAuthTries 3\nLoginGraceTime 30\nX11Forwarding no\n```\n\nThese are example controls, not universally appropriate settings.\n\nBefore disabling an authentication mechanism, confirm that all required administrators and automation accounts have a working approved alternative.\n\nSSH configuration precedence, included files, and `Match` blocks can affect the effective configuration.\n\n### 3.4 Protect authorized SSH keys\n\n```\nchmod 700 ~/.ssh\nchmod 600 ~/.ssh/authorized_keys\n```\n\nCheck ownership:\n\n```\nls -ld ~/.ssh\nls -l ~/.ssh/authorized_keys\n```\n\nPublic keys can be listed in `authorized_keys`, but private keys should remain protected on the client or approved automation system.\n\n### 3.5 Inspect authentication logs\n\nUbuntu:\n\n```\nsudo journalctl -u ssh --since \"24 hours ago\"\n```\n\nAmazon Linux 2023:\n\n```\nsudo journalctl -u sshd --since \"24 hours ago\"\n```\n\n### 3.6 Production recommendation\n\nFor EC2 administration, consider AWS Systems Manager Session Manager where its prerequisites and access model fit your environment.\n\nIt can reduce the need for publicly reachable SSH and long-lived instance SSH credentials.\n\nIf you do use SSH, restrict network sources and maintain a tested recovery path.\n\n**Never change SSH authentication and firewall policies simultaneously on a remote server without validating alternative access.**",
+      "html": "<h3 id=\"theory-3-ssh-hardening\">3. SSH hardening</h3><p>SSH is a common administrative entry point into Linux servers.</p>\n<p>Securing SSH reduces the risk of unauthorized access.</p>\n<h4 id=\"theory-3-1-important-ssh-files\">3.1 Important SSH files</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/etc/ssh/sshd_config\n/etc/ssh/sshd_config.d/\n~/.ssh/authorized_keys\n~/.ssh/known_hosts\n</code></pre></figure>\n<h4 id=\"theory-3-2-validate-ssh-configuration\">3.2 Validate SSH configuration</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo sshd -t\n</code></pre></figure>\n<p>Inspect effective settings:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo sshd -T\n</code></pre></figure>\n<h4 id=\"theory-3-3-example-hardened-configuration\">3.3 Example hardened configuration</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>PermitRootLogin no\nPubkeyAuthentication yes\nPasswordAuthentication no\nKbdInteractiveAuthentication no\nPermitEmptyPasswords no\nMaxAuthTries 3\nLoginGraceTime 30\nX11Forwarding no\n</code></pre></figure>\n<p>These are example controls, not universally appropriate settings.</p>\n<p>Before disabling an authentication mechanism, confirm that all required administrators and automation accounts have a working approved alternative.</p>\n<p>SSH configuration precedence, included files, and <code>Match</code> blocks can affect the effective configuration.</p>\n<h4 id=\"theory-3-4-protect-authorized-ssh-keys\">3.4 Protect authorized SSH keys</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>chmod 700 ~/.ssh\nchmod 600 ~/.ssh/authorized_keys\n</code></pre></figure>\n<p>Check ownership:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ls -ld ~/.ssh\nls -l ~/.ssh/authorized_keys\n</code></pre></figure>\n<p>Public keys can be listed in <code>authorized_keys</code>, but private keys should remain protected on the client or approved automation system.</p>\n<h4 id=\"theory-3-5-inspect-authentication-logs\">3.5 Inspect authentication logs</h4><p>Ubuntu:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -u ssh --since &quot;24 hours ago&quot;\n</code></pre></figure>\n<p>Amazon Linux 2023:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -u sshd --since &quot;24 hours ago&quot;\n</code></pre></figure>\n<h4 id=\"theory-3-6-production-recommendation\">3.6 Production recommendation</h4><p>For EC2 administration, consider AWS Systems Manager Session Manager where its prerequisites and access model fit your environment.</p>\n<p>It can reduce the need for publicly reachable SSH and long-lived instance SSH credentials.</p>\n<p>If you do use SSH, restrict network sources and maintain a tested recovery path.</p>\n<p><strong>Never change SSH authentication and firewall policies simultaneously on a remote server without validating alternative access.</strong></p>\n",
+      "headings": [
+        {
+          "id": "theory-3-ssh-hardening",
+          "label": "3. SSH hardening",
+          "depth": 2
+        },
+        {
+          "id": "theory-3-1-important-ssh-files",
+          "label": "3.1 Important SSH files",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-2-validate-ssh-configuration",
+          "label": "3.2 Validate SSH configuration",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-3-example-hardened-configuration",
+          "label": "3.3 Example hardened configuration",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-4-protect-authorized-ssh-keys",
+          "label": "3.4 Protect authorized SSH keys",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-5-inspect-authentication-logs",
+          "label": "3.5 Inspect authentication logs",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-6-production-recommendation",
+          "label": "3.6 Production recommendation",
+          "depth": 3
+        }
+      ]
+    },
+    "security/masterclass/chapter-4": {
+      "markdown": "## 4. Linux filesystem security\n\nFilesystem permissions determine who can read, modify, or execute files.\n\n### 4.1 Standard permissions\n\n```\nls -l /etc/passwd\n```\n\nExample:\n\n```\n-rw-r--r-- 1 root root 2400 /etc/passwd\n```\n\nThe permission groups are:\n\n```\nOwner | Group | Others\n rw-     r--      r--\n```\n\n### 4.2 Numeric permissions\n\n| Value | Permission             |\n| ----- | ---------------------- |\n| 4     | Read                   |\n| 2     | Write                  |\n| 1     | Execute                |\n| 7     | Read + write + execute |\n| 6     | Read + write           |\n| 5     | Read + execute         |\n\nExample:\n\n```\nchmod 640 config.ini\n```\n\nThis gives the owner read/write and the group read-only access.\n\n### 4.3 Ownership\n\n```\nsudo chown root:myapp /etc/myapp/config.ini\n```\n\n```\nsudo chmod 640 /etc/myapp/config.ini\n```\n\nThis configuration assumes the service is legitimately allowed to read the file through the `myapp` group.\n\n### 4.4 Sensitive files\n\n| File                      | Security consideration                   |\n| ------------------------- | ---------------------------------------- |\n| `/etc/shadow`             | Password hash storage; highly restricted |\n| `/etc/sudoers`            | Privilege policy; use `visudo`           |\n| `~/.ssh/authorized_keys`  | Authorized SSH identities                |\n| SSH private keys          | Must remain secret                       |\n| Application configuration | May contain connection information       |\n| Backup archives           | May contain sensitive application data   |\n| `/etc/ssh/ssh_host_*_key` | Server host private keys                 |\n\n### 4.5 Special permissions\n\nLinux provides special mode bits.\n\n| Permission | Purpose                                                          |\n| ---------- | ---------------------------------------------------------------- |\n| SUID       | Execute with file owner's effective identity in applicable cases |\n| SGID       | Execute with group identity or inherit directory group ownership |\n| Sticky bit | Restrict deletion or renaming in shared directories              |\n\nFind SUID executables:\n\n```\nsudo find /usr /bin /sbin \\\n  -type f -perm -4000 -print 2>/dev/null\n```\n\nSUID is not automatically malicious. Many legitimate utilities use it.\n\nSecurity investigations should compare findings against a known-good system baseline.\n\n### 4.6 ACLs\n\nAccess Control Lists provide more granular permissions than the traditional owner/group/other model.\n\nInspect:\n\n```\ngetfacl /srv/myapp\n```\n\nGrant read access to an approved user:\n\n```\nsudo setfacl -m u:auditor:r /srv/myapp/report.txt\n```\n\nRemove the specific ACL entry:\n\n```\nsudo setfacl -x u:auditor /srv/myapp/report.txt\n```\n\nAvoid using world-readable permissions merely to give one user access.",
+      "html": "<h3 id=\"theory-4-linux-filesystem-security\">4. Linux filesystem security</h3><p>Filesystem permissions determine who can read, modify, or execute files.</p>\n<h4 id=\"theory-4-1-standard-permissions\">4.1 Standard permissions</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ls -l /etc/passwd\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>-rw-r--r-- 1 root root 2400 /etc/passwd\n</code></pre></figure>\n<p>The permission groups are:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Owner | Group | Others\n rw-     r--      r--\n</code></pre></figure>\n<h4 id=\"theory-4-2-numeric-permissions\">4.2 Numeric permissions</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Value</th>\n<th>Permission</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>4</td>\n<td>Read</td>\n</tr>\n<tr>\n<td>2</td>\n<td>Write</td>\n</tr>\n<tr>\n<td>1</td>\n<td>Execute</td>\n</tr>\n<tr>\n<td>7</td>\n<td>Read + write + execute</td>\n</tr>\n<tr>\n<td>6</td>\n<td>Read + write</td>\n</tr>\n<tr>\n<td>5</td>\n<td>Read + execute</td>\n</tr>\n</tbody></table>\n</div>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>chmod 640 config.ini\n</code></pre></figure>\n<p>This gives the owner read/write and the group read-only access.</p>\n<h4 id=\"theory-4-3-ownership\">4.3 Ownership</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo chown root:myapp /etc/myapp/config.ini\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo chmod 640 /etc/myapp/config.ini\n</code></pre></figure>\n<p>This configuration assumes the service is legitimately allowed to read the file through the <code>myapp</code> group.</p>\n<h4 id=\"theory-4-4-sensitive-files\">4.4 Sensitive files</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>File</th>\n<th>Security consideration</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>/etc/shadow</code></td>\n<td>Password hash storage; highly restricted</td>\n</tr>\n<tr>\n<td><code>/etc/sudoers</code></td>\n<td>Privilege policy; use <code>visudo</code></td>\n</tr>\n<tr>\n<td><code>~/.ssh/authorized_keys</code></td>\n<td>Authorized SSH identities</td>\n</tr>\n<tr>\n<td>SSH private keys</td>\n<td>Must remain secret</td>\n</tr>\n<tr>\n<td>Application configuration</td>\n<td>May contain connection information</td>\n</tr>\n<tr>\n<td>Backup archives</td>\n<td>May contain sensitive application data</td>\n</tr>\n<tr>\n<td><code>/etc/ssh/ssh_host_*_key</code></td>\n<td>Server host private keys</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-4-5-special-permissions\">4.5 Special permissions</h4><p>Linux provides special mode bits.</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Permission</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>SUID</td>\n<td>Execute with file owner&#39;s effective identity in applicable cases</td>\n</tr>\n<tr>\n<td>SGID</td>\n<td>Execute with group identity or inherit directory group ownership</td>\n</tr>\n<tr>\n<td>Sticky bit</td>\n<td>Restrict deletion or renaming in shared directories</td>\n</tr>\n</tbody></table>\n</div>\n<p>Find SUID executables:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo find /usr /bin /sbin \\\n  -type f -perm -4000 -print 2&gt;/dev/null\n</code></pre></figure>\n<p>SUID is not automatically malicious. Many legitimate utilities use it.</p>\n<p>Security investigations should compare findings against a known-good system baseline.</p>\n<h4 id=\"theory-4-6-acls\">4.6 ACLs</h4><p>Access Control Lists provide more granular permissions than the traditional owner/group/other model.</p>\n<p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>getfacl /srv/myapp\n</code></pre></figure>\n<p>Grant read access to an approved user:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo setfacl -m u:auditor:r /srv/myapp/report.txt\n</code></pre></figure>\n<p>Remove the specific ACL entry:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo setfacl -x u:auditor /srv/myapp/report.txt\n</code></pre></figure>\n<p>Avoid using world-readable permissions merely to give one user access.</p>\n",
+      "headings": [
+        {
+          "id": "theory-4-linux-filesystem-security",
+          "label": "4. Linux filesystem security",
+          "depth": 2
+        },
+        {
+          "id": "theory-4-1-standard-permissions",
+          "label": "4.1 Standard permissions",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-2-numeric-permissions",
+          "label": "4.2 Numeric permissions",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-3-ownership",
+          "label": "4.3 Ownership",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-4-sensitive-files",
+          "label": "4.4 Sensitive files",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-5-special-permissions",
+          "label": "4.5 Special permissions",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-6-acls",
+          "label": "4.6 ACLs",
+          "depth": 3
+        }
+      ]
+    },
+    "security/masterclass/chapter-5": {
+      "markdown": "## 5. Linux capabilities and privilege separation\n\nTraditionally, Linux processes were often classified as privileged root processes or unprivileged processes.\n\nLinux capabilities allow many privileged operations to be separated into individually controlled permissions.\n\nExamples include:\n\n| Capability             | Purpose                                            |\n| ---------------------- | -------------------------------------------------- |\n| `CAP_NET_BIND_SERVICE` | Bind to privileged network ports                   |\n| `CAP_NET_ADMIN`        | Perform selected network administration operations |\n| `CAP_SYS_ADMIN`        | Broad set of privileged system operations          |\n| `CAP_CHOWN`            | Change file ownership                              |\n| `CAP_DAC_OVERRIDE`     | Bypass certain discretionary access checks         |\n| `CAP_KILL`             | Bypass selected signal permission checks           |\n\n### 5.1 Inspect capabilities\n\nIf the `libcap` utilities are installed:\n\n```\ngetcap /usr/bin/ping\n```\n\nInspect a process's capability sets:\n\n```\ngrep '^Cap' /proc/1234/status\n```\n\nDecode a capability mask:\n\n```\ncapsh --decode=0000000000000400\n```\n\nThe hexadecimal value above is illustrative.\n\n### 5.2 Reduce capabilities in systemd\n\nA systemd service can restrict its capabilities:\n\n```\n[Service]\nUser=myapp\nNoNewPrivileges=true\nCapabilityBoundingSet=\nAmbientCapabilities=\n```\n\nThis example removes capabilities from the service's bounding and ambient sets.\n\nSome applications legitimately need particular capabilities. Test the restrictions before deploying them.\n\n### 5.3 Why capabilities matter in Docker\n\nA container running as root may still have access to several Linux capabilities.\n\nDropping unnecessary capabilities reduces the consequences of a compromised container.\n\nExample:\n\n```\ndocker run --rm \\\n  --cap-drop=ALL \\\n  alpine:latest \\\n  id\n```\n\nThis illustrates capability reduction; it does not prove a container is fully isolated.\n\nAvoid `--privileged` unless the workload has a carefully justified requirement.",
+      "html": "<h3 id=\"theory-5-linux-capabilities-and-privilege-separation\">5. Linux capabilities and privilege separation</h3><p>Traditionally, Linux processes were often classified as privileged root processes or unprivileged processes.</p>\n<p>Linux capabilities allow many privileged operations to be separated into individually controlled permissions.</p>\n<p>Examples include:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Capability</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>CAP_NET_BIND_SERVICE</code></td>\n<td>Bind to privileged network ports</td>\n</tr>\n<tr>\n<td><code>CAP_NET_ADMIN</code></td>\n<td>Perform selected network administration operations</td>\n</tr>\n<tr>\n<td><code>CAP_SYS_ADMIN</code></td>\n<td>Broad set of privileged system operations</td>\n</tr>\n<tr>\n<td><code>CAP_CHOWN</code></td>\n<td>Change file ownership</td>\n</tr>\n<tr>\n<td><code>CAP_DAC_OVERRIDE</code></td>\n<td>Bypass certain discretionary access checks</td>\n</tr>\n<tr>\n<td><code>CAP_KILL</code></td>\n<td>Bypass selected signal permission checks</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-5-1-inspect-capabilities\">5.1 Inspect capabilities</h4><p>If the <code>libcap</code> utilities are installed:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>getcap /usr/bin/ping\n</code></pre></figure>\n<p>Inspect a process&#39;s capability sets:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>grep &#39;^Cap&#39; /proc/1234/status\n</code></pre></figure>\n<p>Decode a capability mask:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>capsh --decode=0000000000000400\n</code></pre></figure>\n<p>The hexadecimal value above is illustrative.</p>\n<h4 id=\"theory-5-2-reduce-capabilities-in-systemd\">5.2 Reduce capabilities in systemd</h4><p>A systemd service can restrict its capabilities:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>[Service]\nUser=myapp\nNoNewPrivileges=true\nCapabilityBoundingSet=\nAmbientCapabilities=\n</code></pre></figure>\n<p>This example removes capabilities from the service&#39;s bounding and ambient sets.</p>\n<p>Some applications legitimately need particular capabilities. Test the restrictions before deploying them.</p>\n<h4 id=\"theory-5-3-why-capabilities-matter-in-docker\">5.3 Why capabilities matter in Docker</h4><p>A container running as root may still have access to several Linux capabilities.</p>\n<p>Dropping unnecessary capabilities reduces the consequences of a compromised container.</p>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>docker run --rm \\\n  --cap-drop=ALL \\\n  alpine:latest \\\n  id\n</code></pre></figure>\n<p>This illustrates capability reduction; it does not prove a container is fully isolated.</p>\n<p>Avoid <code>--privileged</code> unless the workload has a carefully justified requirement.</p>\n",
+      "headings": [
+        {
+          "id": "theory-5-linux-capabilities-and-privilege-separation",
+          "label": "5. Linux capabilities and privilege separation",
+          "depth": 2
+        },
+        {
+          "id": "theory-5-1-inspect-capabilities",
+          "label": "5.1 Inspect capabilities",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-2-reduce-capabilities-in-systemd",
+          "label": "5.2 Reduce capabilities in systemd",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-3-why-capabilities-matter-in-docker",
+          "label": "5.3 Why capabilities matter in Docker",
+          "depth": 3
+        }
+      ]
+    },
+    "security/masterclass/chapter-6": {
+      "markdown": "## 6. Firewall and network security\n\nA firewall controls allowed network traffic.\n\nLinux commonly uses netfilter through tools such as nftables, UFW, firewalld, or iptables-compatible interfaces.\n\n### 6.1 Find exposed services\n\n```\nsudo ss -tulnp\n```\n\nExample:\n\n```\nLISTEN 0 128 0.0.0.0:22\nLISTEN 0 128 0.0.0.0:80\nLISTEN 0 128 0.0.0.0:443\n```\n\nA service listening on `0.0.0.0` binds to all IPv4 interfaces, but actual reachability still depends on routing and firewall policy.\n\n### 6.2 UFW on Ubuntu\n\nCheck:\n\n```\nsudo ufw status verbose\n```\n\nAllow HTTPS:\n\n```\nsudo ufw allow 443/tcp\n```\n\nRestrict SSH to an approved source:\n\n```\nsudo ufw allow from 203.0.113.10 \\\n  to any port 22 proto tcp\n```\n\nConfigure the default inbound policy:\n\n```\nsudo ufw default deny incoming\n```\n\nReview SSH connectivity and existing rules before enabling UFW remotely.\n\n### 6.3 firewalld\n\nWhere firewalld is installed:\n\n```\nsudo firewall-cmd --get-active-zones\n```\n\nList active rules:\n\n```\nsudo firewall-cmd --list-all\n```\n\nAllow HTTPS:\n\n```\nsudo firewall-cmd --permanent --add-service=https\nsudo firewall-cmd --reload\n```\n\n### 6.4 Host firewall vs AWS security group\n\n| Feature                         | Host firewall                       | AWS security group                                    |\n| ------------------------------- | ----------------------------------- | ----------------------------------------------------- |\n| Enforced at                     | Linux host                          | AWS VPC networking layer                              |\n| Controls                        | Traffic reaching or leaving host    | Traffic allowed to/from associated network interfaces |\n| Stateful                        | Depends on rules and implementation | Yes                                                   |\n| Managed by                      | OS administrator/automation         | AWS IAM-controlled APIs                               |\n| Protects before host processing | Not in the same way                 | Yes                                                   |\n| Works outside AWS               | Yes                                 | No                                                    |\n\nUse both when justified by your organization's threat model.\n\n### 6.5 Secure web architecture\n\nFor a Django application:\n\n```\nInternet\n    |\nHTTPS 443\n    |\nAWS Load Balancer / Nginx\n    |\nPrivate application port\n    |\nDjango application\n    |\nRestricted database connection\n```\n\nAvoid exposing Django development ports or database ports publicly when they are intended only for internal use.",
+      "html": "<h3 id=\"theory-6-firewall-and-network-security\">6. Firewall and network security</h3><p>A firewall controls allowed network traffic.</p>\n<p>Linux commonly uses netfilter through tools such as nftables, UFW, firewalld, or iptables-compatible interfaces.</p>\n<h4 id=\"theory-6-1-find-exposed-services\">6.1 Find exposed services</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ss -tulnp\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>LISTEN 0 128 0.0.0.0:22\nLISTEN 0 128 0.0.0.0:80\nLISTEN 0 128 0.0.0.0:443\n</code></pre></figure>\n<p>A service listening on <code>0.0.0.0</code> binds to all IPv4 interfaces, but actual reachability still depends on routing and firewall policy.</p>\n<h4 id=\"theory-6-2-ufw-on-ubuntu\">6.2 UFW on Ubuntu</h4><p>Check:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ufw status verbose\n</code></pre></figure>\n<p>Allow HTTPS:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ufw allow 443/tcp\n</code></pre></figure>\n<p>Restrict SSH to an approved source:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ufw allow from 203.0.113.10 \\\n  to any port 22 proto tcp\n</code></pre></figure>\n<p>Configure the default inbound policy:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ufw default deny incoming\n</code></pre></figure>\n<p>Review SSH connectivity and existing rules before enabling UFW remotely.</p>\n<h4 id=\"theory-6-3-firewalld\">6.3 firewalld</h4><p>Where firewalld is installed:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo firewall-cmd --get-active-zones\n</code></pre></figure>\n<p>List active rules:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo firewall-cmd --list-all\n</code></pre></figure>\n<p>Allow HTTPS:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo firewall-cmd --permanent --add-service=https\nsudo firewall-cmd --reload\n</code></pre></figure>\n<h4 id=\"theory-6-4-host-firewall-vs-aws-security-group\">6.4 Host firewall vs AWS security group</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Feature</th>\n<th>Host firewall</th>\n<th>AWS security group</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Enforced at</td>\n<td>Linux host</td>\n<td>AWS VPC networking layer</td>\n</tr>\n<tr>\n<td>Controls</td>\n<td>Traffic reaching or leaving host</td>\n<td>Traffic allowed to/from associated network interfaces</td>\n</tr>\n<tr>\n<td>Stateful</td>\n<td>Depends on rules and implementation</td>\n<td>Yes</td>\n</tr>\n<tr>\n<td>Managed by</td>\n<td>OS administrator/automation</td>\n<td>AWS IAM-controlled APIs</td>\n</tr>\n<tr>\n<td>Protects before host processing</td>\n<td>Not in the same way</td>\n<td>Yes</td>\n</tr>\n<tr>\n<td>Works outside AWS</td>\n<td>Yes</td>\n<td>No</td>\n</tr>\n</tbody></table>\n</div>\n<p>Use both when justified by your organization&#39;s threat model.</p>\n<h4 id=\"theory-6-5-secure-web-architecture\">6.5 Secure web architecture</h4><p>For a Django application:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Internet\n    |\nHTTPS 443\n    |\nAWS Load Balancer / Nginx\n    |\nPrivate application port\n    |\nDjango application\n    |\nRestricted database connection\n</code></pre></figure>\n<p>Avoid exposing Django development ports or database ports publicly when they are intended only for internal use.</p>\n",
+      "headings": [
+        {
+          "id": "theory-6-firewall-and-network-security",
+          "label": "6. Firewall and network security",
+          "depth": 2
+        },
+        {
+          "id": "theory-6-1-find-exposed-services",
+          "label": "6.1 Find exposed services",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-2-ufw-on-ubuntu",
+          "label": "6.2 UFW on Ubuntu",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-3-firewalld",
+          "label": "6.3 firewalld",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-4-host-firewall-vs-aws-security-group",
+          "label": "6.4 Host firewall vs AWS security group",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-5-secure-web-architecture",
+          "label": "6.5 Secure web architecture",
+          "depth": 3
+        }
+      ]
+    },
+    "security/masterclass/chapter-7": {
+      "markdown": "## 7. SELinux and AppArmor\n\nBoth SELinux and AppArmor implement Mandatory Access Control.\n\nThey provide additional controls beyond standard Unix permissions.\n\n### 7.1 SELinux\n\nCheck status:\n\n```\ngetenforce\n```\n\n```\nsestatus\n```\n\nCommon modes:\n\n- Enforcing\n- Permissive\n- Disabled\n\nInspect file contexts:\n\n```\nls -Z /var/www/html\n```\n\nInspect audit denials where available:\n\n```\nsudo ausearch -m AVC,USER_AVC -ts recent\n```\n\n### Example SELinux troubleshooting\n\nA web server reports permission denied while accessing `/srv/website`.\n\nCheck ordinary permissions first:\n\n```\nnamei -l /srv/website/index.html\n```\n\nInspect labels:\n\n```\nls -Z /srv/website/index.html\n```\n\nOn a system with an appropriate SELinux web policy and management utilities, you might define the required file context:\n\n```\nsudo semanage fcontext -a \\\n  -t httpd_sys_content_t \\\n  '/srv/website(/.*)?'\n```\n\nApply it:\n\n```\nsudo restorecon -Rv /srv/website\n```\n\nThe appropriate type depends on the application and installed SELinux policy.\n\n### 7.2 AppArmor\n\nAppArmor is common on Ubuntu systems.\n\nInspect:\n\n```\nsudo aa-status\n```\n\nInspect relevant kernel logs:\n\n```\nsudo journalctl -k -b | grep -i apparmor\n```\n\nAppArmor profiles commonly reside under:\n\n```\n/etc/apparmor.d/\n```\n\n### 7.3 Comparison\n\n| SELinux                            | AppArmor                                        |\n| ---------------------------------- | ----------------------------------------------- |\n| Primarily label-based policy model | Primarily path-based profiles                   |\n| Common on RHEL-family systems      | Common on Ubuntu                                |\n| Supports detailed type enforcement | Supports application-specific confinement       |\n| Policies can be complex            | Profiles are often easier to approach initially |\n\n**Production practice:** Investigate an access denial and fix the underlying policy issue instead of disabling MAC enforcement as a permanent workaround.",
+      "html": "<h3 id=\"theory-7-selinux-and-apparmor\">7. SELinux and AppArmor</h3><p>Both SELinux and AppArmor implement Mandatory Access Control.</p>\n<p>They provide additional controls beyond standard Unix permissions.</p>\n<h4 id=\"theory-7-1-selinux\">7.1 SELinux</h4><p>Check status:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>getenforce\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sestatus\n</code></pre></figure>\n<p>Common modes:</p>\n<ul>\n<li>Enforcing</li>\n<li>Permissive</li>\n<li>Disabled</li>\n</ul>\n<p>Inspect file contexts:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ls -Z /var/www/html\n</code></pre></figure>\n<p>Inspect audit denials where available:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ausearch -m AVC,USER_AVC -ts recent\n</code></pre></figure>\n<h4 id=\"theory-example-selinux-troubleshooting\">Example SELinux troubleshooting</h4><p>A web server reports permission denied while accessing <code>/srv/website</code>.</p>\n<p>Check ordinary permissions first:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>namei -l /srv/website/index.html\n</code></pre></figure>\n<p>Inspect labels:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ls -Z /srv/website/index.html\n</code></pre></figure>\n<p>On a system with an appropriate SELinux web policy and management utilities, you might define the required file context:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo semanage fcontext -a \\\n  -t httpd_sys_content_t \\\n  &#39;/srv/website(/.*)?&#39;\n</code></pre></figure>\n<p>Apply it:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo restorecon -Rv /srv/website\n</code></pre></figure>\n<p>The appropriate type depends on the application and installed SELinux policy.</p>\n<h4 id=\"theory-7-2-apparmor\">7.2 AppArmor</h4><p>AppArmor is common on Ubuntu systems.</p>\n<p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo aa-status\n</code></pre></figure>\n<p>Inspect relevant kernel logs:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -k -b | grep -i apparmor\n</code></pre></figure>\n<p>AppArmor profiles commonly reside under:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/etc/apparmor.d/\n</code></pre></figure>\n<h4 id=\"theory-7-3-comparison\">7.3 Comparison</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>SELinux</th>\n<th>AppArmor</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Primarily label-based policy model</td>\n<td>Primarily path-based profiles</td>\n</tr>\n<tr>\n<td>Common on RHEL-family systems</td>\n<td>Common on Ubuntu</td>\n</tr>\n<tr>\n<td>Supports detailed type enforcement</td>\n<td>Supports application-specific confinement</td>\n</tr>\n<tr>\n<td>Policies can be complex</td>\n<td>Profiles are often easier to approach initially</td>\n</tr>\n</tbody></table>\n</div>\n<p><strong>Production practice:</strong> Investigate an access denial and fix the underlying policy issue instead of disabling MAC enforcement as a permanent workaround.</p>\n",
+      "headings": [
+        {
+          "id": "theory-7-selinux-and-apparmor",
+          "label": "7. SELinux and AppArmor",
+          "depth": 2
+        },
+        {
+          "id": "theory-7-1-selinux",
+          "label": "7.1 SELinux",
+          "depth": 3
+        },
+        {
+          "id": "theory-example-selinux-troubleshooting",
+          "label": "Example SELinux troubleshooting",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-2-apparmor",
+          "label": "7.2 AppArmor",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-3-comparison",
+          "label": "7.3 Comparison",
+          "depth": 3
+        }
+      ]
+    },
+    "security/masterclass/chapter-8": {
+      "markdown": "## 8. PAM and password security\n\nPAM stands for **Pluggable Authentication Modules**.\n\nIt provides a framework for integrating authentication, account checks, password policy, and session management into supported Linux services.\n\n### 8.1 PAM architecture\n\n```\nUser attempts login\n        |\n        v\nApplication: login / sudo / sshd\n        |\n        v\nPAM configuration\n        |\n        +--> Authentication modules\n        |\n        +--> Account restrictions\n        |\n        +--> Password management\n        |\n        +--> Session management\n        |\n        v\nAllow or deny based on policy\n```\n\n### 8.2 PAM configuration\n\nCommon files:\n\n```\n/etc/pam.d/\n/etc/login.defs\n```\n\nInspect:\n\n```\nls /etc/pam.d/\n```\n\nExamples include service-specific policies for `sudo`, `login`, and `sshd`.\n\n**Important:** Incorrect PAM changes can lock out administrators. Test changes on disposable infrastructure and maintain recovery access.\n\n### 8.3 Password policies\n\nOn distributions with `pam_pwquality`, configuration may be found at:\n\n```\n/etc/security/pwquality.conf\n```\n\nIllustrative policy:\n\n```\nminlen = 14\n```\n\nActual enforcement requires a correctly configured PAM password stack. A setting in this file alone does not guarantee it applies to all accounts or authentication paths.\n\nModern password policy should prioritize long, unique passwords, appropriate breach resistance, and MFA over arbitrary complexity rules alone.\n\n### 8.4 Inspect account aging\n\n```\nsudo chage -l username\n```\n\nLock an account's password authentication:\n\n```\nsudo passwd -l username\n```\n\nThis does not necessarily disable SSH public-key authentication or every other way of using the account.\n\nIf you need to revoke access fully, review keys, sessions, credentials, sudo permissions, and other authentication mechanisms.",
+      "html": "<h3 id=\"theory-8-pam-and-password-security\">8. PAM and password security</h3><p>PAM stands for <strong>Pluggable Authentication Modules</strong>.</p>\n<p>It provides a framework for integrating authentication, account checks, password policy, and session management into supported Linux services.</p>\n<h4 id=\"theory-8-1-pam-architecture\">8.1 PAM architecture</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>User attempts login\n        |\n        v\nApplication: login / sudo / sshd\n        |\n        v\nPAM configuration\n        |\n        +--&gt; Authentication modules\n        |\n        +--&gt; Account restrictions\n        |\n        +--&gt; Password management\n        |\n        +--&gt; Session management\n        |\n        v\nAllow or deny based on policy\n</code></pre></figure>\n<h4 id=\"theory-8-2-pam-configuration\">8.2 PAM configuration</h4><p>Common files:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/etc/pam.d/\n/etc/login.defs\n</code></pre></figure>\n<p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ls /etc/pam.d/\n</code></pre></figure>\n<p>Examples include service-specific policies for <code>sudo</code>, <code>login</code>, and <code>sshd</code>.</p>\n<p><strong>Important:</strong> Incorrect PAM changes can lock out administrators. Test changes on disposable infrastructure and maintain recovery access.</p>\n<h4 id=\"theory-8-3-password-policies\">8.3 Password policies</h4><p>On distributions with <code>pam_pwquality</code>, configuration may be found at:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/etc/security/pwquality.conf\n</code></pre></figure>\n<p>Illustrative policy:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>minlen = 14\n</code></pre></figure>\n<p>Actual enforcement requires a correctly configured PAM password stack. A setting in this file alone does not guarantee it applies to all accounts or authentication paths.</p>\n<p>Modern password policy should prioritize long, unique passwords, appropriate breach resistance, and MFA over arbitrary complexity rules alone.</p>\n<h4 id=\"theory-8-4-inspect-account-aging\">8.4 Inspect account aging</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo chage -l username\n</code></pre></figure>\n<p>Lock an account&#39;s password authentication:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo passwd -l username\n</code></pre></figure>\n<p>This does not necessarily disable SSH public-key authentication or every other way of using the account.</p>\n<p>If you need to revoke access fully, review keys, sessions, credentials, sudo permissions, and other authentication mechanisms.</p>\n",
+      "headings": [
+        {
+          "id": "theory-8-pam-and-password-security",
+          "label": "8. PAM and password security",
+          "depth": 2
+        },
+        {
+          "id": "theory-8-1-pam-architecture",
+          "label": "8.1 PAM architecture",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-2-pam-configuration",
+          "label": "8.2 PAM configuration",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-3-password-policies",
+          "label": "8.3 Password policies",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-4-inspect-account-aging",
+          "label": "8.4 Inspect account aging",
+          "depth": 3
+        }
+      ]
+    },
+    "security/masterclass/chapter-9": {
+      "markdown": "## 9. Security logging and auditing\n\nSecurity controls are incomplete without visibility into suspicious behavior.\n\n### 9.1 Authentication records\n\nUbuntu:\n\n```\nsudo journalctl -u ssh --since \"24 hours ago\"\n```\n\nAmazon Linux:\n\n```\nsudo journalctl -u sshd --since \"24 hours ago\"\n```\n\n### 9.2 Inspect login history\n\n```\nlast\n```\n\nCheck failed login accounting where supported:\n\n```\nsudo lastb\n```\n\n### 9.3 auditd\n\nThe Linux Audit subsystem can record security-relevant events.\n\nCheck:\n\n```\nsudo systemctl status auditd\n```\n\nInspect recent events:\n\n```\nsudo ausearch -ts recent\n```\n\nGenerate an audit summary:\n\n```\nsudo aureport\n```\n\n### 9.4 Example: Audit changes to sudoers\n\nWhere auditd supports it, a rule can monitor writes and attribute changes to the sudoers file:\n\n```\nsudo auditctl -w /etc/sudoers -p wa -k sudoers_changes\n```\n\nView matching events:\n\n```\nsudo ausearch -k sudoers_changes\n```\n\nThis runtime rule is not necessarily persistent across reboot.\n\nA production configuration should use supported persistent audit rule files and reload procedures.\n\nAudit rules must be designed carefully to avoid excessive event volume.\n\n### 9.5 File integrity monitoring\n\nFile integrity monitoring detects unexpected changes to important files.\n\nTools include AIDE and other security monitoring platforms.\n\nAIDE maintains a baseline of selected filesystem attributes and checks for differences later.\n\nA typical workflow:\n\n```\nTrusted server baseline\n        |\n        v\nRecord file metadata and hashes\n        |\n        v\nScheduled integrity checks\n        |\n        v\nInvestigate unexpected changes\n```\n\nA baseline created after compromise is not trustworthy.\n\n### 9.6 Centralized security logs\n\nCollect important evidence externally so it remains available if a host is lost or compromised.\n\nProduction requirements include:\n\n- Secure transmission.\n- Restricted access.\n- Appropriate retention.\n- Accurate timestamps.\n- Monitoring for collection failures.\n- Tamper-resistant storage where necessary.",
+      "html": "<h3 id=\"theory-9-security-logging-and-auditing\">9. Security logging and auditing</h3><p>Security controls are incomplete without visibility into suspicious behavior.</p>\n<h4 id=\"theory-9-1-authentication-records\">9.1 Authentication records</h4><p>Ubuntu:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -u ssh --since &quot;24 hours ago&quot;\n</code></pre></figure>\n<p>Amazon Linux:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -u sshd --since &quot;24 hours ago&quot;\n</code></pre></figure>\n<h4 id=\"theory-9-2-inspect-login-history\">9.2 Inspect login history</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>last\n</code></pre></figure>\n<p>Check failed login accounting where supported:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo lastb\n</code></pre></figure>\n<h4 id=\"theory-9-3-auditd\">9.3 auditd</h4><p>The Linux Audit subsystem can record security-relevant events.</p>\n<p>Check:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl status auditd\n</code></pre></figure>\n<p>Inspect recent events:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ausearch -ts recent\n</code></pre></figure>\n<p>Generate an audit summary:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo aureport\n</code></pre></figure>\n<h4 id=\"theory-9-4-example-audit-changes-to-sudoers\">9.4 Example: Audit changes to sudoers</h4><p>Where auditd supports it, a rule can monitor writes and attribute changes to the sudoers file:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo auditctl -w /etc/sudoers -p wa -k sudoers_changes\n</code></pre></figure>\n<p>View matching events:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ausearch -k sudoers_changes\n</code></pre></figure>\n<p>This runtime rule is not necessarily persistent across reboot.</p>\n<p>A production configuration should use supported persistent audit rule files and reload procedures.</p>\n<p>Audit rules must be designed carefully to avoid excessive event volume.</p>\n<h4 id=\"theory-9-5-file-integrity-monitoring\">9.5 File integrity monitoring</h4><p>File integrity monitoring detects unexpected changes to important files.</p>\n<p>Tools include AIDE and other security monitoring platforms.</p>\n<p>AIDE maintains a baseline of selected filesystem attributes and checks for differences later.</p>\n<p>A typical workflow:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Trusted server baseline\n        |\n        v\nRecord file metadata and hashes\n        |\n        v\nScheduled integrity checks\n        |\n        v\nInvestigate unexpected changes\n</code></pre></figure>\n<p>A baseline created after compromise is not trustworthy.</p>\n<h4 id=\"theory-9-6-centralized-security-logs\">9.6 Centralized security logs</h4><p>Collect important evidence externally so it remains available if a host is lost or compromised.</p>\n<p>Production requirements include:</p>\n<ul>\n<li>Secure transmission.</li>\n<li>Restricted access.</li>\n<li>Appropriate retention.</li>\n<li>Accurate timestamps.</li>\n<li>Monitoring for collection failures.</li>\n<li>Tamper-resistant storage where necessary.</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-9-security-logging-and-auditing",
+          "label": "9. Security logging and auditing",
+          "depth": 2
+        },
+        {
+          "id": "theory-9-1-authentication-records",
+          "label": "9.1 Authentication records",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-2-inspect-login-history",
+          "label": "9.2 Inspect login history",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-3-auditd",
+          "label": "9.3 auditd",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-4-example-audit-changes-to-sudoers",
+          "label": "9.4 Example: Audit changes to sudoers",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-5-file-integrity-monitoring",
+          "label": "9.5 File integrity monitoring",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-6-centralized-security-logs",
+          "label": "9.6 Centralized security logs",
+          "depth": 3
+        }
+      ]
+    },
+    "security/masterclass/chapter-10": {
+      "markdown": "## 10. Vulnerability management and patching\n\nAn unpatched Linux server can remain vulnerable even if SSH authentication and firewall rules are configured correctly.\n\nVulnerability management is the process of identifying, prioritizing, fixing, and verifying security weaknesses.\n\n### 10.1 Check package updates\n\nUbuntu:\n\n```\nsudo apt update\napt list --upgradable\n```\n\nAmazon Linux 2023:\n\n```\nsudo dnf check-update\n```\n\nThese commands inspect package updates; they do not automatically prove whether a particular installed package is vulnerable.\n\n### 10.2 Apply updates\n\nUbuntu:\n\n```\nsudo apt upgrade\n```\n\nAmazon Linux 2023:\n\n```\nsudo dnf upgrade\n```\n\nIn production, upgrades should follow change management, maintenance windows, testing, and rollback procedures appropriate to the environment.\n\n### 10.3 Check whether reboot is required\n\nOn Ubuntu, this file is commonly used:\n\n```\ntest -f /var/run/reboot-required \\\n  && echo \"Reboot may be required\"\n```\n\nOn other distributions, relevant tooling and kernel version comparisons may be needed.\n\n### 10.4 Kernel version inspection\n\n```\nuname -r\n```\n\nInstalled kernel packages may differ from the currently running kernel.\n\nA kernel update does not necessarily take effect until the appropriate new kernel is booted.\n\n### 10.5 Vulnerability scanning\n\nTools and services include:\n\n- OpenSCAP for supported compliance and security assessments.\n- Lynis for Linux security auditing and hardening assessments.\n- Amazon Inspector for supported AWS workloads and resources.\n- Image scanners such as Trivy for container images and dependencies.\n\n### 10.6 Patch prioritization\n\nA good remediation strategy considers more than a vulnerability's severity score.\n\n| Factor                   | Why it matters                               |\n| ------------------------ | -------------------------------------------- |\n| Exploitability           | Can the weakness realistically be exploited? |\n| Exposure                 | Is the affected service internet-facing?     |\n| Business impact          | What happens if the asset is compromised?    |\n| Available mitigations    | Can exposure be reduced before patching?     |\n| Patch risk               | Could the change disrupt services?           |\n| Evidence of exploitation | Is the weakness being actively exploited?    |\n\n### 10.7 Production patch workflow\n\n```\nIdentify vulnerable component\n            |\n            v\nDetermine affected assets\n            |\n            v\nAssess exposure and severity\n            |\n            v\nTest patch in staging\n            |\n            v\nPrepare rollback or replacement\n            |\n            v\nDeploy through automation\n            |\n            v\nVerify version and application health\n            |\n            v\nRecord remediation evidence\n```\n\nFor immutable EC2 infrastructure, replacing instances using patched images can be more reliable than manually updating every server.",
+      "html": "<h3 id=\"theory-10-vulnerability-management-and-patching\">10. Vulnerability management and patching</h3><p>An unpatched Linux server can remain vulnerable even if SSH authentication and firewall rules are configured correctly.</p>\n<p>Vulnerability management is the process of identifying, prioritizing, fixing, and verifying security weaknesses.</p>\n<h4 id=\"theory-10-1-check-package-updates\">10.1 Check package updates</h4><p>Ubuntu:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apt update\napt list --upgradable\n</code></pre></figure>\n<p>Amazon Linux 2023:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dnf check-update\n</code></pre></figure>\n<p>These commands inspect package updates; they do not automatically prove whether a particular installed package is vulnerable.</p>\n<h4 id=\"theory-10-2-apply-updates\">10.2 Apply updates</h4><p>Ubuntu:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apt upgrade\n</code></pre></figure>\n<p>Amazon Linux 2023:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dnf upgrade\n</code></pre></figure>\n<p>In production, upgrades should follow change management, maintenance windows, testing, and rollback procedures appropriate to the environment.</p>\n<h4 id=\"theory-10-3-check-whether-reboot-is-required\">10.3 Check whether reboot is required</h4><p>On Ubuntu, this file is commonly used:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>test -f /var/run/reboot-required \\\n  &amp;&amp; echo &quot;Reboot may be required&quot;\n</code></pre></figure>\n<p>On other distributions, relevant tooling and kernel version comparisons may be needed.</p>\n<h4 id=\"theory-10-4-kernel-version-inspection\">10.4 Kernel version inspection</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>uname -r\n</code></pre></figure>\n<p>Installed kernel packages may differ from the currently running kernel.</p>\n<p>A kernel update does not necessarily take effect until the appropriate new kernel is booted.</p>\n<h4 id=\"theory-10-5-vulnerability-scanning\">10.5 Vulnerability scanning</h4><p>Tools and services include:</p>\n<ul>\n<li>OpenSCAP for supported compliance and security assessments.</li>\n<li>Lynis for Linux security auditing and hardening assessments.</li>\n<li>Amazon Inspector for supported AWS workloads and resources.</li>\n<li>Image scanners such as Trivy for container images and dependencies.</li>\n</ul>\n<h4 id=\"theory-10-6-patch-prioritization\">10.6 Patch prioritization</h4><p>A good remediation strategy considers more than a vulnerability&#39;s severity score.</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Factor</th>\n<th>Why it matters</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Exploitability</td>\n<td>Can the weakness realistically be exploited?</td>\n</tr>\n<tr>\n<td>Exposure</td>\n<td>Is the affected service internet-facing?</td>\n</tr>\n<tr>\n<td>Business impact</td>\n<td>What happens if the asset is compromised?</td>\n</tr>\n<tr>\n<td>Available mitigations</td>\n<td>Can exposure be reduced before patching?</td>\n</tr>\n<tr>\n<td>Patch risk</td>\n<td>Could the change disrupt services?</td>\n</tr>\n<tr>\n<td>Evidence of exploitation</td>\n<td>Is the weakness being actively exploited?</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-10-7-production-patch-workflow\">10.7 Production patch workflow</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Identify vulnerable component\n            |\n            v\nDetermine affected assets\n            |\n            v\nAssess exposure and severity\n            |\n            v\nTest patch in staging\n            |\n            v\nPrepare rollback or replacement\n            |\n            v\nDeploy through automation\n            |\n            v\nVerify version and application health\n            |\n            v\nRecord remediation evidence\n</code></pre></figure>\n<p>For immutable EC2 infrastructure, replacing instances using patched images can be more reliable than manually updating every server.</p>\n",
+      "headings": [
+        {
+          "id": "theory-10-vulnerability-management-and-patching",
+          "label": "10. Vulnerability management and patching",
+          "depth": 2
+        },
+        {
+          "id": "theory-10-1-check-package-updates",
+          "label": "10.1 Check package updates",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-2-apply-updates",
+          "label": "10.2 Apply updates",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-3-check-whether-reboot-is-required",
+          "label": "10.3 Check whether reboot is required",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-4-kernel-version-inspection",
+          "label": "10.4 Kernel version inspection",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-5-vulnerability-scanning",
+          "label": "10.5 Vulnerability scanning",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-6-patch-prioritization",
+          "label": "10.6 Patch prioritization",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-7-production-patch-workflow",
+          "label": "10.7 Production patch workflow",
+          "depth": 3
+        }
+      ]
+    },
+    "security/masterclass/chapter-11": {
+      "markdown": "## 11. Kernel and system hardening\n\nSystem hardening reduces unnecessary functionality, privileges, and exposure.\n\n### 11.1 Remove unnecessary services\n\nList active services:\n\n```\nsystemctl list-units --type=service --state=running\n```\n\nList listening sockets:\n\n```\nsudo ss -tulnp\n```\n\nBefore disabling a service, determine whether it is required by the operating system or an application.\n\n### 11.2 sysctl configuration\n\n`sysctl` manages supported kernel parameters.\n\nInspect:\n\n```\nsysctl -a\n```\n\nRead a specific setting:\n\n```\nsysctl net.ipv4.ip_forward\n```\n\nTo disable IPv4 forwarding temporarily on a host that does not require routing:\n\n```\nsudo sysctl -w net.ipv4.ip_forward=0\n```\n\nFor a permanent, reviewed configuration:\n\n```\n/etc/sysctl.d/90-local-hardening.conf\n```\n\nExample:\n\n```\nnet.ipv4.ip_forward = 0\n```\n\nThis setting is inappropriate for servers that must forward packets, including certain container hosts, routers, and VPN gateways.\n\n**Do not apply generic internet hardening lists blindly.** Kernel settings can break Docker, Kubernetes, VPNs, networking, or other legitimate services.\n\n### 11.3 Filesystem mount options\n\nCommon mount options include:\n\n| Option   | Effect                                                              |\n| -------- | ------------------------------------------------------------------- |\n| `nodev`  | Prevent interpreting device files on the mount                      |\n| `nosuid` | Disable SUID/SGID privilege behavior and relevant file capabilities |\n| `noexec` | Restrict direct execution from the mounted filesystem               |\n| `ro`     | Mount read-only                                                     |\n\nThese settings can reduce risk on appropriate filesystems, but can also disrupt applications.\n\n### 11.4 Secure temporary directories\n\nShared temporary directories often use the sticky bit:\n\n```\nls -ld /tmp\n```\n\nTypical permissions:\n\n```\ndrwxrwxrwt\n```\n\nThe sticky bit helps prevent users from deleting or renaming files owned by others within the shared directory, subject to normal privilege exceptions.\n\nFor individual services, systemd can provide isolated temporary directories:\n\n```\n[Service]\nPrivateTmp=true\n```\n\n### 11.5 systemd security features\n\nFor a suitable application:\n\n```\n[Service]\nUser=myapp\nGroup=myapp\n\nNoNewPrivileges=true\nPrivateTmp=true\nProtectHome=true\nProtectSystem=strict\nCapabilityBoundingSet=\n```\n\nWith `ProtectSystem=strict`, writable directories need explicit consideration.\n\nFor example:\n\n```\nReadWritePaths=/var/lib/myapp\n```\n\nAnalyze service hardening:\n\n```\nsystemd-analyze security myapp.service\n```\n\nThis is a heuristic exposure assessment, not proof that a service is secure.\n\n### 11.6 OS baseline hardening\n\nSecurity baselines such as CIS Benchmarks can help standardize configuration.\n\nHowever, benchmark settings must be evaluated against the actual workload.\n\nA hardened generic Linux server and a Kubernetes worker node do not necessarily require the same configuration.",
+      "html": "<h3 id=\"theory-11-kernel-and-system-hardening\">11. Kernel and system hardening</h3><p>System hardening reduces unnecessary functionality, privileges, and exposure.</p>\n<h4 id=\"theory-11-1-remove-unnecessary-services\">11.1 Remove unnecessary services</h4><p>List active services:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl list-units --type=service --state=running\n</code></pre></figure>\n<p>List listening sockets:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ss -tulnp\n</code></pre></figure>\n<p>Before disabling a service, determine whether it is required by the operating system or an application.</p>\n<h4 id=\"theory-11-2-sysctl-configuration\">11.2 sysctl configuration</h4><p><code>sysctl</code> manages supported kernel parameters.</p>\n<p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sysctl -a\n</code></pre></figure>\n<p>Read a specific setting:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sysctl net.ipv4.ip_forward\n</code></pre></figure>\n<p>To disable IPv4 forwarding temporarily on a host that does not require routing:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo sysctl -w net.ipv4.ip_forward=0\n</code></pre></figure>\n<p>For a permanent, reviewed configuration:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/etc/sysctl.d/90-local-hardening.conf\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>net.ipv4.ip_forward = 0\n</code></pre></figure>\n<p>This setting is inappropriate for servers that must forward packets, including certain container hosts, routers, and VPN gateways.</p>\n<p><strong>Do not apply generic internet hardening lists blindly.</strong> Kernel settings can break Docker, Kubernetes, VPNs, networking, or other legitimate services.</p>\n<h4 id=\"theory-11-3-filesystem-mount-options\">11.3 Filesystem mount options</h4><p>Common mount options include:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Option</th>\n<th>Effect</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>nodev</code></td>\n<td>Prevent interpreting device files on the mount</td>\n</tr>\n<tr>\n<td><code>nosuid</code></td>\n<td>Disable SUID/SGID privilege behavior and relevant file capabilities</td>\n</tr>\n<tr>\n<td><code>noexec</code></td>\n<td>Restrict direct execution from the mounted filesystem</td>\n</tr>\n<tr>\n<td><code>ro</code></td>\n<td>Mount read-only</td>\n</tr>\n</tbody></table>\n</div>\n<p>These settings can reduce risk on appropriate filesystems, but can also disrupt applications.</p>\n<h4 id=\"theory-11-4-secure-temporary-directories\">11.4 Secure temporary directories</h4><p>Shared temporary directories often use the sticky bit:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ls -ld /tmp\n</code></pre></figure>\n<p>Typical permissions:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>drwxrwxrwt\n</code></pre></figure>\n<p>The sticky bit helps prevent users from deleting or renaming files owned by others within the shared directory, subject to normal privilege exceptions.</p>\n<p>For individual services, systemd can provide isolated temporary directories:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>[Service]\nPrivateTmp=true\n</code></pre></figure>\n<h4 id=\"theory-11-5-systemd-security-features\">11.5 systemd security features</h4><p>For a suitable application:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>[Service]\nUser=myapp\nGroup=myapp\n\nNoNewPrivileges=true\nPrivateTmp=true\nProtectHome=true\nProtectSystem=strict\nCapabilityBoundingSet=\n</code></pre></figure>\n<p>With <code>ProtectSystem=strict</code>, writable directories need explicit consideration.</p>\n<p>For example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ReadWritePaths=/var/lib/myapp\n</code></pre></figure>\n<p>Analyze service hardening:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemd-analyze security myapp.service\n</code></pre></figure>\n<p>This is a heuristic exposure assessment, not proof that a service is secure.</p>\n<h4 id=\"theory-11-6-os-baseline-hardening\">11.6 OS baseline hardening</h4><p>Security baselines such as CIS Benchmarks can help standardize configuration.</p>\n<p>However, benchmark settings must be evaluated against the actual workload.</p>\n<p>A hardened generic Linux server and a Kubernetes worker node do not necessarily require the same configuration.</p>\n",
+      "headings": [
+        {
+          "id": "theory-11-kernel-and-system-hardening",
+          "label": "11. Kernel and system hardening",
+          "depth": 2
+        },
+        {
+          "id": "theory-11-1-remove-unnecessary-services",
+          "label": "11.1 Remove unnecessary services",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-2-sysctl-configuration",
+          "label": "11.2 sysctl configuration",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-3-filesystem-mount-options",
+          "label": "11.3 Filesystem mount options",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-4-secure-temporary-directories",
+          "label": "11.4 Secure temporary directories",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-5-systemd-security-features",
+          "label": "11.5 systemd security features",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-6-os-baseline-hardening",
+          "label": "11.6 OS baseline hardening",
+          "depth": 3
+        }
+      ]
+    },
+    "security/masterclass/chapter-12": {
+      "markdown": "## 12. Docker and container security\n\nContainers share the host kernel and rely on isolation features such as namespaces, cgroups, capabilities, and mandatory access controls.\n\nA container is not equivalent to a fully isolated virtual machine.\n\n### 12.1 Important container threats\n\n- Vulnerable base images.\n- Containers running unnecessarily as root.\n- Excessive Linux capabilities.\n- Privileged containers.\n- Writable host mounts.\n- Exposed Docker daemon sockets.\n- Secrets embedded in images.\n- Unpatched application dependencies.\n\n### 12.2 Run as non-root\n\nDockerfile example:\n\n```\nFROM python:3.12-slim\n\nWORKDIR /app\n\nCOPY --chown=10001:10001 . /app\n\nUSER 10001:10001\n\nCMD [\"python\", \"app.py\"]\n```\n\nThis assumes the application and its dependencies are already available and compatible with the chosen image. It illustrates the security principle rather than a complete production Dockerfile.\n\n### 12.3 Drop unnecessary capabilities\n\n```\ndocker run --rm \\\n  --cap-drop=ALL \\\n  --security-opt no-new-privileges \\\n  alpine:latest \\\n  id\n```\n\n### 12.4 Read-only container filesystem\n\nWhere the application supports it:\n\n```\ndocker run --rm \\\n  --read-only \\\n  --tmpfs /tmp \\\n  alpine:latest \\\n  sh -c 'echo test > /tmp/check && cat /tmp/check'\n```\n\nA read-only root filesystem reduces unintended writes to the container's image filesystem.\n\n### 12.5 Docker socket security\n\nAccess to the Docker daemon can often provide effective root-level control over the host.\n\nAvoid exposing:\n\n```\n/var/run/docker.sock\n```\n\nto untrusted applications or containers.\n\nMembership in the Docker group should be treated as highly privileged.\n\n### 12.6 Kubernetes security connection\n\nFor Kubernetes workloads, related protections include:\n\n- Non-root execution.\n- `allowPrivilegeEscalation: false`.\n- Dropped Linux capabilities.\n- Restricted seccomp profiles.\n- Read-only root filesystems where practical.\n- Pod Security Admission.\n- RBAC and network policies.\n- Secure admission and image provenance controls.\n\nThese restrictions should be tested against application requirements.",
+      "html": "<h3 id=\"theory-12-docker-and-container-security\">12. Docker and container security</h3><p>Containers share the host kernel and rely on isolation features such as namespaces, cgroups, capabilities, and mandatory access controls.</p>\n<p>A container is not equivalent to a fully isolated virtual machine.</p>\n<h4 id=\"theory-12-1-important-container-threats\">12.1 Important container threats</h4><ul>\n<li>Vulnerable base images.</li>\n<li>Containers running unnecessarily as root.</li>\n<li>Excessive Linux capabilities.</li>\n<li>Privileged containers.</li>\n<li>Writable host mounts.</li>\n<li>Exposed Docker daemon sockets.</li>\n<li>Secrets embedded in images.</li>\n<li>Unpatched application dependencies.</li>\n</ul>\n<h4 id=\"theory-12-2-run-as-non-root\">12.2 Run as non-root</h4><p>Dockerfile example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>FROM python:3.12-slim\n\nWORKDIR /app\n\nCOPY --chown=10001:10001 . /app\n\nUSER 10001:10001\n\nCMD [&quot;python&quot;, &quot;app.py&quot;]\n</code></pre></figure>\n<p>This assumes the application and its dependencies are already available and compatible with the chosen image. It illustrates the security principle rather than a complete production Dockerfile.</p>\n<h4 id=\"theory-12-3-drop-unnecessary-capabilities\">12.3 Drop unnecessary capabilities</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>docker run --rm \\\n  --cap-drop=ALL \\\n  --security-opt no-new-privileges \\\n  alpine:latest \\\n  id\n</code></pre></figure>\n<h4 id=\"theory-12-4-read-only-container-filesystem\">12.4 Read-only container filesystem</h4><p>Where the application supports it:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>docker run --rm \\\n  --read-only \\\n  --tmpfs /tmp \\\n  alpine:latest \\\n  sh -c &#39;echo test &gt; /tmp/check &amp;&amp; cat /tmp/check&#39;\n</code></pre></figure>\n<p>A read-only root filesystem reduces unintended writes to the container&#39;s image filesystem.</p>\n<h4 id=\"theory-12-5-docker-socket-security\">12.5 Docker socket security</h4><p>Access to the Docker daemon can often provide effective root-level control over the host.</p>\n<p>Avoid exposing:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/var/run/docker.sock\n</code></pre></figure>\n<p>to untrusted applications or containers.</p>\n<p>Membership in the Docker group should be treated as highly privileged.</p>\n<h4 id=\"theory-12-6-kubernetes-security-connection\">12.6 Kubernetes security connection</h4><p>For Kubernetes workloads, related protections include:</p>\n<ul>\n<li>Non-root execution.</li>\n<li><code>allowPrivilegeEscalation: false</code>.</li>\n<li>Dropped Linux capabilities.</li>\n<li>Restricted seccomp profiles.</li>\n<li>Read-only root filesystems where practical.</li>\n<li>Pod Security Admission.</li>\n<li>RBAC and network policies.</li>\n<li>Secure admission and image provenance controls.</li>\n</ul>\n<p>These restrictions should be tested against application requirements.</p>\n",
+      "headings": [
+        {
+          "id": "theory-12-docker-and-container-security",
+          "label": "12. Docker and container security",
+          "depth": 2
+        },
+        {
+          "id": "theory-12-1-important-container-threats",
+          "label": "12.1 Important container threats",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-2-run-as-non-root",
+          "label": "12.2 Run as non-root",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-3-drop-unnecessary-capabilities",
+          "label": "12.3 Drop unnecessary capabilities",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-4-read-only-container-filesystem",
+          "label": "12.4 Read-only container filesystem",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-5-docker-socket-security",
+          "label": "12.5 Docker socket security",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-6-kubernetes-security-connection",
+          "label": "12.6 Kubernetes security connection",
+          "depth": 3
+        }
+      ]
+    },
+    "security/masterclass/chapter-13": {
+      "markdown": "## 13. AWS EC2 security architecture\n\nLinux operating-system security and AWS infrastructure security operate at different layers.\n\n### 13.1 Shared responsibility\n\nAWS secures the underlying cloud infrastructure, while customers remain responsible for many aspects of their workloads, configurations, identities, and data.\n\nFor EC2 workloads, customer responsibilities commonly include guest OS configuration and patching, applications, IAM, network security, and data protection.\n\n### 13.2 Production architecture\n\n```\n                      INTERNET\n                          |\n                       HTTPS\n                          |\n                 AWS LOAD BALANCER\n                          |\n                 SECURITY GROUP\n                          |\n                   PRIVATE EC2\n                          |\n               +----------+----------+\n               |                     |\n          Nginx / App            Monitoring\n               |\n         Non-root service\n               |\n         SELinux / AppArmor\n               |\n        Restricted database\n               |\n        Encrypted EBS / Backup\n```\n\nAdministrative access should use an approved private network, bastion, or managed access mechanism rather than unnecessarily exposing SSH publicly.\n\n### 13.3 IAM roles vs access keys\n\nPrefer an EC2 IAM role when an application on EC2 needs to call AWS services.\n\nFor example, an application uploading files to S3 should receive narrowly scoped permissions through an instance profile rather than storing long-lived AWS access keys in a configuration file.\n\n### 13.4 Instance Metadata Service\n\nFor supported EC2 instances, IMDSv2 uses session tokens when retrieving instance metadata.\n\nIn an appropriately authorized environment, an operator can inspect the instance's metadata configuration through AWS APIs.\n\nExample:\n\n```\naws ec2 describe-instances \\\n  --instance-ids i-0123456789abcdef0 \\\n  --query 'Reservations[].Instances[].MetadataOptions'\n```\n\nThe instance ID is illustrative.\n\nRequiring IMDSv2 can reduce certain risks involving unauthorized metadata access, but it does not eliminate all application-level server-side request forgery or credential exposure risks.\n\n### 13.5 EBS encryption\n\nEBS encryption protects supported data at rest through AWS-managed encryption integration.\n\nEncryption should be combined with:\n\n- IAM permissions.\n- Key-management policies.\n- Snapshot protections.\n- Backup retention.\n- Application access controls.\n\nEncryption alone does not protect against a compromised process that is already authorized to read the data.",
+      "html": "<h3 id=\"theory-13-aws-ec2-security-architecture\">13. AWS EC2 security architecture</h3><p>Linux operating-system security and AWS infrastructure security operate at different layers.</p>\n<h4 id=\"theory-13-1-shared-responsibility\">13.1 Shared responsibility</h4><p>AWS secures the underlying cloud infrastructure, while customers remain responsible for many aspects of their workloads, configurations, identities, and data.</p>\n<p>For EC2 workloads, customer responsibilities commonly include guest OS configuration and patching, applications, IAM, network security, and data protection.</p>\n<h4 id=\"theory-13-2-production-architecture\">13.2 Production architecture</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>                      INTERNET\n                          |\n                       HTTPS\n                          |\n                 AWS LOAD BALANCER\n                          |\n                 SECURITY GROUP\n                          |\n                   PRIVATE EC2\n                          |\n               +----------+----------+\n               |                     |\n          Nginx / App            Monitoring\n               |\n         Non-root service\n               |\n         SELinux / AppArmor\n               |\n        Restricted database\n               |\n        Encrypted EBS / Backup\n</code></pre></figure>\n<p>Administrative access should use an approved private network, bastion, or managed access mechanism rather than unnecessarily exposing SSH publicly.</p>\n<h4 id=\"theory-13-3-iam-roles-vs-access-keys\">13.3 IAM roles vs access keys</h4><p>Prefer an EC2 IAM role when an application on EC2 needs to call AWS services.</p>\n<p>For example, an application uploading files to S3 should receive narrowly scoped permissions through an instance profile rather than storing long-lived AWS access keys in a configuration file.</p>\n<h4 id=\"theory-13-4-instance-metadata-service\">13.4 Instance Metadata Service</h4><p>For supported EC2 instances, IMDSv2 uses session tokens when retrieving instance metadata.</p>\n<p>In an appropriately authorized environment, an operator can inspect the instance&#39;s metadata configuration through AWS APIs.</p>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>aws ec2 describe-instances \\\n  --instance-ids i-0123456789abcdef0 \\\n  --query &#39;Reservations[].Instances[].MetadataOptions&#39;\n</code></pre></figure>\n<p>The instance ID is illustrative.</p>\n<p>Requiring IMDSv2 can reduce certain risks involving unauthorized metadata access, but it does not eliminate all application-level server-side request forgery or credential exposure risks.</p>\n<h4 id=\"theory-13-5-ebs-encryption\">13.5 EBS encryption</h4><p>EBS encryption protects supported data at rest through AWS-managed encryption integration.</p>\n<p>Encryption should be combined with:</p>\n<ul>\n<li>IAM permissions.</li>\n<li>Key-management policies.</li>\n<li>Snapshot protections.</li>\n<li>Backup retention.</li>\n<li>Application access controls.</li>\n</ul>\n<p>Encryption alone does not protect against a compromised process that is already authorized to read the data.</p>\n",
+      "headings": [
+        {
+          "id": "theory-13-aws-ec2-security-architecture",
+          "label": "13. AWS EC2 security architecture",
+          "depth": 2
+        },
+        {
+          "id": "theory-13-1-shared-responsibility",
+          "label": "13.1 Shared responsibility",
+          "depth": 3
+        },
+        {
+          "id": "theory-13-2-production-architecture",
+          "label": "13.2 Production architecture",
+          "depth": 3
+        },
+        {
+          "id": "theory-13-3-iam-roles-vs-access-keys",
+          "label": "13.3 IAM roles vs access keys",
+          "depth": 3
+        },
+        {
+          "id": "theory-13-4-instance-metadata-service",
+          "label": "13.4 Instance Metadata Service",
+          "depth": 3
+        },
+        {
+          "id": "theory-13-5-ebs-encryption",
+          "label": "13.5 EBS encryption",
+          "depth": 3
+        }
+      ]
+    },
+    "security/masterclass/chapter-14": {
+      "markdown": "## 14. Secrets management\n\nApplications need credentials to connect to databases, APIs, cloud services, and other systems.\n\nA **secret** is sensitive authentication or cryptographic material that must be protected against unauthorized disclosure.\n\n### 14.1 Unsafe practices\n\nAvoid:\n\n```\nexport DB_PASSWORD=\"production-password\"\n```\n\nin shell history or shared scripts.\n\nAvoid committing files containing secrets to Git.\n\nAvoid storing sensitive values in Dockerfiles or embedding them directly in container images.\n\n### 14.2 Recommended approaches\n\n| Environment            | Suitable mechanism                                                           |\n| ---------------------- | ---------------------------------------------------------------------------- |\n| AWS EC2                | IAM roles, AWS Secrets Manager, SSM Parameter Store                          |\n| Azure workloads        | Managed identities, Azure Key Vault                                          |\n| Linux systemd services | Supported systemd credential facilities                                      |\n| Kubernetes             | Kubernetes Secrets with appropriate protections or external secret providers |\n| GitHub Actions         | OIDC federation and approved secret storage                                  |\n| Local development      | Restricted local configuration and development-only credentials              |\n\n### 14.3 Secret lifecycle\n\nA production secret should have a managed lifecycle:\n\n```\nCreate → Store securely → Authorize access\n                  |\n                  v\n               Use secret\n                  |\n                  v\n            Monitor access\n                  |\n                  v\n          Rotate or revoke\n```\n\n### 14.4 Credential rotation\n\nAn effective rotation process must account for:\n\n- How new credentials are generated.\n- How applications receive them.\n- Whether overlapping credentials are supported.\n- Whether services require restart or reload.\n- How the old credentials are revoked.\n- How rotation failures are detected.\n\nChanging a password without updating dependent applications can create an outage.",
+      "html": "<h3 id=\"theory-14-secrets-management\">14. Secrets management</h3><p>Applications need credentials to connect to databases, APIs, cloud services, and other systems.</p>\n<p>A <strong>secret</strong> is sensitive authentication or cryptographic material that must be protected against unauthorized disclosure.</p>\n<h4 id=\"theory-14-1-unsafe-practices\">14.1 Unsafe practices</h4><p>Avoid:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>export DB_PASSWORD=&quot;production-password&quot;\n</code></pre></figure>\n<p>in shell history or shared scripts.</p>\n<p>Avoid committing files containing secrets to Git.</p>\n<p>Avoid storing sensitive values in Dockerfiles or embedding them directly in container images.</p>\n<h4 id=\"theory-14-2-recommended-approaches\">14.2 Recommended approaches</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Environment</th>\n<th>Suitable mechanism</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>AWS EC2</td>\n<td>IAM roles, AWS Secrets Manager, SSM Parameter Store</td>\n</tr>\n<tr>\n<td>Azure workloads</td>\n<td>Managed identities, Azure Key Vault</td>\n</tr>\n<tr>\n<td>Linux systemd services</td>\n<td>Supported systemd credential facilities</td>\n</tr>\n<tr>\n<td>Kubernetes</td>\n<td>Kubernetes Secrets with appropriate protections or external secret providers</td>\n</tr>\n<tr>\n<td>GitHub Actions</td>\n<td>OIDC federation and approved secret storage</td>\n</tr>\n<tr>\n<td>Local development</td>\n<td>Restricted local configuration and development-only credentials</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-14-3-secret-lifecycle\">14.3 Secret lifecycle</h4><p>A production secret should have a managed lifecycle:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Create → Store securely → Authorize access\n                  |\n                  v\n               Use secret\n                  |\n                  v\n            Monitor access\n                  |\n                  v\n          Rotate or revoke\n</code></pre></figure>\n<h4 id=\"theory-14-4-credential-rotation\">14.4 Credential rotation</h4><p>An effective rotation process must account for:</p>\n<ul>\n<li>How new credentials are generated.</li>\n<li>How applications receive them.</li>\n<li>Whether overlapping credentials are supported.</li>\n<li>Whether services require restart or reload.</li>\n<li>How the old credentials are revoked.</li>\n<li>How rotation failures are detected.</li>\n</ul>\n<p>Changing a password without updating dependent applications can create an outage.</p>\n",
+      "headings": [
+        {
+          "id": "theory-14-secrets-management",
+          "label": "14. Secrets management",
+          "depth": 2
+        },
+        {
+          "id": "theory-14-1-unsafe-practices",
+          "label": "14.1 Unsafe practices",
+          "depth": 3
+        },
+        {
+          "id": "theory-14-2-recommended-approaches",
+          "label": "14.2 Recommended approaches",
+          "depth": 3
+        },
+        {
+          "id": "theory-14-3-secret-lifecycle",
+          "label": "14.3 Secret lifecycle",
+          "depth": 3
+        },
+        {
+          "id": "theory-14-4-credential-rotation",
+          "label": "14.4 Credential rotation",
+          "depth": 3
+        }
+      ]
+    },
+    "security/masterclass/chapter-15": {
+      "markdown": "## 15. Linux security incident response\n\nSecurity incidents differ from normal availability incidents because evidence integrity and attacker persistence become important.\n\n### 15.1 Common incident categories\n\n| Incident                | Example                                        |\n| ----------------------- | ---------------------------------------------- |\n| Unauthorized access     | Unknown SSH login                              |\n| Credential compromise   | Stolen deployment key                          |\n| Malware                 | Unexpected executable or persistence mechanism |\n| Privilege escalation    | Unapproved root-level activity                 |\n| Data exposure           | Sensitive file accessed or exfiltrated         |\n| Denial of service       | Resource exhaustion                            |\n| Configuration tampering | SSH, sudo, or firewall rules changed           |\n\n### 15.2 Incident response lifecycle\n\n1\n\nPreparation\n\nLogging, backups, baselines, access procedures\n\n2\n\nDetection\n\nSecurity alerts and suspicious activity\n\n3\n\nAnalysis\n\nTimeline, evidence, scope and likely root cause\n\n4\n\nContainment\n\nRestrict compromised access and limit impact\n\n5\n\nEradication\n\nRemove attacker access and affected components\n\n6\n\nRecovery\n\nRestore trusted services and verify integrity\n\n7\n\nLessons learned\n\nImprove controls, monitoring and response\n\n### 15.3 Scenario — Unknown SSH login on EC2\n\nAn alert indicates an unexpected successful login.\n\nStart by reviewing authentication records:\n\n```\nsudo journalctl -u sshd \\\n  --since \"2 hours ago\" \\\n  --no-pager\n```\n\nOn Ubuntu, use the appropriate `ssh` service.\n\nInspect active sessions:\n\n```\nwho\n```\n\n```\nw\n```\n\nInspect login history:\n\n```\nlast\n```\n\nInvestigate authorized keys and privileged accounts without overwriting evidence.\n\nIf compromise is plausible, follow the organization's incident response process. On AWS, this may involve isolating the instance through approved network controls, preserving forensic snapshots, revoking credentials, and rebuilding from a trusted image.\n\n**Do not automatically reboot, wipe, or reinstall a suspected compromised host before considering evidence preservation.**\n\n### 15.4 Scenario — Unexpected CPU usage\n\nHigh CPU is not automatically evidence of malware.\n\nInvestigate:\n\n```\ntop\n```\n\n```\nps aux --sort=-%cpu | head\n```\n\nInspect the process executable, parent process, execution identity, network connections, and relevant logs.\n\nA legitimate application bug can resemble malicious resource consumption.\n\n### 15.5 Scenario — Unexpected privileged activity\n\nCheck recent sudo-related records:\n\n```\nsudo journalctl _COMM=sudo --since \"24 hours ago\"\n```\n\nInspect security audit records where available.\n\nCorrelate events with approved maintenance activity, deployment history, and user identities.\n\nA trustworthy investigation depends on reliable timestamps and sufficient log retention.",
+      "html": "<h3 id=\"theory-15-linux-security-incident-response\">15. Linux security incident response</h3><p>Security incidents differ from normal availability incidents because evidence integrity and attacker persistence become important.</p>\n<h4 id=\"theory-15-1-common-incident-categories\">15.1 Common incident categories</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Incident</th>\n<th>Example</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Unauthorized access</td>\n<td>Unknown SSH login</td>\n</tr>\n<tr>\n<td>Credential compromise</td>\n<td>Stolen deployment key</td>\n</tr>\n<tr>\n<td>Malware</td>\n<td>Unexpected executable or persistence mechanism</td>\n</tr>\n<tr>\n<td>Privilege escalation</td>\n<td>Unapproved root-level activity</td>\n</tr>\n<tr>\n<td>Data exposure</td>\n<td>Sensitive file accessed or exfiltrated</td>\n</tr>\n<tr>\n<td>Denial of service</td>\n<td>Resource exhaustion</td>\n</tr>\n<tr>\n<td>Configuration tampering</td>\n<td>SSH, sudo, or firewall rules changed</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-15-2-incident-response-lifecycle\">15.2 Incident response lifecycle</h4><p>1</p>\n<p>Preparation</p>\n<p>Logging, backups, baselines, access procedures</p>\n<p>2</p>\n<p>Detection</p>\n<p>Security alerts and suspicious activity</p>\n<p>3</p>\n<p>Analysis</p>\n<p>Timeline, evidence, scope and likely root cause</p>\n<p>4</p>\n<p>Containment</p>\n<p>Restrict compromised access and limit impact</p>\n<p>5</p>\n<p>Eradication</p>\n<p>Remove attacker access and affected components</p>\n<p>6</p>\n<p>Recovery</p>\n<p>Restore trusted services and verify integrity</p>\n<p>7</p>\n<p>Lessons learned</p>\n<p>Improve controls, monitoring and response</p>\n<h4 id=\"theory-15-3-scenario-unknown-ssh-login-on-ec2\">15.3 Scenario — Unknown SSH login on EC2</h4><p>An alert indicates an unexpected successful login.</p>\n<p>Start by reviewing authentication records:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -u sshd \\\n  --since &quot;2 hours ago&quot; \\\n  --no-pager\n</code></pre></figure>\n<p>On Ubuntu, use the appropriate <code>ssh</code> service.</p>\n<p>Inspect active sessions:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>who\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>w\n</code></pre></figure>\n<p>Inspect login history:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>last\n</code></pre></figure>\n<p>Investigate authorized keys and privileged accounts without overwriting evidence.</p>\n<p>If compromise is plausible, follow the organization&#39;s incident response process. On AWS, this may involve isolating the instance through approved network controls, preserving forensic snapshots, revoking credentials, and rebuilding from a trusted image.</p>\n<p><strong>Do not automatically reboot, wipe, or reinstall a suspected compromised host before considering evidence preservation.</strong></p>\n<h4 id=\"theory-15-4-scenario-unexpected-cpu-usage\">15.4 Scenario — Unexpected CPU usage</h4><p>High CPU is not automatically evidence of malware.</p>\n<p>Investigate:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>top\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ps aux --sort=-%cpu | head\n</code></pre></figure>\n<p>Inspect the process executable, parent process, execution identity, network connections, and relevant logs.</p>\n<p>A legitimate application bug can resemble malicious resource consumption.</p>\n<h4 id=\"theory-15-5-scenario-unexpected-privileged-activity\">15.5 Scenario — Unexpected privileged activity</h4><p>Check recent sudo-related records:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl _COMM=sudo --since &quot;24 hours ago&quot;\n</code></pre></figure>\n<p>Inspect security audit records where available.</p>\n<p>Correlate events with approved maintenance activity, deployment history, and user identities.</p>\n<p>A trustworthy investigation depends on reliable timestamps and sufficient log retention.</p>\n",
+      "headings": [
+        {
+          "id": "theory-15-linux-security-incident-response",
+          "label": "15. Linux security incident response",
+          "depth": 2
+        },
+        {
+          "id": "theory-15-1-common-incident-categories",
+          "label": "15.1 Common incident categories",
+          "depth": 3
+        },
+        {
+          "id": "theory-15-2-incident-response-lifecycle",
+          "label": "15.2 Incident response lifecycle",
+          "depth": 3
+        },
+        {
+          "id": "theory-15-3-scenario-unknown-ssh-login-on-ec2",
+          "label": "15.3 Scenario — Unknown SSH login on EC2",
+          "depth": 3
+        },
+        {
+          "id": "theory-15-4-scenario-unexpected-cpu-usage",
+          "label": "15.4 Scenario — Unexpected CPU usage",
+          "depth": 3
+        },
+        {
+          "id": "theory-15-5-scenario-unexpected-privileged-activity",
+          "label": "15.5 Scenario — Unexpected privileged activity",
+          "depth": 3
+        }
+      ]
+    },
+    "security/masterclass/chapter-16": {
+      "markdown": "## 16. Security automation and compliance\n\nA DevOps Engineer should automate security controls rather than depend on manual checks.\n\n### 16.1 Security as Code\n\nExamples:\n\n- Terraform manages AWS security groups and IAM resources.\n- Ansible manages SSH configuration and system packages.\n- CI/CD checks infrastructure changes before deployment.\n- Image scanning evaluates container artifacts.\n- Policy-as-code tools detect prohibited configurations.\n- Central monitoring detects drift and suspicious activity.\n\n### 16.2 Security validation workflow\n\n```\nCode or configuration change\n            |\n            v\n        Static checks\n            |\n            v\n       Security scanning\n            |\n            v\n      Policy validation\n            |\n            v\n      Approval / review\n            |\n            v\n       Deployment\n            |\n            v\n   Runtime monitoring and audit\n```\n\n### 16.3 Example: Linux security inspection script\n\nThis script collects basic diagnostic information without modifying the host.\n\n```\n#!/usr/bin/env bash\nset -Eeuo pipefail\n\necho \"===== Security Inspection =====\"\n\necho\necho \"[1] Host information\"\nhostnamectl\n\necho\necho \"[2] Privileged UID 0 accounts\"\nawk -F: '$3 == 0 {print $1}' /etc/passwd\n\necho\necho \"[3] Listening TCP/UDP sockets\"\nss -tuln\n\necho\necho \"[4] Failed services\"\nsystemctl --failed --no-pager\n\necho\necho \"[5] SSH service state\"\nif systemctl is-active --quiet ssh; then\n    echo \"Ubuntu SSH unit active\"\nelif systemctl is-active --quiet sshd; then\n    echo \"sshd unit active\"\nelse\n    echo \"No active SSH service detected\"\nfi\n\necho\necho \"[6] SELinux availability\"\nif command -v getenforce >/dev/null 2>&1; then\n    getenforce\nelse\n    echo \"SELinux utilities not available\"\nfi\n\necho\necho \"[7] AppArmor availability\"\nif command -v aa-status >/dev/null 2>&1; then\n    aa-status\nelse\n    echo \"AppArmor utilities not available\"\nfi\n\necho\necho \"Inspection completed\"\n```\n\n### Run it\n\n```\nchmod +x security-inspect.sh\n./security-inspect.sh\n```\n\nThis is a baseline inspection aid, not a vulnerability scanner or compliance certification tool.\n\nFor production, use established security baselines and automated assessment systems.",
+      "html": "<h3 id=\"theory-16-security-automation-and-compliance\">16. Security automation and compliance</h3><p>A DevOps Engineer should automate security controls rather than depend on manual checks.</p>\n<h4 id=\"theory-16-1-security-as-code\">16.1 Security as Code</h4><p>Examples:</p>\n<ul>\n<li>Terraform manages AWS security groups and IAM resources.</li>\n<li>Ansible manages SSH configuration and system packages.</li>\n<li>CI/CD checks infrastructure changes before deployment.</li>\n<li>Image scanning evaluates container artifacts.</li>\n<li>Policy-as-code tools detect prohibited configurations.</li>\n<li>Central monitoring detects drift and suspicious activity.</li>\n</ul>\n<h4 id=\"theory-16-2-security-validation-workflow\">16.2 Security validation workflow</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Code or configuration change\n            |\n            v\n        Static checks\n            |\n            v\n       Security scanning\n            |\n            v\n      Policy validation\n            |\n            v\n      Approval / review\n            |\n            v\n       Deployment\n            |\n            v\n   Runtime monitoring and audit\n</code></pre></figure>\n<h4 id=\"theory-16-3-example-linux-security-inspection-script\">16.3 Example: Linux security inspection script</h4><p>This script collects basic diagnostic information without modifying the host.</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>#!/usr/bin/env bash\nset -Eeuo pipefail\n\necho &quot;===== Security Inspection =====&quot;\n\necho\necho &quot;[1] Host information&quot;\nhostnamectl\n\necho\necho &quot;[2] Privileged UID 0 accounts&quot;\nawk -F: &#39;$3 == 0 {print $1}&#39; /etc/passwd\n\necho\necho &quot;[3] Listening TCP/UDP sockets&quot;\nss -tuln\n\necho\necho &quot;[4] Failed services&quot;\nsystemctl --failed --no-pager\n\necho\necho &quot;[5] SSH service state&quot;\nif systemctl is-active --quiet ssh; then\n    echo &quot;Ubuntu SSH unit active&quot;\nelif systemctl is-active --quiet sshd; then\n    echo &quot;sshd unit active&quot;\nelse\n    echo &quot;No active SSH service detected&quot;\nfi\n\necho\necho &quot;[6] SELinux availability&quot;\nif command -v getenforce &gt;/dev/null 2&gt;&amp;1; then\n    getenforce\nelse\n    echo &quot;SELinux utilities not available&quot;\nfi\n\necho\necho &quot;[7] AppArmor availability&quot;\nif command -v aa-status &gt;/dev/null 2&gt;&amp;1; then\n    aa-status\nelse\n    echo &quot;AppArmor utilities not available&quot;\nfi\n\necho\necho &quot;Inspection completed&quot;\n</code></pre></figure>\n<h4 id=\"theory-run-it\">Run it</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>chmod +x security-inspect.sh\n./security-inspect.sh\n</code></pre></figure>\n<p>This is a baseline inspection aid, not a vulnerability scanner or compliance certification tool.</p>\n<p>For production, use established security baselines and automated assessment systems.</p>\n",
+      "headings": [
+        {
+          "id": "theory-16-security-automation-and-compliance",
+          "label": "16. Security automation and compliance",
+          "depth": 2
+        },
+        {
+          "id": "theory-16-1-security-as-code",
+          "label": "16.1 Security as Code",
+          "depth": 3
+        },
+        {
+          "id": "theory-16-2-security-validation-workflow",
+          "label": "16.2 Security validation workflow",
+          "depth": 3
+        },
+        {
+          "id": "theory-16-3-example-linux-security-inspection-script",
+          "label": "16.3 Example: Linux security inspection script",
+          "depth": 3
+        },
+        {
+          "id": "theory-run-it",
+          "label": "Run it",
+          "depth": 3
+        }
+      ]
+    },
+    "security/masterclass/chapter-17": {
+      "markdown": "## 17. Security troubleshooting scenarios\n\n| Symptom                              | Likely causes                                               | Diagnostic approach                             |\n| ------------------------------------ | ----------------------------------------------------------- | ----------------------------------------------- |\n| SSH permission denied                | Wrong key, username, file permissions, MAC policy           | `ssh -vvv`, authentication logs                 |\n| Application cannot read file         | DAC permissions, ACLs, SELinux/AppArmor                     | `namei -l`, `getfacl`, security audit logs      |\n| Port unreachable                     | Security group, host firewall, routing                      | `ss`, `ip route`, network policy                |\n| Service starts only as root          | Missing file permissions or excessive privilege assumptions | Run with dedicated account and inspect failures |\n| Package vulnerability detected       | Unpatched package or dependency                             | Inventory, advisory, exposure analysis          |\n| Container accesses host unexpectedly | Privileged execution, unsafe mounts, daemon access          | Inspect container configuration                 |\n| Unknown SSH session                  | Credential compromise or authorized maintenance             | Correlate identity, logs, and change records    |\n| Repeated failed logins               | Brute-force attempts or misconfigured clients               | SSH logs, source analysis, access controls      |\n| Security logs missing                | Collector failure, retention policy, disabled audit         | Check service and forwarding health             |\n\n### Root cause analysis method\n\nFor every security issue:\n\n1. Identify the affected asset and observed symptom.\n2. Determine whether the event is authorized, accidental, or suspicious.\n3. Preserve relevant evidence.\n4. Establish the scope and timeline.\n5. Contain confirmed or likely threats using approved procedures.\n6. Correct the underlying vulnerability or configuration.\n7. Verify security controls without destroying necessary evidence.\n8. Document preventive measures.",
+      "html": "<h3 id=\"theory-17-security-troubleshooting-scenarios\">17. Security troubleshooting scenarios</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Symptom</th>\n<th>Likely causes</th>\n<th>Diagnostic approach</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>SSH permission denied</td>\n<td>Wrong key, username, file permissions, MAC policy</td>\n<td><code>ssh -vvv</code>, authentication logs</td>\n</tr>\n<tr>\n<td>Application cannot read file</td>\n<td>DAC permissions, ACLs, SELinux/AppArmor</td>\n<td><code>namei -l</code>, <code>getfacl</code>, security audit logs</td>\n</tr>\n<tr>\n<td>Port unreachable</td>\n<td>Security group, host firewall, routing</td>\n<td><code>ss</code>, <code>ip route</code>, network policy</td>\n</tr>\n<tr>\n<td>Service starts only as root</td>\n<td>Missing file permissions or excessive privilege assumptions</td>\n<td>Run with dedicated account and inspect failures</td>\n</tr>\n<tr>\n<td>Package vulnerability detected</td>\n<td>Unpatched package or dependency</td>\n<td>Inventory, advisory, exposure analysis</td>\n</tr>\n<tr>\n<td>Container accesses host unexpectedly</td>\n<td>Privileged execution, unsafe mounts, daemon access</td>\n<td>Inspect container configuration</td>\n</tr>\n<tr>\n<td>Unknown SSH session</td>\n<td>Credential compromise or authorized maintenance</td>\n<td>Correlate identity, logs, and change records</td>\n</tr>\n<tr>\n<td>Repeated failed logins</td>\n<td>Brute-force attempts or misconfigured clients</td>\n<td>SSH logs, source analysis, access controls</td>\n</tr>\n<tr>\n<td>Security logs missing</td>\n<td>Collector failure, retention policy, disabled audit</td>\n<td>Check service and forwarding health</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-root-cause-analysis-method\">Root cause analysis method</h4><p>For every security issue:</p>\n<ol>\n<li>Identify the affected asset and observed symptom.</li>\n<li>Determine whether the event is authorized, accidental, or suspicious.</li>\n<li>Preserve relevant evidence.</li>\n<li>Establish the scope and timeline.</li>\n<li>Contain confirmed or likely threats using approved procedures.</li>\n<li>Correct the underlying vulnerability or configuration.</li>\n<li>Verify security controls without destroying necessary evidence.</li>\n<li>Document preventive measures.</li>\n</ol>\n",
+      "headings": [
+        {
+          "id": "theory-17-security-troubleshooting-scenarios",
+          "label": "17. Security troubleshooting scenarios",
+          "depth": 2
+        },
+        {
+          "id": "theory-root-cause-analysis-method",
+          "label": "Root cause analysis method",
+          "depth": 3
+        }
+      ]
+    },
+    "security/masterclass/chapter-18": {
+      "markdown": "## 18. Hands-on security labs\n\nThese exercises should be performed on disposable Ubuntu or Amazon Linux 2023 instances. Maintain a verified recovery path before changing authentication, firewall, or mandatory access control settings.\n\n### Lab 1 — Security baseline\n\n- Inspect users and groups\n- Identify UID 0 accounts\n- List listening ports\n- Inspect running services\n- Document the server attack surface\n\n### Lab 2 — Identity and privileges\n\n- Create a non-root service account\n- Configure safe file ownership\n- Inspect sudo permissions\n- Create a narrowly scoped sudo rule\n- Validate the effective privilege boundary\n\n### Lab 3 — SSH hardening\n\n- Inspect SSH server configuration\n- Generate and install SSH public keys\n- Verify key-only authentication\n- Restrict unnecessary remote access\n- Test recovery before closing the original session\n\n### Lab 4 — Filesystem security\n\n- Inspect Unix file permissions\n- Review ACLs\n- Identify SUID executables\n- Protect a test configuration file\n- Investigate a simulated permission-denied error\n\n### Lab 5 — Host firewall\n\n- Identify the active firewall manager\n- Review inbound access policy\n- Allow only required lab ports\n- Restrict administrative traffic\n- Verify access from an authorized source\n\n### Lab 6 — Mandatory access control\n\n- Check SELinux or AppArmor availability\n- Inspect applicable security labels or profiles\n- Review a sample denial event\n- Apply an approved policy correction\n- Verify enforcement remains active\n\n### Lab 7 — Security auditing\n\n- Inspect authentication logs\n- Inspect sudo activity\n- Configure a disposable audit rule where supported\n- Review audit events\n- Document a file-integrity monitoring approach\n\n### Lab 8 — Vulnerabilities and patching\n\n- Inventory installed packages\n- Identify available security updates\n- Review a relevant security advisory\n- Test a patch on a disposable VM\n- Verify package version and application health\n\n### Lab 9 — Container and cloud security\n\n- Run a non-root test container\n- Drop container capabilities\n- Inspect Docker socket access\n- Review EC2 IAM role permissions\n- Review security group exposure\n\n### Lab 10 — Security incident response\n\n- Investigate simulated suspicious login records\n- Preserve relevant test evidence\n- Identify affected identities and systems\n- Develop a containment and recovery plan\n- Write an incident root cause analysis",
+      "html": "<h3 id=\"theory-18-hands-on-security-labs\">18. Hands-on security labs</h3><p>These exercises should be performed on disposable Ubuntu or Amazon Linux 2023 instances. Maintain a verified recovery path before changing authentication, firewall, or mandatory access control settings.</p>\n<h4 id=\"theory-lab-1-security-baseline\">Lab 1 — Security baseline</h4><ul>\n<li>Inspect users and groups</li>\n<li>Identify UID 0 accounts</li>\n<li>List listening ports</li>\n<li>Inspect running services</li>\n<li>Document the server attack surface</li>\n</ul>\n<h4 id=\"theory-lab-2-identity-and-privileges\">Lab 2 — Identity and privileges</h4><ul>\n<li>Create a non-root service account</li>\n<li>Configure safe file ownership</li>\n<li>Inspect sudo permissions</li>\n<li>Create a narrowly scoped sudo rule</li>\n<li>Validate the effective privilege boundary</li>\n</ul>\n<h4 id=\"theory-lab-3-ssh-hardening\">Lab 3 — SSH hardening</h4><ul>\n<li>Inspect SSH server configuration</li>\n<li>Generate and install SSH public keys</li>\n<li>Verify key-only authentication</li>\n<li>Restrict unnecessary remote access</li>\n<li>Test recovery before closing the original session</li>\n</ul>\n<h4 id=\"theory-lab-4-filesystem-security\">Lab 4 — Filesystem security</h4><ul>\n<li>Inspect Unix file permissions</li>\n<li>Review ACLs</li>\n<li>Identify SUID executables</li>\n<li>Protect a test configuration file</li>\n<li>Investigate a simulated permission-denied error</li>\n</ul>\n<h4 id=\"theory-lab-5-host-firewall\">Lab 5 — Host firewall</h4><ul>\n<li>Identify the active firewall manager</li>\n<li>Review inbound access policy</li>\n<li>Allow only required lab ports</li>\n<li>Restrict administrative traffic</li>\n<li>Verify access from an authorized source</li>\n</ul>\n<h4 id=\"theory-lab-6-mandatory-access-control\">Lab 6 — Mandatory access control</h4><ul>\n<li>Check SELinux or AppArmor availability</li>\n<li>Inspect applicable security labels or profiles</li>\n<li>Review a sample denial event</li>\n<li>Apply an approved policy correction</li>\n<li>Verify enforcement remains active</li>\n</ul>\n<h4 id=\"theory-lab-7-security-auditing\">Lab 7 — Security auditing</h4><ul>\n<li>Inspect authentication logs</li>\n<li>Inspect sudo activity</li>\n<li>Configure a disposable audit rule where supported</li>\n<li>Review audit events</li>\n<li>Document a file-integrity monitoring approach</li>\n</ul>\n<h4 id=\"theory-lab-8-vulnerabilities-and-patching\">Lab 8 — Vulnerabilities and patching</h4><ul>\n<li>Inventory installed packages</li>\n<li>Identify available security updates</li>\n<li>Review a relevant security advisory</li>\n<li>Test a patch on a disposable VM</li>\n<li>Verify package version and application health</li>\n</ul>\n<h4 id=\"theory-lab-9-container-and-cloud-security\">Lab 9 — Container and cloud security</h4><ul>\n<li>Run a non-root test container</li>\n<li>Drop container capabilities</li>\n<li>Inspect Docker socket access</li>\n<li>Review EC2 IAM role permissions</li>\n<li>Review security group exposure</li>\n</ul>\n<h4 id=\"theory-lab-10-security-incident-response\">Lab 10 — Security incident response</h4><ul>\n<li>Investigate simulated suspicious login records</li>\n<li>Preserve relevant test evidence</li>\n<li>Identify affected identities and systems</li>\n<li>Develop a containment and recovery plan</li>\n<li>Write an incident root cause analysis</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-18-hands-on-security-labs",
+          "label": "18. Hands-on security labs",
+          "depth": 2
+        },
+        {
+          "id": "theory-lab-1-security-baseline",
+          "label": "Lab 1 — Security baseline",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-2-identity-and-privileges",
+          "label": "Lab 2 — Identity and privileges",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-3-ssh-hardening",
+          "label": "Lab 3 — SSH hardening",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-4-filesystem-security",
+          "label": "Lab 4 — Filesystem security",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-5-host-firewall",
+          "label": "Lab 5 — Host firewall",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-6-mandatory-access-control",
+          "label": "Lab 6 — Mandatory access control",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-7-security-auditing",
+          "label": "Lab 7 — Security auditing",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-8-vulnerabilities-and-patching",
+          "label": "Lab 8 — Vulnerabilities and patching",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-9-container-and-cloud-security",
+          "label": "Lab 9 — Container and cloud security",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-10-security-incident-response",
+          "label": "Lab 10 — Security incident response",
+          "depth": 3
+        }
+      ]
+    },
+    "security/masterclass/chapter-19": {
+      "markdown": "## 19. Linux security interview questions\n\nUse these questions to review the preceding chapters.\n\n1. What is Linux security hardening?\n\n2. What is the principle of least privilege?\n\n3. What is defense in depth?\n\n4. Why should applications run as non-root?\n\n5. What is the purpose of sudo?\n\n6. What are Linux capabilities?\n\n7. What is the difference between DAC and MAC?\n\n8. What is SELinux?\n\n9. What is AppArmor?\n\n10. What is PAM?\n\n11. What is auditd?\n\n12. What is file integrity monitoring?\n\n13. Why is patch management important?\n\n14. What is the difference between a security group and a host firewall?\n\n15. Why is the Docker group security-sensitive?\n\n16. What is the risk of privileged containers?\n\n17. Why prefer IAM roles to long-lived AWS access keys on EC2?\n\n18. What does IMDSv2 improve?\n\n19. What is the difference between vulnerability scanning and penetration testing?\n\n20. What is a security baseline?\n\n21. How should you respond to a suspected compromised EC2 instance?\n\n22. How do you automate Linux hardening?",
+      "html": "<h3 id=\"theory-19-linux-security-interview-questions\">19. Linux security interview questions</h3><p>Use these questions to review the preceding chapters.</p>\n<ol>\n<li><p>What is Linux security hardening?</p>\n</li>\n<li><p>What is the principle of least privilege?</p>\n</li>\n<li><p>What is defense in depth?</p>\n</li>\n<li><p>Why should applications run as non-root?</p>\n</li>\n<li><p>What is the purpose of sudo?</p>\n</li>\n<li><p>What are Linux capabilities?</p>\n</li>\n<li><p>What is the difference between DAC and MAC?</p>\n</li>\n<li><p>What is SELinux?</p>\n</li>\n<li><p>What is AppArmor?</p>\n</li>\n<li><p>What is PAM?</p>\n</li>\n<li><p>What is auditd?</p>\n</li>\n<li><p>What is file integrity monitoring?</p>\n</li>\n<li><p>Why is patch management important?</p>\n</li>\n<li><p>What is the difference between a security group and a host firewall?</p>\n</li>\n<li><p>Why is the Docker group security-sensitive?</p>\n</li>\n<li><p>What is the risk of privileged containers?</p>\n</li>\n<li><p>Why prefer IAM roles to long-lived AWS access keys on EC2?</p>\n</li>\n<li><p>What does IMDSv2 improve?</p>\n</li>\n<li><p>What is the difference between vulnerability scanning and penetration testing?</p>\n</li>\n<li><p>What is a security baseline?</p>\n</li>\n<li><p>How should you respond to a suspected compromised EC2 instance?</p>\n</li>\n<li><p>How do you automate Linux hardening?</p>\n</li>\n</ol>\n",
+      "headings": [
+        {
+          "id": "theory-19-linux-security-interview-questions",
+          "label": "19. Linux security interview questions",
+          "depth": 2
+        }
+      ]
+    },
+    "security/masterclass/chapter-20": {
+      "markdown": "## 20. Essential command reference\n\n| Category            | Commands                                  |\n| ------------------- | ----------------------------------------- |\n| Identity            | `id`, `whoami`, `getent passwd`           |\n| User management     | `useradd`, `usermod`, `passwd`            |\n| Sudo                | `sudo -l`, `visudo`                       |\n| File security       | `chmod`, `chown`, `getfacl`, `setfacl`    |\n| Privileged files    | `find ... -perm -4000`                    |\n| Capabilities        | `getcap`, `capsh`                         |\n| SSH                 | `sshd -t`, `sshd -T`, `ssh -vvv`          |\n| Network exposure    | `ss -tulnp`                               |\n| UFW                 | `ufw status`, `ufw allow`                 |\n| firewalld           | `firewall-cmd`                            |\n| SELinux             | `getenforce`, `sestatus`, `restorecon`    |\n| AppArmor            | `aa-status`                               |\n| Authentication logs | `journalctl -u ssh`, `journalctl -u sshd` |\n| Auditing            | `ausearch`, `aureport`, `auditctl`        |\n| Packages            | `apt`, `dnf`                              |\n| Kernel settings     | `sysctl`                                  |\n| Service hardening   | `systemd-analyze security`                |\n| Processes           | `ps`, `top`, `lsof`                       |\n| Docker security     | `docker inspect`, `docker run --cap-drop` |",
+      "html": "<h3 id=\"theory-20-essential-command-reference\">20. Essential command reference</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Category</th>\n<th>Commands</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Identity</td>\n<td><code>id</code>, <code>whoami</code>, <code>getent passwd</code></td>\n</tr>\n<tr>\n<td>User management</td>\n<td><code>useradd</code>, <code>usermod</code>, <code>passwd</code></td>\n</tr>\n<tr>\n<td>Sudo</td>\n<td><code>sudo -l</code>, <code>visudo</code></td>\n</tr>\n<tr>\n<td>File security</td>\n<td><code>chmod</code>, <code>chown</code>, <code>getfacl</code>, <code>setfacl</code></td>\n</tr>\n<tr>\n<td>Privileged files</td>\n<td><code>find ... -perm -4000</code></td>\n</tr>\n<tr>\n<td>Capabilities</td>\n<td><code>getcap</code>, <code>capsh</code></td>\n</tr>\n<tr>\n<td>SSH</td>\n<td><code>sshd -t</code>, <code>sshd -T</code>, <code>ssh -vvv</code></td>\n</tr>\n<tr>\n<td>Network exposure</td>\n<td><code>ss -tulnp</code></td>\n</tr>\n<tr>\n<td>UFW</td>\n<td><code>ufw status</code>, <code>ufw allow</code></td>\n</tr>\n<tr>\n<td>firewalld</td>\n<td><code>firewall-cmd</code></td>\n</tr>\n<tr>\n<td>SELinux</td>\n<td><code>getenforce</code>, <code>sestatus</code>, <code>restorecon</code></td>\n</tr>\n<tr>\n<td>AppArmor</td>\n<td><code>aa-status</code></td>\n</tr>\n<tr>\n<td>Authentication logs</td>\n<td><code>journalctl -u ssh</code>, <code>journalctl -u sshd</code></td>\n</tr>\n<tr>\n<td>Auditing</td>\n<td><code>ausearch</code>, <code>aureport</code>, <code>auditctl</code></td>\n</tr>\n<tr>\n<td>Packages</td>\n<td><code>apt</code>, <code>dnf</code></td>\n</tr>\n<tr>\n<td>Kernel settings</td>\n<td><code>sysctl</code></td>\n</tr>\n<tr>\n<td>Service hardening</td>\n<td><code>systemd-analyze security</code></td>\n</tr>\n<tr>\n<td>Processes</td>\n<td><code>ps</code>, <code>top</code>, <code>lsof</code></td>\n</tr>\n<tr>\n<td>Docker security</td>\n<td><code>docker inspect</code>, <code>docker run --cap-drop</code></td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-20-essential-command-reference",
+          "label": "20. Essential command reference",
+          "depth": 2
+        }
+      ]
+    },
+    "security/masterclass/chapter-21": {
+      "markdown": "## 21. Final capstone — Secure an AWS EC2 production application\n\n### Project goal\n\nDeploy and harden a Linux server hosting a Python or Django application.\n\n### Suggested architecture\n\n```\n                       INTERNET\n                           |\n                        HTTPS\n                           |\n                   AWS LOAD BALANCER\n                           |\n                    SECURITY GROUP\n                           |\n                    PRIVATE EC2\n                           |\n             +-------------+-------------+\n             |                           |\n       Non-root application       Security monitoring\n             |                           |\n      SELinux / AppArmor            Centralized logs\n             |\n      Restricted database\n             |\n        Encrypted storage\n             |\n      Protected backup system\n```\n\n### Implementation requirements\n\n1. Deploy a Linux EC2 instance using a supported operating system.\n2. Configure approved administrative access without unnecessary public SSH exposure.\n3. Create a dedicated application account.\n4. Harden permissions and eliminate unnecessary root execution.\n5. Restrict network access using security groups and appropriate host controls.\n6. Configure SELinux or AppArmor where supported.\n7. Apply a tested operating-system patch baseline.\n8. Use an IAM role instead of long-lived AWS credentials.\n9. Secure application secrets using an approved secret-management mechanism.\n10. Centralize relevant authentication, system, and application logs.\n11. Implement vulnerability and configuration checks.\n12. Test a simulated access-denied incident.\n13. Test a suspected credential-compromise response procedure.\n14. Verify the application remains healthy after hardening.\n15. Document the security architecture, known risks, and recovery procedures.\n\n### Production readiness checklist\n\nYour implementation should demonstrate that:\n\n- Every exposed service has a documented purpose.\n- Administrative access is restricted and auditable.\n- Applications use least-privilege identities.\n- Credentials are not stored in source code.\n- Security controls are automated and reproducible.\n- Vulnerability management follows an established process.\n- Security events are visible and investigated.\n- Backups and recovery are tested.\n- A compromised workload cannot easily compromise unrelated resources.\n- Security changes can be validated and safely rolled back.\n\n**Key engineering principle:** Security is not a one-time configuration task. It is a continuous engineering process combining prevention, detection, response, and recovery.\n\n**Next module: Module 20 — Linux Troubleshooting & Incident Management** — Diagnose boot failures, service outages, CPU saturation, memory leaks, disk problems, networking failures, application crashes, and production incidents using systematic root cause analysis.",
+      "html": "<h3 id=\"theory-21-final-capstone-secure-an-aws-ec2-production-application\">21. Final capstone — Secure an AWS EC2 production application</h3><h4 id=\"theory-project-goal\">Project goal</h4><p>Deploy and harden a Linux server hosting a Python or Django application.</p>\n<h4 id=\"theory-suggested-architecture\">Suggested architecture</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>                       INTERNET\n                           |\n                        HTTPS\n                           |\n                   AWS LOAD BALANCER\n                           |\n                    SECURITY GROUP\n                           |\n                    PRIVATE EC2\n                           |\n             +-------------+-------------+\n             |                           |\n       Non-root application       Security monitoring\n             |                           |\n      SELinux / AppArmor            Centralized logs\n             |\n      Restricted database\n             |\n        Encrypted storage\n             |\n      Protected backup system\n</code></pre></figure>\n<h4 id=\"theory-implementation-requirements\">Implementation requirements</h4><ol>\n<li>Deploy a Linux EC2 instance using a supported operating system.</li>\n<li>Configure approved administrative access without unnecessary public SSH exposure.</li>\n<li>Create a dedicated application account.</li>\n<li>Harden permissions and eliminate unnecessary root execution.</li>\n<li>Restrict network access using security groups and appropriate host controls.</li>\n<li>Configure SELinux or AppArmor where supported.</li>\n<li>Apply a tested operating-system patch baseline.</li>\n<li>Use an IAM role instead of long-lived AWS credentials.</li>\n<li>Secure application secrets using an approved secret-management mechanism.</li>\n<li>Centralize relevant authentication, system, and application logs.</li>\n<li>Implement vulnerability and configuration checks.</li>\n<li>Test a simulated access-denied incident.</li>\n<li>Test a suspected credential-compromise response procedure.</li>\n<li>Verify the application remains healthy after hardening.</li>\n<li>Document the security architecture, known risks, and recovery procedures.</li>\n</ol>\n<h4 id=\"theory-production-readiness-checklist\">Production readiness checklist</h4><p>Your implementation should demonstrate that:</p>\n<ul>\n<li>Every exposed service has a documented purpose.</li>\n<li>Administrative access is restricted and auditable.</li>\n<li>Applications use least-privilege identities.</li>\n<li>Credentials are not stored in source code.</li>\n<li>Security controls are automated and reproducible.</li>\n<li>Vulnerability management follows an established process.</li>\n<li>Security events are visible and investigated.</li>\n<li>Backups and recovery are tested.</li>\n<li>A compromised workload cannot easily compromise unrelated resources.</li>\n<li>Security changes can be validated and safely rolled back.</li>\n</ul>\n<p><strong>Key engineering principle:</strong> Security is not a one-time configuration task. It is a continuous engineering process combining prevention, detection, response, and recovery.</p>\n<p><strong>Next module: Module 20 — Linux Troubleshooting &amp; Incident Management</strong> — Diagnose boot failures, service outages, CPU saturation, memory leaks, disk problems, networking failures, application crashes, and production incidents using systematic root cause analysis.</p>\n",
+      "headings": [
+        {
+          "id": "theory-21-final-capstone-secure-an-aws-ec2-production-application",
+          "label": "21. Final capstone — Secure an AWS EC2 production application",
+          "depth": 2
+        },
+        {
+          "id": "theory-project-goal",
+          "label": "Project goal",
+          "depth": 3
+        },
+        {
+          "id": "theory-suggested-architecture",
+          "label": "Suggested architecture",
+          "depth": 3
+        },
+        {
+          "id": "theory-implementation-requirements",
+          "label": "Implementation requirements",
+          "depth": 3
+        },
+        {
+          "id": "theory-production-readiness-checklist",
+          "label": "Production readiness checklist",
+          "depth": 3
+        }
+      ]
+    }
+  }
+}

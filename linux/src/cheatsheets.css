@@ -1,0 +1,64 @@
+.command-reference { width: min(100%, 1160px); margin-inline: auto; min-width: 0; }
+.command-reference__header {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: 8px 16px; padding: 6px 0 14px;
+}
+.command-reference__header p { margin: 3px 0 0; color: var(--muted); }
+.command-reference__layout { display: grid; grid-template-columns: minmax(185px, 230px) minmax(0, 1fr); gap: 14px; }
+.command-reference__categories { align-self: start; position: sticky; top: 0; padding: 8px; }
+.command-reference__categories p { margin: 3px 7px 8px; font-weight: 700; }
+.command-reference__categories button {
+  display: flex; align-items: center; justify-content: space-between; width: 100%;
+  min-height: 34px; gap: 6px; text-align: start; padding: 5px 7px;
+  border: 1px solid transparent; border-radius: 6px; font-size: 12px;
+}
+.command-reference__categories button[aria-pressed="true"] { background: var(--green); border-color: var(--green-ink); font-weight: 700; }
+.command-reference__categories button:hover:not([aria-pressed="true"]) { background: var(--card-2); }
+.command-reference__categories small { font-size: 10px; color: var(--muted); }
+.command-reference__filters { padding: 10px 12px; display: grid; gap: 5px; }
+.command-reference__filters > label { font-size: 11px; font-weight: 700; }
+.command-reference__search {
+  display: flex; align-items: center; min-height: 38px; gap: 8px; padding: 3px 7px 3px 10px;
+  border: 1px solid var(--line-strong); border-radius: 6px; background: var(--sheet);
+}
+.command-reference__search input { width: 100%; min-width: 0; font: inherit; color: var(--ink); background: transparent; border: 0; }
+.command-reference__search input::-webkit-search-cancel-button { display: none; }
+.command-reference__search:focus-within { outline: 2px solid var(--green-ink); outline-offset: 1px; }
+.command-reference__search input:focus { outline: none; }
+.command-reference__select { display: none; }
+.command-reference__count { margin: 8px 0; color: var(--muted); font-size: 11px; }
+.command-reference__results { display: grid; gap: 12px; }
+.command-reference__group header {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 12px; border-bottom: 1px solid var(--line);
+  background: var(--card-2); border-radius: var(--radius) var(--radius) 0 0;
+}
+.command-reference__group h2, .command-reference__empty h2 { margin: 0; font-size: 14px; }
+.command-reference__group header a { color: var(--green-ink); display: inline-flex; align-items: center; gap: 4px; font-size: 11px; }
+.command-reference__group header a:hover { text-decoration: underline; }
+.command-reference__group ul { margin: 0; padding: 0; list-style: none; }
+.command-reference__entry {
+  display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.25fr) 75px;
+  min-height: 46px; align-items: center; gap: 8px; padding: 5px 12px; font-size: 12px;
+}
+.command-reference__entry + li { border-top: 1px solid var(--line-soft); }
+.command-reference__entry code { justify-self: start; max-width: 100%; padding: 3px 6px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.command-reference__copy {
+  display: inline-flex; justify-content: center; align-items: center; gap: 4px; min-height: 30px;
+  border: 1px solid var(--line-strong); border-radius: 6px; background: var(--sheet); font-size: 11px;
+}
+.command-reference__copy:hover { background: var(--green); }
+.command-reference__empty { padding: 16px; }
+.command-reference__assist { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 760px) {
+  .command-reference__layout { grid-template-columns: minmax(0, 1fr); }
+  .command-reference__categories { display: none; }
+  .command-reference__select { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: 8px; }
+  .command-reference__select select {
+    min-width: 0; width: 100%; min-height: 34px; padding: 4px 6px; font: inherit;
+    color: var(--ink); background: var(--sheet); border: 1px solid var(--line-strong); border-radius: 6px;
+  }
+  .command-reference__entry { grid-template-columns: minmax(0, 1fr) 75px; gap: 4px 8px; padding-block: 7px; }
+  .command-reference__purpose { grid-column: 1 / -1; }
+  .command-reference__copy { min-height: 36px; }
+}

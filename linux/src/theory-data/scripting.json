@@ -1,0 +1,826 @@
+{
+  "parts": [
+    {
+      "id": "scripting-masterclass",
+      "title": "Linux Administration Masterclass",
+      "topics": [
+        {
+          "route": "scripting/masterclass/overview",
+          "title": "Linux Administration Masterclass — Module 15: Shell Scripting",
+          "minutes": 1
+        },
+        {
+          "route": "scripting/masterclass/objectives",
+          "title": "Module roadmap",
+          "minutes": 2
+        },
+        {
+          "route": "scripting/masterclass/chapter-1",
+          "title": "1. What is a shell?",
+          "minutes": 2
+        },
+        {
+          "route": "scripting/masterclass/chapter-2",
+          "title": "2. Creating your first Bash script",
+          "minutes": 2
+        },
+        {
+          "route": "scripting/masterclass/chapter-3",
+          "title": "3. Variables in Bash",
+          "minutes": 2
+        },
+        {
+          "route": "scripting/masterclass/chapter-4",
+          "title": "4. Operators and conditional statements",
+          "minutes": 2
+        },
+        {
+          "route": "scripting/masterclass/chapter-5",
+          "title": "5. Loops in shell scripting",
+          "minutes": 2
+        },
+        {
+          "route": "scripting/masterclass/chapter-6",
+          "title": "6. Bash functions",
+          "minutes": 2
+        },
+        {
+          "route": "scripting/masterclass/chapter-7",
+          "title": "7. Arrays and string operations",
+          "minutes": 1
+        },
+        {
+          "route": "scripting/masterclass/chapter-8",
+          "title": "8. Command-line arguments",
+          "minutes": 3
+        },
+        {
+          "route": "scripting/masterclass/chapter-9",
+          "title": "9. Exit codes and error handling",
+          "minutes": 3
+        },
+        {
+          "route": "scripting/masterclass/chapter-10",
+          "title": "10. Input/output redirection and pipelines",
+          "minutes": 2
+        },
+        {
+          "route": "scripting/masterclass/chapter-11",
+          "title": "11. File and text processing",
+          "minutes": 2
+        },
+        {
+          "route": "scripting/masterclass/chapter-12",
+          "title": "12. Process control and concurrency",
+          "minutes": 2
+        },
+        {
+          "route": "scripting/masterclass/chapter-13",
+          "title": "13. Debugging and testing Bash scripts",
+          "minutes": 2
+        },
+        {
+          "route": "scripting/masterclass/chapter-14",
+          "title": "14. Production project 1 — Linux server health monitor",
+          "minutes": 2
+        },
+        {
+          "route": "scripting/masterclass/chapter-15",
+          "title": "15. Production project 2 — Automated application backup",
+          "minutes": 2
+        },
+        {
+          "route": "scripting/masterclass/chapter-16",
+          "title": "16. Production project 3 — Safe Docker deployment on EC2",
+          "minutes": 2
+        },
+        {
+          "route": "scripting/masterclass/chapter-17",
+          "title": "17. Shell scripting in CI/CD pipelines",
+          "minutes": 2
+        },
+        {
+          "route": "scripting/masterclass/chapter-18",
+          "title": "18. Troubleshooting shell scripting problems",
+          "minutes": 2
+        },
+        {
+          "route": "scripting/masterclass/chapter-19",
+          "title": "19. Hands-on shell scripting lab tracker",
+          "minutes": 2
+        },
+        {
+          "route": "scripting/masterclass/chapter-20",
+          "title": "20. Shell scripting interview questions",
+          "minutes": 1
+        },
+        {
+          "route": "scripting/masterclass/chapter-21",
+          "title": "21. Essential command reference",
+          "minutes": 2
+        },
+        {
+          "route": "scripting/masterclass/chapter-22",
+          "title": "22. Final capstone — Production Linux automation toolkit",
+          "minutes": 2
+        }
+      ]
+    }
+  ],
+  "pages": {
+    "scripting/masterclass/overview": {
+      "markdown": "# Linux Administration Masterclass — Module 15: Shell Scripting\n\nBeginner → Intermediate → Advanced → Production DevOps / Cloud / SRE\n\n**Shell scripting is the practice of writing commands into executable scripts to automate Linux administration, application deployment, monitoring, backups, and infrastructure operations.**\n\nShell scripting is one of the most valuable skills for DevOps Engineers because repetitive manual operations are difficult to scale, prone to human error, and difficult to reproduce reliably.\n\nBy the end of this module, you should be able to write secure, maintainable Bash scripts that accept inputs, make decisions, handle failures, process files, interact with Linux services, and automate production workflows.",
+      "html": "<h3 id=\"theory-linux-administration-masterclass-module-15-shell-scripting\">Linux Administration Masterclass — Module 15: Shell Scripting</h3><p>Beginner → Intermediate → Advanced → Production DevOps / Cloud / SRE</p>\n<p><strong>Shell scripting is the practice of writing commands into executable scripts to automate Linux administration, application deployment, monitoring, backups, and infrastructure operations.</strong></p>\n<p>Shell scripting is one of the most valuable skills for DevOps Engineers because repetitive manual operations are difficult to scale, prone to human error, and difficult to reproduce reliably.</p>\n<p>By the end of this module, you should be able to write secure, maintainable Bash scripts that accept inputs, make decisions, handle failures, process files, interact with Linux services, and automate production workflows.</p>\n",
+      "headings": [
+        {
+          "id": "theory-linux-administration-masterclass-module-15-shell-scripting",
+          "label": "Linux Administration Masterclass — Module 15: Shell Scripting",
+          "depth": 1
+        }
+      ]
+    },
+    "scripting/masterclass/objectives": {
+      "markdown": "## Module roadmap\n\n| Section | Topic                             | Outcome                       |\n| ------- | --------------------------------- | ----------------------------- |\n| 1       | Shell scripting fundamentals      | Understand shells and scripts |\n| 2       | Script creation and execution     | Write and run Bash programs   |\n| 3       | Variables and input               | Build configurable scripts    |\n| 4       | Operators and conditions          | Implement decision-making     |\n| 5       | Loops                             | Automate repeated operations  |\n| 6       | Functions                         | Write reusable code           |\n| 7       | Arrays and strings                | Process structured inputs     |\n| 8       | Arguments and flags               | Build command-line tools      |\n| 9       | Exit codes and error handling     | Handle failures safely        |\n| 10      | File and text processing          | Work with Linux data          |\n| 11      | Pipes and redirection             | Combine commands              |\n| 12      | Process and job control           | Manage execution              |\n| 13      | Security and best practices       | Harden automation             |\n| 14      | Production DevOps scripts         | Deploy, back up, and monitor  |\n| 15      | Testing and debugging             | Validate scripts              |\n| 16      | Practical projects and interviews | Develop job-ready skills      |",
+      "html": "<h3 id=\"theory-module-roadmap\">Module roadmap</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Section</th>\n<th>Topic</th>\n<th>Outcome</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>1</td>\n<td>Shell scripting fundamentals</td>\n<td>Understand shells and scripts</td>\n</tr>\n<tr>\n<td>2</td>\n<td>Script creation and execution</td>\n<td>Write and run Bash programs</td>\n</tr>\n<tr>\n<td>3</td>\n<td>Variables and input</td>\n<td>Build configurable scripts</td>\n</tr>\n<tr>\n<td>4</td>\n<td>Operators and conditions</td>\n<td>Implement decision-making</td>\n</tr>\n<tr>\n<td>5</td>\n<td>Loops</td>\n<td>Automate repeated operations</td>\n</tr>\n<tr>\n<td>6</td>\n<td>Functions</td>\n<td>Write reusable code</td>\n</tr>\n<tr>\n<td>7</td>\n<td>Arrays and strings</td>\n<td>Process structured inputs</td>\n</tr>\n<tr>\n<td>8</td>\n<td>Arguments and flags</td>\n<td>Build command-line tools</td>\n</tr>\n<tr>\n<td>9</td>\n<td>Exit codes and error handling</td>\n<td>Handle failures safely</td>\n</tr>\n<tr>\n<td>10</td>\n<td>File and text processing</td>\n<td>Work with Linux data</td>\n</tr>\n<tr>\n<td>11</td>\n<td>Pipes and redirection</td>\n<td>Combine commands</td>\n</tr>\n<tr>\n<td>12</td>\n<td>Process and job control</td>\n<td>Manage execution</td>\n</tr>\n<tr>\n<td>13</td>\n<td>Security and best practices</td>\n<td>Harden automation</td>\n</tr>\n<tr>\n<td>14</td>\n<td>Production DevOps scripts</td>\n<td>Deploy, back up, and monitor</td>\n</tr>\n<tr>\n<td>15</td>\n<td>Testing and debugging</td>\n<td>Validate scripts</td>\n</tr>\n<tr>\n<td>16</td>\n<td>Practical projects and interviews</td>\n<td>Develop job-ready skills</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-module-roadmap",
+          "label": "Module roadmap",
+          "depth": 2
+        }
+      ]
+    },
+    "scripting/masterclass/chapter-1": {
+      "markdown": "## 1. What is a shell?\n\nA **shell** is a program that interprets commands and provides an interface between users, scripts, and the operating system.\n\nCommon Linux shells include:\n\n| Shell | Description                                        |\n| ----- | -------------------------------------------------- |\n| Bash  | Bourne Again Shell; widely used on Linux           |\n| sh    | POSIX-style shell interface                        |\n| Zsh   | Feature-rich interactive shell                     |\n| Dash  | Lightweight POSIX shell used by some distributions |\n| Fish  | Interactive shell with its own syntax              |\n\nThis module primarily teaches **Bash**, because it is widely used in Linux administration and infrastructure automation.\n\n### 1.1 How shell scripting works\n\n```\nAdministrator\n     |\n     v\nbackup.sh\n     |\n     v\nBash interpreter\n     |\n     +----> Linux commands\n     |\n     +----> Filesystem operations\n     |\n     +----> Processes and services\n     |\n     +----> APIs and network tools\n     |\n     v\nExit status + logs + output\n```\n\nBash interprets the script and executes builtins or external programs as appropriate. It does not directly implement every Linux operation itself.\n\n### 1.2 Manual work vs automation\n\nSuppose you manually deploy an application using:\n\n```\ncd /opt/myapp\ngit pull origin main\ndocker build -t myapp:latest .\ndocker stop myapp\ndocker rm myapp\ndocker run -d --name myapp -p 8000:8000 myapp:latest\n```\n\nRunning these commands manually for every deployment introduces several risks:\n\n- Forgetting a command.\n- Running commands in the wrong directory.\n- Deploying the wrong code revision.\n- Ignoring a failed build.\n- Interrupting a healthy application.\n- Being unable to reproduce the exact deployment.\n\nA script can standardize the procedure, validate prerequisites, record results, and stop when important steps fail.\n\nHowever, **automation makes mistakes repeatable too**. A production-quality script needs validation, error handling, verification, and rollback.\n\n### 1.3 When companies use shell scripts\n\nShell scripting is common in:\n\n- EC2 server initialization.\n- User and permission management.\n- Docker image builds.\n- CI/CD pipelines.\n- Application deployment.\n- Scheduled backups.\n- Health checks and monitoring.\n- Log analysis.\n- Database maintenance.\n- Infrastructure troubleshooting.\n- Incident response.\n\nFor large or complex programs, Python or another programming language may be easier to test and maintain. Bash works best when orchestrating commands and operating-system tools.",
+      "html": "<h3 id=\"theory-1-what-is-a-shell\">1. What is a shell?</h3><p>A <strong>shell</strong> is a program that interprets commands and provides an interface between users, scripts, and the operating system.</p>\n<p>Common Linux shells include:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Shell</th>\n<th>Description</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Bash</td>\n<td>Bourne Again Shell; widely used on Linux</td>\n</tr>\n<tr>\n<td>sh</td>\n<td>POSIX-style shell interface</td>\n</tr>\n<tr>\n<td>Zsh</td>\n<td>Feature-rich interactive shell</td>\n</tr>\n<tr>\n<td>Dash</td>\n<td>Lightweight POSIX shell used by some distributions</td>\n</tr>\n<tr>\n<td>Fish</td>\n<td>Interactive shell with its own syntax</td>\n</tr>\n</tbody></table>\n</div>\n<p>This module primarily teaches <strong>Bash</strong>, because it is widely used in Linux administration and infrastructure automation.</p>\n<h4 id=\"theory-1-1-how-shell-scripting-works\">1.1 How shell scripting works</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Administrator\n     |\n     v\nbackup.sh\n     |\n     v\nBash interpreter\n     |\n     +----&gt; Linux commands\n     |\n     +----&gt; Filesystem operations\n     |\n     +----&gt; Processes and services\n     |\n     +----&gt; APIs and network tools\n     |\n     v\nExit status + logs + output\n</code></pre></figure>\n<p>Bash interprets the script and executes builtins or external programs as appropriate. It does not directly implement every Linux operation itself.</p>\n<h4 id=\"theory-1-2-manual-work-vs-automation\">1.2 Manual work vs automation</h4><p>Suppose you manually deploy an application using:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cd /opt/myapp\ngit pull origin main\ndocker build -t myapp:latest .\ndocker stop myapp\ndocker rm myapp\ndocker run -d --name myapp -p 8000:8000 myapp:latest\n</code></pre></figure>\n<p>Running these commands manually for every deployment introduces several risks:</p>\n<ul>\n<li>Forgetting a command.</li>\n<li>Running commands in the wrong directory.</li>\n<li>Deploying the wrong code revision.</li>\n<li>Ignoring a failed build.</li>\n<li>Interrupting a healthy application.</li>\n<li>Being unable to reproduce the exact deployment.</li>\n</ul>\n<p>A script can standardize the procedure, validate prerequisites, record results, and stop when important steps fail.</p>\n<p>However, <strong>automation makes mistakes repeatable too</strong>. A production-quality script needs validation, error handling, verification, and rollback.</p>\n<h4 id=\"theory-1-3-when-companies-use-shell-scripts\">1.3 When companies use shell scripts</h4><p>Shell scripting is common in:</p>\n<ul>\n<li>EC2 server initialization.</li>\n<li>User and permission management.</li>\n<li>Docker image builds.</li>\n<li>CI/CD pipelines.</li>\n<li>Application deployment.</li>\n<li>Scheduled backups.</li>\n<li>Health checks and monitoring.</li>\n<li>Log analysis.</li>\n<li>Database maintenance.</li>\n<li>Infrastructure troubleshooting.</li>\n<li>Incident response.</li>\n</ul>\n<p>For large or complex programs, Python or another programming language may be easier to test and maintain. Bash works best when orchestrating commands and operating-system tools.</p>\n",
+      "headings": [
+        {
+          "id": "theory-1-what-is-a-shell",
+          "label": "1. What is a shell?",
+          "depth": 2
+        },
+        {
+          "id": "theory-1-1-how-shell-scripting-works",
+          "label": "1.1 How shell scripting works",
+          "depth": 3
+        },
+        {
+          "id": "theory-1-2-manual-work-vs-automation",
+          "label": "1.2 Manual work vs automation",
+          "depth": 3
+        },
+        {
+          "id": "theory-1-3-when-companies-use-shell-scripts",
+          "label": "1.3 When companies use shell scripts",
+          "depth": 3
+        }
+      ]
+    },
+    "scripting/masterclass/chapter-2": {
+      "markdown": "## 2. Creating your first Bash script\n\n### Step 1 — Create a practice workspace\n\n```\nmkdir -p ~/shell-labs\ncd ~/shell-labs\n```\n\n### Step 2 — Create a script\n\n```\nnano hello.sh\n```\n\nAdd:\n\n```\n#!/usr/bin/env bash\n\necho \"Welcome to Linux Shell Scripting\"\necho \"Current user: $(whoami)\"\necho \"Hostname: $(hostname)\"\necho \"Current date: $(date)\"\n```\n\n### Step 3 — Execute using Bash\n\n```\nbash hello.sh\n```\n\n### Step 4 — Make it executable\n\n```\nchmod +x hello.sh\n```\n\nExecute:\n\n```\n./hello.sh\n```\n\n### 2.1 What is `#!/usr/bin/env bash`?\n\nThis line is called a **shebang**.\n\n```\n#!/usr/bin/env bash\n```\n\nWhen the script is executed as a program, the operating system uses the shebang to select an interpreter.\n\nIt uses `env` to find Bash using the execution environment's `PATH`.\n\nAn alternative is:\n\n```\n#!/bin/bash\n```\n\nThis identifies a specific Bash executable path.\n\nUse a deliberate interpreter selection. `#!/bin/sh` does not guarantee Bash syntax is supported.\n\n### 2.2 Ways to run a script\n\n| Method             | Behavior                                 |\n| ------------------ | ---------------------------------------- |\n| `bash script.sh`   | Runs script with Bash                    |\n| `./script.sh`      | Runs executable script using its shebang |\n| `source script.sh` | Runs script in current shell             |\n| `. script.sh`      | POSIX-style sourcing syntax              |\n\n**Important:** Sourcing is different from executing. A sourced script can change the current shell's variables, directory, functions, and settings.\n\nNever source untrusted scripts.",
+      "html": "<h3 id=\"theory-2-creating-your-first-bash-script\">2. Creating your first Bash script</h3><h4 id=\"theory-step-1-create-a-practice-workspace\">Step 1 — Create a practice workspace</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>mkdir -p ~/shell-labs\ncd ~/shell-labs\n</code></pre></figure>\n<h4 id=\"theory-step-2-create-a-script\">Step 2 — Create a script</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>nano hello.sh\n</code></pre></figure>\n<p>Add:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>#!/usr/bin/env bash\n\necho &quot;Welcome to Linux Shell Scripting&quot;\necho &quot;Current user: $(whoami)&quot;\necho &quot;Hostname: $(hostname)&quot;\necho &quot;Current date: $(date)&quot;\n</code></pre></figure>\n<h4 id=\"theory-step-3-execute-using-bash\">Step 3 — Execute using Bash</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>bash hello.sh\n</code></pre></figure>\n<h4 id=\"theory-step-4-make-it-executable\">Step 4 — Make it executable</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>chmod +x hello.sh\n</code></pre></figure>\n<p>Execute:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>./hello.sh\n</code></pre></figure>\n<h4 id=\"theory-2-1-what-is-usr-bin-env-bash\">2.1 What is <code>#!/usr/bin/env bash</code>?</h4><p>This line is called a <strong>shebang</strong>.</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>#!/usr/bin/env bash\n</code></pre></figure>\n<p>When the script is executed as a program, the operating system uses the shebang to select an interpreter.</p>\n<p>It uses <code>env</code> to find Bash using the execution environment&#39;s <code>PATH</code>.</p>\n<p>An alternative is:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>#!/bin/bash\n</code></pre></figure>\n<p>This identifies a specific Bash executable path.</p>\n<p>Use a deliberate interpreter selection. <code>#!/bin/sh</code> does not guarantee Bash syntax is supported.</p>\n<h4 id=\"theory-2-2-ways-to-run-a-script\">2.2 Ways to run a script</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Method</th>\n<th>Behavior</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>bash script.sh</code></td>\n<td>Runs script with Bash</td>\n</tr>\n<tr>\n<td><code>./script.sh</code></td>\n<td>Runs executable script using its shebang</td>\n</tr>\n<tr>\n<td><code>source script.sh</code></td>\n<td>Runs script in current shell</td>\n</tr>\n<tr>\n<td><code>. script.sh</code></td>\n<td>POSIX-style sourcing syntax</td>\n</tr>\n</tbody></table>\n</div>\n<p><strong>Important:</strong> Sourcing is different from executing. A sourced script can change the current shell&#39;s variables, directory, functions, and settings.</p>\n<p>Never source untrusted scripts.</p>\n",
+      "headings": [
+        {
+          "id": "theory-2-creating-your-first-bash-script",
+          "label": "2. Creating your first Bash script",
+          "depth": 2
+        },
+        {
+          "id": "theory-step-1-create-a-practice-workspace",
+          "label": "Step 1 — Create a practice workspace",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-2-create-a-script",
+          "label": "Step 2 — Create a script",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-3-execute-using-bash",
+          "label": "Step 3 — Execute using Bash",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-4-make-it-executable",
+          "label": "Step 4 — Make it executable",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-1-what-is-usr-bin-env-bash",
+          "label": "2.1 What is #!/usr/bin/env bash?",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-2-ways-to-run-a-script",
+          "label": "2.2 Ways to run a script",
+          "depth": 3
+        }
+      ]
+    },
+    "scripting/masterclass/chapter-3": {
+      "markdown": "## 3. Variables in Bash\n\nVariables store values that scripts use during execution.\n\n### 3.1 Declare variables\n\n```\nAPP_NAME=\"job-portal\"\nAPP_PORT=8000\nENVIRONMENT=\"production\"\n\necho \"$APP_NAME\"\necho \"$APP_PORT\"\necho \"$ENVIRONMENT\"\n```\n\nDo not put spaces around the assignment operator:\n\n```\nAPP_NAME = \"job-portal\"\n```\n\nThe above is not a valid Bash variable assignment.\n\n### 3.2 Variable expansion\n\n```\nNAME=\"DevOps\"\n\necho \"Learning $NAME\"\n```\n\nOutput:\n\n```\nLearning DevOps\n```\n\nBraces help distinguish the variable name:\n\n```\necho \"${NAME}_engineer\"\n```\n\n### 3.3 Single quotes vs double quotes\n\n```\nNAME=\"Linux\"\n```\n\nDouble quotes expand variables:\n\n```\necho \"Learning $NAME\"\n```\n\nOutput:\n\n```\nLearning Linux\n```\n\nSingle quotes preserve the literal content:\n\n```\necho 'Learning $NAME'\n```\n\nOutput:\n\n```\nLearning $NAME\n```\n\n### 3.4 Command substitution\n\nStore the output of a command:\n\n```\nCURRENT_DATE=\"$(date +%F)\"\nHOSTNAME=\"$(hostname)\"\n\necho \"Date: $CURRENT_DATE\"\necho \"Server: $HOSTNAME\"\n```\n\n`$(...)` performs command substitution.\n\n### 3.5 Arithmetic\n\n```\nA=10\nB=20\n\nSUM=$((A + B))\n\necho \"$SUM\"\n```\n\nOutput:\n\n```\n30\n```\n\n### 3.6 Read user input\n\n```\n#!/usr/bin/env bash\n\nread -r -p \"Enter your username: \" USERNAME\n\necho \"Hello, $USERNAME\"\n```\n\nThe `-r` option prevents `read` from interpreting backslashes as escape characters.\n\n### 3.7 Default values\n\n```\nAPP_ENV=\"${APP_ENV:-development}\"\n```\n\nIf `APP_ENV` is unset or empty, the default is `development`.\n\n### 3.8 Required variables\n\n```\n: \"${DATABASE_HOST:?DATABASE_HOST is required}\"\n```\n\nThe script fails if `DATABASE_HOST` is missing or empty.\n\nThis is useful for validating deployment configuration before executing destructive or expensive operations.",
+      "html": "<h3 id=\"theory-3-variables-in-bash\">3. Variables in Bash</h3><p>Variables store values that scripts use during execution.</p>\n<h4 id=\"theory-3-1-declare-variables\">3.1 Declare variables</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>APP_NAME=&quot;job-portal&quot;\nAPP_PORT=8000\nENVIRONMENT=&quot;production&quot;\n\necho &quot;$APP_NAME&quot;\necho &quot;$APP_PORT&quot;\necho &quot;$ENVIRONMENT&quot;\n</code></pre></figure>\n<p>Do not put spaces around the assignment operator:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>APP_NAME = &quot;job-portal&quot;\n</code></pre></figure>\n<p>The above is not a valid Bash variable assignment.</p>\n<h4 id=\"theory-3-2-variable-expansion\">3.2 Variable expansion</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>NAME=&quot;DevOps&quot;\n\necho &quot;Learning $NAME&quot;\n</code></pre></figure>\n<p>Output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Learning DevOps\n</code></pre></figure>\n<p>Braces help distinguish the variable name:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>echo &quot;${NAME}_engineer&quot;\n</code></pre></figure>\n<h4 id=\"theory-3-3-single-quotes-vs-double-quotes\">3.3 Single quotes vs double quotes</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>NAME=&quot;Linux&quot;\n</code></pre></figure>\n<p>Double quotes expand variables:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>echo &quot;Learning $NAME&quot;\n</code></pre></figure>\n<p>Output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Learning Linux\n</code></pre></figure>\n<p>Single quotes preserve the literal content:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>echo &#39;Learning $NAME&#39;\n</code></pre></figure>\n<p>Output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Learning $NAME\n</code></pre></figure>\n<h4 id=\"theory-3-4-command-substitution\">3.4 Command substitution</h4><p>Store the output of a command:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>CURRENT_DATE=&quot;$(date +%F)&quot;\nHOSTNAME=&quot;$(hostname)&quot;\n\necho &quot;Date: $CURRENT_DATE&quot;\necho &quot;Server: $HOSTNAME&quot;\n</code></pre></figure>\n<p><code>$(...)</code> performs command substitution.</p>\n<h4 id=\"theory-3-5-arithmetic\">3.5 Arithmetic</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>A=10\nB=20\n\nSUM=$((A + B))\n\necho &quot;$SUM&quot;\n</code></pre></figure>\n<p>Output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>30\n</code></pre></figure>\n<h4 id=\"theory-3-6-read-user-input\">3.6 Read user input</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>#!/usr/bin/env bash\n\nread -r -p &quot;Enter your username: &quot; USERNAME\n\necho &quot;Hello, $USERNAME&quot;\n</code></pre></figure>\n<p>The <code>-r</code> option prevents <code>read</code> from interpreting backslashes as escape characters.</p>\n<h4 id=\"theory-3-7-default-values\">3.7 Default values</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>APP_ENV=&quot;${APP_ENV:-development}&quot;\n</code></pre></figure>\n<p>If <code>APP_ENV</code> is unset or empty, the default is <code>development</code>.</p>\n<h4 id=\"theory-3-8-required-variables\">3.8 Required variables</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>: &quot;${DATABASE_HOST:?DATABASE_HOST is required}&quot;\n</code></pre></figure>\n<p>The script fails if <code>DATABASE_HOST</code> is missing or empty.</p>\n<p>This is useful for validating deployment configuration before executing destructive or expensive operations.</p>\n",
+      "headings": [
+        {
+          "id": "theory-3-variables-in-bash",
+          "label": "3. Variables in Bash",
+          "depth": 2
+        },
+        {
+          "id": "theory-3-1-declare-variables",
+          "label": "3.1 Declare variables",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-2-variable-expansion",
+          "label": "3.2 Variable expansion",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-3-single-quotes-vs-double-quotes",
+          "label": "3.3 Single quotes vs double quotes",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-4-command-substitution",
+          "label": "3.4 Command substitution",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-5-arithmetic",
+          "label": "3.5 Arithmetic",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-6-read-user-input",
+          "label": "3.6 Read user input",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-7-default-values",
+          "label": "3.7 Default values",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-8-required-variables",
+          "label": "3.8 Required variables",
+          "depth": 3
+        }
+      ]
+    },
+    "scripting/masterclass/chapter-4": {
+      "markdown": "## 4. Operators and conditional statements\n\nConditions allow a script to make decisions.\n\n### 4.1 Numeric comparisons\n\n| Operator | Meaning               |\n| -------- | --------------------- |\n| `-eq`    | Equal                 |\n| `-ne`    | Not equal             |\n| `-gt`    | Greater than          |\n| `-ge`    | Greater than or equal |\n| `-lt`    | Less than             |\n| `-le`    | Less than or equal    |\n\nExample:\n\n```\n#!/usr/bin/env bash\n\nCPU_USAGE=85\n\nif (( CPU_USAGE > 80 )); then\n    echo \"High CPU usage\"\nelse\n    echo \"CPU usage is acceptable\"\nfi\n```\n\nIn Bash, `(( ... ))` supports arithmetic expressions.\n\n### **4.2 **`if`**, **`elif`**, and **`else`\n\n```\n#!/usr/bin/env bash\n\nread -r -p \"Enter disk usage percentage: \" USAGE\n\nif ! [[ \"$USAGE\" =~ ^[0-9]+$ ]] || (( USAGE > 100 )); then\n    echo \"Invalid percentage\"\n    exit 2\nfi\n\nif (( USAGE >= 90 )); then\n    echo \"CRITICAL\"\nelif (( USAGE >= 80 )); then\n    echo \"WARNING\"\nelse\n    echo \"NORMAL\"\nfi\n```\n\nNotice the input validation. Production scripts should not assume user input is valid.\n\n### 4.3 File conditions\n\n| Test | Meaning                          |\n| ---- | -------------------------------- |\n| `-f` | Regular file exists              |\n| `-d` | Directory exists                 |\n| `-e` | Path exists                      |\n| `-r` | Readable                         |\n| `-w` | Writable                         |\n| `-x` | Executable                       |\n| `-s` | File exists and has nonzero size |\n| `-L` | Symbolic link                    |\n\nExample:\n\n```\nCONFIG=\"/etc/myapp/app.conf\"\n\nif [[ -f \"$CONFIG\" ]]; then\n    echo \"Configuration exists\"\nelse\n    echo \"Configuration missing\"\nfi\n```\n\n### 4.4 String comparisons\n\n```\nENVIRONMENT=\"production\"\n\nif [[ \"$ENVIRONMENT\" == \"production\" ]]; then\n    echo \"Production environment\"\nfi\n```\n\nString empty check:\n\n```\nif [[ -z \"$APP_NAME\" ]]; then\n    echo \"Application name is empty\"\nfi\n```\n\nNonempty:\n\n```\nif [[ -n \"$APP_NAME\" ]]; then\n    echo \"Application name configured\"\nfi\n```\n\n### 4.5 `case` statements\n\n`case` is useful when a script supports several possible operations.\n\n```\n#!/usr/bin/env bash\n\nACTION=\"${1:-}\"\n\ncase \"$ACTION\" in\n    start)\n        echo \"Starting application\"\n        ;;\n    stop)\n        echo \"Stopping application\"\n        ;;\n    restart)\n        echo \"Restarting application\"\n        ;;\n    *)\n        echo \"Usage: $0 {start|stop|restart}\" >&2\n        exit 2\n        ;;\nesac\n```\n\nRun:\n\n```\nbash service.sh start\n```",
+      "html": "<h3 id=\"theory-4-operators-and-conditional-statements\">4. Operators and conditional statements</h3><p>Conditions allow a script to make decisions.</p>\n<h4 id=\"theory-4-1-numeric-comparisons\">4.1 Numeric comparisons</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Operator</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>-eq</code></td>\n<td>Equal</td>\n</tr>\n<tr>\n<td><code>-ne</code></td>\n<td>Not equal</td>\n</tr>\n<tr>\n<td><code>-gt</code></td>\n<td>Greater than</td>\n</tr>\n<tr>\n<td><code>-ge</code></td>\n<td>Greater than or equal</td>\n</tr>\n<tr>\n<td><code>-lt</code></td>\n<td>Less than</td>\n</tr>\n<tr>\n<td><code>-le</code></td>\n<td>Less than or equal</td>\n</tr>\n</tbody></table>\n</div>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>#!/usr/bin/env bash\n\nCPU_USAGE=85\n\nif (( CPU_USAGE &gt; 80 )); then\n    echo &quot;High CPU usage&quot;\nelse\n    echo &quot;CPU usage is acceptable&quot;\nfi\n</code></pre></figure>\n<p>In Bash, <code>(( ... ))</code> supports arithmetic expressions.</p>\n<h4 id=\"theory-4-2-if-elif-and-else\">**4.2 <strong><code>if</code></strong>, <strong><code>elif</code></strong>, and **<code>else</code></h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>#!/usr/bin/env bash\n\nread -r -p &quot;Enter disk usage percentage: &quot; USAGE\n\nif ! [[ &quot;$USAGE&quot; =~ ^[0-9]+$ ]] || (( USAGE &gt; 100 )); then\n    echo &quot;Invalid percentage&quot;\n    exit 2\nfi\n\nif (( USAGE &gt;= 90 )); then\n    echo &quot;CRITICAL&quot;\nelif (( USAGE &gt;= 80 )); then\n    echo &quot;WARNING&quot;\nelse\n    echo &quot;NORMAL&quot;\nfi\n</code></pre></figure>\n<p>Notice the input validation. Production scripts should not assume user input is valid.</p>\n<h4 id=\"theory-4-3-file-conditions\">4.3 File conditions</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Test</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>-f</code></td>\n<td>Regular file exists</td>\n</tr>\n<tr>\n<td><code>-d</code></td>\n<td>Directory exists</td>\n</tr>\n<tr>\n<td><code>-e</code></td>\n<td>Path exists</td>\n</tr>\n<tr>\n<td><code>-r</code></td>\n<td>Readable</td>\n</tr>\n<tr>\n<td><code>-w</code></td>\n<td>Writable</td>\n</tr>\n<tr>\n<td><code>-x</code></td>\n<td>Executable</td>\n</tr>\n<tr>\n<td><code>-s</code></td>\n<td>File exists and has nonzero size</td>\n</tr>\n<tr>\n<td><code>-L</code></td>\n<td>Symbolic link</td>\n</tr>\n</tbody></table>\n</div>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>CONFIG=&quot;/etc/myapp/app.conf&quot;\n\nif [[ -f &quot;$CONFIG&quot; ]]; then\n    echo &quot;Configuration exists&quot;\nelse\n    echo &quot;Configuration missing&quot;\nfi\n</code></pre></figure>\n<h4 id=\"theory-4-4-string-comparisons\">4.4 String comparisons</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ENVIRONMENT=&quot;production&quot;\n\nif [[ &quot;$ENVIRONMENT&quot; == &quot;production&quot; ]]; then\n    echo &quot;Production environment&quot;\nfi\n</code></pre></figure>\n<p>String empty check:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>if [[ -z &quot;$APP_NAME&quot; ]]; then\n    echo &quot;Application name is empty&quot;\nfi\n</code></pre></figure>\n<p>Nonempty:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>if [[ -n &quot;$APP_NAME&quot; ]]; then\n    echo &quot;Application name configured&quot;\nfi\n</code></pre></figure>\n<h4 id=\"theory-4-5-case-statements\">4.5 <code>case</code> statements</h4><p><code>case</code> is useful when a script supports several possible operations.</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>#!/usr/bin/env bash\n\nACTION=&quot;${1:-}&quot;\n\ncase &quot;$ACTION&quot; in\n    start)\n        echo &quot;Starting application&quot;\n        ;;\n    stop)\n        echo &quot;Stopping application&quot;\n        ;;\n    restart)\n        echo &quot;Restarting application&quot;\n        ;;\n    *)\n        echo &quot;Usage: $0 {start|stop|restart}&quot; &gt;&amp;2\n        exit 2\n        ;;\nesac\n</code></pre></figure>\n<p>Run:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>bash service.sh start\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-4-operators-and-conditional-statements",
+          "label": "4. Operators and conditional statements",
+          "depth": 2
+        },
+        {
+          "id": "theory-4-1-numeric-comparisons",
+          "label": "4.1 Numeric comparisons",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-2-if-elif-and-else",
+          "label": "4.2 if, elif, and else",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-3-file-conditions",
+          "label": "4.3 File conditions",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-4-string-comparisons",
+          "label": "4.4 String comparisons",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-5-case-statements",
+          "label": "4.5 case statements",
+          "depth": 3
+        }
+      ]
+    },
+    "scripting/masterclass/chapter-5": {
+      "markdown": "## 5. Loops in shell scripting\n\nLoops execute commands repeatedly.\n\n### 5.1 `for` loop\n\n```\nfor NUMBER in 1 2 3 4 5; do\n    echo \"Number: $NUMBER\"\ndone\n```\n\n### 5.2 C-style `for` loop\n\n```\nfor (( i=1; i<=5; i++ )); do\n    echo \"Iteration $i\"\ndone\n```\n\n### 5.3 Loop through server names\n\n```\nSERVERS=(\"web-01\" \"web-02\" \"web-03\")\n\nfor SERVER in \"${SERVERS[@]}\"; do\n    echo \"Checking $SERVER\"\ndone\n```\n\nIn production, server inventories should come from trusted configuration or discovery mechanisms rather than hardcoded lists where possible.\n\n### 5.4 `while` loop\n\n```\nCOUNT=1\n\nwhile (( COUNT <= 5 )); do\n    echo \"Count: $COUNT\"\n    (( COUNT += 1 ))\ndone\n```\n\n### 5.5 Read a file line by line\n\n```\nwhile IFS= read -r LINE || [[ -n \"$LINE\" ]]; do\n    printf 'Line: %s\\n' \"$LINE\"\ndone < servers.txt\n```\n\n`IFS=` and `read -r` preserve leading/trailing whitespace and backslashes.\n\nThe extra condition processes a final line even if it lacks a newline terminator.\n\n### **5.6 **`break`** and **`continue`\n\n`break` exits a loop:\n\n```\nfor i in 1 2 3 4 5; do\n    if (( i == 3 )); then\n        break\n    fi\n    echo \"$i\"\ndone\n```\n\n`continue` skips to the next iteration:\n\n```\nfor i in 1 2 3 4 5; do\n    if (( i == 3 )); then\n        continue\n    fi\n    echo \"$i\"\ndone\n```",
+      "html": "<h3 id=\"theory-5-loops-in-shell-scripting\">5. Loops in shell scripting</h3><p>Loops execute commands repeatedly.</p>\n<h4 id=\"theory-5-1-for-loop\">5.1 <code>for</code> loop</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>for NUMBER in 1 2 3 4 5; do\n    echo &quot;Number: $NUMBER&quot;\ndone\n</code></pre></figure>\n<h4 id=\"theory-5-2-c-style-for-loop\">5.2 C-style <code>for</code> loop</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>for (( i=1; i&lt;=5; i++ )); do\n    echo &quot;Iteration $i&quot;\ndone\n</code></pre></figure>\n<h4 id=\"theory-5-3-loop-through-server-names\">5.3 Loop through server names</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>SERVERS=(&quot;web-01&quot; &quot;web-02&quot; &quot;web-03&quot;)\n\nfor SERVER in &quot;${SERVERS[@]}&quot;; do\n    echo &quot;Checking $SERVER&quot;\ndone\n</code></pre></figure>\n<p>In production, server inventories should come from trusted configuration or discovery mechanisms rather than hardcoded lists where possible.</p>\n<h4 id=\"theory-5-4-while-loop\">5.4 <code>while</code> loop</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>COUNT=1\n\nwhile (( COUNT &lt;= 5 )); do\n    echo &quot;Count: $COUNT&quot;\n    (( COUNT += 1 ))\ndone\n</code></pre></figure>\n<h4 id=\"theory-5-5-read-a-file-line-by-line\">5.5 Read a file line by line</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>while IFS= read -r LINE || [[ -n &quot;$LINE&quot; ]]; do\n    printf &#39;Line: %s\\n&#39; &quot;$LINE&quot;\ndone &lt; servers.txt\n</code></pre></figure>\n<p><code>IFS=</code> and <code>read -r</code> preserve leading/trailing whitespace and backslashes.</p>\n<p>The extra condition processes a final line even if it lacks a newline terminator.</p>\n<h4 id=\"theory-5-6-break-and-continue\">**5.6 <strong><code>break</code></strong> and **<code>continue</code></h4><p><code>break</code> exits a loop:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>for i in 1 2 3 4 5; do\n    if (( i == 3 )); then\n        break\n    fi\n    echo &quot;$i&quot;\ndone\n</code></pre></figure>\n<p><code>continue</code> skips to the next iteration:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>for i in 1 2 3 4 5; do\n    if (( i == 3 )); then\n        continue\n    fi\n    echo &quot;$i&quot;\ndone\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-5-loops-in-shell-scripting",
+          "label": "5. Loops in shell scripting",
+          "depth": 2
+        },
+        {
+          "id": "theory-5-1-for-loop",
+          "label": "5.1 for loop",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-2-c-style-for-loop",
+          "label": "5.2 C-style for loop",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-3-loop-through-server-names",
+          "label": "5.3 Loop through server names",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-4-while-loop",
+          "label": "5.4 while loop",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-5-read-a-file-line-by-line",
+          "label": "5.5 Read a file line by line",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-6-break-and-continue",
+          "label": "5.6 break and continue",
+          "depth": 3
+        }
+      ]
+    },
+    "scripting/masterclass/chapter-6": {
+      "markdown": "## 6. Bash functions\n\nFunctions group reusable logic.\n\nWithout functions, a large script often contains duplicated commands that are difficult to maintain.\n\n### 6.1 Basic function\n\n```\nsay_hello() {\n    echo \"Hello from Bash\"\n}\n\nsay_hello\n```\n\n### 6.2 Functions with arguments\n\n```\ncheck_service() {\n    local service_name=\"$1\"\n\n    if systemctl is-active --quiet \"$service_name\"; then\n        echo \"$service_name is running\"\n    else\n        echo \"$service_name is not running\"\n    fi\n}\n\ncheck_service sshd\ncheck_service docker\n```\n\nThe service names must exist on the target system.\n\nUse `ssh` instead of `sshd` on Ubuntu installations where the unit is named `ssh.service`.\n\n### 6.3 Local variables\n\n```\ncalculate_sum() {\n    local a=\"$1\"\n    local b=\"$2\"\n\n    echo \"$((a + b))\"\n}\n\nRESULT=\"$(calculate_sum 10 20)\"\n\necho \"$RESULT\"\n```\n\nOutput:\n\n```\n30\n```\n\n`local` limits a variable's scope to the function and functions it calls under Bash's dynamic scoping rules.\n\n### 6.4 Return status vs returning data\n\nBash functions use `return` for an **exit status**, not an arbitrary numeric result.\n\n```\nis_even() {\n    local number=\"$1\"\n\n    (( number % 2 == 0 ))\n}\n```\n\nUsage:\n\n```\nif is_even 10; then\n    echo \"Even\"\nelse\n    echo \"Odd\"\nfi\n```\n\nFor general output values, use stdout or an appropriately scoped variable.\n\n### 6.5 Reusable production functions\n\n```\nlog_info() {\n    printf '[INFO] %s\\n' \"$*\" >&2\n}\n\nlog_error() {\n    printf '[ERROR] %s\\n' \"$*\" >&2\n}\n\ndie() {\n    log_error \"$*\"\n    exit 1\n}\n```\n\nExample:\n\n```\n[[ -d /opt/myapp ]] || die \"Application directory missing\"\n```\n\nThese helpers improve consistency.\n\nFor more complex scripts, consider adding timestamps and structured log fields.",
+      "html": "<h3 id=\"theory-6-bash-functions\">6. Bash functions</h3><p>Functions group reusable logic.</p>\n<p>Without functions, a large script often contains duplicated commands that are difficult to maintain.</p>\n<h4 id=\"theory-6-1-basic-function\">6.1 Basic function</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>say_hello() {\n    echo &quot;Hello from Bash&quot;\n}\n\nsay_hello\n</code></pre></figure>\n<h4 id=\"theory-6-2-functions-with-arguments\">6.2 Functions with arguments</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>check_service() {\n    local service_name=&quot;$1&quot;\n\n    if systemctl is-active --quiet &quot;$service_name&quot;; then\n        echo &quot;$service_name is running&quot;\n    else\n        echo &quot;$service_name is not running&quot;\n    fi\n}\n\ncheck_service sshd\ncheck_service docker\n</code></pre></figure>\n<p>The service names must exist on the target system.</p>\n<p>Use <code>ssh</code> instead of <code>sshd</code> on Ubuntu installations where the unit is named <code>ssh.service</code>.</p>\n<h4 id=\"theory-6-3-local-variables\">6.3 Local variables</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>calculate_sum() {\n    local a=&quot;$1&quot;\n    local b=&quot;$2&quot;\n\n    echo &quot;$((a + b))&quot;\n}\n\nRESULT=&quot;$(calculate_sum 10 20)&quot;\n\necho &quot;$RESULT&quot;\n</code></pre></figure>\n<p>Output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>30\n</code></pre></figure>\n<p><code>local</code> limits a variable&#39;s scope to the function and functions it calls under Bash&#39;s dynamic scoping rules.</p>\n<h4 id=\"theory-6-4-return-status-vs-returning-data\">6.4 Return status vs returning data</h4><p>Bash functions use <code>return</code> for an <strong>exit status</strong>, not an arbitrary numeric result.</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>is_even() {\n    local number=&quot;$1&quot;\n\n    (( number % 2 == 0 ))\n}\n</code></pre></figure>\n<p>Usage:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>if is_even 10; then\n    echo &quot;Even&quot;\nelse\n    echo &quot;Odd&quot;\nfi\n</code></pre></figure>\n<p>For general output values, use stdout or an appropriately scoped variable.</p>\n<h4 id=\"theory-6-5-reusable-production-functions\">6.5 Reusable production functions</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>log_info() {\n    printf &#39;[INFO] %s\\n&#39; &quot;$*&quot; &gt;&amp;2\n}\n\nlog_error() {\n    printf &#39;[ERROR] %s\\n&#39; &quot;$*&quot; &gt;&amp;2\n}\n\ndie() {\n    log_error &quot;$*&quot;\n    exit 1\n}\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>[[ -d /opt/myapp ]] || die &quot;Application directory missing&quot;\n</code></pre></figure>\n<p>These helpers improve consistency.</p>\n<p>For more complex scripts, consider adding timestamps and structured log fields.</p>\n",
+      "headings": [
+        {
+          "id": "theory-6-bash-functions",
+          "label": "6. Bash functions",
+          "depth": 2
+        },
+        {
+          "id": "theory-6-1-basic-function",
+          "label": "6.1 Basic function",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-2-functions-with-arguments",
+          "label": "6.2 Functions with arguments",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-3-local-variables",
+          "label": "6.3 Local variables",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-4-return-status-vs-returning-data",
+          "label": "6.4 Return status vs returning data",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-5-reusable-production-functions",
+          "label": "6.5 Reusable production functions",
+          "depth": 3
+        }
+      ]
+    },
+    "scripting/masterclass/chapter-7": {
+      "markdown": "## 7. Arrays and string operations\n\nBash supports indexed arrays and associative arrays.\n\n### 7.1 Indexed arrays\n\n```\nTOOLS=(\"git\" \"docker\" \"terraform\" \"kubectl\")\n```\n\nGet the first element:\n\n```\necho \"${TOOLS[0]}\"\n```\n\nLoop through all elements:\n\n```\nfor TOOL in \"${TOOLS[@]}\"; do\n    echo \"$TOOL\"\ndone\n```\n\nNumber of elements:\n\n```\necho \"${#TOOLS[@]}\"\n```\n\n### 7.2 Associative arrays\n\n```\ndeclare -A PORTS=(\n    [ssh]=22\n    [http]=80\n    [https]=443\n)\n\necho \"${PORTS[https]}\"\n```\n\nOutput:\n\n```\n443\n```\n\nAssociative arrays require Bash rather than a generic POSIX `sh` shell.\n\n### 7.3 String operations\n\n```\nAPP_NAME=\"job-portal-production\"\n```\n\nLength:\n\n```\necho \"${#APP_NAME}\"\n```\n\nReplace text:\n\n```\necho \"${APP_NAME/production/staging}\"\n```\n\nRemove suffix:\n\n```\necho \"${APP_NAME%-production}\"\n```\n\n### 7.4 Quoting arrays correctly\n\nCorrect:\n\n```\nfor ITEM in \"${TOOLS[@]}\"; do\n    echo \"$ITEM\"\ndone\n```\n\nUnquoted expansion can split values that contain spaces and expand wildcard characters unexpectedly.\n\nThis is a common source of Bash bugs.",
+      "html": "<h3 id=\"theory-7-arrays-and-string-operations\">7. Arrays and string operations</h3><p>Bash supports indexed arrays and associative arrays.</p>\n<h4 id=\"theory-7-1-indexed-arrays\">7.1 Indexed arrays</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>TOOLS=(&quot;git&quot; &quot;docker&quot; &quot;terraform&quot; &quot;kubectl&quot;)\n</code></pre></figure>\n<p>Get the first element:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>echo &quot;${TOOLS[0]}&quot;\n</code></pre></figure>\n<p>Loop through all elements:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>for TOOL in &quot;${TOOLS[@]}&quot;; do\n    echo &quot;$TOOL&quot;\ndone\n</code></pre></figure>\n<p>Number of elements:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>echo &quot;${#TOOLS[@]}&quot;\n</code></pre></figure>\n<h4 id=\"theory-7-2-associative-arrays\">7.2 Associative arrays</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>declare -A PORTS=(\n    [ssh]=22\n    [http]=80\n    [https]=443\n)\n\necho &quot;${PORTS[https]}&quot;\n</code></pre></figure>\n<p>Output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>443\n</code></pre></figure>\n<p>Associative arrays require Bash rather than a generic POSIX <code>sh</code> shell.</p>\n<h4 id=\"theory-7-3-string-operations\">7.3 String operations</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>APP_NAME=&quot;job-portal-production&quot;\n</code></pre></figure>\n<p>Length:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>echo &quot;${#APP_NAME}&quot;\n</code></pre></figure>\n<p>Replace text:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>echo &quot;${APP_NAME/production/staging}&quot;\n</code></pre></figure>\n<p>Remove suffix:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>echo &quot;${APP_NAME%-production}&quot;\n</code></pre></figure>\n<h4 id=\"theory-7-4-quoting-arrays-correctly\">7.4 Quoting arrays correctly</h4><p>Correct:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>for ITEM in &quot;${TOOLS[@]}&quot;; do\n    echo &quot;$ITEM&quot;\ndone\n</code></pre></figure>\n<p>Unquoted expansion can split values that contain spaces and expand wildcard characters unexpectedly.</p>\n<p>This is a common source of Bash bugs.</p>\n",
+      "headings": [
+        {
+          "id": "theory-7-arrays-and-string-operations",
+          "label": "7. Arrays and string operations",
+          "depth": 2
+        },
+        {
+          "id": "theory-7-1-indexed-arrays",
+          "label": "7.1 Indexed arrays",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-2-associative-arrays",
+          "label": "7.2 Associative arrays",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-3-string-operations",
+          "label": "7.3 String operations",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-4-quoting-arrays-correctly",
+          "label": "7.4 Quoting arrays correctly",
+          "depth": 3
+        }
+      ]
+    },
+    "scripting/masterclass/chapter-8": {
+      "markdown": "## 8. Command-line arguments\n\nProduction scripts should accept arguments instead of requiring engineers to edit variables inside the code.\n\n### 8.1 Positional arguments\n\n```\n#!/usr/bin/env bash\n\necho \"Script name: $0\"\necho \"First argument: ${1:-}\"\necho \"Second argument: ${2:-}\"\necho \"Number of arguments: $#\"\n```\n\nRun:\n\n```\nbash example.sh production 8000\n```\n\n### 8.2 Important special parameters\n\n| Parameter  | Meaning                                            |\n| ---------- | -------------------------------------------------- |\n| `$0`       | Script or shell invocation name                    |\n| `$1`, `$2` | Positional arguments                               |\n| `$#`       | Number of positional arguments                     |\n| `\"$@\"`     | All arguments as separate quoted values            |\n| `\"$*\"`     | All arguments as a single quoted value             |\n| `$?`       | Exit status of most recently completed command     |\n| `$$`       | PID of the current shell                           |\n| `$!`       | PID of most recently launched asynchronous command |\n\n### 8.3 Safer argument validation\n\n```\n#!/usr/bin/env bash\nset -euo pipefail\n\nif (( $# != 2 )); then\n    echo \"Usage: $0 ENVIRONMENT PORT\" >&2\n    exit 2\nfi\n\nENVIRONMENT=\"$1\"\nPORT=\"$2\"\n\ncase \"$ENVIRONMENT\" in\n    development|staging|production)\n        ;;\n    *)\n        echo \"Invalid environment\" >&2\n        exit 2\n        ;;\nesac\n\nif ! [[ \"$PORT\" =~ ^[0-9]+$ ]]; then\n    echo \"Port must be numeric\" >&2\n    exit 2\nfi\n\nPORT_NUMBER=$((10#$PORT))\n\nif (( PORT_NUMBER < 1 || PORT_NUMBER > 65535 )); then\n    echo \"Port must be between 1 and 65535\" >&2\n    exit 2\nfi\n\nprintf 'Environment: %s\\n' \"$ENVIRONMENT\"\nprintf 'Port: %s\\n' \"$PORT_NUMBER\"\n```\n\nThe `10#` prefix interprets the number as decimal, avoiding octal interpretation for values with leading zeros. In this example, Bash expects at least one digit after the `#`, so additional normalization is appropriate if accepting arbitrary zero-padded inputs such as `0000`.\n\n### **8.4 **`getopts`\n\nFor scripts with command-line flags:\n\n```\n#!/usr/bin/env bash\nset -euo pipefail\n\nENVIRONMENT=\"development\"\nPORT=8000\n\nwhile getopts \":e:p:\" opt; do\n    case \"$opt\" in\n        e) ENVIRONMENT=\"$OPTARG\" ;;\n        p) PORT=\"$OPTARG\" ;;\n        :)\n            echo \"Missing value for -$OPTARG\" >&2\n            exit 2\n            ;;\n        \\?)\n            echo \"Unknown option: -$OPTARG\" >&2\n            exit 2\n            ;;\n    esac\ndone\n\nprintf 'Environment: %s\\n' \"$ENVIRONMENT\"\nprintf 'Port: %s\\n' \"$PORT\"\n```\n\nExecute:\n\n```\nbash app-config.sh -e staging -p 9000\n```\n\n`getopts` is suitable for standard single-letter options. More sophisticated interfaces may justify a different implementation language.",
+      "html": "<h3 id=\"theory-8-command-line-arguments\">8. Command-line arguments</h3><p>Production scripts should accept arguments instead of requiring engineers to edit variables inside the code.</p>\n<h4 id=\"theory-8-1-positional-arguments\">8.1 Positional arguments</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>#!/usr/bin/env bash\n\necho &quot;Script name: $0&quot;\necho &quot;First argument: ${1:-}&quot;\necho &quot;Second argument: ${2:-}&quot;\necho &quot;Number of arguments: $#&quot;\n</code></pre></figure>\n<p>Run:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>bash example.sh production 8000\n</code></pre></figure>\n<h4 id=\"theory-8-2-important-special-parameters\">8.2 Important special parameters</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Parameter</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>$0</code></td>\n<td>Script or shell invocation name</td>\n</tr>\n<tr>\n<td><code>$1</code>, <code>$2</code></td>\n<td>Positional arguments</td>\n</tr>\n<tr>\n<td><code>$#</code></td>\n<td>Number of positional arguments</td>\n</tr>\n<tr>\n<td><code>&quot;$@&quot;</code></td>\n<td>All arguments as separate quoted values</td>\n</tr>\n<tr>\n<td><code>&quot;$*&quot;</code></td>\n<td>All arguments as a single quoted value</td>\n</tr>\n<tr>\n<td><code>$?</code></td>\n<td>Exit status of most recently completed command</td>\n</tr>\n<tr>\n<td><code>$$</code></td>\n<td>PID of the current shell</td>\n</tr>\n<tr>\n<td><code>$!</code></td>\n<td>PID of most recently launched asynchronous command</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-8-3-safer-argument-validation\">8.3 Safer argument validation</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>#!/usr/bin/env bash\nset -euo pipefail\n\nif (( $# != 2 )); then\n    echo &quot;Usage: $0 ENVIRONMENT PORT&quot; &gt;&amp;2\n    exit 2\nfi\n\nENVIRONMENT=&quot;$1&quot;\nPORT=&quot;$2&quot;\n\ncase &quot;$ENVIRONMENT&quot; in\n    development|staging|production)\n        ;;\n    *)\n        echo &quot;Invalid environment&quot; &gt;&amp;2\n        exit 2\n        ;;\nesac\n\nif ! [[ &quot;$PORT&quot; =~ ^[0-9]+$ ]]; then\n    echo &quot;Port must be numeric&quot; &gt;&amp;2\n    exit 2\nfi\n\nPORT_NUMBER=$((10#$PORT))\n\nif (( PORT_NUMBER &lt; 1 || PORT_NUMBER &gt; 65535 )); then\n    echo &quot;Port must be between 1 and 65535&quot; &gt;&amp;2\n    exit 2\nfi\n\nprintf &#39;Environment: %s\\n&#39; &quot;$ENVIRONMENT&quot;\nprintf &#39;Port: %s\\n&#39; &quot;$PORT_NUMBER&quot;\n</code></pre></figure>\n<p>The <code>10#</code> prefix interprets the number as decimal, avoiding octal interpretation for values with leading zeros. In this example, Bash expects at least one digit after the <code>#</code>, so additional normalization is appropriate if accepting arbitrary zero-padded inputs such as <code>0000</code>.</p>\n<h4 id=\"theory-8-4-getopts\">**8.4 **<code>getopts</code></h4><p>For scripts with command-line flags:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>#!/usr/bin/env bash\nset -euo pipefail\n\nENVIRONMENT=&quot;development&quot;\nPORT=8000\n\nwhile getopts &quot;:e:p:&quot; opt; do\n    case &quot;$opt&quot; in\n        e) ENVIRONMENT=&quot;$OPTARG&quot; ;;\n        p) PORT=&quot;$OPTARG&quot; ;;\n        :)\n            echo &quot;Missing value for -$OPTARG&quot; &gt;&amp;2\n            exit 2\n            ;;\n        \\?)\n            echo &quot;Unknown option: -$OPTARG&quot; &gt;&amp;2\n            exit 2\n            ;;\n    esac\ndone\n\nprintf &#39;Environment: %s\\n&#39; &quot;$ENVIRONMENT&quot;\nprintf &#39;Port: %s\\n&#39; &quot;$PORT&quot;\n</code></pre></figure>\n<p>Execute:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>bash app-config.sh -e staging -p 9000\n</code></pre></figure>\n<p><code>getopts</code> is suitable for standard single-letter options. More sophisticated interfaces may justify a different implementation language.</p>\n",
+      "headings": [
+        {
+          "id": "theory-8-command-line-arguments",
+          "label": "8. Command-line arguments",
+          "depth": 2
+        },
+        {
+          "id": "theory-8-1-positional-arguments",
+          "label": "8.1 Positional arguments",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-2-important-special-parameters",
+          "label": "8.2 Important special parameters",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-3-safer-argument-validation",
+          "label": "8.3 Safer argument validation",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-4-getopts",
+          "label": "8.4 getopts",
+          "depth": 3
+        }
+      ]
+    },
+    "scripting/masterclass/chapter-9": {
+      "markdown": "## 9. Exit codes and error handling\n\nThis is one of the most important sections for production DevOps.\n\nA script must communicate whether it succeeded.\n\n### 9.1 Exit status\n\nIn Unix-style processes:\n\n- `0` normally means success.\n- Nonzero normally indicates failure or another non-successful condition.\n\nExample:\n\n```\nls /tmp\necho \"$?\"\n```\n\n### 9.2 Explicit exit codes\n\n```\nif [[ ! -d /opt/myapp ]]; then\n    echo \"Application directory missing\" >&2\n    exit 1\nfi\n```\n\nScripts can choose meaningful exit statuses and document them.\n\n### 9.3 Defensive Bash settings\n\n```\nset -Eeuo pipefail\n```\n\n| Setting    | Behavior                                      |\n| ---------- | --------------------------------------------- |\n| `-e`       | Exit on many unhandled command failures       |\n| `-E`       | Inherit ERR traps in supported contexts       |\n| `-u`       | Error on expansion of unset variables         |\n| `pipefail` | Pipeline fails when one of its commands fails |\n\nThese options are useful but not a substitute for explicit error handling. `set -e` has exceptions in conditionals, pipelines, command substitutions, and other contexts.\n\n### 9.4 Handling expected failures\n\nBad design:\n\n```\nset -e\ngrep \"ERROR\" application.log\n```\n\n`grep` returns status `1` when no match exists, which is not necessarily a failure for your intended logic.\n\nBetter:\n\n```\nif grep -q \"ERROR\" application.log; then\n    echo \"Errors detected\"\nelse\n    echo \"No matching errors found\"\nfi\n```\n\nFor applications where a file read error must be distinguished from no matches, inspect the exact exit status. `grep` may return a status greater than `1` for an error.\n\n### 9.5 Traps and cleanup\n\nA trap executes a handler when a specified event or signal occurs.\n\nExample:\n\n```\n#!/usr/bin/env bash\nset -Eeuo pipefail\n\nTEMP_DIR=\"$(mktemp -d)\"\n\ncleanup() {\n    rm -rf -- \"$TEMP_DIR\"\n}\n\ntrap cleanup EXIT\n\necho \"Working in: $TEMP_DIR\"\ntouch \"$TEMP_DIR/test.txt\"\n```\n\nThe temporary directory is removed when the shell exits normally or from many handled error paths.\n\n**Important:** An EXIT trap does not run if the process is forcibly killed with `SIGKILL`, and it cannot guarantee cleanup after hardware failure.\n\n### 9.6 Error logging with traps\n\n```\n#!/usr/bin/env bash\nset -Eeuo pipefail\n\non_error() {\n    local status=$?\n    local line=\"$1\"\n\n    printf 'ERROR: command failed at line %s, status=%s\\n' \\\n        \"$line\" \"$status\" >&2\n}\n\ntrap 'on_error \"$LINENO\"' ERR\n```\n\nFor larger applications, structured logging and explicit validation are usually more useful than relying entirely on generic traps.",
+      "html": "<h3 id=\"theory-9-exit-codes-and-error-handling\">9. Exit codes and error handling</h3><p>This is one of the most important sections for production DevOps.</p>\n<p>A script must communicate whether it succeeded.</p>\n<h4 id=\"theory-9-1-exit-status\">9.1 Exit status</h4><p>In Unix-style processes:</p>\n<ul>\n<li><code>0</code> normally means success.</li>\n<li>Nonzero normally indicates failure or another non-successful condition.</li>\n</ul>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ls /tmp\necho &quot;$?&quot;\n</code></pre></figure>\n<h4 id=\"theory-9-2-explicit-exit-codes\">9.2 Explicit exit codes</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>if [[ ! -d /opt/myapp ]]; then\n    echo &quot;Application directory missing&quot; &gt;&amp;2\n    exit 1\nfi\n</code></pre></figure>\n<p>Scripts can choose meaningful exit statuses and document them.</p>\n<h4 id=\"theory-9-3-defensive-bash-settings\">9.3 Defensive Bash settings</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>set -Eeuo pipefail\n</code></pre></figure>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Setting</th>\n<th>Behavior</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>-e</code></td>\n<td>Exit on many unhandled command failures</td>\n</tr>\n<tr>\n<td><code>-E</code></td>\n<td>Inherit ERR traps in supported contexts</td>\n</tr>\n<tr>\n<td><code>-u</code></td>\n<td>Error on expansion of unset variables</td>\n</tr>\n<tr>\n<td><code>pipefail</code></td>\n<td>Pipeline fails when one of its commands fails</td>\n</tr>\n</tbody></table>\n</div>\n<p>These options are useful but not a substitute for explicit error handling. <code>set -e</code> has exceptions in conditionals, pipelines, command substitutions, and other contexts.</p>\n<h4 id=\"theory-9-4-handling-expected-failures\">9.4 Handling expected failures</h4><p>Bad design:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>set -e\ngrep &quot;ERROR&quot; application.log\n</code></pre></figure>\n<p><code>grep</code> returns status <code>1</code> when no match exists, which is not necessarily a failure for your intended logic.</p>\n<p>Better:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>if grep -q &quot;ERROR&quot; application.log; then\n    echo &quot;Errors detected&quot;\nelse\n    echo &quot;No matching errors found&quot;\nfi\n</code></pre></figure>\n<p>For applications where a file read error must be distinguished from no matches, inspect the exact exit status. <code>grep</code> may return a status greater than <code>1</code> for an error.</p>\n<h4 id=\"theory-9-5-traps-and-cleanup\">9.5 Traps and cleanup</h4><p>A trap executes a handler when a specified event or signal occurs.</p>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>#!/usr/bin/env bash\nset -Eeuo pipefail\n\nTEMP_DIR=&quot;$(mktemp -d)&quot;\n\ncleanup() {\n    rm -rf -- &quot;$TEMP_DIR&quot;\n}\n\ntrap cleanup EXIT\n\necho &quot;Working in: $TEMP_DIR&quot;\ntouch &quot;$TEMP_DIR/test.txt&quot;\n</code></pre></figure>\n<p>The temporary directory is removed when the shell exits normally or from many handled error paths.</p>\n<p><strong>Important:</strong> An EXIT trap does not run if the process is forcibly killed with <code>SIGKILL</code>, and it cannot guarantee cleanup after hardware failure.</p>\n<h4 id=\"theory-9-6-error-logging-with-traps\">9.6 Error logging with traps</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>#!/usr/bin/env bash\nset -Eeuo pipefail\n\non_error() {\n    local status=$?\n    local line=&quot;$1&quot;\n\n    printf &#39;ERROR: command failed at line %s, status=%s\\n&#39; \\\n        &quot;$line&quot; &quot;$status&quot; &gt;&amp;2\n}\n\ntrap &#39;on_error &quot;$LINENO&quot;&#39; ERR\n</code></pre></figure>\n<p>For larger applications, structured logging and explicit validation are usually more useful than relying entirely on generic traps.</p>\n",
+      "headings": [
+        {
+          "id": "theory-9-exit-codes-and-error-handling",
+          "label": "9. Exit codes and error handling",
+          "depth": 2
+        },
+        {
+          "id": "theory-9-1-exit-status",
+          "label": "9.1 Exit status",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-2-explicit-exit-codes",
+          "label": "9.2 Explicit exit codes",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-3-defensive-bash-settings",
+          "label": "9.3 Defensive Bash settings",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-4-handling-expected-failures",
+          "label": "9.4 Handling expected failures",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-5-traps-and-cleanup",
+          "label": "9.5 Traps and cleanup",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-6-error-logging-with-traps",
+          "label": "9.6 Error logging with traps",
+          "depth": 3
+        }
+      ]
+    },
+    "scripting/masterclass/chapter-10": {
+      "markdown": "## 10. Input/output redirection and pipelines\n\nShell scripts frequently combine several Linux commands.\n\n### 10.1 Standard streams\n\n| Stream | File descriptor | Purpose        |\n| ------ | --------------- | -------------- |\n| stdin  | 0               | Standard input |\n| stdout | 1               | Normal output  |\n| stderr | 2               | Error output   |\n\n### 10.2 Redirect stdout\n\n```\necho \"Hello\" > output.txt\n```\n\nThis overwrites the file.\n\nAppend:\n\n```\necho \"Hello again\" >> output.txt\n```\n\n### 10.3 Redirect stderr\n\n```\nls /nonexistent 2> error.log\n```\n\n### 10.4 Redirect both streams\n\n```\n./backup.sh > backup.log 2>&1\n```\n\nOr in Bash:\n\n```\n./backup.sh &> backup.log\n```\n\n### 10.5 Pipes\n\n```\nps aux | grep '[n]ginx'\n```\n\nA pipe sends stdout from one command to stdin of the next command.\n\nAnother example:\n\n```\njournalctl -u docker --no-pager | grep -i error\n```\n\nFor more reliable process inspection:\n\n```\npgrep -a nginx\n```\n\nis preferable to parsing the output of `ps` when suitable.\n\n### 10.6 Here-documents\n\nA here-document supplies multiple lines to a command.\n\n```\ncat <<'EOF' > config.txt\nAPP_NAME=job-portal\nAPP_ENV=production\nEOF\n```\n\nQuoting `EOF` disables shell expansion inside the here-document.\n\nThis is useful when generating configuration files.\n\n### 10.7 Avoid unsafe text parsing\n\nDo not parse human-readable command output when a structured interface exists.\n\nFor example, if you need JSON from an API, use a JSON parser such as `jq` instead of a complex chain of `grep`, `cut`, and `awk`.",
+      "html": "<h3 id=\"theory-10-input-output-redirection-and-pipelines\">10. Input/output redirection and pipelines</h3><p>Shell scripts frequently combine several Linux commands.</p>\n<h4 id=\"theory-10-1-standard-streams\">10.1 Standard streams</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Stream</th>\n<th>File descriptor</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>stdin</td>\n<td>0</td>\n<td>Standard input</td>\n</tr>\n<tr>\n<td>stdout</td>\n<td>1</td>\n<td>Normal output</td>\n</tr>\n<tr>\n<td>stderr</td>\n<td>2</td>\n<td>Error output</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-10-2-redirect-stdout\">10.2 Redirect stdout</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>echo &quot;Hello&quot; &gt; output.txt\n</code></pre></figure>\n<p>This overwrites the file.</p>\n<p>Append:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>echo &quot;Hello again&quot; &gt;&gt; output.txt\n</code></pre></figure>\n<h4 id=\"theory-10-3-redirect-stderr\">10.3 Redirect stderr</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ls /nonexistent 2&gt; error.log\n</code></pre></figure>\n<h4 id=\"theory-10-4-redirect-both-streams\">10.4 Redirect both streams</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>./backup.sh &gt; backup.log 2&gt;&amp;1\n</code></pre></figure>\n<p>Or in Bash:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>./backup.sh &amp;&gt; backup.log\n</code></pre></figure>\n<h4 id=\"theory-10-5-pipes\">10.5 Pipes</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ps aux | grep &#39;[n]ginx&#39;\n</code></pre></figure>\n<p>A pipe sends stdout from one command to stdin of the next command.</p>\n<p>Another example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>journalctl -u docker --no-pager | grep -i error\n</code></pre></figure>\n<p>For more reliable process inspection:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>pgrep -a nginx\n</code></pre></figure>\n<p>is preferable to parsing the output of <code>ps</code> when suitable.</p>\n<h4 id=\"theory-10-6-here-documents\">10.6 Here-documents</h4><p>A here-document supplies multiple lines to a command.</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat &lt;&lt;&#39;EOF&#39; &gt; config.txt\nAPP_NAME=job-portal\nAPP_ENV=production\nEOF\n</code></pre></figure>\n<p>Quoting <code>EOF</code> disables shell expansion inside the here-document.</p>\n<p>This is useful when generating configuration files.</p>\n<h4 id=\"theory-10-7-avoid-unsafe-text-parsing\">10.7 Avoid unsafe text parsing</h4><p>Do not parse human-readable command output when a structured interface exists.</p>\n<p>For example, if you need JSON from an API, use a JSON parser such as <code>jq</code> instead of a complex chain of <code>grep</code>, <code>cut</code>, and <code>awk</code>.</p>\n",
+      "headings": [
+        {
+          "id": "theory-10-input-output-redirection-and-pipelines",
+          "label": "10. Input/output redirection and pipelines",
+          "depth": 2
+        },
+        {
+          "id": "theory-10-1-standard-streams",
+          "label": "10.1 Standard streams",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-2-redirect-stdout",
+          "label": "10.2 Redirect stdout",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-3-redirect-stderr",
+          "label": "10.3 Redirect stderr",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-4-redirect-both-streams",
+          "label": "10.4 Redirect both streams",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-5-pipes",
+          "label": "10.5 Pipes",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-6-here-documents",
+          "label": "10.6 Here-documents",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-7-avoid-unsafe-text-parsing",
+          "label": "10.7 Avoid unsafe text parsing",
+          "depth": 3
+        }
+      ]
+    },
+    "scripting/masterclass/chapter-11": {
+      "markdown": "## 11. File and text processing\n\nBash frequently orchestrates Unix text-processing tools.\n\n| Tool    | Purpose                    | Example                             |\n| ------- | -------------------------- | ----------------------------------- |\n| `grep`  | Search matching lines      | `grep ERROR app.log`                |\n| `sed`   | Transform text streams     | `sed 's/dev/prod/' file`            |\n| `awk`   | Field-based processing     | `awk '{print $1}' file`             |\n| `cut`   | Extract delimited fields   | `cut -d: -f1 /etc/passwd`           |\n| `sort`  | Sort text                  | `sort file`                         |\n| `uniq`  | Deduplicate adjacent lines | `sort file \\\\| uniq`                |\n| `wc`    | Count lines or bytes       | `wc -l file`                        |\n| `find`  | Locate files               | `find /var/log -type f`             |\n| `xargs` | Construct arguments        | `find ... -print0 \\\\| xargs -0 ...` |\n| `jq`    | Parse and transform JSON   | `jq '.status' response.json`        |\n\n### 11.1 Find large files\n\n```\nfind /var/log -type f -size +100M -print\n```\n\n### 11.2 Count error lines\n\n```\ngrep -c 'ERROR' application.log\n```\n\n### 11.3 List usernames\n\n```\ncut -d: -f1 /etc/passwd\n```\n\n### 11.4 Parse JSON\n\nGiven:\n\n```\n{\n  \"service\": \"api\",\n  \"status\": \"healthy\"\n}\n```\n\nRun:\n\n```\njq -r '.status' status.json\n```\n\nOutput:\n\n```\nhealthy\n```\n\n### 11.5 Safely process filenames\n\nLinux filenames can contain spaces, tabs, and newlines.\n\nFor robust file processing, use null-delimited filenames:\n\n```\nfind /tmp/test-data -type f -print0 |\nwhile IFS= read -r -d '' FILE; do\n    printf 'Found: %s\\n' \"$FILE\"\ndone\n```\n\nThis is safer than:\n\n```\nfor FILE in $(find /tmp/test-data -type f); do\n    ...\ndone\n```\n\nwhich can break on filenames containing whitespace.",
+      "html": "<h3 id=\"theory-11-file-and-text-processing\">11. File and text processing</h3><p>Bash frequently orchestrates Unix text-processing tools.</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Tool</th>\n<th>Purpose</th>\n<th>Example</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>grep</code></td>\n<td>Search matching lines</td>\n<td><code>grep ERROR app.log</code></td>\n</tr>\n<tr>\n<td><code>sed</code></td>\n<td>Transform text streams</td>\n<td><code>sed &#39;s/dev/prod/&#39; file</code></td>\n</tr>\n<tr>\n<td><code>awk</code></td>\n<td>Field-based processing</td>\n<td><code>awk &#39;{print $1}&#39; file</code></td>\n</tr>\n<tr>\n<td><code>cut</code></td>\n<td>Extract delimited fields</td>\n<td><code>cut -d: -f1 /etc/passwd</code></td>\n</tr>\n<tr>\n<td><code>sort</code></td>\n<td>Sort text</td>\n<td><code>sort file</code></td>\n</tr>\n<tr>\n<td><code>uniq</code></td>\n<td>Deduplicate adjacent lines</td>\n<td>`sort file \\</td>\n</tr>\n<tr>\n<td><code>wc</code></td>\n<td>Count lines or bytes</td>\n<td><code>wc -l file</code></td>\n</tr>\n<tr>\n<td><code>find</code></td>\n<td>Locate files</td>\n<td><code>find /var/log -type f</code></td>\n</tr>\n<tr>\n<td><code>xargs</code></td>\n<td>Construct arguments</td>\n<td>`find ... -print0 \\</td>\n</tr>\n<tr>\n<td><code>jq</code></td>\n<td>Parse and transform JSON</td>\n<td><code>jq &#39;.status&#39; response.json</code></td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-11-1-find-large-files\">11.1 Find large files</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>find /var/log -type f -size +100M -print\n</code></pre></figure>\n<h4 id=\"theory-11-2-count-error-lines\">11.2 Count error lines</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>grep -c &#39;ERROR&#39; application.log\n</code></pre></figure>\n<h4 id=\"theory-11-3-list-usernames\">11.3 List usernames</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cut -d: -f1 /etc/passwd\n</code></pre></figure>\n<h4 id=\"theory-11-4-parse-json\">11.4 Parse JSON</h4><p>Given:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>{\n  &quot;service&quot;: &quot;api&quot;,\n  &quot;status&quot;: &quot;healthy&quot;\n}\n</code></pre></figure>\n<p>Run:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>jq -r &#39;.status&#39; status.json\n</code></pre></figure>\n<p>Output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>healthy\n</code></pre></figure>\n<h4 id=\"theory-11-5-safely-process-filenames\">11.5 Safely process filenames</h4><p>Linux filenames can contain spaces, tabs, and newlines.</p>\n<p>For robust file processing, use null-delimited filenames:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>find /tmp/test-data -type f -print0 |\nwhile IFS= read -r -d &#39;&#39; FILE; do\n    printf &#39;Found: %s\\n&#39; &quot;$FILE&quot;\ndone\n</code></pre></figure>\n<p>This is safer than:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>for FILE in $(find /tmp/test-data -type f); do\n    ...\ndone\n</code></pre></figure>\n<p>which can break on filenames containing whitespace.</p>\n",
+      "headings": [
+        {
+          "id": "theory-11-file-and-text-processing",
+          "label": "11. File and text processing",
+          "depth": 2
+        },
+        {
+          "id": "theory-11-1-find-large-files",
+          "label": "11.1 Find large files",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-2-count-error-lines",
+          "label": "11.2 Count error lines",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-3-list-usernames",
+          "label": "11.3 List usernames",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-4-parse-json",
+          "label": "11.4 Parse JSON",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-5-safely-process-filenames",
+          "label": "11.5 Safely process filenames",
+          "depth": 3
+        }
+      ]
+    },
+    "scripting/masterclass/chapter-12": {
+      "markdown": "## 12. Process control and concurrency\n\nScripts can launch multiple processes, run work in the background, and wait for results.\n\n### 12.1 Background execution\n\n```\nsleep 10 &\n```\n\nThe `&` starts the command asynchronously.\n\nGet its PID:\n\n```\necho \"$!\"\n```\n\n### 12.2 Wait for a background process\n\n```\nsleep 5 &\nPID=$!\n\nwait \"$PID\"\n\necho \"Background task finished\"\n```\n\n`wait` returns the exit status of the waited-for job.\n\n### 12.3 Prevent overlapping scripts\n\nThis is essential for backups, deployments, and scheduled jobs.\n\nExample:\n\n```\n#!/usr/bin/env bash\nset -Eeuo pipefail\n\nLOCK_FILE=\"/tmp/myapp-backup.lock\"\n\nexec 9>\"$LOCK_FILE\"\n\nif ! flock -n 9; then\n    echo \"Backup already running\" >&2\n    exit 1\nfi\n\necho \"Performing backup...\"\nsleep 5\n```\n\nThe lock is released when the process closes its file descriptor or exits.\n\nFor a production service, use a controlled lock path with appropriate ownership, and ensure every competing invocation uses the same locking mechanism.\n\n### 12.4 Timeouts\n\n```\ntimeout 30s curl -fS https://example.com/health\n```\n\nThis limits the duration of a command.\n\nAlways define appropriate timeouts for network operations. Without them, scripts may remain stuck waiting for an unresponsive dependency.\n\n### 12.5 Parallel execution trade-offs\n\nParallel execution can improve performance, but it may also:\n\n- Overload CPUs or disks.\n- Exhaust API rate limits.\n- Create file contention.\n- Produce output in unexpected order.\n- Complicate error handling.\n\nFor routine infrastructure scripts, prefer simple sequential execution until parallelism is clearly needed.",
+      "html": "<h3 id=\"theory-12-process-control-and-concurrency\">12. Process control and concurrency</h3><p>Scripts can launch multiple processes, run work in the background, and wait for results.</p>\n<h4 id=\"theory-12-1-background-execution\">12.1 Background execution</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sleep 10 &amp;\n</code></pre></figure>\n<p>The <code>&amp;</code> starts the command asynchronously.</p>\n<p>Get its PID:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>echo &quot;$!&quot;\n</code></pre></figure>\n<h4 id=\"theory-12-2-wait-for-a-background-process\">12.2 Wait for a background process</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sleep 5 &amp;\nPID=$!\n\nwait &quot;$PID&quot;\n\necho &quot;Background task finished&quot;\n</code></pre></figure>\n<p><code>wait</code> returns the exit status of the waited-for job.</p>\n<h4 id=\"theory-12-3-prevent-overlapping-scripts\">12.3 Prevent overlapping scripts</h4><p>This is essential for backups, deployments, and scheduled jobs.</p>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>#!/usr/bin/env bash\nset -Eeuo pipefail\n\nLOCK_FILE=&quot;/tmp/myapp-backup.lock&quot;\n\nexec 9&gt;&quot;$LOCK_FILE&quot;\n\nif ! flock -n 9; then\n    echo &quot;Backup already running&quot; &gt;&amp;2\n    exit 1\nfi\n\necho &quot;Performing backup...&quot;\nsleep 5\n</code></pre></figure>\n<p>The lock is released when the process closes its file descriptor or exits.</p>\n<p>For a production service, use a controlled lock path with appropriate ownership, and ensure every competing invocation uses the same locking mechanism.</p>\n<h4 id=\"theory-12-4-timeouts\">12.4 Timeouts</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>timeout 30s curl -fS https://example.com/health\n</code></pre></figure>\n<p>This limits the duration of a command.</p>\n<p>Always define appropriate timeouts for network operations. Without them, scripts may remain stuck waiting for an unresponsive dependency.</p>\n<h4 id=\"theory-12-5-parallel-execution-trade-offs\">12.5 Parallel execution trade-offs</h4><p>Parallel execution can improve performance, but it may also:</p>\n<ul>\n<li>Overload CPUs or disks.</li>\n<li>Exhaust API rate limits.</li>\n<li>Create file contention.</li>\n<li>Produce output in unexpected order.</li>\n<li>Complicate error handling.</li>\n</ul>\n<p>For routine infrastructure scripts, prefer simple sequential execution until parallelism is clearly needed.</p>\n",
+      "headings": [
+        {
+          "id": "theory-12-process-control-and-concurrency",
+          "label": "12. Process control and concurrency",
+          "depth": 2
+        },
+        {
+          "id": "theory-12-1-background-execution",
+          "label": "12.1 Background execution",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-2-wait-for-a-background-process",
+          "label": "12.2 Wait for a background process",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-3-prevent-overlapping-scripts",
+          "label": "12.3 Prevent overlapping scripts",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-4-timeouts",
+          "label": "12.4 Timeouts",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-5-parallel-execution-trade-offs",
+          "label": "12.5 Parallel execution trade-offs",
+          "depth": 3
+        }
+      ]
+    },
+    "scripting/masterclass/chapter-13": {
+      "markdown": "## 13. Debugging and testing Bash scripts\n\nA script that works once on your laptop is not necessarily production-ready.\n\n### 13.1 Syntax checking\n\n```\nbash -n deploy.sh\n```\n\nThis checks Bash syntax without executing the script.\n\nIt does not identify every logical or runtime problem.\n\n### 13.2 Debug mode\n\n```\nbash -x deploy.sh\n```\n\nBash prints commands as they execute, after relevant expansions.\n\n**Security warning:** Debug output may contain passwords, tokens, and other secrets.\n\nNever enable unrestricted tracing around production credentials.\n\n### 13.3 ShellCheck\n\nShellCheck is a static analysis tool that catches common shell scripting errors.\n\nUbuntu:\n\n```\nsudo apt install shellcheck\n```\n\nOn Amazon Linux, check availability in your enabled repositories before installation.\n\nRun:\n\n```\nshellcheck deploy.sh\n```\n\nIt can identify problems involving:\n\n- Unquoted variables.\n- Unsafe word splitting.\n- Incorrect test syntax.\n- Unused or suspicious variables.\n- Common command substitution mistakes.\n- Several portability issues.\n\n### 13.4 shfmt\n\n`shfmt` formats shell scripts consistently.\n\nExample:\n\n```\nshfmt -d deploy.sh\n```\n\nThis shows formatting differences without rewriting the file.\n\n### 13.5 Automated testing with Bats\n\nBats (Bash Automated Testing System) helps test shell scripts.\n\nConsider:\n\n```\n#!/usr/bin/env bash\n\ngreet() {\n    printf 'Hello %s\\n' \"$1\"\n}\n```\n\nA Bats test can invoke the script and compare its output and exit status.\n\nExample test:\n\n```\n#!/usr/bin/env bats\n\n@test \"greeting succeeds\" {\n    run bash greet.sh DevOps\n\n    [ \"$status\" -eq 0 ]\n    [ \"$output\" = \"Hello DevOps\" ]\n}\n```\n\nThis assumes `greet.sh` is an executable program that calls its greeting function.\n\nFor larger scripts, test functions and side effects separately using temporary directories and mock commands.\n\n### 13.6 Testing strategy\n\nSyntax\n\nbash -n\n\nStatic analysis\n\nshellcheck\n\nFormatting\n\nshfmt\n\nFunctional tests\n\nBats and controlled inputs\n\nIntegration tests\n\nDisposable VM or container\n\nOperational verification\n\nLogs, exit codes, health checks, rollback",
+      "html": "<h3 id=\"theory-13-debugging-and-testing-bash-scripts\">13. Debugging and testing Bash scripts</h3><p>A script that works once on your laptop is not necessarily production-ready.</p>\n<h4 id=\"theory-13-1-syntax-checking\">13.1 Syntax checking</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>bash -n deploy.sh\n</code></pre></figure>\n<p>This checks Bash syntax without executing the script.</p>\n<p>It does not identify every logical or runtime problem.</p>\n<h4 id=\"theory-13-2-debug-mode\">13.2 Debug mode</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>bash -x deploy.sh\n</code></pre></figure>\n<p>Bash prints commands as they execute, after relevant expansions.</p>\n<p><strong>Security warning:</strong> Debug output may contain passwords, tokens, and other secrets.</p>\n<p>Never enable unrestricted tracing around production credentials.</p>\n<h4 id=\"theory-13-3-shellcheck\">13.3 ShellCheck</h4><p>ShellCheck is a static analysis tool that catches common shell scripting errors.</p>\n<p>Ubuntu:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apt install shellcheck\n</code></pre></figure>\n<p>On Amazon Linux, check availability in your enabled repositories before installation.</p>\n<p>Run:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>shellcheck deploy.sh\n</code></pre></figure>\n<p>It can identify problems involving:</p>\n<ul>\n<li>Unquoted variables.</li>\n<li>Unsafe word splitting.</li>\n<li>Incorrect test syntax.</li>\n<li>Unused or suspicious variables.</li>\n<li>Common command substitution mistakes.</li>\n<li>Several portability issues.</li>\n</ul>\n<h4 id=\"theory-13-4-shfmt\">13.4 shfmt</h4><p><code>shfmt</code> formats shell scripts consistently.</p>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>shfmt -d deploy.sh\n</code></pre></figure>\n<p>This shows formatting differences without rewriting the file.</p>\n<h4 id=\"theory-13-5-automated-testing-with-bats\">13.5 Automated testing with Bats</h4><p>Bats (Bash Automated Testing System) helps test shell scripts.</p>\n<p>Consider:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>#!/usr/bin/env bash\n\ngreet() {\n    printf &#39;Hello %s\\n&#39; &quot;$1&quot;\n}\n</code></pre></figure>\n<p>A Bats test can invoke the script and compare its output and exit status.</p>\n<p>Example test:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>#!/usr/bin/env bats\n\n@test &quot;greeting succeeds&quot; {\n    run bash greet.sh DevOps\n\n    [ &quot;$status&quot; -eq 0 ]\n    [ &quot;$output&quot; = &quot;Hello DevOps&quot; ]\n}\n</code></pre></figure>\n<p>This assumes <code>greet.sh</code> is an executable program that calls its greeting function.</p>\n<p>For larger scripts, test functions and side effects separately using temporary directories and mock commands.</p>\n<h4 id=\"theory-13-6-testing-strategy\">13.6 Testing strategy</h4><p>Syntax</p>\n<p>bash -n</p>\n<p>Static analysis</p>\n<p>shellcheck</p>\n<p>Formatting</p>\n<p>shfmt</p>\n<p>Functional tests</p>\n<p>Bats and controlled inputs</p>\n<p>Integration tests</p>\n<p>Disposable VM or container</p>\n<p>Operational verification</p>\n<p>Logs, exit codes, health checks, rollback</p>\n",
+      "headings": [
+        {
+          "id": "theory-13-debugging-and-testing-bash-scripts",
+          "label": "13. Debugging and testing Bash scripts",
+          "depth": 2
+        },
+        {
+          "id": "theory-13-1-syntax-checking",
+          "label": "13.1 Syntax checking",
+          "depth": 3
+        },
+        {
+          "id": "theory-13-2-debug-mode",
+          "label": "13.2 Debug mode",
+          "depth": 3
+        },
+        {
+          "id": "theory-13-3-shellcheck",
+          "label": "13.3 ShellCheck",
+          "depth": 3
+        },
+        {
+          "id": "theory-13-4-shfmt",
+          "label": "13.4 shfmt",
+          "depth": 3
+        },
+        {
+          "id": "theory-13-5-automated-testing-with-bats",
+          "label": "13.5 Automated testing with Bats",
+          "depth": 3
+        },
+        {
+          "id": "theory-13-6-testing-strategy",
+          "label": "13.6 Testing strategy",
+          "depth": 3
+        }
+      ]
+    },
+    "scripting/masterclass/chapter-14": {
+      "markdown": "## 14. Production project 1 — Linux server health monitor\n\nThis project checks CPU load, memory usage, filesystem usage, and the state of an application service.\n\nFor a more meaningful production monitor, CPU utilization should be measured over a time interval. The example below instead captures **load average**, which is related to runnable and some blocked tasks, not a direct CPU utilization percentage.\n\n### Create the script\n\n```\nnano server-health.sh\n```\n\n```\n#!/usr/bin/env bash\nset -Eeuo pipefail\n\nSERVICE=\"${1:-ssh}\"\n\nlog() {\n    printf '[%s] %s\\n' \"$(date -u +%FT%TZ)\" \"$*\"\n}\n\nlog \"Starting health check\"\nlog \"Hostname: $(hostname)\"\n\n# Load average\nLOAD_AVG=\"$(cut -d' ' -f1 /proc/loadavg)\"\nCPU_COUNT=\"$(nproc)\"\n\nlog \"1-minute load average: $LOAD_AVG\"\nlog \"Available CPUs: $CPU_COUNT\"\n\n# Memory availability\nMEM_TOTAL=\"$(awk '/MemTotal:/ {print $2}' /proc/meminfo)\"\nMEM_AVAILABLE=\"$(awk '/MemAvailable:/ {print $2}' /proc/meminfo)\"\n\nMEM_USAGE=$(( (MEM_TOTAL - MEM_AVAILABLE) * 100 / MEM_TOTAL ))\n\nlog \"Estimated memory pressure: ${MEM_USAGE}%\"\n\n# Root filesystem usage\nDISK_USAGE=\"$(df -P / | awk 'NR==2 {gsub(/%/, \"\", $5); print $5}')\"\n\nlog \"Root filesystem usage: ${DISK_USAGE}%\"\n\nFAILED=0\n\nif (( DISK_USAGE >= 90 )); then\n    log \"CRITICAL: root filesystem usage >= 90%\"\n    FAILED=1\nfi\n\nif (( MEM_USAGE >= 90 )); then\n    log \"WARNING: low available memory\"\nfi\n\n# Service check\nif systemctl is-active --quiet \"$SERVICE\"; then\n    log \"Service $SERVICE is active\"\nelse\n    log \"ERROR: service $SERVICE is not active\"\n    FAILED=1\nfi\n\nif (( FAILED != 0 )); then\n    log \"Health check failed\"\n    exit 1\nfi\n\nlog \"Health check completed successfully\"\n```\n\n### Execute\n\n```\nchmod +x server-health.sh\n./server-health.sh ssh\n```\n\nFor Amazon Linux:\n\n```\n./server-health.sh sshd\n```\n\n### Example output\n\n```\n[2026-11-29T02:00:00Z] Starting health check\n[2026-11-29T02:00:00Z] Hostname: web-01\n[2026-11-29T02:00:00Z] 1-minute load average: 0.35\n[2026-11-29T02:00:00Z] Available CPUs: 2\n[2026-11-29T02:00:00Z] Estimated memory pressure: 34%\n[2026-11-29T02:00:00Z] Root filesystem usage: 52%\n[2026-11-29T02:00:00Z] Service ssh is active\n[2026-11-29T02:00:00Z] Health check completed successfully\n```\n\nThese are illustrative values.\n\n### Production improvements\n\nThe script is useful for learning, but it is not a replacement for Prometheus, CloudWatch, or a full monitoring stack.\n\nA production version should also provide:\n\n- Metric history and trending.\n- Multiple filesystem checks.\n- Network reachability and application-level health.\n- Timeouts.\n- Alert deduplication.\n- Proper severity thresholds.\n- Host-specific baselines.\n- Centralized telemetry.",
+      "html": "<h3 id=\"theory-14-production-project-1-linux-server-health-monitor\">14. Production project 1 — Linux server health monitor</h3><p>This project checks CPU load, memory usage, filesystem usage, and the state of an application service.</p>\n<p>For a more meaningful production monitor, CPU utilization should be measured over a time interval. The example below instead captures <strong>load average</strong>, which is related to runnable and some blocked tasks, not a direct CPU utilization percentage.</p>\n<h4 id=\"theory-create-the-script\">Create the script</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>nano server-health.sh\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>#!/usr/bin/env bash\nset -Eeuo pipefail\n\nSERVICE=&quot;${1:-ssh}&quot;\n\nlog() {\n    printf &#39;[%s] %s\\n&#39; &quot;$(date -u +%FT%TZ)&quot; &quot;$*&quot;\n}\n\nlog &quot;Starting health check&quot;\nlog &quot;Hostname: $(hostname)&quot;\n\n# Load average\nLOAD_AVG=&quot;$(cut -d&#39; &#39; -f1 /proc/loadavg)&quot;\nCPU_COUNT=&quot;$(nproc)&quot;\n\nlog &quot;1-minute load average: $LOAD_AVG&quot;\nlog &quot;Available CPUs: $CPU_COUNT&quot;\n\n# Memory availability\nMEM_TOTAL=&quot;$(awk &#39;/MemTotal:/ {print $2}&#39; /proc/meminfo)&quot;\nMEM_AVAILABLE=&quot;$(awk &#39;/MemAvailable:/ {print $2}&#39; /proc/meminfo)&quot;\n\nMEM_USAGE=$(( (MEM_TOTAL - MEM_AVAILABLE) * 100 / MEM_TOTAL ))\n\nlog &quot;Estimated memory pressure: ${MEM_USAGE}%&quot;\n\n# Root filesystem usage\nDISK_USAGE=&quot;$(df -P / | awk &#39;NR==2 {gsub(/%/, &quot;&quot;, $5); print $5}&#39;)&quot;\n\nlog &quot;Root filesystem usage: ${DISK_USAGE}%&quot;\n\nFAILED=0\n\nif (( DISK_USAGE &gt;= 90 )); then\n    log &quot;CRITICAL: root filesystem usage &gt;= 90%&quot;\n    FAILED=1\nfi\n\nif (( MEM_USAGE &gt;= 90 )); then\n    log &quot;WARNING: low available memory&quot;\nfi\n\n# Service check\nif systemctl is-active --quiet &quot;$SERVICE&quot;; then\n    log &quot;Service $SERVICE is active&quot;\nelse\n    log &quot;ERROR: service $SERVICE is not active&quot;\n    FAILED=1\nfi\n\nif (( FAILED != 0 )); then\n    log &quot;Health check failed&quot;\n    exit 1\nfi\n\nlog &quot;Health check completed successfully&quot;\n</code></pre></figure>\n<h4 id=\"theory-execute\">Execute</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>chmod +x server-health.sh\n./server-health.sh ssh\n</code></pre></figure>\n<p>For Amazon Linux:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>./server-health.sh sshd\n</code></pre></figure>\n<h4 id=\"theory-example-output\">Example output</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>[2026-11-29T02:00:00Z] Starting health check\n[2026-11-29T02:00:00Z] Hostname: web-01\n[2026-11-29T02:00:00Z] 1-minute load average: 0.35\n[2026-11-29T02:00:00Z] Available CPUs: 2\n[2026-11-29T02:00:00Z] Estimated memory pressure: 34%\n[2026-11-29T02:00:00Z] Root filesystem usage: 52%\n[2026-11-29T02:00:00Z] Service ssh is active\n[2026-11-29T02:00:00Z] Health check completed successfully\n</code></pre></figure>\n<p>These are illustrative values.</p>\n<h4 id=\"theory-production-improvements\">Production improvements</h4><p>The script is useful for learning, but it is not a replacement for Prometheus, CloudWatch, or a full monitoring stack.</p>\n<p>A production version should also provide:</p>\n<ul>\n<li>Metric history and trending.</li>\n<li>Multiple filesystem checks.</li>\n<li>Network reachability and application-level health.</li>\n<li>Timeouts.</li>\n<li>Alert deduplication.</li>\n<li>Proper severity thresholds.</li>\n<li>Host-specific baselines.</li>\n<li>Centralized telemetry.</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-14-production-project-1-linux-server-health-monitor",
+          "label": "14. Production project 1 — Linux server health monitor",
+          "depth": 2
+        },
+        {
+          "id": "theory-create-the-script",
+          "label": "Create the script",
+          "depth": 3
+        },
+        {
+          "id": "theory-execute",
+          "label": "Execute",
+          "depth": 3
+        },
+        {
+          "id": "theory-example-output",
+          "label": "Example output",
+          "depth": 3
+        },
+        {
+          "id": "theory-production-improvements",
+          "label": "Production improvements",
+          "depth": 3
+        }
+      ]
+    },
+    "scripting/masterclass/chapter-15": {
+      "markdown": "## 15. Production project 2 — Automated application backup\n\nThis example creates a consistent archive of a **static test directory**.\n\nDo not use it directly for a live database that requires application-aware backup procedures.\n\n### Script\n\n```\n#!/usr/bin/env bash\nset -Eeuo pipefail\n\nSOURCE=\"${SOURCE:-/srv/myapp-data}\"\nDEST=\"${DEST:-/srv/backups}\"\n\numask 077\n\n[[ -d \"$SOURCE\" ]] || {\n    echo \"Source directory does not exist\" >&2\n    exit 1\n}\n\nmkdir -p \"$DEST\"\n\nTIMESTAMP=\"$(date -u +%Y%m%dT%H%M%SZ)\"\nARCHIVE=\"$DEST/backup-$TIMESTAMP.tar.gz\"\nTEMP=\"$ARCHIVE.partial\"\n\ncleanup() {\n    rm -f -- \"$TEMP\"\n}\n\ntrap cleanup EXIT\n\n# Avoid concurrent backups.\nexec 9>\"$DEST/.backup.lock\"\n\nif ! flock -n 9; then\n    echo \"Another backup is running\" >&2\n    exit 1\nfi\n\necho \"Starting backup\"\n\ntar -czf \"$TEMP\" \\\n    -C \"$(dirname \"$SOURCE\")\" \\\n    \"$(basename \"$SOURCE\")\"\n\ngzip -t \"$TEMP\"\ntar -tzf \"$TEMP\" > /dev/null\n\nmv -- \"$TEMP\" \"$ARCHIVE\"\n\nsha256sum \"$ARCHIVE\" > \"$ARCHIVE.sha256\"\n\necho \"Backup created: $ARCHIVE\"\n```\n\n### What this script demonstrates\n\n- Configurable source and destination.\n- Directory validation.\n- Secure default file permissions.\n- Temporary archive creation.\n- Locking to prevent overlap.\n- Archive verification.\n- Cleanup after failure.\n- Checksum generation.\n\n### Verify the result\n\n```\nsha256sum -c backup-YYYYMMDDTHHMMSSZ.tar.gz.sha256\n```\n\nThen perform a restore into a temporary directory.\n\n**Important:** A successful checksum confirms agreement with the stored digest; it does not prove that live application data was backed up consistently.",
+      "html": "<h3 id=\"theory-15-production-project-2-automated-application-backup\">15. Production project 2 — Automated application backup</h3><p>This example creates a consistent archive of a <strong>static test directory</strong>.</p>\n<p>Do not use it directly for a live database that requires application-aware backup procedures.</p>\n<h4 id=\"theory-script\">Script</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>#!/usr/bin/env bash\nset -Eeuo pipefail\n\nSOURCE=&quot;${SOURCE:-/srv/myapp-data}&quot;\nDEST=&quot;${DEST:-/srv/backups}&quot;\n\numask 077\n\n[[ -d &quot;$SOURCE&quot; ]] || {\n    echo &quot;Source directory does not exist&quot; &gt;&amp;2\n    exit 1\n}\n\nmkdir -p &quot;$DEST&quot;\n\nTIMESTAMP=&quot;$(date -u +%Y%m%dT%H%M%SZ)&quot;\nARCHIVE=&quot;$DEST/backup-$TIMESTAMP.tar.gz&quot;\nTEMP=&quot;$ARCHIVE.partial&quot;\n\ncleanup() {\n    rm -f -- &quot;$TEMP&quot;\n}\n\ntrap cleanup EXIT\n\n# Avoid concurrent backups.\nexec 9&gt;&quot;$DEST/.backup.lock&quot;\n\nif ! flock -n 9; then\n    echo &quot;Another backup is running&quot; &gt;&amp;2\n    exit 1\nfi\n\necho &quot;Starting backup&quot;\n\ntar -czf &quot;$TEMP&quot; \\\n    -C &quot;$(dirname &quot;$SOURCE&quot;)&quot; \\\n    &quot;$(basename &quot;$SOURCE&quot;)&quot;\n\ngzip -t &quot;$TEMP&quot;\ntar -tzf &quot;$TEMP&quot; &gt; /dev/null\n\nmv -- &quot;$TEMP&quot; &quot;$ARCHIVE&quot;\n\nsha256sum &quot;$ARCHIVE&quot; &gt; &quot;$ARCHIVE.sha256&quot;\n\necho &quot;Backup created: $ARCHIVE&quot;\n</code></pre></figure>\n<h4 id=\"theory-what-this-script-demonstrates\">What this script demonstrates</h4><ul>\n<li>Configurable source and destination.</li>\n<li>Directory validation.</li>\n<li>Secure default file permissions.</li>\n<li>Temporary archive creation.</li>\n<li>Locking to prevent overlap.</li>\n<li>Archive verification.</li>\n<li>Cleanup after failure.</li>\n<li>Checksum generation.</li>\n</ul>\n<h4 id=\"theory-verify-the-result\">Verify the result</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sha256sum -c backup-YYYYMMDDTHHMMSSZ.tar.gz.sha256\n</code></pre></figure>\n<p>Then perform a restore into a temporary directory.</p>\n<p><strong>Important:</strong> A successful checksum confirms agreement with the stored digest; it does not prove that live application data was backed up consistently.</p>\n",
+      "headings": [
+        {
+          "id": "theory-15-production-project-2-automated-application-backup",
+          "label": "15. Production project 2 — Automated application backup",
+          "depth": 2
+        },
+        {
+          "id": "theory-script",
+          "label": "Script",
+          "depth": 3
+        },
+        {
+          "id": "theory-what-this-script-demonstrates",
+          "label": "What this script demonstrates",
+          "depth": 3
+        },
+        {
+          "id": "theory-verify-the-result",
+          "label": "Verify the result",
+          "depth": 3
+        }
+      ]
+    },
+    "scripting/masterclass/chapter-16": {
+      "markdown": "## 16. Production project 3 — Safe Docker deployment on EC2\n\nA deployment script should not immediately destroy the currently running container before confirming that a replacement is ready.\n\nA safer production approach includes:\n\n1. Acquiring a deployment lock.\n2. Determining the exact release version.\n3. Pulling an immutable image reference.\n4. Starting the candidate on a separate local port.\n5. Checking its health.\n6. Switching traffic through a reverse proxy or orchestrator.\n7. Monitoring the new release.\n8. Rolling back if validation fails.\n\n### Simplified deployment logic\n\n```\nGitHub Actions\n      |\n      v\nValidate deployment inputs\n      |\n      v\nAcquire deployment lock\n      |\n      v\nPull versioned Docker image\n      |\n      v\nStart candidate container\n      |\n      v\nHTTP health check\n      |\n      +---- Failure ---> Remove candidate, preserve old release\n      |\n      v\nSwitch reverse-proxy traffic\n      |\n      v\nVerify production endpoint\n      |\n      +---- Failure ---> Roll back traffic\n      |\n      v\nComplete deployment\n```\n\nFor a real production system, using a deployment controller, orchestrator, or an established blue-green deployment process is often safer than hand-building all traffic-switching logic in Bash.\n\n### Minimal deployment validation script\n\nThis script checks whether a container image exists locally and whether a candidate application responds successfully on a configured health endpoint.\n\n```\n#!/usr/bin/env bash\nset -Eeuo pipefail\n\nIMAGE=\"${1:?Usage: $0 IMAGE}\"\nHEALTH_URL=\"${2:-http://127.0.0.1:18000/health}\"\n\nif ! docker image inspect \"$IMAGE\" >/dev/null 2>&1; then\n    echo \"ERROR: Docker image not available: $IMAGE\" >&2\n    exit 1\nfi\n\necho \"Image available: $IMAGE\"\n\nif curl \\\n    --fail \\\n    --silent \\\n    --show-error \\\n    --connect-timeout 3 \\\n    --max-time 10 \\\n    \"$HEALTH_URL\" > /dev/null; then\n\n    echo \"Application health check passed\"\nelse\n    echo \"Application health check failed\" >&2\n    exit 1\nfi\n```\n\nThe script deliberately does not stop, remove, or replace production containers. It is a safe foundation for a larger deployment workflow.",
+      "html": "<h3 id=\"theory-16-production-project-3-safe-docker-deployment-on-ec2\">16. Production project 3 — Safe Docker deployment on EC2</h3><p>A deployment script should not immediately destroy the currently running container before confirming that a replacement is ready.</p>\n<p>A safer production approach includes:</p>\n<ol>\n<li>Acquiring a deployment lock.</li>\n<li>Determining the exact release version.</li>\n<li>Pulling an immutable image reference.</li>\n<li>Starting the candidate on a separate local port.</li>\n<li>Checking its health.</li>\n<li>Switching traffic through a reverse proxy or orchestrator.</li>\n<li>Monitoring the new release.</li>\n<li>Rolling back if validation fails.</li>\n</ol>\n<h4 id=\"theory-simplified-deployment-logic\">Simplified deployment logic</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>GitHub Actions\n      |\n      v\nValidate deployment inputs\n      |\n      v\nAcquire deployment lock\n      |\n      v\nPull versioned Docker image\n      |\n      v\nStart candidate container\n      |\n      v\nHTTP health check\n      |\n      +---- Failure ---&gt; Remove candidate, preserve old release\n      |\n      v\nSwitch reverse-proxy traffic\n      |\n      v\nVerify production endpoint\n      |\n      +---- Failure ---&gt; Roll back traffic\n      |\n      v\nComplete deployment\n</code></pre></figure>\n<p>For a real production system, using a deployment controller, orchestrator, or an established blue-green deployment process is often safer than hand-building all traffic-switching logic in Bash.</p>\n<h4 id=\"theory-minimal-deployment-validation-script\">Minimal deployment validation script</h4><p>This script checks whether a container image exists locally and whether a candidate application responds successfully on a configured health endpoint.</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>#!/usr/bin/env bash\nset -Eeuo pipefail\n\nIMAGE=&quot;${1:?Usage: $0 IMAGE}&quot;\nHEALTH_URL=&quot;${2:-http://127.0.0.1:18000/health}&quot;\n\nif ! docker image inspect &quot;$IMAGE&quot; &gt;/dev/null 2&gt;&amp;1; then\n    echo &quot;ERROR: Docker image not available: $IMAGE&quot; &gt;&amp;2\n    exit 1\nfi\n\necho &quot;Image available: $IMAGE&quot;\n\nif curl \\\n    --fail \\\n    --silent \\\n    --show-error \\\n    --connect-timeout 3 \\\n    --max-time 10 \\\n    &quot;$HEALTH_URL&quot; &gt; /dev/null; then\n\n    echo &quot;Application health check passed&quot;\nelse\n    echo &quot;Application health check failed&quot; &gt;&amp;2\n    exit 1\nfi\n</code></pre></figure>\n<p>The script deliberately does not stop, remove, or replace production containers. It is a safe foundation for a larger deployment workflow.</p>\n",
+      "headings": [
+        {
+          "id": "theory-16-production-project-3-safe-docker-deployment-on-ec2",
+          "label": "16. Production project 3 — Safe Docker deployment on EC2",
+          "depth": 2
+        },
+        {
+          "id": "theory-simplified-deployment-logic",
+          "label": "Simplified deployment logic",
+          "depth": 3
+        },
+        {
+          "id": "theory-minimal-deployment-validation-script",
+          "label": "Minimal deployment validation script",
+          "depth": 3
+        }
+      ]
+    },
+    "scripting/masterclass/chapter-17": {
+      "markdown": "## 17. Shell scripting in CI/CD pipelines\n\nGitHub Actions, Jenkins, GitLab CI, and other delivery systems frequently execute Bash scripts.\n\nA recommended project layout is:\n\n```\nmyapp/\n├── app/\n├── scripts/\n│   ├── test.sh\n│   ├── build.sh\n│   ├── deploy.sh\n│   └── health-check.sh\n├── tests/\n│   └── shell/\n└── .github/\n    └── workflows/\n        └── ci.yml\n```\n\nThe advantage is that the same tested scripts can run locally and in automation.\n\n### Example GitHub Actions workflow\n\n```\nname: Shell Script CI\n\non:\n  push:\n    branches: [main]\n  pull_request:\n\npermissions:\n  contents: read\n\njobs:\n  validate-scripts:\n    runs-on: ubuntu-latest\n\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v4\n\n      - name: Install analysis tools\n        run: |\n          sudo apt-get update\n          sudo apt-get install -y shellcheck\n\n      - name: Validate Bash syntax\n        run: |\n          find scripts -type f -name '*.sh' -print0 |\n          while IFS= read -r -d '' script; do\n            bash -n \"$script\"\n          done\n\n      - name: Run ShellCheck\n        run: |\n          find scripts -type f -name '*.sh' -print0 |\n          while IFS= read -r -d '' script; do\n            shellcheck \"$script\"\n          done\n```\n\nProduction workflows should pin third-party actions to reviewed commit SHAs where required by the organization's supply-chain security policy.\n\n### How Bash fits into DevOps\n\n| Technology     | Bash use case                          |\n| -------------- | -------------------------------------- |\n| Linux          | Administration and maintenance         |\n| Git            | Automation of repository operations    |\n| Docker         | Build and run orchestration            |\n| Kubernetes     | `kubectl`-based operational scripts    |\n| Terraform      | Preflight checks and CLI orchestration |\n| Ansible        | Supporting scripts and validation      |\n| GitHub Actions | CI/CD execution steps                  |\n| AWS CLI        | Cloud administration workflows         |\n| Monitoring     | Diagnostic and reporting scripts       |\n\nFor repeatable infrastructure configuration, Terraform or Ansible may be more appropriate than hundreds of imperative Bash commands.",
+      "html": "<h3 id=\"theory-17-shell-scripting-in-ci-cd-pipelines\">17. Shell scripting in CI/CD pipelines</h3><p>GitHub Actions, Jenkins, GitLab CI, and other delivery systems frequently execute Bash scripts.</p>\n<p>A recommended project layout is:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>myapp/\n├── app/\n├── scripts/\n│   ├── test.sh\n│   ├── build.sh\n│   ├── deploy.sh\n│   └── health-check.sh\n├── tests/\n│   └── shell/\n└── .github/\n    └── workflows/\n        └── ci.yml\n</code></pre></figure>\n<p>The advantage is that the same tested scripts can run locally and in automation.</p>\n<h4 id=\"theory-example-github-actions-workflow\">Example GitHub Actions workflow</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>name: Shell Script CI\n\non:\n  push:\n    branches: [main]\n  pull_request:\n\npermissions:\n  contents: read\n\njobs:\n  validate-scripts:\n    runs-on: ubuntu-latest\n\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v4\n\n      - name: Install analysis tools\n        run: |\n          sudo apt-get update\n          sudo apt-get install -y shellcheck\n\n      - name: Validate Bash syntax\n        run: |\n          find scripts -type f -name &#39;*.sh&#39; -print0 |\n          while IFS= read -r -d &#39;&#39; script; do\n            bash -n &quot;$script&quot;\n          done\n\n      - name: Run ShellCheck\n        run: |\n          find scripts -type f -name &#39;*.sh&#39; -print0 |\n          while IFS= read -r -d &#39;&#39; script; do\n            shellcheck &quot;$script&quot;\n          done\n</code></pre></figure>\n<p>Production workflows should pin third-party actions to reviewed commit SHAs where required by the organization&#39;s supply-chain security policy.</p>\n<h4 id=\"theory-how-bash-fits-into-devops\">How Bash fits into DevOps</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Technology</th>\n<th>Bash use case</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Linux</td>\n<td>Administration and maintenance</td>\n</tr>\n<tr>\n<td>Git</td>\n<td>Automation of repository operations</td>\n</tr>\n<tr>\n<td>Docker</td>\n<td>Build and run orchestration</td>\n</tr>\n<tr>\n<td>Kubernetes</td>\n<td><code>kubectl</code>-based operational scripts</td>\n</tr>\n<tr>\n<td>Terraform</td>\n<td>Preflight checks and CLI orchestration</td>\n</tr>\n<tr>\n<td>Ansible</td>\n<td>Supporting scripts and validation</td>\n</tr>\n<tr>\n<td>GitHub Actions</td>\n<td>CI/CD execution steps</td>\n</tr>\n<tr>\n<td>AWS CLI</td>\n<td>Cloud administration workflows</td>\n</tr>\n<tr>\n<td>Monitoring</td>\n<td>Diagnostic and reporting scripts</td>\n</tr>\n</tbody></table>\n</div>\n<p>For repeatable infrastructure configuration, Terraform or Ansible may be more appropriate than hundreds of imperative Bash commands.</p>\n",
+      "headings": [
+        {
+          "id": "theory-17-shell-scripting-in-ci-cd-pipelines",
+          "label": "17. Shell scripting in CI/CD pipelines",
+          "depth": 2
+        },
+        {
+          "id": "theory-example-github-actions-workflow",
+          "label": "Example GitHub Actions workflow",
+          "depth": 3
+        },
+        {
+          "id": "theory-how-bash-fits-into-devops",
+          "label": "How Bash fits into DevOps",
+          "depth": 3
+        }
+      ]
+    },
+    "scripting/masterclass/chapter-18": {
+      "markdown": "## 18. Troubleshooting shell scripting problems\n\n| Symptom                           | Likely cause                                   | How to diagnose                       |\n| --------------------------------- | ---------------------------------------------- | ------------------------------------- |\n| `Permission denied`               | Missing execute bit or filesystem restrictions | `ls -l`, `mount`, `namei -l`          |\n| `command not found`               | Wrong PATH or missing program                  | `command -v`, `echo \"$PATH\"`          |\n| `bad interpreter`                 | Incorrect shebang or Windows line endings      | `head -n 1`, `file script.sh`         |\n| `unbound variable`                | Unset variable with `set -u`                   | Inspect variable assignments          |\n| Script exits unexpectedly         | `set -e` behavior or nonzero exit              | `bash -x`, explicit status checks     |\n| Works manually but not in cron    | Environment or working directory differs       | Inspect cron and script logs          |\n| Output contains unexpected spaces | Unquoted expansions                            | ShellCheck                            |\n| Backup silently fails             | Incorrect error handling                       | Inspect exit codes and restore output |\n| Two copies interfere              | Missing concurrency controls                   | `flock`, process inspection           |\n| Script hangs                      | Unbounded external command                     | `timeout`, network diagnostics        |\n\n### Example: Windows line endings\n\nA script created on Windows may contain CRLF line endings.\n\nLinux can report:\n\n```\n/usr/bin/env: 'bash\\r': No such file or directory\n```\n\nInspect:\n\n```\nfile script.sh\n```\n\nConvert using `dos2unix` if installed:\n\n```\ndos2unix script.sh\n```\n\nOr use a controlled editor configured for LF line endings.\n\n### Example: Wrong working directory\n\nThis is fragile:\n\n```\ncat config.txt\n```\n\nIt assumes the script starts from the correct directory.\n\nA Bash script can determine its own directory:\n\n```\nSCRIPT_DIR=\"$(cd -- \"$(dirname -- \"${BASH_SOURCE[0]}\")\" && pwd)\"\n```\n\nThen:\n\n```\ncat \"$SCRIPT_DIR/config.txt\"\n```\n\nFor scripts that may be called through symbolic links, additional path-resolution handling may be necessary.\n\n### A production root-cause-analysis process\n\nWhen a script fails:\n\n1. Identify the exact command and error.\n2. Record the script version and execution environment.\n3. Check the user's permissions and working directory.\n4. Inspect inputs, paths, and variables.\n5. Reproduce in a safe test environment.\n6. Identify the first failing operation.\n7. Fix the underlying cause.\n8. Add a regression test.\n9. Verify recovery and document prevention.",
+      "html": "<h3 id=\"theory-18-troubleshooting-shell-scripting-problems\">18. Troubleshooting shell scripting problems</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Symptom</th>\n<th>Likely cause</th>\n<th>How to diagnose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>Permission denied</code></td>\n<td>Missing execute bit or filesystem restrictions</td>\n<td><code>ls -l</code>, <code>mount</code>, <code>namei -l</code></td>\n</tr>\n<tr>\n<td><code>command not found</code></td>\n<td>Wrong PATH or missing program</td>\n<td><code>command -v</code>, <code>echo &quot;$PATH&quot;</code></td>\n</tr>\n<tr>\n<td><code>bad interpreter</code></td>\n<td>Incorrect shebang or Windows line endings</td>\n<td><code>head -n 1</code>, <code>file script.sh</code></td>\n</tr>\n<tr>\n<td><code>unbound variable</code></td>\n<td>Unset variable with <code>set -u</code></td>\n<td>Inspect variable assignments</td>\n</tr>\n<tr>\n<td>Script exits unexpectedly</td>\n<td><code>set -e</code> behavior or nonzero exit</td>\n<td><code>bash -x</code>, explicit status checks</td>\n</tr>\n<tr>\n<td>Works manually but not in cron</td>\n<td>Environment or working directory differs</td>\n<td>Inspect cron and script logs</td>\n</tr>\n<tr>\n<td>Output contains unexpected spaces</td>\n<td>Unquoted expansions</td>\n<td>ShellCheck</td>\n</tr>\n<tr>\n<td>Backup silently fails</td>\n<td>Incorrect error handling</td>\n<td>Inspect exit codes and restore output</td>\n</tr>\n<tr>\n<td>Two copies interfere</td>\n<td>Missing concurrency controls</td>\n<td><code>flock</code>, process inspection</td>\n</tr>\n<tr>\n<td>Script hangs</td>\n<td>Unbounded external command</td>\n<td><code>timeout</code>, network diagnostics</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-example-windows-line-endings\">Example: Windows line endings</h4><p>A script created on Windows may contain CRLF line endings.</p>\n<p>Linux can report:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/usr/bin/env: &#39;bash\\r&#39;: No such file or directory\n</code></pre></figure>\n<p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>file script.sh\n</code></pre></figure>\n<p>Convert using <code>dos2unix</code> if installed:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>dos2unix script.sh\n</code></pre></figure>\n<p>Or use a controlled editor configured for LF line endings.</p>\n<h4 id=\"theory-example-wrong-working-directory\">Example: Wrong working directory</h4><p>This is fragile:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat config.txt\n</code></pre></figure>\n<p>It assumes the script starts from the correct directory.</p>\n<p>A Bash script can determine its own directory:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>SCRIPT_DIR=&quot;$(cd -- &quot;$(dirname -- &quot;${BASH_SOURCE[0]}&quot;)&quot; &amp;&amp; pwd)&quot;\n</code></pre></figure>\n<p>Then:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat &quot;$SCRIPT_DIR/config.txt&quot;\n</code></pre></figure>\n<p>For scripts that may be called through symbolic links, additional path-resolution handling may be necessary.</p>\n<h4 id=\"theory-a-production-root-cause-analysis-process\">A production root-cause-analysis process</h4><p>When a script fails:</p>\n<ol>\n<li>Identify the exact command and error.</li>\n<li>Record the script version and execution environment.</li>\n<li>Check the user&#39;s permissions and working directory.</li>\n<li>Inspect inputs, paths, and variables.</li>\n<li>Reproduce in a safe test environment.</li>\n<li>Identify the first failing operation.</li>\n<li>Fix the underlying cause.</li>\n<li>Add a regression test.</li>\n<li>Verify recovery and document prevention.</li>\n</ol>\n",
+      "headings": [
+        {
+          "id": "theory-18-troubleshooting-shell-scripting-problems",
+          "label": "18. Troubleshooting shell scripting problems",
+          "depth": 2
+        },
+        {
+          "id": "theory-example-windows-line-endings",
+          "label": "Example: Windows line endings",
+          "depth": 3
+        },
+        {
+          "id": "theory-example-wrong-working-directory",
+          "label": "Example: Wrong working directory",
+          "depth": 3
+        },
+        {
+          "id": "theory-a-production-root-cause-analysis-process",
+          "label": "A production root-cause-analysis process",
+          "depth": 3
+        }
+      ]
+    },
+    "scripting/masterclass/chapter-19": {
+      "markdown": "## 19. Hands-on shell scripting lab tracker\n\n**Shell scripting lab progress**\n\n0/45 tasks\n\nLab 1 — Bash fundamentals\n\nCreate and execute a Bash script\n\nUnderstand shebangs and executable permissions\n\nDisplay user, hostname, and date\n\nCompare executing and sourcing scripts\n\nCheck script exit status\n\nLab 2 — Variables and input\n\nCreate and expand variables\n\nCompare single and double quotes\n\nUse command substitution\n\nRead user input\n\nValidate required variables\n\nLab 3 — Conditions and loops\n\nCreate if/elif/else logic\n\nWrite numeric and string comparisons\n\nCheck files and directories\n\nWrite for and while loops\n\nProcess a file line by line\n\nLab 4 — Functions and arrays\n\nWrite reusable functions\n\nUse function arguments and local variables\n\nCreate an indexed array\n\nCreate an associative array\n\nProcess arrays with correct quoting\n\nLab 5 — Arguments and error handling\n\nRead positional arguments\n\nImplement getopts\n\nUse meaningful exit codes\n\nImplement cleanup traps\n\nHandle expected failures explicitly\n\nLab 6 — Files and processes\n\nUse grep, sed, and awk\n\nParse JSON using jq\n\nWork with stdout and stderr\n\nLaunch and wait for background jobs\n\nPrevent overlap with flock\n\nLab 7 — Production automation\n\nBuild a server health monitor\n\nCreate an automated backup script\n\nVerify backup integrity\n\nCreate a deployment preflight script\n\nSchedule a script with systemd or cron\n\nLab 8 — Testing and security\n\nRun bash -n\n\nRun ShellCheck\n\nUse bash -x safely\n\nReview unsafe variable expansion\n\nTest failure and recovery paths\n\nLab 9 — DevOps capstone\n\nBuild a scripts/ repository structure\n\nCreate a GitHub Actions validation workflow\n\nRun scripts on a disposable EC2 instance\n\nCollect logs and verify exit statuses\n\nDocument a runbook and rollback procedure\n\nOpen next practical lab",
+      "html": "<h3 id=\"theory-19-hands-on-shell-scripting-lab-tracker\">19. Hands-on shell scripting lab tracker</h3><p><strong>Shell scripting lab progress</strong></p>\n<p>0/45 tasks</p>\n<p>Lab 1 — Bash fundamentals</p>\n<p>Create and execute a Bash script</p>\n<p>Understand shebangs and executable permissions</p>\n<p>Display user, hostname, and date</p>\n<p>Compare executing and sourcing scripts</p>\n<p>Check script exit status</p>\n<p>Lab 2 — Variables and input</p>\n<p>Create and expand variables</p>\n<p>Compare single and double quotes</p>\n<p>Use command substitution</p>\n<p>Read user input</p>\n<p>Validate required variables</p>\n<p>Lab 3 — Conditions and loops</p>\n<p>Create if/elif/else logic</p>\n<p>Write numeric and string comparisons</p>\n<p>Check files and directories</p>\n<p>Write for and while loops</p>\n<p>Process a file line by line</p>\n<p>Lab 4 — Functions and arrays</p>\n<p>Write reusable functions</p>\n<p>Use function arguments and local variables</p>\n<p>Create an indexed array</p>\n<p>Create an associative array</p>\n<p>Process arrays with correct quoting</p>\n<p>Lab 5 — Arguments and error handling</p>\n<p>Read positional arguments</p>\n<p>Implement getopts</p>\n<p>Use meaningful exit codes</p>\n<p>Implement cleanup traps</p>\n<p>Handle expected failures explicitly</p>\n<p>Lab 6 — Files and processes</p>\n<p>Use grep, sed, and awk</p>\n<p>Parse JSON using jq</p>\n<p>Work with stdout and stderr</p>\n<p>Launch and wait for background jobs</p>\n<p>Prevent overlap with flock</p>\n<p>Lab 7 — Production automation</p>\n<p>Build a server health monitor</p>\n<p>Create an automated backup script</p>\n<p>Verify backup integrity</p>\n<p>Create a deployment preflight script</p>\n<p>Schedule a script with systemd or cron</p>\n<p>Lab 8 — Testing and security</p>\n<p>Run bash -n</p>\n<p>Run ShellCheck</p>\n<p>Use bash -x safely</p>\n<p>Review unsafe variable expansion</p>\n<p>Test failure and recovery paths</p>\n<p>Lab 9 — DevOps capstone</p>\n<p>Build a scripts/ repository structure</p>\n<p>Create a GitHub Actions validation workflow</p>\n<p>Run scripts on a disposable EC2 instance</p>\n<p>Collect logs and verify exit statuses</p>\n<p>Document a runbook and rollback procedure</p>\n<p>Open next practical lab</p>\n",
+      "headings": [
+        {
+          "id": "theory-19-hands-on-shell-scripting-lab-tracker",
+          "label": "19. Hands-on shell scripting lab tracker",
+          "depth": 2
+        }
+      ]
+    },
+    "scripting/masterclass/chapter-20": {
+      "markdown": "## 20. Shell scripting interview questions\n\nSelect each question to reveal the answer.\n\n01What is shell scripting?\n\n02What is the difference between Bash and sh?\n\n03What is a shebang?\n\n04What is the difference between source and bash script.sh?\n\n05What is the difference between $@ and $\\*?\n\n06What is $?\n\n07What does set -e do?\n\n08What is pipefail?\n\n09Why quote variables?\n\n10What is command substitution?\n\n11What is the difference between return and exit?\n\n12What is an associative array?\n\n13What does trap do?\n\n14What is flock?\n\n15How do you debug a Bash script?\n\n16Why might Bash scripts fail in cron?\n\n17What is idempotency?\n\n18When should you prefer Python over Bash?\n\n19How do you secure Bash automation?\n\n20How do you make a deployment script production-ready?",
+      "html": "<h3 id=\"theory-20-shell-scripting-interview-questions\">20. Shell scripting interview questions</h3><p>Select each question to reveal the answer.</p>\n<p>01What is shell scripting?</p>\n<p>02What is the difference between Bash and sh?</p>\n<p>03What is a shebang?</p>\n<p>04What is the difference between source and bash script.sh?</p>\n<p>05What is the difference between $@ and $*?</p>\n<p>06What is $?</p>\n<p>07What does set -e do?</p>\n<p>08What is pipefail?</p>\n<p>09Why quote variables?</p>\n<p>10What is command substitution?</p>\n<p>11What is the difference between return and exit?</p>\n<p>12What is an associative array?</p>\n<p>13What does trap do?</p>\n<p>14What is flock?</p>\n<p>15How do you debug a Bash script?</p>\n<p>16Why might Bash scripts fail in cron?</p>\n<p>17What is idempotency?</p>\n<p>18When should you prefer Python over Bash?</p>\n<p>19How do you secure Bash automation?</p>\n<p>20How do you make a deployment script production-ready?</p>\n",
+      "headings": [
+        {
+          "id": "theory-20-shell-scripting-interview-questions",
+          "label": "20. Shell scripting interview questions",
+          "depth": 2
+        }
+      ]
+    },
+    "scripting/masterclass/chapter-21": {
+      "markdown": "## 21. Essential command reference\n\n| Command or syntax          | Purpose                       |\n| -------------------------- | ----------------------------- |\n| `bash script.sh`           | Run with Bash                 |\n| `chmod +x script.sh`       | Mark executable               |\n| `./script.sh`              | Execute using shebang         |\n| `source file`              | Execute in current shell      |\n| `VAR=value`                | Assign variable               |\n| `export VAR=value`         | Export variable               |\n| `$(command)`               | Command substitution          |\n| `$((expression))`          | Arithmetic expansion          |\n| `read -r`                  | Read input                    |\n| `[[ condition ]]`          | Bash conditional test         |\n| `(( expression ))`         | Arithmetic evaluation         |\n| `if`, `elif`, `else`       | Branching                     |\n| `case`                     | Multiple-choice branching     |\n| `for`, `while`, `until`    | Loops                         |\n| `function_name() { ...; }` | Function definition           |\n| `local`                    | Function-local variable       |\n| `\"$@\"`                     | Preserve positional arguments |\n| `getopts`                  | Parse short flags             |\n| `exit`                     | Terminate with status         |\n| `trap`                     | Install signal/event handlers |\n| `set -Eeuo pipefail`       | Defensive execution settings  |\n| `flock`                    | Advisory process locking      |\n| `timeout`                  | Bound command execution time  |\n| `bash -n`                  | Syntax check                  |\n| `bash -x`                  | Trace execution               |\n| `shellcheck`               | Static analysis               |\n| `shfmt`                    | Format shell scripts          |",
+      "html": "<h3 id=\"theory-21-essential-command-reference\">21. Essential command reference</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Command or syntax</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>bash script.sh</code></td>\n<td>Run with Bash</td>\n</tr>\n<tr>\n<td><code>chmod +x script.sh</code></td>\n<td>Mark executable</td>\n</tr>\n<tr>\n<td><code>./script.sh</code></td>\n<td>Execute using shebang</td>\n</tr>\n<tr>\n<td><code>source file</code></td>\n<td>Execute in current shell</td>\n</tr>\n<tr>\n<td><code>VAR=value</code></td>\n<td>Assign variable</td>\n</tr>\n<tr>\n<td><code>export VAR=value</code></td>\n<td>Export variable</td>\n</tr>\n<tr>\n<td><code>$(command)</code></td>\n<td>Command substitution</td>\n</tr>\n<tr>\n<td><code>$((expression))</code></td>\n<td>Arithmetic expansion</td>\n</tr>\n<tr>\n<td><code>read -r</code></td>\n<td>Read input</td>\n</tr>\n<tr>\n<td><code>[[ condition ]]</code></td>\n<td>Bash conditional test</td>\n</tr>\n<tr>\n<td><code>(( expression ))</code></td>\n<td>Arithmetic evaluation</td>\n</tr>\n<tr>\n<td><code>if</code>, <code>elif</code>, <code>else</code></td>\n<td>Branching</td>\n</tr>\n<tr>\n<td><code>case</code></td>\n<td>Multiple-choice branching</td>\n</tr>\n<tr>\n<td><code>for</code>, <code>while</code>, <code>until</code></td>\n<td>Loops</td>\n</tr>\n<tr>\n<td><code>function_name() { ...; }</code></td>\n<td>Function definition</td>\n</tr>\n<tr>\n<td><code>local</code></td>\n<td>Function-local variable</td>\n</tr>\n<tr>\n<td><code>&quot;$@&quot;</code></td>\n<td>Preserve positional arguments</td>\n</tr>\n<tr>\n<td><code>getopts</code></td>\n<td>Parse short flags</td>\n</tr>\n<tr>\n<td><code>exit</code></td>\n<td>Terminate with status</td>\n</tr>\n<tr>\n<td><code>trap</code></td>\n<td>Install signal/event handlers</td>\n</tr>\n<tr>\n<td><code>set -Eeuo pipefail</code></td>\n<td>Defensive execution settings</td>\n</tr>\n<tr>\n<td><code>flock</code></td>\n<td>Advisory process locking</td>\n</tr>\n<tr>\n<td><code>timeout</code></td>\n<td>Bound command execution time</td>\n</tr>\n<tr>\n<td><code>bash -n</code></td>\n<td>Syntax check</td>\n</tr>\n<tr>\n<td><code>bash -x</code></td>\n<td>Trace execution</td>\n</tr>\n<tr>\n<td><code>shellcheck</code></td>\n<td>Static analysis</td>\n</tr>\n<tr>\n<td><code>shfmt</code></td>\n<td>Format shell scripts</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-21-essential-command-reference",
+          "label": "21. Essential command reference",
+          "depth": 2
+        }
+      ]
+    },
+    "scripting/masterclass/chapter-22": {
+      "markdown": "## 22. Final capstone — Production Linux automation toolkit\n\nBuild a Git repository containing a collection of reusable Bash automation scripts.\n\n```\nlinux-automation/\n├── scripts/\n│   ├── system-info.sh\n│   ├── disk-monitor.sh\n│   ├── service-check.sh\n│   ├── backup.sh\n│   ├── backup-verify.sh\n│   ├── deploy-preflight.sh\n│   └── cleanup.sh\n├── config/\n│   └── example.env\n├── tests/\n│   └── shell/\n├── .github/\n│   └── workflows/\n│       └── validate.yml\n├── .shellcheckrc\n└── README.md\n```\n\n### Capstone requirements\n\nYour scripts should support configuration through arguments or environment variables, reject invalid input, use the minimum required privileges, handle errors reliably, emit useful logs, avoid unsafe concurrent execution, and provide verifiable outputs.\n\nThe GitHub Actions workflow should run syntax checks, static analysis, and automated tests before changes are accepted.\n\nDeploy the toolkit to a disposable EC2 instance and demonstrate that a scheduled task can run successfully, handle a simulated failure, and provide diagnostic evidence.\n\n### What you should be able to do after Module 15\n\nYou are ready for practical DevOps shell scripting when you can independently build an automation script that:\n\n- Accepts configuration safely.\n- Validates system prerequisites.\n- Handles expected and unexpected failures.\n- Avoids accidentally destructive operations.\n- Can be tested without production access.\n- Produces meaningful exit codes and logs.\n- Runs consistently from cron, systemd, or CI/CD.\n- Is understandable and maintainable by another engineer.\n\n**Key engineering principle:** The goal of shell scripting is not to automate as many commands as possible. It is to make operational work predictable, repeatable, testable, and safe.\n\n**Next module: Module 16 — Linux Performance Monitoring & Troubleshooting** — CPU, RAM, swap, disk I/O, network performance, `top`, `htop`, `vmstat`, `iostat`, `sar`, `pidstat`, `lsof`, bottleneck identification, and production incident root-cause analysis.",
+      "html": "<h3 id=\"theory-22-final-capstone-production-linux-automation-toolkit\">22. Final capstone — Production Linux automation toolkit</h3><p>Build a Git repository containing a collection of reusable Bash automation scripts.</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>linux-automation/\n├── scripts/\n│   ├── system-info.sh\n│   ├── disk-monitor.sh\n│   ├── service-check.sh\n│   ├── backup.sh\n│   ├── backup-verify.sh\n│   ├── deploy-preflight.sh\n│   └── cleanup.sh\n├── config/\n│   └── example.env\n├── tests/\n│   └── shell/\n├── .github/\n│   └── workflows/\n│       └── validate.yml\n├── .shellcheckrc\n└── README.md\n</code></pre></figure>\n<h4 id=\"theory-capstone-requirements\">Capstone requirements</h4><p>Your scripts should support configuration through arguments or environment variables, reject invalid input, use the minimum required privileges, handle errors reliably, emit useful logs, avoid unsafe concurrent execution, and provide verifiable outputs.</p>\n<p>The GitHub Actions workflow should run syntax checks, static analysis, and automated tests before changes are accepted.</p>\n<p>Deploy the toolkit to a disposable EC2 instance and demonstrate that a scheduled task can run successfully, handle a simulated failure, and provide diagnostic evidence.</p>\n<h4 id=\"theory-what-you-should-be-able-to-do-after-module-15\">What you should be able to do after Module 15</h4><p>You are ready for practical DevOps shell scripting when you can independently build an automation script that:</p>\n<ul>\n<li>Accepts configuration safely.</li>\n<li>Validates system prerequisites.</li>\n<li>Handles expected and unexpected failures.</li>\n<li>Avoids accidentally destructive operations.</li>\n<li>Can be tested without production access.</li>\n<li>Produces meaningful exit codes and logs.</li>\n<li>Runs consistently from cron, systemd, or CI/CD.</li>\n<li>Is understandable and maintainable by another engineer.</li>\n</ul>\n<p><strong>Key engineering principle:</strong> The goal of shell scripting is not to automate as many commands as possible. It is to make operational work predictable, repeatable, testable, and safe.</p>\n<p><strong>Next module: Module 16 — Linux Performance Monitoring &amp; Troubleshooting</strong> — CPU, RAM, swap, disk I/O, network performance, <code>top</code>, <code>htop</code>, <code>vmstat</code>, <code>iostat</code>, <code>sar</code>, <code>pidstat</code>, <code>lsof</code>, bottleneck identification, and production incident root-cause analysis.</p>\n",
+      "headings": [
+        {
+          "id": "theory-22-final-capstone-production-linux-automation-toolkit",
+          "label": "22. Final capstone — Production Linux automation toolkit",
+          "depth": 2
+        },
+        {
+          "id": "theory-capstone-requirements",
+          "label": "Capstone requirements",
+          "depth": 3
+        },
+        {
+          "id": "theory-what-you-should-be-able-to-do-after-module-15",
+          "label": "What you should be able to do after Module 15",
+          "depth": 3
+        }
+      ]
+    }
+  }
+}

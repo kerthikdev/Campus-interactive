@@ -43,3 +43,14 @@ test('Basics kernel protection identifies the backup scene as a separate illustr
   assert.equal(frame.metrics.cmd, 'No shell command');
   assert.match(frame.panels[0].lines.at(-1), /Separate illustration: backup traffic/);
 });
+
+test('the learner sees a successful kernel example before the existing mistake', async () => {
+  const { withConceptOpening } = await import('../src/practice/learn-opening.js');
+  const overview = steps[0];
+  const view = withConceptOpening(overview, 'basics', 0);
+  assert.equal(view.openingPreview.metrics.result.tone, 'good');
+  assert.equal(view.reveal[0].metrics.result.tone, 'bad');
+  assert.match(view.reveal[0].caption, /Common mistake/);
+  assert.equal(view.beatLabels.length, view.reveal.length + 1);
+  assert.equal(withConceptOpening(steps[1], 'basics', 1), steps[1]);
+});

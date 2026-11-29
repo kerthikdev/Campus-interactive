@@ -1,0 +1,581 @@
+{
+  "parts": [
+    {
+      "id": "scheduling-masterclass",
+      "title": "Linux Administration Masterclass",
+      "topics": [
+        {
+          "route": "scheduling/masterclass/overview",
+          "title": "Linux Administration Masterclass — Module 16: Job Scheduling",
+          "minutes": 1
+        },
+        {
+          "route": "scheduling/masterclass/objectives",
+          "title": "What you will learn",
+          "minutes": 2
+        },
+        {
+          "route": "scheduling/masterclass/chapter-1",
+          "title": "1. Job scheduling fundamentals",
+          "minutes": 2
+        },
+        {
+          "route": "scheduling/masterclass/chapter-2",
+          "title": "2. Cron — Recurring job scheduling",
+          "minutes": 2
+        },
+        {
+          "route": "scheduling/masterclass/chapter-3",
+          "title": "3. Interactive cron schedule builder",
+          "minutes": 1
+        },
+        {
+          "route": "scheduling/masterclass/chapter-4",
+          "title": "4. One-time scheduling with `at`",
+          "minutes": 1
+        },
+        {
+          "route": "scheduling/masterclass/chapter-5",
+          "title": "5. Anacron — Handling missed recurring jobs",
+          "minutes": 2
+        },
+        {
+          "route": "scheduling/masterclass/chapter-6",
+          "title": "6. systemd timers — Production-oriented scheduling",
+          "minutes": 3
+        },
+        {
+          "route": "scheduling/masterclass/chapter-7",
+          "title": "7. Scheduling dependencies and execution order",
+          "minutes": 2
+        },
+        {
+          "route": "scheduling/masterclass/chapter-8",
+          "title": "8. Preventing duplicate executions",
+          "minutes": 2
+        },
+        {
+          "route": "scheduling/masterclass/chapter-9",
+          "title": "9. Error handling and retry strategies",
+          "minutes": 2
+        },
+        {
+          "route": "scheduling/masterclass/chapter-10",
+          "title": "10. Job logging and monitoring",
+          "minutes": 2
+        },
+        {
+          "route": "scheduling/masterclass/chapter-11",
+          "title": "11. Cron environment, permissions, and security",
+          "minutes": 2
+        },
+        {
+          "route": "scheduling/masterclass/chapter-12",
+          "title": "12. Production project — Automated EC2 maintenance",
+          "minutes": 3
+        },
+        {
+          "route": "scheduling/masterclass/chapter-13",
+          "title": "13. Production troubleshooting scenarios",
+          "minutes": 2
+        },
+        {
+          "route": "scheduling/masterclass/chapter-14",
+          "title": "14. Hands-on job scheduling labs",
+          "minutes": 2
+        },
+        {
+          "route": "scheduling/masterclass/chapter-15",
+          "title": "15. Job scheduling interview questions",
+          "minutes": 1
+        },
+        {
+          "route": "scheduling/masterclass/chapter-16",
+          "title": "16. Essential command reference",
+          "minutes": 1
+        },
+        {
+          "route": "scheduling/masterclass/chapter-17",
+          "title": "17. Final capstone — Production-ready Linux job scheduler",
+          "minutes": 2
+        }
+      ]
+    }
+  ],
+  "pages": {
+    "scheduling/masterclass/overview": {
+      "markdown": "# Linux Administration Masterclass — Module 16: Job Scheduling\n\nBeginner → Intermediate → Advanced → Production DevOps / Cloud / SRE\n\n**Job scheduling** is the process of automatically executing Linux commands, scripts, maintenance operations, and application workloads at predefined times, intervals, or system events.\n\nIn Module 13, we introduced cron, `at`, and basic task management. In Module 16, we will go deeper into **production scheduling, systemd timers, Anacron, job dependencies, concurrency control, failure handling, automation, and monitoring**.\n\nThe goal is to move from *“I know how to schedule a command”* to *“I can design, operate, troubleshoot, and secure a reliable automated job.”*",
+      "html": "<h3 id=\"theory-linux-administration-masterclass-module-16-job-scheduling\">Linux Administration Masterclass — Module 16: Job Scheduling</h3><p>Beginner → Intermediate → Advanced → Production DevOps / Cloud / SRE</p>\n<p><strong>Job scheduling</strong> is the process of automatically executing Linux commands, scripts, maintenance operations, and application workloads at predefined times, intervals, or system events.</p>\n<p>In Module 13, we introduced cron, <code>at</code>, and basic task management. In Module 16, we will go deeper into <strong>production scheduling, systemd timers, Anacron, job dependencies, concurrency control, failure handling, automation, and monitoring</strong>.</p>\n<p>The goal is to move from <em>“I know how to schedule a command”</em> to <em>“I can design, operate, troubleshoot, and secure a reliable automated job.”</em></p>\n",
+      "headings": [
+        {
+          "id": "theory-linux-administration-masterclass-module-16-job-scheduling",
+          "label": "Linux Administration Masterclass — Module 16: Job Scheduling",
+          "depth": 1
+        }
+      ]
+    },
+    "scheduling/masterclass/objectives": {
+      "markdown": "## What you will learn\n\n| Section | Topic                        | Production outcome                                   |\n| ------- | ---------------------------- | ---------------------------------------------------- |\n| 1       | Job scheduling fundamentals  | Select the right scheduling mechanism                |\n| 2       | Cron and crontab             | Configure recurring automation                       |\n| 3       | Cron expressions             | Design accurate schedules                            |\n| 4       | One-time jobs with `at`      | Schedule future operations                           |\n| 5       | Anacron                      | Handle periodic jobs on machines that may be offline |\n| 6       | systemd timers               | Build service-managed automation                     |\n| 7       | Job dependencies             | Control execution order                              |\n| 8       | Concurrency and locking      | Prevent duplicate execution                          |\n| 9       | Error handling and retries   | Recover from transient failures                      |\n| 10      | Job logging and monitoring   | Detect missing and failed runs                       |\n| 11      | Security and configuration   | Run with least privilege                             |\n| 12      | Production projects          | Backups, health checks, maintenance                  |\n| 13      | Troubleshooting              | Diagnose scheduling incidents                        |\n| 14      | Hands-on labs and interviews | Validate practical understanding                     |",
+      "html": "<h3 id=\"theory-what-you-will-learn\">What you will learn</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Section</th>\n<th>Topic</th>\n<th>Production outcome</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>1</td>\n<td>Job scheduling fundamentals</td>\n<td>Select the right scheduling mechanism</td>\n</tr>\n<tr>\n<td>2</td>\n<td>Cron and crontab</td>\n<td>Configure recurring automation</td>\n</tr>\n<tr>\n<td>3</td>\n<td>Cron expressions</td>\n<td>Design accurate schedules</td>\n</tr>\n<tr>\n<td>4</td>\n<td>One-time jobs with <code>at</code></td>\n<td>Schedule future operations</td>\n</tr>\n<tr>\n<td>5</td>\n<td>Anacron</td>\n<td>Handle periodic jobs on machines that may be offline</td>\n</tr>\n<tr>\n<td>6</td>\n<td>systemd timers</td>\n<td>Build service-managed automation</td>\n</tr>\n<tr>\n<td>7</td>\n<td>Job dependencies</td>\n<td>Control execution order</td>\n</tr>\n<tr>\n<td>8</td>\n<td>Concurrency and locking</td>\n<td>Prevent duplicate execution</td>\n</tr>\n<tr>\n<td>9</td>\n<td>Error handling and retries</td>\n<td>Recover from transient failures</td>\n</tr>\n<tr>\n<td>10</td>\n<td>Job logging and monitoring</td>\n<td>Detect missing and failed runs</td>\n</tr>\n<tr>\n<td>11</td>\n<td>Security and configuration</td>\n<td>Run with least privilege</td>\n</tr>\n<tr>\n<td>12</td>\n<td>Production projects</td>\n<td>Backups, health checks, maintenance</td>\n</tr>\n<tr>\n<td>13</td>\n<td>Troubleshooting</td>\n<td>Diagnose scheduling incidents</td>\n</tr>\n<tr>\n<td>14</td>\n<td>Hands-on labs and interviews</td>\n<td>Validate practical understanding</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-what-you-will-learn",
+          "label": "What you will learn",
+          "depth": 2
+        }
+      ]
+    },
+    "scheduling/masterclass/chapter-1": {
+      "markdown": "## 1. Job scheduling fundamentals\n\nA scheduled job has several components.\n\n```\n                    SCHEDULER\n                        |\n           Cron / systemd / at / Anacron\n                        |\n                        v\n                  Time or event\n                        |\n                        v\n                Execution identity\n               (user / permissions)\n                        |\n                        v\n                 Script or command\n                        |\n             +----------+----------+\n             |                     |\n           Success               Failure\n             |                     |\n             v                     v\n       Verify result          Log and alert\n             |                     |\n             +----------+----------+\n                        |\n                        v\n                 Monitoring system\n```\n\n### 1.1 Examples from real companies\n\n| Use case                    | Frequency       | Importance              |\n| --------------------------- | --------------- | ----------------------- |\n| Application database backup | Every hour      | Data recovery           |\n| Server health report        | Every 5 minutes | Visibility              |\n| EBS snapshot creation       | Daily           | Infrastructure recovery |\n| Log cleanup                 | Daily           | Storage management      |\n| Certificate renewal         | Periodic        | Service availability    |\n| Inventory synchronization   | Hourly          | Business operations     |\n| Monthly billing calculation | Monthly         | Financial processing    |\n| Vulnerability scan          | Scheduled       | Security                |\n| Temporary resource cleanup  | Nightly         | Cost control            |\n\nThe correct schedule depends on business requirements, workload impact, and recovery objectives.\n\n### 1.2 Job types\n\n| Type              | Description                               | Example                           |\n| ----------------- | ----------------------------------------- | --------------------------------- |\n| Recurring         | Runs repeatedly at scheduled times        | Daily backup                      |\n| One-time          | Runs once                                 | One-time report                   |\n| Event-triggered   | Runs when an event occurs                 | Deployment after Git push         |\n| Dependency-driven | Runs after another task completes         | Generate report after data import |\n| Load-dependent    | Runs when allowed by scheduler load rules | Nonurgent data processing         |\n\nCron and systemd timers are primarily host-level schedulers. Event-driven and distributed workflows may require other services.",
+      "html": "<h3 id=\"theory-1-job-scheduling-fundamentals\">1. Job scheduling fundamentals</h3><p>A scheduled job has several components.</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>                    SCHEDULER\n                        |\n           Cron / systemd / at / Anacron\n                        |\n                        v\n                  Time or event\n                        |\n                        v\n                Execution identity\n               (user / permissions)\n                        |\n                        v\n                 Script or command\n                        |\n             +----------+----------+\n             |                     |\n           Success               Failure\n             |                     |\n             v                     v\n       Verify result          Log and alert\n             |                     |\n             +----------+----------+\n                        |\n                        v\n                 Monitoring system\n</code></pre></figure>\n<h4 id=\"theory-1-1-examples-from-real-companies\">1.1 Examples from real companies</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Use case</th>\n<th>Frequency</th>\n<th>Importance</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Application database backup</td>\n<td>Every hour</td>\n<td>Data recovery</td>\n</tr>\n<tr>\n<td>Server health report</td>\n<td>Every 5 minutes</td>\n<td>Visibility</td>\n</tr>\n<tr>\n<td>EBS snapshot creation</td>\n<td>Daily</td>\n<td>Infrastructure recovery</td>\n</tr>\n<tr>\n<td>Log cleanup</td>\n<td>Daily</td>\n<td>Storage management</td>\n</tr>\n<tr>\n<td>Certificate renewal</td>\n<td>Periodic</td>\n<td>Service availability</td>\n</tr>\n<tr>\n<td>Inventory synchronization</td>\n<td>Hourly</td>\n<td>Business operations</td>\n</tr>\n<tr>\n<td>Monthly billing calculation</td>\n<td>Monthly</td>\n<td>Financial processing</td>\n</tr>\n<tr>\n<td>Vulnerability scan</td>\n<td>Scheduled</td>\n<td>Security</td>\n</tr>\n<tr>\n<td>Temporary resource cleanup</td>\n<td>Nightly</td>\n<td>Cost control</td>\n</tr>\n</tbody></table>\n</div>\n<p>The correct schedule depends on business requirements, workload impact, and recovery objectives.</p>\n<h4 id=\"theory-1-2-job-types\">1.2 Job types</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Type</th>\n<th>Description</th>\n<th>Example</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Recurring</td>\n<td>Runs repeatedly at scheduled times</td>\n<td>Daily backup</td>\n</tr>\n<tr>\n<td>One-time</td>\n<td>Runs once</td>\n<td>One-time report</td>\n</tr>\n<tr>\n<td>Event-triggered</td>\n<td>Runs when an event occurs</td>\n<td>Deployment after Git push</td>\n</tr>\n<tr>\n<td>Dependency-driven</td>\n<td>Runs after another task completes</td>\n<td>Generate report after data import</td>\n</tr>\n<tr>\n<td>Load-dependent</td>\n<td>Runs when allowed by scheduler load rules</td>\n<td>Nonurgent data processing</td>\n</tr>\n</tbody></table>\n</div>\n<p>Cron and systemd timers are primarily host-level schedulers. Event-driven and distributed workflows may require other services.</p>\n",
+      "headings": [
+        {
+          "id": "theory-1-job-scheduling-fundamentals",
+          "label": "1. Job scheduling fundamentals",
+          "depth": 2
+        },
+        {
+          "id": "theory-1-1-examples-from-real-companies",
+          "label": "1.1 Examples from real companies",
+          "depth": 3
+        },
+        {
+          "id": "theory-1-2-job-types",
+          "label": "1.2 Job types",
+          "depth": 3
+        }
+      ]
+    },
+    "scheduling/masterclass/chapter-2": {
+      "markdown": "## 2. Cron — Recurring job scheduling\n\nCron is one of the oldest and most widely used scheduling systems on Linux.\n\n### 2.1 Installing cron\n\nUbuntu:\n\n```\nsudo apt update\nsudo apt install -y cron\nsudo systemctl enable --now cron\n```\n\nAmazon Linux 2023:\n\n```\nsudo dnf install -y cronie\nsudo systemctl enable --now crond\n```\n\nVerify:\n\n```\nsystemctl status cron\n```\n\nOr for Amazon Linux:\n\n```\nsystemctl status crond\n```\n\n### 2.2 Working with crontab\n\nEdit:\n\n```\ncrontab -e\n```\n\nList:\n\n```\ncrontab -l\n```\n\nEdit another user's crontab with authorized privileges:\n\n```\nsudo crontab -u backupuser -e\n```\n\nBack up the existing crontab before making changes:\n\n```\ncrontab -l > ~/crontab-backup.txt\n```\n\nDo not use `crontab -r` unless you intend to remove the user's entire crontab.\n\n### 2.3 Cron format\n\n```\n* * * * * command\n│ │ │ │ │\n│ │ │ │ └── Day of week (0-7)\n│ │ │ └──── Month (1-12)\n│ │ └────── Day of month (1-31)\n│ └──────── Hour (0-23)\n└────────── Minute (0-59)\n```\n\n### 2.4 Common schedules\n\n| Schedule                 | Expression     |\n| ------------------------ | -------------- |\n| Every minute             | `* * * * *`    |\n| Every 5 minutes          | `*/5 * * * *`  |\n| Every 30 minutes         | `*/30 * * * *` |\n| Every hour               | `0 * * * *`    |\n| Every day at 2 AM        | `0 2 * * *`    |\n| Every Monday at 9 AM     | `0 9 * * 1`    |\n| Every weekday at 6 PM    | `0 18 * * 1-5` |\n| Every Sunday at midnight | `0 0 * * 0`    |\n| First day of month       | `0 0 1 * *`    |\n\n### 2.5 Important scheduling caveat\n\nIn common Vixie/Cronie implementations, if both the day-of-month and day-of-week fields are restricted, the job can run when **either** day condition matches.\n\nFor example:\n\n```\n0 9 1 * 1 /usr/local/bin/report.sh\n```\n\nThis generally means the first day of the month **or** Monday, not necessarily the first Monday.\n\nIf you need complex calendar logic, validate the schedule carefully or use systemd timers.",
+      "html": "<h3 id=\"theory-2-cron-recurring-job-scheduling\">2. Cron — Recurring job scheduling</h3><p>Cron is one of the oldest and most widely used scheduling systems on Linux.</p>\n<h4 id=\"theory-2-1-installing-cron\">2.1 Installing cron</h4><p>Ubuntu:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apt update\nsudo apt install -y cron\nsudo systemctl enable --now cron\n</code></pre></figure>\n<p>Amazon Linux 2023:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dnf install -y cronie\nsudo systemctl enable --now crond\n</code></pre></figure>\n<p>Verify:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl status cron\n</code></pre></figure>\n<p>Or for Amazon Linux:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl status crond\n</code></pre></figure>\n<h4 id=\"theory-2-2-working-with-crontab\">2.2 Working with crontab</h4><p>Edit:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>crontab -e\n</code></pre></figure>\n<p>List:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>crontab -l\n</code></pre></figure>\n<p>Edit another user&#39;s crontab with authorized privileges:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo crontab -u backupuser -e\n</code></pre></figure>\n<p>Back up the existing crontab before making changes:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>crontab -l &gt; ~/crontab-backup.txt\n</code></pre></figure>\n<p>Do not use <code>crontab -r</code> unless you intend to remove the user&#39;s entire crontab.</p>\n<h4 id=\"theory-2-3-cron-format\">2.3 Cron format</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>* * * * * command\n│ │ │ │ │\n│ │ │ │ └── Day of week (0-7)\n│ │ │ └──── Month (1-12)\n│ │ └────── Day of month (1-31)\n│ └──────── Hour (0-23)\n└────────── Minute (0-59)\n</code></pre></figure>\n<h4 id=\"theory-2-4-common-schedules\">2.4 Common schedules</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Schedule</th>\n<th>Expression</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Every minute</td>\n<td><code>* * * * *</code></td>\n</tr>\n<tr>\n<td>Every 5 minutes</td>\n<td><code>*/5 * * * *</code></td>\n</tr>\n<tr>\n<td>Every 30 minutes</td>\n<td><code>*/30 * * * *</code></td>\n</tr>\n<tr>\n<td>Every hour</td>\n<td><code>0 * * * *</code></td>\n</tr>\n<tr>\n<td>Every day at 2 AM</td>\n<td><code>0 2 * * *</code></td>\n</tr>\n<tr>\n<td>Every Monday at 9 AM</td>\n<td><code>0 9 * * 1</code></td>\n</tr>\n<tr>\n<td>Every weekday at 6 PM</td>\n<td><code>0 18 * * 1-5</code></td>\n</tr>\n<tr>\n<td>Every Sunday at midnight</td>\n<td><code>0 0 * * 0</code></td>\n</tr>\n<tr>\n<td>First day of month</td>\n<td><code>0 0 1 * *</code></td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-2-5-important-scheduling-caveat\">2.5 Important scheduling caveat</h4><p>In common Vixie/Cronie implementations, if both the day-of-month and day-of-week fields are restricted, the job can run when <strong>either</strong> day condition matches.</p>\n<p>For example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>0 9 1 * 1 /usr/local/bin/report.sh\n</code></pre></figure>\n<p>This generally means the first day of the month <strong>or</strong> Monday, not necessarily the first Monday.</p>\n<p>If you need complex calendar logic, validate the schedule carefully or use systemd timers.</p>\n",
+      "headings": [
+        {
+          "id": "theory-2-cron-recurring-job-scheduling",
+          "label": "2. Cron — Recurring job scheduling",
+          "depth": 2
+        },
+        {
+          "id": "theory-2-1-installing-cron",
+          "label": "2.1 Installing cron",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-2-working-with-crontab",
+          "label": "2.2 Working with crontab",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-3-cron-format",
+          "label": "2.3 Cron format",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-4-common-schedules",
+          "label": "2.4 Common schedules",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-5-important-scheduling-caveat",
+          "label": "2.5 Important scheduling caveat",
+          "depth": 3
+        }
+      ]
+    },
+    "scheduling/masterclass/chapter-3": {
+      "markdown": "## 3. Interactive cron schedule builder\n\nChoose a frequency, set the time in 24-hour format and enter an absolute script path. The result is a user crontab entry with five time fields followed by the command. Check the host time zone before installing an entry.\n\nFor example, this entry runs the backup script every day at 02:00.\n\n```cron\n0 2 * * * /usr/local/bin/backup.sh\n```",
+      "html": "<h3 id=\"theory-3-interactive-cron-schedule-builder\">3. Interactive cron schedule builder</h3><p>Choose a frequency, set the time in 24-hour format and enter an absolute script path. The result is a user crontab entry with five time fields followed by the command. Check the host time zone before installing an entry.</p>\n<p>For example, this entry runs the backup script every day at 02:00.</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>cron</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>0 2 * * * /usr/local/bin/backup.sh\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-3-interactive-cron-schedule-builder",
+          "label": "3. Interactive cron schedule builder",
+          "depth": 2
+        }
+      ]
+    },
+    "scheduling/masterclass/chapter-4": {
+      "markdown": "## 4. One-time scheduling with `at`\n\nThe `at` command is useful for scheduling a task that should run once.\n\n### 4.1 Install\n\nUbuntu:\n\n```\nsudo apt install -y at\nsudo systemctl enable --now atd\n```\n\nAmazon Linux:\n\n```\nsudo dnf install -y at\nsudo systemctl enable --now atd\n```\n\n### 4.2 Schedule a task five minutes from now\n\n```\necho 'date -Is >> /tmp/at-job.log' | at now + 5 minutes\n```\n\n### 4.3 List pending jobs\n\n```\natq\n```\n\n### 4.4 Inspect a job\n\n```\nat -c 3\n```\n\nReplace `3` with the actual job ID.\n\n### 4.5 Remove a job\n\n```\natrm 3\n```\n\nThe `at` daemon must be running for queued work to execute.\n\n### 4.6 Batch jobs\n\nThe `batch` command submits a one-time job that runs when the scheduler considers the system load sufficiently low.\n\n```\necho '/usr/local/bin/generate-report.sh' | batch\n```\n\nIt is not a sophisticated workload-aware resource scheduler. Do not assume it guarantees adequate memory, CPU capacity, or I/O bandwidth.",
+      "html": "<h3 id=\"theory-4-one-time-scheduling-with-at\">4. One-time scheduling with <code>at</code></h3><p>The <code>at</code> command is useful for scheduling a task that should run once.</p>\n<h4 id=\"theory-4-1-install\">4.1 Install</h4><p>Ubuntu:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apt install -y at\nsudo systemctl enable --now atd\n</code></pre></figure>\n<p>Amazon Linux:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dnf install -y at\nsudo systemctl enable --now atd\n</code></pre></figure>\n<h4 id=\"theory-4-2-schedule-a-task-five-minutes-from-now\">4.2 Schedule a task five minutes from now</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>echo &#39;date -Is &gt;&gt; /tmp/at-job.log&#39; | at now + 5 minutes\n</code></pre></figure>\n<h4 id=\"theory-4-3-list-pending-jobs\">4.3 List pending jobs</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>atq\n</code></pre></figure>\n<h4 id=\"theory-4-4-inspect-a-job\">4.4 Inspect a job</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>at -c 3\n</code></pre></figure>\n<p>Replace <code>3</code> with the actual job ID.</p>\n<h4 id=\"theory-4-5-remove-a-job\">4.5 Remove a job</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>atrm 3\n</code></pre></figure>\n<p>The <code>at</code> daemon must be running for queued work to execute.</p>\n<h4 id=\"theory-4-6-batch-jobs\">4.6 Batch jobs</h4><p>The <code>batch</code> command submits a one-time job that runs when the scheduler considers the system load sufficiently low.</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>echo &#39;/usr/local/bin/generate-report.sh&#39; | batch\n</code></pre></figure>\n<p>It is not a sophisticated workload-aware resource scheduler. Do not assume it guarantees adequate memory, CPU capacity, or I/O bandwidth.</p>\n",
+      "headings": [
+        {
+          "id": "theory-4-one-time-scheduling-with-at",
+          "label": "4. One-time scheduling with at",
+          "depth": 2
+        },
+        {
+          "id": "theory-4-1-install",
+          "label": "4.1 Install",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-2-schedule-a-task-five-minutes-from-now",
+          "label": "4.2 Schedule a task five minutes from now",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-3-list-pending-jobs",
+          "label": "4.3 List pending jobs",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-4-inspect-a-job",
+          "label": "4.4 Inspect a job",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-5-remove-a-job",
+          "label": "4.5 Remove a job",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-6-batch-jobs",
+          "label": "4.6 Batch jobs",
+          "depth": 3
+        }
+      ]
+    },
+    "scheduling/masterclass/chapter-5": {
+      "markdown": "## 5. Anacron — Handling missed recurring jobs\n\nTraditional cron schedules tasks for particular clock times. If a machine is off when a job is due, the job is generally missed.\n\nAnacron is designed for periodic jobs on systems that may not run continuously.\n\nExamples include desktop computers and intermittently powered servers.\n\n### 5.1 How Anacron differs from cron\n\n| Feature                                      | Cron         | Anacron                         |\n| -------------------------------------------- | ------------ | ------------------------------- |\n| Time resolution                              | Minutes      | Primarily days                  |\n| Exact clock-time scheduling                  | Yes          | Not its primary model           |\n| Handles missed periods                       | Generally no | Yes, for eligible periodic jobs |\n| Suitable for always-on servers               | Yes          | Yes, for periodic maintenance   |\n| Suitable for intermittently powered machines | Less ideal   | Often useful                    |\n\n### 5.2 Anacron configuration\n\nA typical configuration file is:\n\n```\n/etc/anacrontab\n```\n\nIllustrative entry:\n\n```\n1  5  daily-backup  /usr/local/bin/backup.sh\n```\n\nThe fields are:\n\n```\nperiod-in-days  delay-in-minutes  job-id  command\n```\n\nThis requests a job with a one-day period and a delay before execution when due.\n\nThe actual execution depends on how Anacron is invoked and configured.\n\n### 5.3 Inspect availability\n\n```\ncommand -v anacron\n```\n\n```\ncat /etc/anacrontab\n```\n\nNot every Linux image has Anacron installed or enabled.\n\nFor modern always-on Linux hosts, a systemd calendar timer with `Persistent=true` is often a suitable alternative for missed-run handling.",
+      "html": "<h3 id=\"theory-5-anacron-handling-missed-recurring-jobs\">5. Anacron — Handling missed recurring jobs</h3><p>Traditional cron schedules tasks for particular clock times. If a machine is off when a job is due, the job is generally missed.</p>\n<p>Anacron is designed for periodic jobs on systems that may not run continuously.</p>\n<p>Examples include desktop computers and intermittently powered servers.</p>\n<h4 id=\"theory-5-1-how-anacron-differs-from-cron\">5.1 How Anacron differs from cron</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Feature</th>\n<th>Cron</th>\n<th>Anacron</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Time resolution</td>\n<td>Minutes</td>\n<td>Primarily days</td>\n</tr>\n<tr>\n<td>Exact clock-time scheduling</td>\n<td>Yes</td>\n<td>Not its primary model</td>\n</tr>\n<tr>\n<td>Handles missed periods</td>\n<td>Generally no</td>\n<td>Yes, for eligible periodic jobs</td>\n</tr>\n<tr>\n<td>Suitable for always-on servers</td>\n<td>Yes</td>\n<td>Yes, for periodic maintenance</td>\n</tr>\n<tr>\n<td>Suitable for intermittently powered machines</td>\n<td>Less ideal</td>\n<td>Often useful</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-5-2-anacron-configuration\">5.2 Anacron configuration</h4><p>A typical configuration file is:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/etc/anacrontab\n</code></pre></figure>\n<p>Illustrative entry:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>1  5  daily-backup  /usr/local/bin/backup.sh\n</code></pre></figure>\n<p>The fields are:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>period-in-days  delay-in-minutes  job-id  command\n</code></pre></figure>\n<p>This requests a job with a one-day period and a delay before execution when due.</p>\n<p>The actual execution depends on how Anacron is invoked and configured.</p>\n<h4 id=\"theory-5-3-inspect-availability\">5.3 Inspect availability</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>command -v anacron\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /etc/anacrontab\n</code></pre></figure>\n<p>Not every Linux image has Anacron installed or enabled.</p>\n<p>For modern always-on Linux hosts, a systemd calendar timer with <code>Persistent=true</code> is often a suitable alternative for missed-run handling.</p>\n",
+      "headings": [
+        {
+          "id": "theory-5-anacron-handling-missed-recurring-jobs",
+          "label": "5. Anacron — Handling missed recurring jobs",
+          "depth": 2
+        },
+        {
+          "id": "theory-5-1-how-anacron-differs-from-cron",
+          "label": "5.1 How Anacron differs from cron",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-2-anacron-configuration",
+          "label": "5.2 Anacron configuration",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-3-inspect-availability",
+          "label": "5.3 Inspect availability",
+          "depth": 3
+        }
+      ]
+    },
+    "scheduling/masterclass/chapter-6": {
+      "markdown": "## 6. systemd timers — Production-oriented scheduling\n\nsystemd timers are closely integrated with Linux service management.\n\nA timer determines **when** a task should run. A service unit determines **how** that task runs.\n\n### 6.1 Timer types\n\n| Timer directive       | Meaning                                            |\n| --------------------- | -------------------------------------------------- |\n| `OnCalendar=`         | Run according to calendar time                     |\n| `OnBootSec=`          | Run after a specified duration from boot           |\n| `OnStartupSec=`       | Run after the service manager starts               |\n| `OnUnitActiveSec=`    | Schedule relative to the unit's last activation    |\n| `OnUnitInactiveSec=`  | Schedule relative to when the unit became inactive |\n| `Persistent=true`     | Catch up on an eligible missed calendar event      |\n| `RandomizedDelaySec=` | Add randomized delay to spread workload            |\n\n### 6.2 Practical example: Automated system health report\n\nCreate a script:\n\n```\nsudo nano /usr/local/bin/health-report.sh\n```\n\nAdd:\n\n```\n#!/usr/bin/env bash\nset -Eeuo pipefail\n\necho \"===== Linux Health Report =====\"\ndate -u\nhostname\n\necho \"===== Uptime =====\"\nuptime\n\necho \"===== Memory =====\"\nfree -h\n\necho \"===== Disk =====\"\ndf -h\n\necho \"===== Failed Services =====\"\nsystemctl --failed --no-pager\n```\n\nMake it executable:\n\n```\nsudo chmod 755 /usr/local/bin/health-report.sh\n```\n\nCreate a systemd service:\n\n```\nsudo nano /etc/systemd/system/health-report.service\n```\n\n```\n[Unit]\nDescription=Generate Linux system health report\n\n[Service]\nType=oneshot\nUser=root\nExecStart=/usr/local/bin/health-report.sh\nStandardOutput=journal\nStandardError=journal\n```\n\nThis example runs as root to inspect the host comprehensively. Where possible, give production reporting jobs a dedicated account with only the necessary permissions.\n\nCreate a timer:\n\n```\nsudo nano /etc/systemd/system/health-report.timer\n```\n\n```\n[Unit]\nDescription=Run a Linux health report every hour\n\n[Timer]\nOnCalendar=hourly\nPersistent=true\nUnit=health-report.service\n\n[Install]\nWantedBy=timers.target\n```\n\nValidate the unit definitions:\n\n```\nsudo systemd-analyze verify \\\n  /etc/systemd/system/health-report.service \\\n  /etc/systemd/system/health-report.timer\n```\n\nReload systemd:\n\n```\nsudo systemctl daemon-reload\n```\n\nEnable and start the timer:\n\n```\nsudo systemctl enable --now health-report.timer\n```\n\nVerify:\n\n```\nsystemctl list-timers --all\n```\n\nRun the task manually:\n\n```\nsudo systemctl start health-report.service\n```\n\nView the output:\n\n```\nsudo journalctl -u health-report.service -n 100 --no-pager\n```\n\n### 6.3 Validate calendar expressions\n\nDaily at 2 AM:\n\n```\nsystemd-analyze calendar '*-*-* 02:00:00'\n```\n\nEvery Monday at 9 AM:\n\n```\nsystemd-analyze calendar 'Mon *-*-* 09:00:00'\n```\n\nEvery 15 minutes:\n\n```\nsystemd-analyze calendar '*:0/15'\n```\n\nThe output includes the next calculated occurrence.\n\n### 6.4 systemd scheduling precision\n\nTimers may use coalescing behavior through `AccuracySec=`.\n\nFor example, a timer scheduled at 2:00 AM may not launch at the exact second if its accuracy window allows delay.\n\nFor jobs that require tighter scheduling:\n\n```\n[Timer]\nOnCalendar=*-*-* 02:00:00\nAccuracySec=1s\n```\n\nEven with a narrow accuracy window, the operating system does not provide hard real-time execution guarantees.",
+      "html": "<h3 id=\"theory-6-systemd-timers-production-oriented-scheduling\">6. systemd timers — Production-oriented scheduling</h3><p>systemd timers are closely integrated with Linux service management.</p>\n<p>A timer determines <strong>when</strong> a task should run. A service unit determines <strong>how</strong> that task runs.</p>\n<h4 id=\"theory-6-1-timer-types\">6.1 Timer types</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Timer directive</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>OnCalendar=</code></td>\n<td>Run according to calendar time</td>\n</tr>\n<tr>\n<td><code>OnBootSec=</code></td>\n<td>Run after a specified duration from boot</td>\n</tr>\n<tr>\n<td><code>OnStartupSec=</code></td>\n<td>Run after the service manager starts</td>\n</tr>\n<tr>\n<td><code>OnUnitActiveSec=</code></td>\n<td>Schedule relative to the unit&#39;s last activation</td>\n</tr>\n<tr>\n<td><code>OnUnitInactiveSec=</code></td>\n<td>Schedule relative to when the unit became inactive</td>\n</tr>\n<tr>\n<td><code>Persistent=true</code></td>\n<td>Catch up on an eligible missed calendar event</td>\n</tr>\n<tr>\n<td><code>RandomizedDelaySec=</code></td>\n<td>Add randomized delay to spread workload</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-6-2-practical-example-automated-system-health-report\">6.2 Practical example: Automated system health report</h4><p>Create a script:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo nano /usr/local/bin/health-report.sh\n</code></pre></figure>\n<p>Add:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>#!/usr/bin/env bash\nset -Eeuo pipefail\n\necho &quot;===== Linux Health Report =====&quot;\ndate -u\nhostname\n\necho &quot;===== Uptime =====&quot;\nuptime\n\necho &quot;===== Memory =====&quot;\nfree -h\n\necho &quot;===== Disk =====&quot;\ndf -h\n\necho &quot;===== Failed Services =====&quot;\nsystemctl --failed --no-pager\n</code></pre></figure>\n<p>Make it executable:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo chmod 755 /usr/local/bin/health-report.sh\n</code></pre></figure>\n<p>Create a systemd service:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo nano /etc/systemd/system/health-report.service\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>[Unit]\nDescription=Generate Linux system health report\n\n[Service]\nType=oneshot\nUser=root\nExecStart=/usr/local/bin/health-report.sh\nStandardOutput=journal\nStandardError=journal\n</code></pre></figure>\n<p>This example runs as root to inspect the host comprehensively. Where possible, give production reporting jobs a dedicated account with only the necessary permissions.</p>\n<p>Create a timer:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo nano /etc/systemd/system/health-report.timer\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>[Unit]\nDescription=Run a Linux health report every hour\n\n[Timer]\nOnCalendar=hourly\nPersistent=true\nUnit=health-report.service\n\n[Install]\nWantedBy=timers.target\n</code></pre></figure>\n<p>Validate the unit definitions:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemd-analyze verify \\\n  /etc/systemd/system/health-report.service \\\n  /etc/systemd/system/health-report.timer\n</code></pre></figure>\n<p>Reload systemd:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl daemon-reload\n</code></pre></figure>\n<p>Enable and start the timer:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl enable --now health-report.timer\n</code></pre></figure>\n<p>Verify:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl list-timers --all\n</code></pre></figure>\n<p>Run the task manually:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl start health-report.service\n</code></pre></figure>\n<p>View the output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -u health-report.service -n 100 --no-pager\n</code></pre></figure>\n<h4 id=\"theory-6-3-validate-calendar-expressions\">6.3 Validate calendar expressions</h4><p>Daily at 2 AM:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemd-analyze calendar &#39;*-*-* 02:00:00&#39;\n</code></pre></figure>\n<p>Every Monday at 9 AM:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemd-analyze calendar &#39;Mon *-*-* 09:00:00&#39;\n</code></pre></figure>\n<p>Every 15 minutes:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemd-analyze calendar &#39;*:0/15&#39;\n</code></pre></figure>\n<p>The output includes the next calculated occurrence.</p>\n<h4 id=\"theory-6-4-systemd-scheduling-precision\">6.4 systemd scheduling precision</h4><p>Timers may use coalescing behavior through <code>AccuracySec=</code>.</p>\n<p>For example, a timer scheduled at 2:00 AM may not launch at the exact second if its accuracy window allows delay.</p>\n<p>For jobs that require tighter scheduling:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>[Timer]\nOnCalendar=*-*-* 02:00:00\nAccuracySec=1s\n</code></pre></figure>\n<p>Even with a narrow accuracy window, the operating system does not provide hard real-time execution guarantees.</p>\n",
+      "headings": [
+        {
+          "id": "theory-6-systemd-timers-production-oriented-scheduling",
+          "label": "6. systemd timers — Production-oriented scheduling",
+          "depth": 2
+        },
+        {
+          "id": "theory-6-1-timer-types",
+          "label": "6.1 Timer types",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-2-practical-example-automated-system-health-report",
+          "label": "6.2 Practical example: Automated system health report",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-3-validate-calendar-expressions",
+          "label": "6.3 Validate calendar expressions",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-4-systemd-scheduling-precision",
+          "label": "6.4 systemd scheduling precision",
+          "depth": 3
+        }
+      ]
+    },
+    "scheduling/masterclass/chapter-7": {
+      "markdown": "## 7. Scheduling dependencies and execution order\n\nMany production workflows contain tasks that depend on earlier operations.\n\nFor example:\n\n```\nDatabase export\n      |\n      v\nArchive creation\n      |\n      v\nUpload to backup storage\n      |\n      v\nIntegrity verification\n      |\n      v\nRetention cleanup\n      |\n      v\nSuccess notification\n```\n\nRunning these tasks independently at fixed clock times creates risk.\n\nA slow database export could cause an upload to begin before the archive exists.\n\n### 7.1 Prefer one coordinated workflow for simple jobs\n\nA Bash script can enforce sequence:\n\n```\n#!/usr/bin/env bash\nset -Eeuo pipefail\n\n/usr/local/bin/export-data.sh\n/usr/local/bin/archive-data.sh\n/usr/local/bin/upload-backup.sh\n/usr/local/bin/verify-backup.sh\n\necho \"Backup workflow completed successfully\"\n```\n\nWith appropriate error handling, a failing step prevents later operations from proceeding.\n\n### 7.2 Avoid arbitrary sleeps\n\nA fragile design:\n\n```\nexport-data.sh &\nsleep 30\nupload-data.sh\n```\n\nThe export may take longer than 30 seconds.\n\nUse explicit process completion, readiness checks, or dependency-aware orchestration instead.\n\n### 7.3 When to use a workflow engine\n\nAs workflows become complex, dedicated orchestrators become useful.\n\n| Requirement                                          | Suitable approach                       |\n| ---------------------------------------------------- | --------------------------------------- |\n| One recurring Linux command                          | Cron                                    |\n| One host task with service controls                  | systemd timer                           |\n| Small sequential workflow                            | Bash script                             |\n| Multiple containerized scheduled tasks               | Kubernetes CronJobs                     |\n| Multi-step cloud workflow with branching and retries | AWS Step Functions or equivalent        |\n| Data pipelines with complex dependencies             | Apache Airflow or similar orchestration |\n\nThe best tool is the simplest one that meets the reliability and operational requirements.",
+      "html": "<h3 id=\"theory-7-scheduling-dependencies-and-execution-order\">7. Scheduling dependencies and execution order</h3><p>Many production workflows contain tasks that depend on earlier operations.</p>\n<p>For example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Database export\n      |\n      v\nArchive creation\n      |\n      v\nUpload to backup storage\n      |\n      v\nIntegrity verification\n      |\n      v\nRetention cleanup\n      |\n      v\nSuccess notification\n</code></pre></figure>\n<p>Running these tasks independently at fixed clock times creates risk.</p>\n<p>A slow database export could cause an upload to begin before the archive exists.</p>\n<h4 id=\"theory-7-1-prefer-one-coordinated-workflow-for-simple-jobs\">7.1 Prefer one coordinated workflow for simple jobs</h4><p>A Bash script can enforce sequence:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>#!/usr/bin/env bash\nset -Eeuo pipefail\n\n/usr/local/bin/export-data.sh\n/usr/local/bin/archive-data.sh\n/usr/local/bin/upload-backup.sh\n/usr/local/bin/verify-backup.sh\n\necho &quot;Backup workflow completed successfully&quot;\n</code></pre></figure>\n<p>With appropriate error handling, a failing step prevents later operations from proceeding.</p>\n<h4 id=\"theory-7-2-avoid-arbitrary-sleeps\">7.2 Avoid arbitrary sleeps</h4><p>A fragile design:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>export-data.sh &amp;\nsleep 30\nupload-data.sh\n</code></pre></figure>\n<p>The export may take longer than 30 seconds.</p>\n<p>Use explicit process completion, readiness checks, or dependency-aware orchestration instead.</p>\n<h4 id=\"theory-7-3-when-to-use-a-workflow-engine\">7.3 When to use a workflow engine</h4><p>As workflows become complex, dedicated orchestrators become useful.</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Requirement</th>\n<th>Suitable approach</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>One recurring Linux command</td>\n<td>Cron</td>\n</tr>\n<tr>\n<td>One host task with service controls</td>\n<td>systemd timer</td>\n</tr>\n<tr>\n<td>Small sequential workflow</td>\n<td>Bash script</td>\n</tr>\n<tr>\n<td>Multiple containerized scheduled tasks</td>\n<td>Kubernetes CronJobs</td>\n</tr>\n<tr>\n<td>Multi-step cloud workflow with branching and retries</td>\n<td>AWS Step Functions or equivalent</td>\n</tr>\n<tr>\n<td>Data pipelines with complex dependencies</td>\n<td>Apache Airflow or similar orchestration</td>\n</tr>\n</tbody></table>\n</div>\n<p>The best tool is the simplest one that meets the reliability and operational requirements.</p>\n",
+      "headings": [
+        {
+          "id": "theory-7-scheduling-dependencies-and-execution-order",
+          "label": "7. Scheduling dependencies and execution order",
+          "depth": 2
+        },
+        {
+          "id": "theory-7-1-prefer-one-coordinated-workflow-for-simple-jobs",
+          "label": "7.1 Prefer one coordinated workflow for simple jobs",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-2-avoid-arbitrary-sleeps",
+          "label": "7.2 Avoid arbitrary sleeps",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-3-when-to-use-a-workflow-engine",
+          "label": "7.3 When to use a workflow engine",
+          "depth": 3
+        }
+      ]
+    },
+    "scheduling/masterclass/chapter-8": {
+      "markdown": "## 8. Preventing duplicate executions\n\nSuppose a scheduled backup runs every five minutes, but each backup takes eight minutes.\n\nWithout concurrency protection:\n\n```\n10:00  Backup A starts\n10:05  Backup B starts\n10:08  Backup A finishes\n10:10  Backup C starts\n```\n\nMultiple jobs could write to the same destination at once.\n\n### 8.1 Use `flock`\n\nInstall `flock` through the distribution's util-linux package if necessary; it is commonly available already.\n\nExample crontab:\n\n```\n*/5 * * * * /usr/bin/flock -n /run/lock/mybackup.lock /usr/local/bin/backup.sh\n```\n\nThis uses a non-blocking advisory file lock.\n\nIf another invocation holds the same lock, the new invocation cannot acquire it.\n\n### 8.2 Handle locking failures\n\nExample:\n\n```\n#!/usr/bin/env bash\nset -Eeuo pipefail\n\nexec 9>/run/lock/mybackup.lock\n\nif ! flock -n 9; then\n    echo \"Backup skipped: another execution is running\" >&2\n    exit 1\nfi\n\necho \"Backup started\"\n# Backup work goes here.\n```\n\nUse a controlled lock directory with permissions appropriate to the execution identity.\n\nAn exit status of `1` allows monitoring to detect skipped executions.\n\n### 8.3 systemd service behavior\n\nA systemd timer activating an already active corresponding service does not normally create another concurrent invocation of the same service unit.\n\nHowever, separate units, direct script executions, or multiple machines can still cause overlapping work.\n\n### 8.4 Distributed scheduling\n\nIf three EC2 instances all have the same cron job:\n\n```\nEC2-A → daily-billing.sh\nEC2-B → daily-billing.sh\nEC2-C → daily-billing.sh\n```\n\nAll three might execute it.\n\nA local `flock` lock does not coordinate across machines.\n\nDistributed workloads need mechanisms such as leader election, distributed leases, queue consumers, or a centrally managed scheduler.\n\nFor billing and financial operations, also design idempotent processing and duplicate-event protection.",
+      "html": "<h3 id=\"theory-8-preventing-duplicate-executions\">8. Preventing duplicate executions</h3><p>Suppose a scheduled backup runs every five minutes, but each backup takes eight minutes.</p>\n<p>Without concurrency protection:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>10:00  Backup A starts\n10:05  Backup B starts\n10:08  Backup A finishes\n10:10  Backup C starts\n</code></pre></figure>\n<p>Multiple jobs could write to the same destination at once.</p>\n<h4 id=\"theory-8-1-use-flock\">8.1 Use <code>flock</code></h4><p>Install <code>flock</code> through the distribution&#39;s util-linux package if necessary; it is commonly available already.</p>\n<p>Example crontab:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>*/5 * * * * /usr/bin/flock -n /run/lock/mybackup.lock /usr/local/bin/backup.sh\n</code></pre></figure>\n<p>This uses a non-blocking advisory file lock.</p>\n<p>If another invocation holds the same lock, the new invocation cannot acquire it.</p>\n<h4 id=\"theory-8-2-handle-locking-failures\">8.2 Handle locking failures</h4><p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>#!/usr/bin/env bash\nset -Eeuo pipefail\n\nexec 9&gt;/run/lock/mybackup.lock\n\nif ! flock -n 9; then\n    echo &quot;Backup skipped: another execution is running&quot; &gt;&amp;2\n    exit 1\nfi\n\necho &quot;Backup started&quot;\n# Backup work goes here.\n</code></pre></figure>\n<p>Use a controlled lock directory with permissions appropriate to the execution identity.</p>\n<p>An exit status of <code>1</code> allows monitoring to detect skipped executions.</p>\n<h4 id=\"theory-8-3-systemd-service-behavior\">8.3 systemd service behavior</h4><p>A systemd timer activating an already active corresponding service does not normally create another concurrent invocation of the same service unit.</p>\n<p>However, separate units, direct script executions, or multiple machines can still cause overlapping work.</p>\n<h4 id=\"theory-8-4-distributed-scheduling\">8.4 Distributed scheduling</h4><p>If three EC2 instances all have the same cron job:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>EC2-A → daily-billing.sh\nEC2-B → daily-billing.sh\nEC2-C → daily-billing.sh\n</code></pre></figure>\n<p>All three might execute it.</p>\n<p>A local <code>flock</code> lock does not coordinate across machines.</p>\n<p>Distributed workloads need mechanisms such as leader election, distributed leases, queue consumers, or a centrally managed scheduler.</p>\n<p>For billing and financial operations, also design idempotent processing and duplicate-event protection.</p>\n",
+      "headings": [
+        {
+          "id": "theory-8-preventing-duplicate-executions",
+          "label": "8. Preventing duplicate executions",
+          "depth": 2
+        },
+        {
+          "id": "theory-8-1-use-flock",
+          "label": "8.1 Use flock",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-2-handle-locking-failures",
+          "label": "8.2 Handle locking failures",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-3-systemd-service-behavior",
+          "label": "8.3 systemd service behavior",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-4-distributed-scheduling",
+          "label": "8.4 Distributed scheduling",
+          "depth": 3
+        }
+      ]
+    },
+    "scheduling/masterclass/chapter-9": {
+      "markdown": "## 9. Error handling and retry strategies\n\nScheduled jobs frequently depend on systems that can fail temporarily.\n\nExamples:\n\n- DNS lookup failure.\n- Database unavailable.\n- API rate limiting.\n- Network timeout.\n- Backup destination temporarily unreachable.\n\n### 9.1 Common retry strategies\n\n| Strategy            | Description                     | Trade-off                            |\n| ------------------- | ------------------------------- | ------------------------------------ |\n| No retry            | Fail immediately                | Simple, but transient errors persist |\n| Fixed delay         | Retry after a constant delay    | Can amplify synchronized load        |\n| Exponential backoff | Increase delay between attempts | Better for unstable dependencies     |\n| Backoff with jitter | Add randomized delay            | Reduces synchronized retries         |\n\n### 9.2 Practical Bash retry example\n\n```\n#!/usr/bin/env bash\nset -Eeuo pipefail\n\nURL=\"https://example.com/health\"\nMAX_ATTEMPTS=4\n\nfor (( attempt=1; attempt<=MAX_ATTEMPTS; attempt++ )); do\n\n    if curl --fail --silent --show-error \\\n        --connect-timeout 5 \\\n        --max-time 15 \\\n        \"$URL\" > /dev/null; then\n\n        echo \"Health check successful\"\n        exit 0\n    fi\n\n    echo \"Attempt $attempt failed\" >&2\n\n    if (( attempt < MAX_ATTEMPTS )); then\n        delay=$(( 2 ** attempt ))\n        sleep \"$delay\"\n    fi\n\ndone\n\necho \"Health check failed after all retries\" >&2\nexit 1\n```\n\nProduction systems should also enforce an overall retry deadline and use jitter where large numbers of clients might retry together.\n\n**Critical distinction:** Retry only when the operation is safe to repeat. A database write, payment request, or deployment operation may cause duplicate effects unless it is idempotent.",
+      "html": "<h3 id=\"theory-9-error-handling-and-retry-strategies\">9. Error handling and retry strategies</h3><p>Scheduled jobs frequently depend on systems that can fail temporarily.</p>\n<p>Examples:</p>\n<ul>\n<li>DNS lookup failure.</li>\n<li>Database unavailable.</li>\n<li>API rate limiting.</li>\n<li>Network timeout.</li>\n<li>Backup destination temporarily unreachable.</li>\n</ul>\n<h4 id=\"theory-9-1-common-retry-strategies\">9.1 Common retry strategies</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Strategy</th>\n<th>Description</th>\n<th>Trade-off</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>No retry</td>\n<td>Fail immediately</td>\n<td>Simple, but transient errors persist</td>\n</tr>\n<tr>\n<td>Fixed delay</td>\n<td>Retry after a constant delay</td>\n<td>Can amplify synchronized load</td>\n</tr>\n<tr>\n<td>Exponential backoff</td>\n<td>Increase delay between attempts</td>\n<td>Better for unstable dependencies</td>\n</tr>\n<tr>\n<td>Backoff with jitter</td>\n<td>Add randomized delay</td>\n<td>Reduces synchronized retries</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-9-2-practical-bash-retry-example\">9.2 Practical Bash retry example</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>#!/usr/bin/env bash\nset -Eeuo pipefail\n\nURL=&quot;https://example.com/health&quot;\nMAX_ATTEMPTS=4\n\nfor (( attempt=1; attempt&lt;=MAX_ATTEMPTS; attempt++ )); do\n\n    if curl --fail --silent --show-error \\\n        --connect-timeout 5 \\\n        --max-time 15 \\\n        &quot;$URL&quot; &gt; /dev/null; then\n\n        echo &quot;Health check successful&quot;\n        exit 0\n    fi\n\n    echo &quot;Attempt $attempt failed&quot; &gt;&amp;2\n\n    if (( attempt &lt; MAX_ATTEMPTS )); then\n        delay=$(( 2 ** attempt ))\n        sleep &quot;$delay&quot;\n    fi\n\ndone\n\necho &quot;Health check failed after all retries&quot; &gt;&amp;2\nexit 1\n</code></pre></figure>\n<p>Production systems should also enforce an overall retry deadline and use jitter where large numbers of clients might retry together.</p>\n<p><strong>Critical distinction:</strong> Retry only when the operation is safe to repeat. A database write, payment request, or deployment operation may cause duplicate effects unless it is idempotent.</p>\n",
+      "headings": [
+        {
+          "id": "theory-9-error-handling-and-retry-strategies",
+          "label": "9. Error handling and retry strategies",
+          "depth": 2
+        },
+        {
+          "id": "theory-9-1-common-retry-strategies",
+          "label": "9.1 Common retry strategies",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-2-practical-bash-retry-example",
+          "label": "9.2 Practical Bash retry example",
+          "depth": 3
+        }
+      ]
+    },
+    "scheduling/masterclass/chapter-10": {
+      "markdown": "## 10. Job logging and monitoring\n\nLogs show what happened during execution.\n\nMonitoring determines whether the automation is performing its required function reliably.\n\n### 10.1 Check cron execution logs\n\nUbuntu:\n\n```\nsudo journalctl -u cron --since \"1 hour ago\"\n```\n\nOn installations with syslog:\n\n```\nsudo grep CRON /var/log/syslog\n```\n\nAmazon Linux 2023:\n\n```\nsudo journalctl -u crond --since \"1 hour ago\"\n```\n\nSome systems also maintain `/var/log/cron`.\n\n### 10.2 Capture a job's output\n\nFor a non-root job, use a writable log directory:\n\n```\n0 2 * * * /home/backupuser/bin/backup.sh >> /home/backupuser/logs/backup.log 2>&1\n```\n\nThis appends stdout and stderr to the same file.\n\nRotate log files to prevent uncontrolled growth.\n\n### 10.3 Inspect systemd job logs\n\n```\nsudo journalctl -u health-report.service\n```\n\nLast 50 records:\n\n```\nsudo journalctl -u health-report.service -n 50\n```\n\nCurrent boot:\n\n```\nsudo journalctl -u health-report.service -b\n```\n\n### 10.4 Monitoring scheduled jobs\n\nA production job should record:\n\n| Metric                      | Why it matters                            |\n| --------------------------- | ----------------------------------------- |\n| Last start time             | Detect missing execution                  |\n| Last successful completion  | Measure freshness                         |\n| Execution duration          | Detect slow jobs                          |\n| Exit status                 | Detect failures                           |\n| Number of retries           | Detect unstable dependencies              |\n| Output size                 | Detect unexpectedly empty reports/backups |\n| Business records processed  | Confirm actual useful work                |\n| Backup restore verification | Confirm recoverability                    |\n\n### 10.5 The heartbeat pattern\n\nA heartbeat is a signal produced after successful execution.\n\nExample:\n\n```\ndate -u +%FT%TZ > /var/lib/myjob/last-success\n```\n\nA separate monitor can alert when the last successful run becomes too old.\n\nEnsure a failed job does not update its success heartbeat.\n\nFor distributed or business-critical scheduling, use central monitoring rather than relying exclusively on a local timestamp file.",
+      "html": "<h3 id=\"theory-10-job-logging-and-monitoring\">10. Job logging and monitoring</h3><p>Logs show what happened during execution.</p>\n<p>Monitoring determines whether the automation is performing its required function reliably.</p>\n<h4 id=\"theory-10-1-check-cron-execution-logs\">10.1 Check cron execution logs</h4><p>Ubuntu:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -u cron --since &quot;1 hour ago&quot;\n</code></pre></figure>\n<p>On installations with syslog:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo grep CRON /var/log/syslog\n</code></pre></figure>\n<p>Amazon Linux 2023:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -u crond --since &quot;1 hour ago&quot;\n</code></pre></figure>\n<p>Some systems also maintain <code>/var/log/cron</code>.</p>\n<h4 id=\"theory-10-2-capture-a-job-s-output\">10.2 Capture a job&#39;s output</h4><p>For a non-root job, use a writable log directory:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>0 2 * * * /home/backupuser/bin/backup.sh &gt;&gt; /home/backupuser/logs/backup.log 2&gt;&amp;1\n</code></pre></figure>\n<p>This appends stdout and stderr to the same file.</p>\n<p>Rotate log files to prevent uncontrolled growth.</p>\n<h4 id=\"theory-10-3-inspect-systemd-job-logs\">10.3 Inspect systemd job logs</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -u health-report.service\n</code></pre></figure>\n<p>Last 50 records:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -u health-report.service -n 50\n</code></pre></figure>\n<p>Current boot:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -u health-report.service -b\n</code></pre></figure>\n<h4 id=\"theory-10-4-monitoring-scheduled-jobs\">10.4 Monitoring scheduled jobs</h4><p>A production job should record:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Metric</th>\n<th>Why it matters</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Last start time</td>\n<td>Detect missing execution</td>\n</tr>\n<tr>\n<td>Last successful completion</td>\n<td>Measure freshness</td>\n</tr>\n<tr>\n<td>Execution duration</td>\n<td>Detect slow jobs</td>\n</tr>\n<tr>\n<td>Exit status</td>\n<td>Detect failures</td>\n</tr>\n<tr>\n<td>Number of retries</td>\n<td>Detect unstable dependencies</td>\n</tr>\n<tr>\n<td>Output size</td>\n<td>Detect unexpectedly empty reports/backups</td>\n</tr>\n<tr>\n<td>Business records processed</td>\n<td>Confirm actual useful work</td>\n</tr>\n<tr>\n<td>Backup restore verification</td>\n<td>Confirm recoverability</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-10-5-the-heartbeat-pattern\">10.5 The heartbeat pattern</h4><p>A heartbeat is a signal produced after successful execution.</p>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>date -u +%FT%TZ &gt; /var/lib/myjob/last-success\n</code></pre></figure>\n<p>A separate monitor can alert when the last successful run becomes too old.</p>\n<p>Ensure a failed job does not update its success heartbeat.</p>\n<p>For distributed or business-critical scheduling, use central monitoring rather than relying exclusively on a local timestamp file.</p>\n",
+      "headings": [
+        {
+          "id": "theory-10-job-logging-and-monitoring",
+          "label": "10. Job logging and monitoring",
+          "depth": 2
+        },
+        {
+          "id": "theory-10-1-check-cron-execution-logs",
+          "label": "10.1 Check cron execution logs",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-2-capture-a-job-s-output",
+          "label": "10.2 Capture a job's output",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-3-inspect-systemd-job-logs",
+          "label": "10.3 Inspect systemd job logs",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-4-monitoring-scheduled-jobs",
+          "label": "10.4 Monitoring scheduled jobs",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-5-the-heartbeat-pattern",
+          "label": "10.5 The heartbeat pattern",
+          "depth": 3
+        }
+      ]
+    },
+    "scheduling/masterclass/chapter-11": {
+      "markdown": "## 11. Cron environment, permissions, and security\n\nA common production incident is:\n\n> The script works when I run it manually, but it fails when cron runs it.\n\nCron usually executes commands with a smaller environment than an interactive login shell.\n\n### 11.1 PATH differences\n\nInteractive shell:\n\n```\necho \"$PATH\"\n```\n\nCrontab environment:\n\n```\nSHELL=/bin/bash\nPATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/bin\n\n0 2 * * * /usr/local/bin/backup.sh\n```\n\nPrefer absolute executable paths for important automation.\n\n### 11.2 Working directory\n\nDo not assume cron starts inside the directory where your script is stored.\n\nFragile:\n\n```\ncat config.yaml\n```\n\nSafer:\n\n```\ncat /etc/myapp/config.yaml\n```\n\nOr explicitly configure the working directory in a systemd service:\n\n```\n[Service]\nWorkingDirectory=/opt/myapp\n```\n\n### 11.3 Least privilege\n\nA backup job reading only `/srv/appdata` does not necessarily need unrestricted root access.\n\nCreate a dedicated service account with the minimum required filesystem and network permissions.\n\nAvoid placing passwords directly inside crontabs, shell scripts, or command-line arguments.\n\n### 11.4 Scheduling in UTC\n\nTime zone differences cause real incidents in cloud environments.\n\nCheck:\n\n```\ntimedatectl\ndate\ndate -u\n```\n\nFor geographically distributed infrastructure, UTC-based schedules simplify coordination.\n\nBe aware of daylight saving time if using local time zones.\n\n### 11.5 Security checklist\n\n- Use dedicated accounts where possible.\n- Control script ownership and permissions.\n- Validate input and configuration.\n- Protect credentials.\n- Apply timeouts to external calls.\n- Prevent unintended concurrency.\n- Limit retries.\n- Centralize logs.\n- Alert when expected jobs do not complete.\n- Test failure and recovery behavior.",
+      "html": "<h3 id=\"theory-11-cron-environment-permissions-and-security\">11. Cron environment, permissions, and security</h3><p>A common production incident is:</p>\n<blockquote>\n<p>The script works when I run it manually, but it fails when cron runs it.</p>\n</blockquote>\n<p>Cron usually executes commands with a smaller environment than an interactive login shell.</p>\n<h4 id=\"theory-11-1-path-differences\">11.1 PATH differences</h4><p>Interactive shell:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>echo &quot;$PATH&quot;\n</code></pre></figure>\n<p>Crontab environment:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>SHELL=/bin/bash\nPATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/bin\n\n0 2 * * * /usr/local/bin/backup.sh\n</code></pre></figure>\n<p>Prefer absolute executable paths for important automation.</p>\n<h4 id=\"theory-11-2-working-directory\">11.2 Working directory</h4><p>Do not assume cron starts inside the directory where your script is stored.</p>\n<p>Fragile:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat config.yaml\n</code></pre></figure>\n<p>Safer:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /etc/myapp/config.yaml\n</code></pre></figure>\n<p>Or explicitly configure the working directory in a systemd service:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>[Service]\nWorkingDirectory=/opt/myapp\n</code></pre></figure>\n<h4 id=\"theory-11-3-least-privilege\">11.3 Least privilege</h4><p>A backup job reading only <code>/srv/appdata</code> does not necessarily need unrestricted root access.</p>\n<p>Create a dedicated service account with the minimum required filesystem and network permissions.</p>\n<p>Avoid placing passwords directly inside crontabs, shell scripts, or command-line arguments.</p>\n<h4 id=\"theory-11-4-scheduling-in-utc\">11.4 Scheduling in UTC</h4><p>Time zone differences cause real incidents in cloud environments.</p>\n<p>Check:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>timedatectl\ndate\ndate -u\n</code></pre></figure>\n<p>For geographically distributed infrastructure, UTC-based schedules simplify coordination.</p>\n<p>Be aware of daylight saving time if using local time zones.</p>\n<h4 id=\"theory-11-5-security-checklist\">11.5 Security checklist</h4><ul>\n<li>Use dedicated accounts where possible.</li>\n<li>Control script ownership and permissions.</li>\n<li>Validate input and configuration.</li>\n<li>Protect credentials.</li>\n<li>Apply timeouts to external calls.</li>\n<li>Prevent unintended concurrency.</li>\n<li>Limit retries.</li>\n<li>Centralize logs.</li>\n<li>Alert when expected jobs do not complete.</li>\n<li>Test failure and recovery behavior.</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-11-cron-environment-permissions-and-security",
+          "label": "11. Cron environment, permissions, and security",
+          "depth": 2
+        },
+        {
+          "id": "theory-11-1-path-differences",
+          "label": "11.1 PATH differences",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-2-working-directory",
+          "label": "11.2 Working directory",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-3-least-privilege",
+          "label": "11.3 Least privilege",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-4-scheduling-in-utc",
+          "label": "11.4 Scheduling in UTC",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-5-security-checklist",
+          "label": "11.5 Security checklist",
+          "depth": 3
+        }
+      ]
+    },
+    "scheduling/masterclass/chapter-12": {
+      "markdown": "## 12. Production project — Automated EC2 maintenance\n\nBuild a maintenance process that collects system health information, runs on a schedule, and records its result.\n\n### Project structure\n\n```\nec2-maintenance/\n├── scripts/\n│   ├── system-health.sh\n│   ├── disk-report.sh\n│   └── backup-check.sh\n├── systemd/\n│   ├── maintenance.service\n│   └── maintenance.timer\n└── README.md\n```\n\n### Step 1 — Create the health script\n\n```\nsudo nano /usr/local/bin/system-health.sh\n```\n\n```\n#!/usr/bin/env bash\nset -Eeuo pipefail\n\nlog() {\n    printf '[%s] %s\\n' \"$(date -u +%FT%TZ)\" \"$*\"\n}\n\nlog \"Health check started\"\n\nDISK_PERCENT=\"$(\n    df -P / | awk 'NR==2 {\n        gsub(/%/, \"\", $5)\n        print $5\n    }'\n)\"\n\nif ! [[ \"$DISK_PERCENT\" =~ ^[0-9]+$ ]]; then\n    log \"ERROR: could not determine disk usage\"\n    exit 2\nfi\n\nlog \"Root filesystem usage: ${DISK_PERCENT}%\"\n\nif (( DISK_PERCENT >= 90 )); then\n    log \"CRITICAL: disk usage exceeds threshold\"\n    exit 1\nfi\n\nlog \"Memory summary:\"\nfree -h\n\nlog \"System uptime:\"\nuptime\n\nlog \"Health check completed successfully\"\n```\n\nSet permissions:\n\n```\nsudo chown root:root /usr/local/bin/system-health.sh\nsudo chmod 755 /usr/local/bin/system-health.sh\n```\n\n### Step 2 — Create the service\n\n```\nsudo nano /etc/systemd/system/maintenance.service\n```\n\n```\n[Unit]\nDescription=EC2 maintenance health check\n\n[Service]\nType=oneshot\nUser=root\nExecStart=/usr/local/bin/system-health.sh\nTimeoutStartSec=60\nNoNewPrivileges=true\nProtectHome=true\nPrivateTmp=true\n```\n\nFor a production implementation, assess whether the script can run as a dedicated non-root user.\n\n### Step 3 — Create the timer\n\n```\nsudo nano /etc/systemd/system/maintenance.timer\n```\n\n```\n[Unit]\nDescription=Run EC2 maintenance health check hourly\n\n[Timer]\nOnCalendar=hourly\nPersistent=true\nRandomizedDelaySec=5min\nUnit=maintenance.service\n\n[Install]\nWantedBy=timers.target\n```\n\n`RandomizedDelaySec=5min` spreads execution within an additional randomized window. This helps prevent many servers from running maintenance at the same moment.\n\n### Step 4 — Enable\n\n```\nsudo systemctl daemon-reload\nsudo systemctl enable --now maintenance.timer\n```\n\n### Step 5 — Verify\n\n```\nsystemctl list-timers --all\n```\n\nRun manually:\n\n```\nsudo systemctl start maintenance.service\n```\n\nInspect:\n\n```\nsudo journalctl -u maintenance.service -n 50 --no-pager\n```\n\n### Step 6 — Test the failure path\n\nOn a disposable VM, temporarily change the disk usage threshold in the script to a value below the current usage.\n\nRun the service and inspect its exit status:\n\n```\nsudo systemctl start maintenance.service\n```\n\n```\nsystemctl status maintenance.service\n```\n\n```\nsudo journalctl -u maintenance.service -n 50\n```\n\nRestore the intended threshold after testing.\n\n### Step 7 — Clean up the lab\n\nIf you no longer need the scheduled job:\n\n```\nsudo systemctl disable --now maintenance.timer\nsudo rm /etc/systemd/system/maintenance.timer\nsudo rm /etc/systemd/system/maintenance.service\nsudo systemctl daemon-reload\n```\n\nRemove the script only if you created it solely for this exercise.",
+      "html": "<h3 id=\"theory-12-production-project-automated-ec2-maintenance\">12. Production project — Automated EC2 maintenance</h3><p>Build a maintenance process that collects system health information, runs on a schedule, and records its result.</p>\n<h4 id=\"theory-project-structure\">Project structure</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ec2-maintenance/\n├── scripts/\n│   ├── system-health.sh\n│   ├── disk-report.sh\n│   └── backup-check.sh\n├── systemd/\n│   ├── maintenance.service\n│   └── maintenance.timer\n└── README.md\n</code></pre></figure>\n<h4 id=\"theory-step-1-create-the-health-script\">Step 1 — Create the health script</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo nano /usr/local/bin/system-health.sh\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>#!/usr/bin/env bash\nset -Eeuo pipefail\n\nlog() {\n    printf &#39;[%s] %s\\n&#39; &quot;$(date -u +%FT%TZ)&quot; &quot;$*&quot;\n}\n\nlog &quot;Health check started&quot;\n\nDISK_PERCENT=&quot;$(\n    df -P / | awk &#39;NR==2 {\n        gsub(/%/, &quot;&quot;, $5)\n        print $5\n    }&#39;\n)&quot;\n\nif ! [[ &quot;$DISK_PERCENT&quot; =~ ^[0-9]+$ ]]; then\n    log &quot;ERROR: could not determine disk usage&quot;\n    exit 2\nfi\n\nlog &quot;Root filesystem usage: ${DISK_PERCENT}%&quot;\n\nif (( DISK_PERCENT &gt;= 90 )); then\n    log &quot;CRITICAL: disk usage exceeds threshold&quot;\n    exit 1\nfi\n\nlog &quot;Memory summary:&quot;\nfree -h\n\nlog &quot;System uptime:&quot;\nuptime\n\nlog &quot;Health check completed successfully&quot;\n</code></pre></figure>\n<p>Set permissions:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo chown root:root /usr/local/bin/system-health.sh\nsudo chmod 755 /usr/local/bin/system-health.sh\n</code></pre></figure>\n<h4 id=\"theory-step-2-create-the-service\">Step 2 — Create the service</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo nano /etc/systemd/system/maintenance.service\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>[Unit]\nDescription=EC2 maintenance health check\n\n[Service]\nType=oneshot\nUser=root\nExecStart=/usr/local/bin/system-health.sh\nTimeoutStartSec=60\nNoNewPrivileges=true\nProtectHome=true\nPrivateTmp=true\n</code></pre></figure>\n<p>For a production implementation, assess whether the script can run as a dedicated non-root user.</p>\n<h4 id=\"theory-step-3-create-the-timer\">Step 3 — Create the timer</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo nano /etc/systemd/system/maintenance.timer\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>[Unit]\nDescription=Run EC2 maintenance health check hourly\n\n[Timer]\nOnCalendar=hourly\nPersistent=true\nRandomizedDelaySec=5min\nUnit=maintenance.service\n\n[Install]\nWantedBy=timers.target\n</code></pre></figure>\n<p><code>RandomizedDelaySec=5min</code> spreads execution within an additional randomized window. This helps prevent many servers from running maintenance at the same moment.</p>\n<h4 id=\"theory-step-4-enable\">Step 4 — Enable</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl daemon-reload\nsudo systemctl enable --now maintenance.timer\n</code></pre></figure>\n<h4 id=\"theory-step-5-verify\">Step 5 — Verify</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl list-timers --all\n</code></pre></figure>\n<p>Run manually:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl start maintenance.service\n</code></pre></figure>\n<p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -u maintenance.service -n 50 --no-pager\n</code></pre></figure>\n<h4 id=\"theory-step-6-test-the-failure-path\">Step 6 — Test the failure path</h4><p>On a disposable VM, temporarily change the disk usage threshold in the script to a value below the current usage.</p>\n<p>Run the service and inspect its exit status:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl start maintenance.service\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl status maintenance.service\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -u maintenance.service -n 50\n</code></pre></figure>\n<p>Restore the intended threshold after testing.</p>\n<h4 id=\"theory-step-7-clean-up-the-lab\">Step 7 — Clean up the lab</h4><p>If you no longer need the scheduled job:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl disable --now maintenance.timer\nsudo rm /etc/systemd/system/maintenance.timer\nsudo rm /etc/systemd/system/maintenance.service\nsudo systemctl daemon-reload\n</code></pre></figure>\n<p>Remove the script only if you created it solely for this exercise.</p>\n",
+      "headings": [
+        {
+          "id": "theory-12-production-project-automated-ec2-maintenance",
+          "label": "12. Production project — Automated EC2 maintenance",
+          "depth": 2
+        },
+        {
+          "id": "theory-project-structure",
+          "label": "Project structure",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-1-create-the-health-script",
+          "label": "Step 1 — Create the health script",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-2-create-the-service",
+          "label": "Step 2 — Create the service",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-3-create-the-timer",
+          "label": "Step 3 — Create the timer",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-4-enable",
+          "label": "Step 4 — Enable",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-5-verify",
+          "label": "Step 5 — Verify",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-6-test-the-failure-path",
+          "label": "Step 6 — Test the failure path",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-7-clean-up-the-lab",
+          "label": "Step 7 — Clean up the lab",
+          "depth": 3
+        }
+      ]
+    },
+    "scheduling/masterclass/chapter-13": {
+      "markdown": "## 13. Production troubleshooting scenarios\n\n### Scenario 1 — Cron job never executes\n\nCheck the daemon:\n\n```\nsystemctl status cron\n```\n\nOr:\n\n```\nsystemctl status crond\n```\n\nCheck the schedule:\n\n```\ncrontab -l\n```\n\nCheck logs:\n\n```\nsudo journalctl -u cron --since \"2 hours ago\"\n```\n\nLikely causes include an invalid schedule, disabled daemon, unexpected execution account, or wrong time zone.\n\n### Scenario 2 — Job starts but fails immediately\n\nCheck:\n\n```\ncommand -v python3\nls -l /usr/local/bin/job.sh\n```\n\nInspect the environment and script output.\n\nTest using the intended job identity rather than only your administrator account.\n\n### Scenario 3 — Multiple backups run simultaneously\n\nCheck:\n\n```\npgrep -af backup.sh\n```\n\nInspect whether the task is scheduled in multiple locations:\n\n```\ncrontab -l\nsystemctl list-timers --all\n```\n\nUse a lock for single-host coordination.\n\n### Scenario 4 — Job executes late\n\nPossible causes:\n\n- Scheduler coalescing or randomized delay.\n- CPU or I/O pressure.\n- Long-running previous execution.\n- Timer accuracy settings.\n- Server downtime.\n- Time synchronization problems.\n\nCheck:\n\n```\ntimedatectl\nsystemctl list-timers --all\njournalctl -u maintenance.service\n```\n\n### Scenario 5 — Backup job succeeds but data is missing\n\nLikely causes include an incorrect source path, skipped files, incomplete archive, or application-inconsistent backup.\n\nInspect the generated artifact and perform an isolated restore test.\n\nA zero exit code alone does not prove successful recovery.\n\n### Scenario 6 — Scheduled jobs stopped after reboot\n\nInspect:\n\n```\nsystemctl is-enabled maintenance.timer\nsystemctl status maintenance.timer\n```\n\nCheck the boot journal:\n\n```\njournalctl -b -u maintenance.timer\n```\n\nConfirm the timer was enabled, not merely started.",
+      "html": "<h3 id=\"theory-13-production-troubleshooting-scenarios\">13. Production troubleshooting scenarios</h3><h4 id=\"theory-scenario-1-cron-job-never-executes\">Scenario 1 — Cron job never executes</h4><p>Check the daemon:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl status cron\n</code></pre></figure>\n<p>Or:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl status crond\n</code></pre></figure>\n<p>Check the schedule:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>crontab -l\n</code></pre></figure>\n<p>Check logs:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -u cron --since &quot;2 hours ago&quot;\n</code></pre></figure>\n<p>Likely causes include an invalid schedule, disabled daemon, unexpected execution account, or wrong time zone.</p>\n<h4 id=\"theory-scenario-2-job-starts-but-fails-immediately\">Scenario 2 — Job starts but fails immediately</h4><p>Check:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>command -v python3\nls -l /usr/local/bin/job.sh\n</code></pre></figure>\n<p>Inspect the environment and script output.</p>\n<p>Test using the intended job identity rather than only your administrator account.</p>\n<h4 id=\"theory-scenario-3-multiple-backups-run-simultaneously\">Scenario 3 — Multiple backups run simultaneously</h4><p>Check:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>pgrep -af backup.sh\n</code></pre></figure>\n<p>Inspect whether the task is scheduled in multiple locations:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>crontab -l\nsystemctl list-timers --all\n</code></pre></figure>\n<p>Use a lock for single-host coordination.</p>\n<h4 id=\"theory-scenario-4-job-executes-late\">Scenario 4 — Job executes late</h4><p>Possible causes:</p>\n<ul>\n<li>Scheduler coalescing or randomized delay.</li>\n<li>CPU or I/O pressure.</li>\n<li>Long-running previous execution.</li>\n<li>Timer accuracy settings.</li>\n<li>Server downtime.</li>\n<li>Time synchronization problems.</li>\n</ul>\n<p>Check:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>timedatectl\nsystemctl list-timers --all\njournalctl -u maintenance.service\n</code></pre></figure>\n<h4 id=\"theory-scenario-5-backup-job-succeeds-but-data-is-missing\">Scenario 5 — Backup job succeeds but data is missing</h4><p>Likely causes include an incorrect source path, skipped files, incomplete archive, or application-inconsistent backup.</p>\n<p>Inspect the generated artifact and perform an isolated restore test.</p>\n<p>A zero exit code alone does not prove successful recovery.</p>\n<h4 id=\"theory-scenario-6-scheduled-jobs-stopped-after-reboot\">Scenario 6 — Scheduled jobs stopped after reboot</h4><p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl is-enabled maintenance.timer\nsystemctl status maintenance.timer\n</code></pre></figure>\n<p>Check the boot journal:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>journalctl -b -u maintenance.timer\n</code></pre></figure>\n<p>Confirm the timer was enabled, not merely started.</p>\n",
+      "headings": [
+        {
+          "id": "theory-13-production-troubleshooting-scenarios",
+          "label": "13. Production troubleshooting scenarios",
+          "depth": 2
+        },
+        {
+          "id": "theory-scenario-1-cron-job-never-executes",
+          "label": "Scenario 1 — Cron job never executes",
+          "depth": 3
+        },
+        {
+          "id": "theory-scenario-2-job-starts-but-fails-immediately",
+          "label": "Scenario 2 — Job starts but fails immediately",
+          "depth": 3
+        },
+        {
+          "id": "theory-scenario-3-multiple-backups-run-simultaneously",
+          "label": "Scenario 3 — Multiple backups run simultaneously",
+          "depth": 3
+        },
+        {
+          "id": "theory-scenario-4-job-executes-late",
+          "label": "Scenario 4 — Job executes late",
+          "depth": 3
+        },
+        {
+          "id": "theory-scenario-5-backup-job-succeeds-but-data-is-missing",
+          "label": "Scenario 5 — Backup job succeeds but data is missing",
+          "depth": 3
+        },
+        {
+          "id": "theory-scenario-6-scheduled-jobs-stopped-after-reboot",
+          "label": "Scenario 6 — Scheduled jobs stopped after reboot",
+          "depth": 3
+        }
+      ]
+    },
+    "scheduling/masterclass/chapter-14": {
+      "markdown": "## 14. Hands-on job scheduling labs\n\n**Module 16 practical progress**\n\n0/40 tasks\n\nLab 1 — Cron scheduling\n\nInstall and enable cron\n\nCreate a test job that runs every minute\n\nUse crontab -l and crontab -e\n\nValidate several cron expressions\n\nRemove the test job safely\n\nLab 2 — One-time and batch jobs\n\nInstall and inspect atd\n\nSchedule a job with at\n\nInspect the at queue\n\nCancel a pending job\n\nRun a disposable batch job\n\nLab 3 — Anacron\n\nCheck whether Anacron is installed\n\nInspect /etc/anacrontab if available\n\nUnderstand period and delay fields\n\nCompare missed-run handling with cron\n\nDesign an appropriate catch-up policy\n\nLab 4 — systemd timers\n\nCreate a oneshot service\n\nCreate a matching timer\n\nTest the calendar expression\n\nEnable the timer at boot\n\nInspect execution history and logs\n\nLab 5 — Reliable automation\n\nValidate script configuration\n\nAdd error handling and timeouts\n\nUse flock to prevent overlap\n\nImplement bounded retries\n\nTest idempotency\n\nLab 6 — Logging and monitoring\n\nInspect cron logs\n\nInspect systemd service logs\n\nRecord job start and completion times\n\nCreate a successful-run heartbeat\n\nSimulate and detect a failed execution\n\nLab 7 — Security\n\nInspect script permissions\n\nRun a job with a dedicated account\n\nUse explicit executable paths\n\nReview credential handling\n\nValidate scheduler timezone\n\nLab 8 — Production capstone\n\nCreate an EC2 health-check script\n\nConfigure a systemd timer\n\nVerify hourly execution\n\nSimulate a failure and inspect logs\n\nDocument monitoring and recovery procedures\n\nOpen next practical lab",
+      "html": "<h3 id=\"theory-14-hands-on-job-scheduling-labs\">14. Hands-on job scheduling labs</h3><p><strong>Module 16 practical progress</strong></p>\n<p>0/40 tasks</p>\n<p>Lab 1 — Cron scheduling</p>\n<p>Install and enable cron</p>\n<p>Create a test job that runs every minute</p>\n<p>Use crontab -l and crontab -e</p>\n<p>Validate several cron expressions</p>\n<p>Remove the test job safely</p>\n<p>Lab 2 — One-time and batch jobs</p>\n<p>Install and inspect atd</p>\n<p>Schedule a job with at</p>\n<p>Inspect the at queue</p>\n<p>Cancel a pending job</p>\n<p>Run a disposable batch job</p>\n<p>Lab 3 — Anacron</p>\n<p>Check whether Anacron is installed</p>\n<p>Inspect /etc/anacrontab if available</p>\n<p>Understand period and delay fields</p>\n<p>Compare missed-run handling with cron</p>\n<p>Design an appropriate catch-up policy</p>\n<p>Lab 4 — systemd timers</p>\n<p>Create a oneshot service</p>\n<p>Create a matching timer</p>\n<p>Test the calendar expression</p>\n<p>Enable the timer at boot</p>\n<p>Inspect execution history and logs</p>\n<p>Lab 5 — Reliable automation</p>\n<p>Validate script configuration</p>\n<p>Add error handling and timeouts</p>\n<p>Use flock to prevent overlap</p>\n<p>Implement bounded retries</p>\n<p>Test idempotency</p>\n<p>Lab 6 — Logging and monitoring</p>\n<p>Inspect cron logs</p>\n<p>Inspect systemd service logs</p>\n<p>Record job start and completion times</p>\n<p>Create a successful-run heartbeat</p>\n<p>Simulate and detect a failed execution</p>\n<p>Lab 7 — Security</p>\n<p>Inspect script permissions</p>\n<p>Run a job with a dedicated account</p>\n<p>Use explicit executable paths</p>\n<p>Review credential handling</p>\n<p>Validate scheduler timezone</p>\n<p>Lab 8 — Production capstone</p>\n<p>Create an EC2 health-check script</p>\n<p>Configure a systemd timer</p>\n<p>Verify hourly execution</p>\n<p>Simulate a failure and inspect logs</p>\n<p>Document monitoring and recovery procedures</p>\n<p>Open next practical lab</p>\n",
+      "headings": [
+        {
+          "id": "theory-14-hands-on-job-scheduling-labs",
+          "label": "14. Hands-on job scheduling labs",
+          "depth": 2
+        }
+      ]
+    },
+    "scheduling/masterclass/chapter-15": {
+      "markdown": "## 15. Job scheduling interview questions\n\nSelect a question to reveal its answer.\n\n01What is job scheduling in Linux?\n\n02What are the five fields in a cron expression?\n\n03What does \\*/5 \\* \\* \\* \\* mean?\n\n04What is the difference between cron and at?\n\n05What is Anacron?\n\n06What is a systemd timer?\n\n07What does Persistent=true do?\n\n08What is the difference between OnCalendar and OnBootSec?\n\n09Why do cron jobs fail when scripts work manually?\n\n10What is a cron daemon?\n\n11How do you inspect cron logs on Ubuntu?\n\n12How do you inspect cron logs on Amazon Linux?\n\n13What is flock?\n\n14What is idempotency?\n\n15Why are distributed cron jobs difficult?\n\n16What is exponential backoff?\n\n17Why are time zones important?\n\n18How would you detect a missed backup?\n\n19How do you schedule a task every hour with systemd?\n\n20When should you use Kubernetes CronJobs instead of Linux cron?",
+      "html": "<h3 id=\"theory-15-job-scheduling-interview-questions\">15. Job scheduling interview questions</h3><p>Select a question to reveal its answer.</p>\n<p>01What is job scheduling in Linux?</p>\n<p>02What are the five fields in a cron expression?</p>\n<p>03What does */5 * * * * mean?</p>\n<p>04What is the difference between cron and at?</p>\n<p>05What is Anacron?</p>\n<p>06What is a systemd timer?</p>\n<p>07What does Persistent=true do?</p>\n<p>08What is the difference between OnCalendar and OnBootSec?</p>\n<p>09Why do cron jobs fail when scripts work manually?</p>\n<p>10What is a cron daemon?</p>\n<p>11How do you inspect cron logs on Ubuntu?</p>\n<p>12How do you inspect cron logs on Amazon Linux?</p>\n<p>13What is flock?</p>\n<p>14What is idempotency?</p>\n<p>15Why are distributed cron jobs difficult?</p>\n<p>16What is exponential backoff?</p>\n<p>17Why are time zones important?</p>\n<p>18How would you detect a missed backup?</p>\n<p>19How do you schedule a task every hour with systemd?</p>\n<p>20When should you use Kubernetes CronJobs instead of Linux cron?</p>\n",
+      "headings": [
+        {
+          "id": "theory-15-job-scheduling-interview-questions",
+          "label": "15. Job scheduling interview questions",
+          "depth": 2
+        }
+      ]
+    },
+    "scheduling/masterclass/chapter-16": {
+      "markdown": "## 16. Essential command reference\n\n| Command                     | Purpose                           |\n| --------------------------- | --------------------------------- |\n| `crontab -e`                | Edit user cron jobs               |\n| `crontab -l`                | List user cron jobs               |\n| `crontab -r`                | Remove entire user crontab        |\n| `systemctl status cron`     | Check Ubuntu cron                 |\n| `systemctl status crond`    | Check Cronie                      |\n| `at TIME`                   | Schedule a one-time task          |\n| `atq`                       | List queued at jobs               |\n| `atrm ID`                   | Remove a queued at job            |\n| `at -c ID`                  | Inspect queued job                |\n| `batch`                     | Queue load-dependent task         |\n| `anacron`                   | Run eligible missed periodic jobs |\n| `systemctl list-timers`     | Inspect systemd timers            |\n| `systemd-analyze calendar`  | Validate calendar schedules       |\n| `journalctl -u cron`        | Ubuntu cron logs                  |\n| `journalctl -u crond`       | Cronie logs                       |\n| `journalctl -u JOB.service` | Scheduled service logs            |\n| `flock`                     | Prevent overlapping processes     |\n| `timeout`                   | Limit command execution time      |\n| `timedatectl`               | Inspect timezone settings         |",
+      "html": "<h3 id=\"theory-16-essential-command-reference\">16. Essential command reference</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Command</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>crontab -e</code></td>\n<td>Edit user cron jobs</td>\n</tr>\n<tr>\n<td><code>crontab -l</code></td>\n<td>List user cron jobs</td>\n</tr>\n<tr>\n<td><code>crontab -r</code></td>\n<td>Remove entire user crontab</td>\n</tr>\n<tr>\n<td><code>systemctl status cron</code></td>\n<td>Check Ubuntu cron</td>\n</tr>\n<tr>\n<td><code>systemctl status crond</code></td>\n<td>Check Cronie</td>\n</tr>\n<tr>\n<td><code>at TIME</code></td>\n<td>Schedule a one-time task</td>\n</tr>\n<tr>\n<td><code>atq</code></td>\n<td>List queued at jobs</td>\n</tr>\n<tr>\n<td><code>atrm ID</code></td>\n<td>Remove a queued at job</td>\n</tr>\n<tr>\n<td><code>at -c ID</code></td>\n<td>Inspect queued job</td>\n</tr>\n<tr>\n<td><code>batch</code></td>\n<td>Queue load-dependent task</td>\n</tr>\n<tr>\n<td><code>anacron</code></td>\n<td>Run eligible missed periodic jobs</td>\n</tr>\n<tr>\n<td><code>systemctl list-timers</code></td>\n<td>Inspect systemd timers</td>\n</tr>\n<tr>\n<td><code>systemd-analyze calendar</code></td>\n<td>Validate calendar schedules</td>\n</tr>\n<tr>\n<td><code>journalctl -u cron</code></td>\n<td>Ubuntu cron logs</td>\n</tr>\n<tr>\n<td><code>journalctl -u crond</code></td>\n<td>Cronie logs</td>\n</tr>\n<tr>\n<td><code>journalctl -u JOB.service</code></td>\n<td>Scheduled service logs</td>\n</tr>\n<tr>\n<td><code>flock</code></td>\n<td>Prevent overlapping processes</td>\n</tr>\n<tr>\n<td><code>timeout</code></td>\n<td>Limit command execution time</td>\n</tr>\n<tr>\n<td><code>timedatectl</code></td>\n<td>Inspect timezone settings</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-16-essential-command-reference",
+          "label": "16. Essential command reference",
+          "depth": 2
+        }
+      ]
+    },
+    "scheduling/masterclass/chapter-17": {
+      "markdown": "## 17. Final capstone — Production-ready Linux job scheduler\n\nCreate an automated maintenance system for an EC2 server with these requirements:\n\n| Automation                | Schedule     | Verification                        |\n| ------------------------- | ------------ | ----------------------------------- |\n| Disk health report        | Every hour   | Valid report and successful exit    |\n| Application backup        | Daily        | Verified restore point              |\n| Log retention check       | Daily        | Disk usage and retention compliance |\n| Weekly maintenance report | Every Sunday | Report generated and delivered      |\n| Recovery validation       | Periodic     | Successful isolated restore test    |\n\nThe implementation should use systemd timers or another appropriate scheduler, dedicated execution identities where possible, locking, error handling, centralized logging, and monitoring.\n\n**Success criteria:** After a reboot, the schedules remain active; overlapping executions are controlled; failures are visible; missed runs are handled according to policy; and each job's business outcome can be verified.\n\n**Key engineering principle:** Successful scheduling means more than executing a command at the right time. It means executing the right work safely, detecting failures, and ensuring the intended result is achieved.\n\n**Next module: Module 17 — Linux Performance Monitoring & Troubleshooting** — CPU, memory, swap, disk I/O, network performance, `top`, `htop`, `vmstat`, `iostat`, `sar`, bottleneck analysis, and real-world production incidents.",
+      "html": "<h3 id=\"theory-17-final-capstone-production-ready-linux-job-scheduler\">17. Final capstone — Production-ready Linux job scheduler</h3><p>Create an automated maintenance system for an EC2 server with these requirements:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Automation</th>\n<th>Schedule</th>\n<th>Verification</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Disk health report</td>\n<td>Every hour</td>\n<td>Valid report and successful exit</td>\n</tr>\n<tr>\n<td>Application backup</td>\n<td>Daily</td>\n<td>Verified restore point</td>\n</tr>\n<tr>\n<td>Log retention check</td>\n<td>Daily</td>\n<td>Disk usage and retention compliance</td>\n</tr>\n<tr>\n<td>Weekly maintenance report</td>\n<td>Every Sunday</td>\n<td>Report generated and delivered</td>\n</tr>\n<tr>\n<td>Recovery validation</td>\n<td>Periodic</td>\n<td>Successful isolated restore test</td>\n</tr>\n</tbody></table>\n</div>\n<p>The implementation should use systemd timers or another appropriate scheduler, dedicated execution identities where possible, locking, error handling, centralized logging, and monitoring.</p>\n<p><strong>Success criteria:</strong> After a reboot, the schedules remain active; overlapping executions are controlled; failures are visible; missed runs are handled according to policy; and each job&#39;s business outcome can be verified.</p>\n<p><strong>Key engineering principle:</strong> Successful scheduling means more than executing a command at the right time. It means executing the right work safely, detecting failures, and ensuring the intended result is achieved.</p>\n<p><strong>Next module: Module 17 — Linux Performance Monitoring &amp; Troubleshooting</strong> — CPU, memory, swap, disk I/O, network performance, <code>top</code>, <code>htop</code>, <code>vmstat</code>, <code>iostat</code>, <code>sar</code>, bottleneck analysis, and real-world production incidents.</p>\n",
+      "headings": [
+        {
+          "id": "theory-17-final-capstone-production-ready-linux-job-scheduler",
+          "label": "17. Final capstone — Production-ready Linux job scheduler",
+          "depth": 2
+        }
+      ]
+    }
+  }
+}

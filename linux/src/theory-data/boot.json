@@ -1,0 +1,838 @@
+{
+  "parts": [
+    {
+      "id": "boot-masterclass",
+      "title": "Linux Administration Masterclass",
+      "topics": [
+        {
+          "route": "boot/masterclass/overview",
+          "title": "Linux Administration Masterclass — Module 21: Boot Management",
+          "minutes": 1
+        },
+        {
+          "route": "boot/masterclass/objectives",
+          "title": "Module 21 syllabus",
+          "minutes": 2
+        },
+        {
+          "route": "boot/masterclass/chapter-1",
+          "title": "1. What is booting?",
+          "minutes": 2
+        },
+        {
+          "route": "boot/masterclass/chapter-2",
+          "title": "2. BIOS vs UEFI",
+          "minutes": 2
+        },
+        {
+          "route": "boot/masterclass/chapter-3",
+          "title": "3. Bootloaders and GRUB",
+          "minutes": 3
+        },
+        {
+          "route": "boot/masterclass/chapter-4",
+          "title": "4. Linux kernel initialization",
+          "minutes": 1
+        },
+        {
+          "route": "boot/masterclass/chapter-5",
+          "title": "5. initramfs — Initial RAM filesystem",
+          "minutes": 2
+        },
+        {
+          "route": "boot/masterclass/chapter-6",
+          "title": "6. systemd and PID 1",
+          "minutes": 2
+        },
+        {
+          "route": "boot/masterclass/chapter-7",
+          "title": "7. systemd targets — Controlling startup modes",
+          "minutes": 2
+        },
+        {
+          "route": "boot/masterclass/chapter-8",
+          "title": "8. Understanding boot performance",
+          "minutes": 2
+        },
+        {
+          "route": "boot/masterclass/chapter-9",
+          "title": "9. Boot-time filesystem mounting and `/etc/fstab`",
+          "minutes": 3
+        },
+        {
+          "route": "boot/masterclass/chapter-10",
+          "title": "10. Kernel updates and boot recovery",
+          "minutes": 2
+        },
+        {
+          "route": "boot/masterclass/chapter-11",
+          "title": "11. Secure Boot and boot security",
+          "minutes": 2
+        },
+        {
+          "route": "boot/masterclass/chapter-12",
+          "title": "12. Boot management in AWS EC2",
+          "minutes": 3
+        },
+        {
+          "route": "boot/masterclass/chapter-13",
+          "title": "13. Production boot troubleshooting scenarios",
+          "minutes": 3
+        },
+        {
+          "route": "boot/masterclass/chapter-14",
+          "title": "14. Recovery techniques for unbootable Linux systems",
+          "minutes": 4
+        },
+        {
+          "route": "boot/masterclass/chapter-15",
+          "title": "15. Monitoring boot health and preventing failures",
+          "minutes": 2
+        },
+        {
+          "route": "boot/masterclass/chapter-16",
+          "title": "16. Hands-on boot management labs",
+          "minutes": 2
+        },
+        {
+          "route": "boot/masterclass/chapter-17",
+          "title": "17. Boot management interview questions",
+          "minutes": 1
+        },
+        {
+          "route": "boot/masterclass/chapter-18",
+          "title": "18. Essential boot management commands",
+          "minutes": 2
+        },
+        {
+          "route": "boot/masterclass/chapter-19",
+          "title": "19. Final capstone — Recover an EC2 instance after a boot failure",
+          "minutes": 2
+        }
+      ]
+    }
+  ],
+  "pages": {
+    "boot/masterclass/overview": {
+      "markdown": "# Linux Administration Masterclass — Module 21: Boot Management\n\nBeginner → Intermediate → Advanced → Production DevOps / Cloud / SRE\n\n**Linux Boot Management** is the process of controlling, configuring, monitoring, securing, and troubleshooting how a Linux system starts—from the moment a physical or virtual machine powers on until its services and applications become operational.\n\nFor DevOps and Cloud Engineers, boot management is particularly important when:\n\n- An EC2 instance becomes unreachable after a reboot.\n- A kernel update prevents Linux from starting.\n- A filesystem fails to mount.\n- A server enters emergency mode.\n- A systemd service prevents an application from becoming available.\n- An incorrect `/etc/fstab` entry interrupts startup.\n- A new instance fails during cloud-init initialization.\n\n**Goal:** Understand the Linux boot sequence internally, identify exactly where startup fails, recover safely, and design systems that restart reliably.",
+      "html": "<h3 id=\"theory-linux-administration-masterclass-module-21-boot-management\">Linux Administration Masterclass — Module 21: Boot Management</h3><p>Beginner → Intermediate → Advanced → Production DevOps / Cloud / SRE</p>\n<p><strong>Linux Boot Management</strong> is the process of controlling, configuring, monitoring, securing, and troubleshooting how a Linux system starts—from the moment a physical or virtual machine powers on until its services and applications become operational.</p>\n<p>For DevOps and Cloud Engineers, boot management is particularly important when:</p>\n<ul>\n<li>An EC2 instance becomes unreachable after a reboot.</li>\n<li>A kernel update prevents Linux from starting.</li>\n<li>A filesystem fails to mount.</li>\n<li>A server enters emergency mode.</li>\n<li>A systemd service prevents an application from becoming available.</li>\n<li>An incorrect <code>/etc/fstab</code> entry interrupts startup.</li>\n<li>A new instance fails during cloud-init initialization.</li>\n</ul>\n<p><strong>Goal:</strong> Understand the Linux boot sequence internally, identify exactly where startup fails, recover safely, and design systems that restart reliably.</p>\n",
+      "headings": [
+        {
+          "id": "theory-linux-administration-masterclass-module-21-boot-management",
+          "label": "Linux Administration Masterclass — Module 21: Boot Management",
+          "depth": 1
+        }
+      ]
+    },
+    "boot/masterclass/objectives": {
+      "markdown": "## Module 21 syllabus\n\n| Section | Topic                         | Practical outcome                       |\n| ------- | ----------------------------- | --------------------------------------- |\n| 1       | Boot fundamentals             | Understand what booting means           |\n| 2       | BIOS vs UEFI                  | Understand firmware initialization      |\n| 3       | Bootloaders and GRUB          | Understand kernel selection             |\n| 4       | Linux kernel startup          | Understand kernel initialization        |\n| 5       | initramfs                     | Understand early root filesystem setup  |\n| 6       | systemd and PID 1             | Understand userspace initialization     |\n| 7       | systemd targets               | Control operating-system startup modes  |\n| 8       | Boot configuration            | Manage boot parameters safely           |\n| 9       | Filesystem mounting           | Diagnose `/etc/fstab` failures          |\n| 10      | Kernel updates                | Manage versions and recovery            |\n| 11      | Boot security                 | Secure startup and boot configuration   |\n| 12      | AWS EC2 boot process          | Understand cloud-specific boot behavior |\n| 13      | Boot troubleshooting          | Diagnose real-world failures            |\n| 14      | Recovery techniques           | Restore unbootable systems              |\n| 15      | Monitoring and automation     | Detect and prevent startup failures     |\n| 16      | Practical labs and interviews | Develop production-ready skills         |",
+      "html": "<h3 id=\"theory-module-21-syllabus\">Module 21 syllabus</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Section</th>\n<th>Topic</th>\n<th>Practical outcome</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>1</td>\n<td>Boot fundamentals</td>\n<td>Understand what booting means</td>\n</tr>\n<tr>\n<td>2</td>\n<td>BIOS vs UEFI</td>\n<td>Understand firmware initialization</td>\n</tr>\n<tr>\n<td>3</td>\n<td>Bootloaders and GRUB</td>\n<td>Understand kernel selection</td>\n</tr>\n<tr>\n<td>4</td>\n<td>Linux kernel startup</td>\n<td>Understand kernel initialization</td>\n</tr>\n<tr>\n<td>5</td>\n<td>initramfs</td>\n<td>Understand early root filesystem setup</td>\n</tr>\n<tr>\n<td>6</td>\n<td>systemd and PID 1</td>\n<td>Understand userspace initialization</td>\n</tr>\n<tr>\n<td>7</td>\n<td>systemd targets</td>\n<td>Control operating-system startup modes</td>\n</tr>\n<tr>\n<td>8</td>\n<td>Boot configuration</td>\n<td>Manage boot parameters safely</td>\n</tr>\n<tr>\n<td>9</td>\n<td>Filesystem mounting</td>\n<td>Diagnose <code>/etc/fstab</code> failures</td>\n</tr>\n<tr>\n<td>10</td>\n<td>Kernel updates</td>\n<td>Manage versions and recovery</td>\n</tr>\n<tr>\n<td>11</td>\n<td>Boot security</td>\n<td>Secure startup and boot configuration</td>\n</tr>\n<tr>\n<td>12</td>\n<td>AWS EC2 boot process</td>\n<td>Understand cloud-specific boot behavior</td>\n</tr>\n<tr>\n<td>13</td>\n<td>Boot troubleshooting</td>\n<td>Diagnose real-world failures</td>\n</tr>\n<tr>\n<td>14</td>\n<td>Recovery techniques</td>\n<td>Restore unbootable systems</td>\n</tr>\n<tr>\n<td>15</td>\n<td>Monitoring and automation</td>\n<td>Detect and prevent startup failures</td>\n</tr>\n<tr>\n<td>16</td>\n<td>Practical labs and interviews</td>\n<td>Develop production-ready skills</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-module-21-syllabus",
+          "label": "Module 21 syllabus",
+          "depth": 2
+        }
+      ]
+    },
+    "boot/masterclass/chapter-1": {
+      "markdown": "## 1. What is booting?\n\nBooting is the process of initializing hardware or virtual hardware, loading the operating-system kernel, and starting the services necessary to make a computer usable.\n\nWhen you start a Linux server, several components cooperate.\n\n### 1.1 Linux boot sequence\n\n1\n\nPower on / virtual instance start\n\nPhysical hardware or virtual machine initialization\n\n2\n\nFirmware\n\nBIOS or UEFI locates the boot path\n\n3\n\nBootloader\n\nGRUB or another supported mechanism selects and loads the kernel\n\n4\n\nLinux kernel\n\nInitializes core kernel functions and hardware support\n\n5\n\ninitramfs / initrd\n\nPrepares access to the real root filesystem\n\n6\n\nsystemd — PID 1\n\nStarts userspace services and targets\n\n7\n\nNetwork and application services\n\nSSH, networking, Docker, databases and applications\n\n8\n\nOperational server\n\nSystem accepts its intended workload\n\nThis is the typical conceptual flow for a Linux system using GRUB, an initramfs and systemd. Some platforms use direct kernel boot, unified kernel images, or other bootloaders.\n\n### 1.2 Booting vs rebooting\n\n| Operation     | Meaning                                                  |\n| ------------- | -------------------------------------------------------- |\n| Boot          | Initialize and start the operating system                |\n| Reboot        | Restart the operating system                             |\n| Shutdown      | Stop the operating system and power down where supported |\n| Power cycle   | Turn power off and back on                               |\n| Recovery boot | Start using a recovery configuration or environment      |\n| Kernel panic  | Fatal kernel condition preventing normal continuation    |\n\nA successful operating-system boot does not necessarily mean the application is healthy.\n\nFor example, Linux may reach `multi-user.target`, but a Django application could still fail because its database is unavailable.",
+      "html": "<h3 id=\"theory-1-what-is-booting\">1. What is booting?</h3><p>Booting is the process of initializing hardware or virtual hardware, loading the operating-system kernel, and starting the services necessary to make a computer usable.</p>\n<p>When you start a Linux server, several components cooperate.</p>\n<h4 id=\"theory-1-1-linux-boot-sequence\">1.1 Linux boot sequence</h4><p>1</p>\n<p>Power on / virtual instance start</p>\n<p>Physical hardware or virtual machine initialization</p>\n<p>2</p>\n<p>Firmware</p>\n<p>BIOS or UEFI locates the boot path</p>\n<p>3</p>\n<p>Bootloader</p>\n<p>GRUB or another supported mechanism selects and loads the kernel</p>\n<p>4</p>\n<p>Linux kernel</p>\n<p>Initializes core kernel functions and hardware support</p>\n<p>5</p>\n<p>initramfs / initrd</p>\n<p>Prepares access to the real root filesystem</p>\n<p>6</p>\n<p>systemd — PID 1</p>\n<p>Starts userspace services and targets</p>\n<p>7</p>\n<p>Network and application services</p>\n<p>SSH, networking, Docker, databases and applications</p>\n<p>8</p>\n<p>Operational server</p>\n<p>System accepts its intended workload</p>\n<p>This is the typical conceptual flow for a Linux system using GRUB, an initramfs and systemd. Some platforms use direct kernel boot, unified kernel images, or other bootloaders.</p>\n<h4 id=\"theory-1-2-booting-vs-rebooting\">1.2 Booting vs rebooting</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Operation</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Boot</td>\n<td>Initialize and start the operating system</td>\n</tr>\n<tr>\n<td>Reboot</td>\n<td>Restart the operating system</td>\n</tr>\n<tr>\n<td>Shutdown</td>\n<td>Stop the operating system and power down where supported</td>\n</tr>\n<tr>\n<td>Power cycle</td>\n<td>Turn power off and back on</td>\n</tr>\n<tr>\n<td>Recovery boot</td>\n<td>Start using a recovery configuration or environment</td>\n</tr>\n<tr>\n<td>Kernel panic</td>\n<td>Fatal kernel condition preventing normal continuation</td>\n</tr>\n</tbody></table>\n</div>\n<p>A successful operating-system boot does not necessarily mean the application is healthy.</p>\n<p>For example, Linux may reach <code>multi-user.target</code>, but a Django application could still fail because its database is unavailable.</p>\n",
+      "headings": [
+        {
+          "id": "theory-1-what-is-booting",
+          "label": "1. What is booting?",
+          "depth": 2
+        },
+        {
+          "id": "theory-1-1-linux-boot-sequence",
+          "label": "1.1 Linux boot sequence",
+          "depth": 3
+        },
+        {
+          "id": "theory-1-2-booting-vs-rebooting",
+          "label": "1.2 Booting vs rebooting",
+          "depth": 3
+        }
+      ]
+    },
+    "boot/masterclass/chapter-2": {
+      "markdown": "## 2. BIOS vs UEFI\n\nFirmware performs early initialization and selects how the operating system will be started.\n\n### 2.1 BIOS\n\nBIOS is a traditional PC firmware model.\n\nIn a conventional BIOS/MBR boot process:\n\n```\nPower on\n   |\nBIOS initialization\n   |\nSelect boot device\n   |\nLoad boot code\n   |\nBootloader\n   |\nLinux kernel\n```\n\n### 2.2 UEFI\n\nUEFI is a newer firmware interface that supports boot entries referring to EFI applications, typically stored on an EFI System Partition (ESP).\n\nA typical UEFI Linux boot:\n\n```\nPower on\n   |\nUEFI firmware\n   |\nUEFI boot entry\n   |\nEFI bootloader\n   |\nLinux kernel / initramfs\n   |\nsystemd\n```\n\n### 2.3 BIOS vs UEFI comparison\n\n| Feature              | BIOS                                      | UEFI                            |\n| -------------------- | ----------------------------------------- | ------------------------------- |\n| Boot approach        | Traditional firmware boot path            | EFI executable boot entries     |\n| Partition style      | Commonly MBR; other arrangements possible | Commonly GPT                    |\n| EFI System Partition | Not used in conventional BIOS boot        | Typically used                  |\n| Secure Boot          | Not part of traditional BIOS              | Supported on compatible systems |\n| Boot entries         | Firmware-dependent boot order             | UEFI boot variables             |\n| Modern Linux systems | Legacy environments                       | Common on modern systems        |\n\nUEFI and GPT commonly appear together, but they are not identical technologies.\n\n### 2.4 Determine your firmware mode\n\nRun:\n\n```\nif [[ -d /sys/firmware/efi ]]; then\n    echo \"UEFI boot\"\nelse\n    echo \"No UEFI firmware interface detected\"\nfi\n```\n\nIf the directory exists, Linux generally booted with UEFI support.\n\nInspect EFI variables when available:\n\n```\nls /sys/firmware/efi/efivars/\n```\n\n### 2.5 Inspect the EFI System Partition\n\n```\nlsblk -f\n```\n\n```\nfindmnt /boot/efi\n```\n\nThe ESP may be mounted at `/boot/efi`, `/efi`, or another location depending on distribution and installation.\n\n### 2.6 `efibootmgr`\n\nOn supported UEFI systems:\n\n```\nsudo efibootmgr -v\n```\n\nThis displays firmware boot entries and boot order.\n\nModifying boot entries can make a server unbootable. Inspect entries first and only change them with a verified recovery plan.",
+      "html": "<h3 id=\"theory-2-bios-vs-uefi\">2. BIOS vs UEFI</h3><p>Firmware performs early initialization and selects how the operating system will be started.</p>\n<h4 id=\"theory-2-1-bios\">2.1 BIOS</h4><p>BIOS is a traditional PC firmware model.</p>\n<p>In a conventional BIOS/MBR boot process:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Power on\n   |\nBIOS initialization\n   |\nSelect boot device\n   |\nLoad boot code\n   |\nBootloader\n   |\nLinux kernel\n</code></pre></figure>\n<h4 id=\"theory-2-2-uefi\">2.2 UEFI</h4><p>UEFI is a newer firmware interface that supports boot entries referring to EFI applications, typically stored on an EFI System Partition (ESP).</p>\n<p>A typical UEFI Linux boot:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Power on\n   |\nUEFI firmware\n   |\nUEFI boot entry\n   |\nEFI bootloader\n   |\nLinux kernel / initramfs\n   |\nsystemd\n</code></pre></figure>\n<h4 id=\"theory-2-3-bios-vs-uefi-comparison\">2.3 BIOS vs UEFI comparison</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Feature</th>\n<th>BIOS</th>\n<th>UEFI</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Boot approach</td>\n<td>Traditional firmware boot path</td>\n<td>EFI executable boot entries</td>\n</tr>\n<tr>\n<td>Partition style</td>\n<td>Commonly MBR; other arrangements possible</td>\n<td>Commonly GPT</td>\n</tr>\n<tr>\n<td>EFI System Partition</td>\n<td>Not used in conventional BIOS boot</td>\n<td>Typically used</td>\n</tr>\n<tr>\n<td>Secure Boot</td>\n<td>Not part of traditional BIOS</td>\n<td>Supported on compatible systems</td>\n</tr>\n<tr>\n<td>Boot entries</td>\n<td>Firmware-dependent boot order</td>\n<td>UEFI boot variables</td>\n</tr>\n<tr>\n<td>Modern Linux systems</td>\n<td>Legacy environments</td>\n<td>Common on modern systems</td>\n</tr>\n</tbody></table>\n</div>\n<p>UEFI and GPT commonly appear together, but they are not identical technologies.</p>\n<h4 id=\"theory-2-4-determine-your-firmware-mode\">2.4 Determine your firmware mode</h4><p>Run:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>if [[ -d /sys/firmware/efi ]]; then\n    echo &quot;UEFI boot&quot;\nelse\n    echo &quot;No UEFI firmware interface detected&quot;\nfi\n</code></pre></figure>\n<p>If the directory exists, Linux generally booted with UEFI support.</p>\n<p>Inspect EFI variables when available:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ls /sys/firmware/efi/efivars/\n</code></pre></figure>\n<h4 id=\"theory-2-5-inspect-the-efi-system-partition\">2.5 Inspect the EFI System Partition</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsblk -f\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>findmnt /boot/efi\n</code></pre></figure>\n<p>The ESP may be mounted at <code>/boot/efi</code>, <code>/efi</code>, or another location depending on distribution and installation.</p>\n<h4 id=\"theory-2-6-efibootmgr\">2.6 <code>efibootmgr</code></h4><p>On supported UEFI systems:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo efibootmgr -v\n</code></pre></figure>\n<p>This displays firmware boot entries and boot order.</p>\n<p>Modifying boot entries can make a server unbootable. Inspect entries first and only change them with a verified recovery plan.</p>\n",
+      "headings": [
+        {
+          "id": "theory-2-bios-vs-uefi",
+          "label": "2. BIOS vs UEFI",
+          "depth": 2
+        },
+        {
+          "id": "theory-2-1-bios",
+          "label": "2.1 BIOS",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-2-uefi",
+          "label": "2.2 UEFI",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-3-bios-vs-uefi-comparison",
+          "label": "2.3 BIOS vs UEFI comparison",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-4-determine-your-firmware-mode",
+          "label": "2.4 Determine your firmware mode",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-5-inspect-the-efi-system-partition",
+          "label": "2.5 Inspect the EFI System Partition",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-6-efibootmgr",
+          "label": "2.6 efibootmgr",
+          "depth": 3
+        }
+      ]
+    },
+    "boot/masterclass/chapter-3": {
+      "markdown": "## 3. Bootloaders and GRUB\n\nA bootloader loads the Linux kernel and provides the parameters needed for startup.\n\n**GRUB 2** is a widely used Linux bootloader.\n\n### 3.1 What does GRUB do?\n\nGRUB can:\n\n- Locate boot configurations.\n- Present kernel choices.\n- Load a selected kernel.\n- Load an initramfs image.\n- Supply kernel command-line parameters.\n- Provide a recovery entry where configured.\n\n### 3.2 Typical GRUB boot process\n\n```\nFirmware\n   |\nGRUB\n   |\nSelect Linux kernel\n   |\nLoad vmlinuz\n   |\nLoad initramfs\n   |\nPass kernel parameters\n   |\nStart Linux kernel\n```\n\n### 3.3 Important boot files\n\n| File or directory       | Purpose                                                    |\n| ----------------------- | ---------------------------------------------------------- |\n| `/boot/`                | Kernel and boot-related files                              |\n| `/boot/vmlinuz-*`       | Linux kernel images                                        |\n| `/boot/initrd.img-*`    | Common Debian/Ubuntu initramfs names                       |\n| `/boot/initramfs-*.img` | Common RHEL-family initramfs names                         |\n| `/boot/grub/`           | GRUB data on many systems                                  |\n| `/boot/grub/grub.cfg`   | Generated GRUB configuration on many Debian/Ubuntu systems |\n| `/etc/default/grub`     | GRUB configuration defaults on relevant distributions      |\n| `/etc/grub.d/`          | Scripts used for generating GRUB configuration             |\n| `/boot/loader/entries/` | Boot Loader Specification entries on supported systems     |\n\nThe exact layout differs by distribution, platform and boot implementation.\n\n### 3.4 Inspect installed kernels\n\n```\nls -lh /boot\n```\n\nShow the running kernel:\n\n```\nuname -r\n```\n\nExample:\n\n```\n6.x.x-...-generic\n```\n\nThe actual version varies.\n\n### 3.5 Inspect the kernel command line\n\n```\ncat /proc/cmdline\n```\n\nExample:\n\n```\nBOOT_IMAGE=/boot/vmlinuz-... root=UUID=... ro quiet\n```\n\nImportant parameters:\n\n| Parameter       | Purpose                                   |\n| --------------- | ----------------------------------------- |\n| `root=`         | Specifies the root filesystem             |\n| `ro`            | Initially requests a read-only root mount |\n| `rw`            | Requests a read-write root mount          |\n| `quiet`         | Reduces some boot messages                |\n| `loglevel=`     | Controls kernel console logging verbosity |\n| `systemd.unit=` | Requests a particular systemd unit/target |\n| `console=`      | Selects kernel console devices            |\n\nDo not change kernel command-line parameters on a production server without understanding their interaction with the root filesystem, serial console, bootloader and recovery path.\n\n### 3.6 GRUB configuration changes\n\nOn Ubuntu systems using the conventional GRUB configuration workflow, administrators commonly edit:\n\n```\nsudo nano /etc/default/grub\n```\n\nThen regenerate GRUB configuration:\n\n```\nsudo update-grub\n```\n\n**Important distribution difference:** RHEL-family systems and Amazon Linux 2023 may use Boot Loader Specification entries, `grubby`, and different GRUB file locations. Do not assume the Ubuntu procedure applies unchanged.\n\nDo not manually edit a generated GRUB file as a routine configuration method.",
+      "html": "<h3 id=\"theory-3-bootloaders-and-grub\">3. Bootloaders and GRUB</h3><p>A bootloader loads the Linux kernel and provides the parameters needed for startup.</p>\n<p><strong>GRUB 2</strong> is a widely used Linux bootloader.</p>\n<h4 id=\"theory-3-1-what-does-grub-do\">3.1 What does GRUB do?</h4><p>GRUB can:</p>\n<ul>\n<li>Locate boot configurations.</li>\n<li>Present kernel choices.</li>\n<li>Load a selected kernel.</li>\n<li>Load an initramfs image.</li>\n<li>Supply kernel command-line parameters.</li>\n<li>Provide a recovery entry where configured.</li>\n</ul>\n<h4 id=\"theory-3-2-typical-grub-boot-process\">3.2 Typical GRUB boot process</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Firmware\n   |\nGRUB\n   |\nSelect Linux kernel\n   |\nLoad vmlinuz\n   |\nLoad initramfs\n   |\nPass kernel parameters\n   |\nStart Linux kernel\n</code></pre></figure>\n<h4 id=\"theory-3-3-important-boot-files\">3.3 Important boot files</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>File or directory</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>/boot/</code></td>\n<td>Kernel and boot-related files</td>\n</tr>\n<tr>\n<td><code>/boot/vmlinuz-*</code></td>\n<td>Linux kernel images</td>\n</tr>\n<tr>\n<td><code>/boot/initrd.img-*</code></td>\n<td>Common Debian/Ubuntu initramfs names</td>\n</tr>\n<tr>\n<td><code>/boot/initramfs-*.img</code></td>\n<td>Common RHEL-family initramfs names</td>\n</tr>\n<tr>\n<td><code>/boot/grub/</code></td>\n<td>GRUB data on many systems</td>\n</tr>\n<tr>\n<td><code>/boot/grub/grub.cfg</code></td>\n<td>Generated GRUB configuration on many Debian/Ubuntu systems</td>\n</tr>\n<tr>\n<td><code>/etc/default/grub</code></td>\n<td>GRUB configuration defaults on relevant distributions</td>\n</tr>\n<tr>\n<td><code>/etc/grub.d/</code></td>\n<td>Scripts used for generating GRUB configuration</td>\n</tr>\n<tr>\n<td><code>/boot/loader/entries/</code></td>\n<td>Boot Loader Specification entries on supported systems</td>\n</tr>\n</tbody></table>\n</div>\n<p>The exact layout differs by distribution, platform and boot implementation.</p>\n<h4 id=\"theory-3-4-inspect-installed-kernels\">3.4 Inspect installed kernels</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ls -lh /boot\n</code></pre></figure>\n<p>Show the running kernel:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>uname -r\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>6.x.x-...-generic\n</code></pre></figure>\n<p>The actual version varies.</p>\n<h4 id=\"theory-3-5-inspect-the-kernel-command-line\">3.5 Inspect the kernel command line</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /proc/cmdline\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>BOOT_IMAGE=/boot/vmlinuz-... root=UUID=... ro quiet\n</code></pre></figure>\n<p>Important parameters:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Parameter</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>root=</code></td>\n<td>Specifies the root filesystem</td>\n</tr>\n<tr>\n<td><code>ro</code></td>\n<td>Initially requests a read-only root mount</td>\n</tr>\n<tr>\n<td><code>rw</code></td>\n<td>Requests a read-write root mount</td>\n</tr>\n<tr>\n<td><code>quiet</code></td>\n<td>Reduces some boot messages</td>\n</tr>\n<tr>\n<td><code>loglevel=</code></td>\n<td>Controls kernel console logging verbosity</td>\n</tr>\n<tr>\n<td><code>systemd.unit=</code></td>\n<td>Requests a particular systemd unit/target</td>\n</tr>\n<tr>\n<td><code>console=</code></td>\n<td>Selects kernel console devices</td>\n</tr>\n</tbody></table>\n</div>\n<p>Do not change kernel command-line parameters on a production server without understanding their interaction with the root filesystem, serial console, bootloader and recovery path.</p>\n<h4 id=\"theory-3-6-grub-configuration-changes\">3.6 GRUB configuration changes</h4><p>On Ubuntu systems using the conventional GRUB configuration workflow, administrators commonly edit:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo nano /etc/default/grub\n</code></pre></figure>\n<p>Then regenerate GRUB configuration:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo update-grub\n</code></pre></figure>\n<p><strong>Important distribution difference:</strong> RHEL-family systems and Amazon Linux 2023 may use Boot Loader Specification entries, <code>grubby</code>, and different GRUB file locations. Do not assume the Ubuntu procedure applies unchanged.</p>\n<p>Do not manually edit a generated GRUB file as a routine configuration method.</p>\n",
+      "headings": [
+        {
+          "id": "theory-3-bootloaders-and-grub",
+          "label": "3. Bootloaders and GRUB",
+          "depth": 2
+        },
+        {
+          "id": "theory-3-1-what-does-grub-do",
+          "label": "3.1 What does GRUB do?",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-2-typical-grub-boot-process",
+          "label": "3.2 Typical GRUB boot process",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-3-important-boot-files",
+          "label": "3.3 Important boot files",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-4-inspect-installed-kernels",
+          "label": "3.4 Inspect installed kernels",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-5-inspect-the-kernel-command-line",
+          "label": "3.5 Inspect the kernel command line",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-6-grub-configuration-changes",
+          "label": "3.6 GRUB configuration changes",
+          "depth": 3
+        }
+      ]
+    },
+    "boot/masterclass/chapter-4": {
+      "markdown": "## 4. Linux kernel initialization\n\nAfter the bootloader transfers control to the Linux kernel, the kernel initializes core operating-system functionality.\n\n### 4.1 What the kernel initializes\n\nThe kernel establishes and manages:\n\n- Memory management.\n- Process scheduling.\n- CPU architecture support.\n- Interrupt handling.\n- Device drivers.\n- Storage subsystems.\n- Networking stacks.\n- Filesystem support.\n- Security interfaces.\n- Initial userspace execution.\n\n### 4.2 Inspect the running kernel\n\n```\nuname -a\n```\n\n```\nuname -r\n```\n\nCheck kernel logs:\n\n```\nsudo journalctl -k -b\n```\n\nOr:\n\n```\nsudo dmesg\n```\n\n### 4.3 Kernel modules\n\nKernel modules add functionality to a running kernel.\n\nList modules:\n\n```\nlsmod\n```\n\nInspect a module:\n\n```\nmodinfo nvme\n```\n\nList module-related configuration:\n\n```\nls /etc/modprobe.d/\n```\n\nA kernel failing to recognize the boot disk can prevent the root filesystem from being mounted.\n\nThis is one reason initramfs contents and storage-driver availability matter during boot.",
+      "html": "<h3 id=\"theory-4-linux-kernel-initialization\">4. Linux kernel initialization</h3><p>After the bootloader transfers control to the Linux kernel, the kernel initializes core operating-system functionality.</p>\n<h4 id=\"theory-4-1-what-the-kernel-initializes\">4.1 What the kernel initializes</h4><p>The kernel establishes and manages:</p>\n<ul>\n<li>Memory management.</li>\n<li>Process scheduling.</li>\n<li>CPU architecture support.</li>\n<li>Interrupt handling.</li>\n<li>Device drivers.</li>\n<li>Storage subsystems.</li>\n<li>Networking stacks.</li>\n<li>Filesystem support.</li>\n<li>Security interfaces.</li>\n<li>Initial userspace execution.</li>\n</ul>\n<h4 id=\"theory-4-2-inspect-the-running-kernel\">4.2 Inspect the running kernel</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>uname -a\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>uname -r\n</code></pre></figure>\n<p>Check kernel logs:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -k -b\n</code></pre></figure>\n<p>Or:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dmesg\n</code></pre></figure>\n<h4 id=\"theory-4-3-kernel-modules\">4.3 Kernel modules</h4><p>Kernel modules add functionality to a running kernel.</p>\n<p>List modules:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsmod\n</code></pre></figure>\n<p>Inspect a module:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>modinfo nvme\n</code></pre></figure>\n<p>List module-related configuration:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ls /etc/modprobe.d/\n</code></pre></figure>\n<p>A kernel failing to recognize the boot disk can prevent the root filesystem from being mounted.</p>\n<p>This is one reason initramfs contents and storage-driver availability matter during boot.</p>\n",
+      "headings": [
+        {
+          "id": "theory-4-linux-kernel-initialization",
+          "label": "4. Linux kernel initialization",
+          "depth": 2
+        },
+        {
+          "id": "theory-4-1-what-the-kernel-initializes",
+          "label": "4.1 What the kernel initializes",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-2-inspect-the-running-kernel",
+          "label": "4.2 Inspect the running kernel",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-3-kernel-modules",
+          "label": "4.3 Kernel modules",
+          "depth": 3
+        }
+      ]
+    },
+    "boot/masterclass/chapter-5": {
+      "markdown": "## 5. initramfs — Initial RAM filesystem\n\nThe **initramfs** is an early userspace filesystem loaded into memory during boot.\n\nIt provides tools and drivers needed to prepare the actual root filesystem.\n\n### 5.1 Why initramfs exists\n\nImagine a Linux installation whose root filesystem is stored on:\n\n```\n/dev/nvme0n1p1\n```\n\nThe kernel must access that storage device before it can start the normal operating system.\n\nBut the necessary storage driver, filesystem support, or decryption tools may not yet be available in the early boot environment.\n\nThe initramfs can provide those components.\n\n### 5.2 initramfs boot sequence\n\n**Kernel starts**\n\n**Early userspace / initramfs**\n\nInitialize storage, device mapping and filesystem access\n\n**Find and mount actual root filesystem**\n\n**Switch to real root filesystem**\n\n**Start normal userspace init**\n\nUsually systemd as PID 1\n\n### 5.3 Inspect initramfs images\n\nUbuntu commonly uses:\n\n```\nls /boot/initrd.img-*\n```\n\nRHEL-family distributions commonly use:\n\n```\nls /boot/initramfs-*.img\n```\n\n### 5.4 Ubuntu initramfs tools\n\nOn Ubuntu:\n\n```\nlsinitramfs /boot/initrd.img-$(uname -r)\n```\n\nTo regenerate the current kernel's initramfs when there is a justified need:\n\n```\nsudo update-initramfs -u -k \"$(uname -r)\"\n```\n\nThis changes a critical boot artifact. Make a backup or snapshot and verify available boot-space and recovery options first.\n\n### 5.5 RHEL-family initramfs tools\n\nOn supported systems using dracut:\n\n```\nsudo lsinitrd\n```\n\nTo rebuild the initramfs for the running kernel using the distribution's supported procedures, `dracut` is commonly used.\n\nDo not regenerate images casually. Incorrect driver selection or configuration may prevent the instance from booting.\n\n### 5.6 Common initramfs failures\n\n| Problem                      | Possible effect                   |\n| ---------------------------- | --------------------------------- |\n| Missing storage driver       | Root disk cannot be discovered    |\n| Wrong root UUID              | Root filesystem cannot be found   |\n| Broken LVM configuration     | Root logical volume unavailable   |\n| Missing decryption support   | Encrypted root cannot be unlocked |\n| Corrupted initramfs          | Early userspace fails             |\n| Incorrect filesystem support | Root filesystem cannot mount      |",
+      "html": "<h3 id=\"theory-5-initramfs-initial-ram-filesystem\">5. initramfs — Initial RAM filesystem</h3><p>The <strong>initramfs</strong> is an early userspace filesystem loaded into memory during boot.</p>\n<p>It provides tools and drivers needed to prepare the actual root filesystem.</p>\n<h4 id=\"theory-5-1-why-initramfs-exists\">5.1 Why initramfs exists</h4><p>Imagine a Linux installation whose root filesystem is stored on:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/dev/nvme0n1p1\n</code></pre></figure>\n<p>The kernel must access that storage device before it can start the normal operating system.</p>\n<p>But the necessary storage driver, filesystem support, or decryption tools may not yet be available in the early boot environment.</p>\n<p>The initramfs can provide those components.</p>\n<h4 id=\"theory-5-2-initramfs-boot-sequence\">5.2 initramfs boot sequence</h4><p><strong>Kernel starts</strong></p>\n<p><strong>Early userspace / initramfs</strong></p>\n<p>Initialize storage, device mapping and filesystem access</p>\n<p><strong>Find and mount actual root filesystem</strong></p>\n<p><strong>Switch to real root filesystem</strong></p>\n<p><strong>Start normal userspace init</strong></p>\n<p>Usually systemd as PID 1</p>\n<h4 id=\"theory-5-3-inspect-initramfs-images\">5.3 Inspect initramfs images</h4><p>Ubuntu commonly uses:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ls /boot/initrd.img-*\n</code></pre></figure>\n<p>RHEL-family distributions commonly use:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ls /boot/initramfs-*.img\n</code></pre></figure>\n<h4 id=\"theory-5-4-ubuntu-initramfs-tools\">5.4 Ubuntu initramfs tools</h4><p>On Ubuntu:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsinitramfs /boot/initrd.img-$(uname -r)\n</code></pre></figure>\n<p>To regenerate the current kernel&#39;s initramfs when there is a justified need:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo update-initramfs -u -k &quot;$(uname -r)&quot;\n</code></pre></figure>\n<p>This changes a critical boot artifact. Make a backup or snapshot and verify available boot-space and recovery options first.</p>\n<h4 id=\"theory-5-5-rhel-family-initramfs-tools\">5.5 RHEL-family initramfs tools</h4><p>On supported systems using dracut:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo lsinitrd\n</code></pre></figure>\n<p>To rebuild the initramfs for the running kernel using the distribution&#39;s supported procedures, <code>dracut</code> is commonly used.</p>\n<p>Do not regenerate images casually. Incorrect driver selection or configuration may prevent the instance from booting.</p>\n<h4 id=\"theory-5-6-common-initramfs-failures\">5.6 Common initramfs failures</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Problem</th>\n<th>Possible effect</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Missing storage driver</td>\n<td>Root disk cannot be discovered</td>\n</tr>\n<tr>\n<td>Wrong root UUID</td>\n<td>Root filesystem cannot be found</td>\n</tr>\n<tr>\n<td>Broken LVM configuration</td>\n<td>Root logical volume unavailable</td>\n</tr>\n<tr>\n<td>Missing decryption support</td>\n<td>Encrypted root cannot be unlocked</td>\n</tr>\n<tr>\n<td>Corrupted initramfs</td>\n<td>Early userspace fails</td>\n</tr>\n<tr>\n<td>Incorrect filesystem support</td>\n<td>Root filesystem cannot mount</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-5-initramfs-initial-ram-filesystem",
+          "label": "5. initramfs — Initial RAM filesystem",
+          "depth": 2
+        },
+        {
+          "id": "theory-5-1-why-initramfs-exists",
+          "label": "5.1 Why initramfs exists",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-2-initramfs-boot-sequence",
+          "label": "5.2 initramfs boot sequence",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-3-inspect-initramfs-images",
+          "label": "5.3 Inspect initramfs images",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-4-ubuntu-initramfs-tools",
+          "label": "5.4 Ubuntu initramfs tools",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-5-rhel-family-initramfs-tools",
+          "label": "5.5 RHEL-family initramfs tools",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-6-common-initramfs-failures",
+          "label": "5.6 Common initramfs failures",
+          "depth": 3
+        }
+      ]
+    },
+    "boot/masterclass/chapter-6": {
+      "markdown": "## 6. systemd and PID 1\n\nAfter the kernel and early userspace prepare the root filesystem, Linux starts its main userspace initialization process.\n\nOn modern Ubuntu and Amazon Linux 2023 systems, this is usually `systemd`.\n\n### 6.1 What is PID 1?\n\nEvery Linux process has a process identifier (PID).\n\nThe init process in the main PID namespace runs as PID 1.\n\nCheck:\n\n```\nps -p 1 -o pid,comm,args\n```\n\nExample:\n\n```\nPID COMMAND  COMMAND\n  1 systemd  /sbin/init\n```\n\n### 6.2 Responsibilities of systemd\n\nsystemd manages:\n\n- Service startup and shutdown.\n- Service dependencies.\n- Mount units.\n- Socket activation.\n- Timers.\n- Device-related units.\n- Targets.\n- Process supervision.\n- Resource management through cgroups.\n\n### 6.3 Understand service dependencies\n\nSuppose your application requires networking.\n\nA simplified boot sequence might be:\n\n```\nsystemd\n   |\n   +-- Local filesystem mounts\n   |\n   +-- Network configuration\n   |\n   +-- Nginx\n   |\n   +-- Application service\n   |\n   +-- Other background services\n```\n\nIn reality, systemd frequently starts independent units in parallel.\n\nIt does not simply launch all services one after another.\n\n### 6.4 `After`, `Wants`, and `Requires`\n\nThese directives have different meanings.\n\n| Directive   | Meaning                                                   |\n| ----------- | --------------------------------------------------------- |\n| `After=`    | Ordering: start after another unit's start job            |\n| `Before=`   | Ordering: start before another unit                       |\n| `Wants=`    | Weak dependency on another unit                           |\n| `Requires=` | Stronger dependency that affects startup/failure behavior |\n| `WantedBy=` | Commonly used to establish enablement relationships       |\n\n**Important:** `After=network.target` does not guarantee that the server has a usable IP address or that external dependencies are reachable.\n\nFor applications needing configured network connectivity, a combination of appropriate network-online dependencies and application-level retries may be needed.\n\n### 6.5 Inspect startup dependencies\n\n```\nsystemctl list-dependencies default.target\n```\n\nReverse dependencies:\n\n```\nsystemctl list-dependencies --reverse nginx.service\n```\n\nInspect a service unit:\n\n```\nsystemctl cat nginx.service\n```\n\nInspect failed units:\n\n```\nsystemctl --failed\n```",
+      "html": "<h3 id=\"theory-6-systemd-and-pid-1\">6. systemd and PID 1</h3><p>After the kernel and early userspace prepare the root filesystem, Linux starts its main userspace initialization process.</p>\n<p>On modern Ubuntu and Amazon Linux 2023 systems, this is usually <code>systemd</code>.</p>\n<h4 id=\"theory-6-1-what-is-pid-1\">6.1 What is PID 1?</h4><p>Every Linux process has a process identifier (PID).</p>\n<p>The init process in the main PID namespace runs as PID 1.</p>\n<p>Check:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ps -p 1 -o pid,comm,args\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>PID COMMAND  COMMAND\n  1 systemd  /sbin/init\n</code></pre></figure>\n<h4 id=\"theory-6-2-responsibilities-of-systemd\">6.2 Responsibilities of systemd</h4><p>systemd manages:</p>\n<ul>\n<li>Service startup and shutdown.</li>\n<li>Service dependencies.</li>\n<li>Mount units.</li>\n<li>Socket activation.</li>\n<li>Timers.</li>\n<li>Device-related units.</li>\n<li>Targets.</li>\n<li>Process supervision.</li>\n<li>Resource management through cgroups.</li>\n</ul>\n<h4 id=\"theory-6-3-understand-service-dependencies\">6.3 Understand service dependencies</h4><p>Suppose your application requires networking.</p>\n<p>A simplified boot sequence might be:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemd\n   |\n   +-- Local filesystem mounts\n   |\n   +-- Network configuration\n   |\n   +-- Nginx\n   |\n   +-- Application service\n   |\n   +-- Other background services\n</code></pre></figure>\n<p>In reality, systemd frequently starts independent units in parallel.</p>\n<p>It does not simply launch all services one after another.</p>\n<h4 id=\"theory-6-4-after-wants-and-requires\">6.4 <code>After</code>, <code>Wants</code>, and <code>Requires</code></h4><p>These directives have different meanings.</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Directive</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>After=</code></td>\n<td>Ordering: start after another unit&#39;s start job</td>\n</tr>\n<tr>\n<td><code>Before=</code></td>\n<td>Ordering: start before another unit</td>\n</tr>\n<tr>\n<td><code>Wants=</code></td>\n<td>Weak dependency on another unit</td>\n</tr>\n<tr>\n<td><code>Requires=</code></td>\n<td>Stronger dependency that affects startup/failure behavior</td>\n</tr>\n<tr>\n<td><code>WantedBy=</code></td>\n<td>Commonly used to establish enablement relationships</td>\n</tr>\n</tbody></table>\n</div>\n<p><strong>Important:</strong> <code>After=network.target</code> does not guarantee that the server has a usable IP address or that external dependencies are reachable.</p>\n<p>For applications needing configured network connectivity, a combination of appropriate network-online dependencies and application-level retries may be needed.</p>\n<h4 id=\"theory-6-5-inspect-startup-dependencies\">6.5 Inspect startup dependencies</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl list-dependencies default.target\n</code></pre></figure>\n<p>Reverse dependencies:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl list-dependencies --reverse nginx.service\n</code></pre></figure>\n<p>Inspect a service unit:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl cat nginx.service\n</code></pre></figure>\n<p>Inspect failed units:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl --failed\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-6-systemd-and-pid-1",
+          "label": "6. systemd and PID 1",
+          "depth": 2
+        },
+        {
+          "id": "theory-6-1-what-is-pid-1",
+          "label": "6.1 What is PID 1?",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-2-responsibilities-of-systemd",
+          "label": "6.2 Responsibilities of systemd",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-3-understand-service-dependencies",
+          "label": "6.3 Understand service dependencies",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-4-after-wants-and-requires",
+          "label": "6.4 After, Wants, and Requires",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-5-inspect-startup-dependencies",
+          "label": "6.5 Inspect startup dependencies",
+          "depth": 3
+        }
+      ]
+    },
+    "boot/masterclass/chapter-7": {
+      "markdown": "## 7. systemd targets — Controlling startup modes\n\nA **systemd target** is a unit that groups other units into an operational state.\n\nTargets are conceptually related to traditional SysV runlevels, but are more flexible.\n\n### 7.1 Common targets\n\n| Target              | Purpose                                          |\n| ------------------- | ------------------------------------------------ |\n| `multi-user.target` | Multi-user, usually non-graphical operating mode |\n| `graphical.target`  | Graphical operating mode where configured        |\n| `rescue.target`     | Restricted rescue environment                    |\n| `emergency.target`  | Minimal emergency environment                    |\n| `reboot.target`     | System reboot operation                          |\n| `poweroff.target`   | System power-off operation                       |\n| `default.target`    | Alias/entry point for the configured default     |\n\n### 7.2 Check the default target\n\n```\nsystemctl get-default\n```\n\nTypical Linux server output:\n\n```\nmulti-user.target\n```\n\n### 7.3 Inspect active targets\n\n```\nsystemctl list-units --type=target\n```\n\n### 7.4 Set the default target\n\nFor a server intended to operate without a graphical desktop:\n\n```\nsudo systemctl set-default multi-user.target\n```\n\nOnly change this if it matches the intended server configuration.\n\nChanging the default target affects subsequent boot behavior.\n\n### 7.5 Switch targets without rebooting\n\n```\nsudo systemctl isolate multi-user.target\n```\n\n**Warning:** `isolate` can stop services not required by the requested target and potentially disrupt remote access or production workloads.\n\nDo not practice it on a production EC2 instance.\n\n### 7.6 Rescue mode vs emergency mode\n\n| Rescue mode                            | Emergency mode                       |\n| -------------------------------------- | ------------------------------------ |\n| Reduced set of services                | More minimal environment             |\n| Often provides a recovery shell        | Provides a minimal recovery shell    |\n| May attempt more normal initialization | Avoids much of normal initialization |\n| Useful for maintenance and repair      | Useful for severe startup failures   |\n\nThe exact environment depends on distribution, systemd configuration, root filesystem state, and authentication/recovery setup.\n\n### 7.7 Kernel parameters for recovery\n\nA bootloader can sometimes be instructed to use:\n\n```\nsystemd.unit=rescue.target\n```\n\nor:\n\n```\nsystemd.unit=emergency.target\n```\n\nThese are recovery options, not settings to leave enabled for normal production operation.",
+      "html": "<h3 id=\"theory-7-systemd-targets-controlling-startup-modes\">7. systemd targets — Controlling startup modes</h3><p>A <strong>systemd target</strong> is a unit that groups other units into an operational state.</p>\n<p>Targets are conceptually related to traditional SysV runlevels, but are more flexible.</p>\n<h4 id=\"theory-7-1-common-targets\">7.1 Common targets</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Target</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>multi-user.target</code></td>\n<td>Multi-user, usually non-graphical operating mode</td>\n</tr>\n<tr>\n<td><code>graphical.target</code></td>\n<td>Graphical operating mode where configured</td>\n</tr>\n<tr>\n<td><code>rescue.target</code></td>\n<td>Restricted rescue environment</td>\n</tr>\n<tr>\n<td><code>emergency.target</code></td>\n<td>Minimal emergency environment</td>\n</tr>\n<tr>\n<td><code>reboot.target</code></td>\n<td>System reboot operation</td>\n</tr>\n<tr>\n<td><code>poweroff.target</code></td>\n<td>System power-off operation</td>\n</tr>\n<tr>\n<td><code>default.target</code></td>\n<td>Alias/entry point for the configured default</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-7-2-check-the-default-target\">7.2 Check the default target</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl get-default\n</code></pre></figure>\n<p>Typical Linux server output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>multi-user.target\n</code></pre></figure>\n<h4 id=\"theory-7-3-inspect-active-targets\">7.3 Inspect active targets</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl list-units --type=target\n</code></pre></figure>\n<h4 id=\"theory-7-4-set-the-default-target\">7.4 Set the default target</h4><p>For a server intended to operate without a graphical desktop:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl set-default multi-user.target\n</code></pre></figure>\n<p>Only change this if it matches the intended server configuration.</p>\n<p>Changing the default target affects subsequent boot behavior.</p>\n<h4 id=\"theory-7-5-switch-targets-without-rebooting\">7.5 Switch targets without rebooting</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl isolate multi-user.target\n</code></pre></figure>\n<p><strong>Warning:</strong> <code>isolate</code> can stop services not required by the requested target and potentially disrupt remote access or production workloads.</p>\n<p>Do not practice it on a production EC2 instance.</p>\n<h4 id=\"theory-7-6-rescue-mode-vs-emergency-mode\">7.6 Rescue mode vs emergency mode</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Rescue mode</th>\n<th>Emergency mode</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Reduced set of services</td>\n<td>More minimal environment</td>\n</tr>\n<tr>\n<td>Often provides a recovery shell</td>\n<td>Provides a minimal recovery shell</td>\n</tr>\n<tr>\n<td>May attempt more normal initialization</td>\n<td>Avoids much of normal initialization</td>\n</tr>\n<tr>\n<td>Useful for maintenance and repair</td>\n<td>Useful for severe startup failures</td>\n</tr>\n</tbody></table>\n</div>\n<p>The exact environment depends on distribution, systemd configuration, root filesystem state, and authentication/recovery setup.</p>\n<h4 id=\"theory-7-7-kernel-parameters-for-recovery\">7.7 Kernel parameters for recovery</h4><p>A bootloader can sometimes be instructed to use:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemd.unit=rescue.target\n</code></pre></figure>\n<p>or:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemd.unit=emergency.target\n</code></pre></figure>\n<p>These are recovery options, not settings to leave enabled for normal production operation.</p>\n",
+      "headings": [
+        {
+          "id": "theory-7-systemd-targets-controlling-startup-modes",
+          "label": "7. systemd targets — Controlling startup modes",
+          "depth": 2
+        },
+        {
+          "id": "theory-7-1-common-targets",
+          "label": "7.1 Common targets",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-2-check-the-default-target",
+          "label": "7.2 Check the default target",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-3-inspect-active-targets",
+          "label": "7.3 Inspect active targets",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-4-set-the-default-target",
+          "label": "7.4 Set the default target",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-5-switch-targets-without-rebooting",
+          "label": "7.5 Switch targets without rebooting",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-6-rescue-mode-vs-emergency-mode",
+          "label": "7.6 Rescue mode vs emergency mode",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-7-kernel-parameters-for-recovery",
+          "label": "7.7 Kernel parameters for recovery",
+          "depth": 3
+        }
+      ]
+    },
+    "boot/masterclass/chapter-8": {
+      "markdown": "## 8. Understanding boot performance\n\nA server may boot successfully but take too long to become operational.\n\nsystemd provides tools for investigating boot duration.\n\n### 8.1 Total boot timing\n\n```\nsystemd-analyze time\n```\n\nIllustrative output:\n\n```\nStartup finished in 2.1s (kernel) + 15.4s (userspace) = 17.5s\n```\n\nActual output can include firmware, loader, kernel, initrd, and userspace timings, depending on platform and what systemd can measure.\n\n### 8.2 Identify slow-starting units\n\n```\nsystemd-analyze blame\n```\n\nExample:\n\n```\n8.5s network-online.target\n5.2s docker.service\n2.1s cloud-init.service\n```\n\nThis is illustrative.\n\n**Important:** The `blame` output is not a direct ranking of causes for total boot delay. Services can start in parallel, and time attributed to a unit does not necessarily lie on the critical path.\n\n### 8.3 Critical chain\n\n```\nsystemd-analyze critical-chain\n```\n\nFor a particular service:\n\n```\nsystemd-analyze critical-chain myapp.service\n```\n\nThis reveals ordering dependencies relevant to the unit's startup timing.\n\n### 8.4 Boot diagnostics\n\n```\njournalctl -b -p warning\n```\n\n```\nsystemctl --failed\n```\n\n```\njournalctl -b -u myapp.service\n```\n\n### 8.5 Boot time vs readiness time\n\nConsider:\n\n```\nKernel startup:              3 seconds\nsystemd default target:     18 seconds\nApplication ready:          45 seconds\nExternal health check:      50 seconds\n```\n\nThe system may report successful boot completion before the application is ready to serve traffic.\n\nFor cloud operations, **time to application readiness** is often the more important metric.",
+      "html": "<h3 id=\"theory-8-understanding-boot-performance\">8. Understanding boot performance</h3><p>A server may boot successfully but take too long to become operational.</p>\n<p>systemd provides tools for investigating boot duration.</p>\n<h4 id=\"theory-8-1-total-boot-timing\">8.1 Total boot timing</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemd-analyze time\n</code></pre></figure>\n<p>Illustrative output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Startup finished in 2.1s (kernel) + 15.4s (userspace) = 17.5s\n</code></pre></figure>\n<p>Actual output can include firmware, loader, kernel, initrd, and userspace timings, depending on platform and what systemd can measure.</p>\n<h4 id=\"theory-8-2-identify-slow-starting-units\">8.2 Identify slow-starting units</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemd-analyze blame\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>8.5s network-online.target\n5.2s docker.service\n2.1s cloud-init.service\n</code></pre></figure>\n<p>This is illustrative.</p>\n<p><strong>Important:</strong> The <code>blame</code> output is not a direct ranking of causes for total boot delay. Services can start in parallel, and time attributed to a unit does not necessarily lie on the critical path.</p>\n<h4 id=\"theory-8-3-critical-chain\">8.3 Critical chain</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemd-analyze critical-chain\n</code></pre></figure>\n<p>For a particular service:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemd-analyze critical-chain myapp.service\n</code></pre></figure>\n<p>This reveals ordering dependencies relevant to the unit&#39;s startup timing.</p>\n<h4 id=\"theory-8-4-boot-diagnostics\">8.4 Boot diagnostics</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>journalctl -b -p warning\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl --failed\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>journalctl -b -u myapp.service\n</code></pre></figure>\n<h4 id=\"theory-8-5-boot-time-vs-readiness-time\">8.5 Boot time vs readiness time</h4><p>Consider:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Kernel startup:              3 seconds\nsystemd default target:     18 seconds\nApplication ready:          45 seconds\nExternal health check:      50 seconds\n</code></pre></figure>\n<p>The system may report successful boot completion before the application is ready to serve traffic.</p>\n<p>For cloud operations, <strong>time to application readiness</strong> is often the more important metric.</p>\n",
+      "headings": [
+        {
+          "id": "theory-8-understanding-boot-performance",
+          "label": "8. Understanding boot performance",
+          "depth": 2
+        },
+        {
+          "id": "theory-8-1-total-boot-timing",
+          "label": "8.1 Total boot timing",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-2-identify-slow-starting-units",
+          "label": "8.2 Identify slow-starting units",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-3-critical-chain",
+          "label": "8.3 Critical chain",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-4-boot-diagnostics",
+          "label": "8.4 Boot diagnostics",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-5-boot-time-vs-readiness-time",
+          "label": "8.5 Boot time vs readiness time",
+          "depth": 3
+        }
+      ]
+    },
+    "boot/masterclass/chapter-9": {
+      "markdown": "## 9. Boot-time filesystem mounting and `/etc/fstab`\n\nIncorrect filesystem configuration is one of the most common causes of Linux boot problems.\n\n### 9.1 What is `/etc/fstab`?\n\nThe `/etc/fstab` file describes filesystems that should be mounted automatically or otherwise managed through defined mount configuration.\n\nInspect it:\n\n```\ncat /etc/fstab\n```\n\nIllustrative entry:\n\n```\nUUID=1111-2222  /data  ext4  defaults,nofail  0  2\n```\n\n### 9.2 Fields in `/etc/fstab`\n\n| Field             | Meaning                                      |\n| ----------------- | -------------------------------------------- |\n| Device identifier | UUID, label, or device path                  |\n| Mount point       | Where the filesystem becomes accessible      |\n| Filesystem type   | ext4, xfs, etc.                              |\n| Mount options     | Mount behavior                               |\n| Dump field        | Legacy backup utility flag                   |\n| Fsck field        | Filesystem-check ordering/pass configuration |\n\n### 9.3 Why use UUIDs?\n\nDevice names can change across boots, particularly in cloud environments.\n\nFor example, a volume might appear as:\n\n```\n/dev/nvme1n1\n```\n\nbut the device enumeration may differ after changes.\n\nA filesystem UUID is generally more stable.\n\nInspect UUIDs:\n\n```\nsudo blkid\n```\n\n```\nlsblk -f\n```\n\n### 9.4 Common mount options\n\n| Option                      | Purpose                                                              |\n| --------------------------- | -------------------------------------------------------------------- |\n| `defaults`                  | Standard filesystem mount options                                    |\n| `nofail`                    | Avoid treating an unavailable filesystem as a fatal mount dependency |\n| `noauto`                    | Do not automatically mount in the normal way                         |\n| `ro`                        | Read-only                                                            |\n| `rw`                        | Read-write                                                           |\n| `nodev`                     | Restrict interpretation of device files                              |\n| `nosuid`                    | Restrict SUID/SGID and related privilege semantics                   |\n| `noexec`                    | Restrict direct execution from the mount                             |\n| `x-systemd.automount`       | Configure a systemd automount unit                                   |\n| `x-systemd.device-timeout=` | Configure device wait behavior for applicable generated units        |\n\n### 9.5 Example: Optional EBS data volume\n\nSuppose a test EBS volume has an XFS filesystem with UUID `abcd-example`.\n\nAn illustrative `/etc/fstab` line:\n\n```\nUUID=abcd-example /data xfs defaults,nofail 0 0\n```\n\nUse the real filesystem UUID; the value shown is not a valid discovered UUID.\n\n`nofail` can help the operating system continue booting if the optional data disk is unavailable.\n\nHowever, it does **not** ensure that applications are safe to start without the data volume.\n\nFor example, a database must not begin writing into an empty mount-point directory when its expected data disk is missing.\n\n### 9.6 Validate mount configuration\n\nAfter changing `/etc/fstab`:\n\n```\nsudo findmnt --verify\n```\n\nReview the output carefully.\n\nThen, in an appropriate lab or maintenance context:\n\n```\nsudo mount -a\n```\n\n**Important:** `mount -a` can mount configured filesystems but does not reproduce every behavior of systemd during boot. Validation is not equivalent to a successful reboot test.\n\nFor systemd-generated mount units, reload configuration where necessary:\n\n```\nsudo systemctl daemon-reload\n```\n\n### 9.7 Diagnose failed mounts\n\n```\nsystemctl --failed\n```\n\n```\njournalctl -b | grep -Ei 'mount|dependency failed'\n```\n\n```\nlsblk -f\n```\n\n```\nfindmnt\n```\n\n### Common failure\n\n```\nDependency failed for Local File Systems.\n```\n\nPossible causes:\n\n- Incorrect filesystem UUID.\n- Missing disk.\n- Unsupported filesystem.\n- Corrupted filesystem.\n- Incorrect mount configuration.\n\nInvestigate before attempting repairs.",
+      "html": "<h3 id=\"theory-9-boot-time-filesystem-mounting-and-etc-fstab\">9. Boot-time filesystem mounting and <code>/etc/fstab</code></h3><p>Incorrect filesystem configuration is one of the most common causes of Linux boot problems.</p>\n<h4 id=\"theory-9-1-what-is-etc-fstab\">9.1 What is <code>/etc/fstab</code>?</h4><p>The <code>/etc/fstab</code> file describes filesystems that should be mounted automatically or otherwise managed through defined mount configuration.</p>\n<p>Inspect it:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /etc/fstab\n</code></pre></figure>\n<p>Illustrative entry:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>UUID=1111-2222  /data  ext4  defaults,nofail  0  2\n</code></pre></figure>\n<h4 id=\"theory-9-2-fields-in-etc-fstab\">9.2 Fields in <code>/etc/fstab</code></h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Field</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Device identifier</td>\n<td>UUID, label, or device path</td>\n</tr>\n<tr>\n<td>Mount point</td>\n<td>Where the filesystem becomes accessible</td>\n</tr>\n<tr>\n<td>Filesystem type</td>\n<td>ext4, xfs, etc.</td>\n</tr>\n<tr>\n<td>Mount options</td>\n<td>Mount behavior</td>\n</tr>\n<tr>\n<td>Dump field</td>\n<td>Legacy backup utility flag</td>\n</tr>\n<tr>\n<td>Fsck field</td>\n<td>Filesystem-check ordering/pass configuration</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-9-3-why-use-uuids\">9.3 Why use UUIDs?</h4><p>Device names can change across boots, particularly in cloud environments.</p>\n<p>For example, a volume might appear as:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/dev/nvme1n1\n</code></pre></figure>\n<p>but the device enumeration may differ after changes.</p>\n<p>A filesystem UUID is generally more stable.</p>\n<p>Inspect UUIDs:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo blkid\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsblk -f\n</code></pre></figure>\n<h4 id=\"theory-9-4-common-mount-options\">9.4 Common mount options</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Option</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>defaults</code></td>\n<td>Standard filesystem mount options</td>\n</tr>\n<tr>\n<td><code>nofail</code></td>\n<td>Avoid treating an unavailable filesystem as a fatal mount dependency</td>\n</tr>\n<tr>\n<td><code>noauto</code></td>\n<td>Do not automatically mount in the normal way</td>\n</tr>\n<tr>\n<td><code>ro</code></td>\n<td>Read-only</td>\n</tr>\n<tr>\n<td><code>rw</code></td>\n<td>Read-write</td>\n</tr>\n<tr>\n<td><code>nodev</code></td>\n<td>Restrict interpretation of device files</td>\n</tr>\n<tr>\n<td><code>nosuid</code></td>\n<td>Restrict SUID/SGID and related privilege semantics</td>\n</tr>\n<tr>\n<td><code>noexec</code></td>\n<td>Restrict direct execution from the mount</td>\n</tr>\n<tr>\n<td><code>x-systemd.automount</code></td>\n<td>Configure a systemd automount unit</td>\n</tr>\n<tr>\n<td><code>x-systemd.device-timeout=</code></td>\n<td>Configure device wait behavior for applicable generated units</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-9-5-example-optional-ebs-data-volume\">9.5 Example: Optional EBS data volume</h4><p>Suppose a test EBS volume has an XFS filesystem with UUID <code>abcd-example</code>.</p>\n<p>An illustrative <code>/etc/fstab</code> line:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>UUID=abcd-example /data xfs defaults,nofail 0 0\n</code></pre></figure>\n<p>Use the real filesystem UUID; the value shown is not a valid discovered UUID.</p>\n<p><code>nofail</code> can help the operating system continue booting if the optional data disk is unavailable.</p>\n<p>However, it does <strong>not</strong> ensure that applications are safe to start without the data volume.</p>\n<p>For example, a database must not begin writing into an empty mount-point directory when its expected data disk is missing.</p>\n<h4 id=\"theory-9-6-validate-mount-configuration\">9.6 Validate mount configuration</h4><p>After changing <code>/etc/fstab</code>:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo findmnt --verify\n</code></pre></figure>\n<p>Review the output carefully.</p>\n<p>Then, in an appropriate lab or maintenance context:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo mount -a\n</code></pre></figure>\n<p><strong>Important:</strong> <code>mount -a</code> can mount configured filesystems but does not reproduce every behavior of systemd during boot. Validation is not equivalent to a successful reboot test.</p>\n<p>For systemd-generated mount units, reload configuration where necessary:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl daemon-reload\n</code></pre></figure>\n<h4 id=\"theory-9-7-diagnose-failed-mounts\">9.7 Diagnose failed mounts</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl --failed\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>journalctl -b | grep -Ei &#39;mount|dependency failed&#39;\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsblk -f\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>findmnt\n</code></pre></figure>\n<h4 id=\"theory-common-failure\">Common failure</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Dependency failed for Local File Systems.\n</code></pre></figure>\n<p>Possible causes:</p>\n<ul>\n<li>Incorrect filesystem UUID.</li>\n<li>Missing disk.</li>\n<li>Unsupported filesystem.</li>\n<li>Corrupted filesystem.</li>\n<li>Incorrect mount configuration.</li>\n</ul>\n<p>Investigate before attempting repairs.</p>\n",
+      "headings": [
+        {
+          "id": "theory-9-boot-time-filesystem-mounting-and-etc-fstab",
+          "label": "9. Boot-time filesystem mounting and /etc/fstab",
+          "depth": 2
+        },
+        {
+          "id": "theory-9-1-what-is-etc-fstab",
+          "label": "9.1 What is /etc/fstab?",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-2-fields-in-etc-fstab",
+          "label": "9.2 Fields in /etc/fstab",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-3-why-use-uuids",
+          "label": "9.3 Why use UUIDs?",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-4-common-mount-options",
+          "label": "9.4 Common mount options",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-5-example-optional-ebs-data-volume",
+          "label": "9.5 Example: Optional EBS data volume",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-6-validate-mount-configuration",
+          "label": "9.6 Validate mount configuration",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-7-diagnose-failed-mounts",
+          "label": "9.7 Diagnose failed mounts",
+          "depth": 3
+        },
+        {
+          "id": "theory-common-failure",
+          "label": "Common failure",
+          "depth": 3
+        }
+      ]
+    },
+    "boot/masterclass/chapter-10": {
+      "markdown": "## 10. Kernel updates and boot recovery\n\nLinux servers periodically receive kernel security updates and bug fixes.\n\nKernel updates can require a reboot before the new kernel becomes active.\n\n### 10.1 Inspect the running kernel\n\n```\nuname -r\n```\n\n### 10.2 Ubuntu kernel packages\n\n```\ndpkg -l 'linux-image*'\n```\n\nCheck the current boot images:\n\n```\nls -lh /boot/vmlinuz-*\n```\n\n### 10.3 Amazon Linux 2023 kernel packages\n\n```\nrpm -q kernel\n```\n\n```\nsudo dnf list installed 'kernel*'\n```\n\nA list of installed kernel packages does not necessarily tell you which kernel is running.\n\n### 10.4 Inspect boot entries\n\nOn systems supporting `grubby`:\n\n```\nsudo grubby --info=ALL\n```\n\nCheck the default kernel:\n\n```\nsudo grubby --default-kernel\n```\n\nThe available tooling and boot-entry formats depend on the distribution and platform.\n\n### 10.5 Why retain a known-good kernel?\n\nSuppose a new kernel causes a storage driver regression.\n\nIf the previous kernel remains available and bootable, you may be able to select it during recovery.\n\nA robust kernel-update procedure therefore includes:\n\n1. Check available storage under `/boot`.\n2. Review the update and compatibility requirements.\n3. Ensure backups or snapshots exist.\n4. Retain a supported recovery option.\n5. Apply the update.\n6. Reboot through an approved maintenance process.\n7. Verify the running kernel.\n8. Verify all important services.\n9. Record and investigate any regression.\n\n### 10.6 Reboot safely\n\n```\nsudo systemctl reboot\n```\n\nFor production systems, coordinate the reboot with the load balancer, maintenance process, and application availability requirements.\n\nOn autoscaled infrastructure, replacing instances with tested images can be safer than manually patching and rebooting them one by one.\n\n### 10.7 Verification after reboot\n\n```\nuname -r\n```\n\n```\nuptime\n```\n\n```\nsystemctl --failed\n```\n\n```\njournalctl -b -p err\n```\n\n```\nsystemctl status myapp.service\n```\n\nThen perform an application health check.",
+      "html": "<h3 id=\"theory-10-kernel-updates-and-boot-recovery\">10. Kernel updates and boot recovery</h3><p>Linux servers periodically receive kernel security updates and bug fixes.</p>\n<p>Kernel updates can require a reboot before the new kernel becomes active.</p>\n<h4 id=\"theory-10-1-inspect-the-running-kernel\">10.1 Inspect the running kernel</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>uname -r\n</code></pre></figure>\n<h4 id=\"theory-10-2-ubuntu-kernel-packages\">10.2 Ubuntu kernel packages</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>dpkg -l &#39;linux-image*&#39;\n</code></pre></figure>\n<p>Check the current boot images:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ls -lh /boot/vmlinuz-*\n</code></pre></figure>\n<h4 id=\"theory-10-3-amazon-linux-2023-kernel-packages\">10.3 Amazon Linux 2023 kernel packages</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>rpm -q kernel\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dnf list installed &#39;kernel*&#39;\n</code></pre></figure>\n<p>A list of installed kernel packages does not necessarily tell you which kernel is running.</p>\n<h4 id=\"theory-10-4-inspect-boot-entries\">10.4 Inspect boot entries</h4><p>On systems supporting <code>grubby</code>:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo grubby --info=ALL\n</code></pre></figure>\n<p>Check the default kernel:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo grubby --default-kernel\n</code></pre></figure>\n<p>The available tooling and boot-entry formats depend on the distribution and platform.</p>\n<h4 id=\"theory-10-5-why-retain-a-known-good-kernel\">10.5 Why retain a known-good kernel?</h4><p>Suppose a new kernel causes a storage driver regression.</p>\n<p>If the previous kernel remains available and bootable, you may be able to select it during recovery.</p>\n<p>A robust kernel-update procedure therefore includes:</p>\n<ol>\n<li>Check available storage under <code>/boot</code>.</li>\n<li>Review the update and compatibility requirements.</li>\n<li>Ensure backups or snapshots exist.</li>\n<li>Retain a supported recovery option.</li>\n<li>Apply the update.</li>\n<li>Reboot through an approved maintenance process.</li>\n<li>Verify the running kernel.</li>\n<li>Verify all important services.</li>\n<li>Record and investigate any regression.</li>\n</ol>\n<h4 id=\"theory-10-6-reboot-safely\">10.6 Reboot safely</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl reboot\n</code></pre></figure>\n<p>For production systems, coordinate the reboot with the load balancer, maintenance process, and application availability requirements.</p>\n<p>On autoscaled infrastructure, replacing instances with tested images can be safer than manually patching and rebooting them one by one.</p>\n<h4 id=\"theory-10-7-verification-after-reboot\">10.7 Verification after reboot</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>uname -r\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>uptime\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl --failed\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>journalctl -b -p err\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl status myapp.service\n</code></pre></figure>\n<p>Then perform an application health check.</p>\n",
+      "headings": [
+        {
+          "id": "theory-10-kernel-updates-and-boot-recovery",
+          "label": "10. Kernel updates and boot recovery",
+          "depth": 2
+        },
+        {
+          "id": "theory-10-1-inspect-the-running-kernel",
+          "label": "10.1 Inspect the running kernel",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-2-ubuntu-kernel-packages",
+          "label": "10.2 Ubuntu kernel packages",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-3-amazon-linux-2023-kernel-packages",
+          "label": "10.3 Amazon Linux 2023 kernel packages",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-4-inspect-boot-entries",
+          "label": "10.4 Inspect boot entries",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-5-why-retain-a-known-good-kernel",
+          "label": "10.5 Why retain a known-good kernel?",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-6-reboot-safely",
+          "label": "10.6 Reboot safely",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-7-verification-after-reboot",
+          "label": "10.7 Verification after reboot",
+          "depth": 3
+        }
+      ]
+    },
+    "boot/masterclass/chapter-11": {
+      "markdown": "## 11. Secure Boot and boot security\n\nBoot management is also a security concern.\n\nAn attacker with sufficient access might attempt to modify boot components or kernel startup parameters.\n\n### 11.1 Secure Boot\n\nUEFI Secure Boot can verify signatures on components in the supported boot chain.\n\nA simplified trusted boot path:\n\n```\nUEFI firmware trust configuration\n             |\n             v\nTrusted boot component\n             |\n             v\nVerified subsequent boot components\n             |\n             v\nLinux kernel\n             |\n             v\nOperating system\n```\n\nThe precise chain depends on the platform, bootloader, signed components, and kernel configuration.\n\n### 11.2 Check Secure Boot\n\nOn supported UEFI systems with the relevant utilities:\n\n```\nmokutil --sb-state\n```\n\nSecure Boot may not be available or enabled on all virtual machines or EC2 instance configurations.\n\n### 11.3 GRUB protection\n\nDepending on the system, GRUB can support access restrictions for boot-menu editing.\n\nHowever, a bootloader password should not be treated as complete protection against an attacker with direct control of the underlying storage or infrastructure.\n\n### 11.4 Disk encryption\n\nEncrypted root filesystems may require decryption support in initramfs and a secure way to provide unlock material.\n\nCloud storage encryption, such as EBS encryption, operates differently from Linux filesystem encryption using LUKS.\n\nBoth protect data at rest in different ways, but neither eliminates the need for access controls, key management, and backup security.\n\n### 11.5 Boot security recommendations\n\n- Restrict privileged system access.\n- Protect boot configuration files.\n- Maintain approved kernel and bootloader updates.\n- Use supported verified-boot features where appropriate.\n- Protect recovery credentials and encryption keys.\n- Monitor unexpected boot configuration changes.\n- Keep tested recovery images and backups.\n- Verify image provenance before deploying replacement instances.",
+      "html": "<h3 id=\"theory-11-secure-boot-and-boot-security\">11. Secure Boot and boot security</h3><p>Boot management is also a security concern.</p>\n<p>An attacker with sufficient access might attempt to modify boot components or kernel startup parameters.</p>\n<h4 id=\"theory-11-1-secure-boot\">11.1 Secure Boot</h4><p>UEFI Secure Boot can verify signatures on components in the supported boot chain.</p>\n<p>A simplified trusted boot path:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>UEFI firmware trust configuration\n             |\n             v\nTrusted boot component\n             |\n             v\nVerified subsequent boot components\n             |\n             v\nLinux kernel\n             |\n             v\nOperating system\n</code></pre></figure>\n<p>The precise chain depends on the platform, bootloader, signed components, and kernel configuration.</p>\n<h4 id=\"theory-11-2-check-secure-boot\">11.2 Check Secure Boot</h4><p>On supported UEFI systems with the relevant utilities:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>mokutil --sb-state\n</code></pre></figure>\n<p>Secure Boot may not be available or enabled on all virtual machines or EC2 instance configurations.</p>\n<h4 id=\"theory-11-3-grub-protection\">11.3 GRUB protection</h4><p>Depending on the system, GRUB can support access restrictions for boot-menu editing.</p>\n<p>However, a bootloader password should not be treated as complete protection against an attacker with direct control of the underlying storage or infrastructure.</p>\n<h4 id=\"theory-11-4-disk-encryption\">11.4 Disk encryption</h4><p>Encrypted root filesystems may require decryption support in initramfs and a secure way to provide unlock material.</p>\n<p>Cloud storage encryption, such as EBS encryption, operates differently from Linux filesystem encryption using LUKS.</p>\n<p>Both protect data at rest in different ways, but neither eliminates the need for access controls, key management, and backup security.</p>\n<h4 id=\"theory-11-5-boot-security-recommendations\">11.5 Boot security recommendations</h4><ul>\n<li>Restrict privileged system access.</li>\n<li>Protect boot configuration files.</li>\n<li>Maintain approved kernel and bootloader updates.</li>\n<li>Use supported verified-boot features where appropriate.</li>\n<li>Protect recovery credentials and encryption keys.</li>\n<li>Monitor unexpected boot configuration changes.</li>\n<li>Keep tested recovery images and backups.</li>\n<li>Verify image provenance before deploying replacement instances.</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-11-secure-boot-and-boot-security",
+          "label": "11. Secure Boot and boot security",
+          "depth": 2
+        },
+        {
+          "id": "theory-11-1-secure-boot",
+          "label": "11.1 Secure Boot",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-2-check-secure-boot",
+          "label": "11.2 Check Secure Boot",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-3-grub-protection",
+          "label": "11.3 GRUB protection",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-4-disk-encryption",
+          "label": "11.4 Disk encryption",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-5-boot-security-recommendations",
+          "label": "11.5 Boot security recommendations",
+          "depth": 3
+        }
+      ]
+    },
+    "boot/masterclass/chapter-12": {
+      "markdown": "## 12. Boot management in AWS EC2\n\nThe EC2 boot process has cloud-specific elements.\n\nUnlike a physical laptop, an EC2 instance boots inside a managed virtualized environment.\n\n### 12.1 Simplified EC2 startup\n\n```\nEC2 instance start\n        |\n        v\nAWS virtualization platform\n        |\n        v\nInstance boot mechanism\n        |\n        v\nLinux kernel + initramfs\n        |\n        v\nRoot EBS filesystem\n        |\n        v\nsystemd\n        |\n        +--> Networking\n        |\n        +--> cloud-init (where configured)\n        |\n        +--> SSH / SSM Agent\n        |\n        +--> Application services\n        |\n        v\nApplication readiness\n```\n\nThe actual platform boot implementation depends on the AMI, instance family, virtualization mode, and boot mode.\n\n### 12.2 What is an AMI?\n\nAn **Amazon Machine Image** defines the machine image used to launch EC2 instances.\n\nIt may include:\n\n- Operating system.\n- Kernel and boot configuration.\n- System packages.\n- Application dependencies.\n- Security settings.\n- Cloud-init configuration.\n- Monitoring and management agents.\n\nCreating and maintaining tested images is an important cloud engineering practice.\n\n### 12.3 What is cloud-init?\n\n`cloud-init` is commonly used by cloud Linux images to perform instance initialization.\n\nIt can configure users, SSH keys, network-related settings, packages, files, and user-data scripts depending on its configured modules.\n\n### 12.4 Inspect cloud-init\n\nIf installed:\n\n```\ncloud-init status --long\n```\n\nInspect cloud-init logs:\n\n```\nsudo less /var/log/cloud-init.log\n```\n\nInspect user-data execution output where configured:\n\n```\nsudo less /var/log/cloud-init-output.log\n```\n\nInspect systemd services:\n\n```\nsystemctl list-units 'cloud-*'\n```\n\n### 12.5 Important cloud-init distinction\n\nA successful Linux boot does not necessarily mean cloud-init succeeded.\n\nFor example:\n\n```\nKernel boots successfully\nsystemd starts successfully\ncloud-init user-data fails\nDocker is never installed\nApplication does not deploy\n```\n\nThe EC2 instance may be running, but the application remains unavailable.\n\n### 12.6 Why user-data scripts fail\n\nCommon causes:\n\n- Wrong package manager (`apt` on Amazon Linux instead of `dnf`).\n- Missing network connectivity.\n- Package repository failure.\n- Incorrect script interpreter.\n- File permission problems.\n- Missing IAM permissions.\n- Commands depending on services that are not yet ready.\n- Incorrect assumptions about user-data execution frequency.\n\n### 12.7 EC2 status checks\n\nAWS provides instance-level infrastructure status information, including system and instance status checks.\n\nThese help identify certain infrastructure or guest reachability problems, but do not prove application readiness.\n\nFor example, an EC2 instance can pass infrastructure checks while an application returns HTTP 500.\n\n### 12.8 EC2 boot troubleshooting sources\n\nUseful sources include:\n\n- EC2 instance state and status checks.\n- Instance system console output.\n- EC2 Serial Console, when supported and configured.\n- Cloud-init logs.\n- systemd journal records.\n- EBS volume attachments and filesystem information.\n- Application health checks.\n\nAccess to recovery features depends on the instance configuration, operating system, account permissions, and AWS feature requirements.",
+      "html": "<h3 id=\"theory-12-boot-management-in-aws-ec2\">12. Boot management in AWS EC2</h3><p>The EC2 boot process has cloud-specific elements.</p>\n<p>Unlike a physical laptop, an EC2 instance boots inside a managed virtualized environment.</p>\n<h4 id=\"theory-12-1-simplified-ec2-startup\">12.1 Simplified EC2 startup</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>EC2 instance start\n        |\n        v\nAWS virtualization platform\n        |\n        v\nInstance boot mechanism\n        |\n        v\nLinux kernel + initramfs\n        |\n        v\nRoot EBS filesystem\n        |\n        v\nsystemd\n        |\n        +--&gt; Networking\n        |\n        +--&gt; cloud-init (where configured)\n        |\n        +--&gt; SSH / SSM Agent\n        |\n        +--&gt; Application services\n        |\n        v\nApplication readiness\n</code></pre></figure>\n<p>The actual platform boot implementation depends on the AMI, instance family, virtualization mode, and boot mode.</p>\n<h4 id=\"theory-12-2-what-is-an-ami\">12.2 What is an AMI?</h4><p>An <strong>Amazon Machine Image</strong> defines the machine image used to launch EC2 instances.</p>\n<p>It may include:</p>\n<ul>\n<li>Operating system.</li>\n<li>Kernel and boot configuration.</li>\n<li>System packages.</li>\n<li>Application dependencies.</li>\n<li>Security settings.</li>\n<li>Cloud-init configuration.</li>\n<li>Monitoring and management agents.</li>\n</ul>\n<p>Creating and maintaining tested images is an important cloud engineering practice.</p>\n<h4 id=\"theory-12-3-what-is-cloud-init\">12.3 What is cloud-init?</h4><p><code>cloud-init</code> is commonly used by cloud Linux images to perform instance initialization.</p>\n<p>It can configure users, SSH keys, network-related settings, packages, files, and user-data scripts depending on its configured modules.</p>\n<h4 id=\"theory-12-4-inspect-cloud-init\">12.4 Inspect cloud-init</h4><p>If installed:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cloud-init status --long\n</code></pre></figure>\n<p>Inspect cloud-init logs:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo less /var/log/cloud-init.log\n</code></pre></figure>\n<p>Inspect user-data execution output where configured:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo less /var/log/cloud-init-output.log\n</code></pre></figure>\n<p>Inspect systemd services:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl list-units &#39;cloud-*&#39;\n</code></pre></figure>\n<h4 id=\"theory-12-5-important-cloud-init-distinction\">12.5 Important cloud-init distinction</h4><p>A successful Linux boot does not necessarily mean cloud-init succeeded.</p>\n<p>For example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Kernel boots successfully\nsystemd starts successfully\ncloud-init user-data fails\nDocker is never installed\nApplication does not deploy\n</code></pre></figure>\n<p>The EC2 instance may be running, but the application remains unavailable.</p>\n<h4 id=\"theory-12-6-why-user-data-scripts-fail\">12.6 Why user-data scripts fail</h4><p>Common causes:</p>\n<ul>\n<li>Wrong package manager (<code>apt</code> on Amazon Linux instead of <code>dnf</code>).</li>\n<li>Missing network connectivity.</li>\n<li>Package repository failure.</li>\n<li>Incorrect script interpreter.</li>\n<li>File permission problems.</li>\n<li>Missing IAM permissions.</li>\n<li>Commands depending on services that are not yet ready.</li>\n<li>Incorrect assumptions about user-data execution frequency.</li>\n</ul>\n<h4 id=\"theory-12-7-ec2-status-checks\">12.7 EC2 status checks</h4><p>AWS provides instance-level infrastructure status information, including system and instance status checks.</p>\n<p>These help identify certain infrastructure or guest reachability problems, but do not prove application readiness.</p>\n<p>For example, an EC2 instance can pass infrastructure checks while an application returns HTTP 500.</p>\n<h4 id=\"theory-12-8-ec2-boot-troubleshooting-sources\">12.8 EC2 boot troubleshooting sources</h4><p>Useful sources include:</p>\n<ul>\n<li>EC2 instance state and status checks.</li>\n<li>Instance system console output.</li>\n<li>EC2 Serial Console, when supported and configured.</li>\n<li>Cloud-init logs.</li>\n<li>systemd journal records.</li>\n<li>EBS volume attachments and filesystem information.</li>\n<li>Application health checks.</li>\n</ul>\n<p>Access to recovery features depends on the instance configuration, operating system, account permissions, and AWS feature requirements.</p>\n",
+      "headings": [
+        {
+          "id": "theory-12-boot-management-in-aws-ec2",
+          "label": "12. Boot management in AWS EC2",
+          "depth": 2
+        },
+        {
+          "id": "theory-12-1-simplified-ec2-startup",
+          "label": "12.1 Simplified EC2 startup",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-2-what-is-an-ami",
+          "label": "12.2 What is an AMI?",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-3-what-is-cloud-init",
+          "label": "12.3 What is cloud-init?",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-4-inspect-cloud-init",
+          "label": "12.4 Inspect cloud-init",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-5-important-cloud-init-distinction",
+          "label": "12.5 Important cloud-init distinction",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-6-why-user-data-scripts-fail",
+          "label": "12.6 Why user-data scripts fail",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-7-ec2-status-checks",
+          "label": "12.7 EC2 status checks",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-8-ec2-boot-troubleshooting-sources",
+          "label": "12.8 EC2 boot troubleshooting sources",
+          "depth": 3
+        }
+      ]
+    },
+    "boot/masterclass/chapter-13": {
+      "markdown": "## 13. Production boot troubleshooting scenarios\n\n### Scenario 1 — EC2 fails after editing `/etc/fstab`\n\n**Symptoms:**\n\n- Instance appears to start but is not reachable.\n- Console shows mount failures.\n- System may enter emergency mode.\n\n**Likely causes:**\n\n- Incorrect UUID.\n- Missing EBS volume.\n- Invalid filesystem.\n- Required mount dependency failure.\n\n**Diagnostic approach:**\n\n```\nlsblk -f\n```\n\n```\ncat /etc/fstab\n```\n\n```\nsystemctl --failed\n```\n\n```\njournalctl -xb\n```\n\n**Fix:** Correct the invalid mount entry or restore the previous known-good configuration. If the instance does not boot, use an authorized offline recovery method.\n\n**Prevention:** Validate filesystem identifiers, use appropriate optional-volume semantics, and test boot behavior before production deployment.\n\n### Scenario 2 — Kernel panic after a kernel update\n\n**Symptoms:**\n\n```\nKernel panic\nUnable to mount root filesystem\n```\n\nPossible causes:\n\n- Root filesystem not accessible.\n- Missing storage driver.\n- Incorrect boot parameter.\n- Broken initramfs.\n- Kernel regression.\n\n**Diagnostic approach:**\n\n1. Inspect console output.\n2. Identify the selected kernel version.\n3. Confirm root device and filesystem configuration.\n4. Check whether a previous known-good kernel is available.\n5. Recover through the supported boot or rescue mechanism.\n\nAvoid blindly rebuilding initramfs or rewriting GRUB on an unverified root filesystem.\n\n### Scenario 3 — Server boots very slowly\n\nCheck:\n\n```\nsystemd-analyze time\n```\n\n```\nsystemd-analyze blame\n```\n\n```\nsystemd-analyze critical-chain\n```\n\nInvestigate units waiting on networking, mounts, devices, or external dependencies.\n\n**Prevention:** Eliminate unnecessary startup dependencies and implement correct service readiness handling.\n\n### Scenario 4 — Linux boots but SSH is unavailable\n\nCheck through another authorized access path:\n\n```\nsystemctl status ssh\n```\n\nOr:\n\n```\nsystemctl status sshd\n```\n\nInspect listening ports:\n\n```\nsudo ss -lntp\n```\n\nInvestigate:\n\n- SSH daemon state.\n- Host firewall.\n- Security groups.\n- IP configuration.\n- Routing.\n- SSH authentication policy.\n- Disk capacity.\n\nA running operating system is not proof that remote management access works.\n\n### Scenario 5 — Application fails only after reboot\n\nThe application starts correctly when manually executed but not automatically after boot.\n\nCheck:\n\n```\nsystemctl is-enabled myapp.service\n```\n\n```\nsystemctl status myapp.service\n```\n\n```\njournalctl -b -u myapp.service\n```\n\nPossible causes:\n\n- Service not enabled.\n- Invalid working directory.\n- Missing environment variables.\n- Filesystem not mounted.\n- Network dependency unavailable.\n- Application starts before its dependencies are ready.\n\n**Prevention:** Make service configuration explicit and test it across reboot cycles.\n\n### Scenario 6 — A container does not restart after reboot\n\nInspect Docker:\n\n```\nsudo systemctl status docker\n```\n\n```\ndocker ps -a\n```\n\nInspect restart policy:\n\n```\ndocker inspect \\\n  --format '{{.HostConfig.RestartPolicy.Name}}' myapp\n```\n\nPossible causes:\n\n- Docker daemon did not start.\n- Container has no suitable restart policy.\n- Required volume is unavailable.\n- Application crashes on startup.\n- Docker configuration changed.\n\nA restart policy does not guarantee application readiness.\n\n### Scenario 7 — Root filesystem becomes read-only\n\nSymptoms:\n\n```\nRead-only file system\n```\n\nInvestigate:\n\n```\nfindmnt -no SOURCE,FSTYPE,OPTIONS /\n```\n\n```\nsudo journalctl -k -b -p warning\n```\n\nPotential causes:\n\n- Filesystem errors.\n- Storage I/O failures.\n- Explicit read-only mount configuration.\n- Recovery-mode operation.\n\nDo not force a read-write remount until you understand why the filesystem became read-only.",
+      "html": "<h3 id=\"theory-13-production-boot-troubleshooting-scenarios\">13. Production boot troubleshooting scenarios</h3><h4 id=\"theory-scenario-1-ec2-fails-after-editing-etc-fstab\">Scenario 1 — EC2 fails after editing <code>/etc/fstab</code></h4><p><strong>Symptoms:</strong></p>\n<ul>\n<li>Instance appears to start but is not reachable.</li>\n<li>Console shows mount failures.</li>\n<li>System may enter emergency mode.</li>\n</ul>\n<p><strong>Likely causes:</strong></p>\n<ul>\n<li>Incorrect UUID.</li>\n<li>Missing EBS volume.</li>\n<li>Invalid filesystem.</li>\n<li>Required mount dependency failure.</li>\n</ul>\n<p><strong>Diagnostic approach:</strong></p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsblk -f\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /etc/fstab\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl --failed\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>journalctl -xb\n</code></pre></figure>\n<p><strong>Fix:</strong> Correct the invalid mount entry or restore the previous known-good configuration. If the instance does not boot, use an authorized offline recovery method.</p>\n<p><strong>Prevention:</strong> Validate filesystem identifiers, use appropriate optional-volume semantics, and test boot behavior before production deployment.</p>\n<h4 id=\"theory-scenario-2-kernel-panic-after-a-kernel-update\">Scenario 2 — Kernel panic after a kernel update</h4><p><strong>Symptoms:</strong></p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Kernel panic\nUnable to mount root filesystem\n</code></pre></figure>\n<p>Possible causes:</p>\n<ul>\n<li>Root filesystem not accessible.</li>\n<li>Missing storage driver.</li>\n<li>Incorrect boot parameter.</li>\n<li>Broken initramfs.</li>\n<li>Kernel regression.</li>\n</ul>\n<p><strong>Diagnostic approach:</strong></p>\n<ol>\n<li>Inspect console output.</li>\n<li>Identify the selected kernel version.</li>\n<li>Confirm root device and filesystem configuration.</li>\n<li>Check whether a previous known-good kernel is available.</li>\n<li>Recover through the supported boot or rescue mechanism.</li>\n</ol>\n<p>Avoid blindly rebuilding initramfs or rewriting GRUB on an unverified root filesystem.</p>\n<h4 id=\"theory-scenario-3-server-boots-very-slowly\">Scenario 3 — Server boots very slowly</h4><p>Check:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemd-analyze time\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemd-analyze blame\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemd-analyze critical-chain\n</code></pre></figure>\n<p>Investigate units waiting on networking, mounts, devices, or external dependencies.</p>\n<p><strong>Prevention:</strong> Eliminate unnecessary startup dependencies and implement correct service readiness handling.</p>\n<h4 id=\"theory-scenario-4-linux-boots-but-ssh-is-unavailable\">Scenario 4 — Linux boots but SSH is unavailable</h4><p>Check through another authorized access path:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl status ssh\n</code></pre></figure>\n<p>Or:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl status sshd\n</code></pre></figure>\n<p>Inspect listening ports:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ss -lntp\n</code></pre></figure>\n<p>Investigate:</p>\n<ul>\n<li>SSH daemon state.</li>\n<li>Host firewall.</li>\n<li>Security groups.</li>\n<li>IP configuration.</li>\n<li>Routing.</li>\n<li>SSH authentication policy.</li>\n<li>Disk capacity.</li>\n</ul>\n<p>A running operating system is not proof that remote management access works.</p>\n<h4 id=\"theory-scenario-5-application-fails-only-after-reboot\">Scenario 5 — Application fails only after reboot</h4><p>The application starts correctly when manually executed but not automatically after boot.</p>\n<p>Check:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl is-enabled myapp.service\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl status myapp.service\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>journalctl -b -u myapp.service\n</code></pre></figure>\n<p>Possible causes:</p>\n<ul>\n<li>Service not enabled.</li>\n<li>Invalid working directory.</li>\n<li>Missing environment variables.</li>\n<li>Filesystem not mounted.</li>\n<li>Network dependency unavailable.</li>\n<li>Application starts before its dependencies are ready.</li>\n</ul>\n<p><strong>Prevention:</strong> Make service configuration explicit and test it across reboot cycles.</p>\n<h4 id=\"theory-scenario-6-a-container-does-not-restart-after-reboot\">Scenario 6 — A container does not restart after reboot</h4><p>Inspect Docker:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl status docker\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>docker ps -a\n</code></pre></figure>\n<p>Inspect restart policy:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>docker inspect \\\n  --format &#39;{{.HostConfig.RestartPolicy.Name}}&#39; myapp\n</code></pre></figure>\n<p>Possible causes:</p>\n<ul>\n<li>Docker daemon did not start.</li>\n<li>Container has no suitable restart policy.</li>\n<li>Required volume is unavailable.</li>\n<li>Application crashes on startup.</li>\n<li>Docker configuration changed.</li>\n</ul>\n<p>A restart policy does not guarantee application readiness.</p>\n<h4 id=\"theory-scenario-7-root-filesystem-becomes-read-only\">Scenario 7 — Root filesystem becomes read-only</h4><p>Symptoms:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Read-only file system\n</code></pre></figure>\n<p>Investigate:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>findmnt -no SOURCE,FSTYPE,OPTIONS /\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -k -b -p warning\n</code></pre></figure>\n<p>Potential causes:</p>\n<ul>\n<li>Filesystem errors.</li>\n<li>Storage I/O failures.</li>\n<li>Explicit read-only mount configuration.</li>\n<li>Recovery-mode operation.</li>\n</ul>\n<p>Do not force a read-write remount until you understand why the filesystem became read-only.</p>\n",
+      "headings": [
+        {
+          "id": "theory-13-production-boot-troubleshooting-scenarios",
+          "label": "13. Production boot troubleshooting scenarios",
+          "depth": 2
+        },
+        {
+          "id": "theory-scenario-1-ec2-fails-after-editing-etc-fstab",
+          "label": "Scenario 1 — EC2 fails after editing /etc/fstab",
+          "depth": 3
+        },
+        {
+          "id": "theory-scenario-2-kernel-panic-after-a-kernel-update",
+          "label": "Scenario 2 — Kernel panic after a kernel update",
+          "depth": 3
+        },
+        {
+          "id": "theory-scenario-3-server-boots-very-slowly",
+          "label": "Scenario 3 — Server boots very slowly",
+          "depth": 3
+        },
+        {
+          "id": "theory-scenario-4-linux-boots-but-ssh-is-unavailable",
+          "label": "Scenario 4 — Linux boots but SSH is unavailable",
+          "depth": 3
+        },
+        {
+          "id": "theory-scenario-5-application-fails-only-after-reboot",
+          "label": "Scenario 5 — Application fails only after reboot",
+          "depth": 3
+        },
+        {
+          "id": "theory-scenario-6-a-container-does-not-restart-after-reboot",
+          "label": "Scenario 6 — A container does not restart after reboot",
+          "depth": 3
+        },
+        {
+          "id": "theory-scenario-7-root-filesystem-becomes-read-only",
+          "label": "Scenario 7 — Root filesystem becomes read-only",
+          "depth": 3
+        }
+      ]
+    },
+    "boot/masterclass/chapter-14": {
+      "markdown": "## 14. Recovery techniques for unbootable Linux systems\n\nA reliable engineer must know how to recover a system **without making the failure worse**.\n\n### 14.1 Recovery method selection\n\n| Failure                       | Possible recovery approach                           |\n| ----------------------------- | ---------------------------------------------------- |\n| Service fails during startup  | Boot normally and diagnose with journalctl           |\n| Broken default systemd target | Boot to an appropriate recovery target               |\n| Incorrect kernel version      | Select a known-good kernel if available              |\n| Invalid `/etc/fstab`          | Recovery shell or offline root-volume repair         |\n| Corrupted initramfs           | Rebuild using a compatible rescue environment        |\n| Missing EBS volume            | Restore required attachment or configuration         |\n| Damaged root filesystem       | Offline filesystem diagnosis and supported repair    |\n| EC2 unreachable               | Serial console, managed session, or offline recovery |\n\n### 14.2 Use a rescue environment\n\nOn a conventional Linux VM, a rescue ISO or recovery mode can provide tools to inspect the root filesystem.\n\nFirst identify filesystems:\n\n```\nlsblk -f\n```\n\nFor an ext4 filesystem on an example volume:\n\n```\nsudo mkdir -p /mnt/recovery\nsudo mount -o ro,noload /dev/DEVICE /mnt/recovery\n```\n\nReplace `/dev/DEVICE` with the actual ext4 filesystem block device.\n\nThis read-only, no-journal-replay example is specific to ext4. XFS and other filesystems require appropriate mount options.\n\nInspect:\n\n```\nls /mnt/recovery\n```\n\nReview boot configuration:\n\n```\ncat /mnt/recovery/etc/fstab\n```\n\n### 14.3 EC2 offline root-volume recovery\n\nA common EBS-backed EC2 recovery approach is:\n\n1\n\nStop the affected instance\n\nCoordinate recovery and preserve operational evidence\n\n2\n\nCreate an EBS snapshot\n\nProtect the original root volume state\n\n3\n\nDetach the root volume\n\nFollow AWS-supported volume handling procedures\n\n4\n\nAttach to a recovery instance\n\nUse a compatible instance in the same Availability Zone\n\n5\n\nInspect and repair\n\nIdentify partitions, filesystems, LVM and boot configuration\n\n6\n\nDetach safely\n\nUnmount filesystems and flush writes\n\n7\n\nReattach as the root volume\n\nRestore the expected attachment configuration\n\n8\n\nStart and verify\n\nCheck console, services, application health and logs\n\nThis is a recovery workflow, not an instruction to detach your current production root volume immediately.\n\n**Important AWS considerations:**\n\n- EBS volumes attach to instances in the same Availability Zone.\n- An EBS root volume must be handled according to the instance's supported root-volume operations.\n- EC2 device names may differ from Linux NVMe names.\n- The recovery instance may encounter duplicate filesystem UUIDs or conflicting LVM volume-group names.\n- Encrypted EBS volumes require appropriate KMS and IAM access.\n- Boot mode, CPU architecture, and AMI compatibility matter.\n\nAlways verify the identity of the attached recovery device before modifying it.\n\n### 14.4 Filesystem repair cautions\n\nFor ext4 filesystems, an offline check can use tools such as:\n\n```\nsudo e2fsck -fn /dev/DEVICE\n```\n\nThis is a non-writing diagnostic invocation, but interpretations of results on a mounted or actively changing filesystem are unreliable. Perform diagnostics against an appropriate unmounted filesystem.\n\nFor XFS filesystems, use filesystem-specific tooling such as `xfs_repair` in the supported offline recovery workflow.\n\nDo not run repair tools against mounted production filesystems or use destructive repair options without understanding the consequences.\n\n### 14.5 Verify recovery\n\nAfter restoring boot:\n\n```\nuname -r\n```\n\n```\nsystemctl --failed\n```\n\n```\njournalctl -b -p err\n```\n\n```\nfindmnt /\n```\n\n```\ndf -h\n```\n\nThen verify required infrastructure and application services.\n\n**Recovery is complete only when the expected workload is functional, not merely when the SSH prompt returns.**",
+      "html": "<h3 id=\"theory-14-recovery-techniques-for-unbootable-linux-systems\">14. Recovery techniques for unbootable Linux systems</h3><p>A reliable engineer must know how to recover a system <strong>without making the failure worse</strong>.</p>\n<h4 id=\"theory-14-1-recovery-method-selection\">14.1 Recovery method selection</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Failure</th>\n<th>Possible recovery approach</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Service fails during startup</td>\n<td>Boot normally and diagnose with journalctl</td>\n</tr>\n<tr>\n<td>Broken default systemd target</td>\n<td>Boot to an appropriate recovery target</td>\n</tr>\n<tr>\n<td>Incorrect kernel version</td>\n<td>Select a known-good kernel if available</td>\n</tr>\n<tr>\n<td>Invalid <code>/etc/fstab</code></td>\n<td>Recovery shell or offline root-volume repair</td>\n</tr>\n<tr>\n<td>Corrupted initramfs</td>\n<td>Rebuild using a compatible rescue environment</td>\n</tr>\n<tr>\n<td>Missing EBS volume</td>\n<td>Restore required attachment or configuration</td>\n</tr>\n<tr>\n<td>Damaged root filesystem</td>\n<td>Offline filesystem diagnosis and supported repair</td>\n</tr>\n<tr>\n<td>EC2 unreachable</td>\n<td>Serial console, managed session, or offline recovery</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-14-2-use-a-rescue-environment\">14.2 Use a rescue environment</h4><p>On a conventional Linux VM, a rescue ISO or recovery mode can provide tools to inspect the root filesystem.</p>\n<p>First identify filesystems:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsblk -f\n</code></pre></figure>\n<p>For an ext4 filesystem on an example volume:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo mkdir -p /mnt/recovery\nsudo mount -o ro,noload /dev/DEVICE /mnt/recovery\n</code></pre></figure>\n<p>Replace <code>/dev/DEVICE</code> with the actual ext4 filesystem block device.</p>\n<p>This read-only, no-journal-replay example is specific to ext4. XFS and other filesystems require appropriate mount options.</p>\n<p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ls /mnt/recovery\n</code></pre></figure>\n<p>Review boot configuration:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /mnt/recovery/etc/fstab\n</code></pre></figure>\n<h4 id=\"theory-14-3-ec2-offline-root-volume-recovery\">14.3 EC2 offline root-volume recovery</h4><p>A common EBS-backed EC2 recovery approach is:</p>\n<p>1</p>\n<p>Stop the affected instance</p>\n<p>Coordinate recovery and preserve operational evidence</p>\n<p>2</p>\n<p>Create an EBS snapshot</p>\n<p>Protect the original root volume state</p>\n<p>3</p>\n<p>Detach the root volume</p>\n<p>Follow AWS-supported volume handling procedures</p>\n<p>4</p>\n<p>Attach to a recovery instance</p>\n<p>Use a compatible instance in the same Availability Zone</p>\n<p>5</p>\n<p>Inspect and repair</p>\n<p>Identify partitions, filesystems, LVM and boot configuration</p>\n<p>6</p>\n<p>Detach safely</p>\n<p>Unmount filesystems and flush writes</p>\n<p>7</p>\n<p>Reattach as the root volume</p>\n<p>Restore the expected attachment configuration</p>\n<p>8</p>\n<p>Start and verify</p>\n<p>Check console, services, application health and logs</p>\n<p>This is a recovery workflow, not an instruction to detach your current production root volume immediately.</p>\n<p><strong>Important AWS considerations:</strong></p>\n<ul>\n<li>EBS volumes attach to instances in the same Availability Zone.</li>\n<li>An EBS root volume must be handled according to the instance&#39;s supported root-volume operations.</li>\n<li>EC2 device names may differ from Linux NVMe names.</li>\n<li>The recovery instance may encounter duplicate filesystem UUIDs or conflicting LVM volume-group names.</li>\n<li>Encrypted EBS volumes require appropriate KMS and IAM access.</li>\n<li>Boot mode, CPU architecture, and AMI compatibility matter.</li>\n</ul>\n<p>Always verify the identity of the attached recovery device before modifying it.</p>\n<h4 id=\"theory-14-4-filesystem-repair-cautions\">14.4 Filesystem repair cautions</h4><p>For ext4 filesystems, an offline check can use tools such as:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo e2fsck -fn /dev/DEVICE\n</code></pre></figure>\n<p>This is a non-writing diagnostic invocation, but interpretations of results on a mounted or actively changing filesystem are unreliable. Perform diagnostics against an appropriate unmounted filesystem.</p>\n<p>For XFS filesystems, use filesystem-specific tooling such as <code>xfs_repair</code> in the supported offline recovery workflow.</p>\n<p>Do not run repair tools against mounted production filesystems or use destructive repair options without understanding the consequences.</p>\n<h4 id=\"theory-14-5-verify-recovery\">14.5 Verify recovery</h4><p>After restoring boot:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>uname -r\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl --failed\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>journalctl -b -p err\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>findmnt /\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>df -h\n</code></pre></figure>\n<p>Then verify required infrastructure and application services.</p>\n<p><strong>Recovery is complete only when the expected workload is functional, not merely when the SSH prompt returns.</strong></p>\n",
+      "headings": [
+        {
+          "id": "theory-14-recovery-techniques-for-unbootable-linux-systems",
+          "label": "14. Recovery techniques for unbootable Linux systems",
+          "depth": 2
+        },
+        {
+          "id": "theory-14-1-recovery-method-selection",
+          "label": "14.1 Recovery method selection",
+          "depth": 3
+        },
+        {
+          "id": "theory-14-2-use-a-rescue-environment",
+          "label": "14.2 Use a rescue environment",
+          "depth": 3
+        },
+        {
+          "id": "theory-14-3-ec2-offline-root-volume-recovery",
+          "label": "14.3 EC2 offline root-volume recovery",
+          "depth": 3
+        },
+        {
+          "id": "theory-14-4-filesystem-repair-cautions",
+          "label": "14.4 Filesystem repair cautions",
+          "depth": 3
+        },
+        {
+          "id": "theory-14-5-verify-recovery",
+          "label": "14.5 Verify recovery",
+          "depth": 3
+        }
+      ]
+    },
+    "boot/masterclass/chapter-15": {
+      "markdown": "## 15. Monitoring boot health and preventing failures\n\nProduction boot management should be proactive.\n\n### 15.1 Important indicators\n\n| Indicator                   | Why it matters                               |\n| --------------------------- | -------------------------------------------- |\n| Boot duration               | Detect startup regressions                   |\n| Failed systemd units        | Identify incomplete initialization           |\n| Kernel errors               | Detect driver and storage problems           |\n| Filesystem mount failures   | Identify unavailable dependencies            |\n| cloud-init status           | Confirm provisioning completion              |\n| Instance status checks      | Detect certain infrastructure/guest failures |\n| Application readiness       | Confirm useful service availability          |\n| Reboot count and timestamps | Investigate unexpected restarts              |\n\n### 15.2 Read-only boot health inspection script\n\nCreate:\n\n```\nnano ~/boot-health.sh\n```\n\nContent:\n\n```\n#!/usr/bin/env bash\nset -Eeuo pipefail\n\necho \"===== BOOT HEALTH REPORT =====\"\n\necho\necho \"[1] Running kernel\"\nuname -r\n\necho\necho \"[2] Boot time\"\nuptime -s\n\necho\necho \"[3] Default target\"\nsystemctl get-default\n\necho\necho \"[4] Boot duration\"\nsystemd-analyze time\n\necho\necho \"[5] Failed units\"\nsystemctl --failed --no-pager\n\necho\necho \"[6] Root filesystem\"\nfindmnt /\n\necho\necho \"[7] Root filesystem space\"\ndf -h /\n\necho\necho \"[8] Current boot errors\"\njournalctl -b -p err -n 30 --no-pager\n\necho\necho \"Boot health report complete\"\n```\n\nRun:\n\n```\nchmod +x ~/boot-health.sh\n./boot-health.sh\n```\n\nSome journal entries may require elevated permissions.\n\nThis script provides diagnostic evidence; it does not guarantee complete boot or application health.\n\n### 15.3 Automating boot verification\n\nFor production EC2 instances:\n\n- Use CloudWatch alarms for infrastructure status.\n- Use an external application health check.\n- Collect systemd and cloud-init logs.\n- Track unexpected reboot events.\n- Validate required mounts and service readiness.\n- Test AMI updates before fleet deployment.\n- Use autoscaling or orchestration where appropriate.\n\n### 15.4 Immutable infrastructure approach\n\nInstead of manually repairing every EC2 instance after changes, many cloud platforms use:\n\n```\nSource-controlled configuration\n           |\n           v\nBuild a new machine image\n           |\n           v\nAutomated boot tests\n           |\n           v\nDeploy replacement instances\n           |\n           v\nHealth verification\n           |\n           v\nRemove old instances\n```\n\nThis can provide more consistent recovery and reduce configuration drift.\n\nFor stateful workloads, data durability and application recovery must be designed separately from instance replacement.",
+      "html": "<h3 id=\"theory-15-monitoring-boot-health-and-preventing-failures\">15. Monitoring boot health and preventing failures</h3><p>Production boot management should be proactive.</p>\n<h4 id=\"theory-15-1-important-indicators\">15.1 Important indicators</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Indicator</th>\n<th>Why it matters</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Boot duration</td>\n<td>Detect startup regressions</td>\n</tr>\n<tr>\n<td>Failed systemd units</td>\n<td>Identify incomplete initialization</td>\n</tr>\n<tr>\n<td>Kernel errors</td>\n<td>Detect driver and storage problems</td>\n</tr>\n<tr>\n<td>Filesystem mount failures</td>\n<td>Identify unavailable dependencies</td>\n</tr>\n<tr>\n<td>cloud-init status</td>\n<td>Confirm provisioning completion</td>\n</tr>\n<tr>\n<td>Instance status checks</td>\n<td>Detect certain infrastructure/guest failures</td>\n</tr>\n<tr>\n<td>Application readiness</td>\n<td>Confirm useful service availability</td>\n</tr>\n<tr>\n<td>Reboot count and timestamps</td>\n<td>Investigate unexpected restarts</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-15-2-read-only-boot-health-inspection-script\">15.2 Read-only boot health inspection script</h4><p>Create:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>nano ~/boot-health.sh\n</code></pre></figure>\n<p>Content:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>#!/usr/bin/env bash\nset -Eeuo pipefail\n\necho &quot;===== BOOT HEALTH REPORT =====&quot;\n\necho\necho &quot;[1] Running kernel&quot;\nuname -r\n\necho\necho &quot;[2] Boot time&quot;\nuptime -s\n\necho\necho &quot;[3] Default target&quot;\nsystemctl get-default\n\necho\necho &quot;[4] Boot duration&quot;\nsystemd-analyze time\n\necho\necho &quot;[5] Failed units&quot;\nsystemctl --failed --no-pager\n\necho\necho &quot;[6] Root filesystem&quot;\nfindmnt /\n\necho\necho &quot;[7] Root filesystem space&quot;\ndf -h /\n\necho\necho &quot;[8] Current boot errors&quot;\njournalctl -b -p err -n 30 --no-pager\n\necho\necho &quot;Boot health report complete&quot;\n</code></pre></figure>\n<p>Run:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>chmod +x ~/boot-health.sh\n./boot-health.sh\n</code></pre></figure>\n<p>Some journal entries may require elevated permissions.</p>\n<p>This script provides diagnostic evidence; it does not guarantee complete boot or application health.</p>\n<h4 id=\"theory-15-3-automating-boot-verification\">15.3 Automating boot verification</h4><p>For production EC2 instances:</p>\n<ul>\n<li>Use CloudWatch alarms for infrastructure status.</li>\n<li>Use an external application health check.</li>\n<li>Collect systemd and cloud-init logs.</li>\n<li>Track unexpected reboot events.</li>\n<li>Validate required mounts and service readiness.</li>\n<li>Test AMI updates before fleet deployment.</li>\n<li>Use autoscaling or orchestration where appropriate.</li>\n</ul>\n<h4 id=\"theory-15-4-immutable-infrastructure-approach\">15.4 Immutable infrastructure approach</h4><p>Instead of manually repairing every EC2 instance after changes, many cloud platforms use:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Source-controlled configuration\n           |\n           v\nBuild a new machine image\n           |\n           v\nAutomated boot tests\n           |\n           v\nDeploy replacement instances\n           |\n           v\nHealth verification\n           |\n           v\nRemove old instances\n</code></pre></figure>\n<p>This can provide more consistent recovery and reduce configuration drift.</p>\n<p>For stateful workloads, data durability and application recovery must be designed separately from instance replacement.</p>\n",
+      "headings": [
+        {
+          "id": "theory-15-monitoring-boot-health-and-preventing-failures",
+          "label": "15. Monitoring boot health and preventing failures",
+          "depth": 2
+        },
+        {
+          "id": "theory-15-1-important-indicators",
+          "label": "15.1 Important indicators",
+          "depth": 3
+        },
+        {
+          "id": "theory-15-2-read-only-boot-health-inspection-script",
+          "label": "15.2 Read-only boot health inspection script",
+          "depth": 3
+        },
+        {
+          "id": "theory-15-3-automating-boot-verification",
+          "label": "15.3 Automating boot verification",
+          "depth": 3
+        },
+        {
+          "id": "theory-15-4-immutable-infrastructure-approach",
+          "label": "15.4 Immutable infrastructure approach",
+          "depth": 3
+        }
+      ]
+    },
+    "boot/masterclass/chapter-16": {
+      "markdown": "## 16. Hands-on boot management labs\n\nPractice bootloader, initramfs, recovery-target, and root-filesystem changes only on disposable virtual machines. Keep snapshots and working console access available.\n\n### Lab 1 — Understand the boot sequence\n\n- Identify the current firmware mode\n- Inspect the running kernel\n- Locate kernel and initramfs files\n- Inspect the kernel command line\n- Explain the complete startup sequence\n\n### Lab 2 — Bootloader fundamentals\n\n- Inspect GRUB availability\n- Locate bootloader configuration\n- Identify installed kernel versions\n- Inspect available boot entries\n- Document the platform's recovery boot mechanism\n\n### Lab 3 — Kernel and initramfs\n\n- Inspect kernel logs\n- List loaded kernel modules\n- Identify the current initramfs image\n- Inspect its contents using supported tools\n- Explain how the root filesystem is mounted\n\n### Lab 4 — systemd startup\n\n- Identify PID 1\n- Inspect the default target\n- List active targets\n- Inspect service dependencies\n- Identify failed units\n\n### Lab 5 — Boot performance\n\n- Measure total boot time\n- Run systemd-analyze blame\n- Inspect critical-chain output\n- Investigate a slow-starting service\n- Document startup optimization opportunities\n\n### Lab 6 — Filesystem boot configuration\n\n- Inspect /etc/fstab\n- Identify filesystem UUIDs\n- Create a disposable additional volume\n- Validate a safe mount configuration\n- Test mount behavior and rollback\n\n### Lab 7 — Kernel update readiness\n\n- List installed kernels\n- Compare installed and running versions\n- Inspect boot configuration tooling\n- Create a rollback plan\n- Verify post-reboot health checks\n\n### Lab 8 — Cloud boot management\n\n- Inspect EC2 boot mode and AMI configuration\n- Review cloud-init status\n- Inspect cloud-init logs\n- Identify service startup dependencies\n- Document application readiness checks\n\n### Lab 9 — Boot troubleshooting\n\n- Investigate a simulated failed mount\n- Identify an intentionally failed test service\n- Analyze kernel warning logs\n- Diagnose startup delay\n- Write a root cause analysis\n\n### Lab 10 — Recovery and capstone\n\n- Create a disposable VM snapshot\n- Document recovery access\n- Simulate a safe boot configuration failure\n- Recover using an authorized rescue method\n- Verify full operating-system and application health",
+      "html": "<h3 id=\"theory-16-hands-on-boot-management-labs\">16. Hands-on boot management labs</h3><p>Practice bootloader, initramfs, recovery-target, and root-filesystem changes only on disposable virtual machines. Keep snapshots and working console access available.</p>\n<h4 id=\"theory-lab-1-understand-the-boot-sequence\">Lab 1 — Understand the boot sequence</h4><ul>\n<li>Identify the current firmware mode</li>\n<li>Inspect the running kernel</li>\n<li>Locate kernel and initramfs files</li>\n<li>Inspect the kernel command line</li>\n<li>Explain the complete startup sequence</li>\n</ul>\n<h4 id=\"theory-lab-2-bootloader-fundamentals\">Lab 2 — Bootloader fundamentals</h4><ul>\n<li>Inspect GRUB availability</li>\n<li>Locate bootloader configuration</li>\n<li>Identify installed kernel versions</li>\n<li>Inspect available boot entries</li>\n<li>Document the platform&#39;s recovery boot mechanism</li>\n</ul>\n<h4 id=\"theory-lab-3-kernel-and-initramfs\">Lab 3 — Kernel and initramfs</h4><ul>\n<li>Inspect kernel logs</li>\n<li>List loaded kernel modules</li>\n<li>Identify the current initramfs image</li>\n<li>Inspect its contents using supported tools</li>\n<li>Explain how the root filesystem is mounted</li>\n</ul>\n<h4 id=\"theory-lab-4-systemd-startup\">Lab 4 — systemd startup</h4><ul>\n<li>Identify PID 1</li>\n<li>Inspect the default target</li>\n<li>List active targets</li>\n<li>Inspect service dependencies</li>\n<li>Identify failed units</li>\n</ul>\n<h4 id=\"theory-lab-5-boot-performance\">Lab 5 — Boot performance</h4><ul>\n<li>Measure total boot time</li>\n<li>Run systemd-analyze blame</li>\n<li>Inspect critical-chain output</li>\n<li>Investigate a slow-starting service</li>\n<li>Document startup optimization opportunities</li>\n</ul>\n<h4 id=\"theory-lab-6-filesystem-boot-configuration\">Lab 6 — Filesystem boot configuration</h4><ul>\n<li>Inspect /etc/fstab</li>\n<li>Identify filesystem UUIDs</li>\n<li>Create a disposable additional volume</li>\n<li>Validate a safe mount configuration</li>\n<li>Test mount behavior and rollback</li>\n</ul>\n<h4 id=\"theory-lab-7-kernel-update-readiness\">Lab 7 — Kernel update readiness</h4><ul>\n<li>List installed kernels</li>\n<li>Compare installed and running versions</li>\n<li>Inspect boot configuration tooling</li>\n<li>Create a rollback plan</li>\n<li>Verify post-reboot health checks</li>\n</ul>\n<h4 id=\"theory-lab-8-cloud-boot-management\">Lab 8 — Cloud boot management</h4><ul>\n<li>Inspect EC2 boot mode and AMI configuration</li>\n<li>Review cloud-init status</li>\n<li>Inspect cloud-init logs</li>\n<li>Identify service startup dependencies</li>\n<li>Document application readiness checks</li>\n</ul>\n<h4 id=\"theory-lab-9-boot-troubleshooting\">Lab 9 — Boot troubleshooting</h4><ul>\n<li>Investigate a simulated failed mount</li>\n<li>Identify an intentionally failed test service</li>\n<li>Analyze kernel warning logs</li>\n<li>Diagnose startup delay</li>\n<li>Write a root cause analysis</li>\n</ul>\n<h4 id=\"theory-lab-10-recovery-and-capstone\">Lab 10 — Recovery and capstone</h4><ul>\n<li>Create a disposable VM snapshot</li>\n<li>Document recovery access</li>\n<li>Simulate a safe boot configuration failure</li>\n<li>Recover using an authorized rescue method</li>\n<li>Verify full operating-system and application health</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-16-hands-on-boot-management-labs",
+          "label": "16. Hands-on boot management labs",
+          "depth": 2
+        },
+        {
+          "id": "theory-lab-1-understand-the-boot-sequence",
+          "label": "Lab 1 — Understand the boot sequence",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-2-bootloader-fundamentals",
+          "label": "Lab 2 — Bootloader fundamentals",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-3-kernel-and-initramfs",
+          "label": "Lab 3 — Kernel and initramfs",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-4-systemd-startup",
+          "label": "Lab 4 — systemd startup",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-5-boot-performance",
+          "label": "Lab 5 — Boot performance",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-6-filesystem-boot-configuration",
+          "label": "Lab 6 — Filesystem boot configuration",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-7-kernel-update-readiness",
+          "label": "Lab 7 — Kernel update readiness",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-8-cloud-boot-management",
+          "label": "Lab 8 — Cloud boot management",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-9-boot-troubleshooting",
+          "label": "Lab 9 — Boot troubleshooting",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-10-recovery-and-capstone",
+          "label": "Lab 10 — Recovery and capstone",
+          "depth": 3
+        }
+      ]
+    },
+    "boot/masterclass/chapter-17": {
+      "markdown": "## 17. Boot management interview questions\n\nUse these questions to review the preceding chapters.\n\n1. What is the Linux boot process?\n\n2. What is the difference between BIOS and UEFI?\n\n3. What is GRUB?\n\n4. What is initramfs?\n\n5. Why does Linux need initramfs?\n\n6. What is PID 1?\n\n7. What is systemd?\n\n8. What is a systemd target?\n\n9. What is multi-user.target?\n\n10. What is the difference between rescue.target and emergency.target?\n\n11. How do you identify the running kernel?\n\n12. How do you inspect kernel boot parameters?\n\n13. What does systemd-analyze blame show?\n\n14. What does systemd-analyze critical-chain show?\n\n15. What is /etc/fstab?\n\n16. Why use UUIDs in /etc/fstab?\n\n17. What is the purpose of nofail?\n\n18. How can a bad fstab entry prevent boot?\n\n19. What is Secure Boot?\n\n20. How would you recover EC2 after a broken root filesystem configuration?\n\n21. What is cloud-init?\n\n22. Why can EC2 be running while the application is unavailable?\n\n23. How do you troubleshoot a kernel panic after an update?\n\n24. What is immutable infrastructure?",
+      "html": "<h3 id=\"theory-17-boot-management-interview-questions\">17. Boot management interview questions</h3><p>Use these questions to review the preceding chapters.</p>\n<ol>\n<li><p>What is the Linux boot process?</p>\n</li>\n<li><p>What is the difference between BIOS and UEFI?</p>\n</li>\n<li><p>What is GRUB?</p>\n</li>\n<li><p>What is initramfs?</p>\n</li>\n<li><p>Why does Linux need initramfs?</p>\n</li>\n<li><p>What is PID 1?</p>\n</li>\n<li><p>What is systemd?</p>\n</li>\n<li><p>What is a systemd target?</p>\n</li>\n<li><p>What is multi-user.target?</p>\n</li>\n<li><p>What is the difference between rescue.target and emergency.target?</p>\n</li>\n<li><p>How do you identify the running kernel?</p>\n</li>\n<li><p>How do you inspect kernel boot parameters?</p>\n</li>\n<li><p>What does systemd-analyze blame show?</p>\n</li>\n<li><p>What does systemd-analyze critical-chain show?</p>\n</li>\n<li><p>What is /etc/fstab?</p>\n</li>\n<li><p>Why use UUIDs in /etc/fstab?</p>\n</li>\n<li><p>What is the purpose of nofail?</p>\n</li>\n<li><p>How can a bad fstab entry prevent boot?</p>\n</li>\n<li><p>What is Secure Boot?</p>\n</li>\n<li><p>How would you recover EC2 after a broken root filesystem configuration?</p>\n</li>\n<li><p>What is cloud-init?</p>\n</li>\n<li><p>Why can EC2 be running while the application is unavailable?</p>\n</li>\n<li><p>How do you troubleshoot a kernel panic after an update?</p>\n</li>\n<li><p>What is immutable infrastructure?</p>\n</li>\n</ol>\n",
+      "headings": [
+        {
+          "id": "theory-17-boot-management-interview-questions",
+          "label": "17. Boot management interview questions",
+          "depth": 2
+        }
+      ]
+    },
+    "boot/masterclass/chapter-18": {
+      "markdown": "## 18. Essential boot management commands\n\n| Command                          | Purpose                                                     |\n| -------------------------------- | ----------------------------------------------------------- |\n| `uname -r`                       | Show running kernel                                         |\n| `cat /proc/cmdline`              | Inspect kernel parameters                                   |\n| `lsblk -f`                       | Inspect devices and filesystems                             |\n| `blkid`                          | Inspect filesystem UUIDs                                    |\n| `findmnt`                        | Inspect mounts                                              |\n| `findmnt --verify`               | Validate fstab-related configuration                        |\n| `systemctl get-default`          | Show default boot target                                    |\n| `systemctl set-default`          | Set default target                                          |\n| `systemctl list-dependencies`    | Inspect unit dependencies                                   |\n| `systemctl --failed`             | Show failed units                                           |\n| `systemd-analyze time`           | Measure boot time                                           |\n| `systemd-analyze blame`          | Show unit startup timings                                   |\n| `systemd-analyze critical-chain` | Inspect boot critical chain                                 |\n| `journalctl -b`                  | Current boot logs                                           |\n| `journalctl -b -1`               | Previous retained boot logs                                 |\n| `journalctl -k -b`               | Current boot kernel logs                                    |\n| `dmesg`                          | Read kernel ring buffer                                     |\n| `lsmod`                          | List loaded kernel modules                                  |\n| `modinfo`                        | Inspect kernel module information                           |\n| `update-grub`                    | Regenerate GRUB configuration on applicable Ubuntu systems  |\n| `update-initramfs`               | Manage initramfs images on applicable Debian/Ubuntu systems |\n| `lsinitramfs`                    | Inspect initramfs contents                                  |\n| `dracut`                         | Generate initramfs on supported systems                     |\n| `grubby`                         | Inspect/manage supported kernel boot entries                |\n| `efibootmgr`                     | Inspect or manage UEFI boot entries                         |\n| `mokutil --sb-state`             | Inspect Secure Boot state where supported                   |\n| `cloud-init status --long`       | Inspect cloud initialization status                         |",
+      "html": "<h3 id=\"theory-18-essential-boot-management-commands\">18. Essential boot management commands</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Command</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>uname -r</code></td>\n<td>Show running kernel</td>\n</tr>\n<tr>\n<td><code>cat /proc/cmdline</code></td>\n<td>Inspect kernel parameters</td>\n</tr>\n<tr>\n<td><code>lsblk -f</code></td>\n<td>Inspect devices and filesystems</td>\n</tr>\n<tr>\n<td><code>blkid</code></td>\n<td>Inspect filesystem UUIDs</td>\n</tr>\n<tr>\n<td><code>findmnt</code></td>\n<td>Inspect mounts</td>\n</tr>\n<tr>\n<td><code>findmnt --verify</code></td>\n<td>Validate fstab-related configuration</td>\n</tr>\n<tr>\n<td><code>systemctl get-default</code></td>\n<td>Show default boot target</td>\n</tr>\n<tr>\n<td><code>systemctl set-default</code></td>\n<td>Set default target</td>\n</tr>\n<tr>\n<td><code>systemctl list-dependencies</code></td>\n<td>Inspect unit dependencies</td>\n</tr>\n<tr>\n<td><code>systemctl --failed</code></td>\n<td>Show failed units</td>\n</tr>\n<tr>\n<td><code>systemd-analyze time</code></td>\n<td>Measure boot time</td>\n</tr>\n<tr>\n<td><code>systemd-analyze blame</code></td>\n<td>Show unit startup timings</td>\n</tr>\n<tr>\n<td><code>systemd-analyze critical-chain</code></td>\n<td>Inspect boot critical chain</td>\n</tr>\n<tr>\n<td><code>journalctl -b</code></td>\n<td>Current boot logs</td>\n</tr>\n<tr>\n<td><code>journalctl -b -1</code></td>\n<td>Previous retained boot logs</td>\n</tr>\n<tr>\n<td><code>journalctl -k -b</code></td>\n<td>Current boot kernel logs</td>\n</tr>\n<tr>\n<td><code>dmesg</code></td>\n<td>Read kernel ring buffer</td>\n</tr>\n<tr>\n<td><code>lsmod</code></td>\n<td>List loaded kernel modules</td>\n</tr>\n<tr>\n<td><code>modinfo</code></td>\n<td>Inspect kernel module information</td>\n</tr>\n<tr>\n<td><code>update-grub</code></td>\n<td>Regenerate GRUB configuration on applicable Ubuntu systems</td>\n</tr>\n<tr>\n<td><code>update-initramfs</code></td>\n<td>Manage initramfs images on applicable Debian/Ubuntu systems</td>\n</tr>\n<tr>\n<td><code>lsinitramfs</code></td>\n<td>Inspect initramfs contents</td>\n</tr>\n<tr>\n<td><code>dracut</code></td>\n<td>Generate initramfs on supported systems</td>\n</tr>\n<tr>\n<td><code>grubby</code></td>\n<td>Inspect/manage supported kernel boot entries</td>\n</tr>\n<tr>\n<td><code>efibootmgr</code></td>\n<td>Inspect or manage UEFI boot entries</td>\n</tr>\n<tr>\n<td><code>mokutil --sb-state</code></td>\n<td>Inspect Secure Boot state where supported</td>\n</tr>\n<tr>\n<td><code>cloud-init status --long</code></td>\n<td>Inspect cloud initialization status</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-18-essential-boot-management-commands",
+          "label": "18. Essential boot management commands",
+          "depth": 2
+        }
+      ]
+    },
+    "boot/masterclass/chapter-19": {
+      "markdown": "## 19. Final capstone — Recover an EC2 instance after a boot failure\n\n### Project goal\n\nBuild a controlled recovery environment that allows you to diagnose and repair a Linux instance that does not boot normally.\n\n### Architecture\n\n**EC2 instance with boot failure**\n\nKernel, mount or configuration issue\n\n**Protect original root EBS volume**\n\nSnapshot and evidence preservation\n\n**Compatible recovery instance**\n\nInspect volume, filesystem and boot configuration\n\n**Validated correction**\n\nRepair only the confirmed issue\n\n**Restore and boot**\n\nVerify kernel, services, mounts and application health\n\n### Project requirements\n\n1. Launch a disposable Ubuntu or Amazon Linux 2023 EC2 instance.\n2. Document its boot mode, kernel, root filesystem, and default target.\n3. Record a healthy baseline using `systemd-analyze` and `journalctl`.\n4. Create an EBS snapshot before any potentially disruptive changes.\n5. Simulate a safely recoverable boot problem in the lab.\n6. Diagnose the failure using available console and journal evidence.\n7. Recover the configuration through a supported method.\n8. Verify that all expected filesystems mount correctly.\n9. Verify SSH or Systems Manager access.\n10. Confirm the application reaches a healthy state.\n11. Record the root cause, corrective action, and preventive controls.\n\n### Production readiness criteria\n\nAt the end of Module 21, you should be able to explain the complete Linux boot sequence, investigate systemd startup failures, understand initramfs and GRUB, safely validate filesystem mounting, diagnose EC2 boot problems, and create a recovery plan that protects existing data.\n\n**Key engineering principle:** A server is not recovered merely because it powers on. Recovery means the operating system, storage, networking, dependencies, and application are restored to a verified operational state.\n\n**Next module: Module 22 — Linux Performance Troubleshooting & Incident Response** — diagnosing high CPU, memory pressure, disk latency, network failures, service crashes, and complex production incidents using structured root cause analysis.",
+      "html": "<h3 id=\"theory-19-final-capstone-recover-an-ec2-instance-after-a-boot-failure\">19. Final capstone — Recover an EC2 instance after a boot failure</h3><h4 id=\"theory-project-goal\">Project goal</h4><p>Build a controlled recovery environment that allows you to diagnose and repair a Linux instance that does not boot normally.</p>\n<h4 id=\"theory-architecture\">Architecture</h4><p><strong>EC2 instance with boot failure</strong></p>\n<p>Kernel, mount or configuration issue</p>\n<p><strong>Protect original root EBS volume</strong></p>\n<p>Snapshot and evidence preservation</p>\n<p><strong>Compatible recovery instance</strong></p>\n<p>Inspect volume, filesystem and boot configuration</p>\n<p><strong>Validated correction</strong></p>\n<p>Repair only the confirmed issue</p>\n<p><strong>Restore and boot</strong></p>\n<p>Verify kernel, services, mounts and application health</p>\n<h4 id=\"theory-project-requirements\">Project requirements</h4><ol>\n<li>Launch a disposable Ubuntu or Amazon Linux 2023 EC2 instance.</li>\n<li>Document its boot mode, kernel, root filesystem, and default target.</li>\n<li>Record a healthy baseline using <code>systemd-analyze</code> and <code>journalctl</code>.</li>\n<li>Create an EBS snapshot before any potentially disruptive changes.</li>\n<li>Simulate a safely recoverable boot problem in the lab.</li>\n<li>Diagnose the failure using available console and journal evidence.</li>\n<li>Recover the configuration through a supported method.</li>\n<li>Verify that all expected filesystems mount correctly.</li>\n<li>Verify SSH or Systems Manager access.</li>\n<li>Confirm the application reaches a healthy state.</li>\n<li>Record the root cause, corrective action, and preventive controls.</li>\n</ol>\n<h4 id=\"theory-production-readiness-criteria\">Production readiness criteria</h4><p>At the end of Module 21, you should be able to explain the complete Linux boot sequence, investigate systemd startup failures, understand initramfs and GRUB, safely validate filesystem mounting, diagnose EC2 boot problems, and create a recovery plan that protects existing data.</p>\n<p><strong>Key engineering principle:</strong> A server is not recovered merely because it powers on. Recovery means the operating system, storage, networking, dependencies, and application are restored to a verified operational state.</p>\n<p><strong>Next module: Module 22 — Linux Performance Troubleshooting &amp; Incident Response</strong> — diagnosing high CPU, memory pressure, disk latency, network failures, service crashes, and complex production incidents using structured root cause analysis.</p>\n",
+      "headings": [
+        {
+          "id": "theory-19-final-capstone-recover-an-ec2-instance-after-a-boot-failure",
+          "label": "19. Final capstone — Recover an EC2 instance after a boot failure",
+          "depth": 2
+        },
+        {
+          "id": "theory-project-goal",
+          "label": "Project goal",
+          "depth": 3
+        },
+        {
+          "id": "theory-architecture",
+          "label": "Architecture",
+          "depth": 3
+        },
+        {
+          "id": "theory-project-requirements",
+          "label": "Project requirements",
+          "depth": 3
+        },
+        {
+          "id": "theory-production-readiness-criteria",
+          "label": "Production readiness criteria",
+          "depth": 3
+        }
+      ]
+    }
+  }
+}

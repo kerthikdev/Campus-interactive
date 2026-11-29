@@ -1,0 +1,944 @@
+{
+  "parts": [
+    {
+      "id": "webserver-masterclass",
+      "title": "Linux Administration Masterclass",
+      "topics": [
+        {
+          "route": "webserver/masterclass/overview",
+          "title": "Web Server Management Masterclass",
+          "minutes": 1
+        },
+        {
+          "route": "webserver/masterclass/chapter-1",
+          "title": "1. What is a web server?",
+          "minutes": 2
+        },
+        {
+          "route": "webserver/masterclass/chapter-2",
+          "title": "2. Web server vs application server vs database",
+          "minutes": 2
+        },
+        {
+          "route": "webserver/masterclass/chapter-3",
+          "title": "3. Nginx vs Apache HTTP Server",
+          "minutes": 2
+        },
+        {
+          "route": "webserver/masterclass/chapter-4",
+          "title": "4. Install and manage Nginx",
+          "minutes": 2
+        },
+        {
+          "route": "webserver/masterclass/chapter-5",
+          "title": "5. Nginx configuration architecture",
+          "minutes": 2
+        },
+        {
+          "route": "webserver/masterclass/chapter-6",
+          "title": "6. Host a static website using Nginx",
+          "minutes": 2
+        },
+        {
+          "route": "webserver/masterclass/chapter-7",
+          "title": "7. Virtual hosting — Multiple websites on one server",
+          "minutes": 2
+        },
+        {
+          "route": "webserver/masterclass/chapter-8",
+          "title": "8. Nginx as a reverse proxy",
+          "minutes": 3
+        },
+        {
+          "route": "webserver/masterclass/chapter-9",
+          "title": "9. HTTPS and TLS certificate management",
+          "minutes": 4
+        },
+        {
+          "route": "webserver/masterclass/chapter-10",
+          "title": "10. Serve a React frontend and Django backend",
+          "minutes": 2
+        },
+        {
+          "route": "webserver/masterclass/chapter-11",
+          "title": "11. Apache HTTP Server management",
+          "minutes": 2
+        },
+        {
+          "route": "webserver/masterclass/chapter-12",
+          "title": "12. Nginx load balancing",
+          "minutes": 2
+        },
+        {
+          "route": "webserver/masterclass/chapter-13",
+          "title": "13. Nginx access logs and error logs",
+          "minutes": 2
+        },
+        {
+          "route": "webserver/masterclass/chapter-14",
+          "title": "14. Web server performance and tuning",
+          "minutes": 3
+        },
+        {
+          "route": "webserver/masterclass/chapter-15",
+          "title": "15. Web server security hardening",
+          "minutes": 3
+        },
+        {
+          "route": "webserver/masterclass/chapter-16",
+          "title": "16. Web server troubleshooting — Production scenarios",
+          "minutes": 4
+        },
+        {
+          "route": "webserver/masterclass/chapter-17",
+          "title": "17. Production deployment with GitHub Actions",
+          "minutes": 2
+        },
+        {
+          "route": "webserver/masterclass/chapter-18",
+          "title": "18. Hands-on Web Server Management labs",
+          "minutes": 3
+        },
+        {
+          "route": "webserver/masterclass/chapter-19",
+          "title": "19. Web server interview questions",
+          "minutes": 2
+        },
+        {
+          "route": "webserver/masterclass/chapter-20",
+          "title": "20. Essential command reference",
+          "minutes": 1
+        },
+        {
+          "route": "webserver/masterclass/chapter-21",
+          "title": "21. Final capstone — Production Web Server on AWS EC2",
+          "minutes": 3
+        }
+      ]
+    }
+  ],
+  "pages": {
+    "webserver/masterclass/overview": {
+      "markdown": "# Web Server Management Masterclass\n\nLearn to serve static files, configure Nginx and Apache, proxy application traffic, and manage TLS.",
+      "html": "<h3 id=\"theory-web-server-management-masterclass\">Web Server Management Masterclass</h3><p>Learn to serve static files, configure Nginx and Apache, proxy application traffic, and manage TLS.</p>\n",
+      "headings": [
+        {
+          "id": "theory-web-server-management-masterclass",
+          "label": "Web Server Management Masterclass",
+          "depth": 1
+        }
+      ]
+    },
+    "webserver/masterclass/chapter-1": {
+      "markdown": "## 1. What is a web server?\n\nA **web server** is software that receives HTTP requests from clients and sends HTTP responses.\n\nCommon Linux web servers include:\n\n- **Nginx** — Web server, reverse proxy, HTTP load balancer, and TLS termination.\n- **Apache HTTP Server** — Modular web server that also supports reverse proxying.\n- **Caddy** — Web server and reverse proxy with convenient automatic HTTPS capabilities.\n\n### 1.1 What happens when a user opens a website?\n\nSuppose a user visits:\n\n```\nhttps://app.example.com/dashboard\n```\n\nA simplified request flow is:\n\n```\n1. Browser resolves app.example.com using DNS\n                    |\n2. Browser establishes a TCP connection\n                    |\n3. Browser negotiates TLS for HTTPS\n                    |\n4. Browser sends HTTP request\n                    |\n5. Nginx receives the request\n                    |\n6. Nginx serves a file or forwards to an application\n                    |\n7. Application processes the request\n                    |\n8. Nginx sends the response\n                    |\n9. Browser displays the page\n```\n\nHTTP/3 differs because it uses QUIC over UDP rather than the conventional HTTP/1.1 or HTTP/2-over-TCP path.\n\n### 1.2 Example HTTP request\n\n```\nGET /dashboard HTTP/1.1\nHost: app.example.com\nAccept: text/html\n```\n\nThe web server identifies which virtual host and route should handle the request.\n\nA response might be:\n\n```\nHTTP/1.1 200 OK\nContent-Type: text/html\nContent-Length: 15\n\n<h1>Welcome</h1>\n```\n\n### 1.3 What does a web server actually do?\n\n| Responsibility     | Description                                               |\n| ------------------ | --------------------------------------------------------- |\n| Accept connections | Receive network traffic on configured addresses and ports |\n| Serve static files | Deliver HTML, CSS, JavaScript, images, downloads          |\n| Reverse proxy      | Forward requests to applications                          |\n| TLS termination    | Handle encrypted HTTPS connections                        |\n| Virtual hosting    | Serve multiple domains or websites                        |\n| Load balancing     | Distribute requests across upstreams                      |\n| Logging            | Record requests and server errors                         |\n| Access control     | Restrict selected request paths or clients                |\n| Compression        | Reduce response transfer size                             |\n| Caching            | Reduce repeated work for cacheable content                |\n\n**Important:** Nginx does not automatically execute Django or Flask application logic. The Python application usually runs through a separate application server such as Gunicorn or Uvicorn.",
+      "html": "<h3 id=\"theory-1-what-is-a-web-server\">1. What is a web server?</h3><p>A <strong>web server</strong> is software that receives HTTP requests from clients and sends HTTP responses.</p>\n<p>Common Linux web servers include:</p>\n<ul>\n<li><strong>Nginx</strong> — Web server, reverse proxy, HTTP load balancer, and TLS termination.</li>\n<li><strong>Apache HTTP Server</strong> — Modular web server that also supports reverse proxying.</li>\n<li><strong>Caddy</strong> — Web server and reverse proxy with convenient automatic HTTPS capabilities.</li>\n</ul>\n<h4 id=\"theory-1-1-what-happens-when-a-user-opens-a-website\">1.1 What happens when a user opens a website?</h4><p>Suppose a user visits:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>https://app.example.com/dashboard\n</code></pre></figure>\n<p>A simplified request flow is:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>1. Browser resolves app.example.com using DNS\n                    |\n2. Browser establishes a TCP connection\n                    |\n3. Browser negotiates TLS for HTTPS\n                    |\n4. Browser sends HTTP request\n                    |\n5. Nginx receives the request\n                    |\n6. Nginx serves a file or forwards to an application\n                    |\n7. Application processes the request\n                    |\n8. Nginx sends the response\n                    |\n9. Browser displays the page\n</code></pre></figure>\n<p>HTTP/3 differs because it uses QUIC over UDP rather than the conventional HTTP/1.1 or HTTP/2-over-TCP path.</p>\n<h4 id=\"theory-1-2-example-http-request\">1.2 Example HTTP request</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>GET /dashboard HTTP/1.1\nHost: app.example.com\nAccept: text/html\n</code></pre></figure>\n<p>The web server identifies which virtual host and route should handle the request.</p>\n<p>A response might be:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>HTTP/1.1 200 OK\nContent-Type: text/html\nContent-Length: 15\n\n&lt;h1&gt;Welcome&lt;/h1&gt;\n</code></pre></figure>\n<h4 id=\"theory-1-3-what-does-a-web-server-actually-do\">1.3 What does a web server actually do?</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Responsibility</th>\n<th>Description</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Accept connections</td>\n<td>Receive network traffic on configured addresses and ports</td>\n</tr>\n<tr>\n<td>Serve static files</td>\n<td>Deliver HTML, CSS, JavaScript, images, downloads</td>\n</tr>\n<tr>\n<td>Reverse proxy</td>\n<td>Forward requests to applications</td>\n</tr>\n<tr>\n<td>TLS termination</td>\n<td>Handle encrypted HTTPS connections</td>\n</tr>\n<tr>\n<td>Virtual hosting</td>\n<td>Serve multiple domains or websites</td>\n</tr>\n<tr>\n<td>Load balancing</td>\n<td>Distribute requests across upstreams</td>\n</tr>\n<tr>\n<td>Logging</td>\n<td>Record requests and server errors</td>\n</tr>\n<tr>\n<td>Access control</td>\n<td>Restrict selected request paths or clients</td>\n</tr>\n<tr>\n<td>Compression</td>\n<td>Reduce response transfer size</td>\n</tr>\n<tr>\n<td>Caching</td>\n<td>Reduce repeated work for cacheable content</td>\n</tr>\n</tbody></table>\n</div>\n<p><strong>Important:</strong> Nginx does not automatically execute Django or Flask application logic. The Python application usually runs through a separate application server such as Gunicorn or Uvicorn.</p>\n",
+      "headings": [
+        {
+          "id": "theory-1-what-is-a-web-server",
+          "label": "1. What is a web server?",
+          "depth": 2
+        },
+        {
+          "id": "theory-1-1-what-happens-when-a-user-opens-a-website",
+          "label": "1.1 What happens when a user opens a website?",
+          "depth": 3
+        },
+        {
+          "id": "theory-1-2-example-http-request",
+          "label": "1.2 Example HTTP request",
+          "depth": 3
+        },
+        {
+          "id": "theory-1-3-what-does-a-web-server-actually-do",
+          "label": "1.3 What does a web server actually do?",
+          "depth": 3
+        }
+      ]
+    },
+    "webserver/masterclass/chapter-2": {
+      "markdown": "## 2. Web server vs application server vs database\n\nThese components solve different problems.\n\n### 2.1 Typical production architecture\n\n```\n                  Internet\n                     |\n                 HTTPS :443\n                     |\n                     v\n                   Nginx\n                 Web Server\n                     |\n             Reverse Proxy\n                     |\n               HTTP :8000\n                     |\n                     v\n               Gunicorn/Uvicorn\n              Application Server\n                     |\n                     v\n              Django / Flask\n                     |\n                     v\n                  PostgreSQL\n                   Database\n```\n\n### 2.2 Compare responsibilities\n\n| Component             | Main purpose                            | Example           |\n| --------------------- | --------------------------------------- | ----------------- |\n| Web server            | HTTP handling, static content, proxying | Nginx             |\n| Application server    | Executes application logic              | Gunicorn, Uvicorn |\n| Application framework | Defines business logic and routes       | Django, Flask     |\n| Database server       | Stores and retrieves structured data    | PostgreSQL        |\n| Load balancer         | Distributes client traffic              | AWS ALB           |\n\n### 2.3 Why use Nginx in front of Django?\n\nNginx can:\n\n1. Accept public HTTP/HTTPS traffic.\n2. Manage TLS certificates and encrypted connections.\n3. Serve static assets efficiently.\n4. Forward dynamic requests to Gunicorn.\n5. Apply request-size limits and timeouts.\n6. Balance requests across multiple backend processes or instances.\n7. Record access and proxy errors.\n\nThe application server then focuses on running the Python application.\n\n### 2.4 Does every application need Nginx?\n\nNo.\n\nExamples:\n\n- A small internal service may be served directly by an appropriate application server.\n- Kubernetes environments often use ingress controllers or Gateway API implementations.\n- AWS Application Load Balancer may handle public TLS and routing, allowing direct forwarding to suitable application targets.\n- A standalone Caddy server may handle both static content and reverse proxying.\n\nUse a separate Nginx layer when it provides a concrete operational benefit.",
+      "html": "<h3 id=\"theory-2-web-server-vs-application-server-vs-database\">2. Web server vs application server vs database</h3><p>These components solve different problems.</p>\n<h4 id=\"theory-2-1-typical-production-architecture\">2.1 Typical production architecture</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>                  Internet\n                     |\n                 HTTPS :443\n                     |\n                     v\n                   Nginx\n                 Web Server\n                     |\n             Reverse Proxy\n                     |\n               HTTP :8000\n                     |\n                     v\n               Gunicorn/Uvicorn\n              Application Server\n                     |\n                     v\n              Django / Flask\n                     |\n                     v\n                  PostgreSQL\n                   Database\n</code></pre></figure>\n<h4 id=\"theory-2-2-compare-responsibilities\">2.2 Compare responsibilities</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Component</th>\n<th>Main purpose</th>\n<th>Example</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Web server</td>\n<td>HTTP handling, static content, proxying</td>\n<td>Nginx</td>\n</tr>\n<tr>\n<td>Application server</td>\n<td>Executes application logic</td>\n<td>Gunicorn, Uvicorn</td>\n</tr>\n<tr>\n<td>Application framework</td>\n<td>Defines business logic and routes</td>\n<td>Django, Flask</td>\n</tr>\n<tr>\n<td>Database server</td>\n<td>Stores and retrieves structured data</td>\n<td>PostgreSQL</td>\n</tr>\n<tr>\n<td>Load balancer</td>\n<td>Distributes client traffic</td>\n<td>AWS ALB</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-2-3-why-use-nginx-in-front-of-django\">2.3 Why use Nginx in front of Django?</h4><p>Nginx can:</p>\n<ol>\n<li>Accept public HTTP/HTTPS traffic.</li>\n<li>Manage TLS certificates and encrypted connections.</li>\n<li>Serve static assets efficiently.</li>\n<li>Forward dynamic requests to Gunicorn.</li>\n<li>Apply request-size limits and timeouts.</li>\n<li>Balance requests across multiple backend processes or instances.</li>\n<li>Record access and proxy errors.</li>\n</ol>\n<p>The application server then focuses on running the Python application.</p>\n<h4 id=\"theory-2-4-does-every-application-need-nginx\">2.4 Does every application need Nginx?</h4><p>No.</p>\n<p>Examples:</p>\n<ul>\n<li>A small internal service may be served directly by an appropriate application server.</li>\n<li>Kubernetes environments often use ingress controllers or Gateway API implementations.</li>\n<li>AWS Application Load Balancer may handle public TLS and routing, allowing direct forwarding to suitable application targets.</li>\n<li>A standalone Caddy server may handle both static content and reverse proxying.</li>\n</ul>\n<p>Use a separate Nginx layer when it provides a concrete operational benefit.</p>\n",
+      "headings": [
+        {
+          "id": "theory-2-web-server-vs-application-server-vs-database",
+          "label": "2. Web server vs application server vs database",
+          "depth": 2
+        },
+        {
+          "id": "theory-2-1-typical-production-architecture",
+          "label": "2.1 Typical production architecture",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-2-compare-responsibilities",
+          "label": "2.2 Compare responsibilities",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-3-why-use-nginx-in-front-of-django",
+          "label": "2.3 Why use Nginx in front of Django?",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-4-does-every-application-need-nginx",
+          "label": "2.4 Does every application need Nginx?",
+          "depth": 3
+        }
+      ]
+    },
+    "webserver/masterclass/chapter-3": {
+      "markdown": "## 3. Nginx vs Apache HTTP Server\n\nBoth are mature production web servers.\n\n| Feature                   | Nginx                                 | Apache                                           |\n| ------------------------- | ------------------------------------- | ------------------------------------------------ |\n| Architecture              | Event-driven worker model             | Configurable multiprocessing modules             |\n| Static content            | Strong support                        | Strong support                                   |\n| Reverse proxy             | Built-in modules                      | `mod_proxy` family                               |\n| Virtual hosting           | `server` blocks                       | `<VirtualHost>`                                  |\n| Configuration             | Directive-based                       | Directive-based                                  |\n| Per-directory `.htaccess` | Not supported                         | Supported when enabled                           |\n| HTTP load balancing       | Supported                             | Supported through proxy modules                  |\n| Common use                | Reverse proxies, web serving, ingress | Traditional web hosting, enterprise applications |\n| Linux service             | `nginx`                               | `apache2` or `httpd`                             |\n\n### 3.1 Nginx internal architecture\n\nNginx typically uses a master process and worker processes.\n\n```\nNginx master process\n        |\n        +-- Worker process 1\n        |\n        +-- Worker process 2\n        |\n        +-- Worker process N\n```\n\nWorkers use event-driven processing to manage many network connections without allocating a dedicated operating-system process to every connection.\n\n### 3.2 Apache internal architecture\n\nApache supports several Multi-Processing Modules (MPMs), including:\n\n- `event`\n- `worker`\n- `prefork`\n\nThese influence the process/thread model used to handle requests.\n\nDo not assume that Apache always creates one process per connection; its behavior depends on the selected MPM and configuration.\n\n### When to choose\n\nUse **Nginx** when you need a straightforward reverse proxy, static hosting, or edge HTTP server.\n\nUse **Apache** when you have an existing Apache-based application, require particular Apache modules, or need compatibility with application-specific Apache configurations.\n\nNeither is universally faster in every workload. Benchmark your actual application, TLS settings, modules, concurrency, and hardware before making performance claims.",
+      "html": "<h3 id=\"theory-3-nginx-vs-apache-http-server\">3. Nginx vs Apache HTTP Server</h3><p>Both are mature production web servers.</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Feature</th>\n<th>Nginx</th>\n<th>Apache</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Architecture</td>\n<td>Event-driven worker model</td>\n<td>Configurable multiprocessing modules</td>\n</tr>\n<tr>\n<td>Static content</td>\n<td>Strong support</td>\n<td>Strong support</td>\n</tr>\n<tr>\n<td>Reverse proxy</td>\n<td>Built-in modules</td>\n<td><code>mod_proxy</code> family</td>\n</tr>\n<tr>\n<td>Virtual hosting</td>\n<td><code>server</code> blocks</td>\n<td><code>&lt;VirtualHost&gt;</code></td>\n</tr>\n<tr>\n<td>Configuration</td>\n<td>Directive-based</td>\n<td>Directive-based</td>\n</tr>\n<tr>\n<td>Per-directory <code>.htaccess</code></td>\n<td>Not supported</td>\n<td>Supported when enabled</td>\n</tr>\n<tr>\n<td>HTTP load balancing</td>\n<td>Supported</td>\n<td>Supported through proxy modules</td>\n</tr>\n<tr>\n<td>Common use</td>\n<td>Reverse proxies, web serving, ingress</td>\n<td>Traditional web hosting, enterprise applications</td>\n</tr>\n<tr>\n<td>Linux service</td>\n<td><code>nginx</code></td>\n<td><code>apache2</code> or <code>httpd</code></td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-3-1-nginx-internal-architecture\">3.1 Nginx internal architecture</h4><p>Nginx typically uses a master process and worker processes.</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Nginx master process\n        |\n        +-- Worker process 1\n        |\n        +-- Worker process 2\n        |\n        +-- Worker process N\n</code></pre></figure>\n<p>Workers use event-driven processing to manage many network connections without allocating a dedicated operating-system process to every connection.</p>\n<h4 id=\"theory-3-2-apache-internal-architecture\">3.2 Apache internal architecture</h4><p>Apache supports several Multi-Processing Modules (MPMs), including:</p>\n<ul>\n<li><code>event</code></li>\n<li><code>worker</code></li>\n<li><code>prefork</code></li>\n</ul>\n<p>These influence the process/thread model used to handle requests.</p>\n<p>Do not assume that Apache always creates one process per connection; its behavior depends on the selected MPM and configuration.</p>\n<h4 id=\"theory-when-to-choose\">When to choose</h4><p>Use <strong>Nginx</strong> when you need a straightforward reverse proxy, static hosting, or edge HTTP server.</p>\n<p>Use <strong>Apache</strong> when you have an existing Apache-based application, require particular Apache modules, or need compatibility with application-specific Apache configurations.</p>\n<p>Neither is universally faster in every workload. Benchmark your actual application, TLS settings, modules, concurrency, and hardware before making performance claims.</p>\n",
+      "headings": [
+        {
+          "id": "theory-3-nginx-vs-apache-http-server",
+          "label": "3. Nginx vs Apache HTTP Server",
+          "depth": 2
+        },
+        {
+          "id": "theory-3-1-nginx-internal-architecture",
+          "label": "3.1 Nginx internal architecture",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-2-apache-internal-architecture",
+          "label": "3.2 Apache internal architecture",
+          "depth": 3
+        },
+        {
+          "id": "theory-when-to-choose",
+          "label": "When to choose",
+          "depth": 3
+        }
+      ]
+    },
+    "webserver/masterclass/chapter-4": {
+      "markdown": "## 4. Install and manage Nginx\n\nWe'll begin with Ubuntu, then cover Amazon Linux 2023.\n\n### 4.1 Ubuntu installation\n\nUpdate package information:\n\n```\nsudo apt update\n```\n\nInstall:\n\n```\nsudo apt install -y nginx\n```\n\nStart and enable Nginx:\n\n```\nsudo systemctl enable --now nginx\n```\n\nVerify:\n\n```\nsystemctl status nginx\n```\n\nCheck version:\n\n```\nnginx -v\n```\n\n### 4.2 Amazon Linux 2023\n\nAmazon Linux 2023 uses `dnf`, not `apt`.\n\nInstall:\n\n```\nsudo dnf install -y nginx\n```\n\nEnable and start:\n\n```\nsudo systemctl enable --now nginx\n```\n\nVerify:\n\n```\nsystemctl status nginx\n```\n\n### 4.3 Verify the listener\n\n```\nsudo ss -lntp | grep ':80'\n```\n\nExpected result resembles:\n\n```\nLISTEN 0 511 0.0.0.0:80 ...\n```\n\nThe exact listener address and process information depend on configuration.\n\n### 4.4 Test locally\n\n```\ncurl -I http://127.0.0.1/\n```\n\nA healthy response may be:\n\n```\nHTTP/1.1 200 OK\nServer: nginx\nContent-Type: text/html\n```\n\nThe `Server` header may be absent or customized, and different site configurations can produce other valid HTTP status codes.\n\n### 4.5 Essential Nginx service commands\n\n| Command                   | Purpose                        |\n| ------------------------- | ------------------------------ |\n| `systemctl start nginx`   | Start server                   |\n| `systemctl stop nginx`    | Stop server                    |\n| `systemctl restart nginx` | Restart service                |\n| `systemctl reload nginx`  | Reload configuration           |\n| `systemctl enable nginx`  | Enable boot-time startup       |\n| `systemctl disable nginx` | Disable boot-time startup      |\n| `systemctl status nginx`  | Inspect state                  |\n| `nginx -t`                | Validate configuration         |\n| `nginx -T`                | Display expanded configuration |\n| `nginx -v`                | Show version                   |\n\n### 4.6 Reload vs restart\n\n**Reload** asks Nginx to apply a new configuration while allowing existing connections to be handled gracefully under normal conditions.\n\n**Restart** stops and starts the service, potentially interrupting active requests.\n\nAfter changing configuration:\n\n```\nsudo nginx -t\n```\n\nThen:\n\n```\nsudo systemctl reload nginx\n```\n\nNginx documents its configuration-test and graceful-reload behavior. \n\n[image](https://www.google.com/s2/favicons?domain=https://nginx.org\\&sz=32)\n\nNginx+1\n\n\n\n**Production rule:** Validate before reloading, and verify the actual application afterward. Syntax validation cannot prove that an upstream service is reachable.",
+      "html": "<h3 id=\"theory-4-install-and-manage-nginx\">4. Install and manage Nginx</h3><p>We&#39;ll begin with Ubuntu, then cover Amazon Linux 2023.</p>\n<h4 id=\"theory-4-1-ubuntu-installation\">4.1 Ubuntu installation</h4><p>Update package information:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apt update\n</code></pre></figure>\n<p>Install:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apt install -y nginx\n</code></pre></figure>\n<p>Start and enable Nginx:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl enable --now nginx\n</code></pre></figure>\n<p>Verify:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl status nginx\n</code></pre></figure>\n<p>Check version:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>nginx -v\n</code></pre></figure>\n<h4 id=\"theory-4-2-amazon-linux-2023\">4.2 Amazon Linux 2023</h4><p>Amazon Linux 2023 uses <code>dnf</code>, not <code>apt</code>.</p>\n<p>Install:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dnf install -y nginx\n</code></pre></figure>\n<p>Enable and start:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl enable --now nginx\n</code></pre></figure>\n<p>Verify:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl status nginx\n</code></pre></figure>\n<h4 id=\"theory-4-3-verify-the-listener\">4.3 Verify the listener</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ss -lntp | grep &#39;:80&#39;\n</code></pre></figure>\n<p>Expected result resembles:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>LISTEN 0 511 0.0.0.0:80 ...\n</code></pre></figure>\n<p>The exact listener address and process information depend on configuration.</p>\n<h4 id=\"theory-4-4-test-locally\">4.4 Test locally</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>curl -I http://127.0.0.1/\n</code></pre></figure>\n<p>A healthy response may be:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>HTTP/1.1 200 OK\nServer: nginx\nContent-Type: text/html\n</code></pre></figure>\n<p>The <code>Server</code> header may be absent or customized, and different site configurations can produce other valid HTTP status codes.</p>\n<h4 id=\"theory-4-5-essential-nginx-service-commands\">4.5 Essential Nginx service commands</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Command</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>systemctl start nginx</code></td>\n<td>Start server</td>\n</tr>\n<tr>\n<td><code>systemctl stop nginx</code></td>\n<td>Stop server</td>\n</tr>\n<tr>\n<td><code>systemctl restart nginx</code></td>\n<td>Restart service</td>\n</tr>\n<tr>\n<td><code>systemctl reload nginx</code></td>\n<td>Reload configuration</td>\n</tr>\n<tr>\n<td><code>systemctl enable nginx</code></td>\n<td>Enable boot-time startup</td>\n</tr>\n<tr>\n<td><code>systemctl disable nginx</code></td>\n<td>Disable boot-time startup</td>\n</tr>\n<tr>\n<td><code>systemctl status nginx</code></td>\n<td>Inspect state</td>\n</tr>\n<tr>\n<td><code>nginx -t</code></td>\n<td>Validate configuration</td>\n</tr>\n<tr>\n<td><code>nginx -T</code></td>\n<td>Display expanded configuration</td>\n</tr>\n<tr>\n<td><code>nginx -v</code></td>\n<td>Show version</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-4-6-reload-vs-restart\">4.6 Reload vs restart</h4><p><strong>Reload</strong> asks Nginx to apply a new configuration while allowing existing connections to be handled gracefully under normal conditions.</p>\n<p><strong>Restart</strong> stops and starts the service, potentially interrupting active requests.</p>\n<p>After changing configuration:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo nginx -t\n</code></pre></figure>\n<p>Then:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl reload nginx\n</code></pre></figure>\n<p>Nginx documents its configuration-test and graceful-reload behavior. </p>\n<p><a href=\"https://www.google.com/s2/favicons?domain=https://nginx.org&amp;sz=32\" target=\"_blank\" rel=\"noopener noreferrer\">image</a></p>\n<p>Nginx+1</p>\n<p><strong>Production rule:</strong> Validate before reloading, and verify the actual application afterward. Syntax validation cannot prove that an upstream service is reachable.</p>\n",
+      "headings": [
+        {
+          "id": "theory-4-install-and-manage-nginx",
+          "label": "4. Install and manage Nginx",
+          "depth": 2
+        },
+        {
+          "id": "theory-4-1-ubuntu-installation",
+          "label": "4.1 Ubuntu installation",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-2-amazon-linux-2023",
+          "label": "4.2 Amazon Linux 2023",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-3-verify-the-listener",
+          "label": "4.3 Verify the listener",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-4-test-locally",
+          "label": "4.4 Test locally",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-5-essential-nginx-service-commands",
+          "label": "4.5 Essential Nginx service commands",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-6-reload-vs-restart",
+          "label": "4.6 Reload vs restart",
+          "depth": 3
+        }
+      ]
+    },
+    "webserver/masterclass/chapter-5": {
+      "markdown": "## 5. Nginx configuration architecture\n\n### 5.1 Important paths\n\n| Location                      | Typical purpose                                 |\n| ----------------------------- | ----------------------------------------------- |\n| `/etc/nginx/nginx.conf`       | Main configuration                              |\n| `/etc/nginx/conf.d/`          | Additional configuration files                  |\n| `/etc/nginx/sites-available/` | Common Ubuntu convention for site definitions   |\n| `/etc/nginx/sites-enabled/`   | Common Ubuntu convention for enabled site links |\n| `/var/log/nginx/access.log`   | Access log                                      |\n| `/var/log/nginx/error.log`    | Error log                                       |\n| `/var/www/html/`              | Common default document root                    |\n\nThe `sites-available` and `sites-enabled` pattern is conventional on Ubuntu packages but isn't automatically present in every Nginx build or Linux distribution.\n\n### 5.2 Major configuration contexts\n\nTypical structure:\n\n```\nevents {\n    worker_connections 1024;\n}\n\nhttp {\n    server {\n        listen 80;\n        server_name example.com;\n\n        location / {\n            root /var/www/example;\n            index index.html;\n        }\n    }\n}\n```\n\nImportant contexts:\n\n| Context     | Role                               |\n| ----------- | ---------------------------------- |\n| Main/global | Worker/process and global settings |\n| `events`    | Connection handling options        |\n| `http`      | HTTP-wide settings                 |\n| `server`    | Virtual host configuration         |\n| `location`  | URI matching and request handling  |\n| `upstream`  | Named groups of backend servers    |\n\n### 5.3 Where should a `server` block go?\n\nOn typical Ubuntu and Amazon Linux package installations, files included from `sites-enabled` or `conf.d/*.conf` are loaded within the `http` context.\n\nTherefore, individual site files commonly contain only:\n\n```\nserver {\n    ...\n}\n```\n\nThey should not contain another top-level `http` block.\n\n### 5.4 Inspect the effective configuration\n\n```\nsudo nginx -T\n```\n\nThis helps discover duplicate listeners, conflicting server names, or forgotten included files.\n\nBe cautious when sharing the output because configuration may contain internal paths or sensitive values.",
+      "html": "<h3 id=\"theory-5-nginx-configuration-architecture\">5. Nginx configuration architecture</h3><h4 id=\"theory-5-1-important-paths\">5.1 Important paths</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Location</th>\n<th>Typical purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>/etc/nginx/nginx.conf</code></td>\n<td>Main configuration</td>\n</tr>\n<tr>\n<td><code>/etc/nginx/conf.d/</code></td>\n<td>Additional configuration files</td>\n</tr>\n<tr>\n<td><code>/etc/nginx/sites-available/</code></td>\n<td>Common Ubuntu convention for site definitions</td>\n</tr>\n<tr>\n<td><code>/etc/nginx/sites-enabled/</code></td>\n<td>Common Ubuntu convention for enabled site links</td>\n</tr>\n<tr>\n<td><code>/var/log/nginx/access.log</code></td>\n<td>Access log</td>\n</tr>\n<tr>\n<td><code>/var/log/nginx/error.log</code></td>\n<td>Error log</td>\n</tr>\n<tr>\n<td><code>/var/www/html/</code></td>\n<td>Common default document root</td>\n</tr>\n</tbody></table>\n</div>\n<p>The <code>sites-available</code> and <code>sites-enabled</code> pattern is conventional on Ubuntu packages but isn&#39;t automatically present in every Nginx build or Linux distribution.</p>\n<h4 id=\"theory-5-2-major-configuration-contexts\">5.2 Major configuration contexts</h4><p>Typical structure:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>events {\n    worker_connections 1024;\n}\n\nhttp {\n    server {\n        listen 80;\n        server_name example.com;\n\n        location / {\n            root /var/www/example;\n            index index.html;\n        }\n    }\n}\n</code></pre></figure>\n<p>Important contexts:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Context</th>\n<th>Role</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Main/global</td>\n<td>Worker/process and global settings</td>\n</tr>\n<tr>\n<td><code>events</code></td>\n<td>Connection handling options</td>\n</tr>\n<tr>\n<td><code>http</code></td>\n<td>HTTP-wide settings</td>\n</tr>\n<tr>\n<td><code>server</code></td>\n<td>Virtual host configuration</td>\n</tr>\n<tr>\n<td><code>location</code></td>\n<td>URI matching and request handling</td>\n</tr>\n<tr>\n<td><code>upstream</code></td>\n<td>Named groups of backend servers</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-5-3-where-should-a-server-block-go\">5.3 Where should a <code>server</code> block go?</h4><p>On typical Ubuntu and Amazon Linux package installations, files included from <code>sites-enabled</code> or <code>conf.d/*.conf</code> are loaded within the <code>http</code> context.</p>\n<p>Therefore, individual site files commonly contain only:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>server {\n    ...\n}\n</code></pre></figure>\n<p>They should not contain another top-level <code>http</code> block.</p>\n<h4 id=\"theory-5-4-inspect-the-effective-configuration\">5.4 Inspect the effective configuration</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo nginx -T\n</code></pre></figure>\n<p>This helps discover duplicate listeners, conflicting server names, or forgotten included files.</p>\n<p>Be cautious when sharing the output because configuration may contain internal paths or sensitive values.</p>\n",
+      "headings": [
+        {
+          "id": "theory-5-nginx-configuration-architecture",
+          "label": "5. Nginx configuration architecture",
+          "depth": 2
+        },
+        {
+          "id": "theory-5-1-important-paths",
+          "label": "5.1 Important paths",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-2-major-configuration-contexts",
+          "label": "5.2 Major configuration contexts",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-3-where-should-a-server-block-go",
+          "label": "5.3 Where should a server block go?",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-4-inspect-the-effective-configuration",
+          "label": "5.4 Inspect the effective configuration",
+          "depth": 3
+        }
+      ]
+    },
+    "webserver/masterclass/chapter-6": {
+      "markdown": "## 6. Host a static website using Nginx\n\nThis is your first complete practical exercise.\n\n### 6.1 Create the website\n\n```\nsudo mkdir -p /var/www/devops-demo\n```\n\nCreate a page:\n\n```\nsudo tee /var/www/devops-demo/index.html > /dev/null <<'EOF'\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>DevOps Web Server</title>\n</head>\n<body>\n  <h1>Hello from Linux Nginx!</h1>\n  <p>Module 28: Web Server Management</p>\n</body>\n</html>\nEOF\n```\n\n### 6.2 Configure ownership\n\n```\nsudo chown -R root:root /var/www/devops-demo\nsudo find /var/www/devops-demo -type d -exec chmod 755 {} +\nsudo find /var/www/devops-demo -type f -exec chmod 644 {} +\n```\n\nThis makes static files readable to the web server without allowing the web server worker identity to modify them.\n\n### 6.3 Create an Ubuntu site configuration\n\n```\nsudo nano /etc/nginx/sites-available/devops-demo\n```\n\nContent:\n\n```\nserver {\n    listen 80;\n    server_name demo.example.com;\n\n    root /var/www/devops-demo;\n    index index.html;\n\n    location / {\n        try_files $uri $uri/ =404;\n    }\n\n    access_log /var/log/nginx/devops-demo.access.log;\n    error_log /var/log/nginx/devops-demo.error.log;\n}\n```\n\nReplace `demo.example.com` with a domain you control when deploying publicly.\n\n### 6.4 Enable the Ubuntu site\n\n```\nsudo ln -s \\\n  /etc/nginx/sites-available/devops-demo \\\n  /etc/nginx/sites-enabled/devops-demo\n```\n\nIf the link already exists, inspect it rather than blindly replacing it.\n\n### 6.5 Amazon Linux 2023 configuration\n\nInstead of using the Ubuntu `sites-available` convention, create a file included by the installed configuration, commonly:\n\n```\nsudo nano /etc/nginx/conf.d/devops-demo.conf\n```\n\nPlace the same `server` block inside it.\n\nConfirm the main Nginx configuration actually includes `/etc/nginx/conf.d/*.conf`.\n\n### 6.6 Test and reload\n\n```\nsudo nginx -t\n```\n\nThen:\n\n```\nsudo systemctl reload nginx\n```\n\n### 6.7 Test without DNS changes\n\nOn the server:\n\n```\ncurl -H 'Host: demo.example.com' \\\n  http://127.0.0.1/\n```\n\nExpected response contains:\n\n```\n<h1>Hello from Linux Nginx!</h1>\n```\n\n### 6.8 Why use `try_files`?\n\n```\ntry_files $uri $uri/ =404;\n```\n\nNginx checks whether the requested URI maps to an existing file or directory and returns 404 if neither exists.\n\nFor single-page applications such as React with client-side routing, a different fallback may be appropriate.\n\nFor example:\n\n```\nlocation / {\n    try_files $uri $uri/ /index.html;\n}\n```\n\nThis supports application-controlled routes, but should not be applied indiscriminately to APIs or missing static resources.",
+      "html": "<h3 id=\"theory-6-host-a-static-website-using-nginx\">6. Host a static website using Nginx</h3><p>This is your first complete practical exercise.</p>\n<h4 id=\"theory-6-1-create-the-website\">6.1 Create the website</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo mkdir -p /var/www/devops-demo\n</code></pre></figure>\n<p>Create a page:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo tee /var/www/devops-demo/index.html &gt; /dev/null &lt;&lt;&#39;EOF&#39;\n&lt;!DOCTYPE html&gt;\n&lt;html lang=&quot;en&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=&quot;UTF-8&quot;&gt;\n  &lt;title&gt;DevOps Web Server&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;Hello from Linux Nginx!&lt;/h1&gt;\n  &lt;p&gt;Module 28: Web Server Management&lt;/p&gt;\n&lt;/body&gt;\n&lt;/html&gt;\nEOF\n</code></pre></figure>\n<h4 id=\"theory-6-2-configure-ownership\">6.2 Configure ownership</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo chown -R root:root /var/www/devops-demo\nsudo find /var/www/devops-demo -type d -exec chmod 755 {} +\nsudo find /var/www/devops-demo -type f -exec chmod 644 {} +\n</code></pre></figure>\n<p>This makes static files readable to the web server without allowing the web server worker identity to modify them.</p>\n<h4 id=\"theory-6-3-create-an-ubuntu-site-configuration\">6.3 Create an Ubuntu site configuration</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo nano /etc/nginx/sites-available/devops-demo\n</code></pre></figure>\n<p>Content:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>server {\n    listen 80;\n    server_name demo.example.com;\n\n    root /var/www/devops-demo;\n    index index.html;\n\n    location / {\n        try_files $uri $uri/ =404;\n    }\n\n    access_log /var/log/nginx/devops-demo.access.log;\n    error_log /var/log/nginx/devops-demo.error.log;\n}\n</code></pre></figure>\n<p>Replace <code>demo.example.com</code> with a domain you control when deploying publicly.</p>\n<h4 id=\"theory-6-4-enable-the-ubuntu-site\">6.4 Enable the Ubuntu site</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ln -s \\\n  /etc/nginx/sites-available/devops-demo \\\n  /etc/nginx/sites-enabled/devops-demo\n</code></pre></figure>\n<p>If the link already exists, inspect it rather than blindly replacing it.</p>\n<h4 id=\"theory-6-5-amazon-linux-2023-configuration\">6.5 Amazon Linux 2023 configuration</h4><p>Instead of using the Ubuntu <code>sites-available</code> convention, create a file included by the installed configuration, commonly:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo nano /etc/nginx/conf.d/devops-demo.conf\n</code></pre></figure>\n<p>Place the same <code>server</code> block inside it.</p>\n<p>Confirm the main Nginx configuration actually includes <code>/etc/nginx/conf.d/*.conf</code>.</p>\n<h4 id=\"theory-6-6-test-and-reload\">6.6 Test and reload</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo nginx -t\n</code></pre></figure>\n<p>Then:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl reload nginx\n</code></pre></figure>\n<h4 id=\"theory-6-7-test-without-dns-changes\">6.7 Test without DNS changes</h4><p>On the server:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>curl -H &#39;Host: demo.example.com&#39; \\\n  http://127.0.0.1/\n</code></pre></figure>\n<p>Expected response contains:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>&lt;h1&gt;Hello from Linux Nginx!&lt;/h1&gt;\n</code></pre></figure>\n<h4 id=\"theory-6-8-why-use-tryfiles\">6.8 Why use <code>try_files</code>?</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>try_files $uri $uri/ =404;\n</code></pre></figure>\n<p>Nginx checks whether the requested URI maps to an existing file or directory and returns 404 if neither exists.</p>\n<p>For single-page applications such as React with client-side routing, a different fallback may be appropriate.</p>\n<p>For example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>location / {\n    try_files $uri $uri/ /index.html;\n}\n</code></pre></figure>\n<p>This supports application-controlled routes, but should not be applied indiscriminately to APIs or missing static resources.</p>\n",
+      "headings": [
+        {
+          "id": "theory-6-host-a-static-website-using-nginx",
+          "label": "6. Host a static website using Nginx",
+          "depth": 2
+        },
+        {
+          "id": "theory-6-1-create-the-website",
+          "label": "6.1 Create the website",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-2-configure-ownership",
+          "label": "6.2 Configure ownership",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-3-create-an-ubuntu-site-configuration",
+          "label": "6.3 Create an Ubuntu site configuration",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-4-enable-the-ubuntu-site",
+          "label": "6.4 Enable the Ubuntu site",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-5-amazon-linux-2023-configuration",
+          "label": "6.5 Amazon Linux 2023 configuration",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-6-test-and-reload",
+          "label": "6.6 Test and reload",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-7-test-without-dns-changes",
+          "label": "6.7 Test without DNS changes",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-8-why-use-tryfiles",
+          "label": "6.8 Why use tryfiles?",
+          "depth": 3
+        }
+      ]
+    },
+    "webserver/masterclass/chapter-7": {
+      "markdown": "## 7. Virtual hosting — Multiple websites on one server\n\nVirtual hosting allows one web server to serve multiple domains or applications.\n\nExample:\n\n```\nSingle EC2 instance\n       |\n       +-- student.example.com\n       |\n       +-- admin.example.com\n       |\n       +-- api.example.com\n```\n\nEach domain can have its own configuration.\n\n### 7.1 How Nginx chooses a virtual host\n\nFor an HTTP request, Nginx considers the listening address and port, then uses the requested hostname to select an appropriate server configuration.\n\nFor HTTPS, TLS certificate selection also involves the Server Name Indication (SNI) extension, with details depending on listener and protocol configuration.\n\n### 7.2 Two virtual hosts\n\n```\nserver {\n    listen 80;\n    server_name student.example.com;\n\n    root /var/www/student;\n    index index.html;\n}\n\nserver {\n    listen 80;\n    server_name admin.example.com;\n\n    root /var/www/admin;\n    index index.html;\n}\n```\n\nThe same EC2 IP address can serve both domains.\n\n### 7.3 What is the default server?\n\nWhen a request does not match a configured hostname, Nginx selects the default server for the relevant listen address and port.\n\nYou can explicitly configure one:\n\n```\nserver {\n    listen 80 default_server;\n    server_name _;\n\n    return 444;\n}\n```\n\nNginx's nonstandard status 444 closes the connection without a conventional HTTP response.\n\nThis is an optional policy, not a universal recommendation. Make sure the default server does not interfere with load-balancer health checks or certificate validation.\n\n### Common virtual-host failures\n\n| Symptom                           | Possible cause                        |\n| --------------------------------- | ------------------------------------- |\n| Wrong website appears             | Default server or hostname mismatch   |\n| Site returns 404                  | Wrong document root or route          |\n| `conflicting server name` warning | Duplicate virtual-host configuration  |\n| HTTPS shows wrong certificate     | SNI or listener/certificate mismatch  |\n| Site works by IP but not hostname | DNS or virtual-host selection problem |",
+      "html": "<h3 id=\"theory-7-virtual-hosting-multiple-websites-on-one-server\">7. Virtual hosting — Multiple websites on one server</h3><p>Virtual hosting allows one web server to serve multiple domains or applications.</p>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Single EC2 instance\n       |\n       +-- student.example.com\n       |\n       +-- admin.example.com\n       |\n       +-- api.example.com\n</code></pre></figure>\n<p>Each domain can have its own configuration.</p>\n<h4 id=\"theory-7-1-how-nginx-chooses-a-virtual-host\">7.1 How Nginx chooses a virtual host</h4><p>For an HTTP request, Nginx considers the listening address and port, then uses the requested hostname to select an appropriate server configuration.</p>\n<p>For HTTPS, TLS certificate selection also involves the Server Name Indication (SNI) extension, with details depending on listener and protocol configuration.</p>\n<h4 id=\"theory-7-2-two-virtual-hosts\">7.2 Two virtual hosts</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>server {\n    listen 80;\n    server_name student.example.com;\n\n    root /var/www/student;\n    index index.html;\n}\n\nserver {\n    listen 80;\n    server_name admin.example.com;\n\n    root /var/www/admin;\n    index index.html;\n}\n</code></pre></figure>\n<p>The same EC2 IP address can serve both domains.</p>\n<h4 id=\"theory-7-3-what-is-the-default-server\">7.3 What is the default server?</h4><p>When a request does not match a configured hostname, Nginx selects the default server for the relevant listen address and port.</p>\n<p>You can explicitly configure one:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>server {\n    listen 80 default_server;\n    server_name _;\n\n    return 444;\n}\n</code></pre></figure>\n<p>Nginx&#39;s nonstandard status 444 closes the connection without a conventional HTTP response.</p>\n<p>This is an optional policy, not a universal recommendation. Make sure the default server does not interfere with load-balancer health checks or certificate validation.</p>\n<h4 id=\"theory-common-virtual-host-failures\">Common virtual-host failures</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Symptom</th>\n<th>Possible cause</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Wrong website appears</td>\n<td>Default server or hostname mismatch</td>\n</tr>\n<tr>\n<td>Site returns 404</td>\n<td>Wrong document root or route</td>\n</tr>\n<tr>\n<td><code>conflicting server name</code> warning</td>\n<td>Duplicate virtual-host configuration</td>\n</tr>\n<tr>\n<td>HTTPS shows wrong certificate</td>\n<td>SNI or listener/certificate mismatch</td>\n</tr>\n<tr>\n<td>Site works by IP but not hostname</td>\n<td>DNS or virtual-host selection problem</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-7-virtual-hosting-multiple-websites-on-one-server",
+          "label": "7. Virtual hosting — Multiple websites on one server",
+          "depth": 2
+        },
+        {
+          "id": "theory-7-1-how-nginx-chooses-a-virtual-host",
+          "label": "7.1 How Nginx chooses a virtual host",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-2-two-virtual-hosts",
+          "label": "7.2 Two virtual hosts",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-3-what-is-the-default-server",
+          "label": "7.3 What is the default server?",
+          "depth": 3
+        },
+        {
+          "id": "theory-common-virtual-host-failures",
+          "label": "Common virtual-host failures",
+          "depth": 3
+        }
+      ]
+    },
+    "webserver/masterclass/chapter-8": {
+      "markdown": "## 8. Nginx as a reverse proxy\n\nA reverse proxy accepts requests on behalf of one or more backend applications.\n\n### 8.1 Example: Nginx + Django\n\n```\nBrowser\n   |\nHTTPS 443\n   |\nNginx\n   |\nHTTP 127.0.0.1:8000\n   |\nGunicorn\n   |\nDjango\n```\n\n### 8.2 Run the backend locally\n\nAssume your Python application is already configured with Gunicorn.\n\nA development/lab invocation might be:\n\n```\ngunicorn --bind 127.0.0.1:8000 myproject.wsgi:application\n```\n\nFor production, manage Gunicorn through systemd, a container runtime, or an orchestrator rather than leaving it attached to an interactive terminal.\n\n### 8.3 Reverse proxy configuration\n\nCreate a server configuration:\n\n```\nserver {\n    listen 80;\n    server_name app.example.com;\n\n    location / {\n        proxy_pass http://127.0.0.1:8000;\n\n        proxy_http_version 1.1;\n\n        proxy_set_header Host $host;\n        proxy_set_header X-Real-IP $remote_addr;\n        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n        proxy_set_header X-Forwarded-Proto $scheme;\n\n        proxy_connect_timeout 5s;\n        proxy_read_timeout 60s;\n    }\n}\n```\n\nHere, `proxy_pass` forwards requests to the local application.\n\nNginx's official proxy documentation describes how `proxy_pass` selects an upstream and how `proxy_set_header` manages forwarded request headers. \n\n[image](https://www.google.com/s2/favicons?domain=https://docs.nginx.com\\&sz=32)\n\nNGINX Documentation+1\n\n\n\n### 8.4 Understand the directives\n\n| Directive               | Purpose                                          |\n| ----------------------- | ------------------------------------------------ |\n| `proxy_pass`            | Select backend                                   |\n| `proxy_http_version`    | HTTP version for upstream connection             |\n| `proxy_set_header Host` | Forward intended host information                |\n| `X-Real-IP`             | Forward a client-address value                   |\n| `X-Forwarded-For`       | Carry a client/proxy address chain               |\n| `X-Forwarded-Proto`     | Communicate original request scheme              |\n| `proxy_connect_timeout` | Limit backend connection establishment time      |\n| `proxy_read_timeout`    | Limit periods waiting for upstream read activity |\n\n### 8.5 Trusted proxy headers\n\nForwarded headers are security-sensitive.\n\nFor example, an application might use `X-Forwarded-Proto` to decide whether the original request used HTTPS.\n\nIf an untrusted client can supply arbitrary forwarded headers, the application may make incorrect security decisions.\n\nUse trusted proxy configuration at every layer.\n\nFor Django, settings such as `SECURE_PROXY_SSL_HEADER` should only be enabled when the upstream proxy appropriately controls the forwarded value.\n\n### 8.6 Important `proxy_pass` URI behavior\n\nCompare:\n\n```\nlocation /api/ {\n    proxy_pass http://127.0.0.1:8000;\n}\n```\n\nwith:\n\n```\nlocation /api/ {\n    proxy_pass http://127.0.0.1:8000/;\n}\n```\n\nThese can produce different upstream paths.\n\nWith the first form, `/api/users` is generally forwarded as `/api/users`.\n\nWith the second form, Nginx replaces the matched `/api/` prefix, so the upstream receives `/users`.\n\nThe behavior depends on the applicable Nginx URI-processing rules.\n\nThis trailing-slash distinction is a frequent cause of HTTP 404 errors in production.\n\n### 8.7 WebSocket support\n\nSome applications need WebSocket connections.\n\nA common Nginx configuration maps the Upgrade header:\n\n```\nmap $http_upgrade $connection_upgrade {\n    default upgrade;\n    ''      close;\n}\n```\n\nThen inside an appropriate proxy location:\n\n```\nproxy_http_version 1.1;\n\nproxy_set_header Upgrade $http_upgrade;\nproxy_set_header Connection $connection_upgrade;\n```\n\nThe `map` directive belongs in the `http` context, not within a `server` block.\n\nWebSocket timeouts, upstream compatibility, and newer protocol behavior require additional review for real deployments.",
+      "html": "<h3 id=\"theory-8-nginx-as-a-reverse-proxy\">8. Nginx as a reverse proxy</h3><p>A reverse proxy accepts requests on behalf of one or more backend applications.</p>\n<h4 id=\"theory-8-1-example-nginx-django\">8.1 Example: Nginx + Django</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Browser\n   |\nHTTPS 443\n   |\nNginx\n   |\nHTTP 127.0.0.1:8000\n   |\nGunicorn\n   |\nDjango\n</code></pre></figure>\n<h4 id=\"theory-8-2-run-the-backend-locally\">8.2 Run the backend locally</h4><p>Assume your Python application is already configured with Gunicorn.</p>\n<p>A development/lab invocation might be:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>gunicorn --bind 127.0.0.1:8000 myproject.wsgi:application\n</code></pre></figure>\n<p>For production, manage Gunicorn through systemd, a container runtime, or an orchestrator rather than leaving it attached to an interactive terminal.</p>\n<h4 id=\"theory-8-3-reverse-proxy-configuration\">8.3 Reverse proxy configuration</h4><p>Create a server configuration:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>server {\n    listen 80;\n    server_name app.example.com;\n\n    location / {\n        proxy_pass http://127.0.0.1:8000;\n\n        proxy_http_version 1.1;\n\n        proxy_set_header Host $host;\n        proxy_set_header X-Real-IP $remote_addr;\n        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n        proxy_set_header X-Forwarded-Proto $scheme;\n\n        proxy_connect_timeout 5s;\n        proxy_read_timeout 60s;\n    }\n}\n</code></pre></figure>\n<p>Here, <code>proxy_pass</code> forwards requests to the local application.</p>\n<p>Nginx&#39;s official proxy documentation describes how <code>proxy_pass</code> selects an upstream and how <code>proxy_set_header</code> manages forwarded request headers. </p>\n<p><a href=\"https://www.google.com/s2/favicons?domain=https://docs.nginx.com&amp;sz=32\" target=\"_blank\" rel=\"noopener noreferrer\">image</a></p>\n<p>NGINX Documentation+1</p>\n<h4 id=\"theory-8-4-understand-the-directives\">8.4 Understand the directives</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Directive</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>proxy_pass</code></td>\n<td>Select backend</td>\n</tr>\n<tr>\n<td><code>proxy_http_version</code></td>\n<td>HTTP version for upstream connection</td>\n</tr>\n<tr>\n<td><code>proxy_set_header Host</code></td>\n<td>Forward intended host information</td>\n</tr>\n<tr>\n<td><code>X-Real-IP</code></td>\n<td>Forward a client-address value</td>\n</tr>\n<tr>\n<td><code>X-Forwarded-For</code></td>\n<td>Carry a client/proxy address chain</td>\n</tr>\n<tr>\n<td><code>X-Forwarded-Proto</code></td>\n<td>Communicate original request scheme</td>\n</tr>\n<tr>\n<td><code>proxy_connect_timeout</code></td>\n<td>Limit backend connection establishment time</td>\n</tr>\n<tr>\n<td><code>proxy_read_timeout</code></td>\n<td>Limit periods waiting for upstream read activity</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-8-5-trusted-proxy-headers\">8.5 Trusted proxy headers</h4><p>Forwarded headers are security-sensitive.</p>\n<p>For example, an application might use <code>X-Forwarded-Proto</code> to decide whether the original request used HTTPS.</p>\n<p>If an untrusted client can supply arbitrary forwarded headers, the application may make incorrect security decisions.</p>\n<p>Use trusted proxy configuration at every layer.</p>\n<p>For Django, settings such as <code>SECURE_PROXY_SSL_HEADER</code> should only be enabled when the upstream proxy appropriately controls the forwarded value.</p>\n<h4 id=\"theory-8-6-important-proxypass-uri-behavior\">8.6 Important <code>proxy_pass</code> URI behavior</h4><p>Compare:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>location /api/ {\n    proxy_pass http://127.0.0.1:8000;\n}\n</code></pre></figure>\n<p>with:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>location /api/ {\n    proxy_pass http://127.0.0.1:8000/;\n}\n</code></pre></figure>\n<p>These can produce different upstream paths.</p>\n<p>With the first form, <code>/api/users</code> is generally forwarded as <code>/api/users</code>.</p>\n<p>With the second form, Nginx replaces the matched <code>/api/</code> prefix, so the upstream receives <code>/users</code>.</p>\n<p>The behavior depends on the applicable Nginx URI-processing rules.</p>\n<p>This trailing-slash distinction is a frequent cause of HTTP 404 errors in production.</p>\n<h4 id=\"theory-8-7-websocket-support\">8.7 WebSocket support</h4><p>Some applications need WebSocket connections.</p>\n<p>A common Nginx configuration maps the Upgrade header:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>map $http_upgrade $connection_upgrade {\n    default upgrade;\n    &#39;&#39;      close;\n}\n</code></pre></figure>\n<p>Then inside an appropriate proxy location:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>proxy_http_version 1.1;\n\nproxy_set_header Upgrade $http_upgrade;\nproxy_set_header Connection $connection_upgrade;\n</code></pre></figure>\n<p>The <code>map</code> directive belongs in the <code>http</code> context, not within a <code>server</code> block.</p>\n<p>WebSocket timeouts, upstream compatibility, and newer protocol behavior require additional review for real deployments.</p>\n",
+      "headings": [
+        {
+          "id": "theory-8-nginx-as-a-reverse-proxy",
+          "label": "8. Nginx as a reverse proxy",
+          "depth": 2
+        },
+        {
+          "id": "theory-8-1-example-nginx-django",
+          "label": "8.1 Example: Nginx + Django",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-2-run-the-backend-locally",
+          "label": "8.2 Run the backend locally",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-3-reverse-proxy-configuration",
+          "label": "8.3 Reverse proxy configuration",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-4-understand-the-directives",
+          "label": "8.4 Understand the directives",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-5-trusted-proxy-headers",
+          "label": "8.5 Trusted proxy headers",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-6-important-proxypass-uri-behavior",
+          "label": "8.6 Important proxypass URI behavior",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-7-websocket-support",
+          "label": "8.7 WebSocket support",
+          "depth": 3
+        }
+      ]
+    },
+    "webserver/masterclass/chapter-9": {
+      "markdown": "## 9. HTTPS and TLS certificate management\n\nHTTPS encrypts HTTP traffic using TLS.\n\nA production public website should normally serve traffic over HTTPS.\n\n### 9.1 HTTP vs HTTPS\n\n| Feature                                 | HTTP                                     | HTTPS                                |\n| --------------------------------------- | ---------------------------------------- | ------------------------------------ |\n| Transport security                      | No TLS encryption                        | TLS encryption                       |\n| Typical port                            | 80                                       | 443                                  |\n| Server identity verification            | Not built into HTTP                      | Certificate validation               |\n| Protection against on-path modification | Not by itself                            | Provided by correctly configured TLS |\n| Common production use                   | Redirects or internal controlled traffic | Public applications and secure APIs  |\n\n### 9.2 What happens during HTTPS?\n\nSimplified TLS flow:\n\n```\nClient connects to TCP 443\n          |\nClient and server negotiate TLS\n          |\nServer presents a certificate\n          |\nClient validates trust and hostname\n          |\nSession keys are established\n          |\nEncrypted HTTP communication begins\n```\n\n### 9.3 Requirements for a public certificate\n\nTypically, you need:\n\n- A domain you control.\n- Correct DNS configuration.\n- A reachable validation mechanism.\n- A supported certificate authority and issuance method.\n- A configured HTTPS listener.\n\n### 9.4 Let's Encrypt and Certbot\n\nCertbot can obtain and deploy certificates using supported validation methods.\n\nOn Ubuntu, follow the package or Snap installation approach supported by the relevant distribution and Certbot documentation.\n\nFor installations with the Nginx plugin:\n\n```\nsudo certbot --nginx -d app.example.com\n```\n\nThis may update Nginx configuration automatically after successful domain validation.\n\n**Do not execute it against **`app.example.com`** unless you actually control that domain.**\n\n### 9.5 Test certificate renewal\n\n```\nsudo certbot renew --dry-run\n```\n\nThe official Ubuntu guidance recommends testing renewal with this command. \n\n[image](https://www.google.com/s2/favicons?domain=https://ubuntu.com\\&sz=32)\n\nUbuntu Server documentation\n\n\n\n### 9.6 HTTPS server configuration\n\nAfter a valid certificate is installed, a typical configuration resembles:\n\n```\nserver {\n    listen 443 ssl;\n    server_name app.example.com;\n\n    ssl_certificate /etc/letsencrypt/live/app.example.com/fullchain.pem;\n    ssl_certificate_key /etc/letsencrypt/live/app.example.com/privkey.pem;\n\n    location / {\n        proxy_pass http://127.0.0.1:8000;\n        proxy_set_header Host $host;\n        proxy_set_header X-Forwarded-Proto $scheme;\n    }\n}\n```\n\nThe actual TLS configuration must also follow current server and certificate-provider guidance, including supported protocol versions, cipher policy, and renewal handling.\n\nDo not invent certificate files or reference paths that do not exist.\n\n### 9.7 HTTP-to-HTTPS redirect\n\n```\nserver {\n    listen 80;\n    server_name app.example.com;\n\n    return 301 https://$host$request_uri;\n}\n```\n\nA corresponding working HTTPS server block must exist.\n\n### 9.8 Common TLS failures\n\n| Symptom                          | Investigation                                 |\n| -------------------------------- | --------------------------------------------- |\n| Certificate expired              | Renewal process and certificate dates         |\n| Certificate name mismatch        | DNS name vs certificate SAN                   |\n| HTTPS times out                  | Firewall, listener, routing                   |\n| HTTPS returns wrong site         | SNI and virtual-host configuration            |\n| Browser reports mixed content    | HTTP resources within HTTPS page              |\n| Certificate renewal fails        | DNS/HTTP validation, permissions, rate limits |\n| TLS works at ALB but not backend | TLS termination architecture and forwarding   |\n\n### 9.9 AWS ALB alternative\n\nAn AWS Application Load Balancer can terminate HTTPS using a certificate managed by AWS Certificate Manager.\n\nArchitecture:\n\n```\nBrowser\n   |\nHTTPS\n   |\nAWS ALB + ACM certificate\n   |\nHTTP or HTTPS to target\n   |\nEC2 application\n```\n\nThe ALB-to-target connection must be secured according to the network architecture and security requirements.\n\nFor many AWS applications, ACM-managed certificates with an ALB reduce instance-level certificate renewal work.",
+      "html": "<h3 id=\"theory-9-https-and-tls-certificate-management\">9. HTTPS and TLS certificate management</h3><p>HTTPS encrypts HTTP traffic using TLS.</p>\n<p>A production public website should normally serve traffic over HTTPS.</p>\n<h4 id=\"theory-9-1-http-vs-https\">9.1 HTTP vs HTTPS</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Feature</th>\n<th>HTTP</th>\n<th>HTTPS</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Transport security</td>\n<td>No TLS encryption</td>\n<td>TLS encryption</td>\n</tr>\n<tr>\n<td>Typical port</td>\n<td>80</td>\n<td>443</td>\n</tr>\n<tr>\n<td>Server identity verification</td>\n<td>Not built into HTTP</td>\n<td>Certificate validation</td>\n</tr>\n<tr>\n<td>Protection against on-path modification</td>\n<td>Not by itself</td>\n<td>Provided by correctly configured TLS</td>\n</tr>\n<tr>\n<td>Common production use</td>\n<td>Redirects or internal controlled traffic</td>\n<td>Public applications and secure APIs</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-9-2-what-happens-during-https\">9.2 What happens during HTTPS?</h4><p>Simplified TLS flow:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Client connects to TCP 443\n          |\nClient and server negotiate TLS\n          |\nServer presents a certificate\n          |\nClient validates trust and hostname\n          |\nSession keys are established\n          |\nEncrypted HTTP communication begins\n</code></pre></figure>\n<h4 id=\"theory-9-3-requirements-for-a-public-certificate\">9.3 Requirements for a public certificate</h4><p>Typically, you need:</p>\n<ul>\n<li>A domain you control.</li>\n<li>Correct DNS configuration.</li>\n<li>A reachable validation mechanism.</li>\n<li>A supported certificate authority and issuance method.</li>\n<li>A configured HTTPS listener.</li>\n</ul>\n<h4 id=\"theory-9-4-let-s-encrypt-and-certbot\">9.4 Let&#39;s Encrypt and Certbot</h4><p>Certbot can obtain and deploy certificates using supported validation methods.</p>\n<p>On Ubuntu, follow the package or Snap installation approach supported by the relevant distribution and Certbot documentation.</p>\n<p>For installations with the Nginx plugin:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo certbot --nginx -d app.example.com\n</code></pre></figure>\n<p>This may update Nginx configuration automatically after successful domain validation.</p>\n<p><strong>Do not execute it against <strong><code>app.example.com</code></strong> unless you actually control that domain.</strong></p>\n<h4 id=\"theory-9-5-test-certificate-renewal\">9.5 Test certificate renewal</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo certbot renew --dry-run\n</code></pre></figure>\n<p>The official Ubuntu guidance recommends testing renewal with this command. </p>\n<p><a href=\"https://www.google.com/s2/favicons?domain=https://ubuntu.com&amp;sz=32\" target=\"_blank\" rel=\"noopener noreferrer\">image</a></p>\n<p>Ubuntu Server documentation</p>\n<h4 id=\"theory-9-6-https-server-configuration\">9.6 HTTPS server configuration</h4><p>After a valid certificate is installed, a typical configuration resembles:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>server {\n    listen 443 ssl;\n    server_name app.example.com;\n\n    ssl_certificate /etc/letsencrypt/live/app.example.com/fullchain.pem;\n    ssl_certificate_key /etc/letsencrypt/live/app.example.com/privkey.pem;\n\n    location / {\n        proxy_pass http://127.0.0.1:8000;\n        proxy_set_header Host $host;\n        proxy_set_header X-Forwarded-Proto $scheme;\n    }\n}\n</code></pre></figure>\n<p>The actual TLS configuration must also follow current server and certificate-provider guidance, including supported protocol versions, cipher policy, and renewal handling.</p>\n<p>Do not invent certificate files or reference paths that do not exist.</p>\n<h4 id=\"theory-9-7-http-to-https-redirect\">9.7 HTTP-to-HTTPS redirect</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>server {\n    listen 80;\n    server_name app.example.com;\n\n    return 301 https://$host$request_uri;\n}\n</code></pre></figure>\n<p>A corresponding working HTTPS server block must exist.</p>\n<h4 id=\"theory-9-8-common-tls-failures\">9.8 Common TLS failures</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Symptom</th>\n<th>Investigation</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Certificate expired</td>\n<td>Renewal process and certificate dates</td>\n</tr>\n<tr>\n<td>Certificate name mismatch</td>\n<td>DNS name vs certificate SAN</td>\n</tr>\n<tr>\n<td>HTTPS times out</td>\n<td>Firewall, listener, routing</td>\n</tr>\n<tr>\n<td>HTTPS returns wrong site</td>\n<td>SNI and virtual-host configuration</td>\n</tr>\n<tr>\n<td>Browser reports mixed content</td>\n<td>HTTP resources within HTTPS page</td>\n</tr>\n<tr>\n<td>Certificate renewal fails</td>\n<td>DNS/HTTP validation, permissions, rate limits</td>\n</tr>\n<tr>\n<td>TLS works at ALB but not backend</td>\n<td>TLS termination architecture and forwarding</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-9-9-aws-alb-alternative\">9.9 AWS ALB alternative</h4><p>An AWS Application Load Balancer can terminate HTTPS using a certificate managed by AWS Certificate Manager.</p>\n<p>Architecture:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Browser\n   |\nHTTPS\n   |\nAWS ALB + ACM certificate\n   |\nHTTP or HTTPS to target\n   |\nEC2 application\n</code></pre></figure>\n<p>The ALB-to-target connection must be secured according to the network architecture and security requirements.</p>\n<p>For many AWS applications, ACM-managed certificates with an ALB reduce instance-level certificate renewal work.</p>\n",
+      "headings": [
+        {
+          "id": "theory-9-https-and-tls-certificate-management",
+          "label": "9. HTTPS and TLS certificate management",
+          "depth": 2
+        },
+        {
+          "id": "theory-9-1-http-vs-https",
+          "label": "9.1 HTTP vs HTTPS",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-2-what-happens-during-https",
+          "label": "9.2 What happens during HTTPS?",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-3-requirements-for-a-public-certificate",
+          "label": "9.3 Requirements for a public certificate",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-4-let-s-encrypt-and-certbot",
+          "label": "9.4 Let's Encrypt and Certbot",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-5-test-certificate-renewal",
+          "label": "9.5 Test certificate renewal",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-6-https-server-configuration",
+          "label": "9.6 HTTPS server configuration",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-7-http-to-https-redirect",
+          "label": "9.7 HTTP-to-HTTPS redirect",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-8-common-tls-failures",
+          "label": "9.8 Common TLS failures",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-9-aws-alb-alternative",
+          "label": "9.9 AWS ALB alternative",
+          "depth": 3
+        }
+      ]
+    },
+    "webserver/masterclass/chapter-10": {
+      "markdown": "## 10. Serve a React frontend and Django backend\n\nA common production architecture has a built React frontend and a Python backend.\n\n### 10.1 Development vs production\n\nDuring development, Vite often serves the frontend on port 5173.\n\nThat development server is not generally intended to be the public production serving layer.\n\nFor a conventional Vite SPA, generate static assets:\n\n```\nnpm ci\nnpm run build\n```\n\nThe build output commonly appears under:\n\n```\ndist/\n```\n\nIts exact location depends on the project configuration.\n\n### 10.2 Production architecture\n\n```\nInternet\n   |\nHTTPS :443\n   |\nNginx\n   |\n   +-- /          → React built static files\n   |\n   +-- /api/      → Django / Gunicorn :8000\n```\n\n### 10.3 Example Nginx site\n\nAssume the React build has been deployed to `/var/www/job-portal`.\n\nAssume Django expects API URLs to begin with `/api/`.\n\n```\nserver {\n    listen 80;\n    server_name portal.example.com;\n\n    root /var/www/job-portal;\n    index index.html;\n\n    location /api/ {\n        proxy_pass http://127.0.0.1:8000;\n\n        proxy_set_header Host $host;\n        proxy_set_header X-Real-IP $remote_addr;\n        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n        proxy_set_header X-Forwarded-Proto $scheme;\n    }\n\n    location / {\n        try_files $uri $uri/ /index.html;\n    }\n}\n```\n\nThis is an HTTP starting configuration. Add properly configured HTTPS before publishing a production website.\n\n### 10.4 Why route `/api/` separately?\n\nA React SPA often needs Nginx to return `index.html` for client-side navigation.\n\nBut an API request such as:\n\n```\n/api/students\n```\n\nshould reach Django, not return the React HTML page.\n\nThat is why API routes must have appropriate proxy behavior.\n\n### 10.5 Static files vs media uploads\n\nFor Django:\n\n- **Static files** are versioned application assets such as CSS and JavaScript.\n- **Media files** are user-generated uploads.\n\nTreat them differently.\n\nProduction recommendations:\n\n- Serve static assets through Nginx or suitable object storage/CDN mechanisms.\n- Keep uploaded files in durable storage.\n- Validate upload types and sizes.\n- Avoid executing uploaded content.\n- Protect private uploads with authorization controls.",
+      "html": "<h3 id=\"theory-10-serve-a-react-frontend-and-django-backend\">10. Serve a React frontend and Django backend</h3><p>A common production architecture has a built React frontend and a Python backend.</p>\n<h4 id=\"theory-10-1-development-vs-production\">10.1 Development vs production</h4><p>During development, Vite often serves the frontend on port 5173.</p>\n<p>That development server is not generally intended to be the public production serving layer.</p>\n<p>For a conventional Vite SPA, generate static assets:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>npm ci\nnpm run build\n</code></pre></figure>\n<p>The build output commonly appears under:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>dist/\n</code></pre></figure>\n<p>Its exact location depends on the project configuration.</p>\n<h4 id=\"theory-10-2-production-architecture\">10.2 Production architecture</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Internet\n   |\nHTTPS :443\n   |\nNginx\n   |\n   +-- /          → React built static files\n   |\n   +-- /api/      → Django / Gunicorn :8000\n</code></pre></figure>\n<h4 id=\"theory-10-3-example-nginx-site\">10.3 Example Nginx site</h4><p>Assume the React build has been deployed to <code>/var/www/job-portal</code>.</p>\n<p>Assume Django expects API URLs to begin with <code>/api/</code>.</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>server {\n    listen 80;\n    server_name portal.example.com;\n\n    root /var/www/job-portal;\n    index index.html;\n\n    location /api/ {\n        proxy_pass http://127.0.0.1:8000;\n\n        proxy_set_header Host $host;\n        proxy_set_header X-Real-IP $remote_addr;\n        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n        proxy_set_header X-Forwarded-Proto $scheme;\n    }\n\n    location / {\n        try_files $uri $uri/ /index.html;\n    }\n}\n</code></pre></figure>\n<p>This is an HTTP starting configuration. Add properly configured HTTPS before publishing a production website.</p>\n<h4 id=\"theory-10-4-why-route-api-separately\">10.4 Why route <code>/api/</code> separately?</h4><p>A React SPA often needs Nginx to return <code>index.html</code> for client-side navigation.</p>\n<p>But an API request such as:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/api/students\n</code></pre></figure>\n<p>should reach Django, not return the React HTML page.</p>\n<p>That is why API routes must have appropriate proxy behavior.</p>\n<h4 id=\"theory-10-5-static-files-vs-media-uploads\">10.5 Static files vs media uploads</h4><p>For Django:</p>\n<ul>\n<li><strong>Static files</strong> are versioned application assets such as CSS and JavaScript.</li>\n<li><strong>Media files</strong> are user-generated uploads.</li>\n</ul>\n<p>Treat them differently.</p>\n<p>Production recommendations:</p>\n<ul>\n<li>Serve static assets through Nginx or suitable object storage/CDN mechanisms.</li>\n<li>Keep uploaded files in durable storage.</li>\n<li>Validate upload types and sizes.</li>\n<li>Avoid executing uploaded content.</li>\n<li>Protect private uploads with authorization controls.</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-10-serve-a-react-frontend-and-django-backend",
+          "label": "10. Serve a React frontend and Django backend",
+          "depth": 2
+        },
+        {
+          "id": "theory-10-1-development-vs-production",
+          "label": "10.1 Development vs production",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-2-production-architecture",
+          "label": "10.2 Production architecture",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-3-example-nginx-site",
+          "label": "10.3 Example Nginx site",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-4-why-route-api-separately",
+          "label": "10.4 Why route /api/ separately?",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-5-static-files-vs-media-uploads",
+          "label": "10.5 Static files vs media uploads",
+          "depth": 3
+        }
+      ]
+    },
+    "webserver/masterclass/chapter-11": {
+      "markdown": "## 11. Apache HTTP Server management\n\nApache remains important in enterprise Linux environments, particularly when supporting existing applications and modular web-server configurations.\n\n### 11.1 Install on Ubuntu\n\n```\nsudo apt update\nsudo apt install -y apache2\nsudo systemctl enable --now apache2\n```\n\nVerify:\n\n```\nsystemctl status apache2\n```\n\n### 11.2 Install on Amazon Linux 2023\n\n```\nsudo dnf install -y httpd\nsudo systemctl enable --now httpd\n```\n\nVerify:\n\n```\nsystemctl status httpd\n```\n\n**Important:** Nginx and Apache cannot both bind the same IP address and TCP port simultaneously. Use a separate VM or change the appropriate listener when comparing them.\n\n### 11.3 Apache configuration locations\n\n| Ubuntu                          | Amazon Linux 2023            |\n| ------------------------------- | ---------------------------- |\n| `/etc/apache2/apache2.conf`     | `/etc/httpd/conf/httpd.conf` |\n| `/etc/apache2/sites-available/` | `/etc/httpd/conf.d/`         |\n| `/etc/apache2/sites-enabled/`   | Configured included files    |\n| `/var/log/apache2/`             | `/var/log/httpd/`            |\n| Service: `apache2`              | Service: `httpd`             |\n\n### 11.4 Apache virtual host\n\n```\n<VirtualHost *:80>\n    ServerName demo.example.com\n    DocumentRoot /var/www/devops-demo\n\n    <Directory /var/www/devops-demo>\n        Require all granted\n        AllowOverride None\n    </Directory>\n\n    ErrorLog ${APACHE_LOG_DIR}/demo-error.log\n    CustomLog ${APACHE_LOG_DIR}/demo-access.log combined\n</VirtualHost>\n```\n\nThis example assumes Ubuntu's conventional `APACHE_LOG_DIR` definition. On Amazon Linux, use its appropriate log paths.\n\nApache's `<VirtualHost>` provides host-specific configuration. \n\n[image](https://www.google.com/s2/favicons?domain=https://httpd.apache.org\\&sz=32)\n\nApache HTTP Server Version 2.4\n\n\n\n### 11.5 Enable a virtual host on Ubuntu\n\n```\nsudo a2ensite demo.conf\n```\n\nTest:\n\n```\nsudo apache2ctl configtest\n```\n\nReload:\n\n```\nsudo systemctl reload apache2\n```\n\n### 11.6 Apache reverse proxy\n\nWith the necessary modules enabled, a virtual host can proxy to a Python backend.\n\nExample:\n\n```\n<VirtualHost *:80>\n    ServerName api.example.com\n\n    ProxyRequests Off\n\n    ProxyPass / http://127.0.0.1:8000/\n    ProxyPassReverse / http://127.0.0.1:8000/\n</VirtualHost>\n```\n\nOn Ubuntu, enable appropriate modules:\n\n```\nsudo a2enmod proxy proxy_http\n```\n\nValidate and reload after changes.\n\nApache documents the `mod_proxy` family for reverse proxying. \n\n[image](https://www.google.com/s2/favicons?domain=https://httpd.apache.org\\&sz=32)\n\nApache HTTP Server Version 2.4\n\n\n\n### 11.7 What is `.htaccess`?\n\nApache can support per-directory configuration through `.htaccess` files when enabled.\n\nThis is useful in some shared hosting environments but can add configuration complexity and filesystem lookup overhead.\n\nNginx does not support `.htaccess`.\n\nIn managed production infrastructure, centralized, version-controlled server configuration is generally preferable when practical.",
+      "html": "<h3 id=\"theory-11-apache-http-server-management\">11. Apache HTTP Server management</h3><p>Apache remains important in enterprise Linux environments, particularly when supporting existing applications and modular web-server configurations.</p>\n<h4 id=\"theory-11-1-install-on-ubuntu\">11.1 Install on Ubuntu</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apt update\nsudo apt install -y apache2\nsudo systemctl enable --now apache2\n</code></pre></figure>\n<p>Verify:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl status apache2\n</code></pre></figure>\n<h4 id=\"theory-11-2-install-on-amazon-linux-2023\">11.2 Install on Amazon Linux 2023</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dnf install -y httpd\nsudo systemctl enable --now httpd\n</code></pre></figure>\n<p>Verify:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl status httpd\n</code></pre></figure>\n<p><strong>Important:</strong> Nginx and Apache cannot both bind the same IP address and TCP port simultaneously. Use a separate VM or change the appropriate listener when comparing them.</p>\n<h4 id=\"theory-11-3-apache-configuration-locations\">11.3 Apache configuration locations</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Ubuntu</th>\n<th>Amazon Linux 2023</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>/etc/apache2/apache2.conf</code></td>\n<td><code>/etc/httpd/conf/httpd.conf</code></td>\n</tr>\n<tr>\n<td><code>/etc/apache2/sites-available/</code></td>\n<td><code>/etc/httpd/conf.d/</code></td>\n</tr>\n<tr>\n<td><code>/etc/apache2/sites-enabled/</code></td>\n<td>Configured included files</td>\n</tr>\n<tr>\n<td><code>/var/log/apache2/</code></td>\n<td><code>/var/log/httpd/</code></td>\n</tr>\n<tr>\n<td>Service: <code>apache2</code></td>\n<td>Service: <code>httpd</code></td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-11-4-apache-virtual-host\">11.4 Apache virtual host</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>&lt;VirtualHost *:80&gt;\n    ServerName demo.example.com\n    DocumentRoot /var/www/devops-demo\n\n    &lt;Directory /var/www/devops-demo&gt;\n        Require all granted\n        AllowOverride None\n    &lt;/Directory&gt;\n\n    ErrorLog ${APACHE_LOG_DIR}/demo-error.log\n    CustomLog ${APACHE_LOG_DIR}/demo-access.log combined\n&lt;/VirtualHost&gt;\n</code></pre></figure>\n<p>This example assumes Ubuntu&#39;s conventional <code>APACHE_LOG_DIR</code> definition. On Amazon Linux, use its appropriate log paths.</p>\n<p>Apache&#39;s <code>&lt;VirtualHost&gt;</code> provides host-specific configuration. </p>\n<p><a href=\"https://www.google.com/s2/favicons?domain=https://httpd.apache.org&amp;sz=32\" target=\"_blank\" rel=\"noopener noreferrer\">image</a></p>\n<p>Apache HTTP Server Version 2.4</p>\n<h4 id=\"theory-11-5-enable-a-virtual-host-on-ubuntu\">11.5 Enable a virtual host on Ubuntu</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo a2ensite demo.conf\n</code></pre></figure>\n<p>Test:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apache2ctl configtest\n</code></pre></figure>\n<p>Reload:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl reload apache2\n</code></pre></figure>\n<h4 id=\"theory-11-6-apache-reverse-proxy\">11.6 Apache reverse proxy</h4><p>With the necessary modules enabled, a virtual host can proxy to a Python backend.</p>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>&lt;VirtualHost *:80&gt;\n    ServerName api.example.com\n\n    ProxyRequests Off\n\n    ProxyPass / http://127.0.0.1:8000/\n    ProxyPassReverse / http://127.0.0.1:8000/\n&lt;/VirtualHost&gt;\n</code></pre></figure>\n<p>On Ubuntu, enable appropriate modules:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo a2enmod proxy proxy_http\n</code></pre></figure>\n<p>Validate and reload after changes.</p>\n<p>Apache documents the <code>mod_proxy</code> family for reverse proxying. </p>\n<p><a href=\"https://www.google.com/s2/favicons?domain=https://httpd.apache.org&amp;sz=32\" target=\"_blank\" rel=\"noopener noreferrer\">image</a></p>\n<p>Apache HTTP Server Version 2.4</p>\n<h4 id=\"theory-11-7-what-is-htaccess\">11.7 What is <code>.htaccess</code>?</h4><p>Apache can support per-directory configuration through <code>.htaccess</code> files when enabled.</p>\n<p>This is useful in some shared hosting environments but can add configuration complexity and filesystem lookup overhead.</p>\n<p>Nginx does not support <code>.htaccess</code>.</p>\n<p>In managed production infrastructure, centralized, version-controlled server configuration is generally preferable when practical.</p>\n",
+      "headings": [
+        {
+          "id": "theory-11-apache-http-server-management",
+          "label": "11. Apache HTTP Server management",
+          "depth": 2
+        },
+        {
+          "id": "theory-11-1-install-on-ubuntu",
+          "label": "11.1 Install on Ubuntu",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-2-install-on-amazon-linux-2023",
+          "label": "11.2 Install on Amazon Linux 2023",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-3-apache-configuration-locations",
+          "label": "11.3 Apache configuration locations",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-4-apache-virtual-host",
+          "label": "11.4 Apache virtual host",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-5-enable-a-virtual-host-on-ubuntu",
+          "label": "11.5 Enable a virtual host on Ubuntu",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-6-apache-reverse-proxy",
+          "label": "11.6 Apache reverse proxy",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-7-what-is-htaccess",
+          "label": "11.7 What is .htaccess?",
+          "depth": 3
+        }
+      ]
+    },
+    "webserver/masterclass/chapter-12": {
+      "markdown": "## 12. Nginx load balancing\n\nWhen one application instance is insufficient, requests can be distributed across multiple backends.\n\n### 12.1 Simple architecture\n\n```\n               Clients\n                  |\n                  v\n                Nginx\n                  |\n       +----------+----------+\n       |          |          |\n       v          v          v\n    App A       App B      App C\n   :8001       :8002      :8003\n```\n\n### 12.2 Upstream configuration\n\nInside the `http` context:\n\n```\nupstream job_portal_backend {\n    server 127.0.0.1:8001;\n    server 127.0.0.1:8002;\n    server 127.0.0.1:8003;\n}\n\nserver {\n    listen 80;\n    server_name app.example.com;\n\n    location / {\n        proxy_pass http://job_portal_backend;\n        proxy_set_header Host $host;\n        proxy_set_header X-Forwarded-Proto $scheme;\n    }\n}\n```\n\nNginx Open Source supports load balancing across configured upstream servers.\n\n### 12.3 Common balancing methods\n\n| Method                | Behavior                                                                     |\n| --------------------- | ---------------------------------------------------------------------------- |\n| Round robin           | Requests distributed across servers according to configured weights          |\n| Least connections     | Prefer backend with fewer active connections, considering configured weights |\n| IP hash               | Use client-address hashing for backend selection                             |\n| Weighted distribution | Assign different backend capacities                                          |\n\nActual behavior can be influenced by failure handling and upstream connection reuse.\n\n### 12.4 Application considerations\n\nLoad balancing requires more than adding backend addresses.\n\nYou must also consider:\n\n- Session storage.\n- Shared database access.\n- User uploads.\n- Cache consistency.\n- Application version compatibility.\n- Health checks.\n- Graceful shutdown.\n- Backend timeouts.\n\nFor example, if users upload files to local storage on App A, another request may reach App B and fail to find the file.\n\nUse shared durable storage or an architecture where each backend can access the required data.\n\n### 12.5 Passive vs active health checking\n\nNginx Open Source supports passive upstream failure handling using relevant upstream settings.\n\nSome advanced active health-check capabilities depend on product edition or separate implementations.\n\nDo not assume every Nginx installation supports the same health-check directives.\n\n### 12.6 When to use AWS ALB instead\n\nFor multiple EC2 instances or availability zones, AWS Application Load Balancer often provides a simpler managed edge load-balancing layer.\n\nIt supports target groups and health checks and reduces the need to maintain a single dedicated reverse proxy as an infrastructure bottleneck.\n\nYou may still run Nginx on individual EC2 instances when useful.",
+      "html": "<h3 id=\"theory-12-nginx-load-balancing\">12. Nginx load balancing</h3><p>When one application instance is insufficient, requests can be distributed across multiple backends.</p>\n<h4 id=\"theory-12-1-simple-architecture\">12.1 Simple architecture</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>               Clients\n                  |\n                  v\n                Nginx\n                  |\n       +----------+----------+\n       |          |          |\n       v          v          v\n    App A       App B      App C\n   :8001       :8002      :8003\n</code></pre></figure>\n<h4 id=\"theory-12-2-upstream-configuration\">12.2 Upstream configuration</h4><p>Inside the <code>http</code> context:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>upstream job_portal_backend {\n    server 127.0.0.1:8001;\n    server 127.0.0.1:8002;\n    server 127.0.0.1:8003;\n}\n\nserver {\n    listen 80;\n    server_name app.example.com;\n\n    location / {\n        proxy_pass http://job_portal_backend;\n        proxy_set_header Host $host;\n        proxy_set_header X-Forwarded-Proto $scheme;\n    }\n}\n</code></pre></figure>\n<p>Nginx Open Source supports load balancing across configured upstream servers.</p>\n<h4 id=\"theory-12-3-common-balancing-methods\">12.3 Common balancing methods</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Method</th>\n<th>Behavior</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Round robin</td>\n<td>Requests distributed across servers according to configured weights</td>\n</tr>\n<tr>\n<td>Least connections</td>\n<td>Prefer backend with fewer active connections, considering configured weights</td>\n</tr>\n<tr>\n<td>IP hash</td>\n<td>Use client-address hashing for backend selection</td>\n</tr>\n<tr>\n<td>Weighted distribution</td>\n<td>Assign different backend capacities</td>\n</tr>\n</tbody></table>\n</div>\n<p>Actual behavior can be influenced by failure handling and upstream connection reuse.</p>\n<h4 id=\"theory-12-4-application-considerations\">12.4 Application considerations</h4><p>Load balancing requires more than adding backend addresses.</p>\n<p>You must also consider:</p>\n<ul>\n<li>Session storage.</li>\n<li>Shared database access.</li>\n<li>User uploads.</li>\n<li>Cache consistency.</li>\n<li>Application version compatibility.</li>\n<li>Health checks.</li>\n<li>Graceful shutdown.</li>\n<li>Backend timeouts.</li>\n</ul>\n<p>For example, if users upload files to local storage on App A, another request may reach App B and fail to find the file.</p>\n<p>Use shared durable storage or an architecture where each backend can access the required data.</p>\n<h4 id=\"theory-12-5-passive-vs-active-health-checking\">12.5 Passive vs active health checking</h4><p>Nginx Open Source supports passive upstream failure handling using relevant upstream settings.</p>\n<p>Some advanced active health-check capabilities depend on product edition or separate implementations.</p>\n<p>Do not assume every Nginx installation supports the same health-check directives.</p>\n<h4 id=\"theory-12-6-when-to-use-aws-alb-instead\">12.6 When to use AWS ALB instead</h4><p>For multiple EC2 instances or availability zones, AWS Application Load Balancer often provides a simpler managed edge load-balancing layer.</p>\n<p>It supports target groups and health checks and reduces the need to maintain a single dedicated reverse proxy as an infrastructure bottleneck.</p>\n<p>You may still run Nginx on individual EC2 instances when useful.</p>\n",
+      "headings": [
+        {
+          "id": "theory-12-nginx-load-balancing",
+          "label": "12. Nginx load balancing",
+          "depth": 2
+        },
+        {
+          "id": "theory-12-1-simple-architecture",
+          "label": "12.1 Simple architecture",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-2-upstream-configuration",
+          "label": "12.2 Upstream configuration",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-3-common-balancing-methods",
+          "label": "12.3 Common balancing methods",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-4-application-considerations",
+          "label": "12.4 Application considerations",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-5-passive-vs-active-health-checking",
+          "label": "12.5 Passive vs active health checking",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-6-when-to-use-aws-alb-instead",
+          "label": "12.6 When to use AWS ALB instead",
+          "depth": 3
+        }
+      ]
+    },
+    "webserver/masterclass/chapter-13": {
+      "markdown": "## 13. Nginx access logs and error logs\n\nWeb-server logs help diagnose user-facing problems.\n\n### 13.1 Access logs\n\nTypical path:\n\n```\n/var/log/nginx/access.log\n```\n\nInspect:\n\n```\nsudo tail -n 100 /var/log/nginx/access.log\n```\n\nFollow new entries:\n\n```\nsudo tail -F /var/log/nginx/access.log\n```\n\n### 13.2 Error logs\n\nTypical path:\n\n```\n/var/log/nginx/error.log\n```\n\nInspect:\n\n```\nsudo tail -n 100 /var/log/nginx/error.log\n```\n\n### 13.3 Example log record\n\n```\n203.0.113.10 - - [29/Nov/2026:10:00:00 +0000] \"GET /api/tasks HTTP/1.1\" 502 157\n```\n\nInterpretation:\n\n| Field          | Meaning                                     |\n| -------------- | ------------------------------------------- |\n| `203.0.113.10` | Recorded client address                     |\n| Timestamp      | Request time                                |\n| `GET`          | HTTP method                                 |\n| `/api/tasks`   | Requested URI                               |\n| `502`          | HTTP response status                        |\n| `157`          | Response body bytes under the sample format |\n\nAn upstream proxy or load balancer can affect which address appears as the remote peer.\n\n### 13.4 Analyze HTTP status codes\n\nFor Nginx's typical combined-log format where the status is field 9:\n\n```\nsudo awk '{count[$9]++}\nEND {\n    for (code in count)\n        print code, count[code]\n}' /var/log/nginx/access.log | sort -n\n```\n\nThis field assumption may not hold for customized log formats or requests containing unusual field structures.\n\n### 13.5 Find recent 5xx errors\n\n```\nsudo grep -E '\" 5[0-9][0-9] ' /var/log/nginx/access.log |\ntail -n 30\n```\n\nThis assumes the log format places the status immediately after the quoted request.\n\n### 13.6 Structured logging\n\nFor richer production observability, define fields for:\n\n```\ntimestamp\nclient_ip\nmethod\nhost\nrequest_uri\nstatus\nrequest_time\nupstream_status\nupstream_response_time\nrequest_id\n```\n\nStructured records make it easier to correlate Nginx errors with application logs and traces.\n\n### 13.7 Request timing\n\nNginx can log variables such as:\n\n- `$request_time`\n- `$upstream_response_time`\n- `$upstream_status`\n\nThese help distinguish slow client/request handling from slow backend responses.",
+      "html": "<h3 id=\"theory-13-nginx-access-logs-and-error-logs\">13. Nginx access logs and error logs</h3><p>Web-server logs help diagnose user-facing problems.</p>\n<h4 id=\"theory-13-1-access-logs\">13.1 Access logs</h4><p>Typical path:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/var/log/nginx/access.log\n</code></pre></figure>\n<p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo tail -n 100 /var/log/nginx/access.log\n</code></pre></figure>\n<p>Follow new entries:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo tail -F /var/log/nginx/access.log\n</code></pre></figure>\n<h4 id=\"theory-13-2-error-logs\">13.2 Error logs</h4><p>Typical path:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/var/log/nginx/error.log\n</code></pre></figure>\n<p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo tail -n 100 /var/log/nginx/error.log\n</code></pre></figure>\n<h4 id=\"theory-13-3-example-log-record\">13.3 Example log record</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>203.0.113.10 - - [29/Nov/2026:10:00:00 +0000] &quot;GET /api/tasks HTTP/1.1&quot; 502 157\n</code></pre></figure>\n<p>Interpretation:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Field</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>203.0.113.10</code></td>\n<td>Recorded client address</td>\n</tr>\n<tr>\n<td>Timestamp</td>\n<td>Request time</td>\n</tr>\n<tr>\n<td><code>GET</code></td>\n<td>HTTP method</td>\n</tr>\n<tr>\n<td><code>/api/tasks</code></td>\n<td>Requested URI</td>\n</tr>\n<tr>\n<td><code>502</code></td>\n<td>HTTP response status</td>\n</tr>\n<tr>\n<td><code>157</code></td>\n<td>Response body bytes under the sample format</td>\n</tr>\n</tbody></table>\n</div>\n<p>An upstream proxy or load balancer can affect which address appears as the remote peer.</p>\n<h4 id=\"theory-13-4-analyze-http-status-codes\">13.4 Analyze HTTP status codes</h4><p>For Nginx&#39;s typical combined-log format where the status is field 9:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo awk &#39;{count[$9]++}\nEND {\n    for (code in count)\n        print code, count[code]\n}&#39; /var/log/nginx/access.log | sort -n\n</code></pre></figure>\n<p>This field assumption may not hold for customized log formats or requests containing unusual field structures.</p>\n<h4 id=\"theory-13-5-find-recent-5xx-errors\">13.5 Find recent 5xx errors</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo grep -E &#39;&quot; 5[0-9][0-9] &#39; /var/log/nginx/access.log |\ntail -n 30\n</code></pre></figure>\n<p>This assumes the log format places the status immediately after the quoted request.</p>\n<h4 id=\"theory-13-6-structured-logging\">13.6 Structured logging</h4><p>For richer production observability, define fields for:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>timestamp\nclient_ip\nmethod\nhost\nrequest_uri\nstatus\nrequest_time\nupstream_status\nupstream_response_time\nrequest_id\n</code></pre></figure>\n<p>Structured records make it easier to correlate Nginx errors with application logs and traces.</p>\n<h4 id=\"theory-13-7-request-timing\">13.7 Request timing</h4><p>Nginx can log variables such as:</p>\n<ul>\n<li><code>$request_time</code></li>\n<li><code>$upstream_response_time</code></li>\n<li><code>$upstream_status</code></li>\n</ul>\n<p>These help distinguish slow client/request handling from slow backend responses.</p>\n",
+      "headings": [
+        {
+          "id": "theory-13-nginx-access-logs-and-error-logs",
+          "label": "13. Nginx access logs and error logs",
+          "depth": 2
+        },
+        {
+          "id": "theory-13-1-access-logs",
+          "label": "13.1 Access logs",
+          "depth": 3
+        },
+        {
+          "id": "theory-13-2-error-logs",
+          "label": "13.2 Error logs",
+          "depth": 3
+        },
+        {
+          "id": "theory-13-3-example-log-record",
+          "label": "13.3 Example log record",
+          "depth": 3
+        },
+        {
+          "id": "theory-13-4-analyze-http-status-codes",
+          "label": "13.4 Analyze HTTP status codes",
+          "depth": 3
+        },
+        {
+          "id": "theory-13-5-find-recent-5xx-errors",
+          "label": "13.5 Find recent 5xx errors",
+          "depth": 3
+        },
+        {
+          "id": "theory-13-6-structured-logging",
+          "label": "13.6 Structured logging",
+          "depth": 3
+        },
+        {
+          "id": "theory-13-7-request-timing",
+          "label": "13.7 Request timing",
+          "depth": 3
+        }
+      ]
+    },
+    "webserver/masterclass/chapter-14": {
+      "markdown": "## 14. Web server performance and tuning\n\nThe purpose of tuning is not to maximize every numerical limit. It is to meet latency and throughput requirements efficiently.\n\n### 14.1 Important performance concepts\n\n| Metric                 | Meaning                                  |\n| ---------------------- | ---------------------------------------- |\n| Requests per second    | Request processing rate                  |\n| Concurrency            | Simultaneous active requests             |\n| Response latency       | Time per request                         |\n| Throughput             | Data transferred per second              |\n| Error rate             | Fraction of failed requests              |\n| Connection count       | Current network connections              |\n| Upstream response time | Time attributable to backend interaction |\n| CPU and memory usage   | Host resource consumption                |\n\n### 14.2 Worker processes\n\nA common Nginx setting:\n\n```\nworker_processes auto;\n```\n\nThis lets Nginx determine the worker count using its supported automatic behavior.\n\nIt is not a guarantee of optimal performance for every containerized or CPU-limited workload.\n\n### 14.3 Worker connections\n\nInside `events`:\n\n```\nevents {\n    worker_connections 1024;\n}\n```\n\n`worker_connections` is not equivalent to maximum user requests.\n\nReverse-proxied requests can involve both client and upstream connections, and file-descriptor limits also matter.\n\n### 14.4 Keepalive\n\nPersistent HTTP connections reduce some connection establishment overhead.\n\nHowever, excessively long idle connections can consume resources, particularly under large client populations.\n\nChoose timeouts based on load, client behavior, and resource limits.\n\n### 14.5 Compression\n\nExample gzip configuration:\n\n```\ngzip on;\ngzip_types text/css application/javascript application/json;\n```\n\nCompression can reduce bandwidth for compressible content, but increases CPU use.\n\nMeasure the effect and review which content types are appropriate.\n\n### 14.6 Static caching\n\nExample for fingerprinted assets:\n\n```\nlocation /assets/ {\n    expires 1y;\n    add_header Cache-Control \"public, immutable\";\n}\n```\n\nUse long immutable caching only when filenames or URLs change with the asset content.\n\nDo not apply it blindly to HTML entry points or sensitive dynamic responses.\n\n### 14.7 Connection and backend timeouts\n\nExamples:\n\n```\nproxy_connect_timeout 5s;\nproxy_read_timeout 60s;\nproxy_send_timeout 60s;\n```\n\nChanging timeouts can reduce certain errors but may also allow stuck requests to consume resources longer.\n\nAlways distinguish between:\n\n- A genuinely slow operation.\n- A broken downstream dependency.\n- A request that should be asynchronous.\n- A timeout that is incorrectly configured.\n\n### 14.8 Performance testing\n\nFor controlled laboratory tests, tools such as `wrk`, `hey`, or `ab` can generate HTTP traffic.\n\nRun load tests only against infrastructure you own or are authorized to test.\n\nRecord request rate, concurrency, latency distributions, error rates, and infrastructure resource usage.\n\nA high requests-per-second figure is not useful if error rates or tail latency violate requirements.",
+      "html": "<h3 id=\"theory-14-web-server-performance-and-tuning\">14. Web server performance and tuning</h3><p>The purpose of tuning is not to maximize every numerical limit. It is to meet latency and throughput requirements efficiently.</p>\n<h4 id=\"theory-14-1-important-performance-concepts\">14.1 Important performance concepts</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Metric</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Requests per second</td>\n<td>Request processing rate</td>\n</tr>\n<tr>\n<td>Concurrency</td>\n<td>Simultaneous active requests</td>\n</tr>\n<tr>\n<td>Response latency</td>\n<td>Time per request</td>\n</tr>\n<tr>\n<td>Throughput</td>\n<td>Data transferred per second</td>\n</tr>\n<tr>\n<td>Error rate</td>\n<td>Fraction of failed requests</td>\n</tr>\n<tr>\n<td>Connection count</td>\n<td>Current network connections</td>\n</tr>\n<tr>\n<td>Upstream response time</td>\n<td>Time attributable to backend interaction</td>\n</tr>\n<tr>\n<td>CPU and memory usage</td>\n<td>Host resource consumption</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-14-2-worker-processes\">14.2 Worker processes</h4><p>A common Nginx setting:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>worker_processes auto;\n</code></pre></figure>\n<p>This lets Nginx determine the worker count using its supported automatic behavior.</p>\n<p>It is not a guarantee of optimal performance for every containerized or CPU-limited workload.</p>\n<h4 id=\"theory-14-3-worker-connections\">14.3 Worker connections</h4><p>Inside <code>events</code>:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>events {\n    worker_connections 1024;\n}\n</code></pre></figure>\n<p><code>worker_connections</code> is not equivalent to maximum user requests.</p>\n<p>Reverse-proxied requests can involve both client and upstream connections, and file-descriptor limits also matter.</p>\n<h4 id=\"theory-14-4-keepalive\">14.4 Keepalive</h4><p>Persistent HTTP connections reduce some connection establishment overhead.</p>\n<p>However, excessively long idle connections can consume resources, particularly under large client populations.</p>\n<p>Choose timeouts based on load, client behavior, and resource limits.</p>\n<h4 id=\"theory-14-5-compression\">14.5 Compression</h4><p>Example gzip configuration:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>gzip on;\ngzip_types text/css application/javascript application/json;\n</code></pre></figure>\n<p>Compression can reduce bandwidth for compressible content, but increases CPU use.</p>\n<p>Measure the effect and review which content types are appropriate.</p>\n<h4 id=\"theory-14-6-static-caching\">14.6 Static caching</h4><p>Example for fingerprinted assets:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>location /assets/ {\n    expires 1y;\n    add_header Cache-Control &quot;public, immutable&quot;;\n}\n</code></pre></figure>\n<p>Use long immutable caching only when filenames or URLs change with the asset content.</p>\n<p>Do not apply it blindly to HTML entry points or sensitive dynamic responses.</p>\n<h4 id=\"theory-14-7-connection-and-backend-timeouts\">14.7 Connection and backend timeouts</h4><p>Examples:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>proxy_connect_timeout 5s;\nproxy_read_timeout 60s;\nproxy_send_timeout 60s;\n</code></pre></figure>\n<p>Changing timeouts can reduce certain errors but may also allow stuck requests to consume resources longer.</p>\n<p>Always distinguish between:</p>\n<ul>\n<li>A genuinely slow operation.</li>\n<li>A broken downstream dependency.</li>\n<li>A request that should be asynchronous.</li>\n<li>A timeout that is incorrectly configured.</li>\n</ul>\n<h4 id=\"theory-14-8-performance-testing\">14.8 Performance testing</h4><p>For controlled laboratory tests, tools such as <code>wrk</code>, <code>hey</code>, or <code>ab</code> can generate HTTP traffic.</p>\n<p>Run load tests only against infrastructure you own or are authorized to test.</p>\n<p>Record request rate, concurrency, latency distributions, error rates, and infrastructure resource usage.</p>\n<p>A high requests-per-second figure is not useful if error rates or tail latency violate requirements.</p>\n",
+      "headings": [
+        {
+          "id": "theory-14-web-server-performance-and-tuning",
+          "label": "14. Web server performance and tuning",
+          "depth": 2
+        },
+        {
+          "id": "theory-14-1-important-performance-concepts",
+          "label": "14.1 Important performance concepts",
+          "depth": 3
+        },
+        {
+          "id": "theory-14-2-worker-processes",
+          "label": "14.2 Worker processes",
+          "depth": 3
+        },
+        {
+          "id": "theory-14-3-worker-connections",
+          "label": "14.3 Worker connections",
+          "depth": 3
+        },
+        {
+          "id": "theory-14-4-keepalive",
+          "label": "14.4 Keepalive",
+          "depth": 3
+        },
+        {
+          "id": "theory-14-5-compression",
+          "label": "14.5 Compression",
+          "depth": 3
+        },
+        {
+          "id": "theory-14-6-static-caching",
+          "label": "14.6 Static caching",
+          "depth": 3
+        },
+        {
+          "id": "theory-14-7-connection-and-backend-timeouts",
+          "label": "14.7 Connection and backend timeouts",
+          "depth": 3
+        },
+        {
+          "id": "theory-14-8-performance-testing",
+          "label": "14.8 Performance testing",
+          "depth": 3
+        }
+      ]
+    },
+    "webserver/masterclass/chapter-15": {
+      "markdown": "## 15. Web server security hardening\n\nA web server is often one of the first public-facing components attackers encounter.\n\n### 15.1 Limit exposed ports\n\nFor a typical public Nginx server:\n\n| Port | Purpose                 | Recommended exposure                                 |\n| ---- | ----------------------- | ---------------------------------------------------- |\n| 80   | HTTP and redirects      | Public only if needed                                |\n| 443  | HTTPS                   | Public                                               |\n| 22   | SSH                     | Approved administrators only                         |\n| 8000 | Internal Python backend | Loopback/private only                                |\n| 5432 | PostgreSQL              | Restricted application-to-database access            |\n| 5173 | Vite development server | Not publicly exposed for ordinary production hosting |\n\n### 15.2 Reduce unnecessary version information\n\nInside the Nginx `http` context:\n\n```\nserver_tokens off;\n```\n\nThis reduces some version disclosure in standard responses, but does not eliminate all server fingerprinting.\n\n### 15.3 Restrict request-body size\n\nFor example:\n\n```\nclient_max_body_size 10m;\n```\n\nThis limits accepted request body sizes under the configured context.\n\nAn application allowing large uploads must use an appropriate value and account for storage, memory, timeout, and security requirements.\n\n### 15.4 Block access to hidden files\n\nFor ordinary static hosting where hidden files are not intended to be served:\n\n```\nlocation ~ /\\.(?!well-known(?:/|$)) {\n    deny all;\n}\n```\n\nThe specific rule and its interaction with other location blocks must be reviewed and tested. Exceptions such as certificate-validation paths require attention.\n\n### 15.5 Protect admin endpoints\n\nPrefer authenticated application-level authorization over relying solely on IP filtering.\n\nIP restrictions can still provide defense in depth for administrative tools.\n\n### 15.6 Security headers\n\nRelevant response headers may include:\n\n- `Strict-Transport-Security`\n- `Content-Security-Policy`\n- `X-Content-Type-Options`\n- `Referrer-Policy`\n\nThey should be configured according to the application, not copied from a generic checklist.\n\nFor example, HSTS has persistent browser implications and should only be enabled after HTTPS has been validated across the relevant domain scope.\n\n### 15.7 Nginx is not a complete WAF\n\nA reverse proxy can enforce useful HTTP rules, but it does not automatically provide comprehensive web application security.\n\nFor AWS deployments, AWS WAF may provide an additional managed application-layer filtering capability when attached to supported resources.\n\n### 15.8 Additional controls\n\nUse:\n\n- Regular supported package updates.\n- TLS certificate monitoring.\n- Least-privilege filesystem permissions.\n- Controlled upload locations.\n- Firewall and security group restrictions.\n- Access and error log retention.\n- Rate limiting where justified.\n- Secrets management.\n- Backend authentication and authorization.\n- Deployment configuration validation.",
+      "html": "<h3 id=\"theory-15-web-server-security-hardening\">15. Web server security hardening</h3><p>A web server is often one of the first public-facing components attackers encounter.</p>\n<h4 id=\"theory-15-1-limit-exposed-ports\">15.1 Limit exposed ports</h4><p>For a typical public Nginx server:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Port</th>\n<th>Purpose</th>\n<th>Recommended exposure</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>80</td>\n<td>HTTP and redirects</td>\n<td>Public only if needed</td>\n</tr>\n<tr>\n<td>443</td>\n<td>HTTPS</td>\n<td>Public</td>\n</tr>\n<tr>\n<td>22</td>\n<td>SSH</td>\n<td>Approved administrators only</td>\n</tr>\n<tr>\n<td>8000</td>\n<td>Internal Python backend</td>\n<td>Loopback/private only</td>\n</tr>\n<tr>\n<td>5432</td>\n<td>PostgreSQL</td>\n<td>Restricted application-to-database access</td>\n</tr>\n<tr>\n<td>5173</td>\n<td>Vite development server</td>\n<td>Not publicly exposed for ordinary production hosting</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-15-2-reduce-unnecessary-version-information\">15.2 Reduce unnecessary version information</h4><p>Inside the Nginx <code>http</code> context:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>server_tokens off;\n</code></pre></figure>\n<p>This reduces some version disclosure in standard responses, but does not eliminate all server fingerprinting.</p>\n<h4 id=\"theory-15-3-restrict-request-body-size\">15.3 Restrict request-body size</h4><p>For example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>client_max_body_size 10m;\n</code></pre></figure>\n<p>This limits accepted request body sizes under the configured context.</p>\n<p>An application allowing large uploads must use an appropriate value and account for storage, memory, timeout, and security requirements.</p>\n<h4 id=\"theory-15-4-block-access-to-hidden-files\">15.4 Block access to hidden files</h4><p>For ordinary static hosting where hidden files are not intended to be served:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>location ~ /\\.(?!well-known(?:/|$)) {\n    deny all;\n}\n</code></pre></figure>\n<p>The specific rule and its interaction with other location blocks must be reviewed and tested. Exceptions such as certificate-validation paths require attention.</p>\n<h4 id=\"theory-15-5-protect-admin-endpoints\">15.5 Protect admin endpoints</h4><p>Prefer authenticated application-level authorization over relying solely on IP filtering.</p>\n<p>IP restrictions can still provide defense in depth for administrative tools.</p>\n<h4 id=\"theory-15-6-security-headers\">15.6 Security headers</h4><p>Relevant response headers may include:</p>\n<ul>\n<li><code>Strict-Transport-Security</code></li>\n<li><code>Content-Security-Policy</code></li>\n<li><code>X-Content-Type-Options</code></li>\n<li><code>Referrer-Policy</code></li>\n</ul>\n<p>They should be configured according to the application, not copied from a generic checklist.</p>\n<p>For example, HSTS has persistent browser implications and should only be enabled after HTTPS has been validated across the relevant domain scope.</p>\n<h4 id=\"theory-15-7-nginx-is-not-a-complete-waf\">15.7 Nginx is not a complete WAF</h4><p>A reverse proxy can enforce useful HTTP rules, but it does not automatically provide comprehensive web application security.</p>\n<p>For AWS deployments, AWS WAF may provide an additional managed application-layer filtering capability when attached to supported resources.</p>\n<h4 id=\"theory-15-8-additional-controls\">15.8 Additional controls</h4><p>Use:</p>\n<ul>\n<li>Regular supported package updates.</li>\n<li>TLS certificate monitoring.</li>\n<li>Least-privilege filesystem permissions.</li>\n<li>Controlled upload locations.</li>\n<li>Firewall and security group restrictions.</li>\n<li>Access and error log retention.</li>\n<li>Rate limiting where justified.</li>\n<li>Secrets management.</li>\n<li>Backend authentication and authorization.</li>\n<li>Deployment configuration validation.</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-15-web-server-security-hardening",
+          "label": "15. Web server security hardening",
+          "depth": 2
+        },
+        {
+          "id": "theory-15-1-limit-exposed-ports",
+          "label": "15.1 Limit exposed ports",
+          "depth": 3
+        },
+        {
+          "id": "theory-15-2-reduce-unnecessary-version-information",
+          "label": "15.2 Reduce unnecessary version information",
+          "depth": 3
+        },
+        {
+          "id": "theory-15-3-restrict-request-body-size",
+          "label": "15.3 Restrict request-body size",
+          "depth": 3
+        },
+        {
+          "id": "theory-15-4-block-access-to-hidden-files",
+          "label": "15.4 Block access to hidden files",
+          "depth": 3
+        },
+        {
+          "id": "theory-15-5-protect-admin-endpoints",
+          "label": "15.5 Protect admin endpoints",
+          "depth": 3
+        },
+        {
+          "id": "theory-15-6-security-headers",
+          "label": "15.6 Security headers",
+          "depth": 3
+        },
+        {
+          "id": "theory-15-7-nginx-is-not-a-complete-waf",
+          "label": "15.7 Nginx is not a complete WAF",
+          "depth": 3
+        },
+        {
+          "id": "theory-15-8-additional-controls",
+          "label": "15.8 Additional controls",
+          "depth": 3
+        }
+      ]
+    },
+    "webserver/masterclass/chapter-16": {
+      "markdown": "## 16. Web server troubleshooting — Production scenarios\n\n### Incident 1 — Nginx fails to start\n\n**Symptoms:**\n\n```\nnginx.service: Failed\n```\n\nDiagnose:\n\n```\nsudo nginx -t\n```\n\n```\nsudo journalctl -u nginx -n 100 --no-pager\n```\n\n```\nsudo ss -lntp\n```\n\nPossible causes include malformed configuration, missing certificate files, a port already in use, or file-access restrictions.\n\n**Fix:** Correct the verified cause, validate the complete configuration, then restart or reload appropriately.\n\n### Incident 2 — HTTP 502 Bad Gateway\n\n**Symptoms:**\n\n```\n502 Bad Gateway\n```\n\nCheck:\n\n```\nsudo tail -n 50 /var/log/nginx/error.log\n```\n\n```\nsudo ss -lntp | grep ':8000'\n```\n\n```\ncurl -v http://127.0.0.1:8000/health\n```\n\nExample proxy error:\n\n```\nconnect() failed (111: Connection refused) while connecting to upstream\n```\n\nThis suggests Nginx could not establish a TCP connection to the configured upstream at that moment.\n\nPossible causes:\n\n- Backend service stopped.\n- Incorrect upstream port.\n- Backend bound to a different address.\n- Container exited.\n- Backend restart during deployment.\n\n### Incident 3 — HTTP 504 Gateway Timeout\n\n**Symptoms:**\n\n```\n504 Gateway Timeout\n```\n\nPossible causes:\n\n- Backend processing takes too long.\n- Database queries are slow.\n- Application workers are saturated.\n- External API is unresponsive.\n- Upstream timeout is inappropriate.\n\nInvestigate backend logs, request timings, database latency, and resource pressure before raising timeouts.\n\n### Incident 4 — HTTP 403 Forbidden\n\nPossible causes include:\n\n- Insufficient filesystem permissions.\n- Missing directory index with directory listing disabled.\n- Nginx access restrictions.\n- SELinux or AppArmor policy.\n- Application authorization decisions.\n\nInspect:\n\n```\nnamei -l /var/www/devops-demo/index.html\n```\n\n```\nsudo tail -n 50 /var/log/nginx/error.log\n```\n\nDo not fix a permission problem by indiscriminately setting `chmod -R 777`.\n\n### Incident 5 — HTTP 404 Not Found\n\nPossible causes:\n\n- Wrong document root.\n- Missing file.\n- Wrong `location` match.\n- Incorrect `proxy_pass` path rewriting.\n- SPA fallback not configured.\n- Backend route not defined.\n\nInspect the exact URL and test the selected virtual host.\n\n### Incident 6 — Nginx serves the wrong website\n\nCheck:\n\n```\nsudo nginx -T\n```\n\nLook for:\n\n- Duplicate server names.\n- Unexpected default server.\n- Wrong `listen` address/port.\n- Missing `server_name`.\n- Incorrect DNS target.\n\n### Incident 7 — HTTPS certificate failure\n\nCheck:\n\n```\ncurl -Iv https://app.example.com\n```\n\nInspect certificate dates and identity:\n\n```\nopenssl s_client \\\n  -connect app.example.com:443 \\\n  -servername app.example.com </dev/null\n```\n\nUse the output to investigate certificate chain, hostname, and expiration.\n\nThe diagnostic alone does not replace a complete trusted-hostname validation.\n\n### Incident 8 — Site works locally but not externally\n\nCheck local service:\n\n```\ncurl -I http://127.0.0.1/\n```\n\nCheck listener:\n\n```\nsudo ss -lntp | grep ':80'\n```\n\nThen investigate AWS security groups, public addressing, route tables, NACLs, host firewall, and DNS.\n\nIf localhost works but the external connection times out, the application code may be perfectly healthy.\n\n### Incident 9 — Docker app unreachable through Nginx\n\nCheck:\n\n```\ndocker ps -a\n```\n\n```\ndocker port myapp\n```\n\n```\ndocker logs --tail 100 myapp\n```\n\nIf Nginx runs on the host and the container is meant to be reached through localhost, a typical mapping is:\n\n```\n-p 127.0.0.1:8000:8000\n```\n\nIf Nginx runs inside another container, `127.0.0.1` points to that container's own network namespace, not automatically to the backend container.\n\nUse the appropriate container network and service name instead.",
+      "html": "<h3 id=\"theory-16-web-server-troubleshooting-production-scenarios\">16. Web server troubleshooting — Production scenarios</h3><h4 id=\"theory-incident-1-nginx-fails-to-start\">Incident 1 — Nginx fails to start</h4><p><strong>Symptoms:</strong></p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>nginx.service: Failed\n</code></pre></figure>\n<p>Diagnose:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo nginx -t\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -u nginx -n 100 --no-pager\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ss -lntp\n</code></pre></figure>\n<p>Possible causes include malformed configuration, missing certificate files, a port already in use, or file-access restrictions.</p>\n<p><strong>Fix:</strong> Correct the verified cause, validate the complete configuration, then restart or reload appropriately.</p>\n<h4 id=\"theory-incident-2-http-502-bad-gateway\">Incident 2 — HTTP 502 Bad Gateway</h4><p><strong>Symptoms:</strong></p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>502 Bad Gateway\n</code></pre></figure>\n<p>Check:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo tail -n 50 /var/log/nginx/error.log\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ss -lntp | grep &#39;:8000&#39;\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>curl -v http://127.0.0.1:8000/health\n</code></pre></figure>\n<p>Example proxy error:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>connect() failed (111: Connection refused) while connecting to upstream\n</code></pre></figure>\n<p>This suggests Nginx could not establish a TCP connection to the configured upstream at that moment.</p>\n<p>Possible causes:</p>\n<ul>\n<li>Backend service stopped.</li>\n<li>Incorrect upstream port.</li>\n<li>Backend bound to a different address.</li>\n<li>Container exited.</li>\n<li>Backend restart during deployment.</li>\n</ul>\n<h4 id=\"theory-incident-3-http-504-gateway-timeout\">Incident 3 — HTTP 504 Gateway Timeout</h4><p><strong>Symptoms:</strong></p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>504 Gateway Timeout\n</code></pre></figure>\n<p>Possible causes:</p>\n<ul>\n<li>Backend processing takes too long.</li>\n<li>Database queries are slow.</li>\n<li>Application workers are saturated.</li>\n<li>External API is unresponsive.</li>\n<li>Upstream timeout is inappropriate.</li>\n</ul>\n<p>Investigate backend logs, request timings, database latency, and resource pressure before raising timeouts.</p>\n<h4 id=\"theory-incident-4-http-403-forbidden\">Incident 4 — HTTP 403 Forbidden</h4><p>Possible causes include:</p>\n<ul>\n<li>Insufficient filesystem permissions.</li>\n<li>Missing directory index with directory listing disabled.</li>\n<li>Nginx access restrictions.</li>\n<li>SELinux or AppArmor policy.</li>\n<li>Application authorization decisions.</li>\n</ul>\n<p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>namei -l /var/www/devops-demo/index.html\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo tail -n 50 /var/log/nginx/error.log\n</code></pre></figure>\n<p>Do not fix a permission problem by indiscriminately setting <code>chmod -R 777</code>.</p>\n<h4 id=\"theory-incident-5-http-404-not-found\">Incident 5 — HTTP 404 Not Found</h4><p>Possible causes:</p>\n<ul>\n<li>Wrong document root.</li>\n<li>Missing file.</li>\n<li>Wrong <code>location</code> match.</li>\n<li>Incorrect <code>proxy_pass</code> path rewriting.</li>\n<li>SPA fallback not configured.</li>\n<li>Backend route not defined.</li>\n</ul>\n<p>Inspect the exact URL and test the selected virtual host.</p>\n<h4 id=\"theory-incident-6-nginx-serves-the-wrong-website\">Incident 6 — Nginx serves the wrong website</h4><p>Check:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo nginx -T\n</code></pre></figure>\n<p>Look for:</p>\n<ul>\n<li>Duplicate server names.</li>\n<li>Unexpected default server.</li>\n<li>Wrong <code>listen</code> address/port.</li>\n<li>Missing <code>server_name</code>.</li>\n<li>Incorrect DNS target.</li>\n</ul>\n<h4 id=\"theory-incident-7-https-certificate-failure\">Incident 7 — HTTPS certificate failure</h4><p>Check:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>curl -Iv https://app.example.com\n</code></pre></figure>\n<p>Inspect certificate dates and identity:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>openssl s_client \\\n  -connect app.example.com:443 \\\n  -servername app.example.com &lt;/dev/null\n</code></pre></figure>\n<p>Use the output to investigate certificate chain, hostname, and expiration.</p>\n<p>The diagnostic alone does not replace a complete trusted-hostname validation.</p>\n<h4 id=\"theory-incident-8-site-works-locally-but-not-externally\">Incident 8 — Site works locally but not externally</h4><p>Check local service:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>curl -I http://127.0.0.1/\n</code></pre></figure>\n<p>Check listener:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ss -lntp | grep &#39;:80&#39;\n</code></pre></figure>\n<p>Then investigate AWS security groups, public addressing, route tables, NACLs, host firewall, and DNS.</p>\n<p>If localhost works but the external connection times out, the application code may be perfectly healthy.</p>\n<h4 id=\"theory-incident-9-docker-app-unreachable-through-nginx\">Incident 9 — Docker app unreachable through Nginx</h4><p>Check:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>docker ps -a\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>docker port myapp\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>docker logs --tail 100 myapp\n</code></pre></figure>\n<p>If Nginx runs on the host and the container is meant to be reached through localhost, a typical mapping is:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>-p 127.0.0.1:8000:8000\n</code></pre></figure>\n<p>If Nginx runs inside another container, <code>127.0.0.1</code> points to that container&#39;s own network namespace, not automatically to the backend container.</p>\n<p>Use the appropriate container network and service name instead.</p>\n",
+      "headings": [
+        {
+          "id": "theory-16-web-server-troubleshooting-production-scenarios",
+          "label": "16. Web server troubleshooting — Production scenarios",
+          "depth": 2
+        },
+        {
+          "id": "theory-incident-1-nginx-fails-to-start",
+          "label": "Incident 1 — Nginx fails to start",
+          "depth": 3
+        },
+        {
+          "id": "theory-incident-2-http-502-bad-gateway",
+          "label": "Incident 2 — HTTP 502 Bad Gateway",
+          "depth": 3
+        },
+        {
+          "id": "theory-incident-3-http-504-gateway-timeout",
+          "label": "Incident 3 — HTTP 504 Gateway Timeout",
+          "depth": 3
+        },
+        {
+          "id": "theory-incident-4-http-403-forbidden",
+          "label": "Incident 4 — HTTP 403 Forbidden",
+          "depth": 3
+        },
+        {
+          "id": "theory-incident-5-http-404-not-found",
+          "label": "Incident 5 — HTTP 404 Not Found",
+          "depth": 3
+        },
+        {
+          "id": "theory-incident-6-nginx-serves-the-wrong-website",
+          "label": "Incident 6 — Nginx serves the wrong website",
+          "depth": 3
+        },
+        {
+          "id": "theory-incident-7-https-certificate-failure",
+          "label": "Incident 7 — HTTPS certificate failure",
+          "depth": 3
+        },
+        {
+          "id": "theory-incident-8-site-works-locally-but-not-externally",
+          "label": "Incident 8 — Site works locally but not externally",
+          "depth": 3
+        },
+        {
+          "id": "theory-incident-9-docker-app-unreachable-through-nginx",
+          "label": "Incident 9 — Docker app unreachable through Nginx",
+          "depth": 3
+        }
+      ]
+    },
+    "webserver/masterclass/chapter-17": {
+      "markdown": "## 17. Production deployment with GitHub Actions\n\nA useful design is to separate application image deployment from Nginx configuration management.\n\n### Reference workflow\n\n```\nDeveloper pushes to GitHub\n           |\n           v\nGitHub Actions CI\n           |\n           +-- Tests\n           +-- Security checks\n           +-- Docker build\n           |\n           v\nContainer registry\n           |\n           v\nEC2 deployment\n           |\n           +-- Pull approved image\n           +-- Start new application\n           +-- Verify health\n           +-- Update traffic / replace old release\n           |\n           v\nNginx reverse proxy\n           |\n           v\nPublic HTTPS application\n```\n\n### 17.1 Key deployment controls\n\nA production pipeline should verify:\n\n1. The expected image version was deployed.\n2. The application container started.\n3. The backend health endpoint responds.\n4. Nginx configuration remains valid.\n5. The public website responds correctly.\n6. Critical application endpoints work.\n7. Errors and latency remain within acceptable limits.\n8. A rollback is available.\n\n### 17.2 Example health gate\n\nOn the EC2 host:\n\n```\ncurl --fail --silent --show-error \\\n  --retry 5 \\\n  --retry-delay 2 \\\n  http://127.0.0.1:8000/health\n```\n\nThis is a basic HTTP readiness test. For reliable deployment gating, ensure the endpoint validates the conditions that matter to your application and has appropriate time limits.\n\n### 17.3 Configuration as code\n\nNginx site configuration can be managed through:\n\n- Ansible templates.\n- Version-controlled configuration files.\n- A reviewed deployment pipeline.\n- Immutable machine images.\n- Terraform for surrounding AWS networking and load-balancing resources.\n\nAvoid manually modifying production web-server configuration without preserving the desired state in source control.",
+      "html": "<h3 id=\"theory-17-production-deployment-with-github-actions\">17. Production deployment with GitHub Actions</h3><p>A useful design is to separate application image deployment from Nginx configuration management.</p>\n<h4 id=\"theory-reference-workflow\">Reference workflow</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Developer pushes to GitHub\n           |\n           v\nGitHub Actions CI\n           |\n           +-- Tests\n           +-- Security checks\n           +-- Docker build\n           |\n           v\nContainer registry\n           |\n           v\nEC2 deployment\n           |\n           +-- Pull approved image\n           +-- Start new application\n           +-- Verify health\n           +-- Update traffic / replace old release\n           |\n           v\nNginx reverse proxy\n           |\n           v\nPublic HTTPS application\n</code></pre></figure>\n<h4 id=\"theory-17-1-key-deployment-controls\">17.1 Key deployment controls</h4><p>A production pipeline should verify:</p>\n<ol>\n<li>The expected image version was deployed.</li>\n<li>The application container started.</li>\n<li>The backend health endpoint responds.</li>\n<li>Nginx configuration remains valid.</li>\n<li>The public website responds correctly.</li>\n<li>Critical application endpoints work.</li>\n<li>Errors and latency remain within acceptable limits.</li>\n<li>A rollback is available.</li>\n</ol>\n<h4 id=\"theory-17-2-example-health-gate\">17.2 Example health gate</h4><p>On the EC2 host:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>curl --fail --silent --show-error \\\n  --retry 5 \\\n  --retry-delay 2 \\\n  http://127.0.0.1:8000/health\n</code></pre></figure>\n<p>This is a basic HTTP readiness test. For reliable deployment gating, ensure the endpoint validates the conditions that matter to your application and has appropriate time limits.</p>\n<h4 id=\"theory-17-3-configuration-as-code\">17.3 Configuration as code</h4><p>Nginx site configuration can be managed through:</p>\n<ul>\n<li>Ansible templates.</li>\n<li>Version-controlled configuration files.</li>\n<li>A reviewed deployment pipeline.</li>\n<li>Immutable machine images.</li>\n<li>Terraform for surrounding AWS networking and load-balancing resources.</li>\n</ul>\n<p>Avoid manually modifying production web-server configuration without preserving the desired state in source control.</p>\n",
+      "headings": [
+        {
+          "id": "theory-17-production-deployment-with-github-actions",
+          "label": "17. Production deployment with GitHub Actions",
+          "depth": 2
+        },
+        {
+          "id": "theory-reference-workflow",
+          "label": "Reference workflow",
+          "depth": 3
+        },
+        {
+          "id": "theory-17-1-key-deployment-controls",
+          "label": "17.1 Key deployment controls",
+          "depth": 3
+        },
+        {
+          "id": "theory-17-2-example-health-gate",
+          "label": "17.2 Example health gate",
+          "depth": 3
+        },
+        {
+          "id": "theory-17-3-configuration-as-code",
+          "label": "17.3 Configuration as code",
+          "depth": 3
+        }
+      ]
+    },
+    "webserver/masterclass/chapter-18": {
+      "markdown": "## 18. Hands-on Web Server Management labs\n\nUse a disposable Ubuntu or Amazon Linux 2023 VM or EC2 instance. You can complete the initial labs entirely on localhost, without purchasing a domain or exposing services publicly.\n\n### Lab 1 — HTTP fundamentals\n\n- Trace a browser request through DNS, TCP and HTTP\n- Compare a web server and application server\n- Inspect HTTP request and response headers\n- Test HTTP using curl\n- Explain HTTP 200, 301, 403, 404, 500 and 502\n\n### Lab 2 — Nginx installation\n\n- Install Nginx\n- Inspect the nginx systemd unit\n- Identify listening ports\n- Test localhost HTTP responses\n- Practice configuration testing and reload\n\n### Lab 3 — Static web hosting\n\n- Create a disposable HTML website\n- Configure the document root\n- Create a server block\n- Verify correct filesystem permissions\n- Test using a Host request header\n\n### Lab 4 — Virtual hosting\n\n- Create two sample websites\n- Configure separate server_name values\n- Test both virtual hosts\n- Inspect default-server behavior\n- Diagnose a wrong-site response\n\n### Lab 5 — Reverse proxy\n\n- Start a test Python HTTP application\n- Configure proxy_pass\n- Forward required request headers\n- Test application health through Nginx\n- Diagnose a deliberate upstream port mismatch\n\n### Lab 6 — HTTPS and certificates\n\n- Inspect the TLS handshake\n- Review a certificate's identity and expiry\n- Understand HTTP-01 vs DNS-01 validation\n- Set up HTTPS on a domain you control or a lab CA\n- Test renewal and certificate monitoring\n\n### Lab 7 — Apache HTTP Server\n\n- Install Apache on a separate lab port or VM\n- Create a VirtualHost\n- Validate Apache configuration\n- Configure a test reverse proxy\n- Compare Apache with Nginx\n\n### Lab 8 — Performance and logging\n\n- Inspect access and error logs\n- Calculate HTTP status distributions\n- Measure request and upstream latency\n- Review keepalive, worker and timeout settings\n- Perform a small authorized load test\n\n### Lab 9 — Security and AWS\n\n- Design EC2 security group rules\n- Restrict internal application ports\n- Review TLS and web security headers\n- Protect static and upload directories\n- Configure monitoring and error alerts\n\n### Lab 10 — Production capstone\n\n- Deploy a React frontend and Python backend\n- Configure Nginx reverse proxy\n- Enable working HTTPS\n- Create a GitHub Actions readiness gate\n- Simulate and recover from a 502 incident",
+      "html": "<h3 id=\"theory-18-hands-on-web-server-management-labs\">18. Hands-on Web Server Management labs</h3><p>Use a disposable Ubuntu or Amazon Linux 2023 VM or EC2 instance. You can complete the initial labs entirely on localhost, without purchasing a domain or exposing services publicly.</p>\n<h4 id=\"theory-lab-1-http-fundamentals\">Lab 1 — HTTP fundamentals</h4><ul>\n<li>Trace a browser request through DNS, TCP and HTTP</li>\n<li>Compare a web server and application server</li>\n<li>Inspect HTTP request and response headers</li>\n<li>Test HTTP using curl</li>\n<li>Explain HTTP 200, 301, 403, 404, 500 and 502</li>\n</ul>\n<h4 id=\"theory-lab-2-nginx-installation\">Lab 2 — Nginx installation</h4><ul>\n<li>Install Nginx</li>\n<li>Inspect the nginx systemd unit</li>\n<li>Identify listening ports</li>\n<li>Test localhost HTTP responses</li>\n<li>Practice configuration testing and reload</li>\n</ul>\n<h4 id=\"theory-lab-3-static-web-hosting\">Lab 3 — Static web hosting</h4><ul>\n<li>Create a disposable HTML website</li>\n<li>Configure the document root</li>\n<li>Create a server block</li>\n<li>Verify correct filesystem permissions</li>\n<li>Test using a Host request header</li>\n</ul>\n<h4 id=\"theory-lab-4-virtual-hosting\">Lab 4 — Virtual hosting</h4><ul>\n<li>Create two sample websites</li>\n<li>Configure separate server_name values</li>\n<li>Test both virtual hosts</li>\n<li>Inspect default-server behavior</li>\n<li>Diagnose a wrong-site response</li>\n</ul>\n<h4 id=\"theory-lab-5-reverse-proxy\">Lab 5 — Reverse proxy</h4><ul>\n<li>Start a test Python HTTP application</li>\n<li>Configure proxy_pass</li>\n<li>Forward required request headers</li>\n<li>Test application health through Nginx</li>\n<li>Diagnose a deliberate upstream port mismatch</li>\n</ul>\n<h4 id=\"theory-lab-6-https-and-certificates\">Lab 6 — HTTPS and certificates</h4><ul>\n<li>Inspect the TLS handshake</li>\n<li>Review a certificate&#39;s identity and expiry</li>\n<li>Understand HTTP-01 vs DNS-01 validation</li>\n<li>Set up HTTPS on a domain you control or a lab CA</li>\n<li>Test renewal and certificate monitoring</li>\n</ul>\n<h4 id=\"theory-lab-7-apache-http-server\">Lab 7 — Apache HTTP Server</h4><ul>\n<li>Install Apache on a separate lab port or VM</li>\n<li>Create a VirtualHost</li>\n<li>Validate Apache configuration</li>\n<li>Configure a test reverse proxy</li>\n<li>Compare Apache with Nginx</li>\n</ul>\n<h4 id=\"theory-lab-8-performance-and-logging\">Lab 8 — Performance and logging</h4><ul>\n<li>Inspect access and error logs</li>\n<li>Calculate HTTP status distributions</li>\n<li>Measure request and upstream latency</li>\n<li>Review keepalive, worker and timeout settings</li>\n<li>Perform a small authorized load test</li>\n</ul>\n<h4 id=\"theory-lab-9-security-and-aws\">Lab 9 — Security and AWS</h4><ul>\n<li>Design EC2 security group rules</li>\n<li>Restrict internal application ports</li>\n<li>Review TLS and web security headers</li>\n<li>Protect static and upload directories</li>\n<li>Configure monitoring and error alerts</li>\n</ul>\n<h4 id=\"theory-lab-10-production-capstone\">Lab 10 — Production capstone</h4><ul>\n<li>Deploy a React frontend and Python backend</li>\n<li>Configure Nginx reverse proxy</li>\n<li>Enable working HTTPS</li>\n<li>Create a GitHub Actions readiness gate</li>\n<li>Simulate and recover from a 502 incident</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-18-hands-on-web-server-management-labs",
+          "label": "18. Hands-on Web Server Management labs",
+          "depth": 2
+        },
+        {
+          "id": "theory-lab-1-http-fundamentals",
+          "label": "Lab 1 — HTTP fundamentals",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-2-nginx-installation",
+          "label": "Lab 2 — Nginx installation",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-3-static-web-hosting",
+          "label": "Lab 3 — Static web hosting",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-4-virtual-hosting",
+          "label": "Lab 4 — Virtual hosting",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-5-reverse-proxy",
+          "label": "Lab 5 — Reverse proxy",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-6-https-and-certificates",
+          "label": "Lab 6 — HTTPS and certificates",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-7-apache-http-server",
+          "label": "Lab 7 — Apache HTTP Server",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-8-performance-and-logging",
+          "label": "Lab 8 — Performance and logging",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-9-security-and-aws",
+          "label": "Lab 9 — Security and AWS",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-10-production-capstone",
+          "label": "Lab 10 — Production capstone",
+          "depth": 3
+        }
+      ]
+    },
+    "webserver/masterclass/chapter-19": {
+      "markdown": "## 19. Web server interview questions\n\nUse these questions to review the preceding chapters.\n\n1. What is a web server?\n\n2. What is the difference between a web server and application server?\n\n3. What is Nginx?\n\n4. What is Apache HTTP Server?\n\n5. What is a reverse proxy?\n\n6. What is a forward proxy?\n\n7. What is a virtual host?\n\n8. What is the purpose of server_name?\n\n9. What is proxy_pass?\n\n10. Why is the proxy_pass trailing slash important?\n\n11. What is TLS termination?\n\n12. What is SNI?\n\n13. What is the difference between HTTP 502 and 504?\n\n14. What causes HTTP 403?\n\n15. What is the purpose of nginx -t?\n\n16. What is the difference between restart and reload?\n\n17. What does worker_processes control?\n\n18. What is an Nginx upstream block?\n\n19. What is the difference between round robin and least connections?\n\n20. Why shouldn't Vite's development server be used as a normal production frontend?\n\n21. How do you serve React and Django through one domain?\n\n22. How would you investigate Nginx 502?\n\n23. How do you protect a backend port on EC2?\n\n24. What is the advantage of ALB with ACM?\n\n25. How do you make web server configuration reproducible?",
+      "html": "<h3 id=\"theory-19-web-server-interview-questions\">19. Web server interview questions</h3><p>Use these questions to review the preceding chapters.</p>\n<ol>\n<li><p>What is a web server?</p>\n</li>\n<li><p>What is the difference between a web server and application server?</p>\n</li>\n<li><p>What is Nginx?</p>\n</li>\n<li><p>What is Apache HTTP Server?</p>\n</li>\n<li><p>What is a reverse proxy?</p>\n</li>\n<li><p>What is a forward proxy?</p>\n</li>\n<li><p>What is a virtual host?</p>\n</li>\n<li><p>What is the purpose of server_name?</p>\n</li>\n<li><p>What is proxy_pass?</p>\n</li>\n<li><p>Why is the proxy_pass trailing slash important?</p>\n</li>\n<li><p>What is TLS termination?</p>\n</li>\n<li><p>What is SNI?</p>\n</li>\n<li><p>What is the difference between HTTP 502 and 504?</p>\n</li>\n<li><p>What causes HTTP 403?</p>\n</li>\n<li><p>What is the purpose of nginx -t?</p>\n</li>\n<li><p>What is the difference between restart and reload?</p>\n</li>\n<li><p>What does worker_processes control?</p>\n</li>\n<li><p>What is an Nginx upstream block?</p>\n</li>\n<li><p>What is the difference between round robin and least connections?</p>\n</li>\n<li><p>Why shouldn&#39;t Vite&#39;s development server be used as a normal production frontend?</p>\n</li>\n<li><p>How do you serve React and Django through one domain?</p>\n</li>\n<li><p>How would you investigate Nginx 502?</p>\n</li>\n<li><p>How do you protect a backend port on EC2?</p>\n</li>\n<li><p>What is the advantage of ALB with ACM?</p>\n</li>\n<li><p>How do you make web server configuration reproducible?</p>\n</li>\n</ol>\n",
+      "headings": [
+        {
+          "id": "theory-19-web-server-interview-questions",
+          "label": "19. Web server interview questions",
+          "depth": 2
+        }
+      ]
+    },
+    "webserver/masterclass/chapter-20": {
+      "markdown": "## 20. Essential command reference\n\n| Task                     | Command                                    |\n| ------------------------ | ------------------------------------------ |\n| Install Nginx (Ubuntu)   | `sudo apt install nginx`                   |\n| Install Nginx (AL2023)   | `sudo dnf install nginx`                   |\n| Inspect service          | `systemctl status nginx`                   |\n| Enable startup           | `systemctl enable --now nginx`             |\n| Validate config          | `sudo nginx -t`                            |\n| Inspect full config      | `sudo nginx -T`                            |\n| Reload                   | `sudo systemctl reload nginx`              |\n| Inspect listeners        | `sudo ss -lntp`                            |\n| Test HTTP                | `curl -I http://127.0.0.1/`                |\n| Test virtual host        | `curl -H 'Host: domain' http://127.0.0.1/` |\n| Test backend             | `curl http://127.0.0.1:8000/health`        |\n| Access logs              | `tail -F /var/log/nginx/access.log`        |\n| Error logs               | `tail -F /var/log/nginx/error.log`         |\n| Apache config test       | `apache2ctl configtest` or `httpd -t`      |\n| Certificate renewal test | `certbot renew --dry-run`                  |\n| Network connectivity     | `nc -vz HOST PORT`                         |\n| TLS diagnostics          | `openssl s_client`                         |\n| Firewall                 | `ufw`, `firewall-cmd`, `nft`               |\n| Container status         | `docker ps -a`, `docker logs`              |",
+      "html": "<h3 id=\"theory-20-essential-command-reference\">20. Essential command reference</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Task</th>\n<th>Command</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Install Nginx (Ubuntu)</td>\n<td><code>sudo apt install nginx</code></td>\n</tr>\n<tr>\n<td>Install Nginx (AL2023)</td>\n<td><code>sudo dnf install nginx</code></td>\n</tr>\n<tr>\n<td>Inspect service</td>\n<td><code>systemctl status nginx</code></td>\n</tr>\n<tr>\n<td>Enable startup</td>\n<td><code>systemctl enable --now nginx</code></td>\n</tr>\n<tr>\n<td>Validate config</td>\n<td><code>sudo nginx -t</code></td>\n</tr>\n<tr>\n<td>Inspect full config</td>\n<td><code>sudo nginx -T</code></td>\n</tr>\n<tr>\n<td>Reload</td>\n<td><code>sudo systemctl reload nginx</code></td>\n</tr>\n<tr>\n<td>Inspect listeners</td>\n<td><code>sudo ss -lntp</code></td>\n</tr>\n<tr>\n<td>Test HTTP</td>\n<td><code>curl -I http://127.0.0.1/</code></td>\n</tr>\n<tr>\n<td>Test virtual host</td>\n<td><code>curl -H &#39;Host: domain&#39; http://127.0.0.1/</code></td>\n</tr>\n<tr>\n<td>Test backend</td>\n<td><code>curl http://127.0.0.1:8000/health</code></td>\n</tr>\n<tr>\n<td>Access logs</td>\n<td><code>tail -F /var/log/nginx/access.log</code></td>\n</tr>\n<tr>\n<td>Error logs</td>\n<td><code>tail -F /var/log/nginx/error.log</code></td>\n</tr>\n<tr>\n<td>Apache config test</td>\n<td><code>apache2ctl configtest</code> or <code>httpd -t</code></td>\n</tr>\n<tr>\n<td>Certificate renewal test</td>\n<td><code>certbot renew --dry-run</code></td>\n</tr>\n<tr>\n<td>Network connectivity</td>\n<td><code>nc -vz HOST PORT</code></td>\n</tr>\n<tr>\n<td>TLS diagnostics</td>\n<td><code>openssl s_client</code></td>\n</tr>\n<tr>\n<td>Firewall</td>\n<td><code>ufw</code>, <code>firewall-cmd</code>, <code>nft</code></td>\n</tr>\n<tr>\n<td>Container status</td>\n<td><code>docker ps -a</code>, <code>docker logs</code></td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-20-essential-command-reference",
+          "label": "20. Essential command reference",
+          "depth": 2
+        }
+      ]
+    },
+    "webserver/masterclass/chapter-21": {
+      "markdown": "## 21. Final capstone — Production Web Server on AWS EC2\n\n### Project goal\n\nBuild a production-style web hosting architecture that serves a React frontend, proxies API requests to a Dockerized Django backend, supports HTTPS, and deploys through GitHub Actions.\n\n### Reference architecture\n\n```\n                     Internet users\n                            |\n                      DNS / Route 53\n                            |\n                       HTTPS :443\n                            |\n                     AWS EC2 instance\n                            |\n                       Nginx server\n                            |\n            +---------------+---------------+\n            |                               |\n         Route /                         Route /api/\n            |                               |\n       React static                    Django API\n       build files                         |\n                                       Gunicorn\n                                           |\n                                         Docker\n                                           |\n                                       PostgreSQL\n                            |\n                    Logs and monitoring\n                            |\n                    Deployment pipeline\n```\n\nFor a real production deployment, the PostgreSQL database should use appropriate durable storage and restricted network access; it does not need to share the web server instance.\n\n### Required project deliverables\n\n| Deliverable        | Acceptance criteria                              |\n| ------------------ | ------------------------------------------------ |\n| Nginx installation | Starts correctly after reboot                    |\n| Virtual host       | Routes the intended domain                       |\n| Static website     | React assets served correctly                    |\n| Reverse proxy      | Django API reachable through `/api/`             |\n| TLS                | Valid certificate and successful HTTPS           |\n| Networking         | Only necessary ports exposed                     |\n| systemd/Docker     | Application starts reliably                      |\n| CI/CD              | Deployments include readiness verification       |\n| Logging            | Access and error records collected               |\n| Monitoring         | HTTP errors and availability visible             |\n| Troubleshooting    | Simulated 502 incident diagnosed                 |\n| Rollback           | Previous healthy application version recoverable |\n\n### Final production checklist\n\nYour web server is ready for a serious production evaluation when you can demonstrate that:\n\n- HTTP requests reach the intended virtual host.\n- HTTPS certificates are valid and renewal is monitored.\n- Public and private ports are appropriately separated.\n- Reverse proxy paths and forwarded headers are correct.\n- Static assets and API requests are routed independently.\n- Application health is verified after each deployment.\n- Logs support troubleshooting and incident analysis.\n- Configuration changes are tested before reload.\n- Sensitive files and credentials are protected.\n- Infrastructure and application recovery are documented.\n\n**Key engineering principle:** A web server is not just a process listening on port 80 or 443. It is an operational boundary between clients and applications that must be configured for availability, security, predictable routing, performance, and maintainability.\n\n**Next module: Module 29 — Linux Automation & Configuration Management** — automating server provisioning, package installation, users, services, Nginx, security settings, and deployments through Bash, Ansible, and Infrastructure as Code.",
+      "html": "<h3 id=\"theory-21-final-capstone-production-web-server-on-aws-ec2\">21. Final capstone — Production Web Server on AWS EC2</h3><h4 id=\"theory-project-goal\">Project goal</h4><p>Build a production-style web hosting architecture that serves a React frontend, proxies API requests to a Dockerized Django backend, supports HTTPS, and deploys through GitHub Actions.</p>\n<h4 id=\"theory-reference-architecture\">Reference architecture</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>                     Internet users\n                            |\n                      DNS / Route 53\n                            |\n                       HTTPS :443\n                            |\n                     AWS EC2 instance\n                            |\n                       Nginx server\n                            |\n            +---------------+---------------+\n            |                               |\n         Route /                         Route /api/\n            |                               |\n       React static                    Django API\n       build files                         |\n                                       Gunicorn\n                                           |\n                                         Docker\n                                           |\n                                       PostgreSQL\n                            |\n                    Logs and monitoring\n                            |\n                    Deployment pipeline\n</code></pre></figure>\n<p>For a real production deployment, the PostgreSQL database should use appropriate durable storage and restricted network access; it does not need to share the web server instance.</p>\n<h4 id=\"theory-required-project-deliverables\">Required project deliverables</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Deliverable</th>\n<th>Acceptance criteria</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Nginx installation</td>\n<td>Starts correctly after reboot</td>\n</tr>\n<tr>\n<td>Virtual host</td>\n<td>Routes the intended domain</td>\n</tr>\n<tr>\n<td>Static website</td>\n<td>React assets served correctly</td>\n</tr>\n<tr>\n<td>Reverse proxy</td>\n<td>Django API reachable through <code>/api/</code></td>\n</tr>\n<tr>\n<td>TLS</td>\n<td>Valid certificate and successful HTTPS</td>\n</tr>\n<tr>\n<td>Networking</td>\n<td>Only necessary ports exposed</td>\n</tr>\n<tr>\n<td>systemd/Docker</td>\n<td>Application starts reliably</td>\n</tr>\n<tr>\n<td>CI/CD</td>\n<td>Deployments include readiness verification</td>\n</tr>\n<tr>\n<td>Logging</td>\n<td>Access and error records collected</td>\n</tr>\n<tr>\n<td>Monitoring</td>\n<td>HTTP errors and availability visible</td>\n</tr>\n<tr>\n<td>Troubleshooting</td>\n<td>Simulated 502 incident diagnosed</td>\n</tr>\n<tr>\n<td>Rollback</td>\n<td>Previous healthy application version recoverable</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-final-production-checklist\">Final production checklist</h4><p>Your web server is ready for a serious production evaluation when you can demonstrate that:</p>\n<ul>\n<li>HTTP requests reach the intended virtual host.</li>\n<li>HTTPS certificates are valid and renewal is monitored.</li>\n<li>Public and private ports are appropriately separated.</li>\n<li>Reverse proxy paths and forwarded headers are correct.</li>\n<li>Static assets and API requests are routed independently.</li>\n<li>Application health is verified after each deployment.</li>\n<li>Logs support troubleshooting and incident analysis.</li>\n<li>Configuration changes are tested before reload.</li>\n<li>Sensitive files and credentials are protected.</li>\n<li>Infrastructure and application recovery are documented.</li>\n</ul>\n<p><strong>Key engineering principle:</strong> A web server is not just a process listening on port 80 or 443. It is an operational boundary between clients and applications that must be configured for availability, security, predictable routing, performance, and maintainability.</p>\n<p><strong>Next module: Module 29 — Linux Automation &amp; Configuration Management</strong> — automating server provisioning, package installation, users, services, Nginx, security settings, and deployments through Bash, Ansible, and Infrastructure as Code.</p>\n",
+      "headings": [
+        {
+          "id": "theory-21-final-capstone-production-web-server-on-aws-ec2",
+          "label": "21. Final capstone — Production Web Server on AWS EC2",
+          "depth": 2
+        },
+        {
+          "id": "theory-project-goal",
+          "label": "Project goal",
+          "depth": 3
+        },
+        {
+          "id": "theory-reference-architecture",
+          "label": "Reference architecture",
+          "depth": 3
+        },
+        {
+          "id": "theory-required-project-deliverables",
+          "label": "Required project deliverables",
+          "depth": 3
+        },
+        {
+          "id": "theory-final-production-checklist",
+          "label": "Final production checklist",
+          "depth": 3
+        }
+      ]
+    }
+  }
+}

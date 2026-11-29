@@ -1,0 +1,1178 @@
+{
+  "parts": [
+    {
+      "id": "troubleshooting-masterclass",
+      "title": "Linux Administration Masterclass",
+      "topics": [
+        {
+          "route": "troubleshooting/masterclass/overview",
+          "title": "Linux Administration Masterclass — Module 27: Linux Troubleshooting",
+          "minutes": 2
+        },
+        {
+          "route": "troubleshooting/masterclass/objectives",
+          "title": "Module 27 syllabus",
+          "minutes": 2
+        },
+        {
+          "route": "troubleshooting/masterclass/chapter-1",
+          "title": "1. What is troubleshooting?",
+          "minutes": 2
+        },
+        {
+          "route": "troubleshooting/masterclass/chapter-2",
+          "title": "2. The professional Linux troubleshooting methodology",
+          "minutes": 3
+        },
+        {
+          "route": "troubleshooting/masterclass/chapter-3",
+          "title": "3. The first five minutes: Initial system health checks",
+          "minutes": 2
+        },
+        {
+          "route": "troubleshooting/masterclass/chapter-4",
+          "title": "4. CPU troubleshooting",
+          "minutes": 2
+        },
+        {
+          "route": "troubleshooting/masterclass/chapter-5",
+          "title": "5. Memory, swap, and OOM troubleshooting",
+          "minutes": 2
+        },
+        {
+          "route": "troubleshooting/masterclass/chapter-6",
+          "title": "6. Disk and filesystem troubleshooting",
+          "minutes": 2
+        },
+        {
+          "route": "troubleshooting/masterclass/chapter-7",
+          "title": "7. Process troubleshooting",
+          "minutes": 2
+        },
+        {
+          "route": "troubleshooting/masterclass/chapter-8",
+          "title": "8. systemd service troubleshooting",
+          "minutes": 2
+        },
+        {
+          "route": "troubleshooting/masterclass/chapter-9",
+          "title": "9. Network troubleshooting — Layer-by-layer diagnosis",
+          "minutes": 3
+        },
+        {
+          "route": "troubleshooting/masterclass/chapter-10",
+          "title": "10. SSH troubleshooting",
+          "minutes": 2
+        },
+        {
+          "route": "troubleshooting/masterclass/chapter-11",
+          "title": "11. Filesystem and permission troubleshooting",
+          "minutes": 2
+        },
+        {
+          "route": "troubleshooting/masterclass/chapter-12",
+          "title": "12. Boot and kernel troubleshooting",
+          "minutes": 2
+        },
+        {
+          "route": "troubleshooting/masterclass/chapter-13",
+          "title": "13. Application troubleshooting — Nginx, Python, and databases",
+          "minutes": 2
+        },
+        {
+          "route": "troubleshooting/masterclass/chapter-14",
+          "title": "14. Docker troubleshooting",
+          "minutes": 2
+        },
+        {
+          "route": "troubleshooting/masterclass/chapter-15",
+          "title": "15. Kubernetes troubleshooting",
+          "minutes": 2
+        },
+        {
+          "route": "troubleshooting/masterclass/chapter-16",
+          "title": "16. AWS EC2 troubleshooting",
+          "minutes": 3
+        },
+        {
+          "route": "troubleshooting/masterclass/chapter-17",
+          "title": "17. Production incident management",
+          "minutes": 2
+        },
+        {
+          "route": "troubleshooting/masterclass/chapter-18",
+          "title": "18. Root cause analysis (RCA)",
+          "minutes": 3
+        },
+        {
+          "route": "troubleshooting/masterclass/chapter-19",
+          "title": "19. Interactive production incident practice",
+          "minutes": 1
+        },
+        {
+          "route": "troubleshooting/masterclass/chapter-20",
+          "title": "20. Automated Linux troubleshooting report",
+          "minutes": 2
+        },
+        {
+          "route": "troubleshooting/masterclass/chapter-21",
+          "title": "21. Hands-on Linux troubleshooting labs",
+          "minutes": 2
+        },
+        {
+          "route": "troubleshooting/masterclass/chapter-22",
+          "title": "22. Linux troubleshooting interview questions",
+          "minutes": 2
+        },
+        {
+          "route": "troubleshooting/masterclass/chapter-23",
+          "title": "23. Essential Linux troubleshooting command reference",
+          "minutes": 2
+        },
+        {
+          "route": "troubleshooting/masterclass/chapter-24",
+          "title": "24. Final capstone — Investigate a complete production outage",
+          "minutes": 3
+        }
+      ]
+    }
+  ],
+  "pages": {
+    "troubleshooting/masterclass/overview": {
+      "markdown": "# Linux Administration Masterclass — Module 27: Linux Troubleshooting\n\nBeginner → Intermediate → Advanced → Production DevOps / Cloud / SRE\n\n**Linux Troubleshooting** is the systematic process of identifying, investigating, diagnosing, resolving, and preventing problems affecting Linux operating systems, applications, services, networks, storage, and infrastructure.\n\nThis module brings together everything learned in Modules 1–26.\n\nIn earlier modules, you learned commands such as `top`, `journalctl`, `systemctl`, `ss`, `df`, `free`, `iostat`, and `tcpdump`.\n\nIn **Module 27**, the focus changes from *how to use a command* to **how to identify which command you need, interpret its output, prove the root cause, and safely restore production service**.\n\nConsider a real incident:\n\n> An application hosted on AWS EC2 was working yesterday. After a GitHub Actions deployment, users began receiving HTTP 502 errors. The EC2 instance is running, Docker is installed, and GitHub Actions reports success.\n\nA beginner may restart Docker or reboot EC2.\n\nAn experienced engineer investigates the entire request path, identifies which component is failing, and verifies whether the deployment actually produced a healthy application.\n\nThat is the skill this module develops.\n\n## Learning objectives\n\nAfter completing Module 27, you should be able to:\n\n- Diagnose Linux problems using a structured investigation process.\n- Separate symptoms, causes, and contributing factors.\n- Troubleshoot CPU, memory, disk, network, and service failures.\n- Investigate boot failures and kernel problems.\n- Diagnose SSH and Linux permission errors.\n- Troubleshoot Docker and Kubernetes workloads.\n- Investigate EC2 connectivity and AWS infrastructure failures.\n- Correlate logs, metrics, deployments, and system changes.\n- Recover services without unnecessary data loss or downtime.\n- Create production incident runbooks and root cause analysis reports.",
+      "html": "<h3 id=\"theory-linux-administration-masterclass-module-27-linux-troubleshooting\">Linux Administration Masterclass — Module 27: Linux Troubleshooting</h3><p>Beginner → Intermediate → Advanced → Production DevOps / Cloud / SRE</p>\n<p><strong>Linux Troubleshooting</strong> is the systematic process of identifying, investigating, diagnosing, resolving, and preventing problems affecting Linux operating systems, applications, services, networks, storage, and infrastructure.</p>\n<p>This module brings together everything learned in Modules 1–26.</p>\n<p>In earlier modules, you learned commands such as <code>top</code>, <code>journalctl</code>, <code>systemctl</code>, <code>ss</code>, <code>df</code>, <code>free</code>, <code>iostat</code>, and <code>tcpdump</code>.</p>\n<p>In <strong>Module 27</strong>, the focus changes from <em>how to use a command</em> to <strong>how to identify which command you need, interpret its output, prove the root cause, and safely restore production service</strong>.</p>\n<p>Consider a real incident:</p>\n<blockquote>\n<p>An application hosted on AWS EC2 was working yesterday. After a GitHub Actions deployment, users began receiving HTTP 502 errors. The EC2 instance is running, Docker is installed, and GitHub Actions reports success.</p>\n</blockquote>\n<p>A beginner may restart Docker or reboot EC2.</p>\n<p>An experienced engineer investigates the entire request path, identifies which component is failing, and verifies whether the deployment actually produced a healthy application.</p>\n<p>That is the skill this module develops.</p>\n<h4 id=\"theory-learning-objectives\">Learning objectives</h4><p>After completing Module 27, you should be able to:</p>\n<ul>\n<li>Diagnose Linux problems using a structured investigation process.</li>\n<li>Separate symptoms, causes, and contributing factors.</li>\n<li>Troubleshoot CPU, memory, disk, network, and service failures.</li>\n<li>Investigate boot failures and kernel problems.</li>\n<li>Diagnose SSH and Linux permission errors.</li>\n<li>Troubleshoot Docker and Kubernetes workloads.</li>\n<li>Investigate EC2 connectivity and AWS infrastructure failures.</li>\n<li>Correlate logs, metrics, deployments, and system changes.</li>\n<li>Recover services without unnecessary data loss or downtime.</li>\n<li>Create production incident runbooks and root cause analysis reports.</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-linux-administration-masterclass-module-27-linux-troubleshooting",
+          "label": "Linux Administration Masterclass — Module 27: Linux Troubleshooting",
+          "depth": 1
+        },
+        {
+          "id": "theory-learning-objectives",
+          "label": "Learning objectives",
+          "depth": 2
+        }
+      ]
+    },
+    "troubleshooting/masterclass/objectives": {
+      "markdown": "## Module 27 syllabus\n\n| Section | Topic                           | Practical outcome                                |\n| ------- | ------------------------------- | ------------------------------------------------ |\n| 1       | Troubleshooting fundamentals    | Develop investigation methodology                |\n| 2       | Linux diagnostic workflow       | Identify the failing layer                       |\n| 3       | System health                   | Establish a reliable baseline                    |\n| 4       | CPU troubleshooting             | Diagnose CPU saturation                          |\n| 5       | Memory troubleshooting          | Investigate leaks, swap, and OOM                 |\n| 6       | Disk troubleshooting            | Diagnose capacity and I/O issues                 |\n| 7       | Process troubleshooting         | Investigate stuck or crashed processes           |\n| 8       | Service troubleshooting         | Diagnose systemd failures                        |\n| 9       | Networking troubleshooting      | Isolate DNS, TCP, routing, and firewall problems |\n| 10      | SSH troubleshooting             | Restore remote access                            |\n| 11      | Filesystem and permissions      | Investigate access failures                      |\n| 12      | Boot and kernel troubleshooting | Recover startup failures                         |\n| 13      | Application troubleshooting     | Diagnose Nginx, Python, and databases            |\n| 14      | Docker troubleshooting          | Investigate containers and images                |\n| 15      | Kubernetes troubleshooting      | Diagnose Pods, Services, and networking          |\n| 16      | AWS EC2 troubleshooting         | Correlate host and cloud infrastructure          |\n| 17      | Incident management             | Coordinate production recovery                   |\n| 18      | Root cause analysis             | Document and prevent recurrence                  |\n| 19      | Hands-on labs                   | Practice real incidents                          |\n| 20      | Interviews and capstone         | Demonstrate production readiness                 |",
+      "html": "<h3 id=\"theory-module-27-syllabus\">Module 27 syllabus</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Section</th>\n<th>Topic</th>\n<th>Practical outcome</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>1</td>\n<td>Troubleshooting fundamentals</td>\n<td>Develop investigation methodology</td>\n</tr>\n<tr>\n<td>2</td>\n<td>Linux diagnostic workflow</td>\n<td>Identify the failing layer</td>\n</tr>\n<tr>\n<td>3</td>\n<td>System health</td>\n<td>Establish a reliable baseline</td>\n</tr>\n<tr>\n<td>4</td>\n<td>CPU troubleshooting</td>\n<td>Diagnose CPU saturation</td>\n</tr>\n<tr>\n<td>5</td>\n<td>Memory troubleshooting</td>\n<td>Investigate leaks, swap, and OOM</td>\n</tr>\n<tr>\n<td>6</td>\n<td>Disk troubleshooting</td>\n<td>Diagnose capacity and I/O issues</td>\n</tr>\n<tr>\n<td>7</td>\n<td>Process troubleshooting</td>\n<td>Investigate stuck or crashed processes</td>\n</tr>\n<tr>\n<td>8</td>\n<td>Service troubleshooting</td>\n<td>Diagnose systemd failures</td>\n</tr>\n<tr>\n<td>9</td>\n<td>Networking troubleshooting</td>\n<td>Isolate DNS, TCP, routing, and firewall problems</td>\n</tr>\n<tr>\n<td>10</td>\n<td>SSH troubleshooting</td>\n<td>Restore remote access</td>\n</tr>\n<tr>\n<td>11</td>\n<td>Filesystem and permissions</td>\n<td>Investigate access failures</td>\n</tr>\n<tr>\n<td>12</td>\n<td>Boot and kernel troubleshooting</td>\n<td>Recover startup failures</td>\n</tr>\n<tr>\n<td>13</td>\n<td>Application troubleshooting</td>\n<td>Diagnose Nginx, Python, and databases</td>\n</tr>\n<tr>\n<td>14</td>\n<td>Docker troubleshooting</td>\n<td>Investigate containers and images</td>\n</tr>\n<tr>\n<td>15</td>\n<td>Kubernetes troubleshooting</td>\n<td>Diagnose Pods, Services, and networking</td>\n</tr>\n<tr>\n<td>16</td>\n<td>AWS EC2 troubleshooting</td>\n<td>Correlate host and cloud infrastructure</td>\n</tr>\n<tr>\n<td>17</td>\n<td>Incident management</td>\n<td>Coordinate production recovery</td>\n</tr>\n<tr>\n<td>18</td>\n<td>Root cause analysis</td>\n<td>Document and prevent recurrence</td>\n</tr>\n<tr>\n<td>19</td>\n<td>Hands-on labs</td>\n<td>Practice real incidents</td>\n</tr>\n<tr>\n<td>20</td>\n<td>Interviews and capstone</td>\n<td>Demonstrate production readiness</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-module-27-syllabus",
+          "label": "Module 27 syllabus",
+          "depth": 2
+        }
+      ]
+    },
+    "troubleshooting/masterclass/chapter-1": {
+      "markdown": "## 1. What is troubleshooting?\n\nTroubleshooting is an evidence-based process for determining why a system is not behaving as expected.\n\nA problem can have several layers.\n\nFor example, a website may fail because:\n\n- The domain resolves to the wrong IP address.\n- A security group blocks TCP 443.\n- Nginx is stopped.\n- Nginx cannot connect to the backend.\n- The Python application crashed.\n- Database authentication failed.\n- The database disk is full.\n\nAll of these can produce a similar user-visible symptom: the website is unavailable.\n\n### 1.1 Symptom vs root cause\n\n| Concept             | Meaning                                     | Example                                       |\n| ------------------- | ------------------------------------------- | --------------------------------------------- |\n| Symptom             | What is observed                            | HTTP 502 response                             |\n| Immediate cause     | Mechanism producing the symptom             | Reverse proxy cannot reach backend            |\n| Root cause          | Underlying problem that requires correction | Deployment started backend on wrong port      |\n| Contributing factor | Condition increasing impact or likelihood   | Missing deployment readiness check            |\n| Remediation         | Action restoring the service                | Correct port configuration and redeploy       |\n| Prevention          | Control reducing recurrence                 | Automated configuration and health validation |\n\n### 1.2 Why random commands are dangerous\n\nImagine:\n\n```\nWebsite unavailable\n       |\n       v\nRestart Nginx\n       |\n       v\nRestart Docker\n       |\n       v\nReboot EC2\n       |\n       v\nDelete container\n       |\n       v\nStill unavailable\n```\n\nThis approach can:\n\n- Increase downtime.\n- Destroy volatile diagnostic evidence.\n- Interrupt unrelated applications.\n- Introduce additional failures.\n- Conceal the original cause.\n- Cause data loss if stateful resources are handled incorrectly.\n\n**Rule: Diagnose before changing. When immediate mitigation is necessary, preserve the evidence you reasonably can and document the change.**",
+      "html": "<h3 id=\"theory-1-what-is-troubleshooting\">1. What is troubleshooting?</h3><p>Troubleshooting is an evidence-based process for determining why a system is not behaving as expected.</p>\n<p>A problem can have several layers.</p>\n<p>For example, a website may fail because:</p>\n<ul>\n<li>The domain resolves to the wrong IP address.</li>\n<li>A security group blocks TCP 443.</li>\n<li>Nginx is stopped.</li>\n<li>Nginx cannot connect to the backend.</li>\n<li>The Python application crashed.</li>\n<li>Database authentication failed.</li>\n<li>The database disk is full.</li>\n</ul>\n<p>All of these can produce a similar user-visible symptom: the website is unavailable.</p>\n<h4 id=\"theory-1-1-symptom-vs-root-cause\">1.1 Symptom vs root cause</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Concept</th>\n<th>Meaning</th>\n<th>Example</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Symptom</td>\n<td>What is observed</td>\n<td>HTTP 502 response</td>\n</tr>\n<tr>\n<td>Immediate cause</td>\n<td>Mechanism producing the symptom</td>\n<td>Reverse proxy cannot reach backend</td>\n</tr>\n<tr>\n<td>Root cause</td>\n<td>Underlying problem that requires correction</td>\n<td>Deployment started backend on wrong port</td>\n</tr>\n<tr>\n<td>Contributing factor</td>\n<td>Condition increasing impact or likelihood</td>\n<td>Missing deployment readiness check</td>\n</tr>\n<tr>\n<td>Remediation</td>\n<td>Action restoring the service</td>\n<td>Correct port configuration and redeploy</td>\n</tr>\n<tr>\n<td>Prevention</td>\n<td>Control reducing recurrence</td>\n<td>Automated configuration and health validation</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-1-2-why-random-commands-are-dangerous\">1.2 Why random commands are dangerous</h4><p>Imagine:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Website unavailable\n       |\n       v\nRestart Nginx\n       |\n       v\nRestart Docker\n       |\n       v\nReboot EC2\n       |\n       v\nDelete container\n       |\n       v\nStill unavailable\n</code></pre></figure>\n<p>This approach can:</p>\n<ul>\n<li>Increase downtime.</li>\n<li>Destroy volatile diagnostic evidence.</li>\n<li>Interrupt unrelated applications.</li>\n<li>Introduce additional failures.</li>\n<li>Conceal the original cause.</li>\n<li>Cause data loss if stateful resources are handled incorrectly.</li>\n</ul>\n<p><strong>Rule: Diagnose before changing. When immediate mitigation is necessary, preserve the evidence you reasonably can and document the change.</strong></p>\n",
+      "headings": [
+        {
+          "id": "theory-1-what-is-troubleshooting",
+          "label": "1. What is troubleshooting?",
+          "depth": 2
+        },
+        {
+          "id": "theory-1-1-symptom-vs-root-cause",
+          "label": "1.1 Symptom vs root cause",
+          "depth": 3
+        },
+        {
+          "id": "theory-1-2-why-random-commands-are-dangerous",
+          "label": "1.2 Why random commands are dangerous",
+          "depth": 3
+        }
+      ]
+    },
+    "troubleshooting/masterclass/chapter-2": {
+      "markdown": "## 2. The professional Linux troubleshooting methodology\n\nA good troubleshooting process is repeatable.\n\n1\n\nIdentify the symptom\n\nWhat failed? Who is affected? When did it begin?\n\n2\n\nDefine the scope\n\nOne process, one host, a subnet, or the entire service?\n\n3\n\nCollect evidence\n\nMetrics, logs, status, configuration and recent changes\n\n4\n\nIdentify the failing layer\n\nApplication, process, OS, network, storage or infrastructure\n\n5\n\nForm a hypothesis\n\nChoose an explanation that fits the observations\n\n6\n\nTest the hypothesis\n\nRun a targeted, minimally invasive diagnostic\n\n7\n\nMitigate and fix\n\nRestore service using the safest effective action\n\n8\n\nVerify recovery\n\nCheck the original symptom and all important dependencies\n\n9\n\nPrevent recurrence\n\nDocument RCA, add tests, monitoring and controls\n\n### 2.1 Ask the right questions\n\nWhen an incident occurs, establish:\n\n1. **What changed?** Deployment, configuration, kernel update, DNS, security group, secrets, or workload?\n2. **When did the failure begin?** Compare timestamps across systems.\n3. **Who is affected?** All users, one region, one host, or one endpoint?\n4. **What still works?** DNS resolution, TCP connection, localhost health check, application process?\n5. **Is the failure reproducible?** Always, intermittently, or only under load?\n6. **What is the business impact?** Full outage, degraded performance, or a noncritical background job?\n7. **What is the safest mitigation?** Rollback, restart, failover, capacity increase, or configuration repair?\n\n### 2.2 Golden rule: Change one variable at a time\n\nSuppose an application cannot connect to PostgreSQL.\n\nDon't simultaneously modify:\n\n```\nSecurity group\nHost firewall\nPostgreSQL configuration\nDatabase password\nApplication environment\n```\n\nYou won't know which change fixed the problem, and you may introduce security weaknesses.\n\nInstead, test connectivity, identify the failing layer, and make the smallest justified change.\n\n### 2.3 Evidence hierarchy\n\nUse multiple independent signals.\n\n| Evidence                | Example                             | Limitation                      |\n| ----------------------- | ----------------------------------- | ------------------------------- |\n| User symptom            | Website returns HTTP 502            | Doesn't identify backend cause  |\n| Metrics                 | Error rate increased at 10:15       | Doesn't always explain why      |\n| Logs                    | Database connection refused         | May be a consequence            |\n| Process state           | Backend not running                 | Doesn't explain original exit   |\n| Configuration           | Wrong database hostname             | Can establish a plausible cause |\n| Change history          | Deployment modified hostname        | Helps connect cause to event    |\n| Controlled verification | Correcting hostname restores health | Stronger causal evidence        |\n\nDo not confuse correlation with causation.",
+      "html": "<h3 id=\"theory-2-the-professional-linux-troubleshooting-methodology\">2. The professional Linux troubleshooting methodology</h3><p>A good troubleshooting process is repeatable.</p>\n<p>1</p>\n<p>Identify the symptom</p>\n<p>What failed? Who is affected? When did it begin?</p>\n<p>2</p>\n<p>Define the scope</p>\n<p>One process, one host, a subnet, or the entire service?</p>\n<p>3</p>\n<p>Collect evidence</p>\n<p>Metrics, logs, status, configuration and recent changes</p>\n<p>4</p>\n<p>Identify the failing layer</p>\n<p>Application, process, OS, network, storage or infrastructure</p>\n<p>5</p>\n<p>Form a hypothesis</p>\n<p>Choose an explanation that fits the observations</p>\n<p>6</p>\n<p>Test the hypothesis</p>\n<p>Run a targeted, minimally invasive diagnostic</p>\n<p>7</p>\n<p>Mitigate and fix</p>\n<p>Restore service using the safest effective action</p>\n<p>8</p>\n<p>Verify recovery</p>\n<p>Check the original symptom and all important dependencies</p>\n<p>9</p>\n<p>Prevent recurrence</p>\n<p>Document RCA, add tests, monitoring and controls</p>\n<h4 id=\"theory-2-1-ask-the-right-questions\">2.1 Ask the right questions</h4><p>When an incident occurs, establish:</p>\n<ol>\n<li><strong>What changed?</strong> Deployment, configuration, kernel update, DNS, security group, secrets, or workload?</li>\n<li><strong>When did the failure begin?</strong> Compare timestamps across systems.</li>\n<li><strong>Who is affected?</strong> All users, one region, one host, or one endpoint?</li>\n<li><strong>What still works?</strong> DNS resolution, TCP connection, localhost health check, application process?</li>\n<li><strong>Is the failure reproducible?</strong> Always, intermittently, or only under load?</li>\n<li><strong>What is the business impact?</strong> Full outage, degraded performance, or a noncritical background job?</li>\n<li><strong>What is the safest mitigation?</strong> Rollback, restart, failover, capacity increase, or configuration repair?</li>\n</ol>\n<h4 id=\"theory-2-2-golden-rule-change-one-variable-at-a-time\">2.2 Golden rule: Change one variable at a time</h4><p>Suppose an application cannot connect to PostgreSQL.</p>\n<p>Don&#39;t simultaneously modify:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Security group\nHost firewall\nPostgreSQL configuration\nDatabase password\nApplication environment\n</code></pre></figure>\n<p>You won&#39;t know which change fixed the problem, and you may introduce security weaknesses.</p>\n<p>Instead, test connectivity, identify the failing layer, and make the smallest justified change.</p>\n<h4 id=\"theory-2-3-evidence-hierarchy\">2.3 Evidence hierarchy</h4><p>Use multiple independent signals.</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Evidence</th>\n<th>Example</th>\n<th>Limitation</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>User symptom</td>\n<td>Website returns HTTP 502</td>\n<td>Doesn&#39;t identify backend cause</td>\n</tr>\n<tr>\n<td>Metrics</td>\n<td>Error rate increased at 10:15</td>\n<td>Doesn&#39;t always explain why</td>\n</tr>\n<tr>\n<td>Logs</td>\n<td>Database connection refused</td>\n<td>May be a consequence</td>\n</tr>\n<tr>\n<td>Process state</td>\n<td>Backend not running</td>\n<td>Doesn&#39;t explain original exit</td>\n</tr>\n<tr>\n<td>Configuration</td>\n<td>Wrong database hostname</td>\n<td>Can establish a plausible cause</td>\n</tr>\n<tr>\n<td>Change history</td>\n<td>Deployment modified hostname</td>\n<td>Helps connect cause to event</td>\n</tr>\n<tr>\n<td>Controlled verification</td>\n<td>Correcting hostname restores health</td>\n<td>Stronger causal evidence</td>\n</tr>\n</tbody></table>\n</div>\n<p>Do not confuse correlation with causation.</p>\n",
+      "headings": [
+        {
+          "id": "theory-2-the-professional-linux-troubleshooting-methodology",
+          "label": "2. The professional Linux troubleshooting methodology",
+          "depth": 2
+        },
+        {
+          "id": "theory-2-1-ask-the-right-questions",
+          "label": "2.1 Ask the right questions",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-2-golden-rule-change-one-variable-at-a-time",
+          "label": "2.2 Golden rule: Change one variable at a time",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-3-evidence-hierarchy",
+          "label": "2.3 Evidence hierarchy",
+          "depth": 3
+        }
+      ]
+    },
+    "troubleshooting/masterclass/chapter-3": {
+      "markdown": "## 3. The first five minutes: Initial system health checks\n\nThese commands help establish a broad picture of a Linux host.\n\n### 3.1 Identify the machine\n\n```\nhostnamectl\n```\n\n```\nuname -r\n```\n\n```\nuptime\n```\n\nCheck the current time:\n\n```\ndate -Is\n```\n\nCorrect timestamps are essential when correlating logs and deployments.\n\n### 3.2 CPU health\n\n```\ntop\n```\n\n```\nuptime\n```\n\n```\nnproc\n```\n\n### 3.3 Memory health\n\n```\nfree -h\n```\n\n```\nvmstat 1 5\n```\n\n### 3.4 Storage health\n\n```\ndf -h\n```\n\n```\ndf -i\n```\n\n```\nlsblk -f\n```\n\n### 3.5 Network health\n\n```\nip -br addr\n```\n\n```\nip route\n```\n\n```\nsudo ss -tulnp\n```\n\n### 3.6 Service health\n\n```\nsystemctl --failed\n```\n\n```\nsystemctl status nginx\n```\n\n### 3.7 Recent logs\n\n```\nsudo journalctl -b -p warning -n 100 --no-pager\n```\n\n### 3.8 Interpret results together\n\n| Observation            | What to investigate                           |\n| ---------------------- | --------------------------------------------- |\n| High load average      | CPU runnable tasks and uninterruptible waits  |\n| Low MemAvailable       | Memory pressure and reclaim                   |\n| Sustained swap in/out  | Active paging                                 |\n| Filesystem full        | Capacity and inode exhaustion                 |\n| High disk latency      | Storage queueing and backend limits           |\n| Service failed         | Unit configuration and application logs       |\n| Listening port missing | Application startup or binding configuration  |\n| Kernel errors          | Driver, filesystem, OOM, or hardware problems |\n| DNS failure            | Resolver, routing, firewall, or upstream DNS  |\n\nA healthy `systemctl` status or successful SSH login is not enough to declare the application healthy.",
+      "html": "<h3 id=\"theory-3-the-first-five-minutes-initial-system-health-checks\">3. The first five minutes: Initial system health checks</h3><p>These commands help establish a broad picture of a Linux host.</p>\n<h4 id=\"theory-3-1-identify-the-machine\">3.1 Identify the machine</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>hostnamectl\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>uname -r\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>uptime\n</code></pre></figure>\n<p>Check the current time:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>date -Is\n</code></pre></figure>\n<p>Correct timestamps are essential when correlating logs and deployments.</p>\n<h4 id=\"theory-3-2-cpu-health\">3.2 CPU health</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>top\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>uptime\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>nproc\n</code></pre></figure>\n<h4 id=\"theory-3-3-memory-health\">3.3 Memory health</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>free -h\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>vmstat 1 5\n</code></pre></figure>\n<h4 id=\"theory-3-4-storage-health\">3.4 Storage health</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>df -h\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>df -i\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsblk -f\n</code></pre></figure>\n<h4 id=\"theory-3-5-network-health\">3.5 Network health</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ip -br addr\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ip route\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ss -tulnp\n</code></pre></figure>\n<h4 id=\"theory-3-6-service-health\">3.6 Service health</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl --failed\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl status nginx\n</code></pre></figure>\n<h4 id=\"theory-3-7-recent-logs\">3.7 Recent logs</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -b -p warning -n 100 --no-pager\n</code></pre></figure>\n<h4 id=\"theory-3-8-interpret-results-together\">3.8 Interpret results together</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Observation</th>\n<th>What to investigate</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>High load average</td>\n<td>CPU runnable tasks and uninterruptible waits</td>\n</tr>\n<tr>\n<td>Low MemAvailable</td>\n<td>Memory pressure and reclaim</td>\n</tr>\n<tr>\n<td>Sustained swap in/out</td>\n<td>Active paging</td>\n</tr>\n<tr>\n<td>Filesystem full</td>\n<td>Capacity and inode exhaustion</td>\n</tr>\n<tr>\n<td>High disk latency</td>\n<td>Storage queueing and backend limits</td>\n</tr>\n<tr>\n<td>Service failed</td>\n<td>Unit configuration and application logs</td>\n</tr>\n<tr>\n<td>Listening port missing</td>\n<td>Application startup or binding configuration</td>\n</tr>\n<tr>\n<td>Kernel errors</td>\n<td>Driver, filesystem, OOM, or hardware problems</td>\n</tr>\n<tr>\n<td>DNS failure</td>\n<td>Resolver, routing, firewall, or upstream DNS</td>\n</tr>\n</tbody></table>\n</div>\n<p>A healthy <code>systemctl</code> status or successful SSH login is not enough to declare the application healthy.</p>\n",
+      "headings": [
+        {
+          "id": "theory-3-the-first-five-minutes-initial-system-health-checks",
+          "label": "3. The first five minutes: Initial system health checks",
+          "depth": 2
+        },
+        {
+          "id": "theory-3-1-identify-the-machine",
+          "label": "3.1 Identify the machine",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-2-cpu-health",
+          "label": "3.2 CPU health",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-3-memory-health",
+          "label": "3.3 Memory health",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-4-storage-health",
+          "label": "3.4 Storage health",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-5-network-health",
+          "label": "3.5 Network health",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-6-service-health",
+          "label": "3.6 Service health",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-7-recent-logs",
+          "label": "3.7 Recent logs",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-8-interpret-results-together",
+          "label": "3.8 Interpret results together",
+          "depth": 3
+        }
+      ]
+    },
+    "troubleshooting/masterclass/chapter-4": {
+      "markdown": "## 4. CPU troubleshooting\n\n### Scenario: Server becomes slow during high traffic\n\nUsers report:\n\n```\nWebsite response time: 4 seconds\nCPU utilization: 96%\n```\n\n### Step 1 — Check CPU and load\n\n```\nuptime\nnproc\n```\n\nExample:\n\n```\nload average: 8.2, 7.5, 6.8\n```\n\nIf the host has two logical CPUs, this suggests investigating substantial demand or uninterruptible tasks. Load average is not itself CPU utilization.\n\n### Step 2 — Identify high-CPU processes\n\n```\nps aux --sort=-%cpu | head -n 11\n```\n\nUse live monitoring:\n\n```\ntop\n```\n\n### Step 3 — Inspect per-CPU utilization\n\nIf `sysstat` is installed:\n\n```\nmpstat -P ALL 1 5\n```\n\nThis helps distinguish one saturated CPU from broadly distributed load.\n\n### Step 4 — Inspect a specific process\n\n```\npidstat -u -p 1234 1 5\n```\n\nReplace `1234` with the real PID.\n\n### Step 5 — Check CPU pressure\n\n```\ncat /proc/pressure/cpu\n```\n\nOn supported kernels, this provides scheduling pressure information.\n\n### Root-cause possibilities\n\n| Evidence                       | Possible explanation                     |\n| ------------------------------ | ---------------------------------------- |\n| One Python process at high CPU | Expensive code path or loop              |\n| Multiple workers consuming CPU | High concurrency or request volume       |\n| High system CPU time           | Kernel, syscall, or networking overhead  |\n| High steal time                | Virtualization-related CPU contention    |\n| High load but low CPU usage    | Uninterruptible waits, often I/O-related |\n| Container throttling           | CPU quota too restrictive                |\n\n### Remediation\n\nDepending on verified cause:\n\n- Optimize inefficient code.\n- Adjust application concurrency.\n- Add suitable horizontal capacity.\n- Increase CPU capacity where justified.\n- Move expensive background workloads to separate workers.\n- Adjust cgroup limits based on measurements.\n\n**Do not kill a high-CPU process without determining its role and the impact of termination.**\n\n### Verification\n\nConfirm CPU pressure decreases **and** application latency and error rates improve.",
+      "html": "<h3 id=\"theory-4-cpu-troubleshooting\">4. CPU troubleshooting</h3><h4 id=\"theory-scenario-server-becomes-slow-during-high-traffic\">Scenario: Server becomes slow during high traffic</h4><p>Users report:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Website response time: 4 seconds\nCPU utilization: 96%\n</code></pre></figure>\n<h4 id=\"theory-step-1-check-cpu-and-load\">Step 1 — Check CPU and load</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>uptime\nnproc\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>load average: 8.2, 7.5, 6.8\n</code></pre></figure>\n<p>If the host has two logical CPUs, this suggests investigating substantial demand or uninterruptible tasks. Load average is not itself CPU utilization.</p>\n<h4 id=\"theory-step-2-identify-high-cpu-processes\">Step 2 — Identify high-CPU processes</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ps aux --sort=-%cpu | head -n 11\n</code></pre></figure>\n<p>Use live monitoring:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>top\n</code></pre></figure>\n<h4 id=\"theory-step-3-inspect-per-cpu-utilization\">Step 3 — Inspect per-CPU utilization</h4><p>If <code>sysstat</code> is installed:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>mpstat -P ALL 1 5\n</code></pre></figure>\n<p>This helps distinguish one saturated CPU from broadly distributed load.</p>\n<h4 id=\"theory-step-4-inspect-a-specific-process\">Step 4 — Inspect a specific process</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>pidstat -u -p 1234 1 5\n</code></pre></figure>\n<p>Replace <code>1234</code> with the real PID.</p>\n<h4 id=\"theory-step-5-check-cpu-pressure\">Step 5 — Check CPU pressure</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /proc/pressure/cpu\n</code></pre></figure>\n<p>On supported kernels, this provides scheduling pressure information.</p>\n<h4 id=\"theory-root-cause-possibilities\">Root-cause possibilities</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Evidence</th>\n<th>Possible explanation</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>One Python process at high CPU</td>\n<td>Expensive code path or loop</td>\n</tr>\n<tr>\n<td>Multiple workers consuming CPU</td>\n<td>High concurrency or request volume</td>\n</tr>\n<tr>\n<td>High system CPU time</td>\n<td>Kernel, syscall, or networking overhead</td>\n</tr>\n<tr>\n<td>High steal time</td>\n<td>Virtualization-related CPU contention</td>\n</tr>\n<tr>\n<td>High load but low CPU usage</td>\n<td>Uninterruptible waits, often I/O-related</td>\n</tr>\n<tr>\n<td>Container throttling</td>\n<td>CPU quota too restrictive</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-remediation\">Remediation</h4><p>Depending on verified cause:</p>\n<ul>\n<li>Optimize inefficient code.</li>\n<li>Adjust application concurrency.</li>\n<li>Add suitable horizontal capacity.</li>\n<li>Increase CPU capacity where justified.</li>\n<li>Move expensive background workloads to separate workers.</li>\n<li>Adjust cgroup limits based on measurements.</li>\n</ul>\n<p><strong>Do not kill a high-CPU process without determining its role and the impact of termination.</strong></p>\n<h4 id=\"theory-verification\">Verification</h4><p>Confirm CPU pressure decreases <strong>and</strong> application latency and error rates improve.</p>\n",
+      "headings": [
+        {
+          "id": "theory-4-cpu-troubleshooting",
+          "label": "4. CPU troubleshooting",
+          "depth": 2
+        },
+        {
+          "id": "theory-scenario-server-becomes-slow-during-high-traffic",
+          "label": "Scenario: Server becomes slow during high traffic",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-1-check-cpu-and-load",
+          "label": "Step 1 — Check CPU and load",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-2-identify-high-cpu-processes",
+          "label": "Step 2 — Identify high-CPU processes",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-3-inspect-per-cpu-utilization",
+          "label": "Step 3 — Inspect per-CPU utilization",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-4-inspect-a-specific-process",
+          "label": "Step 4 — Inspect a specific process",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-5-check-cpu-pressure",
+          "label": "Step 5 — Check CPU pressure",
+          "depth": 3
+        },
+        {
+          "id": "theory-root-cause-possibilities",
+          "label": "Root-cause possibilities",
+          "depth": 3
+        },
+        {
+          "id": "theory-remediation",
+          "label": "Remediation",
+          "depth": 3
+        },
+        {
+          "id": "theory-verification",
+          "label": "Verification",
+          "depth": 3
+        }
+      ]
+    },
+    "troubleshooting/masterclass/chapter-5": {
+      "markdown": "## 5. Memory, swap, and OOM troubleshooting\n\n### Scenario: Python application unexpectedly disappears\n\nAn application process stops without a normal Python exception.\n\n### Step 1 — Inspect memory\n\n```\nfree -h\n```\n\nPay particular attention to `available`, rather than treating `free` as the only usable memory.\n\n### Step 2 — Monitor swap activity\n\n```\nvmstat 1 5\n```\n\nInspect `si` and `so`.\n\nContinuous significant swap activity alongside rising latency can indicate memory pressure.\n\n### Step 3 — Inspect OOM records\n\n```\nsudo journalctl -k -b |\ngrep -Ei 'out of memory|oom|killed process'\n```\n\n### Step 4 — Identify memory-heavy processes\n\n```\nps aux --sort=-rss | head -n 11\n```\n\n### Step 5 — Inspect memory pressure\n\n```\ncat /proc/pressure/memory\n```\n\n### Step 6 — Check service or container limits\n\nFor systemd:\n\n```\nsystemctl show myapp.service \\\n  -p MemoryCurrent \\\n  -p MemoryMax\n```\n\nFor Docker:\n\n```\ndocker stats --no-stream\n```\n\n### Root-cause possibilities\n\n| Evidence                            | Possible cause                                   |\n| ----------------------------------- | ------------------------------------------------ |\n| RSS grows continuously              | Potential memory leak or growing cache           |\n| Memory usage spikes with traffic    | Too many concurrent requests                     |\n| Container OOM but host has free RAM | Container memory limit exceeded                  |\n| High swap-in and swap-out           | Active paging                                    |\n| Kernel OOM records                  | Host or cgroup memory exhaustion                 |\n| Large application workers           | Excessive worker count or memory-intensive tasks |\n\n### Production response\n\nFirst determine whether the issue is application behavior or capacity.\n\nPossible actions include optimizing memory usage, reducing concurrency, adjusting container limits, increasing memory capacity, or rolling back a regression.\n\nAdding swap is not automatically the correct solution to a workload that consistently exceeds available RAM.",
+      "html": "<h3 id=\"theory-5-memory-swap-and-oom-troubleshooting\">5. Memory, swap, and OOM troubleshooting</h3><h4 id=\"theory-scenario-python-application-unexpectedly-disappears\">Scenario: Python application unexpectedly disappears</h4><p>An application process stops without a normal Python exception.</p>\n<h4 id=\"theory-step-1-inspect-memory\">Step 1 — Inspect memory</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>free -h\n</code></pre></figure>\n<p>Pay particular attention to <code>available</code>, rather than treating <code>free</code> as the only usable memory.</p>\n<h4 id=\"theory-step-2-monitor-swap-activity\">Step 2 — Monitor swap activity</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>vmstat 1 5\n</code></pre></figure>\n<p>Inspect <code>si</code> and <code>so</code>.</p>\n<p>Continuous significant swap activity alongside rising latency can indicate memory pressure.</p>\n<h4 id=\"theory-step-3-inspect-oom-records\">Step 3 — Inspect OOM records</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -k -b |\ngrep -Ei &#39;out of memory|oom|killed process&#39;\n</code></pre></figure>\n<h4 id=\"theory-step-4-identify-memory-heavy-processes\">Step 4 — Identify memory-heavy processes</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ps aux --sort=-rss | head -n 11\n</code></pre></figure>\n<h4 id=\"theory-step-5-inspect-memory-pressure\">Step 5 — Inspect memory pressure</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /proc/pressure/memory\n</code></pre></figure>\n<h4 id=\"theory-step-6-check-service-or-container-limits\">Step 6 — Check service or container limits</h4><p>For systemd:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl show myapp.service \\\n  -p MemoryCurrent \\\n  -p MemoryMax\n</code></pre></figure>\n<p>For Docker:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>docker stats --no-stream\n</code></pre></figure>\n<h4 id=\"theory-root-cause-possibilities\">Root-cause possibilities</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Evidence</th>\n<th>Possible cause</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>RSS grows continuously</td>\n<td>Potential memory leak or growing cache</td>\n</tr>\n<tr>\n<td>Memory usage spikes with traffic</td>\n<td>Too many concurrent requests</td>\n</tr>\n<tr>\n<td>Container OOM but host has free RAM</td>\n<td>Container memory limit exceeded</td>\n</tr>\n<tr>\n<td>High swap-in and swap-out</td>\n<td>Active paging</td>\n</tr>\n<tr>\n<td>Kernel OOM records</td>\n<td>Host or cgroup memory exhaustion</td>\n</tr>\n<tr>\n<td>Large application workers</td>\n<td>Excessive worker count or memory-intensive tasks</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-production-response\">Production response</h4><p>First determine whether the issue is application behavior or capacity.</p>\n<p>Possible actions include optimizing memory usage, reducing concurrency, adjusting container limits, increasing memory capacity, or rolling back a regression.</p>\n<p>Adding swap is not automatically the correct solution to a workload that consistently exceeds available RAM.</p>\n",
+      "headings": [
+        {
+          "id": "theory-5-memory-swap-and-oom-troubleshooting",
+          "label": "5. Memory, swap, and OOM troubleshooting",
+          "depth": 2
+        },
+        {
+          "id": "theory-scenario-python-application-unexpectedly-disappears",
+          "label": "Scenario: Python application unexpectedly disappears",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-1-inspect-memory",
+          "label": "Step 1 — Inspect memory",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-2-monitor-swap-activity",
+          "label": "Step 2 — Monitor swap activity",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-3-inspect-oom-records",
+          "label": "Step 3 — Inspect OOM records",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-4-identify-memory-heavy-processes",
+          "label": "Step 4 — Identify memory-heavy processes",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-5-inspect-memory-pressure",
+          "label": "Step 5 — Inspect memory pressure",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-6-check-service-or-container-limits",
+          "label": "Step 6 — Check service or container limits",
+          "depth": 3
+        },
+        {
+          "id": "theory-root-cause-possibilities",
+          "label": "Root-cause possibilities",
+          "depth": 3
+        },
+        {
+          "id": "theory-production-response",
+          "label": "Production response",
+          "depth": 3
+        }
+      ]
+    },
+    "troubleshooting/masterclass/chapter-6": {
+      "markdown": "## 6. Disk and filesystem troubleshooting\n\nStorage incidents can affect every service on a host.\n\n### Scenario A — No space left on device\n\n```\nOSError: [Errno 28] No space left on device\n```\n\n### Step 1 — Check filesystems\n\n```\ndf -h\n```\n\n### Step 2 — Check inodes\n\n```\ndf -i\n```\n\nA filesystem can have free data blocks but no allocatable inodes.\n\n### Step 3 — Find large directories\n\n```\nsudo du -x -h --max-depth=1 /var | sort -h\n```\n\nInvestigate the relevant directory.\n\nExample:\n\n```\nsudo du -x -h --max-depth=1 /var/lib | sort -h\n```\n\n### Step 4 — Check deleted but open files\n\n```\nsudo lsof +L1\n```\n\nA deleted file remains allocated while processes retain open references to it.\n\n### Step 5 — Investigate logs\n\n```\njournalctl --disk-usage\n```\n\nCheck ordinary files under `/var/log`.\n\n### Scenario B — Disk is not full but application is slow\n\nInspect disk performance:\n\n```\niostat -xz 1 5\n```\n\nInspect processes:\n\n```\npidstat -d 1 5\n```\n\nCheck kernel storage errors:\n\n```\nsudo journalctl -k -b |\ngrep -Ei 'I/O error|nvme|ext4|xfs'\n```\n\n### Disk incident comparison\n\n| Symptom                           | Diagnostic focus                                    |\n| --------------------------------- | --------------------------------------------------- |\n| `No space left on device`         | Blocks and inodes                                   |\n| `Read-only file system`           | Mount options, filesystem errors, storage faults    |\n| Slow database operations          | I/O latency and queueing                            |\n| Missing files after reboot        | Mount configuration and expected data volume        |\n| `df` and `du` disagree            | Deleted-open files, metadata, hidden mount contents |\n| Disk visible but filesystem small | Partition/LVM/filesystem sizing                     |\n| EBS latency spikes                | Host I/O and AWS EBS performance limits             |\n\n### Safe remediation\n\nChoose the action based on evidence:\n\n- Fix excessive log growth.\n- Remove only verified disposable files.\n- Expand the appropriate filesystem layer.\n- Restore a missing volume.\n- Correct mount configuration.\n- Reduce unnecessary I/O.\n- Repair filesystems only using supported offline procedures.\n\nNever run filesystem formatting or repair commands blindly against live application disks.",
+      "html": "<h3 id=\"theory-6-disk-and-filesystem-troubleshooting\">6. Disk and filesystem troubleshooting</h3><p>Storage incidents can affect every service on a host.</p>\n<h4 id=\"theory-scenario-a-no-space-left-on-device\">Scenario A — No space left on device</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>OSError: [Errno 28] No space left on device\n</code></pre></figure>\n<h4 id=\"theory-step-1-check-filesystems\">Step 1 — Check filesystems</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>df -h\n</code></pre></figure>\n<h4 id=\"theory-step-2-check-inodes\">Step 2 — Check inodes</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>df -i\n</code></pre></figure>\n<p>A filesystem can have free data blocks but no allocatable inodes.</p>\n<h4 id=\"theory-step-3-find-large-directories\">Step 3 — Find large directories</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo du -x -h --max-depth=1 /var | sort -h\n</code></pre></figure>\n<p>Investigate the relevant directory.</p>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo du -x -h --max-depth=1 /var/lib | sort -h\n</code></pre></figure>\n<h4 id=\"theory-step-4-check-deleted-but-open-files\">Step 4 — Check deleted but open files</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo lsof +L1\n</code></pre></figure>\n<p>A deleted file remains allocated while processes retain open references to it.</p>\n<h4 id=\"theory-step-5-investigate-logs\">Step 5 — Investigate logs</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>journalctl --disk-usage\n</code></pre></figure>\n<p>Check ordinary files under <code>/var/log</code>.</p>\n<h4 id=\"theory-scenario-b-disk-is-not-full-but-application-is-slow\">Scenario B — Disk is not full but application is slow</h4><p>Inspect disk performance:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>iostat -xz 1 5\n</code></pre></figure>\n<p>Inspect processes:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>pidstat -d 1 5\n</code></pre></figure>\n<p>Check kernel storage errors:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -k -b |\ngrep -Ei &#39;I/O error|nvme|ext4|xfs&#39;\n</code></pre></figure>\n<h4 id=\"theory-disk-incident-comparison\">Disk incident comparison</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Symptom</th>\n<th>Diagnostic focus</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>No space left on device</code></td>\n<td>Blocks and inodes</td>\n</tr>\n<tr>\n<td><code>Read-only file system</code></td>\n<td>Mount options, filesystem errors, storage faults</td>\n</tr>\n<tr>\n<td>Slow database operations</td>\n<td>I/O latency and queueing</td>\n</tr>\n<tr>\n<td>Missing files after reboot</td>\n<td>Mount configuration and expected data volume</td>\n</tr>\n<tr>\n<td><code>df</code> and <code>du</code> disagree</td>\n<td>Deleted-open files, metadata, hidden mount contents</td>\n</tr>\n<tr>\n<td>Disk visible but filesystem small</td>\n<td>Partition/LVM/filesystem sizing</td>\n</tr>\n<tr>\n<td>EBS latency spikes</td>\n<td>Host I/O and AWS EBS performance limits</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-safe-remediation\">Safe remediation</h4><p>Choose the action based on evidence:</p>\n<ul>\n<li>Fix excessive log growth.</li>\n<li>Remove only verified disposable files.</li>\n<li>Expand the appropriate filesystem layer.</li>\n<li>Restore a missing volume.</li>\n<li>Correct mount configuration.</li>\n<li>Reduce unnecessary I/O.</li>\n<li>Repair filesystems only using supported offline procedures.</li>\n</ul>\n<p>Never run filesystem formatting or repair commands blindly against live application disks.</p>\n",
+      "headings": [
+        {
+          "id": "theory-6-disk-and-filesystem-troubleshooting",
+          "label": "6. Disk and filesystem troubleshooting",
+          "depth": 2
+        },
+        {
+          "id": "theory-scenario-a-no-space-left-on-device",
+          "label": "Scenario A — No space left on device",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-1-check-filesystems",
+          "label": "Step 1 — Check filesystems",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-2-check-inodes",
+          "label": "Step 2 — Check inodes",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-3-find-large-directories",
+          "label": "Step 3 — Find large directories",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-4-check-deleted-but-open-files",
+          "label": "Step 4 — Check deleted but open files",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-5-investigate-logs",
+          "label": "Step 5 — Investigate logs",
+          "depth": 3
+        },
+        {
+          "id": "theory-scenario-b-disk-is-not-full-but-application-is-slow",
+          "label": "Scenario B — Disk is not full but application is slow",
+          "depth": 3
+        },
+        {
+          "id": "theory-disk-incident-comparison",
+          "label": "Disk incident comparison",
+          "depth": 3
+        },
+        {
+          "id": "theory-safe-remediation",
+          "label": "Safe remediation",
+          "depth": 3
+        }
+      ]
+    },
+    "troubleshooting/masterclass/chapter-7": {
+      "markdown": "## 7. Process troubleshooting\n\n### 7.1 Inspect running processes\n\n```\nps aux\n```\n\nFind a process by name:\n\n```\npgrep -a python\n```\n\nInspect parent-child relationships:\n\n```\npstree -p\n```\n\n### 7.2 Check process state\n\n```\nps -eo pid,ppid,stat,comm\n```\n\nCommon states:\n\n| State | Meaning               |\n| ----- | --------------------- |\n| R     | Running or runnable   |\n| S     | Interruptible sleep   |\n| D     | Uninterruptible sleep |\n| T     | Stopped or traced     |\n| Z     | Zombie                |\n\n### 7.3 Zombie process\n\nA zombie process has terminated but still has an exit status awaiting collection by its parent.\n\n```\nps -eo pid,ppid,stat,comm |\nawk '$3 ~ /^Z/'\n```\n\nOne short-lived zombie isn't necessarily an emergency. Persistent accumulation may indicate that a parent process is failing to reap children.\n\n### 7.4 Stuck process\n\nIf a process is unresponsive:\n\n```\nps -p 1234 -o pid,ppid,stat,etime,comm\n```\n\nInspect threads:\n\n```\nps -T -p 1234\n```\n\nInspect file descriptors:\n\n```\nsudo lsof -p 1234\n```\n\nWhen suitable and authorized, tracing may help:\n\n```\nsudo strace -p 1234\n```\n\nTracing may expose sensitive data or add performance overhead.\n\n### 7.5 Process termination\n\nA graceful termination request:\n\n```\nkill -TERM 1234\n```\n\nForceful termination:\n\n```\nkill -KILL 1234\n```\n\n`SIGKILL` does not permit ordinary application cleanup.\n\nPrefer service-manager-controlled shutdown or a graceful termination path whenever possible.",
+      "html": "<h3 id=\"theory-7-process-troubleshooting\">7. Process troubleshooting</h3><h4 id=\"theory-7-1-inspect-running-processes\">7.1 Inspect running processes</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ps aux\n</code></pre></figure>\n<p>Find a process by name:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>pgrep -a python\n</code></pre></figure>\n<p>Inspect parent-child relationships:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>pstree -p\n</code></pre></figure>\n<h4 id=\"theory-7-2-check-process-state\">7.2 Check process state</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ps -eo pid,ppid,stat,comm\n</code></pre></figure>\n<p>Common states:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>State</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>R</td>\n<td>Running or runnable</td>\n</tr>\n<tr>\n<td>S</td>\n<td>Interruptible sleep</td>\n</tr>\n<tr>\n<td>D</td>\n<td>Uninterruptible sleep</td>\n</tr>\n<tr>\n<td>T</td>\n<td>Stopped or traced</td>\n</tr>\n<tr>\n<td>Z</td>\n<td>Zombie</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-7-3-zombie-process\">7.3 Zombie process</h4><p>A zombie process has terminated but still has an exit status awaiting collection by its parent.</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ps -eo pid,ppid,stat,comm |\nawk &#39;$3 ~ /^Z/&#39;\n</code></pre></figure>\n<p>One short-lived zombie isn&#39;t necessarily an emergency. Persistent accumulation may indicate that a parent process is failing to reap children.</p>\n<h4 id=\"theory-7-4-stuck-process\">7.4 Stuck process</h4><p>If a process is unresponsive:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ps -p 1234 -o pid,ppid,stat,etime,comm\n</code></pre></figure>\n<p>Inspect threads:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ps -T -p 1234\n</code></pre></figure>\n<p>Inspect file descriptors:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo lsof -p 1234\n</code></pre></figure>\n<p>When suitable and authorized, tracing may help:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo strace -p 1234\n</code></pre></figure>\n<p>Tracing may expose sensitive data or add performance overhead.</p>\n<h4 id=\"theory-7-5-process-termination\">7.5 Process termination</h4><p>A graceful termination request:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>kill -TERM 1234\n</code></pre></figure>\n<p>Forceful termination:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>kill -KILL 1234\n</code></pre></figure>\n<p><code>SIGKILL</code> does not permit ordinary application cleanup.</p>\n<p>Prefer service-manager-controlled shutdown or a graceful termination path whenever possible.</p>\n",
+      "headings": [
+        {
+          "id": "theory-7-process-troubleshooting",
+          "label": "7. Process troubleshooting",
+          "depth": 2
+        },
+        {
+          "id": "theory-7-1-inspect-running-processes",
+          "label": "7.1 Inspect running processes",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-2-check-process-state",
+          "label": "7.2 Check process state",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-3-zombie-process",
+          "label": "7.3 Zombie process",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-4-stuck-process",
+          "label": "7.4 Stuck process",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-5-process-termination",
+          "label": "7.5 Process termination",
+          "depth": 3
+        }
+      ]
+    },
+    "troubleshooting/masterclass/chapter-8": {
+      "markdown": "## 8. systemd service troubleshooting\n\n### Scenario: Nginx fails to start after configuration changes\n\n### Step 1 — Inspect the service\n\n```\nsystemctl status nginx.service\n```\n\n### Step 2 — Inspect service logs\n\n```\nsudo journalctl -u nginx.service \\\n  -n 100 --no-pager\n```\n\n### Step 3 — Validate Nginx configuration\n\n```\nsudo nginx -t\n```\n\n### Step 4 — Check port conflicts\n\n```\nsudo ss -lntp\n```\n\n### Step 5 — Inspect the service unit\n\n```\nsystemctl cat nginx.service\n```\n\n### Step 6 — Review failed dependencies\n\n```\nsystemctl list-dependencies nginx.service\n```\n\n### Common service failures\n\n| Error                                | Likely investigation                           |\n| ------------------------------------ | ---------------------------------------------- |\n| `status=203/EXEC`                    | Executable path, permissions, interpreter      |\n| `status=217/USER`                    | Service identity or user configuration         |\n| `Permission denied`                  | File ownership, ACL, SELinux/AppArmor          |\n| `Address already in use`             | Port conflict                                  |\n| `No such file or directory`          | Missing file, executable, or working directory |\n| `Start request repeated too quickly` | Crash loop or startup failure                  |\n| `Dependency failed`                  | Required unit or mount unavailable             |\n\n### Important nuance: Exit status 203/EXEC\n\nThis can happen even when an executable appears to exist.\n\nPossible reasons include:\n\n- Incorrect interpreter in the script shebang.\n- Missing runtime loader.\n- Invalid executable format.\n- No execute permission.\n- Access restrictions.\n- Filesystem mounted with `noexec`.\n\nInvestigate the exact journal error rather than treating every execution failure as a missing file.",
+      "html": "<h3 id=\"theory-8-systemd-service-troubleshooting\">8. systemd service troubleshooting</h3><h4 id=\"theory-scenario-nginx-fails-to-start-after-configuration-changes\">Scenario: Nginx fails to start after configuration changes</h4><h4 id=\"theory-step-1-inspect-the-service\">Step 1 — Inspect the service</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl status nginx.service\n</code></pre></figure>\n<h4 id=\"theory-step-2-inspect-service-logs\">Step 2 — Inspect service logs</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -u nginx.service \\\n  -n 100 --no-pager\n</code></pre></figure>\n<h4 id=\"theory-step-3-validate-nginx-configuration\">Step 3 — Validate Nginx configuration</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo nginx -t\n</code></pre></figure>\n<h4 id=\"theory-step-4-check-port-conflicts\">Step 4 — Check port conflicts</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ss -lntp\n</code></pre></figure>\n<h4 id=\"theory-step-5-inspect-the-service-unit\">Step 5 — Inspect the service unit</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl cat nginx.service\n</code></pre></figure>\n<h4 id=\"theory-step-6-review-failed-dependencies\">Step 6 — Review failed dependencies</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl list-dependencies nginx.service\n</code></pre></figure>\n<h4 id=\"theory-common-service-failures\">Common service failures</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Error</th>\n<th>Likely investigation</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>status=203/EXEC</code></td>\n<td>Executable path, permissions, interpreter</td>\n</tr>\n<tr>\n<td><code>status=217/USER</code></td>\n<td>Service identity or user configuration</td>\n</tr>\n<tr>\n<td><code>Permission denied</code></td>\n<td>File ownership, ACL, SELinux/AppArmor</td>\n</tr>\n<tr>\n<td><code>Address already in use</code></td>\n<td>Port conflict</td>\n</tr>\n<tr>\n<td><code>No such file or directory</code></td>\n<td>Missing file, executable, or working directory</td>\n</tr>\n<tr>\n<td><code>Start request repeated too quickly</code></td>\n<td>Crash loop or startup failure</td>\n</tr>\n<tr>\n<td><code>Dependency failed</code></td>\n<td>Required unit or mount unavailable</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-important-nuance-exit-status-203-exec\">Important nuance: Exit status 203/EXEC</h4><p>This can happen even when an executable appears to exist.</p>\n<p>Possible reasons include:</p>\n<ul>\n<li>Incorrect interpreter in the script shebang.</li>\n<li>Missing runtime loader.</li>\n<li>Invalid executable format.</li>\n<li>No execute permission.</li>\n<li>Access restrictions.</li>\n<li>Filesystem mounted with <code>noexec</code>.</li>\n</ul>\n<p>Investigate the exact journal error rather than treating every execution failure as a missing file.</p>\n",
+      "headings": [
+        {
+          "id": "theory-8-systemd-service-troubleshooting",
+          "label": "8. systemd service troubleshooting",
+          "depth": 2
+        },
+        {
+          "id": "theory-scenario-nginx-fails-to-start-after-configuration-changes",
+          "label": "Scenario: Nginx fails to start after configuration changes",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-1-inspect-the-service",
+          "label": "Step 1 — Inspect the service",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-2-inspect-service-logs",
+          "label": "Step 2 — Inspect service logs",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-3-validate-nginx-configuration",
+          "label": "Step 3 — Validate Nginx configuration",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-4-check-port-conflicts",
+          "label": "Step 4 — Check port conflicts",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-5-inspect-the-service-unit",
+          "label": "Step 5 — Inspect the service unit",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-6-review-failed-dependencies",
+          "label": "Step 6 — Review failed dependencies",
+          "depth": 3
+        },
+        {
+          "id": "theory-common-service-failures",
+          "label": "Common service failures",
+          "depth": 3
+        },
+        {
+          "id": "theory-important-nuance-exit-status-203-exec",
+          "label": "Important nuance: Exit status 203/EXEC",
+          "depth": 3
+        }
+      ]
+    },
+    "troubleshooting/masterclass/chapter-9": {
+      "markdown": "## 9. Network troubleshooting — Layer-by-layer diagnosis\n\nNetworking problems are among the most common production incidents.\n\nA useful method is to follow the path a request takes.\n\n```\nClient\n  |\n  v\nDNS resolution\n  |\n  v\nClient network and routing\n  |\n  v\nAWS security group / NACL\n  |\n  v\nLinux network interface\n  |\n  v\nHost firewall\n  |\n  v\nListening socket\n  |\n  v\nNginx / application\n  |\n  v\nDatabase or other dependency\n```\n\n### 9.1 Step 1 — Check the destination address\n\n```\ngetent ahosts example.com\n```\n\nOr:\n\n```\ndig example.com\n```\n\nQuestions:\n\n- Does the domain resolve?\n- Does it resolve to the expected address?\n- Is the correct DNS server being queried?\n- Is the response cached or stale?\n\n### 9.2 Step 2 — Inspect local networking\n\n```\nip -br addr\n```\n\n```\nip route\n```\n\nFind the selected route:\n\n```\nip route get 8.8.8.8\n```\n\n### 9.3 Step 3 — Test network reachability\n\n```\nping -c 4 1.1.1.1\n```\n\nA failed ping does not prove that TCP connectivity is broken. ICMP may be filtered.\n\n### 9.4 Step 4 — Test the actual TCP port\n\n```\nnc -vz -w 5 example.com 443\n```\n\nThis tests a TCP connection attempt to port 443.\n\n### 9.5 Step 5 — Inspect listening ports\n\nOn the server:\n\n```\nsudo ss -tulnp\n```\n\nExample:\n\n```\nLISTEN 0 128 127.0.0.1:8000\n```\n\nThis indicates a process listening only on the IPv4 loopback interface.\n\nIf the service is intended to be accessed through an Nginx reverse proxy on the same machine, that may be correct.\n\n### 9.6 Step 6 — Inspect HTTP behavior\n\n```\ncurl -v https://example.com\n```\n\nMeasure phases:\n\n```\ncurl -sS -o /dev/null \\\n  -w 'DNS=%{time_namelookup} TCP=%{time_connect} TLS=%{time_appconnect} TTFB=%{time_starttransfer} TOTAL=%{time_total}\\n' \\\n  https://example.com\n```\n\n### 9.7 Step 7 — Inspect firewall policy\n\nUbuntu:\n\n```\nsudo ufw status verbose\n```\n\nWhere firewalld is in use:\n\n```\nsudo firewall-cmd --list-all\n```\n\nAlso inspect the relevant AWS security groups, NACLs, and routes.\n\n### 9.8 Step 8 — Packet capture\n\nOn an authorized system:\n\n```\nsudo tcpdump -ni any 'tcp port 443'\n```\n\nPacket captures can reveal whether packets reach the host, but capturing application or authentication traffic requires strict access controls.\n\n### 9.9 Interpret common network errors\n\n| Error                  | Likely areas to investigate                           |\n| ---------------------- | ----------------------------------------------------- |\n| DNS resolution failure | Resolver, DNS record, connectivity                    |\n| Connection timed out   | Routing, packet filtering, destination responsiveness |\n| Connection refused     | No listener or explicit rejection                     |\n| TLS certificate error  | Certificate identity, validity, trust chain           |\n| HTTP 404               | Application or routing configuration                  |\n| HTTP 500               | Server-side application failure                       |\n| HTTP 502               | Gateway/upstream communication failure                |\n| HTTP 503               | Service unavailable, upstream health or capacity      |\n| HTTP 504               | Gateway waiting too long for upstream                 |\n\nThese are diagnostic clues, not definitive root causes.",
+      "html": "<h3 id=\"theory-9-network-troubleshooting-layer-by-layer-diagnosis\">9. Network troubleshooting — Layer-by-layer diagnosis</h3><p>Networking problems are among the most common production incidents.</p>\n<p>A useful method is to follow the path a request takes.</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Client\n  |\n  v\nDNS resolution\n  |\n  v\nClient network and routing\n  |\n  v\nAWS security group / NACL\n  |\n  v\nLinux network interface\n  |\n  v\nHost firewall\n  |\n  v\nListening socket\n  |\n  v\nNginx / application\n  |\n  v\nDatabase or other dependency\n</code></pre></figure>\n<h4 id=\"theory-9-1-step-1-check-the-destination-address\">9.1 Step 1 — Check the destination address</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>getent ahosts example.com\n</code></pre></figure>\n<p>Or:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>dig example.com\n</code></pre></figure>\n<p>Questions:</p>\n<ul>\n<li>Does the domain resolve?</li>\n<li>Does it resolve to the expected address?</li>\n<li>Is the correct DNS server being queried?</li>\n<li>Is the response cached or stale?</li>\n</ul>\n<h4 id=\"theory-9-2-step-2-inspect-local-networking\">9.2 Step 2 — Inspect local networking</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ip -br addr\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ip route\n</code></pre></figure>\n<p>Find the selected route:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ip route get 8.8.8.8\n</code></pre></figure>\n<h4 id=\"theory-9-3-step-3-test-network-reachability\">9.3 Step 3 — Test network reachability</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ping -c 4 1.1.1.1\n</code></pre></figure>\n<p>A failed ping does not prove that TCP connectivity is broken. ICMP may be filtered.</p>\n<h4 id=\"theory-9-4-step-4-test-the-actual-tcp-port\">9.4 Step 4 — Test the actual TCP port</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>nc -vz -w 5 example.com 443\n</code></pre></figure>\n<p>This tests a TCP connection attempt to port 443.</p>\n<h4 id=\"theory-9-5-step-5-inspect-listening-ports\">9.5 Step 5 — Inspect listening ports</h4><p>On the server:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ss -tulnp\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>LISTEN 0 128 127.0.0.1:8000\n</code></pre></figure>\n<p>This indicates a process listening only on the IPv4 loopback interface.</p>\n<p>If the service is intended to be accessed through an Nginx reverse proxy on the same machine, that may be correct.</p>\n<h4 id=\"theory-9-6-step-6-inspect-http-behavior\">9.6 Step 6 — Inspect HTTP behavior</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>curl -v https://example.com\n</code></pre></figure>\n<p>Measure phases:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>curl -sS -o /dev/null \\\n  -w &#39;DNS=%{time_namelookup} TCP=%{time_connect} TLS=%{time_appconnect} TTFB=%{time_starttransfer} TOTAL=%{time_total}\\n&#39; \\\n  https://example.com\n</code></pre></figure>\n<h4 id=\"theory-9-7-step-7-inspect-firewall-policy\">9.7 Step 7 — Inspect firewall policy</h4><p>Ubuntu:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ufw status verbose\n</code></pre></figure>\n<p>Where firewalld is in use:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo firewall-cmd --list-all\n</code></pre></figure>\n<p>Also inspect the relevant AWS security groups, NACLs, and routes.</p>\n<h4 id=\"theory-9-8-step-8-packet-capture\">9.8 Step 8 — Packet capture</h4><p>On an authorized system:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo tcpdump -ni any &#39;tcp port 443&#39;\n</code></pre></figure>\n<p>Packet captures can reveal whether packets reach the host, but capturing application or authentication traffic requires strict access controls.</p>\n<h4 id=\"theory-9-9-interpret-common-network-errors\">9.9 Interpret common network errors</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Error</th>\n<th>Likely areas to investigate</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>DNS resolution failure</td>\n<td>Resolver, DNS record, connectivity</td>\n</tr>\n<tr>\n<td>Connection timed out</td>\n<td>Routing, packet filtering, destination responsiveness</td>\n</tr>\n<tr>\n<td>Connection refused</td>\n<td>No listener or explicit rejection</td>\n</tr>\n<tr>\n<td>TLS certificate error</td>\n<td>Certificate identity, validity, trust chain</td>\n</tr>\n<tr>\n<td>HTTP 404</td>\n<td>Application or routing configuration</td>\n</tr>\n<tr>\n<td>HTTP 500</td>\n<td>Server-side application failure</td>\n</tr>\n<tr>\n<td>HTTP 502</td>\n<td>Gateway/upstream communication failure</td>\n</tr>\n<tr>\n<td>HTTP 503</td>\n<td>Service unavailable, upstream health or capacity</td>\n</tr>\n<tr>\n<td>HTTP 504</td>\n<td>Gateway waiting too long for upstream</td>\n</tr>\n</tbody></table>\n</div>\n<p>These are diagnostic clues, not definitive root causes.</p>\n",
+      "headings": [
+        {
+          "id": "theory-9-network-troubleshooting-layer-by-layer-diagnosis",
+          "label": "9. Network troubleshooting — Layer-by-layer diagnosis",
+          "depth": 2
+        },
+        {
+          "id": "theory-9-1-step-1-check-the-destination-address",
+          "label": "9.1 Step 1 — Check the destination address",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-2-step-2-inspect-local-networking",
+          "label": "9.2 Step 2 — Inspect local networking",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-3-step-3-test-network-reachability",
+          "label": "9.3 Step 3 — Test network reachability",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-4-step-4-test-the-actual-tcp-port",
+          "label": "9.4 Step 4 — Test the actual TCP port",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-5-step-5-inspect-listening-ports",
+          "label": "9.5 Step 5 — Inspect listening ports",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-6-step-6-inspect-http-behavior",
+          "label": "9.6 Step 6 — Inspect HTTP behavior",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-7-step-7-inspect-firewall-policy",
+          "label": "9.7 Step 7 — Inspect firewall policy",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-8-step-8-packet-capture",
+          "label": "9.8 Step 8 — Packet capture",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-9-interpret-common-network-errors",
+          "label": "9.9 Interpret common network errors",
+          "depth": 3
+        }
+      ]
+    },
+    "troubleshooting/masterclass/chapter-10": {
+      "markdown": "## 10. SSH troubleshooting\n\n### Scenario: Permission denied (publickey)\n\n```\nPermission denied (publickey).\n```\n\nThis usually indicates that the SSH server did not accept any offered authentication method or key for the requested identity.\n\n### 10.1 Verify username\n\nCommon EC2 usernames depend on the AMI.\n\nExamples:\n\n| OS image           | Common default username |\n| ------------------ | ----------------------- |\n| Ubuntu cloud image | `ubuntu`                |\n| Amazon Linux       | `ec2-user`              |\n\nCustom AMIs may use different identities.\n\n### 10.2 Inspect client-side SSH diagnostics\n\n```\nssh -vvv -i ~/.ssh/mykey \\\n  ubuntu@SERVER_IP\n```\n\nReview which key was offered and which authentication methods the server permits.\n\n### 10.3 Verify private key\n\nOn Linux:\n\n```\nchmod 600 ~/.ssh/mykey\n```\n\nEnsure the selected key corresponds to the public key installed for the intended remote user.\n\n### 10.4 Verify server-side SSH keys\n\nThrough an authorized existing session or recovery path:\n\n```\nls -ld ~/.ssh\nls -l ~/.ssh/authorized_keys\n```\n\nTypical secure permissions:\n\n```\nchmod 700 ~/.ssh\nchmod 600 ~/.ssh/authorized_keys\n```\n\nOwnership and home-directory permission checks also matter.\n\n### 10.5 Inspect SSH logs\n\nUbuntu:\n\n```\nsudo journalctl -u ssh.service -n 100\n```\n\nAmazon Linux 2023:\n\n```\nsudo journalctl -u sshd.service -n 100\n```\n\n### 10.6 Different SSH failures\n\n| Symptom                          | Investigation                                 |\n| -------------------------------- | --------------------------------------------- |\n| Connection timed out             | Network path, firewall, SSH reachability      |\n| Connection refused               | Listener and rejection rules                  |\n| Permission denied (publickey)    | Identity, key, authorized_keys, sshd settings |\n| Host key verification failed     | Server identity changed or trust mismatch     |\n| Too many authentication failures | Excessive offered keys or policy              |\n| No matching algorithm            | Client/server cryptographic compatibility     |\n\n**Security warning:** Do not disable host key checking simply to bypass a host identity warning. Verify whether a server was legitimately replaced or whether there is a security problem.\n\n### 10.7 SSH recovery on EC2\n\nIf SSH cannot be used, an approved alternative such as Systems Manager Session Manager, EC2 Serial Console, or supported offline EBS recovery may help, depending on configuration and permissions.",
+      "html": "<h3 id=\"theory-10-ssh-troubleshooting\">10. SSH troubleshooting</h3><h4 id=\"theory-scenario-permission-denied-publickey\">Scenario: Permission denied (publickey)</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Permission denied (publickey).\n</code></pre></figure>\n<p>This usually indicates that the SSH server did not accept any offered authentication method or key for the requested identity.</p>\n<h4 id=\"theory-10-1-verify-username\">10.1 Verify username</h4><p>Common EC2 usernames depend on the AMI.</p>\n<p>Examples:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>OS image</th>\n<th>Common default username</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Ubuntu cloud image</td>\n<td><code>ubuntu</code></td>\n</tr>\n<tr>\n<td>Amazon Linux</td>\n<td><code>ec2-user</code></td>\n</tr>\n</tbody></table>\n</div>\n<p>Custom AMIs may use different identities.</p>\n<h4 id=\"theory-10-2-inspect-client-side-ssh-diagnostics\">10.2 Inspect client-side SSH diagnostics</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ssh -vvv -i ~/.ssh/mykey \\\n  ubuntu@SERVER_IP\n</code></pre></figure>\n<p>Review which key was offered and which authentication methods the server permits.</p>\n<h4 id=\"theory-10-3-verify-private-key\">10.3 Verify private key</h4><p>On Linux:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>chmod 600 ~/.ssh/mykey\n</code></pre></figure>\n<p>Ensure the selected key corresponds to the public key installed for the intended remote user.</p>\n<h4 id=\"theory-10-4-verify-server-side-ssh-keys\">10.4 Verify server-side SSH keys</h4><p>Through an authorized existing session or recovery path:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ls -ld ~/.ssh\nls -l ~/.ssh/authorized_keys\n</code></pre></figure>\n<p>Typical secure permissions:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>chmod 700 ~/.ssh\nchmod 600 ~/.ssh/authorized_keys\n</code></pre></figure>\n<p>Ownership and home-directory permission checks also matter.</p>\n<h4 id=\"theory-10-5-inspect-ssh-logs\">10.5 Inspect SSH logs</h4><p>Ubuntu:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -u ssh.service -n 100\n</code></pre></figure>\n<p>Amazon Linux 2023:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -u sshd.service -n 100\n</code></pre></figure>\n<h4 id=\"theory-10-6-different-ssh-failures\">10.6 Different SSH failures</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Symptom</th>\n<th>Investigation</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Connection timed out</td>\n<td>Network path, firewall, SSH reachability</td>\n</tr>\n<tr>\n<td>Connection refused</td>\n<td>Listener and rejection rules</td>\n</tr>\n<tr>\n<td>Permission denied (publickey)</td>\n<td>Identity, key, authorized_keys, sshd settings</td>\n</tr>\n<tr>\n<td>Host key verification failed</td>\n<td>Server identity changed or trust mismatch</td>\n</tr>\n<tr>\n<td>Too many authentication failures</td>\n<td>Excessive offered keys or policy</td>\n</tr>\n<tr>\n<td>No matching algorithm</td>\n<td>Client/server cryptographic compatibility</td>\n</tr>\n</tbody></table>\n</div>\n<p><strong>Security warning:</strong> Do not disable host key checking simply to bypass a host identity warning. Verify whether a server was legitimately replaced or whether there is a security problem.</p>\n<h4 id=\"theory-10-7-ssh-recovery-on-ec2\">10.7 SSH recovery on EC2</h4><p>If SSH cannot be used, an approved alternative such as Systems Manager Session Manager, EC2 Serial Console, or supported offline EBS recovery may help, depending on configuration and permissions.</p>\n",
+      "headings": [
+        {
+          "id": "theory-10-ssh-troubleshooting",
+          "label": "10. SSH troubleshooting",
+          "depth": 2
+        },
+        {
+          "id": "theory-scenario-permission-denied-publickey",
+          "label": "Scenario: Permission denied (publickey)",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-1-verify-username",
+          "label": "10.1 Verify username",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-2-inspect-client-side-ssh-diagnostics",
+          "label": "10.2 Inspect client-side SSH diagnostics",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-3-verify-private-key",
+          "label": "10.3 Verify private key",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-4-verify-server-side-ssh-keys",
+          "label": "10.4 Verify server-side SSH keys",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-5-inspect-ssh-logs",
+          "label": "10.5 Inspect SSH logs",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-6-different-ssh-failures",
+          "label": "10.6 Different SSH failures",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-7-ssh-recovery-on-ec2",
+          "label": "10.7 SSH recovery on EC2",
+          "depth": 3
+        }
+      ]
+    },
+    "troubleshooting/masterclass/chapter-11": {
+      "markdown": "## 11. Filesystem and permission troubleshooting\n\n### Scenario: Application receives Permission denied\n\nA Python application attempts to write:\n\n```\n/var/lib/myapp/uploads/report.pdf\n```\n\nBut the operation fails.\n\n### Step 1 — Inspect file and directory permissions\n\n```\nls -ld /var/lib/myapp\n```\n\n```\nls -ld /var/lib/myapp/uploads\n```\n\n### Step 2 — Inspect the entire path\n\n```\nnamei -l /var/lib/myapp/uploads/report.pdf\n```\n\nA process needs appropriate access to the parent directories, not only to the final file.\n\n### Step 3 — Identify service user\n\n```\nsystemctl show myapp.service \\\n  -p User \\\n  -p Group\n```\n\n### Step 4 — Inspect ACLs\n\n```\ngetfacl /var/lib/myapp/uploads\n```\n\n### Step 5 — Inspect mount options\n\n```\nfindmnt -T /var/lib/myapp/uploads\n```\n\n### Step 6 — Inspect SELinux or AppArmor\n\nWhere SELinux is active:\n\n```\ngetenforce\n```\n\n```\nls -Zd /var/lib/myapp/uploads\n```\n\nInspect security-related denials through the configured audit system.\n\n### Possible causes\n\n- Incorrect owner/group.\n- Missing directory traversal permission.\n- Insufficient ACL rights.\n- Read-only filesystem.\n- SELinux/AppArmor restriction.\n- systemd sandboxing restriction.\n- Container bind-mount permission mismatch.\n\n### Production fix\n\nApply the smallest permission change that authorizes the intended service identity.\n\nAvoid:\n\n```\nchmod -R 777 /var/lib/myapp\n```\n\nThis creates unnecessary exposure and may violate application security requirements.",
+      "html": "<h3 id=\"theory-11-filesystem-and-permission-troubleshooting\">11. Filesystem and permission troubleshooting</h3><h4 id=\"theory-scenario-application-receives-permission-denied\">Scenario: Application receives Permission denied</h4><p>A Python application attempts to write:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/var/lib/myapp/uploads/report.pdf\n</code></pre></figure>\n<p>But the operation fails.</p>\n<h4 id=\"theory-step-1-inspect-file-and-directory-permissions\">Step 1 — Inspect file and directory permissions</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ls -ld /var/lib/myapp\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ls -ld /var/lib/myapp/uploads\n</code></pre></figure>\n<h4 id=\"theory-step-2-inspect-the-entire-path\">Step 2 — Inspect the entire path</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>namei -l /var/lib/myapp/uploads/report.pdf\n</code></pre></figure>\n<p>A process needs appropriate access to the parent directories, not only to the final file.</p>\n<h4 id=\"theory-step-3-identify-service-user\">Step 3 — Identify service user</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl show myapp.service \\\n  -p User \\\n  -p Group\n</code></pre></figure>\n<h4 id=\"theory-step-4-inspect-acls\">Step 4 — Inspect ACLs</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>getfacl /var/lib/myapp/uploads\n</code></pre></figure>\n<h4 id=\"theory-step-5-inspect-mount-options\">Step 5 — Inspect mount options</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>findmnt -T /var/lib/myapp/uploads\n</code></pre></figure>\n<h4 id=\"theory-step-6-inspect-selinux-or-apparmor\">Step 6 — Inspect SELinux or AppArmor</h4><p>Where SELinux is active:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>getenforce\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ls -Zd /var/lib/myapp/uploads\n</code></pre></figure>\n<p>Inspect security-related denials through the configured audit system.</p>\n<h4 id=\"theory-possible-causes\">Possible causes</h4><ul>\n<li>Incorrect owner/group.</li>\n<li>Missing directory traversal permission.</li>\n<li>Insufficient ACL rights.</li>\n<li>Read-only filesystem.</li>\n<li>SELinux/AppArmor restriction.</li>\n<li>systemd sandboxing restriction.</li>\n<li>Container bind-mount permission mismatch.</li>\n</ul>\n<h4 id=\"theory-production-fix\">Production fix</h4><p>Apply the smallest permission change that authorizes the intended service identity.</p>\n<p>Avoid:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>chmod -R 777 /var/lib/myapp\n</code></pre></figure>\n<p>This creates unnecessary exposure and may violate application security requirements.</p>\n",
+      "headings": [
+        {
+          "id": "theory-11-filesystem-and-permission-troubleshooting",
+          "label": "11. Filesystem and permission troubleshooting",
+          "depth": 2
+        },
+        {
+          "id": "theory-scenario-application-receives-permission-denied",
+          "label": "Scenario: Application receives Permission denied",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-1-inspect-file-and-directory-permissions",
+          "label": "Step 1 — Inspect file and directory permissions",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-2-inspect-the-entire-path",
+          "label": "Step 2 — Inspect the entire path",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-3-identify-service-user",
+          "label": "Step 3 — Identify service user",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-4-inspect-acls",
+          "label": "Step 4 — Inspect ACLs",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-5-inspect-mount-options",
+          "label": "Step 5 — Inspect mount options",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-6-inspect-selinux-or-apparmor",
+          "label": "Step 6 — Inspect SELinux or AppArmor",
+          "depth": 3
+        },
+        {
+          "id": "theory-possible-causes",
+          "label": "Possible causes",
+          "depth": 3
+        },
+        {
+          "id": "theory-production-fix",
+          "label": "Production fix",
+          "depth": 3
+        }
+      ]
+    },
+    "troubleshooting/masterclass/chapter-12": {
+      "markdown": "## 12. Boot and kernel troubleshooting\n\n### Scenario: EC2 becomes unreachable after reboot\n\nThe issue may occur before SSH is even started.\n\n### 12.1 Inspect boot information\n\nWhen console or recovery access is available:\n\n```\njournalctl -b\n```\n\nPrevious boot:\n\n```\njournalctl -b -1\n```\n\nList failed units:\n\n```\nsystemctl --failed\n```\n\n### 12.2 Inspect boot timing\n\n```\nsystemd-analyze time\n```\n\n```\nsystemd-analyze critical-chain\n```\n\n### 12.3 Inspect kernel errors\n\n```\nsudo journalctl -k -b -p warning\n```\n\n### 12.4 Inspect filesystems\n\n```\nlsblk -f\n```\n\n```\nfindmnt /\n```\n\n```\ncat /etc/fstab\n```\n\n### 12.5 Common boot failures\n\n| Symptom                   | Possible root cause                                   |\n| ------------------------- | ----------------------------------------------------- |\n| Kernel panic              | Kernel, root filesystem, driver, initramfs            |\n| Emergency mode            | Required filesystem mount or other dependency failure |\n| Extremely slow boot       | Device or service timeout                             |\n| SSH missing after boot    | Network, sshd or firewall failure                     |\n| cloud-init error          | User-data or initialization failure                   |\n| Wrong kernel running      | Boot-entry or update configuration                    |\n| Root filesystem read-only | Mount configuration or storage errors                 |\n\n### 12.6 Recovery safety\n\nBefore editing boot-critical configuration:\n\n- Preserve the current configuration.\n- Create suitable snapshots or backups.\n- Determine the boot mode and root filesystem.\n- Verify console or offline recovery availability.\n- Change only the confirmed problem.\n- Test full application recovery afterward.\n\nDon't repeatedly reboot a broken server without collecting available evidence.",
+      "html": "<h3 id=\"theory-12-boot-and-kernel-troubleshooting\">12. Boot and kernel troubleshooting</h3><h4 id=\"theory-scenario-ec2-becomes-unreachable-after-reboot\">Scenario: EC2 becomes unreachable after reboot</h4><p>The issue may occur before SSH is even started.</p>\n<h4 id=\"theory-12-1-inspect-boot-information\">12.1 Inspect boot information</h4><p>When console or recovery access is available:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>journalctl -b\n</code></pre></figure>\n<p>Previous boot:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>journalctl -b -1\n</code></pre></figure>\n<p>List failed units:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl --failed\n</code></pre></figure>\n<h4 id=\"theory-12-2-inspect-boot-timing\">12.2 Inspect boot timing</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemd-analyze time\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemd-analyze critical-chain\n</code></pre></figure>\n<h4 id=\"theory-12-3-inspect-kernel-errors\">12.3 Inspect kernel errors</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -k -b -p warning\n</code></pre></figure>\n<h4 id=\"theory-12-4-inspect-filesystems\">12.4 Inspect filesystems</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsblk -f\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>findmnt /\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /etc/fstab\n</code></pre></figure>\n<h4 id=\"theory-12-5-common-boot-failures\">12.5 Common boot failures</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Symptom</th>\n<th>Possible root cause</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Kernel panic</td>\n<td>Kernel, root filesystem, driver, initramfs</td>\n</tr>\n<tr>\n<td>Emergency mode</td>\n<td>Required filesystem mount or other dependency failure</td>\n</tr>\n<tr>\n<td>Extremely slow boot</td>\n<td>Device or service timeout</td>\n</tr>\n<tr>\n<td>SSH missing after boot</td>\n<td>Network, sshd or firewall failure</td>\n</tr>\n<tr>\n<td>cloud-init error</td>\n<td>User-data or initialization failure</td>\n</tr>\n<tr>\n<td>Wrong kernel running</td>\n<td>Boot-entry or update configuration</td>\n</tr>\n<tr>\n<td>Root filesystem read-only</td>\n<td>Mount configuration or storage errors</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-12-6-recovery-safety\">12.6 Recovery safety</h4><p>Before editing boot-critical configuration:</p>\n<ul>\n<li>Preserve the current configuration.</li>\n<li>Create suitable snapshots or backups.</li>\n<li>Determine the boot mode and root filesystem.</li>\n<li>Verify console or offline recovery availability.</li>\n<li>Change only the confirmed problem.</li>\n<li>Test full application recovery afterward.</li>\n</ul>\n<p>Don&#39;t repeatedly reboot a broken server without collecting available evidence.</p>\n",
+      "headings": [
+        {
+          "id": "theory-12-boot-and-kernel-troubleshooting",
+          "label": "12. Boot and kernel troubleshooting",
+          "depth": 2
+        },
+        {
+          "id": "theory-scenario-ec2-becomes-unreachable-after-reboot",
+          "label": "Scenario: EC2 becomes unreachable after reboot",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-1-inspect-boot-information",
+          "label": "12.1 Inspect boot information",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-2-inspect-boot-timing",
+          "label": "12.2 Inspect boot timing",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-3-inspect-kernel-errors",
+          "label": "12.3 Inspect kernel errors",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-4-inspect-filesystems",
+          "label": "12.4 Inspect filesystems",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-5-common-boot-failures",
+          "label": "12.5 Common boot failures",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-6-recovery-safety",
+          "label": "12.6 Recovery safety",
+          "depth": 3
+        }
+      ]
+    },
+    "troubleshooting/masterclass/chapter-13": {
+      "markdown": "## 13. Application troubleshooting — Nginx, Python, and databases\n\n### Scenario: HTTP 502 Bad Gateway\n\nA common architecture:\n\n```\nBrowser\n   |\nHTTPS 443\n   |\nNginx\n   |\nHTTP 127.0.0.1:8000\n   |\nGunicorn / Django\n   |\nPostgreSQL\n```\n\nA 502 response can occur when Nginx cannot successfully communicate with the configured upstream.\n\n### Step 1 — Test Nginx\n\n```\nsudo nginx -t\n```\n\n```\nsystemctl status nginx\n```\n\n### Step 2 — Inspect proxy errors\n\n```\nsudo journalctl -u nginx -n 100\n```\n\nIf file logging is configured:\n\n```\nsudo tail -n 100 /var/log/nginx/error.log\n```\n\n### Step 3 — Check backend listener\n\n```\nsudo ss -lntp | grep ':8000'\n```\n\n### Step 4 — Test the backend directly\n\n```\ncurl -v http://127.0.0.1:8000/health\n```\n\n### Step 5 — Inspect the application service\n\n```\nsystemctl status myapp.service\n```\n\n```\nsudo journalctl -u myapp.service -n 100\n```\n\n### Step 6 — Validate environment\n\nInspect service configuration:\n\n```\nsystemctl cat myapp.service\n```\n\nConfirm expected runtime settings without exposing credentials.\n\n### Step 7 — Test database reachability\n\nFrom the application host:\n\n```\nnc -vz -w 5 DB_HOST 5432\n```\n\nA successful TCP connection does not prove that database authentication, schema, or queries work.\n\n### Failure mapping\n\n| Evidence                           | Likely problem                       |\n| ---------------------------------- | ------------------------------------ |\n| Nginx stopped                      | Reverse proxy service failure        |\n| Backend port not listening         | Application failed or wrong port     |\n| Backend returns 500                | Application error                    |\n| Database TCP unreachable           | Network, firewall, listener          |\n| Database authentication fails      | Wrong credentials or DB permissions  |\n| Works manually but not via systemd | Environment, user, path, permissions |\n| Fails only after deployment        | Recent code or configuration change  |\n\n### Production prevention\n\nUse automated readiness checks and controlled deployments.\n\nA CI/CD job that successfully executes `docker run` does not prove that an application is healthy.",
+      "html": "<h3 id=\"theory-13-application-troubleshooting-nginx-python-and-databases\">13. Application troubleshooting — Nginx, Python, and databases</h3><h4 id=\"theory-scenario-http-502-bad-gateway\">Scenario: HTTP 502 Bad Gateway</h4><p>A common architecture:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Browser\n   |\nHTTPS 443\n   |\nNginx\n   |\nHTTP 127.0.0.1:8000\n   |\nGunicorn / Django\n   |\nPostgreSQL\n</code></pre></figure>\n<p>A 502 response can occur when Nginx cannot successfully communicate with the configured upstream.</p>\n<h4 id=\"theory-step-1-test-nginx\">Step 1 — Test Nginx</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo nginx -t\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl status nginx\n</code></pre></figure>\n<h4 id=\"theory-step-2-inspect-proxy-errors\">Step 2 — Inspect proxy errors</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -u nginx -n 100\n</code></pre></figure>\n<p>If file logging is configured:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo tail -n 100 /var/log/nginx/error.log\n</code></pre></figure>\n<h4 id=\"theory-step-3-check-backend-listener\">Step 3 — Check backend listener</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ss -lntp | grep &#39;:8000&#39;\n</code></pre></figure>\n<h4 id=\"theory-step-4-test-the-backend-directly\">Step 4 — Test the backend directly</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>curl -v http://127.0.0.1:8000/health\n</code></pre></figure>\n<h4 id=\"theory-step-5-inspect-the-application-service\">Step 5 — Inspect the application service</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl status myapp.service\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -u myapp.service -n 100\n</code></pre></figure>\n<h4 id=\"theory-step-6-validate-environment\">Step 6 — Validate environment</h4><p>Inspect service configuration:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl cat myapp.service\n</code></pre></figure>\n<p>Confirm expected runtime settings without exposing credentials.</p>\n<h4 id=\"theory-step-7-test-database-reachability\">Step 7 — Test database reachability</h4><p>From the application host:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>nc -vz -w 5 DB_HOST 5432\n</code></pre></figure>\n<p>A successful TCP connection does not prove that database authentication, schema, or queries work.</p>\n<h4 id=\"theory-failure-mapping\">Failure mapping</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Evidence</th>\n<th>Likely problem</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Nginx stopped</td>\n<td>Reverse proxy service failure</td>\n</tr>\n<tr>\n<td>Backend port not listening</td>\n<td>Application failed or wrong port</td>\n</tr>\n<tr>\n<td>Backend returns 500</td>\n<td>Application error</td>\n</tr>\n<tr>\n<td>Database TCP unreachable</td>\n<td>Network, firewall, listener</td>\n</tr>\n<tr>\n<td>Database authentication fails</td>\n<td>Wrong credentials or DB permissions</td>\n</tr>\n<tr>\n<td>Works manually but not via systemd</td>\n<td>Environment, user, path, permissions</td>\n</tr>\n<tr>\n<td>Fails only after deployment</td>\n<td>Recent code or configuration change</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-production-prevention\">Production prevention</h4><p>Use automated readiness checks and controlled deployments.</p>\n<p>A CI/CD job that successfully executes <code>docker run</code> does not prove that an application is healthy.</p>\n",
+      "headings": [
+        {
+          "id": "theory-13-application-troubleshooting-nginx-python-and-databases",
+          "label": "13. Application troubleshooting — Nginx, Python, and databases",
+          "depth": 2
+        },
+        {
+          "id": "theory-scenario-http-502-bad-gateway",
+          "label": "Scenario: HTTP 502 Bad Gateway",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-1-test-nginx",
+          "label": "Step 1 — Test Nginx",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-2-inspect-proxy-errors",
+          "label": "Step 2 — Inspect proxy errors",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-3-check-backend-listener",
+          "label": "Step 3 — Check backend listener",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-4-test-the-backend-directly",
+          "label": "Step 4 — Test the backend directly",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-5-inspect-the-application-service",
+          "label": "Step 5 — Inspect the application service",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-6-validate-environment",
+          "label": "Step 6 — Validate environment",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-7-test-database-reachability",
+          "label": "Step 7 — Test database reachability",
+          "depth": 3
+        },
+        {
+          "id": "theory-failure-mapping",
+          "label": "Failure mapping",
+          "depth": 3
+        },
+        {
+          "id": "theory-production-prevention",
+          "label": "Production prevention",
+          "depth": 3
+        }
+      ]
+    },
+    "troubleshooting/masterclass/chapter-14": {
+      "markdown": "## 14. Docker troubleshooting\n\n### Scenario: Container exits immediately after starting\n\n### Step 1 — List all containers\n\n```\ndocker ps -a\n```\n\n### Step 2 — Inspect logs\n\n```\ndocker logs --tail 100 CONTAINER_NAME\n```\n\n### Step 3 — Inspect exit state\n\n```\ndocker inspect \\\n  --format '{{.State.Status}} {{.State.ExitCode}} {{.State.OOMKilled}}' \\\n  CONTAINER_NAME\n```\n\n### Step 4 — Inspect resource usage\n\n```\ndocker stats --no-stream\n```\n\n### Step 5 — Inspect ports\n\n```\ndocker port CONTAINER_NAME\n```\n\n### Step 6 — Inspect mounts and configuration\n\n```\ndocker inspect CONTAINER_NAME\n```\n\nAvoid sharing complete inspect output publicly because it may contain sensitive configuration.\n\n### Docker failure patterns\n\n| Symptom                      | Possible cause                               |\n| ---------------------------- | -------------------------------------------- |\n| Exited (1)                   | Application startup failure                  |\n| Exited (137)                 | SIGKILL; OOM is one possible reason          |\n| `OOMKilled=true`             | Container was OOM-killed                     |\n| Port already allocated       | Host port conflict                           |\n| Image pull denied            | Registry authentication or repository access |\n| Permission denied            | User, filesystem, security policy            |\n| Unhealthy container          | Health check fails                           |\n| Missing data                 | Incorrect volume or mount                    |\n| Works inside but unreachable | Port publishing or network filtering         |\n\nAn exit code of 137 by itself does not prove an OOM kill. Investigate the container state and host logs.\n\n### Common Docker networking mistake\n\n```\ndocker run -p 8000:8000 myapp\n```\n\nThis publishes a container port according to Docker's networking configuration, but it does not guarantee the application listens on the expected address and port inside the container.\n\nVerify both the application listener and Docker's published-port mapping.\n\n### Docker Compose troubleshooting\n\n```\ndocker compose ps\n```\n\n```\ndocker compose logs --tail=100\n```\n\n```\ndocker compose config\n```\n\nThe resolved Compose configuration may contain secrets, so handle its output carefully.\n\n### Prevention\n\n- Use health checks.\n- Validate environment variables.\n- Specify restart behavior appropriately.\n- Use durable volumes for state.\n- Record image versions.\n- Avoid mutable deployment tags when reproducibility matters.\n- Verify application readiness after deployment.",
+      "html": "<h3 id=\"theory-14-docker-troubleshooting\">14. Docker troubleshooting</h3><h4 id=\"theory-scenario-container-exits-immediately-after-starting\">Scenario: Container exits immediately after starting</h4><h4 id=\"theory-step-1-list-all-containers\">Step 1 — List all containers</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>docker ps -a\n</code></pre></figure>\n<h4 id=\"theory-step-2-inspect-logs\">Step 2 — Inspect logs</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>docker logs --tail 100 CONTAINER_NAME\n</code></pre></figure>\n<h4 id=\"theory-step-3-inspect-exit-state\">Step 3 — Inspect exit state</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>docker inspect \\\n  --format &#39;{{.State.Status}} {{.State.ExitCode}} {{.State.OOMKilled}}&#39; \\\n  CONTAINER_NAME\n</code></pre></figure>\n<h4 id=\"theory-step-4-inspect-resource-usage\">Step 4 — Inspect resource usage</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>docker stats --no-stream\n</code></pre></figure>\n<h4 id=\"theory-step-5-inspect-ports\">Step 5 — Inspect ports</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>docker port CONTAINER_NAME\n</code></pre></figure>\n<h4 id=\"theory-step-6-inspect-mounts-and-configuration\">Step 6 — Inspect mounts and configuration</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>docker inspect CONTAINER_NAME\n</code></pre></figure>\n<p>Avoid sharing complete inspect output publicly because it may contain sensitive configuration.</p>\n<h4 id=\"theory-docker-failure-patterns\">Docker failure patterns</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Symptom</th>\n<th>Possible cause</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Exited (1)</td>\n<td>Application startup failure</td>\n</tr>\n<tr>\n<td>Exited (137)</td>\n<td>SIGKILL; OOM is one possible reason</td>\n</tr>\n<tr>\n<td><code>OOMKilled=true</code></td>\n<td>Container was OOM-killed</td>\n</tr>\n<tr>\n<td>Port already allocated</td>\n<td>Host port conflict</td>\n</tr>\n<tr>\n<td>Image pull denied</td>\n<td>Registry authentication or repository access</td>\n</tr>\n<tr>\n<td>Permission denied</td>\n<td>User, filesystem, security policy</td>\n</tr>\n<tr>\n<td>Unhealthy container</td>\n<td>Health check fails</td>\n</tr>\n<tr>\n<td>Missing data</td>\n<td>Incorrect volume or mount</td>\n</tr>\n<tr>\n<td>Works inside but unreachable</td>\n<td>Port publishing or network filtering</td>\n</tr>\n</tbody></table>\n</div>\n<p>An exit code of 137 by itself does not prove an OOM kill. Investigate the container state and host logs.</p>\n<h4 id=\"theory-common-docker-networking-mistake\">Common Docker networking mistake</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>docker run -p 8000:8000 myapp\n</code></pre></figure>\n<p>This publishes a container port according to Docker&#39;s networking configuration, but it does not guarantee the application listens on the expected address and port inside the container.</p>\n<p>Verify both the application listener and Docker&#39;s published-port mapping.</p>\n<h4 id=\"theory-docker-compose-troubleshooting\">Docker Compose troubleshooting</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>docker compose ps\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>docker compose logs --tail=100\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>docker compose config\n</code></pre></figure>\n<p>The resolved Compose configuration may contain secrets, so handle its output carefully.</p>\n<h4 id=\"theory-prevention\">Prevention</h4><ul>\n<li>Use health checks.</li>\n<li>Validate environment variables.</li>\n<li>Specify restart behavior appropriately.</li>\n<li>Use durable volumes for state.</li>\n<li>Record image versions.</li>\n<li>Avoid mutable deployment tags when reproducibility matters.</li>\n<li>Verify application readiness after deployment.</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-14-docker-troubleshooting",
+          "label": "14. Docker troubleshooting",
+          "depth": 2
+        },
+        {
+          "id": "theory-scenario-container-exits-immediately-after-starting",
+          "label": "Scenario: Container exits immediately after starting",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-1-list-all-containers",
+          "label": "Step 1 — List all containers",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-2-inspect-logs",
+          "label": "Step 2 — Inspect logs",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-3-inspect-exit-state",
+          "label": "Step 3 — Inspect exit state",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-4-inspect-resource-usage",
+          "label": "Step 4 — Inspect resource usage",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-5-inspect-ports",
+          "label": "Step 5 — Inspect ports",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-6-inspect-mounts-and-configuration",
+          "label": "Step 6 — Inspect mounts and configuration",
+          "depth": 3
+        },
+        {
+          "id": "theory-docker-failure-patterns",
+          "label": "Docker failure patterns",
+          "depth": 3
+        },
+        {
+          "id": "theory-common-docker-networking-mistake",
+          "label": "Common Docker networking mistake",
+          "depth": 3
+        },
+        {
+          "id": "theory-docker-compose-troubleshooting",
+          "label": "Docker Compose troubleshooting",
+          "depth": 3
+        },
+        {
+          "id": "theory-prevention",
+          "label": "Prevention",
+          "depth": 3
+        }
+      ]
+    },
+    "troubleshooting/masterclass/chapter-15": {
+      "markdown": "## 15. Kubernetes troubleshooting\n\nKubernetes introduces several additional layers: Pods, Services, Deployments, scheduling, container runtimes, and cluster networking.\n\n### 15.1 Start with workload status\n\n```\nkubectl get pods -A\n```\n\n### 15.2 Inspect the failing Pod\n\n```\nkubectl describe pod POD_NAME -n NAMESPACE\n```\n\n### 15.3 Read logs\n\n```\nkubectl logs POD_NAME -n NAMESPACE\n```\n\nFor a previously terminated container where available:\n\n```\nkubectl logs POD_NAME -n NAMESPACE --previous\n```\n\n### 15.4 Inspect events\n\n```\nkubectl get events -n NAMESPACE \\\n  --sort-by=.metadata.creationTimestamp\n```\n\n### 15.5 Common Kubernetes failures\n\n| Status                               | Investigation                              |\n| ------------------------------------ | ------------------------------------------ |\n| `Pending`                            | Scheduling constraints, resources, volumes |\n| `ImagePullBackOff`                   | Image name, registry, credentials          |\n| `CrashLoopBackOff`                   | Application crash, configuration, probes   |\n| `OOMKilled`                          | Container memory limits and demand         |\n| `CreateContainerConfigError`         | Missing or invalid configuration           |\n| `ContainerCreating` for too long     | Runtime, volume, network setup             |\n| `ErrImagePull`                       | Registry retrieval failure                 |\n| Pod running but Service inaccessible | Labels, endpoints, ports, network policy   |\n\n### 15.6 Pod running but application unreachable\n\nCheck Deployment:\n\n```\nkubectl get deployment -n NAMESPACE\n```\n\nCheck Service:\n\n```\nkubectl get svc -n NAMESPACE\n```\n\nCheck EndpointSlices:\n\n```\nkubectl get endpointslices -n NAMESPACE\n```\n\nInspect Service selectors:\n\n```\nkubectl describe svc SERVICE_NAME -n NAMESPACE\n```\n\nInspect NetworkPolicies:\n\n```\nkubectl get networkpolicy -n NAMESPACE\n```\n\n### 15.7 Readiness vs liveness\n\nA container can be running but not ready.\n\n**Readiness probes** influence whether a Pod is considered ready to serve traffic.\n\n**Liveness probes** indicate whether a container should be restarted when it is no longer healthy according to the configured check.\n\nIncorrect probes can create repeated restarts or send traffic to unready applications.\n\n### 15.8 Kubernetes troubleshooting order\n\n```\nUser request failure\n       |\n       v\nIngress / Load Balancer\n       |\n       v\nService\n       |\n       v\nEndpointSlices / Ready Pods\n       |\n       v\nApplication container\n       |\n       v\nApplication dependencies\n```\n\nAlso investigate cluster DNS, network policy, node health, and storage whenever evidence points to those layers.",
+      "html": "<h3 id=\"theory-15-kubernetes-troubleshooting\">15. Kubernetes troubleshooting</h3><p>Kubernetes introduces several additional layers: Pods, Services, Deployments, scheduling, container runtimes, and cluster networking.</p>\n<h4 id=\"theory-15-1-start-with-workload-status\">15.1 Start with workload status</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>kubectl get pods -A\n</code></pre></figure>\n<h4 id=\"theory-15-2-inspect-the-failing-pod\">15.2 Inspect the failing Pod</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>kubectl describe pod POD_NAME -n NAMESPACE\n</code></pre></figure>\n<h4 id=\"theory-15-3-read-logs\">15.3 Read logs</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>kubectl logs POD_NAME -n NAMESPACE\n</code></pre></figure>\n<p>For a previously terminated container where available:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>kubectl logs POD_NAME -n NAMESPACE --previous\n</code></pre></figure>\n<h4 id=\"theory-15-4-inspect-events\">15.4 Inspect events</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>kubectl get events -n NAMESPACE \\\n  --sort-by=.metadata.creationTimestamp\n</code></pre></figure>\n<h4 id=\"theory-15-5-common-kubernetes-failures\">15.5 Common Kubernetes failures</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Status</th>\n<th>Investigation</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>Pending</code></td>\n<td>Scheduling constraints, resources, volumes</td>\n</tr>\n<tr>\n<td><code>ImagePullBackOff</code></td>\n<td>Image name, registry, credentials</td>\n</tr>\n<tr>\n<td><code>CrashLoopBackOff</code></td>\n<td>Application crash, configuration, probes</td>\n</tr>\n<tr>\n<td><code>OOMKilled</code></td>\n<td>Container memory limits and demand</td>\n</tr>\n<tr>\n<td><code>CreateContainerConfigError</code></td>\n<td>Missing or invalid configuration</td>\n</tr>\n<tr>\n<td><code>ContainerCreating</code> for too long</td>\n<td>Runtime, volume, network setup</td>\n</tr>\n<tr>\n<td><code>ErrImagePull</code></td>\n<td>Registry retrieval failure</td>\n</tr>\n<tr>\n<td>Pod running but Service inaccessible</td>\n<td>Labels, endpoints, ports, network policy</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-15-6-pod-running-but-application-unreachable\">15.6 Pod running but application unreachable</h4><p>Check Deployment:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>kubectl get deployment -n NAMESPACE\n</code></pre></figure>\n<p>Check Service:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>kubectl get svc -n NAMESPACE\n</code></pre></figure>\n<p>Check EndpointSlices:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>kubectl get endpointslices -n NAMESPACE\n</code></pre></figure>\n<p>Inspect Service selectors:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>kubectl describe svc SERVICE_NAME -n NAMESPACE\n</code></pre></figure>\n<p>Inspect NetworkPolicies:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>kubectl get networkpolicy -n NAMESPACE\n</code></pre></figure>\n<h4 id=\"theory-15-7-readiness-vs-liveness\">15.7 Readiness vs liveness</h4><p>A container can be running but not ready.</p>\n<p><strong>Readiness probes</strong> influence whether a Pod is considered ready to serve traffic.</p>\n<p><strong>Liveness probes</strong> indicate whether a container should be restarted when it is no longer healthy according to the configured check.</p>\n<p>Incorrect probes can create repeated restarts or send traffic to unready applications.</p>\n<h4 id=\"theory-15-8-kubernetes-troubleshooting-order\">15.8 Kubernetes troubleshooting order</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>User request failure\n       |\n       v\nIngress / Load Balancer\n       |\n       v\nService\n       |\n       v\nEndpointSlices / Ready Pods\n       |\n       v\nApplication container\n       |\n       v\nApplication dependencies\n</code></pre></figure>\n<p>Also investigate cluster DNS, network policy, node health, and storage whenever evidence points to those layers.</p>\n",
+      "headings": [
+        {
+          "id": "theory-15-kubernetes-troubleshooting",
+          "label": "15. Kubernetes troubleshooting",
+          "depth": 2
+        },
+        {
+          "id": "theory-15-1-start-with-workload-status",
+          "label": "15.1 Start with workload status",
+          "depth": 3
+        },
+        {
+          "id": "theory-15-2-inspect-the-failing-pod",
+          "label": "15.2 Inspect the failing Pod",
+          "depth": 3
+        },
+        {
+          "id": "theory-15-3-read-logs",
+          "label": "15.3 Read logs",
+          "depth": 3
+        },
+        {
+          "id": "theory-15-4-inspect-events",
+          "label": "15.4 Inspect events",
+          "depth": 3
+        },
+        {
+          "id": "theory-15-5-common-kubernetes-failures",
+          "label": "15.5 Common Kubernetes failures",
+          "depth": 3
+        },
+        {
+          "id": "theory-15-6-pod-running-but-application-unreachable",
+          "label": "15.6 Pod running but application unreachable",
+          "depth": 3
+        },
+        {
+          "id": "theory-15-7-readiness-vs-liveness",
+          "label": "15.7 Readiness vs liveness",
+          "depth": 3
+        },
+        {
+          "id": "theory-15-8-kubernetes-troubleshooting-order",
+          "label": "15.8 Kubernetes troubleshooting order",
+          "depth": 3
+        }
+      ]
+    },
+    "troubleshooting/masterclass/chapter-16": {
+      "markdown": "## 16. AWS EC2 troubleshooting\n\nCloud troubleshooting requires combining Linux-level evidence with AWS infrastructure state.\n\n### 16.1 EC2 running but website unavailable\n\nCheck:\n\n1. Instance state.\n2. EC2 status checks.\n3. IP address and DNS.\n4. VPC route table.\n5. Security groups.\n6. Network ACLs.\n7. Linux firewall.\n8. Application listener.\n9. Application health.\n\n### 16.2 AWS vs Linux diagnostic responsibility\n\n| Issue                        | Primary place to investigate                        |\n| ---------------------------- | --------------------------------------------------- |\n| EC2 launch failure           | AWS EC2 control plane and instance events           |\n| Failed system status check   | AWS infrastructure status and instance events       |\n| Failed instance status check | Guest and instance reachability conditions          |\n| SSH authentication failure   | Linux SSH configuration and identity                |\n| Wrong security group         | AWS VPC configuration                               |\n| DNS points to old IP         | DNS and address lifecycle                           |\n| Application crashes          | Linux and application logs                          |\n| EBS capacity issue           | AWS volume configuration and guest filesystem       |\n| EC2 memory exhaustion        | Guest OS and monitoring agent                       |\n| IAM AccessDenied             | AWS identity and resource policy                    |\n| cloud-init error             | Guest startup logs and initialization configuration |\n\n### 16.3 Useful AWS CLI commands\n\nDescribe an instance:\n\n```\naws ec2 describe-instances \\\n  --instance-ids INSTANCE_ID\n```\n\nCheck status:\n\n```\naws ec2 describe-instance-status \\\n  --instance-ids INSTANCE_ID \\\n  --include-all-instances\n```\n\nInspect security groups:\n\n```\naws ec2 describe-security-groups \\\n  --group-ids SECURITY_GROUP_ID\n```\n\nInspect attached EBS volumes:\n\n```\naws ec2 describe-volumes \\\n  --filters \\\n  \"Name=attachment.instance-id,Values=INSTANCE_ID\"\n```\n\nReplace all placeholders with authorized resource identifiers.\n\n### 16.4 AWS-specific incident scenarios\n\n**Scenario A — Website works until reboot**\n\nInvestigate whether Docker or the application service is enabled, whether mounts are available, and whether startup dependencies are satisfied.\n\n**Scenario B — GitHub Actions succeeds but the site is down**\n\nInvestigate the deployed container version, application health, reverse proxy, target port, and deployment verification.\n\n**Scenario C — EBS volume expanded but Linux still shows old size**\n\nInvestigate disk, partition, LVM, and filesystem layers separately.\n\n**Scenario D — Application cannot access S3**\n\nInspect instance IAM role, credential provider selection, bucket policy, KMS permissions, regional configuration, and network connectivity.\n\n**Scenario E — Instance unreachable after changing firewall**\n\nUse the approved recovery path and inspect both cloud and host-level network policies.\n\n### 16.5 Production recommendation\n\nFor recurring production incidents, correlate CloudWatch metrics and logs with deployment history and host-level telemetry. Don't rely on console access as your only monitoring mechanism.",
+      "html": "<h3 id=\"theory-16-aws-ec2-troubleshooting\">16. AWS EC2 troubleshooting</h3><p>Cloud troubleshooting requires combining Linux-level evidence with AWS infrastructure state.</p>\n<h4 id=\"theory-16-1-ec2-running-but-website-unavailable\">16.1 EC2 running but website unavailable</h4><p>Check:</p>\n<ol>\n<li>Instance state.</li>\n<li>EC2 status checks.</li>\n<li>IP address and DNS.</li>\n<li>VPC route table.</li>\n<li>Security groups.</li>\n<li>Network ACLs.</li>\n<li>Linux firewall.</li>\n<li>Application listener.</li>\n<li>Application health.</li>\n</ol>\n<h4 id=\"theory-16-2-aws-vs-linux-diagnostic-responsibility\">16.2 AWS vs Linux diagnostic responsibility</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Issue</th>\n<th>Primary place to investigate</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>EC2 launch failure</td>\n<td>AWS EC2 control plane and instance events</td>\n</tr>\n<tr>\n<td>Failed system status check</td>\n<td>AWS infrastructure status and instance events</td>\n</tr>\n<tr>\n<td>Failed instance status check</td>\n<td>Guest and instance reachability conditions</td>\n</tr>\n<tr>\n<td>SSH authentication failure</td>\n<td>Linux SSH configuration and identity</td>\n</tr>\n<tr>\n<td>Wrong security group</td>\n<td>AWS VPC configuration</td>\n</tr>\n<tr>\n<td>DNS points to old IP</td>\n<td>DNS and address lifecycle</td>\n</tr>\n<tr>\n<td>Application crashes</td>\n<td>Linux and application logs</td>\n</tr>\n<tr>\n<td>EBS capacity issue</td>\n<td>AWS volume configuration and guest filesystem</td>\n</tr>\n<tr>\n<td>EC2 memory exhaustion</td>\n<td>Guest OS and monitoring agent</td>\n</tr>\n<tr>\n<td>IAM AccessDenied</td>\n<td>AWS identity and resource policy</td>\n</tr>\n<tr>\n<td>cloud-init error</td>\n<td>Guest startup logs and initialization configuration</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-16-3-useful-aws-cli-commands\">16.3 Useful AWS CLI commands</h4><p>Describe an instance:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>aws ec2 describe-instances \\\n  --instance-ids INSTANCE_ID\n</code></pre></figure>\n<p>Check status:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>aws ec2 describe-instance-status \\\n  --instance-ids INSTANCE_ID \\\n  --include-all-instances\n</code></pre></figure>\n<p>Inspect security groups:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>aws ec2 describe-security-groups \\\n  --group-ids SECURITY_GROUP_ID\n</code></pre></figure>\n<p>Inspect attached EBS volumes:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>aws ec2 describe-volumes \\\n  --filters \\\n  &quot;Name=attachment.instance-id,Values=INSTANCE_ID&quot;\n</code></pre></figure>\n<p>Replace all placeholders with authorized resource identifiers.</p>\n<h4 id=\"theory-16-4-aws-specific-incident-scenarios\">16.4 AWS-specific incident scenarios</h4><p><strong>Scenario A — Website works until reboot</strong></p>\n<p>Investigate whether Docker or the application service is enabled, whether mounts are available, and whether startup dependencies are satisfied.</p>\n<p><strong>Scenario B — GitHub Actions succeeds but the site is down</strong></p>\n<p>Investigate the deployed container version, application health, reverse proxy, target port, and deployment verification.</p>\n<p><strong>Scenario C — EBS volume expanded but Linux still shows old size</strong></p>\n<p>Investigate disk, partition, LVM, and filesystem layers separately.</p>\n<p><strong>Scenario D — Application cannot access S3</strong></p>\n<p>Inspect instance IAM role, credential provider selection, bucket policy, KMS permissions, regional configuration, and network connectivity.</p>\n<p><strong>Scenario E — Instance unreachable after changing firewall</strong></p>\n<p>Use the approved recovery path and inspect both cloud and host-level network policies.</p>\n<h4 id=\"theory-16-5-production-recommendation\">16.5 Production recommendation</h4><p>For recurring production incidents, correlate CloudWatch metrics and logs with deployment history and host-level telemetry. Don&#39;t rely on console access as your only monitoring mechanism.</p>\n",
+      "headings": [
+        {
+          "id": "theory-16-aws-ec2-troubleshooting",
+          "label": "16. AWS EC2 troubleshooting",
+          "depth": 2
+        },
+        {
+          "id": "theory-16-1-ec2-running-but-website-unavailable",
+          "label": "16.1 EC2 running but website unavailable",
+          "depth": 3
+        },
+        {
+          "id": "theory-16-2-aws-vs-linux-diagnostic-responsibility",
+          "label": "16.2 AWS vs Linux diagnostic responsibility",
+          "depth": 3
+        },
+        {
+          "id": "theory-16-3-useful-aws-cli-commands",
+          "label": "16.3 Useful AWS CLI commands",
+          "depth": 3
+        },
+        {
+          "id": "theory-16-4-aws-specific-incident-scenarios",
+          "label": "16.4 AWS-specific incident scenarios",
+          "depth": 3
+        },
+        {
+          "id": "theory-16-5-production-recommendation",
+          "label": "16.5 Production recommendation",
+          "depth": 3
+        }
+      ]
+    },
+    "troubleshooting/masterclass/chapter-17": {
+      "markdown": "## 17. Production incident management\n\nTroubleshooting becomes incident management when a failure affects production users, business operations, or critical infrastructure.\n\n### 17.1 Incident severity\n\nAn illustrative severity model:\n\n| Severity | Example                             | Response                       |\n| -------- | ----------------------------------- | ------------------------------ |\n| SEV1     | Entire critical service unavailable | Immediate coordinated response |\n| SEV2     | Major feature or region degraded    | Urgent investigation           |\n| SEV3     | Partial or limited impact           | Scheduled prompt remediation   |\n| SEV4     | Minor operational issue             | Normal work prioritization     |\n\nThe organization's incident definitions should determine actual severity.\n\n### 17.2 Operational roles\n\nFor larger incidents, assign clear responsibilities.\n\n| Role                   | Responsibility                       |\n| ---------------------- | ------------------------------------ |\n| Incident commander     | Coordinates response and decisions   |\n| Technical investigator | Diagnoses and mitigates failures     |\n| Communications lead    | Provides stakeholder updates         |\n| Scribe                 | Maintains timeline and action record |\n| Subject-matter expert  | Investigates a specific component    |\n\nOn smaller teams, one engineer may initially perform several roles.\n\n### 17.3 Incident lifecycle\n\n```\nDetection\n    |\n    v\nTriage and severity\n    |\n    v\nContain impact\n    |\n    v\nInvestigate\n    |\n    v\nMitigate / rollback / fail over\n    |\n    v\nVerify recovery\n    |\n    v\nPost-incident review\n    |\n    v\nPrevent recurrence\n```\n\nMitigation and investigation may happen concurrently during a serious outage.\n\n### 17.4 Mitigation vs permanent fix\n\nSuppose a deployment introduces a database connection leak.\n\n**Mitigation:** Roll back to a known-good release.\n\n**Permanent fix:** Correct the connection management bug, add tests, and improve monitoring.\n\nRestoring service takes priority during a major incident, but follow-up corrective work is needed to prevent repeat failures.",
+      "html": "<h3 id=\"theory-17-production-incident-management\">17. Production incident management</h3><p>Troubleshooting becomes incident management when a failure affects production users, business operations, or critical infrastructure.</p>\n<h4 id=\"theory-17-1-incident-severity\">17.1 Incident severity</h4><p>An illustrative severity model:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Severity</th>\n<th>Example</th>\n<th>Response</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>SEV1</td>\n<td>Entire critical service unavailable</td>\n<td>Immediate coordinated response</td>\n</tr>\n<tr>\n<td>SEV2</td>\n<td>Major feature or region degraded</td>\n<td>Urgent investigation</td>\n</tr>\n<tr>\n<td>SEV3</td>\n<td>Partial or limited impact</td>\n<td>Scheduled prompt remediation</td>\n</tr>\n<tr>\n<td>SEV4</td>\n<td>Minor operational issue</td>\n<td>Normal work prioritization</td>\n</tr>\n</tbody></table>\n</div>\n<p>The organization&#39;s incident definitions should determine actual severity.</p>\n<h4 id=\"theory-17-2-operational-roles\">17.2 Operational roles</h4><p>For larger incidents, assign clear responsibilities.</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Role</th>\n<th>Responsibility</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Incident commander</td>\n<td>Coordinates response and decisions</td>\n</tr>\n<tr>\n<td>Technical investigator</td>\n<td>Diagnoses and mitigates failures</td>\n</tr>\n<tr>\n<td>Communications lead</td>\n<td>Provides stakeholder updates</td>\n</tr>\n<tr>\n<td>Scribe</td>\n<td>Maintains timeline and action record</td>\n</tr>\n<tr>\n<td>Subject-matter expert</td>\n<td>Investigates a specific component</td>\n</tr>\n</tbody></table>\n</div>\n<p>On smaller teams, one engineer may initially perform several roles.</p>\n<h4 id=\"theory-17-3-incident-lifecycle\">17.3 Incident lifecycle</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Detection\n    |\n    v\nTriage and severity\n    |\n    v\nContain impact\n    |\n    v\nInvestigate\n    |\n    v\nMitigate / rollback / fail over\n    |\n    v\nVerify recovery\n    |\n    v\nPost-incident review\n    |\n    v\nPrevent recurrence\n</code></pre></figure>\n<p>Mitigation and investigation may happen concurrently during a serious outage.</p>\n<h4 id=\"theory-17-4-mitigation-vs-permanent-fix\">17.4 Mitigation vs permanent fix</h4><p>Suppose a deployment introduces a database connection leak.</p>\n<p><strong>Mitigation:</strong> Roll back to a known-good release.</p>\n<p><strong>Permanent fix:</strong> Correct the connection management bug, add tests, and improve monitoring.</p>\n<p>Restoring service takes priority during a major incident, but follow-up corrective work is needed to prevent repeat failures.</p>\n",
+      "headings": [
+        {
+          "id": "theory-17-production-incident-management",
+          "label": "17. Production incident management",
+          "depth": 2
+        },
+        {
+          "id": "theory-17-1-incident-severity",
+          "label": "17.1 Incident severity",
+          "depth": 3
+        },
+        {
+          "id": "theory-17-2-operational-roles",
+          "label": "17.2 Operational roles",
+          "depth": 3
+        },
+        {
+          "id": "theory-17-3-incident-lifecycle",
+          "label": "17.3 Incident lifecycle",
+          "depth": 3
+        },
+        {
+          "id": "theory-17-4-mitigation-vs-permanent-fix",
+          "label": "17.4 Mitigation vs permanent fix",
+          "depth": 3
+        }
+      ]
+    },
+    "troubleshooting/masterclass/chapter-18": {
+      "markdown": "## 18. Root cause analysis (RCA)\n\nAn RCA explains what happened, why it happened, how the system recovered, and what will prevent recurrence.\n\n### 18.1 Example incident timeline\n\n| Time (UTC) | Event                                         |\n| ---------- | --------------------------------------------- |\n| 10:00      | New application version deployed              |\n| 10:02      | Backend starts crashing                       |\n| 10:03      | Nginx 502 rate increases                      |\n| 10:05      | Monitoring alerts                             |\n| 10:08      | Engineer confirms upstream unavailable        |\n| 10:12      | Environment configuration mismatch identified |\n| 10:16      | Previous configuration restored               |\n| 10:18      | Application health verified                   |\n| 10:25      | Incident resolved                             |\n\n### 18.2 Example root cause\n\n**Incident:** Job portal returns HTTP 502 after deployment.\n\n**Immediate cause:** Nginx cannot connect to the application backend.\n\n**Root cause:** The deployment changed the backend to port 9000 while Nginx continued forwarding to port 8000.\n\n**Contributing factors:** Deployment did not validate backend readiness, and there was no automatic rollback.\n\n**Mitigation:** Restore a matching Nginx/backend configuration.\n\n**Prevention:** Standardize service port configuration, add end-to-end health checks, and introduce a rollback gate.\n\n### 18.3 The five whys technique\n\n1\\. Why did users receive 502?\n\nNginx could not reach its upstream.\n\n2\\. Why was the upstream unreachable?\n\nNo process listened on the configured port.\n\n3\\. Why did the port change?\n\nDeployment introduced different application configuration.\n\n4\\. Why was the mismatch deployed?\n\nNo configuration consistency test detected it.\n\n5\\. Why wasn't the outage caught before cutover?\n\nDeployment verification checked process startup but not end-to-end readiness.\n\nThe five whys is a technique for exploring causal relationships, not a guarantee that every incident has one linear root cause. Complex incidents often involve multiple interacting factors.\n\n### 18.4 Production RCA template\n\n```\nINCIDENT REPORT\n\nIncident ID:\nService:\nSeverity:\nStart time:\nDetection time:\nRecovery time:\nIncident owner:\n\n1. Executive summary\n\n2. Customer and business impact\n\n3. Detection mechanism\n\n4. Detailed timeline\n\n5. Evidence collected\n   - Metrics\n   - Logs\n   - Traces\n   - Deployment changes\n   - Configuration changes\n\n6. Root cause\n\n7. Contributing factors\n\n8. Mitigation and recovery\n\n9. Verification results\n\n10. Corrective actions\n    - Action\n    - Owner\n    - Due date\n    - Verification method\n\n11. Lessons learned\n```\n\n### 18.5 Blameless postmortems\n\nFocus on system design and engineering decisions rather than individual blame.\n\nUseful questions include:\n\n- Why was this failure possible?\n- Why wasn't it detected earlier?\n- What made its impact larger?\n- What protection or test was missing?\n- How do we make recovery faster next time?\n\nA high-quality RCA should produce concrete, testable improvements.",
+      "html": "<h3 id=\"theory-18-root-cause-analysis-rca\">18. Root cause analysis (RCA)</h3><p>An RCA explains what happened, why it happened, how the system recovered, and what will prevent recurrence.</p>\n<h4 id=\"theory-18-1-example-incident-timeline\">18.1 Example incident timeline</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Time (UTC)</th>\n<th>Event</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>10:00</td>\n<td>New application version deployed</td>\n</tr>\n<tr>\n<td>10:02</td>\n<td>Backend starts crashing</td>\n</tr>\n<tr>\n<td>10:03</td>\n<td>Nginx 502 rate increases</td>\n</tr>\n<tr>\n<td>10:05</td>\n<td>Monitoring alerts</td>\n</tr>\n<tr>\n<td>10:08</td>\n<td>Engineer confirms upstream unavailable</td>\n</tr>\n<tr>\n<td>10:12</td>\n<td>Environment configuration mismatch identified</td>\n</tr>\n<tr>\n<td>10:16</td>\n<td>Previous configuration restored</td>\n</tr>\n<tr>\n<td>10:18</td>\n<td>Application health verified</td>\n</tr>\n<tr>\n<td>10:25</td>\n<td>Incident resolved</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-18-2-example-root-cause\">18.2 Example root cause</h4><p><strong>Incident:</strong> Job portal returns HTTP 502 after deployment.</p>\n<p><strong>Immediate cause:</strong> Nginx cannot connect to the application backend.</p>\n<p><strong>Root cause:</strong> The deployment changed the backend to port 9000 while Nginx continued forwarding to port 8000.</p>\n<p><strong>Contributing factors:</strong> Deployment did not validate backend readiness, and there was no automatic rollback.</p>\n<p><strong>Mitigation:</strong> Restore a matching Nginx/backend configuration.</p>\n<p><strong>Prevention:</strong> Standardize service port configuration, add end-to-end health checks, and introduce a rollback gate.</p>\n<h4 id=\"theory-18-3-the-five-whys-technique\">18.3 The five whys technique</h4><p>1. Why did users receive 502?</p>\n<p>Nginx could not reach its upstream.</p>\n<p>2. Why was the upstream unreachable?</p>\n<p>No process listened on the configured port.</p>\n<p>3. Why did the port change?</p>\n<p>Deployment introduced different application configuration.</p>\n<p>4. Why was the mismatch deployed?</p>\n<p>No configuration consistency test detected it.</p>\n<p>5. Why wasn&#39;t the outage caught before cutover?</p>\n<p>Deployment verification checked process startup but not end-to-end readiness.</p>\n<p>The five whys is a technique for exploring causal relationships, not a guarantee that every incident has one linear root cause. Complex incidents often involve multiple interacting factors.</p>\n<h4 id=\"theory-18-4-production-rca-template\">18.4 Production RCA template</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>INCIDENT REPORT\n\nIncident ID:\nService:\nSeverity:\nStart time:\nDetection time:\nRecovery time:\nIncident owner:\n\n1. Executive summary\n\n2. Customer and business impact\n\n3. Detection mechanism\n\n4. Detailed timeline\n\n5. Evidence collected\n   - Metrics\n   - Logs\n   - Traces\n   - Deployment changes\n   - Configuration changes\n\n6. Root cause\n\n7. Contributing factors\n\n8. Mitigation and recovery\n\n9. Verification results\n\n10. Corrective actions\n    - Action\n    - Owner\n    - Due date\n    - Verification method\n\n11. Lessons learned\n</code></pre></figure>\n<h4 id=\"theory-18-5-blameless-postmortems\">18.5 Blameless postmortems</h4><p>Focus on system design and engineering decisions rather than individual blame.</p>\n<p>Useful questions include:</p>\n<ul>\n<li>Why was this failure possible?</li>\n<li>Why wasn&#39;t it detected earlier?</li>\n<li>What made its impact larger?</li>\n<li>What protection or test was missing?</li>\n<li>How do we make recovery faster next time?</li>\n</ul>\n<p>A high-quality RCA should produce concrete, testable improvements.</p>\n",
+      "headings": [
+        {
+          "id": "theory-18-root-cause-analysis-rca",
+          "label": "18. Root cause analysis (RCA)",
+          "depth": 2
+        },
+        {
+          "id": "theory-18-1-example-incident-timeline",
+          "label": "18.1 Example incident timeline",
+          "depth": 3
+        },
+        {
+          "id": "theory-18-2-example-root-cause",
+          "label": "18.2 Example root cause",
+          "depth": 3
+        },
+        {
+          "id": "theory-18-3-the-five-whys-technique",
+          "label": "18.3 The five whys technique",
+          "depth": 3
+        },
+        {
+          "id": "theory-18-4-production-rca-template",
+          "label": "18.4 Production RCA template",
+          "depth": 3
+        },
+        {
+          "id": "theory-18-5-blameless-postmortems",
+          "label": "18.5 Blameless postmortems",
+          "depth": 3
+        }
+      ]
+    },
+    "troubleshooting/masterclass/chapter-19": {
+      "markdown": "## 19. Interactive production incident practice\n\nUse the simulated incident selector to choose the troubleshooting approach.\n\nThese are practice scenarios, not live server metrics.",
+      "html": "<h3 id=\"theory-19-interactive-production-incident-practice\">19. Interactive production incident practice</h3><p>Use the simulated incident selector to choose the troubleshooting approach.</p>\n<p>These are practice scenarios, not live server metrics.</p>\n",
+      "headings": [
+        {
+          "id": "theory-19-interactive-production-incident-practice",
+          "label": "19. Interactive production incident practice",
+          "depth": 2
+        }
+      ]
+    },
+    "troubleshooting/masterclass/chapter-20": {
+      "markdown": "## 20. Automated Linux troubleshooting report\n\nA diagnostic script can collect basic evidence consistently.\n\nIt should avoid modifying services or exposing sensitive configuration.\n\n### 20.1 Create a read-only diagnostic script\n\n```\nnano linux-health-report.sh\n```\n\n```\n#!/usr/bin/env bash\nset -Eeuo pipefail\n\nexport LC_ALL=C\n\nsection() {\n    printf '\\n===== %s =====\\n' \"$1\"\n}\n\nsection \"Host\"\nhostname\ndate -u +%FT%TZ\nuname -r\nuptime\n\nsection \"CPU\"\nnproc\nps -eo pid,comm,%cpu,%mem \\\n  --sort=-%cpu | head -n 11\n\nsection \"Memory\"\nfree -h\n\nsection \"Swap\"\nswapon --show\n\nsection \"Disk\"\ndf -h\ndf -i\n\nsection \"Block devices\"\nlsblk -f\n\nsection \"Networking\"\nip -br addr\nip route\n\nsection \"Listening TCP sockets\"\nss -lnt\n\nsection \"Failed services\"\nsystemctl --failed --no-pager\n\nsection \"Recent service errors\"\njournalctl -b -p err -n 30 --no-pager \\\n  || echo \"Journal unavailable\"\n\nsection \"Report complete\"\n```\n\n### 20.2 Execute\n\n```\nchmod +x linux-health-report.sh\n```\n\n```\n./linux-health-report.sh\n```\n\n### 20.3 Save to a report\n\n```\numask 077\n./linux-health-report.sh > linux-report.txt\n```\n\nSome information may be unavailable without elevated permissions.\n\n### 20.4 Security considerations\n\nThe report may contain internal hostnames, IP addresses, process names, and operational details.\n\nProtect it and remove sensitive data before sharing outside authorized teams.\n\nThis script is an initial diagnostic snapshot, not a replacement for continuous metrics collection, logs, or an application-level health check.",
+      "html": "<h3 id=\"theory-20-automated-linux-troubleshooting-report\">20. Automated Linux troubleshooting report</h3><p>A diagnostic script can collect basic evidence consistently.</p>\n<p>It should avoid modifying services or exposing sensitive configuration.</p>\n<h4 id=\"theory-20-1-create-a-read-only-diagnostic-script\">20.1 Create a read-only diagnostic script</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>nano linux-health-report.sh\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>#!/usr/bin/env bash\nset -Eeuo pipefail\n\nexport LC_ALL=C\n\nsection() {\n    printf &#39;\\n===== %s =====\\n&#39; &quot;$1&quot;\n}\n\nsection &quot;Host&quot;\nhostname\ndate -u +%FT%TZ\nuname -r\nuptime\n\nsection &quot;CPU&quot;\nnproc\nps -eo pid,comm,%cpu,%mem \\\n  --sort=-%cpu | head -n 11\n\nsection &quot;Memory&quot;\nfree -h\n\nsection &quot;Swap&quot;\nswapon --show\n\nsection &quot;Disk&quot;\ndf -h\ndf -i\n\nsection &quot;Block devices&quot;\nlsblk -f\n\nsection &quot;Networking&quot;\nip -br addr\nip route\n\nsection &quot;Listening TCP sockets&quot;\nss -lnt\n\nsection &quot;Failed services&quot;\nsystemctl --failed --no-pager\n\nsection &quot;Recent service errors&quot;\njournalctl -b -p err -n 30 --no-pager \\\n  || echo &quot;Journal unavailable&quot;\n\nsection &quot;Report complete&quot;\n</code></pre></figure>\n<h4 id=\"theory-20-2-execute\">20.2 Execute</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>chmod +x linux-health-report.sh\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>./linux-health-report.sh\n</code></pre></figure>\n<h4 id=\"theory-20-3-save-to-a-report\">20.3 Save to a report</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>umask 077\n./linux-health-report.sh &gt; linux-report.txt\n</code></pre></figure>\n<p>Some information may be unavailable without elevated permissions.</p>\n<h4 id=\"theory-20-4-security-considerations\">20.4 Security considerations</h4><p>The report may contain internal hostnames, IP addresses, process names, and operational details.</p>\n<p>Protect it and remove sensitive data before sharing outside authorized teams.</p>\n<p>This script is an initial diagnostic snapshot, not a replacement for continuous metrics collection, logs, or an application-level health check.</p>\n",
+      "headings": [
+        {
+          "id": "theory-20-automated-linux-troubleshooting-report",
+          "label": "20. Automated Linux troubleshooting report",
+          "depth": 2
+        },
+        {
+          "id": "theory-20-1-create-a-read-only-diagnostic-script",
+          "label": "20.1 Create a read-only diagnostic script",
+          "depth": 3
+        },
+        {
+          "id": "theory-20-2-execute",
+          "label": "20.2 Execute",
+          "depth": 3
+        },
+        {
+          "id": "theory-20-3-save-to-a-report",
+          "label": "20.3 Save to a report",
+          "depth": 3
+        },
+        {
+          "id": "theory-20-4-security-considerations",
+          "label": "20.4 Security considerations",
+          "depth": 3
+        }
+      ]
+    },
+    "troubleshooting/masterclass/chapter-21": {
+      "markdown": "## 21. Hands-on Linux troubleshooting labs\n\nPractice on disposable Ubuntu, Amazon Linux 2023, Docker, or Kubernetes environments. Use controlled failures rather than deliberately breaking live production systems.\n\n### Lab 1 — Troubleshooting fundamentals\n\n- Separate symptoms from causes\n- Define incident impact and scope\n- Collect initial system health evidence\n- Create and test a hypothesis\n- Document resolution and prevention\n\n### Lab 2 — CPU performance\n\n- Inspect load averages\n- Identify high-CPU processes\n- Inspect per-CPU usage\n- Measure CPU pressure\n- Verify an appropriate performance improvement\n\n### Lab 3 — Memory and OOM\n\n- Inspect MemAvailable\n- Measure swap activity\n- Identify memory-heavy processes\n- Analyze a sample OOM event\n- Explain host OOM vs cgroup OOM\n\n### Lab 4 — Disk and storage\n\n- Identify a full test filesystem\n- Investigate inode usage\n- Find large files and directories\n- Examine deleted-open files\n- Diagnose simulated disk I/O latency\n\n### Lab 5 — Services and processes\n\n- Diagnose a failed test systemd service\n- Inspect service journal records\n- Investigate a wrong executable path\n- Investigate an application port conflict\n- Verify safe service recovery\n\n### Lab 6 — Network and SSH\n\n- Diagnose DNS resolution\n- Inspect routing\n- Test TCP connectivity\n- Investigate firewall restrictions\n- Diagnose an SSH authentication failure\n\n### Lab 7 — Filesystem permissions\n\n- Inspect ownership and modes\n- Trace directory permissions using namei\n- Inspect ACLs\n- Review a simulated SELinux/AppArmor denial\n- Implement a least-privilege correction\n\n### Lab 8 — Boot and kernel\n\n- Inspect boot timing\n- Review previous-boot journals\n- Identify failed mount dependencies\n- Analyze sample kernel errors\n- Document a safe EC2 recovery plan\n\n### Lab 9 — Docker and Kubernetes\n\n- Diagnose an exited Docker container\n- Identify a failed container health check\n- Inspect Kubernetes Pod events\n- Investigate CrashLoopBackOff\n- Verify a service-to-Pod network path\n\n### Lab 10 — Production RCA capstone\n\n- Choose a simulated multi-layer outage\n- Build an evidence timeline\n- Test competing root-cause hypotheses\n- Restore service and verify user impact\n- Produce a complete blameless postmortem",
+      "html": "<h3 id=\"theory-21-hands-on-linux-troubleshooting-labs\">21. Hands-on Linux troubleshooting labs</h3><p>Practice on disposable Ubuntu, Amazon Linux 2023, Docker, or Kubernetes environments. Use controlled failures rather than deliberately breaking live production systems.</p>\n<h4 id=\"theory-lab-1-troubleshooting-fundamentals\">Lab 1 — Troubleshooting fundamentals</h4><ul>\n<li>Separate symptoms from causes</li>\n<li>Define incident impact and scope</li>\n<li>Collect initial system health evidence</li>\n<li>Create and test a hypothesis</li>\n<li>Document resolution and prevention</li>\n</ul>\n<h4 id=\"theory-lab-2-cpu-performance\">Lab 2 — CPU performance</h4><ul>\n<li>Inspect load averages</li>\n<li>Identify high-CPU processes</li>\n<li>Inspect per-CPU usage</li>\n<li>Measure CPU pressure</li>\n<li>Verify an appropriate performance improvement</li>\n</ul>\n<h4 id=\"theory-lab-3-memory-and-oom\">Lab 3 — Memory and OOM</h4><ul>\n<li>Inspect MemAvailable</li>\n<li>Measure swap activity</li>\n<li>Identify memory-heavy processes</li>\n<li>Analyze a sample OOM event</li>\n<li>Explain host OOM vs cgroup OOM</li>\n</ul>\n<h4 id=\"theory-lab-4-disk-and-storage\">Lab 4 — Disk and storage</h4><ul>\n<li>Identify a full test filesystem</li>\n<li>Investigate inode usage</li>\n<li>Find large files and directories</li>\n<li>Examine deleted-open files</li>\n<li>Diagnose simulated disk I/O latency</li>\n</ul>\n<h4 id=\"theory-lab-5-services-and-processes\">Lab 5 — Services and processes</h4><ul>\n<li>Diagnose a failed test systemd service</li>\n<li>Inspect service journal records</li>\n<li>Investigate a wrong executable path</li>\n<li>Investigate an application port conflict</li>\n<li>Verify safe service recovery</li>\n</ul>\n<h4 id=\"theory-lab-6-network-and-ssh\">Lab 6 — Network and SSH</h4><ul>\n<li>Diagnose DNS resolution</li>\n<li>Inspect routing</li>\n<li>Test TCP connectivity</li>\n<li>Investigate firewall restrictions</li>\n<li>Diagnose an SSH authentication failure</li>\n</ul>\n<h4 id=\"theory-lab-7-filesystem-permissions\">Lab 7 — Filesystem permissions</h4><ul>\n<li>Inspect ownership and modes</li>\n<li>Trace directory permissions using namei</li>\n<li>Inspect ACLs</li>\n<li>Review a simulated SELinux/AppArmor denial</li>\n<li>Implement a least-privilege correction</li>\n</ul>\n<h4 id=\"theory-lab-8-boot-and-kernel\">Lab 8 — Boot and kernel</h4><ul>\n<li>Inspect boot timing</li>\n<li>Review previous-boot journals</li>\n<li>Identify failed mount dependencies</li>\n<li>Analyze sample kernel errors</li>\n<li>Document a safe EC2 recovery plan</li>\n</ul>\n<h4 id=\"theory-lab-9-docker-and-kubernetes\">Lab 9 — Docker and Kubernetes</h4><ul>\n<li>Diagnose an exited Docker container</li>\n<li>Identify a failed container health check</li>\n<li>Inspect Kubernetes Pod events</li>\n<li>Investigate CrashLoopBackOff</li>\n<li>Verify a service-to-Pod network path</li>\n</ul>\n<h4 id=\"theory-lab-10-production-rca-capstone\">Lab 10 — Production RCA capstone</h4><ul>\n<li>Choose a simulated multi-layer outage</li>\n<li>Build an evidence timeline</li>\n<li>Test competing root-cause hypotheses</li>\n<li>Restore service and verify user impact</li>\n<li>Produce a complete blameless postmortem</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-21-hands-on-linux-troubleshooting-labs",
+          "label": "21. Hands-on Linux troubleshooting labs",
+          "depth": 2
+        },
+        {
+          "id": "theory-lab-1-troubleshooting-fundamentals",
+          "label": "Lab 1 — Troubleshooting fundamentals",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-2-cpu-performance",
+          "label": "Lab 2 — CPU performance",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-3-memory-and-oom",
+          "label": "Lab 3 — Memory and OOM",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-4-disk-and-storage",
+          "label": "Lab 4 — Disk and storage",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-5-services-and-processes",
+          "label": "Lab 5 — Services and processes",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-6-network-and-ssh",
+          "label": "Lab 6 — Network and SSH",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-7-filesystem-permissions",
+          "label": "Lab 7 — Filesystem permissions",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-8-boot-and-kernel",
+          "label": "Lab 8 — Boot and kernel",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-9-docker-and-kubernetes",
+          "label": "Lab 9 — Docker and Kubernetes",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-10-production-rca-capstone",
+          "label": "Lab 10 — Production RCA capstone",
+          "depth": 3
+        }
+      ]
+    },
+    "troubleshooting/masterclass/chapter-22": {
+      "markdown": "## 22. Linux troubleshooting interview questions\n\nUse these questions to review the preceding chapters.\n\n1. How do you troubleshoot a slow Linux server?\n\n2. What is the difference between a symptom and a root cause?\n\n3. What does load average represent?\n\n4. What is the difference between high load and high CPU usage?\n\n5. How do you identify a high-CPU process?\n\n6. How do you diagnose memory exhaustion?\n\n7. What does OOMKilled mean in Kubernetes?\n\n8. Why can df and du disagree?\n\n9. How do you troubleshoot a full filesystem?\n\n10. How do you investigate high disk latency?\n\n11. What does systemctl status tell you?\n\n12. What does systemd exit status 203/EXEC mean?\n\n13. How do you troubleshoot a connection timeout?\n\n14. What is the difference between connection refused and timeout?\n\n15. How do you troubleshoot Permission denied (publickey)?\n\n16. Why is chmod 777 not a proper permission fix?\n\n17. How do you investigate a Linux boot failure?\n\n18. What commonly causes HTTP 502?\n\n19. What is the difference between HTTP 502 and 504?\n\n20. How do you investigate a Docker container exiting?\n\n21. Does Docker exit code 137 always mean OOM?\n\n22. What is CrashLoopBackOff?\n\n23. What is the difference between readiness and liveness probes?\n\n24. How do you troubleshoot an EC2 instance that is running but unreachable?\n\n25. What is a runbook?\n\n26. What is the purpose of an RCA?\n\n27. What is the difference between mitigation and permanent remediation?\n\n28. Why are logs, metrics and traces complementary?\n\n29. How do you confirm an incident is resolved?\n\n30. What should a postmortem include?",
+      "html": "<h3 id=\"theory-22-linux-troubleshooting-interview-questions\">22. Linux troubleshooting interview questions</h3><p>Use these questions to review the preceding chapters.</p>\n<ol>\n<li><p>How do you troubleshoot a slow Linux server?</p>\n</li>\n<li><p>What is the difference between a symptom and a root cause?</p>\n</li>\n<li><p>What does load average represent?</p>\n</li>\n<li><p>What is the difference between high load and high CPU usage?</p>\n</li>\n<li><p>How do you identify a high-CPU process?</p>\n</li>\n<li><p>How do you diagnose memory exhaustion?</p>\n</li>\n<li><p>What does OOMKilled mean in Kubernetes?</p>\n</li>\n<li><p>Why can df and du disagree?</p>\n</li>\n<li><p>How do you troubleshoot a full filesystem?</p>\n</li>\n<li><p>How do you investigate high disk latency?</p>\n</li>\n<li><p>What does systemctl status tell you?</p>\n</li>\n<li><p>What does systemd exit status 203/EXEC mean?</p>\n</li>\n<li><p>How do you troubleshoot a connection timeout?</p>\n</li>\n<li><p>What is the difference between connection refused and timeout?</p>\n</li>\n<li><p>How do you troubleshoot Permission denied (publickey)?</p>\n</li>\n<li><p>Why is chmod 777 not a proper permission fix?</p>\n</li>\n<li><p>How do you investigate a Linux boot failure?</p>\n</li>\n<li><p>What commonly causes HTTP 502?</p>\n</li>\n<li><p>What is the difference between HTTP 502 and 504?</p>\n</li>\n<li><p>How do you investigate a Docker container exiting?</p>\n</li>\n<li><p>Does Docker exit code 137 always mean OOM?</p>\n</li>\n<li><p>What is CrashLoopBackOff?</p>\n</li>\n<li><p>What is the difference between readiness and liveness probes?</p>\n</li>\n<li><p>How do you troubleshoot an EC2 instance that is running but unreachable?</p>\n</li>\n<li><p>What is a runbook?</p>\n</li>\n<li><p>What is the purpose of an RCA?</p>\n</li>\n<li><p>What is the difference between mitigation and permanent remediation?</p>\n</li>\n<li><p>Why are logs, metrics and traces complementary?</p>\n</li>\n<li><p>How do you confirm an incident is resolved?</p>\n</li>\n<li><p>What should a postmortem include?</p>\n</li>\n</ol>\n",
+      "headings": [
+        {
+          "id": "theory-22-linux-troubleshooting-interview-questions",
+          "label": "22. Linux troubleshooting interview questions",
+          "depth": 2
+        }
+      ]
+    },
+    "troubleshooting/masterclass/chapter-23": {
+      "markdown": "## 23. Essential Linux troubleshooting command reference\n\n| Category              | Important commands                                       |\n| --------------------- | -------------------------------------------------------- |\n| System identification | `hostnamectl`, `uname -r`, `uptime`                      |\n| CPU                   | `top`, `ps`, `mpstat`, `pidstat`                         |\n| Memory                | `free -h`, `vmstat`, `/proc/pressure/memory`             |\n| Swap                  | `swapon --show`                                          |\n| Disk capacity         | `df -h`, `df -i`, `du`                                   |\n| Storage devices       | `lsblk -f`, `findmnt`                                    |\n| Disk performance      | `iostat -xz`, `pidstat -d`                               |\n| Deleted-open files    | `lsof +L1`                                               |\n| Processes             | `ps`, `pgrep`, `pstree`, `lsof`, `strace`                |\n| Services              | `systemctl status`, `systemctl --failed`                 |\n| Logs                  | `journalctl`, `tail`, `grep`                             |\n| Kernel                | `dmesg`, `journalctl -k`                                 |\n| DNS                   | `dig`, `getent ahosts`                                   |\n| Routes                | `ip route`, `ip route get`                               |\n| Listening ports       | `ss -tulnp`                                              |\n| TCP reachability      | `nc -vz`                                                 |\n| HTTP/TLS              | `curl -v`                                                |\n| Packet capture        | `tcpdump`                                                |\n| SSH                   | `ssh -vvv`, `sshd -t`                                    |\n| Permissions           | `namei -l`, `getfacl`, `ls -l`                           |\n| Firewall              | `ufw`, `firewall-cmd`, `nft`                             |\n| Docker                | `docker ps -a`, `docker logs`, `docker inspect`          |\n| Kubernetes            | `kubectl describe`, `kubectl logs`, `kubectl get events` |\n| AWS EC2               | `aws ec2 describe-instance-status`                       |\n| AWS identity          | `aws sts get-caller-identity`                            |",
+      "html": "<h3 id=\"theory-23-essential-linux-troubleshooting-command-reference\">23. Essential Linux troubleshooting command reference</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Category</th>\n<th>Important commands</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>System identification</td>\n<td><code>hostnamectl</code>, <code>uname -r</code>, <code>uptime</code></td>\n</tr>\n<tr>\n<td>CPU</td>\n<td><code>top</code>, <code>ps</code>, <code>mpstat</code>, <code>pidstat</code></td>\n</tr>\n<tr>\n<td>Memory</td>\n<td><code>free -h</code>, <code>vmstat</code>, <code>/proc/pressure/memory</code></td>\n</tr>\n<tr>\n<td>Swap</td>\n<td><code>swapon --show</code></td>\n</tr>\n<tr>\n<td>Disk capacity</td>\n<td><code>df -h</code>, <code>df -i</code>, <code>du</code></td>\n</tr>\n<tr>\n<td>Storage devices</td>\n<td><code>lsblk -f</code>, <code>findmnt</code></td>\n</tr>\n<tr>\n<td>Disk performance</td>\n<td><code>iostat -xz</code>, <code>pidstat -d</code></td>\n</tr>\n<tr>\n<td>Deleted-open files</td>\n<td><code>lsof +L1</code></td>\n</tr>\n<tr>\n<td>Processes</td>\n<td><code>ps</code>, <code>pgrep</code>, <code>pstree</code>, <code>lsof</code>, <code>strace</code></td>\n</tr>\n<tr>\n<td>Services</td>\n<td><code>systemctl status</code>, <code>systemctl --failed</code></td>\n</tr>\n<tr>\n<td>Logs</td>\n<td><code>journalctl</code>, <code>tail</code>, <code>grep</code></td>\n</tr>\n<tr>\n<td>Kernel</td>\n<td><code>dmesg</code>, <code>journalctl -k</code></td>\n</tr>\n<tr>\n<td>DNS</td>\n<td><code>dig</code>, <code>getent ahosts</code></td>\n</tr>\n<tr>\n<td>Routes</td>\n<td><code>ip route</code>, <code>ip route get</code></td>\n</tr>\n<tr>\n<td>Listening ports</td>\n<td><code>ss -tulnp</code></td>\n</tr>\n<tr>\n<td>TCP reachability</td>\n<td><code>nc -vz</code></td>\n</tr>\n<tr>\n<td>HTTP/TLS</td>\n<td><code>curl -v</code></td>\n</tr>\n<tr>\n<td>Packet capture</td>\n<td><code>tcpdump</code></td>\n</tr>\n<tr>\n<td>SSH</td>\n<td><code>ssh -vvv</code>, <code>sshd -t</code></td>\n</tr>\n<tr>\n<td>Permissions</td>\n<td><code>namei -l</code>, <code>getfacl</code>, <code>ls -l</code></td>\n</tr>\n<tr>\n<td>Firewall</td>\n<td><code>ufw</code>, <code>firewall-cmd</code>, <code>nft</code></td>\n</tr>\n<tr>\n<td>Docker</td>\n<td><code>docker ps -a</code>, <code>docker logs</code>, <code>docker inspect</code></td>\n</tr>\n<tr>\n<td>Kubernetes</td>\n<td><code>kubectl describe</code>, <code>kubectl logs</code>, <code>kubectl get events</code></td>\n</tr>\n<tr>\n<td>AWS EC2</td>\n<td><code>aws ec2 describe-instance-status</code></td>\n</tr>\n<tr>\n<td>AWS identity</td>\n<td><code>aws sts get-caller-identity</code></td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-23-essential-linux-troubleshooting-command-reference",
+          "label": "23. Essential Linux troubleshooting command reference",
+          "depth": 2
+        }
+      ]
+    },
+    "troubleshooting/masterclass/chapter-24": {
+      "markdown": "## 24. Final capstone — Investigate a complete production outage\n\n### Project: Job Portal on AWS EC2\n\nYou operate this architecture:\n\n```\n                  Internet users\n                         |\n                         v\n                     DNS record\n                         |\n                         v\n                   AWS public IP\n                         |\n                         v\n                   Security group\n                         |\n                         v\n                      Nginx\n                         |\n                         v\n               Docker application\n                         |\n                         v\n                 Django / Gunicorn\n                         |\n                         v\n                    PostgreSQL\n                         |\n           +-------------+-------------+\n           |                           |\n       EBS storage                Application logs\n           |                           |\n           +-------------+-------------+\n                         |\n                     Monitoring\n```\n\n### Simulated incident\n\nAt 10:00 UTC, a developer pushes code to GitHub.\n\nGitHub Actions successfully builds and deploys a new Docker image.\n\nAt 10:05 UTC:\n\n```\nWebsite: HTTP 502\nEC2 state: running\nSSH: working\nNginx: active\nDocker: active\nBackend container: restarting\nDatabase: reachable\n```\n\nYour task is to determine why the backend is restarting.\n\n### Investigation plan\n\n1. Confirm the user-facing 502 error.\n2. Identify exactly when the failure began.\n3. Inspect Nginx upstream errors.\n4. Inspect Docker container logs and exit state.\n5. Review the newly deployed image and configuration.\n6. Compare with the previously healthy release.\n7. Determine whether the failure is caused by code, environment, storage, or resource limits.\n8. Apply a controlled rollback or verified fix.\n9. Confirm application readiness and user-facing health.\n10. Write a complete RCA and prevention plan.\n\n### Final deliverables\n\n| Deliverable            | Required evidence                              |\n| ---------------------- | ---------------------------------------------- |\n| Incident timeline      | UTC timestamps and correlated events           |\n| System health report   | CPU, memory, disk, network and services        |\n| Root cause             | Supported by concrete logs/configuration/tests |\n| Mitigation             | Safely restores user-facing functionality      |\n| Verification           | Health checks, error rate, latency             |\n| RCA document           | Causes, impact, corrective actions             |\n| CI/CD improvement      | Prevents deploying an unhealthy release        |\n| Monitoring improvement | Detects recurrence quickly                     |\n| Recovery runbook       | Repeatable operational steps                   |\n\n### What production readiness looks like\n\nAt the end of Module 27, you should be able to take an unfamiliar Linux incident and methodically answer:\n\n**What failed? Where did it fail? Why did it fail? What is the safest way to recover? How do we prove recovery? How do we prevent it from happening again?**\n\nThe strongest Linux engineers are not those who know the most commands by memory. They are those who can use evidence to find the right failure layer, make a defensible technical decision, and restore service without creating additional problems.\n\n**Next module: Module 28 — Linux Automation & Configuration Management** — using Bash, Ansible, Git, systemd, and Infrastructure as Code to turn manual Linux administration into reproducible, secure, tested operations.",
+      "html": "<h3 id=\"theory-24-final-capstone-investigate-a-complete-production-outage\">24. Final capstone — Investigate a complete production outage</h3><h4 id=\"theory-project-job-portal-on-aws-ec2\">Project: Job Portal on AWS EC2</h4><p>You operate this architecture:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>                  Internet users\n                         |\n                         v\n                     DNS record\n                         |\n                         v\n                   AWS public IP\n                         |\n                         v\n                   Security group\n                         |\n                         v\n                      Nginx\n                         |\n                         v\n               Docker application\n                         |\n                         v\n                 Django / Gunicorn\n                         |\n                         v\n                    PostgreSQL\n                         |\n           +-------------+-------------+\n           |                           |\n       EBS storage                Application logs\n           |                           |\n           +-------------+-------------+\n                         |\n                     Monitoring\n</code></pre></figure>\n<h4 id=\"theory-simulated-incident\">Simulated incident</h4><p>At 10:00 UTC, a developer pushes code to GitHub.</p>\n<p>GitHub Actions successfully builds and deploys a new Docker image.</p>\n<p>At 10:05 UTC:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Website: HTTP 502\nEC2 state: running\nSSH: working\nNginx: active\nDocker: active\nBackend container: restarting\nDatabase: reachable\n</code></pre></figure>\n<p>Your task is to determine why the backend is restarting.</p>\n<h4 id=\"theory-investigation-plan\">Investigation plan</h4><ol>\n<li>Confirm the user-facing 502 error.</li>\n<li>Identify exactly when the failure began.</li>\n<li>Inspect Nginx upstream errors.</li>\n<li>Inspect Docker container logs and exit state.</li>\n<li>Review the newly deployed image and configuration.</li>\n<li>Compare with the previously healthy release.</li>\n<li>Determine whether the failure is caused by code, environment, storage, or resource limits.</li>\n<li>Apply a controlled rollback or verified fix.</li>\n<li>Confirm application readiness and user-facing health.</li>\n<li>Write a complete RCA and prevention plan.</li>\n</ol>\n<h4 id=\"theory-final-deliverables\">Final deliverables</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Deliverable</th>\n<th>Required evidence</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Incident timeline</td>\n<td>UTC timestamps and correlated events</td>\n</tr>\n<tr>\n<td>System health report</td>\n<td>CPU, memory, disk, network and services</td>\n</tr>\n<tr>\n<td>Root cause</td>\n<td>Supported by concrete logs/configuration/tests</td>\n</tr>\n<tr>\n<td>Mitigation</td>\n<td>Safely restores user-facing functionality</td>\n</tr>\n<tr>\n<td>Verification</td>\n<td>Health checks, error rate, latency</td>\n</tr>\n<tr>\n<td>RCA document</td>\n<td>Causes, impact, corrective actions</td>\n</tr>\n<tr>\n<td>CI/CD improvement</td>\n<td>Prevents deploying an unhealthy release</td>\n</tr>\n<tr>\n<td>Monitoring improvement</td>\n<td>Detects recurrence quickly</td>\n</tr>\n<tr>\n<td>Recovery runbook</td>\n<td>Repeatable operational steps</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-what-production-readiness-looks-like\">What production readiness looks like</h4><p>At the end of Module 27, you should be able to take an unfamiliar Linux incident and methodically answer:</p>\n<p><strong>What failed? Where did it fail? Why did it fail? What is the safest way to recover? How do we prove recovery? How do we prevent it from happening again?</strong></p>\n<p>The strongest Linux engineers are not those who know the most commands by memory. They are those who can use evidence to find the right failure layer, make a defensible technical decision, and restore service without creating additional problems.</p>\n<p><strong>Next module: Module 28 — Linux Automation &amp; Configuration Management</strong> — using Bash, Ansible, Git, systemd, and Infrastructure as Code to turn manual Linux administration into reproducible, secure, tested operations.</p>\n",
+      "headings": [
+        {
+          "id": "theory-24-final-capstone-investigate-a-complete-production-outage",
+          "label": "24. Final capstone — Investigate a complete production outage",
+          "depth": 2
+        },
+        {
+          "id": "theory-project-job-portal-on-aws-ec2",
+          "label": "Project: Job Portal on AWS EC2",
+          "depth": 3
+        },
+        {
+          "id": "theory-simulated-incident",
+          "label": "Simulated incident",
+          "depth": 3
+        },
+        {
+          "id": "theory-investigation-plan",
+          "label": "Investigation plan",
+          "depth": 3
+        },
+        {
+          "id": "theory-final-deliverables",
+          "label": "Final deliverables",
+          "depth": 3
+        },
+        {
+          "id": "theory-what-production-readiness-looks-like",
+          "label": "What production readiness looks like",
+          "depth": 3
+        }
+      ]
+    }
+  }
+}

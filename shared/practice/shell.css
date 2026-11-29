@@ -86,3 +86,25 @@
   .window .topbar .brand > svg { flex-shrink: 0; }
   .window .topbar .brand > span { overflow: hidden; text-overflow: ellipsis; }
 }
+
+.practice-project--guided .practice-project__meter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.practice-project--guided .practice-project__meter progress {
+  inline-size: min(100%, 180px);
+  accent-color: var(--green-ink);
+}
+.practice-project--guided .practice-checklist > li {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.practice-project--guided .practice-project__instruction {
+  margin: 6px 0 0 24px;
+  overflow-wrap: anywhere;
+}

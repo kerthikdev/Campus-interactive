@@ -1,0 +1,834 @@
+{
+  "parts": [
+    {
+      "id": "backup-masterclass",
+      "title": "Linux Administration Masterclass",
+      "topics": [
+        {
+          "route": "backup/masterclass/overview",
+          "title": "Linux Administration Masterclass — Module 24: Backup & Restore Management",
+          "minutes": 1
+        },
+        {
+          "route": "backup/masterclass/objectives",
+          "title": "Module 24 syllabus",
+          "minutes": 2
+        },
+        {
+          "route": "backup/masterclass/chapter-1",
+          "title": "1. What is a backup?",
+          "minutes": 2
+        },
+        {
+          "route": "backup/masterclass/chapter-2",
+          "title": "2. Types of backups",
+          "minutes": 2
+        },
+        {
+          "route": "backup/masterclass/chapter-3",
+          "title": "3. RPO and RTO — The two most important recovery objectives",
+          "minutes": 2
+        },
+        {
+          "route": "backup/masterclass/chapter-4",
+          "title": "4. Linux backups using `tar`",
+          "minutes": 3
+        },
+        {
+          "route": "backup/masterclass/chapter-5",
+          "title": "5. `rsync` — Incremental file synchronization",
+          "minutes": 2
+        },
+        {
+          "route": "backup/masterclass/chapter-6",
+          "title": "6. Database backup and restoration",
+          "minutes": 3
+        },
+        {
+          "route": "backup/masterclass/chapter-7",
+          "title": "7. Filesystem snapshots and backup consistency",
+          "minutes": 2
+        },
+        {
+          "route": "backup/masterclass/chapter-8",
+          "title": "8. AWS EBS snapshots",
+          "minutes": 3
+        },
+        {
+          "route": "backup/masterclass/chapter-9",
+          "title": "9. AWS S3 backups",
+          "minutes": 2
+        },
+        {
+          "route": "backup/masterclass/chapter-10",
+          "title": "10. AWS Backup — Centralized cloud backup management",
+          "minutes": 2
+        },
+        {
+          "route": "backup/masterclass/chapter-11",
+          "title": "11. Backup automation using Bash and systemd",
+          "minutes": 3
+        },
+        {
+          "route": "backup/masterclass/chapter-12",
+          "title": "12. Restore procedures — From backup to working application",
+          "minutes": 2
+        },
+        {
+          "route": "backup/masterclass/chapter-13",
+          "title": "13. Disaster Recovery (DR)",
+          "minutes": 2
+        },
+        {
+          "route": "backup/masterclass/chapter-14",
+          "title": "14. Backup security and ransomware protection",
+          "minutes": 2
+        },
+        {
+          "route": "backup/masterclass/chapter-15",
+          "title": "15. Monitoring backup success",
+          "minutes": 2
+        },
+        {
+          "route": "backup/masterclass/chapter-16",
+          "title": "16. Production troubleshooting scenarios",
+          "minutes": 2
+        },
+        {
+          "route": "backup/masterclass/chapter-17",
+          "title": "17. Hands-on backup and restore labs",
+          "minutes": 3
+        },
+        {
+          "route": "backup/masterclass/chapter-18",
+          "title": "18. Backup and restore interview questions",
+          "minutes": 2
+        },
+        {
+          "route": "backup/masterclass/chapter-19",
+          "title": "19. Essential command reference",
+          "minutes": 1
+        },
+        {
+          "route": "backup/masterclass/chapter-20",
+          "title": "20. Final capstone — Production Backup & Disaster Recovery for an AWS Application",
+          "minutes": 3
+        }
+      ]
+    }
+  ],
+  "pages": {
+    "backup/masterclass/overview": {
+      "markdown": "# Linux Administration Masterclass — Module 24: Backup & Restore Management\n\nBeginner → Intermediate → Advanced → Production DevOps / Cloud / SRE\n\n**Backup and Restore Management** is the process of creating recoverable copies of important data, protecting those copies, and restoring systems or applications after accidental deletion, corruption, hardware failures, cyberattacks, or infrastructure outages.\n\nFor a DevOps or Cloud Engineer, the most important principle is:\n\n**A backup is not proven successful merely because a file or snapshot was created. It must be possible to restore the required data and verify that the recovered application works correctly.**\n\nIn this module, you'll learn Linux file backups, `tar`, `rsync`, database backups, snapshot strategies, AWS S3 and EBS backups, automation, disaster recovery, and real-world production recovery procedures.",
+      "html": "<h3 id=\"theory-linux-administration-masterclass-module-24-backup-restore-management\">Linux Administration Masterclass — Module 24: Backup &amp; Restore Management</h3><p>Beginner → Intermediate → Advanced → Production DevOps / Cloud / SRE</p>\n<p><strong>Backup and Restore Management</strong> is the process of creating recoverable copies of important data, protecting those copies, and restoring systems or applications after accidental deletion, corruption, hardware failures, cyberattacks, or infrastructure outages.</p>\n<p>For a DevOps or Cloud Engineer, the most important principle is:</p>\n<p><strong>A backup is not proven successful merely because a file or snapshot was created. It must be possible to restore the required data and verify that the recovered application works correctly.</strong></p>\n<p>In this module, you&#39;ll learn Linux file backups, <code>tar</code>, <code>rsync</code>, database backups, snapshot strategies, AWS S3 and EBS backups, automation, disaster recovery, and real-world production recovery procedures.</p>\n",
+      "headings": [
+        {
+          "id": "theory-linux-administration-masterclass-module-24-backup-restore-management",
+          "label": "Linux Administration Masterclass — Module 24: Backup & Restore Management",
+          "depth": 1
+        }
+      ]
+    },
+    "backup/masterclass/objectives": {
+      "markdown": "## Module 24 syllabus\n\n| Section | Topic                          | Practical outcome                       |\n| ------- | ------------------------------ | --------------------------------------- |\n| 1       | Backup fundamentals            | Understand backup objectives            |\n| 2       | Backup types                   | Compare full, incremental, differential |\n| 3       | RPO and RTO                    | Define recovery requirements            |\n| 4       | Linux backup tools             | Use `tar`, `rsync`, compression         |\n| 5       | Database backup                | Protect transactional data              |\n| 6       | Filesystem snapshots           | Understand consistent recovery points   |\n| 7       | AWS EBS snapshots              | Protect cloud block volumes             |\n| 8       | AWS S3                         | Store and secure backup copies          |\n| 9       | AWS Backup                     | Manage backup policies                  |\n| 10      | Backup automation              | Build reliable scheduled jobs           |\n| 11      | Restore procedures             | Recover files, disks and applications   |\n| 12      | Disaster recovery              | Design recovery architectures           |\n| 13      | Security and ransomware        | Protect backup integrity                |\n| 14      | Monitoring and troubleshooting | Detect failed backups                   |\n| 15      | Production projects            | Practice operational recovery           |\n| 16      | Interviews and capstone        | Demonstrate job-ready skills            |",
+      "html": "<h3 id=\"theory-module-24-syllabus\">Module 24 syllabus</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Section</th>\n<th>Topic</th>\n<th>Practical outcome</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>1</td>\n<td>Backup fundamentals</td>\n<td>Understand backup objectives</td>\n</tr>\n<tr>\n<td>2</td>\n<td>Backup types</td>\n<td>Compare full, incremental, differential</td>\n</tr>\n<tr>\n<td>3</td>\n<td>RPO and RTO</td>\n<td>Define recovery requirements</td>\n</tr>\n<tr>\n<td>4</td>\n<td>Linux backup tools</td>\n<td>Use <code>tar</code>, <code>rsync</code>, compression</td>\n</tr>\n<tr>\n<td>5</td>\n<td>Database backup</td>\n<td>Protect transactional data</td>\n</tr>\n<tr>\n<td>6</td>\n<td>Filesystem snapshots</td>\n<td>Understand consistent recovery points</td>\n</tr>\n<tr>\n<td>7</td>\n<td>AWS EBS snapshots</td>\n<td>Protect cloud block volumes</td>\n</tr>\n<tr>\n<td>8</td>\n<td>AWS S3</td>\n<td>Store and secure backup copies</td>\n</tr>\n<tr>\n<td>9</td>\n<td>AWS Backup</td>\n<td>Manage backup policies</td>\n</tr>\n<tr>\n<td>10</td>\n<td>Backup automation</td>\n<td>Build reliable scheduled jobs</td>\n</tr>\n<tr>\n<td>11</td>\n<td>Restore procedures</td>\n<td>Recover files, disks and applications</td>\n</tr>\n<tr>\n<td>12</td>\n<td>Disaster recovery</td>\n<td>Design recovery architectures</td>\n</tr>\n<tr>\n<td>13</td>\n<td>Security and ransomware</td>\n<td>Protect backup integrity</td>\n</tr>\n<tr>\n<td>14</td>\n<td>Monitoring and troubleshooting</td>\n<td>Detect failed backups</td>\n</tr>\n<tr>\n<td>15</td>\n<td>Production projects</td>\n<td>Practice operational recovery</td>\n</tr>\n<tr>\n<td>16</td>\n<td>Interviews and capstone</td>\n<td>Demonstrate job-ready skills</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-module-24-syllabus",
+          "label": "Module 24 syllabus",
+          "depth": 2
+        }
+      ]
+    },
+    "backup/masterclass/chapter-1": {
+      "markdown": "## 1. What is a backup?\n\nA backup is a separate recoverable copy of information maintained to restore it after loss, corruption, or other failure.\n\nImagine an AWS EC2 instance hosting a Django application and PostgreSQL database.\n\nThe application contains:\n\n- Source code and application configuration.\n- User-uploaded documents.\n- Database records.\n- Secrets and service configuration.\n- Logs required for auditing.\n- Infrastructure configuration.\n\nNot every component needs to be backed up in the same way.\n\nFor example, application code may already be stored in Git, but database transactions and uploaded files require their own recovery mechanisms.\n\n### 1.1 Production backup architecture\n\n```\n                Production application\n                         |\n          +--------------+--------------+\n          |              |              |\n     Database         User files    Configuration\n          |              |              |\n      DB backup        File backup    Version control /\n          |              |           configuration backup\n          +--------------+--------------+\n                         |\n                  Backup pipeline\n                         |\n              Verify and encrypt\n                         |\n               Protected storage\n                         |\n               +---------+---------+\n               |                   |\n          Local/primary       Offsite copy\n          backup location     or backup account\n               |                   |\n               +---------+---------+\n                         |\n                  Restore testing\n                         |\n                Disaster recovery\n```\n\n### 1.2 Backup vs snapshot vs replication\n\n| Mechanism         | Main purpose                            | Important limitation                         |\n| ----------------- | --------------------------------------- | -------------------------------------------- |\n| Backup            | Recover older data or application state | Must be protected and tested                 |\n| Snapshot          | Capture a point-in-time storage state   | May not be application-consistent            |\n| Replication       | Maintain another copy of data           | Corruption and deletion may replicate        |\n| High availability | Reduce service interruption             | Does not replace historical backups          |\n| Version control   | Track source/configuration changes      | Does not automatically protect database data |\n\n**Example:** If a user accidentally deletes important database records, database replication may replicate those deletions immediately. A historical backup or point-in-time recovery capability is needed.",
+      "html": "<h3 id=\"theory-1-what-is-a-backup\">1. What is a backup?</h3><p>A backup is a separate recoverable copy of information maintained to restore it after loss, corruption, or other failure.</p>\n<p>Imagine an AWS EC2 instance hosting a Django application and PostgreSQL database.</p>\n<p>The application contains:</p>\n<ul>\n<li>Source code and application configuration.</li>\n<li>User-uploaded documents.</li>\n<li>Database records.</li>\n<li>Secrets and service configuration.</li>\n<li>Logs required for auditing.</li>\n<li>Infrastructure configuration.</li>\n</ul>\n<p>Not every component needs to be backed up in the same way.</p>\n<p>For example, application code may already be stored in Git, but database transactions and uploaded files require their own recovery mechanisms.</p>\n<h4 id=\"theory-1-1-production-backup-architecture\">1.1 Production backup architecture</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>                Production application\n                         |\n          +--------------+--------------+\n          |              |              |\n     Database         User files    Configuration\n          |              |              |\n      DB backup        File backup    Version control /\n          |              |           configuration backup\n          +--------------+--------------+\n                         |\n                  Backup pipeline\n                         |\n              Verify and encrypt\n                         |\n               Protected storage\n                         |\n               +---------+---------+\n               |                   |\n          Local/primary       Offsite copy\n          backup location     or backup account\n               |                   |\n               +---------+---------+\n                         |\n                  Restore testing\n                         |\n                Disaster recovery\n</code></pre></figure>\n<h4 id=\"theory-1-2-backup-vs-snapshot-vs-replication\">1.2 Backup vs snapshot vs replication</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Mechanism</th>\n<th>Main purpose</th>\n<th>Important limitation</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Backup</td>\n<td>Recover older data or application state</td>\n<td>Must be protected and tested</td>\n</tr>\n<tr>\n<td>Snapshot</td>\n<td>Capture a point-in-time storage state</td>\n<td>May not be application-consistent</td>\n</tr>\n<tr>\n<td>Replication</td>\n<td>Maintain another copy of data</td>\n<td>Corruption and deletion may replicate</td>\n</tr>\n<tr>\n<td>High availability</td>\n<td>Reduce service interruption</td>\n<td>Does not replace historical backups</td>\n</tr>\n<tr>\n<td>Version control</td>\n<td>Track source/configuration changes</td>\n<td>Does not automatically protect database data</td>\n</tr>\n</tbody></table>\n</div>\n<p><strong>Example:</strong> If a user accidentally deletes important database records, database replication may replicate those deletions immediately. A historical backup or point-in-time recovery capability is needed.</p>\n",
+      "headings": [
+        {
+          "id": "theory-1-what-is-a-backup",
+          "label": "1. What is a backup?",
+          "depth": 2
+        },
+        {
+          "id": "theory-1-1-production-backup-architecture",
+          "label": "1.1 Production backup architecture",
+          "depth": 3
+        },
+        {
+          "id": "theory-1-2-backup-vs-snapshot-vs-replication",
+          "label": "1.2 Backup vs snapshot vs replication",
+          "depth": 3
+        }
+      ]
+    },
+    "backup/masterclass/chapter-2": {
+      "markdown": "## 2. Types of backups\n\n### 2.1 Full backup\n\nA full backup copies all selected data at a given point.\n\nExample:\n\n```\nSunday:  Full backup of 100 GB\n```\n\nAdvantages: straightforward restore, fewer dependencies.\n\nDisadvantages: longer backups and higher storage requirements.\n\n### 2.2 Incremental backup\n\nAn incremental backup stores changes since the previous relevant backup.\n\n```\nSunday:     Full — 100 GB\nMonday:     Incremental — 5 GB\nTuesday:    Incremental — 3 GB\nWednesday:  Incremental — 2 GB\n```\n\nTo restore Wednesday's state in a traditional chain-based design, you may need the full backup and all subsequent incremental backups.\n\n### 2.3 Differential backup\n\nA differential backup captures changes since the most recent full backup.\n\n```\nSunday:     Full — 100 GB\nMonday:     Differential — 5 GB\nTuesday:    Differential — 8 GB\nWednesday:  Differential — 10 GB\n```\n\nTraditional differential restores generally require the full backup and the selected differential.\n\n### 2.4 Comparison\n\n| Feature            | Full               | Incremental                 | Differential                    |\n| ------------------ | ------------------ | --------------------------- | ------------------------------- |\n| Backup duration    | Usually longest    | Usually shortest            | Grows between full backups      |\n| Storage use        | Highest per backup | Usually lowest              | Intermediate                    |\n| Restore complexity | Low                | Higher                      | Moderate                        |\n| Dependencies       | One backup set     | Base plus incremental chain | Base plus selected differential |\n| Typical use        | Baselines          | Frequent recovery points    | Balanced restore strategy       |\n\nActual behavior depends on the backup software. Some modern backup tools use chunk deduplication and synthetic full backups rather than simple file-based chains.\n\n### 2.5 Choosing a strategy\n\nFor a small static configuration directory, a daily full archive may be sufficient.\n\nFor a large database with continuous transactions, scheduled full backups plus transaction-log archiving and point-in-time recovery can provide better protection.\n\nFor a large application filesystem, an incremental or deduplicated backup tool may reduce data transfer and storage cost.",
+      "html": "<h3 id=\"theory-2-types-of-backups\">2. Types of backups</h3><h4 id=\"theory-2-1-full-backup\">2.1 Full backup</h4><p>A full backup copies all selected data at a given point.</p>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Sunday:  Full backup of 100 GB\n</code></pre></figure>\n<p>Advantages: straightforward restore, fewer dependencies.</p>\n<p>Disadvantages: longer backups and higher storage requirements.</p>\n<h4 id=\"theory-2-2-incremental-backup\">2.2 Incremental backup</h4><p>An incremental backup stores changes since the previous relevant backup.</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Sunday:     Full — 100 GB\nMonday:     Incremental — 5 GB\nTuesday:    Incremental — 3 GB\nWednesday:  Incremental — 2 GB\n</code></pre></figure>\n<p>To restore Wednesday&#39;s state in a traditional chain-based design, you may need the full backup and all subsequent incremental backups.</p>\n<h4 id=\"theory-2-3-differential-backup\">2.3 Differential backup</h4><p>A differential backup captures changes since the most recent full backup.</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Sunday:     Full — 100 GB\nMonday:     Differential — 5 GB\nTuesday:    Differential — 8 GB\nWednesday:  Differential — 10 GB\n</code></pre></figure>\n<p>Traditional differential restores generally require the full backup and the selected differential.</p>\n<h4 id=\"theory-2-4-comparison\">2.4 Comparison</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Feature</th>\n<th>Full</th>\n<th>Incremental</th>\n<th>Differential</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Backup duration</td>\n<td>Usually longest</td>\n<td>Usually shortest</td>\n<td>Grows between full backups</td>\n</tr>\n<tr>\n<td>Storage use</td>\n<td>Highest per backup</td>\n<td>Usually lowest</td>\n<td>Intermediate</td>\n</tr>\n<tr>\n<td>Restore complexity</td>\n<td>Low</td>\n<td>Higher</td>\n<td>Moderate</td>\n</tr>\n<tr>\n<td>Dependencies</td>\n<td>One backup set</td>\n<td>Base plus incremental chain</td>\n<td>Base plus selected differential</td>\n</tr>\n<tr>\n<td>Typical use</td>\n<td>Baselines</td>\n<td>Frequent recovery points</td>\n<td>Balanced restore strategy</td>\n</tr>\n</tbody></table>\n</div>\n<p>Actual behavior depends on the backup software. Some modern backup tools use chunk deduplication and synthetic full backups rather than simple file-based chains.</p>\n<h4 id=\"theory-2-5-choosing-a-strategy\">2.5 Choosing a strategy</h4><p>For a small static configuration directory, a daily full archive may be sufficient.</p>\n<p>For a large database with continuous transactions, scheduled full backups plus transaction-log archiving and point-in-time recovery can provide better protection.</p>\n<p>For a large application filesystem, an incremental or deduplicated backup tool may reduce data transfer and storage cost.</p>\n",
+      "headings": [
+        {
+          "id": "theory-2-types-of-backups",
+          "label": "2. Types of backups",
+          "depth": 2
+        },
+        {
+          "id": "theory-2-1-full-backup",
+          "label": "2.1 Full backup",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-2-incremental-backup",
+          "label": "2.2 Incremental backup",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-3-differential-backup",
+          "label": "2.3 Differential backup",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-4-comparison",
+          "label": "2.4 Comparison",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-5-choosing-a-strategy",
+          "label": "2.5 Choosing a strategy",
+          "depth": 3
+        }
+      ]
+    },
+    "backup/masterclass/chapter-3": {
+      "markdown": "## 3. RPO and RTO — The two most important recovery objectives\n\nThese two concepts frequently appear in DevOps, SRE, AWS, and disaster recovery interviews.\n\n### 3.1 Recovery Point Objective (RPO)\n\n**RPO is the maximum acceptable amount of data loss measured as time.**\n\nSuppose you back up a database every six hours.\n\nIf the system fails just before the next backup, you may lose almost six hours of changes, assuming no other recovery mechanism exists.\n\n### 3.2 Recovery Time Objective (RTO)\n\n**RTO is the target duration for restoring a service after an incident.**\n\nIf your application's RTO is one hour, your architecture and procedures must aim to restore acceptable service within that period.\n\n### 3.3 Example recovery timeline\n\nExample: Database failure at 12:00\n\n11:45 — Last recoverable point\n\n12:00 — Failure\n\nRPO example: up to 15 minutes of data loss\n\n12:00 — Failure\n\n13:00 — Recovery target\n\nRTO example: restore service within 60 minutes\n\n### 3.4 Set RPO and RTO based on business requirements\n\n| Workload                        | Illustrative RPO | Illustrative RTO |\n| ------------------------------- | ---------------- | ---------------- |\n| Development environment         | 24 hours         | 8 hours          |\n| Internal reporting              | 4 hours          | 4 hours          |\n| Student management platform     | 1 hour           | 2 hours          |\n| Critical transactional database | 5 minutes        | 30 minutes       |\n\nThese are examples, not industry standards. Targets should be determined by the business and validated through recovery testing.\n\n### Interactive recovery objective calculator\n\nEnter a backup interval, data size and effective throughput below to estimate the scheduling gap and idealized transfer time.\n\nAssumes a complete recoverable backup at every interval and constant transfer speed. Actual RPO may be worse when backup jobs take time or fail; actual RTO also includes provisioning, data processing, verification and application recovery.",
+      "html": "<h3 id=\"theory-3-rpo-and-rto-the-two-most-important-recovery-objectives\">3. RPO and RTO — The two most important recovery objectives</h3><p>These two concepts frequently appear in DevOps, SRE, AWS, and disaster recovery interviews.</p>\n<h4 id=\"theory-3-1-recovery-point-objective-rpo\">3.1 Recovery Point Objective (RPO)</h4><p><strong>RPO is the maximum acceptable amount of data loss measured as time.</strong></p>\n<p>Suppose you back up a database every six hours.</p>\n<p>If the system fails just before the next backup, you may lose almost six hours of changes, assuming no other recovery mechanism exists.</p>\n<h4 id=\"theory-3-2-recovery-time-objective-rto\">3.2 Recovery Time Objective (RTO)</h4><p><strong>RTO is the target duration for restoring a service after an incident.</strong></p>\n<p>If your application&#39;s RTO is one hour, your architecture and procedures must aim to restore acceptable service within that period.</p>\n<h4 id=\"theory-3-3-example-recovery-timeline\">3.3 Example recovery timeline</h4><p>Example: Database failure at 12:00</p>\n<p>11:45 — Last recoverable point</p>\n<p>12:00 — Failure</p>\n<p>RPO example: up to 15 minutes of data loss</p>\n<p>12:00 — Failure</p>\n<p>13:00 — Recovery target</p>\n<p>RTO example: restore service within 60 minutes</p>\n<h4 id=\"theory-3-4-set-rpo-and-rto-based-on-business-requirements\">3.4 Set RPO and RTO based on business requirements</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Workload</th>\n<th>Illustrative RPO</th>\n<th>Illustrative RTO</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Development environment</td>\n<td>24 hours</td>\n<td>8 hours</td>\n</tr>\n<tr>\n<td>Internal reporting</td>\n<td>4 hours</td>\n<td>4 hours</td>\n</tr>\n<tr>\n<td>Student management platform</td>\n<td>1 hour</td>\n<td>2 hours</td>\n</tr>\n<tr>\n<td>Critical transactional database</td>\n<td>5 minutes</td>\n<td>30 minutes</td>\n</tr>\n</tbody></table>\n</div>\n<p>These are examples, not industry standards. Targets should be determined by the business and validated through recovery testing.</p>\n<h4 id=\"theory-interactive-recovery-objective-calculator\">Interactive recovery objective calculator</h4><p>Enter a backup interval, data size and effective throughput below to estimate the scheduling gap and idealized transfer time.</p>\n<p>Assumes a complete recoverable backup at every interval and constant transfer speed. Actual RPO may be worse when backup jobs take time or fail; actual RTO also includes provisioning, data processing, verification and application recovery.</p>\n",
+      "headings": [
+        {
+          "id": "theory-3-rpo-and-rto-the-two-most-important-recovery-objectives",
+          "label": "3. RPO and RTO — The two most important recovery objectives",
+          "depth": 2
+        },
+        {
+          "id": "theory-3-1-recovery-point-objective-rpo",
+          "label": "3.1 Recovery Point Objective (RPO)",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-2-recovery-time-objective-rto",
+          "label": "3.2 Recovery Time Objective (RTO)",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-3-example-recovery-timeline",
+          "label": "3.3 Example recovery timeline",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-4-set-rpo-and-rto-based-on-business-requirements",
+          "label": "3.4 Set RPO and RTO based on business requirements",
+          "depth": 3
+        },
+        {
+          "id": "theory-interactive-recovery-objective-calculator",
+          "label": "Interactive recovery objective calculator",
+          "depth": 3
+        }
+      ]
+    },
+    "backup/masterclass/chapter-4": {
+      "markdown": "## 4. Linux backups using `tar`\n\n`tar` is a standard Linux utility for creating archives containing files and directories.\n\nIt is useful for:\n\n- Application configuration backups.\n- Small website backups.\n- Home directory archives.\n- Deployment artifacts.\n- File-level disaster recovery.\n\n### 4.1 Essential `tar` options\n\n| Option | Purpose                                                   |\n| ------ | --------------------------------------------------------- |\n| `-c`   | Create archive                                            |\n| `-x`   | Extract archive                                           |\n| `-t`   | List archive contents                                     |\n| `-f`   | Specify archive filename                                  |\n| `-v`   | Verbose output                                            |\n| `-z`   | gzip compression                                          |\n| `-C`   | Change directory before processing                        |\n| `-p`   | Preserve file permissions when extracting, as appropriate |\n\n### 4.2 Create your first backup\n\nCreate a safe practice directory:\n\n```\nmkdir -p ~/backup-lab/source\nmkdir -p ~/backup-lab/backups\n\necho \"Database configuration\" \\\n  > ~/backup-lab/source/config.txt\n\necho \"Application data\" \\\n  > ~/backup-lab/source/data.txt\n```\n\nCreate an archive:\n\n```\ntar -czf ~/backup-lab/backups/source.tar.gz \\\n  -C ~/backup-lab source\n```\n\n### 4.3 List archive contents\n\n```\ntar -tzf ~/backup-lab/backups/source.tar.gz\n```\n\nExpected contents:\n\n```\nsource/\nsource/config.txt\nsource/data.txt\n```\n\n### 4.4 Restore into a separate directory\n\n```\nmkdir -p ~/backup-lab/restore\n```\n\n```\ntar -xzf ~/backup-lab/backups/source.tar.gz \\\n  -C ~/backup-lab/restore\n```\n\nVerify:\n\n```\ndiff -r \\\n  ~/backup-lab/source \\\n  ~/backup-lab/restore/source\n```\n\nIf `diff` produces no output and exits successfully, the tested directory contents match for the comparison performed.\n\n### 4.5 Verify compressed archive integrity\n\n```\ngzip -t ~/backup-lab/backups/source.tar.gz\n```\n\nTest archive readability:\n\n```\ntar -tzf ~/backup-lab/backups/source.tar.gz > /dev/null\n```\n\nThese checks do not prove that the source data was consistent at backup time or that the archive contains every required file.\n\n### 4.6 Generate a checksum\n\n```\ncd ~/backup-lab/backups\n\nsha256sum source.tar.gz > source.tar.gz.sha256\n```\n\nVerify later:\n\n```\nsha256sum -c source.tar.gz.sha256\n```\n\nA checksum detects changes relative to the stored digest. It is not sufficient to establish authenticity if an attacker can replace both the file and checksum.\n\n### 4.7 `tar` production limitations\n\nA simple `tar` archive is not always ideal for:\n\n- Databases actively receiving writes.\n- Files changing during backup.\n- Extremely large datasets.\n- Fine-grained incremental recovery.\n- Complex permission, ACL, xattr, and SELinux metadata requirements.\n\nFor those environments, select a backup tool that explicitly supports the required consistency and metadata guarantees.",
+      "html": "<h3 id=\"theory-4-linux-backups-using-tar\">4. Linux backups using <code>tar</code></h3><p><code>tar</code> is a standard Linux utility for creating archives containing files and directories.</p>\n<p>It is useful for:</p>\n<ul>\n<li>Application configuration backups.</li>\n<li>Small website backups.</li>\n<li>Home directory archives.</li>\n<li>Deployment artifacts.</li>\n<li>File-level disaster recovery.</li>\n</ul>\n<h4 id=\"theory-4-1-essential-tar-options\">4.1 Essential <code>tar</code> options</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Option</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>-c</code></td>\n<td>Create archive</td>\n</tr>\n<tr>\n<td><code>-x</code></td>\n<td>Extract archive</td>\n</tr>\n<tr>\n<td><code>-t</code></td>\n<td>List archive contents</td>\n</tr>\n<tr>\n<td><code>-f</code></td>\n<td>Specify archive filename</td>\n</tr>\n<tr>\n<td><code>-v</code></td>\n<td>Verbose output</td>\n</tr>\n<tr>\n<td><code>-z</code></td>\n<td>gzip compression</td>\n</tr>\n<tr>\n<td><code>-C</code></td>\n<td>Change directory before processing</td>\n</tr>\n<tr>\n<td><code>-p</code></td>\n<td>Preserve file permissions when extracting, as appropriate</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-4-2-create-your-first-backup\">4.2 Create your first backup</h4><p>Create a safe practice directory:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>mkdir -p ~/backup-lab/source\nmkdir -p ~/backup-lab/backups\n\necho &quot;Database configuration&quot; \\\n  &gt; ~/backup-lab/source/config.txt\n\necho &quot;Application data&quot; \\\n  &gt; ~/backup-lab/source/data.txt\n</code></pre></figure>\n<p>Create an archive:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>tar -czf ~/backup-lab/backups/source.tar.gz \\\n  -C ~/backup-lab source\n</code></pre></figure>\n<h4 id=\"theory-4-3-list-archive-contents\">4.3 List archive contents</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>tar -tzf ~/backup-lab/backups/source.tar.gz\n</code></pre></figure>\n<p>Expected contents:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>source/\nsource/config.txt\nsource/data.txt\n</code></pre></figure>\n<h4 id=\"theory-4-4-restore-into-a-separate-directory\">4.4 Restore into a separate directory</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>mkdir -p ~/backup-lab/restore\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>tar -xzf ~/backup-lab/backups/source.tar.gz \\\n  -C ~/backup-lab/restore\n</code></pre></figure>\n<p>Verify:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>diff -r \\\n  ~/backup-lab/source \\\n  ~/backup-lab/restore/source\n</code></pre></figure>\n<p>If <code>diff</code> produces no output and exits successfully, the tested directory contents match for the comparison performed.</p>\n<h4 id=\"theory-4-5-verify-compressed-archive-integrity\">4.5 Verify compressed archive integrity</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>gzip -t ~/backup-lab/backups/source.tar.gz\n</code></pre></figure>\n<p>Test archive readability:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>tar -tzf ~/backup-lab/backups/source.tar.gz &gt; /dev/null\n</code></pre></figure>\n<p>These checks do not prove that the source data was consistent at backup time or that the archive contains every required file.</p>\n<h4 id=\"theory-4-6-generate-a-checksum\">4.6 Generate a checksum</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cd ~/backup-lab/backups\n\nsha256sum source.tar.gz &gt; source.tar.gz.sha256\n</code></pre></figure>\n<p>Verify later:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sha256sum -c source.tar.gz.sha256\n</code></pre></figure>\n<p>A checksum detects changes relative to the stored digest. It is not sufficient to establish authenticity if an attacker can replace both the file and checksum.</p>\n<h4 id=\"theory-4-7-tar-production-limitations\">4.7 <code>tar</code> production limitations</h4><p>A simple <code>tar</code> archive is not always ideal for:</p>\n<ul>\n<li>Databases actively receiving writes.</li>\n<li>Files changing during backup.</li>\n<li>Extremely large datasets.</li>\n<li>Fine-grained incremental recovery.</li>\n<li>Complex permission, ACL, xattr, and SELinux metadata requirements.</li>\n</ul>\n<p>For those environments, select a backup tool that explicitly supports the required consistency and metadata guarantees.</p>\n",
+      "headings": [
+        {
+          "id": "theory-4-linux-backups-using-tar",
+          "label": "4. Linux backups using tar",
+          "depth": 2
+        },
+        {
+          "id": "theory-4-1-essential-tar-options",
+          "label": "4.1 Essential tar options",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-2-create-your-first-backup",
+          "label": "4.2 Create your first backup",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-3-list-archive-contents",
+          "label": "4.3 List archive contents",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-4-restore-into-a-separate-directory",
+          "label": "4.4 Restore into a separate directory",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-5-verify-compressed-archive-integrity",
+          "label": "4.5 Verify compressed archive integrity",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-6-generate-a-checksum",
+          "label": "4.6 Generate a checksum",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-7-tar-production-limitations",
+          "label": "4.7 tar production limitations",
+          "depth": 3
+        }
+      ]
+    },
+    "backup/masterclass/chapter-5": {
+      "markdown": "## 5. `rsync` — Incremental file synchronization\n\n`rsync` efficiently synchronizes directories and transfers changed files.\n\nIt is commonly used for:\n\n- Server migration.\n- File-level backup.\n- Remote directory synchronization.\n- Moving application assets.\n- Maintaining secondary copies of files.\n\n### 5.1 Install rsync\n\nUbuntu:\n\n```\nsudo apt install -y rsync\n```\n\nAmazon Linux 2023:\n\n```\nsudo dnf install -y rsync\n```\n\n### 5.2 Copy files locally\n\n```\nrsync -av ~/backup-lab/source/ \\\n  ~/backup-lab/rsync-copy/\n```\n\nOptions:\n\n| Option      | Purpose                                      |\n| ----------- | -------------------------------------------- |\n| `-a`        | Archive mode; preserves many file attributes |\n| `-v`        | Verbose output                               |\n| `-z`        | Compress transferred data when useful        |\n| `--dry-run` | Preview intended changes                     |\n| `--delete`  | Remove destination files absent from source  |\n\n### 5.3 Trailing slash difference\n\nCompare:\n\n```\nrsync -av source/ destination/\n```\n\nwith:\n\n```\nrsync -av source destination/\n```\n\nWith a trailing slash on the source, rsync copies the **contents** of that directory.\n\nWithout it, rsync copies the directory itself into the destination.\n\nThis difference is an important source of deployment and backup errors.\n\n### 5.4 Remote backup over SSH\n\n```\nrsync -avz \\\n  -e \"ssh -i ~/.ssh/backup_key\" \\\n  /srv/appdata/ \\\n  backupuser@BACKUP_HOST:/srv/backups/appdata/\n```\n\nThis requires approved SSH access and suitable permissions on the destination.\n\n### 5.5 Preview before synchronization\n\n```\nrsync -av --dry-run \\\n  /srv/appdata/ \\\n  /srv/backups/appdata/\n```\n\n### 5.6 Why `--delete` can be dangerous\n\nConsider:\n\n```\nrsync -av --delete source/ destination/\n```\n\nIf a file is deleted from `source`, the same file may be removed from `destination`.\n\nThis is synchronization behavior, not necessarily desirable backup behavior.\n\n**A mirror is not a reliable historical backup by itself.**\n\nFor recoverable history, use versioned snapshots, immutable backup archives, or dedicated backup software.\n\n### 5.7 rsync and file consistency\n\n`rsync` does not automatically provide a transactionally consistent point-in-time copy of a changing application dataset.\n\nIf files change while rsync is reading them, the destination may represent data from different moments.\n\nUse application-aware coordination or snapshots when consistency matters.",
+      "html": "<h3 id=\"theory-5-rsync-incremental-file-synchronization\">5. <code>rsync</code> — Incremental file synchronization</h3><p><code>rsync</code> efficiently synchronizes directories and transfers changed files.</p>\n<p>It is commonly used for:</p>\n<ul>\n<li>Server migration.</li>\n<li>File-level backup.</li>\n<li>Remote directory synchronization.</li>\n<li>Moving application assets.</li>\n<li>Maintaining secondary copies of files.</li>\n</ul>\n<h4 id=\"theory-5-1-install-rsync\">5.1 Install rsync</h4><p>Ubuntu:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apt install -y rsync\n</code></pre></figure>\n<p>Amazon Linux 2023:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dnf install -y rsync\n</code></pre></figure>\n<h4 id=\"theory-5-2-copy-files-locally\">5.2 Copy files locally</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>rsync -av ~/backup-lab/source/ \\\n  ~/backup-lab/rsync-copy/\n</code></pre></figure>\n<p>Options:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Option</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>-a</code></td>\n<td>Archive mode; preserves many file attributes</td>\n</tr>\n<tr>\n<td><code>-v</code></td>\n<td>Verbose output</td>\n</tr>\n<tr>\n<td><code>-z</code></td>\n<td>Compress transferred data when useful</td>\n</tr>\n<tr>\n<td><code>--dry-run</code></td>\n<td>Preview intended changes</td>\n</tr>\n<tr>\n<td><code>--delete</code></td>\n<td>Remove destination files absent from source</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-5-3-trailing-slash-difference\">5.3 Trailing slash difference</h4><p>Compare:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>rsync -av source/ destination/\n</code></pre></figure>\n<p>with:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>rsync -av source destination/\n</code></pre></figure>\n<p>With a trailing slash on the source, rsync copies the <strong>contents</strong> of that directory.</p>\n<p>Without it, rsync copies the directory itself into the destination.</p>\n<p>This difference is an important source of deployment and backup errors.</p>\n<h4 id=\"theory-5-4-remote-backup-over-ssh\">5.4 Remote backup over SSH</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>rsync -avz \\\n  -e &quot;ssh -i ~/.ssh/backup_key&quot; \\\n  /srv/appdata/ \\\n  backupuser@BACKUP_HOST:/srv/backups/appdata/\n</code></pre></figure>\n<p>This requires approved SSH access and suitable permissions on the destination.</p>\n<h4 id=\"theory-5-5-preview-before-synchronization\">5.5 Preview before synchronization</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>rsync -av --dry-run \\\n  /srv/appdata/ \\\n  /srv/backups/appdata/\n</code></pre></figure>\n<h4 id=\"theory-5-6-why-delete-can-be-dangerous\">5.6 Why <code>--delete</code> can be dangerous</h4><p>Consider:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>rsync -av --delete source/ destination/\n</code></pre></figure>\n<p>If a file is deleted from <code>source</code>, the same file may be removed from <code>destination</code>.</p>\n<p>This is synchronization behavior, not necessarily desirable backup behavior.</p>\n<p><strong>A mirror is not a reliable historical backup by itself.</strong></p>\n<p>For recoverable history, use versioned snapshots, immutable backup archives, or dedicated backup software.</p>\n<h4 id=\"theory-5-7-rsync-and-file-consistency\">5.7 rsync and file consistency</h4><p><code>rsync</code> does not automatically provide a transactionally consistent point-in-time copy of a changing application dataset.</p>\n<p>If files change while rsync is reading them, the destination may represent data from different moments.</p>\n<p>Use application-aware coordination or snapshots when consistency matters.</p>\n",
+      "headings": [
+        {
+          "id": "theory-5-rsync-incremental-file-synchronization",
+          "label": "5. rsync — Incremental file synchronization",
+          "depth": 2
+        },
+        {
+          "id": "theory-5-1-install-rsync",
+          "label": "5.1 Install rsync",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-2-copy-files-locally",
+          "label": "5.2 Copy files locally",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-3-trailing-slash-difference",
+          "label": "5.3 Trailing slash difference",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-4-remote-backup-over-ssh",
+          "label": "5.4 Remote backup over SSH",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-5-preview-before-synchronization",
+          "label": "5.5 Preview before synchronization",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-6-why-delete-can-be-dangerous",
+          "label": "5.6 Why --delete can be dangerous",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-7-rsync-and-file-consistency",
+          "label": "5.7 rsync and file consistency",
+          "depth": 3
+        }
+      ]
+    },
+    "backup/masterclass/chapter-6": {
+      "markdown": "## 6. Database backup and restoration\n\nDatabases require special consideration because they modify data concurrently and maintain internal consistency rules.\n\nA simple archive of a live database's data directory may be unsafe.\n\n### 6.1 Logical vs physical database backups\n\n| Backup type           | Description                                   | Typical benefit                       |\n| --------------------- | --------------------------------------------- | ------------------------------------- |\n| Logical               | Export schema and database contents           | Portability and selective restoration |\n| Physical              | Copy database files through supported methods | Efficient large-database recovery     |\n| Transaction-log-based | Retain logs needed to replay changes          | Point-in-time recovery                |\n\n### 6.2 PostgreSQL backup using `pg_dump`\n\nFor a database named `appdb`:\n\n```\npg_dump -U postgres \\\n  -d appdb \\\n  -Fc \\\n  -f appdb.dump\n```\n\n`-Fc` uses PostgreSQL's custom archive format.\n\nThis is a logical database backup, and the command requires suitable database access.\n\n### 6.3 Verify archive structure\n\n```\npg_restore --list appdb.dump\n```\n\nThis verifies that the archive can be inspected but does not prove a complete successful restore.\n\n### 6.4 Restore into a separate test database\n\nCreate a suitable empty database:\n\n```\ncreatedb -U postgres appdb_restore_test\n```\n\nRestore:\n\n```\npg_restore -U postgres \\\n  -d appdb_restore_test \\\n  --exit-on-error \\\n  appdb.dump\n```\n\nThis assumes appropriate database credentials and permissions.\n\nVerify important tables, row counts, application queries, and schema behavior.\n\nThe official PostgreSQL documentation describes `pg_restore` as the utility for restoring archive formats created by `pg_dump`. \n\n[image](https://www.google.com/s2/favicons?domain=https://www.postgresql.org\\&sz=32)\n\nPostgreSQL\n\n\n\n### 6.5 PostgreSQL point-in-time recovery\n\nFor small applications, periodic `pg_dump` backups may meet the recovery requirements.\n\nFor workloads requiring tighter RPOs, PostgreSQL supports physical backups combined with Write-Ahead Log (WAL) archiving and recovery procedures.\n\nConceptually:\n\n```\nPhysical base backup\n         |\n         v\nWAL archive sequence\n         |\n         v\nRestore base backup\n         |\n         v\nReplay WAL to selected recovery point\n```\n\nPITR is version- and configuration-dependent and requires testing with the exact PostgreSQL version and backup tooling.\n\n### 6.6 MySQL backup\n\nA common logical backup command:\n\n```\nmysqldump \\\n  --single-transaction \\\n  -u backupuser \\\n  -p \\\n  appdb > appdb.sql\n```\n\n`--single-transaction` is appropriate for transactional engines such as InnoDB under compatible workload and schema-change conditions.\n\nIt does not automatically make every storage engine or concurrent DDL operation consistent.\n\n### 6.7 MySQL restore\n\nOn a dedicated test database:\n\n```\nmysql -u restoreuser -p \\\n  appdb_restore_test < appdb.sql\n```\n\n**Never overwrite a production database just to test a backup.**\n\n### 6.8 Database restoration checklist\n\nA complete database restore must verify:\n\n- Compatible database engine and version.\n- Correct schema.\n- Expected tables and row counts.\n- Required users, roles, and extensions.\n- Referential integrity.\n- Application connectivity.\n- Correct transaction recovery point.\n- No unintended writes to production systems.",
+      "html": "<h3 id=\"theory-6-database-backup-and-restoration\">6. Database backup and restoration</h3><p>Databases require special consideration because they modify data concurrently and maintain internal consistency rules.</p>\n<p>A simple archive of a live database&#39;s data directory may be unsafe.</p>\n<h4 id=\"theory-6-1-logical-vs-physical-database-backups\">6.1 Logical vs physical database backups</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Backup type</th>\n<th>Description</th>\n<th>Typical benefit</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Logical</td>\n<td>Export schema and database contents</td>\n<td>Portability and selective restoration</td>\n</tr>\n<tr>\n<td>Physical</td>\n<td>Copy database files through supported methods</td>\n<td>Efficient large-database recovery</td>\n</tr>\n<tr>\n<td>Transaction-log-based</td>\n<td>Retain logs needed to replay changes</td>\n<td>Point-in-time recovery</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-6-2-postgresql-backup-using-pgdump\">6.2 PostgreSQL backup using <code>pg_dump</code></h4><p>For a database named <code>appdb</code>:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>pg_dump -U postgres \\\n  -d appdb \\\n  -Fc \\\n  -f appdb.dump\n</code></pre></figure>\n<p><code>-Fc</code> uses PostgreSQL&#39;s custom archive format.</p>\n<p>This is a logical database backup, and the command requires suitable database access.</p>\n<h4 id=\"theory-6-3-verify-archive-structure\">6.3 Verify archive structure</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>pg_restore --list appdb.dump\n</code></pre></figure>\n<p>This verifies that the archive can be inspected but does not prove a complete successful restore.</p>\n<h4 id=\"theory-6-4-restore-into-a-separate-test-database\">6.4 Restore into a separate test database</h4><p>Create a suitable empty database:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>createdb -U postgres appdb_restore_test\n</code></pre></figure>\n<p>Restore:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>pg_restore -U postgres \\\n  -d appdb_restore_test \\\n  --exit-on-error \\\n  appdb.dump\n</code></pre></figure>\n<p>This assumes appropriate database credentials and permissions.</p>\n<p>Verify important tables, row counts, application queries, and schema behavior.</p>\n<p>The official PostgreSQL documentation describes <code>pg_restore</code> as the utility for restoring archive formats created by <code>pg_dump</code>. </p>\n<p><a href=\"https://www.google.com/s2/favicons?domain=https://www.postgresql.org&amp;sz=32\" target=\"_blank\" rel=\"noopener noreferrer\">image</a></p>\n<p>PostgreSQL</p>\n<h4 id=\"theory-6-5-postgresql-point-in-time-recovery\">6.5 PostgreSQL point-in-time recovery</h4><p>For small applications, periodic <code>pg_dump</code> backups may meet the recovery requirements.</p>\n<p>For workloads requiring tighter RPOs, PostgreSQL supports physical backups combined with Write-Ahead Log (WAL) archiving and recovery procedures.</p>\n<p>Conceptually:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Physical base backup\n         |\n         v\nWAL archive sequence\n         |\n         v\nRestore base backup\n         |\n         v\nReplay WAL to selected recovery point\n</code></pre></figure>\n<p>PITR is version- and configuration-dependent and requires testing with the exact PostgreSQL version and backup tooling.</p>\n<h4 id=\"theory-6-6-mysql-backup\">6.6 MySQL backup</h4><p>A common logical backup command:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>mysqldump \\\n  --single-transaction \\\n  -u backupuser \\\n  -p \\\n  appdb &gt; appdb.sql\n</code></pre></figure>\n<p><code>--single-transaction</code> is appropriate for transactional engines such as InnoDB under compatible workload and schema-change conditions.</p>\n<p>It does not automatically make every storage engine or concurrent DDL operation consistent.</p>\n<h4 id=\"theory-6-7-mysql-restore\">6.7 MySQL restore</h4><p>On a dedicated test database:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>mysql -u restoreuser -p \\\n  appdb_restore_test &lt; appdb.sql\n</code></pre></figure>\n<p><strong>Never overwrite a production database just to test a backup.</strong></p>\n<h4 id=\"theory-6-8-database-restoration-checklist\">6.8 Database restoration checklist</h4><p>A complete database restore must verify:</p>\n<ul>\n<li>Compatible database engine and version.</li>\n<li>Correct schema.</li>\n<li>Expected tables and row counts.</li>\n<li>Required users, roles, and extensions.</li>\n<li>Referential integrity.</li>\n<li>Application connectivity.</li>\n<li>Correct transaction recovery point.</li>\n<li>No unintended writes to production systems.</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-6-database-backup-and-restoration",
+          "label": "6. Database backup and restoration",
+          "depth": 2
+        },
+        {
+          "id": "theory-6-1-logical-vs-physical-database-backups",
+          "label": "6.1 Logical vs physical database backups",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-2-postgresql-backup-using-pgdump",
+          "label": "6.2 PostgreSQL backup using pgdump",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-3-verify-archive-structure",
+          "label": "6.3 Verify archive structure",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-4-restore-into-a-separate-test-database",
+          "label": "6.4 Restore into a separate test database",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-5-postgresql-point-in-time-recovery",
+          "label": "6.5 PostgreSQL point-in-time recovery",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-6-mysql-backup",
+          "label": "6.6 MySQL backup",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-7-mysql-restore",
+          "label": "6.7 MySQL restore",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-8-database-restoration-checklist",
+          "label": "6.8 Database restoration checklist",
+          "depth": 3
+        }
+      ]
+    },
+    "backup/masterclass/chapter-7": {
+      "markdown": "## 7. Filesystem snapshots and backup consistency\n\nA snapshot captures storage state at a particular point in time.\n\nHowever, not every snapshot provides the same consistency guarantees.\n\n### 7.1 Consistency levels\n\n| Level                  | Meaning                                                                                      |\n| ---------------------- | -------------------------------------------------------------------------------------------- |\n| Crash-consistent       | Represents storage state similar to an abrupt interruption                                   |\n| Filesystem-consistent  | Filesystem data and metadata are coordinated appropriately                                   |\n| Application-consistent | Application data is coordinated so recovery meets the application's consistency requirements |\n\n### 7.2 Example: Database using multiple files\n\nImagine PostgreSQL data distributed across multiple storage locations.\n\nA snapshot taken while transactions are active may require PostgreSQL recovery mechanisms to produce a usable database.\n\nIf related data spans multiple volumes, independent snapshots taken at different moments may not form a consistent recovery set.\n\n### 7.3 Snapshot coordination\n\nA common application-aware workflow is:\n\n```\nPrepare application\n        |\nFlush or quiesce writes where appropriate\n        |\nCreate coordinated snapshot\n        |\nResume normal writes\n        |\nVerify snapshot completion\n        |\nTest restore\n```\n\nThe exact method depends on the database, filesystem, storage service, and downtime requirements.\n\nDo not freeze an active filesystem or database without a tested runbook and guaranteed cleanup procedure.",
+      "html": "<h3 id=\"theory-7-filesystem-snapshots-and-backup-consistency\">7. Filesystem snapshots and backup consistency</h3><p>A snapshot captures storage state at a particular point in time.</p>\n<p>However, not every snapshot provides the same consistency guarantees.</p>\n<h4 id=\"theory-7-1-consistency-levels\">7.1 Consistency levels</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Level</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Crash-consistent</td>\n<td>Represents storage state similar to an abrupt interruption</td>\n</tr>\n<tr>\n<td>Filesystem-consistent</td>\n<td>Filesystem data and metadata are coordinated appropriately</td>\n</tr>\n<tr>\n<td>Application-consistent</td>\n<td>Application data is coordinated so recovery meets the application&#39;s consistency requirements</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-7-2-example-database-using-multiple-files\">7.2 Example: Database using multiple files</h4><p>Imagine PostgreSQL data distributed across multiple storage locations.</p>\n<p>A snapshot taken while transactions are active may require PostgreSQL recovery mechanisms to produce a usable database.</p>\n<p>If related data spans multiple volumes, independent snapshots taken at different moments may not form a consistent recovery set.</p>\n<h4 id=\"theory-7-3-snapshot-coordination\">7.3 Snapshot coordination</h4><p>A common application-aware workflow is:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Prepare application\n        |\nFlush or quiesce writes where appropriate\n        |\nCreate coordinated snapshot\n        |\nResume normal writes\n        |\nVerify snapshot completion\n        |\nTest restore\n</code></pre></figure>\n<p>The exact method depends on the database, filesystem, storage service, and downtime requirements.</p>\n<p>Do not freeze an active filesystem or database without a tested runbook and guaranteed cleanup procedure.</p>\n",
+      "headings": [
+        {
+          "id": "theory-7-filesystem-snapshots-and-backup-consistency",
+          "label": "7. Filesystem snapshots and backup consistency",
+          "depth": 2
+        },
+        {
+          "id": "theory-7-1-consistency-levels",
+          "label": "7.1 Consistency levels",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-2-example-database-using-multiple-files",
+          "label": "7.2 Example: Database using multiple files",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-3-snapshot-coordination",
+          "label": "7.3 Snapshot coordination",
+          "depth": 3
+        }
+      ]
+    },
+    "backup/masterclass/chapter-8": {
+      "markdown": "## 8. AWS EBS snapshots\n\nAmazon EBS snapshots are point-in-time backups of EBS volume data.\n\nSnapshots are managed separately from the original EBS volume, and AWS can use snapshot data to create new volumes for restoration.\n\nEBS snapshots are incremental at the storage-service level, while each completed snapshot provides the information needed to restore the captured volume state. \n\n[image](https://www.google.com/s2/favicons?domain=https://docs.aws.amazon.com\\&sz=32)\n\nAmazon EBS\n\n\n\n### 8.1 Example architecture\n\n```\nEC2 instance\n    |\n    v\nEBS volume\n    |\n    v\nEBS snapshot\n    |\n    +----> Snapshot retention\n    |\n    +----> Cross-Region copy\n    |\n    +----> Recovery EBS volume\n                    |\n                    v\n             Recovery EC2 instance\n```\n\n### 8.2 Inspect EBS volumes\n\nUsing AWS CLI with authorized permissions:\n\n```\naws ec2 describe-volumes \\\n  --filters \"Name=attachment.instance-id,Values=INSTANCE_ID\"\n```\n\nReplace `INSTANCE_ID` with the actual identifier.\n\n### 8.3 Create a snapshot\n\nFor an authorized, identified volume:\n\n```\naws ec2 create-snapshot \\\n  --volume-id vol-0123456789abcdef0 \\\n  --description \"Application backup\"\n```\n\nThe volume ID is illustrative.\n\nFor application data, coordinate consistency before initiating the snapshot. AWS recommends pausing writes where necessary to obtain appropriate consistency. \n\n[image](https://www.google.com/s2/favicons?domain=https://docs.aws.amazon.com\\&sz=32)\n\nAmazon EBS\n\n\n\n### 8.4 Check snapshot status\n\n```\naws ec2 describe-snapshots \\\n  --owner-ids self\n```\n\nA snapshot request returning a snapshot ID means the operation was initiated. It does not necessarily mean the snapshot has completed successfully.\n\n### 8.5 Multi-volume snapshots\n\nIf an EC2 application uses multiple EBS volumes, AWS supports coordinated multi-volume snapshot operations for crash-consistent captures.\n\nThis can avoid time differences between independently created volume snapshots. It is still important to distinguish multi-volume crash consistency from application-level consistency. \n\n[image](https://www.google.com/s2/favicons?domain=https://docs.aws.amazon.com\\&sz=32)\n\nAWS Backup+1\n\n\n\n### 8.6 Restore an EBS snapshot\n\nA typical recovery operation:\n\n```\nSelect recovery snapshot\n          |\n          v\nCreate new EBS volume\n          |\n          v\nAttach to compatible EC2 instance\n          |\n          v\nInspect block device and filesystem\n          |\n          v\nMount to isolated recovery directory\n          |\n          v\nValidate data and application\n```\n\nExample volume creation:\n\n```\naws ec2 create-volume \\\n  --snapshot-id snap-0123456789abcdef0 \\\n  --availability-zone ap-south-1a \\\n  --volume-type gp3\n```\n\nIdentifiers and Availability Zone are illustrative.\n\nA newly restored EBS volume must be used in the appropriate Availability Zone and configured according to the application's requirements.\n\n### 8.7 EBS snapshot limitations\n\nEBS snapshots do not automatically include every dependency required to recover an application.\n\nYou may also need:\n\n- EC2 launch configuration.\n- IAM roles.\n- Network settings.\n- Secrets.\n- Database credentials.\n- AMI details.\n- User data and systemd configuration.\n- Application compatibility.\n- External DNS or load-balancer configuration.\n\n**Restoring a volume is not the same as restoring a functioning service.**",
+      "html": "<h3 id=\"theory-8-aws-ebs-snapshots\">8. AWS EBS snapshots</h3><p>Amazon EBS snapshots are point-in-time backups of EBS volume data.</p>\n<p>Snapshots are managed separately from the original EBS volume, and AWS can use snapshot data to create new volumes for restoration.</p>\n<p>EBS snapshots are incremental at the storage-service level, while each completed snapshot provides the information needed to restore the captured volume state. </p>\n<p><a href=\"https://www.google.com/s2/favicons?domain=https://docs.aws.amazon.com&amp;sz=32\" target=\"_blank\" rel=\"noopener noreferrer\">image</a></p>\n<p>Amazon EBS</p>\n<h4 id=\"theory-8-1-example-architecture\">8.1 Example architecture</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>EC2 instance\n    |\n    v\nEBS volume\n    |\n    v\nEBS snapshot\n    |\n    +----&gt; Snapshot retention\n    |\n    +----&gt; Cross-Region copy\n    |\n    +----&gt; Recovery EBS volume\n                    |\n                    v\n             Recovery EC2 instance\n</code></pre></figure>\n<h4 id=\"theory-8-2-inspect-ebs-volumes\">8.2 Inspect EBS volumes</h4><p>Using AWS CLI with authorized permissions:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>aws ec2 describe-volumes \\\n  --filters &quot;Name=attachment.instance-id,Values=INSTANCE_ID&quot;\n</code></pre></figure>\n<p>Replace <code>INSTANCE_ID</code> with the actual identifier.</p>\n<h4 id=\"theory-8-3-create-a-snapshot\">8.3 Create a snapshot</h4><p>For an authorized, identified volume:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>aws ec2 create-snapshot \\\n  --volume-id vol-0123456789abcdef0 \\\n  --description &quot;Application backup&quot;\n</code></pre></figure>\n<p>The volume ID is illustrative.</p>\n<p>For application data, coordinate consistency before initiating the snapshot. AWS recommends pausing writes where necessary to obtain appropriate consistency. </p>\n<p><a href=\"https://www.google.com/s2/favicons?domain=https://docs.aws.amazon.com&amp;sz=32\" target=\"_blank\" rel=\"noopener noreferrer\">image</a></p>\n<p>Amazon EBS</p>\n<h4 id=\"theory-8-4-check-snapshot-status\">8.4 Check snapshot status</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>aws ec2 describe-snapshots \\\n  --owner-ids self\n</code></pre></figure>\n<p>A snapshot request returning a snapshot ID means the operation was initiated. It does not necessarily mean the snapshot has completed successfully.</p>\n<h4 id=\"theory-8-5-multi-volume-snapshots\">8.5 Multi-volume snapshots</h4><p>If an EC2 application uses multiple EBS volumes, AWS supports coordinated multi-volume snapshot operations for crash-consistent captures.</p>\n<p>This can avoid time differences between independently created volume snapshots. It is still important to distinguish multi-volume crash consistency from application-level consistency. </p>\n<p><a href=\"https://www.google.com/s2/favicons?domain=https://docs.aws.amazon.com&amp;sz=32\" target=\"_blank\" rel=\"noopener noreferrer\">image</a></p>\n<p>AWS Backup+1</p>\n<h4 id=\"theory-8-6-restore-an-ebs-snapshot\">8.6 Restore an EBS snapshot</h4><p>A typical recovery operation:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Select recovery snapshot\n          |\n          v\nCreate new EBS volume\n          |\n          v\nAttach to compatible EC2 instance\n          |\n          v\nInspect block device and filesystem\n          |\n          v\nMount to isolated recovery directory\n          |\n          v\nValidate data and application\n</code></pre></figure>\n<p>Example volume creation:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>aws ec2 create-volume \\\n  --snapshot-id snap-0123456789abcdef0 \\\n  --availability-zone ap-south-1a \\\n  --volume-type gp3\n</code></pre></figure>\n<p>Identifiers and Availability Zone are illustrative.</p>\n<p>A newly restored EBS volume must be used in the appropriate Availability Zone and configured according to the application&#39;s requirements.</p>\n<h4 id=\"theory-8-7-ebs-snapshot-limitations\">8.7 EBS snapshot limitations</h4><p>EBS snapshots do not automatically include every dependency required to recover an application.</p>\n<p>You may also need:</p>\n<ul>\n<li>EC2 launch configuration.</li>\n<li>IAM roles.</li>\n<li>Network settings.</li>\n<li>Secrets.</li>\n<li>Database credentials.</li>\n<li>AMI details.</li>\n<li>User data and systemd configuration.</li>\n<li>Application compatibility.</li>\n<li>External DNS or load-balancer configuration.</li>\n</ul>\n<p><strong>Restoring a volume is not the same as restoring a functioning service.</strong></p>\n",
+      "headings": [
+        {
+          "id": "theory-8-aws-ebs-snapshots",
+          "label": "8. AWS EBS snapshots",
+          "depth": 2
+        },
+        {
+          "id": "theory-8-1-example-architecture",
+          "label": "8.1 Example architecture",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-2-inspect-ebs-volumes",
+          "label": "8.2 Inspect EBS volumes",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-3-create-a-snapshot",
+          "label": "8.3 Create a snapshot",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-4-check-snapshot-status",
+          "label": "8.4 Check snapshot status",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-5-multi-volume-snapshots",
+          "label": "8.5 Multi-volume snapshots",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-6-restore-an-ebs-snapshot",
+          "label": "8.6 Restore an EBS snapshot",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-7-ebs-snapshot-limitations",
+          "label": "8.7 EBS snapshot limitations",
+          "depth": 3
+        }
+      ]
+    },
+    "backup/masterclass/chapter-9": {
+      "markdown": "## 9. AWS S3 backups\n\nAmazon S3 is object storage commonly used to store application data, backup archives, and recovery artifacts.\n\n### 9.1 Upload a backup\n\nAssume you've already created a tested archive:\n\n```\naws s3 cp \\\n  /srv/backups/app-backup.tar.gz \\\n  s3://YOUR-BACKUP-BUCKET/linux/app-backup.tar.gz\n```\n\nFor production, prefer unique backup object names or a controlled versioning strategy instead of blindly overwriting the same object.\n\n### 9.2 Restore from S3\n\n```\naws s3 cp \\\n  s3://YOUR-BACKUP-BUCKET/linux/app-backup.tar.gz \\\n  /srv/restore/app-backup.tar.gz\n```\n\nThen verify the archive before extracting it into a restricted recovery location.\n\n### 9.3 S3 Versioning\n\nVersioning retains multiple versions of an object, helping recover from certain accidental overwrites or deletions.\n\nIt is useful, but not sufficient alone to protect against every destructive action or compromised administrator.\n\nAWS documents S3 Versioning as a way to retain multiple variants of the same object. \n\n[image](https://www.google.com/s2/favicons?domain=https://docs.aws.amazon.com\\&sz=32)\n\nAmazon Simple Storage Service\n\n\n\n### 9.4 S3 Object Lock\n\nS3 Object Lock can prevent deletion or overwriting of protected object versions during configured retention periods.\n\nObject Lock works with S3 Versioning, and retention behavior depends on the chosen mode and policy. \n\n[image](https://www.google.com/s2/favicons?domain=https://docs.aws.amazon.com\\&sz=32)\n\nAmazon Simple Storage Service\n\n\n\n### 9.5 S3 security practices\n\nFor backup buckets:\n\n- Block unnecessary public access.\n- Use least-privilege IAM permissions.\n- Encrypt objects at rest.\n- Restrict deletion permissions.\n- Enable versioning where appropriate.\n- Use immutable retention for critical copies.\n- Monitor access and configuration changes.\n- Protect the encryption keys.\n- Retain backup copies separately from production identities.\n\n### 9.6 Understanding `aws s3 sync`\n\nExample:\n\n```\naws s3 sync /srv/backups/ s3://YOUR-BUCKET/backups/\n```\n\nSynchronization copies eligible objects based on the command's comparison behavior.\n\nIf you add options such as `--delete`, source-side deletion can lead to destination-side deletion.\n\nFor backup storage, use a retention-aware design rather than relying on a mirror alone.",
+      "html": "<h3 id=\"theory-9-aws-s3-backups\">9. AWS S3 backups</h3><p>Amazon S3 is object storage commonly used to store application data, backup archives, and recovery artifacts.</p>\n<h4 id=\"theory-9-1-upload-a-backup\">9.1 Upload a backup</h4><p>Assume you&#39;ve already created a tested archive:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>aws s3 cp \\\n  /srv/backups/app-backup.tar.gz \\\n  s3://YOUR-BACKUP-BUCKET/linux/app-backup.tar.gz\n</code></pre></figure>\n<p>For production, prefer unique backup object names or a controlled versioning strategy instead of blindly overwriting the same object.</p>\n<h4 id=\"theory-9-2-restore-from-s3\">9.2 Restore from S3</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>aws s3 cp \\\n  s3://YOUR-BACKUP-BUCKET/linux/app-backup.tar.gz \\\n  /srv/restore/app-backup.tar.gz\n</code></pre></figure>\n<p>Then verify the archive before extracting it into a restricted recovery location.</p>\n<h4 id=\"theory-9-3-s3-versioning\">9.3 S3 Versioning</h4><p>Versioning retains multiple versions of an object, helping recover from certain accidental overwrites or deletions.</p>\n<p>It is useful, but not sufficient alone to protect against every destructive action or compromised administrator.</p>\n<p>AWS documents S3 Versioning as a way to retain multiple variants of the same object. </p>\n<p><a href=\"https://www.google.com/s2/favicons?domain=https://docs.aws.amazon.com&amp;sz=32\" target=\"_blank\" rel=\"noopener noreferrer\">image</a></p>\n<p>Amazon Simple Storage Service</p>\n<h4 id=\"theory-9-4-s3-object-lock\">9.4 S3 Object Lock</h4><p>S3 Object Lock can prevent deletion or overwriting of protected object versions during configured retention periods.</p>\n<p>Object Lock works with S3 Versioning, and retention behavior depends on the chosen mode and policy. </p>\n<p><a href=\"https://www.google.com/s2/favicons?domain=https://docs.aws.amazon.com&amp;sz=32\" target=\"_blank\" rel=\"noopener noreferrer\">image</a></p>\n<p>Amazon Simple Storage Service</p>\n<h4 id=\"theory-9-5-s3-security-practices\">9.5 S3 security practices</h4><p>For backup buckets:</p>\n<ul>\n<li>Block unnecessary public access.</li>\n<li>Use least-privilege IAM permissions.</li>\n<li>Encrypt objects at rest.</li>\n<li>Restrict deletion permissions.</li>\n<li>Enable versioning where appropriate.</li>\n<li>Use immutable retention for critical copies.</li>\n<li>Monitor access and configuration changes.</li>\n<li>Protect the encryption keys.</li>\n<li>Retain backup copies separately from production identities.</li>\n</ul>\n<h4 id=\"theory-9-6-understanding-aws-s3-sync\">9.6 Understanding <code>aws s3 sync</code></h4><p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>aws s3 sync /srv/backups/ s3://YOUR-BUCKET/backups/\n</code></pre></figure>\n<p>Synchronization copies eligible objects based on the command&#39;s comparison behavior.</p>\n<p>If you add options such as <code>--delete</code>, source-side deletion can lead to destination-side deletion.</p>\n<p>For backup storage, use a retention-aware design rather than relying on a mirror alone.</p>\n",
+      "headings": [
+        {
+          "id": "theory-9-aws-s3-backups",
+          "label": "9. AWS S3 backups",
+          "depth": 2
+        },
+        {
+          "id": "theory-9-1-upload-a-backup",
+          "label": "9.1 Upload a backup",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-2-restore-from-s3",
+          "label": "9.2 Restore from S3",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-3-s3-versioning",
+          "label": "9.3 S3 Versioning",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-4-s3-object-lock",
+          "label": "9.4 S3 Object Lock",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-5-s3-security-practices",
+          "label": "9.5 S3 security practices",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-6-understanding-aws-s3-sync",
+          "label": "9.6 Understanding aws s3 sync",
+          "depth": 3
+        }
+      ]
+    },
+    "backup/masterclass/chapter-10": {
+      "markdown": "## 10. AWS Backup — Centralized cloud backup management\n\nAWS Backup provides centrally managed backup plans, backup vaults, retention, supported resource selection, and recovery workflows.\n\n### 10.1 Key components\n\n| Component           | Responsibility                                 |\n| ------------------- | ---------------------------------------------- |\n| Backup plan         | Schedule and lifecycle configuration           |\n| Backup rule         | Recovery point creation and retention settings |\n| Resource assignment | Select resources to protect                    |\n| Backup vault        | Store and manage recovery points               |\n| Recovery point      | A particular recoverable backup                |\n| Restore job         | Recover a resource from a selected point       |\n| Restore testing     | Test supported restoration workflows           |\n| Vault Lock          | Enforce supported backup retention controls    |\n\nSupport varies by AWS service, Region, and feature. Verify specific capabilities before designing a policy. \n\n[image](https://www.google.com/s2/favicons?domain=https://docs.aws.amazon.com\\&sz=32)\n\nAWS Backup\n\n\n\n### 10.2 Example backup policy\n\nFor a production application:\n\n| Policy component | Example                                 |\n| ---------------- | --------------------------------------- |\n| Backup schedule  | Daily                                   |\n| Retention        | 35 days                                 |\n| Recovery testing | Monthly                                 |\n| Offsite copy     | Separate AWS account or Region          |\n| Immutability     | Protected vault where required          |\n| Monitoring       | Failed jobs and missing recovery points |\n\nThis is an illustrative policy. Actual retention must reflect RPO, compliance, business value, and cost.\n\n### 10.3 Vault Lock\n\nAWS Backup Vault Lock offers supported controls for enforcing retention, including a compliance mode with strong immutability guarantees after its lock takes effect.\n\nBecause these restrictions can be irreversible for retained recovery points, test the configuration and retention policy carefully. \n\n[image](https://www.google.com/s2/favicons?domain=https://docs.aws.amazon.com\\&sz=32)\n\nAWS Backup\n\n\n\n### 10.4 Logically air-gapped vaults\n\nAWS Backup also provides logically air-gapped vault capabilities for supported resources and recovery architectures.\n\nThese vaults can support protected recovery copies and cross-account recovery designs. \n\n[image](https://www.google.com/s2/favicons?domain=https://docs.aws.amazon.com\\&sz=32)\n\nAWS Backup\n\n\n\n### 10.5 Restore testing\n\nAWS Backup supports automated restore testing for certain resource types.\n\nRestore testing can help demonstrate whether recovery points can be used to provision recoverable resources, although application-level correctness still needs appropriate validation. \n\n[image](https://www.google.com/s2/favicons?domain=https://docs.aws.amazon.com\\&sz=32)\n\nAWS Backup\n\n\n\n**Production recommendation:** Use automated, centrally enforced backup policies for important AWS infrastructure, but treat recovery testing and application verification as separate requirements.",
+      "html": "<h3 id=\"theory-10-aws-backup-centralized-cloud-backup-management\">10. AWS Backup — Centralized cloud backup management</h3><p>AWS Backup provides centrally managed backup plans, backup vaults, retention, supported resource selection, and recovery workflows.</p>\n<h4 id=\"theory-10-1-key-components\">10.1 Key components</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Component</th>\n<th>Responsibility</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Backup plan</td>\n<td>Schedule and lifecycle configuration</td>\n</tr>\n<tr>\n<td>Backup rule</td>\n<td>Recovery point creation and retention settings</td>\n</tr>\n<tr>\n<td>Resource assignment</td>\n<td>Select resources to protect</td>\n</tr>\n<tr>\n<td>Backup vault</td>\n<td>Store and manage recovery points</td>\n</tr>\n<tr>\n<td>Recovery point</td>\n<td>A particular recoverable backup</td>\n</tr>\n<tr>\n<td>Restore job</td>\n<td>Recover a resource from a selected point</td>\n</tr>\n<tr>\n<td>Restore testing</td>\n<td>Test supported restoration workflows</td>\n</tr>\n<tr>\n<td>Vault Lock</td>\n<td>Enforce supported backup retention controls</td>\n</tr>\n</tbody></table>\n</div>\n<p>Support varies by AWS service, Region, and feature. Verify specific capabilities before designing a policy. </p>\n<p><a href=\"https://www.google.com/s2/favicons?domain=https://docs.aws.amazon.com&amp;sz=32\" target=\"_blank\" rel=\"noopener noreferrer\">image</a></p>\n<p>AWS Backup</p>\n<h4 id=\"theory-10-2-example-backup-policy\">10.2 Example backup policy</h4><p>For a production application:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Policy component</th>\n<th>Example</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Backup schedule</td>\n<td>Daily</td>\n</tr>\n<tr>\n<td>Retention</td>\n<td>35 days</td>\n</tr>\n<tr>\n<td>Recovery testing</td>\n<td>Monthly</td>\n</tr>\n<tr>\n<td>Offsite copy</td>\n<td>Separate AWS account or Region</td>\n</tr>\n<tr>\n<td>Immutability</td>\n<td>Protected vault where required</td>\n</tr>\n<tr>\n<td>Monitoring</td>\n<td>Failed jobs and missing recovery points</td>\n</tr>\n</tbody></table>\n</div>\n<p>This is an illustrative policy. Actual retention must reflect RPO, compliance, business value, and cost.</p>\n<h4 id=\"theory-10-3-vault-lock\">10.3 Vault Lock</h4><p>AWS Backup Vault Lock offers supported controls for enforcing retention, including a compliance mode with strong immutability guarantees after its lock takes effect.</p>\n<p>Because these restrictions can be irreversible for retained recovery points, test the configuration and retention policy carefully. </p>\n<p><a href=\"https://www.google.com/s2/favicons?domain=https://docs.aws.amazon.com&amp;sz=32\" target=\"_blank\" rel=\"noopener noreferrer\">image</a></p>\n<p>AWS Backup</p>\n<h4 id=\"theory-10-4-logically-air-gapped-vaults\">10.4 Logically air-gapped vaults</h4><p>AWS Backup also provides logically air-gapped vault capabilities for supported resources and recovery architectures.</p>\n<p>These vaults can support protected recovery copies and cross-account recovery designs. </p>\n<p><a href=\"https://www.google.com/s2/favicons?domain=https://docs.aws.amazon.com&amp;sz=32\" target=\"_blank\" rel=\"noopener noreferrer\">image</a></p>\n<p>AWS Backup</p>\n<h4 id=\"theory-10-5-restore-testing\">10.5 Restore testing</h4><p>AWS Backup supports automated restore testing for certain resource types.</p>\n<p>Restore testing can help demonstrate whether recovery points can be used to provision recoverable resources, although application-level correctness still needs appropriate validation. </p>\n<p><a href=\"https://www.google.com/s2/favicons?domain=https://docs.aws.amazon.com&amp;sz=32\" target=\"_blank\" rel=\"noopener noreferrer\">image</a></p>\n<p>AWS Backup</p>\n<p><strong>Production recommendation:</strong> Use automated, centrally enforced backup policies for important AWS infrastructure, but treat recovery testing and application verification as separate requirements.</p>\n",
+      "headings": [
+        {
+          "id": "theory-10-aws-backup-centralized-cloud-backup-management",
+          "label": "10. AWS Backup — Centralized cloud backup management",
+          "depth": 2
+        },
+        {
+          "id": "theory-10-1-key-components",
+          "label": "10.1 Key components",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-2-example-backup-policy",
+          "label": "10.2 Example backup policy",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-3-vault-lock",
+          "label": "10.3 Vault Lock",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-4-logically-air-gapped-vaults",
+          "label": "10.4 Logically air-gapped vaults",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-5-restore-testing",
+          "label": "10.5 Restore testing",
+          "depth": 3
+        }
+      ]
+    },
+    "backup/masterclass/chapter-11": {
+      "markdown": "## 11. Backup automation using Bash and systemd\n\nA good backup script should:\n\n1. Validate its source and destination.\n2. Prevent overlapping execution.\n3. Create a uniquely named backup.\n4. Restrict access to backup data.\n5. Verify archive integrity.\n6. Publish it to protected storage.\n7. Exit nonzero when required operations fail.\n8. Record completion for monitoring.\n\n### 11.1 Production-style file backup script\n\nThis example targets a **static application data directory**. It is not safe to assume a live database directory can be archived consistently using ordinary `tar`.\n\nCreate:\n\n```\nsudo nano /usr/local/sbin/file-backup.sh\n```\n\n```\n#!/usr/bin/env bash\nset -Eeuo pipefail\n\nSOURCE=\"${BACKUP_SOURCE:-/srv/appdata}\"\nDEST=\"${BACKUP_DEST:-/srv/backups}\"\nBUCKET=\"${BACKUP_BUCKET:?BACKUP_BUCKET is required}\"\n\numask 077\n\nlog() {\n    printf '[%s] %s\\n' \"$(date -u +%FT%TZ)\" \"$*\" >&2\n}\n\n[[ -d \"$SOURCE\" ]] || {\n    log \"ERROR: source directory missing\"\n    exit 1\n}\n\nmkdir -p \"$DEST\"\n\nexec 9>\"$DEST/.backup.lock\"\n\nif ! flock -n 9; then\n    log \"ERROR: backup already running\"\n    exit 1\nfi\n\nTIMESTAMP=\"$(date -u +%Y%m%dT%H%M%SZ)\"\nHOST=\"$(hostname -s)\"\nBASE=\"${HOST}-${TIMESTAMP}\"\n\nARCHIVE=\"$DEST/$BASE.tar.gz\"\nTEMP=\"$ARCHIVE.partial\"\n\ncleanup() {\n    rm -f -- \"$TEMP\"\n}\ntrap cleanup EXIT\n\nlog \"Starting backup\"\n\ntar -czf \"$TEMP\" \\\n    -C \"$(dirname \"$SOURCE\")\" \\\n    \"$(basename \"$SOURCE\")\"\n\ngzip -t \"$TEMP\"\ntar -tzf \"$TEMP\" >/dev/null\n\nmv -- \"$TEMP\" \"$ARCHIVE\"\n\nsha256sum \"$ARCHIVE\" > \"$ARCHIVE.sha256\"\n\nlog \"Uploading backup\"\n\naws s3 cp \"$ARCHIVE\" \\\n  \"s3://$BUCKET/linux/$HOST/$(basename \"$ARCHIVE\")\"\n\naws s3 cp \"$ARCHIVE.sha256\" \\\n  \"s3://$BUCKET/linux/$HOST/$(basename \"$ARCHIVE.sha256\")\"\n\nlog \"Backup uploaded successfully\"\n```\n\n### 11.2 Important limitations\n\nThis script demonstrates several good practices, but a production implementation should additionally address:\n\n- Consistent source snapshots for changing data.\n- Hostname/time-based filename collisions.\n- Backup manifest and source inventory.\n- Object-level encryption requirements.\n- Remote checksum verification.\n- Monitoring and alerting.\n- Safe retention management.\n- Backup completeness.\n- Cloud credential availability.\n- Application-level restore tests.\n\nA successful `aws s3 cp` call alone does not prove that a complete recovery is possible.\n\n### 11.3 Create a systemd service\n\n```\n[Unit]\nDescription=Application file backup\n\n[Service]\nType=oneshot\nEnvironment=BACKUP_SOURCE=/srv/appdata\nEnvironment=BACKUP_DEST=/srv/backups\nEnvironment=BACKUP_BUCKET=my-protected-backup-bucket\nExecStart=/usr/local/sbin/file-backup.sh\nTimeoutStartSec=1h\n```\n\nUse a dedicated service user where file access and AWS permissions allow.\n\nOn EC2, an IAM role with narrowly scoped S3 permissions is preferable to storing long-lived AWS credentials in the script.\n\n### 11.4 Schedule the backup\n\nCreate:\n\n```\n/etc/systemd/system/file-backup.timer\n```\n\n```\n[Unit]\nDescription=Daily file backup timer\n\n[Timer]\nOnCalendar=*-*-* 02:00:00\nPersistent=true\nRandomizedDelaySec=10min\nUnit=file-backup.service\n\n[Install]\nWantedBy=timers.target\n```\n\n### 11.5 Enable and test\n\n```\nsudo systemctl daemon-reload\n```\n\n```\nsudo systemctl enable --now file-backup.timer\n```\n\nRun manually on a disposable instance:\n\n```\nsudo systemctl start file-backup.service\n```\n\nInspect:\n\n```\nsudo systemctl status file-backup.service\nsudo journalctl -u file-backup.service -n 100\n```\n\nVerify the uploaded objects and run an isolated restore test.",
+      "html": "<h3 id=\"theory-11-backup-automation-using-bash-and-systemd\">11. Backup automation using Bash and systemd</h3><p>A good backup script should:</p>\n<ol>\n<li>Validate its source and destination.</li>\n<li>Prevent overlapping execution.</li>\n<li>Create a uniquely named backup.</li>\n<li>Restrict access to backup data.</li>\n<li>Verify archive integrity.</li>\n<li>Publish it to protected storage.</li>\n<li>Exit nonzero when required operations fail.</li>\n<li>Record completion for monitoring.</li>\n</ol>\n<h4 id=\"theory-11-1-production-style-file-backup-script\">11.1 Production-style file backup script</h4><p>This example targets a <strong>static application data directory</strong>. It is not safe to assume a live database directory can be archived consistently using ordinary <code>tar</code>.</p>\n<p>Create:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo nano /usr/local/sbin/file-backup.sh\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>#!/usr/bin/env bash\nset -Eeuo pipefail\n\nSOURCE=&quot;${BACKUP_SOURCE:-/srv/appdata}&quot;\nDEST=&quot;${BACKUP_DEST:-/srv/backups}&quot;\nBUCKET=&quot;${BACKUP_BUCKET:?BACKUP_BUCKET is required}&quot;\n\numask 077\n\nlog() {\n    printf &#39;[%s] %s\\n&#39; &quot;$(date -u +%FT%TZ)&quot; &quot;$*&quot; &gt;&amp;2\n}\n\n[[ -d &quot;$SOURCE&quot; ]] || {\n    log &quot;ERROR: source directory missing&quot;\n    exit 1\n}\n\nmkdir -p &quot;$DEST&quot;\n\nexec 9&gt;&quot;$DEST/.backup.lock&quot;\n\nif ! flock -n 9; then\n    log &quot;ERROR: backup already running&quot;\n    exit 1\nfi\n\nTIMESTAMP=&quot;$(date -u +%Y%m%dT%H%M%SZ)&quot;\nHOST=&quot;$(hostname -s)&quot;\nBASE=&quot;${HOST}-${TIMESTAMP}&quot;\n\nARCHIVE=&quot;$DEST/$BASE.tar.gz&quot;\nTEMP=&quot;$ARCHIVE.partial&quot;\n\ncleanup() {\n    rm -f -- &quot;$TEMP&quot;\n}\ntrap cleanup EXIT\n\nlog &quot;Starting backup&quot;\n\ntar -czf &quot;$TEMP&quot; \\\n    -C &quot;$(dirname &quot;$SOURCE&quot;)&quot; \\\n    &quot;$(basename &quot;$SOURCE&quot;)&quot;\n\ngzip -t &quot;$TEMP&quot;\ntar -tzf &quot;$TEMP&quot; &gt;/dev/null\n\nmv -- &quot;$TEMP&quot; &quot;$ARCHIVE&quot;\n\nsha256sum &quot;$ARCHIVE&quot; &gt; &quot;$ARCHIVE.sha256&quot;\n\nlog &quot;Uploading backup&quot;\n\naws s3 cp &quot;$ARCHIVE&quot; \\\n  &quot;s3://$BUCKET/linux/$HOST/$(basename &quot;$ARCHIVE&quot;)&quot;\n\naws s3 cp &quot;$ARCHIVE.sha256&quot; \\\n  &quot;s3://$BUCKET/linux/$HOST/$(basename &quot;$ARCHIVE.sha256&quot;)&quot;\n\nlog &quot;Backup uploaded successfully&quot;\n</code></pre></figure>\n<h4 id=\"theory-11-2-important-limitations\">11.2 Important limitations</h4><p>This script demonstrates several good practices, but a production implementation should additionally address:</p>\n<ul>\n<li>Consistent source snapshots for changing data.</li>\n<li>Hostname/time-based filename collisions.</li>\n<li>Backup manifest and source inventory.</li>\n<li>Object-level encryption requirements.</li>\n<li>Remote checksum verification.</li>\n<li>Monitoring and alerting.</li>\n<li>Safe retention management.</li>\n<li>Backup completeness.</li>\n<li>Cloud credential availability.</li>\n<li>Application-level restore tests.</li>\n</ul>\n<p>A successful <code>aws s3 cp</code> call alone does not prove that a complete recovery is possible.</p>\n<h4 id=\"theory-11-3-create-a-systemd-service\">11.3 Create a systemd service</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>[Unit]\nDescription=Application file backup\n\n[Service]\nType=oneshot\nEnvironment=BACKUP_SOURCE=/srv/appdata\nEnvironment=BACKUP_DEST=/srv/backups\nEnvironment=BACKUP_BUCKET=my-protected-backup-bucket\nExecStart=/usr/local/sbin/file-backup.sh\nTimeoutStartSec=1h\n</code></pre></figure>\n<p>Use a dedicated service user where file access and AWS permissions allow.</p>\n<p>On EC2, an IAM role with narrowly scoped S3 permissions is preferable to storing long-lived AWS credentials in the script.</p>\n<h4 id=\"theory-11-4-schedule-the-backup\">11.4 Schedule the backup</h4><p>Create:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/etc/systemd/system/file-backup.timer\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>[Unit]\nDescription=Daily file backup timer\n\n[Timer]\nOnCalendar=*-*-* 02:00:00\nPersistent=true\nRandomizedDelaySec=10min\nUnit=file-backup.service\n\n[Install]\nWantedBy=timers.target\n</code></pre></figure>\n<h4 id=\"theory-11-5-enable-and-test\">11.5 Enable and test</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl daemon-reload\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl enable --now file-backup.timer\n</code></pre></figure>\n<p>Run manually on a disposable instance:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl start file-backup.service\n</code></pre></figure>\n<p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl status file-backup.service\nsudo journalctl -u file-backup.service -n 100\n</code></pre></figure>\n<p>Verify the uploaded objects and run an isolated restore test.</p>\n",
+      "headings": [
+        {
+          "id": "theory-11-backup-automation-using-bash-and-systemd",
+          "label": "11. Backup automation using Bash and systemd",
+          "depth": 2
+        },
+        {
+          "id": "theory-11-1-production-style-file-backup-script",
+          "label": "11.1 Production-style file backup script",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-2-important-limitations",
+          "label": "11.2 Important limitations",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-3-create-a-systemd-service",
+          "label": "11.3 Create a systemd service",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-4-schedule-the-backup",
+          "label": "11.4 Schedule the backup",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-5-enable-and-test",
+          "label": "11.5 Enable and test",
+          "depth": 3
+        }
+      ]
+    },
+    "backup/masterclass/chapter-12": {
+      "markdown": "## 12. Restore procedures — From backup to working application\n\nA restore is not complete when the archive has been extracted.\n\nYou must recover the correct files, ownership, permissions, dependencies, configuration, and application state.\n\n### 12.1 Safe file restore workflow\n\n```\nIdentify incident and recovery point\n                 |\n                 v\nRetrieve protected backup\n                 |\n                 v\nVerify integrity and authenticity\n                 |\n                 v\nRestore into isolated location\n                 |\n                 v\nVerify files and permissions\n                 |\n                 v\nTest application functionality\n                 |\n                 v\nApprove recovery or cutover\n                 |\n                 v\nMonitor restored system\n```\n\n### 12.2 Example restore lab\n\nDownload the correct backup to an isolated environment:\n\n```\nmkdir -p ~/restore-lab\n```\n\n```\naws s3 cp \\\n  s3://YOUR-BUCKET/linux/HOST/backup.tar.gz \\\n  ~/restore-lab/backup.tar.gz\n```\n\nInspect contents before extraction:\n\n```\ntar -tzf ~/restore-lab/backup.tar.gz\n```\n\nCreate an extraction directory:\n\n```\nmkdir -p ~/restore-lab/extracted\n```\n\nExtract:\n\n```\ntar -xzf ~/restore-lab/backup.tar.gz \\\n  -C ~/restore-lab/extracted\n```\n\nDo not extract an untrusted archive as root into a production filesystem. Malicious or unexpected paths, links, and metadata require careful handling.\n\n### 12.3 Validate restored data\n\nVerification should include:\n\n| Check                | Example                                   |\n| -------------------- | ----------------------------------------- |\n| File existence       | Required files present                    |\n| Data integrity       | Expected checksums or records             |\n| Permissions          | Correct owner, group, mode, ACL           |\n| Configuration        | No incorrect environment-specific values  |\n| Application startup  | Services start successfully               |\n| Database correctness | Important queries and constraints succeed |\n| Health checks        | Application endpoints respond             |\n| Security             | No unexpected privileged access           |\n| Recovery timing      | Actual duration meets RTO                 |\n\n### 12.4 Restore strategies\n\n**In-place restore** replaces data in the existing environment.\n\nAdvantages: may be simpler and cheaper.\n\nRisks: can overwrite useful evidence or surviving data; rollback may be difficult.\n\n**Side-by-side restore** creates a separate environment and switches traffic after validation.\n\nAdvantages: safer testing, clearer rollback, less chance of overwriting surviving data.\n\nCosts: additional infrastructure and cutover complexity.\n\nFor critical production systems, side-by-side recovery is often preferable where architecture permits.",
+      "html": "<h3 id=\"theory-12-restore-procedures-from-backup-to-working-application\">12. Restore procedures — From backup to working application</h3><p>A restore is not complete when the archive has been extracted.</p>\n<p>You must recover the correct files, ownership, permissions, dependencies, configuration, and application state.</p>\n<h4 id=\"theory-12-1-safe-file-restore-workflow\">12.1 Safe file restore workflow</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Identify incident and recovery point\n                 |\n                 v\nRetrieve protected backup\n                 |\n                 v\nVerify integrity and authenticity\n                 |\n                 v\nRestore into isolated location\n                 |\n                 v\nVerify files and permissions\n                 |\n                 v\nTest application functionality\n                 |\n                 v\nApprove recovery or cutover\n                 |\n                 v\nMonitor restored system\n</code></pre></figure>\n<h4 id=\"theory-12-2-example-restore-lab\">12.2 Example restore lab</h4><p>Download the correct backup to an isolated environment:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>mkdir -p ~/restore-lab\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>aws s3 cp \\\n  s3://YOUR-BUCKET/linux/HOST/backup.tar.gz \\\n  ~/restore-lab/backup.tar.gz\n</code></pre></figure>\n<p>Inspect contents before extraction:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>tar -tzf ~/restore-lab/backup.tar.gz\n</code></pre></figure>\n<p>Create an extraction directory:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>mkdir -p ~/restore-lab/extracted\n</code></pre></figure>\n<p>Extract:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>tar -xzf ~/restore-lab/backup.tar.gz \\\n  -C ~/restore-lab/extracted\n</code></pre></figure>\n<p>Do not extract an untrusted archive as root into a production filesystem. Malicious or unexpected paths, links, and metadata require careful handling.</p>\n<h4 id=\"theory-12-3-validate-restored-data\">12.3 Validate restored data</h4><p>Verification should include:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Check</th>\n<th>Example</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>File existence</td>\n<td>Required files present</td>\n</tr>\n<tr>\n<td>Data integrity</td>\n<td>Expected checksums or records</td>\n</tr>\n<tr>\n<td>Permissions</td>\n<td>Correct owner, group, mode, ACL</td>\n</tr>\n<tr>\n<td>Configuration</td>\n<td>No incorrect environment-specific values</td>\n</tr>\n<tr>\n<td>Application startup</td>\n<td>Services start successfully</td>\n</tr>\n<tr>\n<td>Database correctness</td>\n<td>Important queries and constraints succeed</td>\n</tr>\n<tr>\n<td>Health checks</td>\n<td>Application endpoints respond</td>\n</tr>\n<tr>\n<td>Security</td>\n<td>No unexpected privileged access</td>\n</tr>\n<tr>\n<td>Recovery timing</td>\n<td>Actual duration meets RTO</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-12-4-restore-strategies\">12.4 Restore strategies</h4><p><strong>In-place restore</strong> replaces data in the existing environment.</p>\n<p>Advantages: may be simpler and cheaper.</p>\n<p>Risks: can overwrite useful evidence or surviving data; rollback may be difficult.</p>\n<p><strong>Side-by-side restore</strong> creates a separate environment and switches traffic after validation.</p>\n<p>Advantages: safer testing, clearer rollback, less chance of overwriting surviving data.</p>\n<p>Costs: additional infrastructure and cutover complexity.</p>\n<p>For critical production systems, side-by-side recovery is often preferable where architecture permits.</p>\n",
+      "headings": [
+        {
+          "id": "theory-12-restore-procedures-from-backup-to-working-application",
+          "label": "12. Restore procedures — From backup to working application",
+          "depth": 2
+        },
+        {
+          "id": "theory-12-1-safe-file-restore-workflow",
+          "label": "12.1 Safe file restore workflow",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-2-example-restore-lab",
+          "label": "12.2 Example restore lab",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-3-validate-restored-data",
+          "label": "12.3 Validate restored data",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-4-restore-strategies",
+          "label": "12.4 Restore strategies",
+          "depth": 3
+        }
+      ]
+    },
+    "backup/masterclass/chapter-13": {
+      "markdown": "## 13. Disaster Recovery (DR)\n\nA disaster recovery plan addresses how to restore business operations when primary infrastructure is unavailable.\n\n### 13.1 Common disaster recovery strategies\n\n| Strategy           | Cost                                  | Recovery characteristics                          |\n| ------------------ | ------------------------------------- | ------------------------------------------------- |\n| Backup and restore | Generally lower                       | Requires infrastructure and data restoration      |\n| Pilot light        | Intermediate                          | Critical foundational components remain available |\n| Warm standby       | Higher                                | Reduced-capacity environment is already operating |\n| Active-active      | Generally highest complexity and cost | Multiple operating environments serve workloads   |\n\nActual cost, recovery time, and complexity depend on workload architecture.\n\n### 13.2 Example AWS DR architecture\n\n```\n                PRIMARY AWS REGION\n                         |\n                  Application + DB\n                         |\n                Backups / snapshots\n                         |\n             Protected copy and replication\n                         |\n                         v\n                RECOVERY AWS REGION\n                         |\n              Recovery storage and images\n                         |\n               Infrastructure as Code\n                         |\n                  Recovery application\n                         |\n                     DR validation\n```\n\n### 13.3 What must a DR plan contain?\n\nA complete plan defines:\n\n- Incident declaration authority.\n- Recovery objectives.\n- Inventory of protected services.\n- Backup locations and credentials.\n- Dependency recovery order.\n- Networking, DNS and certificate requirements.\n- Recovery infrastructure.\n- Data validation.\n- Traffic cutover.\n- Communications.\n- Rollback or failback.\n- Testing and evidence retention.\n\n### 13.4 Avoid hidden recovery dependencies\n\nConsider a disaster where the primary AWS account is compromised.\n\nEven if backups exist in a different account, recovery may fail if:\n\n- The encryption key is unavailable.\n- Only compromised identities can restore data.\n- DNS access is lost.\n- Container images are missing.\n- Infrastructure code is unavailable.\n- Required secrets were not protected.\n- No one has tested cross-account recovery.\n\nA DR design must protect **the ability to recover**, not merely the data copies.",
+      "html": "<h3 id=\"theory-13-disaster-recovery-dr\">13. Disaster Recovery (DR)</h3><p>A disaster recovery plan addresses how to restore business operations when primary infrastructure is unavailable.</p>\n<h4 id=\"theory-13-1-common-disaster-recovery-strategies\">13.1 Common disaster recovery strategies</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Strategy</th>\n<th>Cost</th>\n<th>Recovery characteristics</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Backup and restore</td>\n<td>Generally lower</td>\n<td>Requires infrastructure and data restoration</td>\n</tr>\n<tr>\n<td>Pilot light</td>\n<td>Intermediate</td>\n<td>Critical foundational components remain available</td>\n</tr>\n<tr>\n<td>Warm standby</td>\n<td>Higher</td>\n<td>Reduced-capacity environment is already operating</td>\n</tr>\n<tr>\n<td>Active-active</td>\n<td>Generally highest complexity and cost</td>\n<td>Multiple operating environments serve workloads</td>\n</tr>\n</tbody></table>\n</div>\n<p>Actual cost, recovery time, and complexity depend on workload architecture.</p>\n<h4 id=\"theory-13-2-example-aws-dr-architecture\">13.2 Example AWS DR architecture</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>                PRIMARY AWS REGION\n                         |\n                  Application + DB\n                         |\n                Backups / snapshots\n                         |\n             Protected copy and replication\n                         |\n                         v\n                RECOVERY AWS REGION\n                         |\n              Recovery storage and images\n                         |\n               Infrastructure as Code\n                         |\n                  Recovery application\n                         |\n                     DR validation\n</code></pre></figure>\n<h4 id=\"theory-13-3-what-must-a-dr-plan-contain\">13.3 What must a DR plan contain?</h4><p>A complete plan defines:</p>\n<ul>\n<li>Incident declaration authority.</li>\n<li>Recovery objectives.</li>\n<li>Inventory of protected services.</li>\n<li>Backup locations and credentials.</li>\n<li>Dependency recovery order.</li>\n<li>Networking, DNS and certificate requirements.</li>\n<li>Recovery infrastructure.</li>\n<li>Data validation.</li>\n<li>Traffic cutover.</li>\n<li>Communications.</li>\n<li>Rollback or failback.</li>\n<li>Testing and evidence retention.</li>\n</ul>\n<h4 id=\"theory-13-4-avoid-hidden-recovery-dependencies\">13.4 Avoid hidden recovery dependencies</h4><p>Consider a disaster where the primary AWS account is compromised.</p>\n<p>Even if backups exist in a different account, recovery may fail if:</p>\n<ul>\n<li>The encryption key is unavailable.</li>\n<li>Only compromised identities can restore data.</li>\n<li>DNS access is lost.</li>\n<li>Container images are missing.</li>\n<li>Infrastructure code is unavailable.</li>\n<li>Required secrets were not protected.</li>\n<li>No one has tested cross-account recovery.</li>\n</ul>\n<p>A DR design must protect <strong>the ability to recover</strong>, not merely the data copies.</p>\n",
+      "headings": [
+        {
+          "id": "theory-13-disaster-recovery-dr",
+          "label": "13. Disaster Recovery (DR)",
+          "depth": 2
+        },
+        {
+          "id": "theory-13-1-common-disaster-recovery-strategies",
+          "label": "13.1 Common disaster recovery strategies",
+          "depth": 3
+        },
+        {
+          "id": "theory-13-2-example-aws-dr-architecture",
+          "label": "13.2 Example AWS DR architecture",
+          "depth": 3
+        },
+        {
+          "id": "theory-13-3-what-must-a-dr-plan-contain",
+          "label": "13.3 What must a DR plan contain?",
+          "depth": 3
+        },
+        {
+          "id": "theory-13-4-avoid-hidden-recovery-dependencies",
+          "label": "13.4 Avoid hidden recovery dependencies",
+          "depth": 3
+        }
+      ]
+    },
+    "backup/masterclass/chapter-14": {
+      "markdown": "## 14. Backup security and ransomware protection\n\nBackups are attractive targets because deleting them can prevent an organization from recovering after an attack.\n\n### 14.1 The 3-2-1 backup principle\n\nA widely used guideline is:\n\n- **3** copies of important data, counting production.\n- **2** types of storage media or independent storage systems.\n- **1** offsite copy.\n\nModern implementations often add immutability and automatic restore verification.\n\n### 14.2 Backup security controls\n\n| Control                      | Benefit                                          |\n| ---------------------------- | ------------------------------------------------ |\n| Encryption at rest           | Protects stored backup confidentiality           |\n| Encryption in transit        | Protects transferred data                        |\n| Separate backup account      | Reduces shared administrative exposure           |\n| Immutable retention          | Restricts backup deletion or alteration          |\n| Least-privilege IAM          | Limits who can create, delete or restore         |\n| MFA for sensitive operations | Reduces credential compromise risk               |\n| Restore testing              | Detects unusable recovery points                 |\n| Monitoring                   | Detects missing backups and suspicious deletions |\n\n### 14.3 Why immutability matters\n\nIf an attacker compromises a production server, ordinary writable backups stored with the same privileges may also be destroyed.\n\nImmutable backups restrict modification or deletion during a defined protection period.\n\nHowever, immutability alone does not guarantee recovery. Access to encryption keys, recovery credentials, and functioning recovery infrastructure must also be preserved.",
+      "html": "<h3 id=\"theory-14-backup-security-and-ransomware-protection\">14. Backup security and ransomware protection</h3><p>Backups are attractive targets because deleting them can prevent an organization from recovering after an attack.</p>\n<h4 id=\"theory-14-1-the-3-2-1-backup-principle\">14.1 The 3-2-1 backup principle</h4><p>A widely used guideline is:</p>\n<ul>\n<li><strong>3</strong> copies of important data, counting production.</li>\n<li><strong>2</strong> types of storage media or independent storage systems.</li>\n<li><strong>1</strong> offsite copy.</li>\n</ul>\n<p>Modern implementations often add immutability and automatic restore verification.</p>\n<h4 id=\"theory-14-2-backup-security-controls\">14.2 Backup security controls</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Control</th>\n<th>Benefit</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Encryption at rest</td>\n<td>Protects stored backup confidentiality</td>\n</tr>\n<tr>\n<td>Encryption in transit</td>\n<td>Protects transferred data</td>\n</tr>\n<tr>\n<td>Separate backup account</td>\n<td>Reduces shared administrative exposure</td>\n</tr>\n<tr>\n<td>Immutable retention</td>\n<td>Restricts backup deletion or alteration</td>\n</tr>\n<tr>\n<td>Least-privilege IAM</td>\n<td>Limits who can create, delete or restore</td>\n</tr>\n<tr>\n<td>MFA for sensitive operations</td>\n<td>Reduces credential compromise risk</td>\n</tr>\n<tr>\n<td>Restore testing</td>\n<td>Detects unusable recovery points</td>\n</tr>\n<tr>\n<td>Monitoring</td>\n<td>Detects missing backups and suspicious deletions</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-14-3-why-immutability-matters\">14.3 Why immutability matters</h4><p>If an attacker compromises a production server, ordinary writable backups stored with the same privileges may also be destroyed.</p>\n<p>Immutable backups restrict modification or deletion during a defined protection period.</p>\n<p>However, immutability alone does not guarantee recovery. Access to encryption keys, recovery credentials, and functioning recovery infrastructure must also be preserved.</p>\n",
+      "headings": [
+        {
+          "id": "theory-14-backup-security-and-ransomware-protection",
+          "label": "14. Backup security and ransomware protection",
+          "depth": 2
+        },
+        {
+          "id": "theory-14-1-the-3-2-1-backup-principle",
+          "label": "14.1 The 3-2-1 backup principle",
+          "depth": 3
+        },
+        {
+          "id": "theory-14-2-backup-security-controls",
+          "label": "14.2 Backup security controls",
+          "depth": 3
+        },
+        {
+          "id": "theory-14-3-why-immutability-matters",
+          "label": "14.3 Why immutability matters",
+          "depth": 3
+        }
+      ]
+    },
+    "backup/masterclass/chapter-15": {
+      "markdown": "## 15. Monitoring backup success\n\nA production backup system must monitor more than job exit codes.\n\n### 15.1 Important metrics\n\n| Metric                 | Reason                                       |\n| ---------------------- | -------------------------------------------- |\n| Last attempted backup  | Identify whether the scheduler ran           |\n| Last successful backup | Detect missing recovery points               |\n| Backup duration        | Detect slowing operations                    |\n| Backup size            | Detect unexpectedly small or large artifacts |\n| Backup age             | Measure recovery-point freshness             |\n| Transfer failures      | Detect destination availability issues       |\n| Verification results   | Detect archive corruption                    |\n| Restore test result    | Confirm recoverability                       |\n| Actual recovery time   | Measure RTO performance                      |\n\n### 15.2 Example monitoring decision\n\nSuppose the policy requires a successful daily backup.\n\nIf the most recent successful backup is 36 hours old, the system should raise an alert even if the scheduler is currently healthy.\n\n**A successful scheduler is not proof of a successful backup.**\n\n### 15.3 Suggested alert categories\n\n| Alert                                             | Severity example |\n| ------------------------------------------------- | ---------------- |\n| Scheduled job did not run                         | Warning          |\n| Backup failed repeatedly                          | Critical         |\n| Last successful backup exceeds RPO-related policy | Critical         |\n| Backup artifact unexpectedly empty                | Critical         |\n| Restore test failed                               | Critical         |\n| Backup storage nearing capacity                   | Warning          |\n| Backup retention policy changed unexpectedly      | Security alert   |",
+      "html": "<h3 id=\"theory-15-monitoring-backup-success\">15. Monitoring backup success</h3><p>A production backup system must monitor more than job exit codes.</p>\n<h4 id=\"theory-15-1-important-metrics\">15.1 Important metrics</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Metric</th>\n<th>Reason</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Last attempted backup</td>\n<td>Identify whether the scheduler ran</td>\n</tr>\n<tr>\n<td>Last successful backup</td>\n<td>Detect missing recovery points</td>\n</tr>\n<tr>\n<td>Backup duration</td>\n<td>Detect slowing operations</td>\n</tr>\n<tr>\n<td>Backup size</td>\n<td>Detect unexpectedly small or large artifacts</td>\n</tr>\n<tr>\n<td>Backup age</td>\n<td>Measure recovery-point freshness</td>\n</tr>\n<tr>\n<td>Transfer failures</td>\n<td>Detect destination availability issues</td>\n</tr>\n<tr>\n<td>Verification results</td>\n<td>Detect archive corruption</td>\n</tr>\n<tr>\n<td>Restore test result</td>\n<td>Confirm recoverability</td>\n</tr>\n<tr>\n<td>Actual recovery time</td>\n<td>Measure RTO performance</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-15-2-example-monitoring-decision\">15.2 Example monitoring decision</h4><p>Suppose the policy requires a successful daily backup.</p>\n<p>If the most recent successful backup is 36 hours old, the system should raise an alert even if the scheduler is currently healthy.</p>\n<p><strong>A successful scheduler is not proof of a successful backup.</strong></p>\n<h4 id=\"theory-15-3-suggested-alert-categories\">15.3 Suggested alert categories</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Alert</th>\n<th>Severity example</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Scheduled job did not run</td>\n<td>Warning</td>\n</tr>\n<tr>\n<td>Backup failed repeatedly</td>\n<td>Critical</td>\n</tr>\n<tr>\n<td>Last successful backup exceeds RPO-related policy</td>\n<td>Critical</td>\n</tr>\n<tr>\n<td>Backup artifact unexpectedly empty</td>\n<td>Critical</td>\n</tr>\n<tr>\n<td>Restore test failed</td>\n<td>Critical</td>\n</tr>\n<tr>\n<td>Backup storage nearing capacity</td>\n<td>Warning</td>\n</tr>\n<tr>\n<td>Backup retention policy changed unexpectedly</td>\n<td>Security alert</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-15-monitoring-backup-success",
+          "label": "15. Monitoring backup success",
+          "depth": 2
+        },
+        {
+          "id": "theory-15-1-important-metrics",
+          "label": "15.1 Important metrics",
+          "depth": 3
+        },
+        {
+          "id": "theory-15-2-example-monitoring-decision",
+          "label": "15.2 Example monitoring decision",
+          "depth": 3
+        },
+        {
+          "id": "theory-15-3-suggested-alert-categories",
+          "label": "15.3 Suggested alert categories",
+          "depth": 3
+        }
+      ]
+    },
+    "backup/masterclass/chapter-16": {
+      "markdown": "## 16. Production troubleshooting scenarios\n\n### Scenario 1 — Backup succeeded but restore fails\n\n**Symptoms:** Archive exists and passes a basic integrity check, but the application cannot start after restoration.\n\nPossible causes include missing configuration, incorrect permissions, incomplete database backup, incompatible software versions, or unavailable secrets.\n\n**Resolution:** Restore to an isolated environment and identify the first failed application dependency.\n\n**Prevention:** Include application startup and functional checks in periodic restore tests.\n\n### Scenario 2 — `rsync` accidentally deletes files\n\n**Symptoms:** Files disappear from the backup destination after a synchronization job.\n\nLikely cause: a mirroring operation used `--delete`.\n\n**Resolution:** Recover the deleted files from a historical backup, versioned object, or immutable copy.\n\n**Prevention:** Use versioned backup sets and require review of destructive synchronization operations.\n\n### Scenario 3 — EBS snapshot completes but database is inconsistent\n\n**Symptoms:** The filesystem mounts successfully, but the database reports recovery errors.\n\nPossible cause: snapshot taken without sufficient application coordination.\n\n**Resolution:** Use an appropriate database-aware backup or recovery procedure.\n\n**Prevention:** Test application-consistent recovery rather than relying only on block-level snapshot success.\n\n### Scenario 4 — S3 upload fails\n\nCheck network connectivity and AWS identity:\n\n```\naws sts get-caller-identity\n```\n\nVerify the intended bucket, IAM permissions, KMS permissions, and relevant network path.\n\nDo not print credentials or sensitive environment variables while debugging.\n\n### Scenario 5 — Backup destination is full\n\nInspect capacity:\n\n```\ndf -h\ndf -i\n```\n\nInvestigate retention and backup growth.\n\nAvoid deleting recent recovery points indiscriminately. Validate minimum retention and protected-copy requirements first.\n\n### Scenario 6 — Recovery takes longer than expected\n\nPossible causes:\n\n- Slow download or storage restoration.\n- Large database replay operations.\n- Missing infrastructure automation.\n- Manual approval delays.\n- Application dependency recovery.\n- Insufficient available compute capacity.\n\n**Prevention:** Measure complete recovery time during regular drills and improve the actual bottlenecks.",
+      "html": "<h3 id=\"theory-16-production-troubleshooting-scenarios\">16. Production troubleshooting scenarios</h3><h4 id=\"theory-scenario-1-backup-succeeded-but-restore-fails\">Scenario 1 — Backup succeeded but restore fails</h4><p><strong>Symptoms:</strong> Archive exists and passes a basic integrity check, but the application cannot start after restoration.</p>\n<p>Possible causes include missing configuration, incorrect permissions, incomplete database backup, incompatible software versions, or unavailable secrets.</p>\n<p><strong>Resolution:</strong> Restore to an isolated environment and identify the first failed application dependency.</p>\n<p><strong>Prevention:</strong> Include application startup and functional checks in periodic restore tests.</p>\n<h4 id=\"theory-scenario-2-rsync-accidentally-deletes-files\">Scenario 2 — <code>rsync</code> accidentally deletes files</h4><p><strong>Symptoms:</strong> Files disappear from the backup destination after a synchronization job.</p>\n<p>Likely cause: a mirroring operation used <code>--delete</code>.</p>\n<p><strong>Resolution:</strong> Recover the deleted files from a historical backup, versioned object, or immutable copy.</p>\n<p><strong>Prevention:</strong> Use versioned backup sets and require review of destructive synchronization operations.</p>\n<h4 id=\"theory-scenario-3-ebs-snapshot-completes-but-database-is-inconsistent\">Scenario 3 — EBS snapshot completes but database is inconsistent</h4><p><strong>Symptoms:</strong> The filesystem mounts successfully, but the database reports recovery errors.</p>\n<p>Possible cause: snapshot taken without sufficient application coordination.</p>\n<p><strong>Resolution:</strong> Use an appropriate database-aware backup or recovery procedure.</p>\n<p><strong>Prevention:</strong> Test application-consistent recovery rather than relying only on block-level snapshot success.</p>\n<h4 id=\"theory-scenario-4-s3-upload-fails\">Scenario 4 — S3 upload fails</h4><p>Check network connectivity and AWS identity:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>aws sts get-caller-identity\n</code></pre></figure>\n<p>Verify the intended bucket, IAM permissions, KMS permissions, and relevant network path.</p>\n<p>Do not print credentials or sensitive environment variables while debugging.</p>\n<h4 id=\"theory-scenario-5-backup-destination-is-full\">Scenario 5 — Backup destination is full</h4><p>Inspect capacity:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>df -h\ndf -i\n</code></pre></figure>\n<p>Investigate retention and backup growth.</p>\n<p>Avoid deleting recent recovery points indiscriminately. Validate minimum retention and protected-copy requirements first.</p>\n<h4 id=\"theory-scenario-6-recovery-takes-longer-than-expected\">Scenario 6 — Recovery takes longer than expected</h4><p>Possible causes:</p>\n<ul>\n<li>Slow download or storage restoration.</li>\n<li>Large database replay operations.</li>\n<li>Missing infrastructure automation.</li>\n<li>Manual approval delays.</li>\n<li>Application dependency recovery.</li>\n<li>Insufficient available compute capacity.</li>\n</ul>\n<p><strong>Prevention:</strong> Measure complete recovery time during regular drills and improve the actual bottlenecks.</p>\n",
+      "headings": [
+        {
+          "id": "theory-16-production-troubleshooting-scenarios",
+          "label": "16. Production troubleshooting scenarios",
+          "depth": 2
+        },
+        {
+          "id": "theory-scenario-1-backup-succeeded-but-restore-fails",
+          "label": "Scenario 1 — Backup succeeded but restore fails",
+          "depth": 3
+        },
+        {
+          "id": "theory-scenario-2-rsync-accidentally-deletes-files",
+          "label": "Scenario 2 — rsync accidentally deletes files",
+          "depth": 3
+        },
+        {
+          "id": "theory-scenario-3-ebs-snapshot-completes-but-database-is-inconsistent",
+          "label": "Scenario 3 — EBS snapshot completes but database is inconsistent",
+          "depth": 3
+        },
+        {
+          "id": "theory-scenario-4-s3-upload-fails",
+          "label": "Scenario 4 — S3 upload fails",
+          "depth": 3
+        },
+        {
+          "id": "theory-scenario-5-backup-destination-is-full",
+          "label": "Scenario 5 — Backup destination is full",
+          "depth": 3
+        },
+        {
+          "id": "theory-scenario-6-recovery-takes-longer-than-expected",
+          "label": "Scenario 6 — Recovery takes longer than expected",
+          "depth": 3
+        }
+      ]
+    },
+    "backup/masterclass/chapter-17": {
+      "markdown": "## 17. Hands-on backup and restore labs\n\nThese labs are designed for disposable Linux virtual machines or test AWS resources. Use synthetic data and isolate restores from production.\n\n### Lab 1 — Backup fundamentals\n\n- Explain backups vs snapshots vs replication\n- Calculate RPO and RTO for a scenario\n- Compare full, incremental and differential\n- Design a basic retention policy\n- Identify critical application data\n\n### Lab 2 — tar backups\n\n- Create a test data directory\n- Archive files using tar\n- Inspect archive contents\n- Generate and verify a SHA-256 checksum\n- Restore and compare files\n\n### Lab 3 — rsync\n\n- Install rsync\n- Synchronize a test directory\n- Understand trailing slash behavior\n- Run a dry-run synchronization\n- Demonstrate why --delete can be dangerous\n\n### Lab 4 — Database backups\n\n- Create a disposable database\n- Generate a logical backup\n- Inspect backup contents\n- Restore into a separate test database\n- Validate restored application data\n\n### Lab 5 — EBS snapshots\n\n- Identify a disposable EBS volume\n- Create an EBS snapshot\n- Inspect snapshot status\n- Restore a new EBS volume\n- Validate recovered files\n\n### Lab 6 — S3 protection\n\n- Create or identify a protected test bucket\n- Upload a backup artifact\n- Verify the uploaded object\n- Download into an isolated restore directory\n- Review Versioning and Object Lock\n\n### Lab 7 — Backup automation\n\n- Write a backup script with error handling\n- Prevent concurrent execution using flock\n- Create a systemd service\n- Schedule a timer\n- Inspect logs and successful completion\n\n### Lab 8 — Security and retention\n\n- Review backup IAM permissions\n- Inspect encryption configuration\n- Design a separate-account backup copy\n- Document protected retention requirements\n- Validate credential and key recovery paths\n\n### Lab 9 — Disaster recovery\n\n- Choose a failure scenario\n- Write an RPO/RTO-based recovery plan\n- Restore infrastructure and application data\n- Measure actual recovery time\n- Document validation and failback steps\n\n### Lab 10 — Final capstone\n\n- Implement automated file and database backups\n- Protect recovery copies off-host\n- Monitor backup freshness\n- Perform a full isolated application restore\n- Write a production recovery runbook",
+      "html": "<h3 id=\"theory-17-hands-on-backup-and-restore-labs\">17. Hands-on backup and restore labs</h3><p>These labs are designed for disposable Linux virtual machines or test AWS resources. Use synthetic data and isolate restores from production.</p>\n<h4 id=\"theory-lab-1-backup-fundamentals\">Lab 1 — Backup fundamentals</h4><ul>\n<li>Explain backups vs snapshots vs replication</li>\n<li>Calculate RPO and RTO for a scenario</li>\n<li>Compare full, incremental and differential</li>\n<li>Design a basic retention policy</li>\n<li>Identify critical application data</li>\n</ul>\n<h4 id=\"theory-lab-2-tar-backups\">Lab 2 — tar backups</h4><ul>\n<li>Create a test data directory</li>\n<li>Archive files using tar</li>\n<li>Inspect archive contents</li>\n<li>Generate and verify a SHA-256 checksum</li>\n<li>Restore and compare files</li>\n</ul>\n<h4 id=\"theory-lab-3-rsync\">Lab 3 — rsync</h4><ul>\n<li>Install rsync</li>\n<li>Synchronize a test directory</li>\n<li>Understand trailing slash behavior</li>\n<li>Run a dry-run synchronization</li>\n<li>Demonstrate why --delete can be dangerous</li>\n</ul>\n<h4 id=\"theory-lab-4-database-backups\">Lab 4 — Database backups</h4><ul>\n<li>Create a disposable database</li>\n<li>Generate a logical backup</li>\n<li>Inspect backup contents</li>\n<li>Restore into a separate test database</li>\n<li>Validate restored application data</li>\n</ul>\n<h4 id=\"theory-lab-5-ebs-snapshots\">Lab 5 — EBS snapshots</h4><ul>\n<li>Identify a disposable EBS volume</li>\n<li>Create an EBS snapshot</li>\n<li>Inspect snapshot status</li>\n<li>Restore a new EBS volume</li>\n<li>Validate recovered files</li>\n</ul>\n<h4 id=\"theory-lab-6-s3-protection\">Lab 6 — S3 protection</h4><ul>\n<li>Create or identify a protected test bucket</li>\n<li>Upload a backup artifact</li>\n<li>Verify the uploaded object</li>\n<li>Download into an isolated restore directory</li>\n<li>Review Versioning and Object Lock</li>\n</ul>\n<h4 id=\"theory-lab-7-backup-automation\">Lab 7 — Backup automation</h4><ul>\n<li>Write a backup script with error handling</li>\n<li>Prevent concurrent execution using flock</li>\n<li>Create a systemd service</li>\n<li>Schedule a timer</li>\n<li>Inspect logs and successful completion</li>\n</ul>\n<h4 id=\"theory-lab-8-security-and-retention\">Lab 8 — Security and retention</h4><ul>\n<li>Review backup IAM permissions</li>\n<li>Inspect encryption configuration</li>\n<li>Design a separate-account backup copy</li>\n<li>Document protected retention requirements</li>\n<li>Validate credential and key recovery paths</li>\n</ul>\n<h4 id=\"theory-lab-9-disaster-recovery\">Lab 9 — Disaster recovery</h4><ul>\n<li>Choose a failure scenario</li>\n<li>Write an RPO/RTO-based recovery plan</li>\n<li>Restore infrastructure and application data</li>\n<li>Measure actual recovery time</li>\n<li>Document validation and failback steps</li>\n</ul>\n<h4 id=\"theory-lab-10-final-capstone\">Lab 10 — Final capstone</h4><ul>\n<li>Implement automated file and database backups</li>\n<li>Protect recovery copies off-host</li>\n<li>Monitor backup freshness</li>\n<li>Perform a full isolated application restore</li>\n<li>Write a production recovery runbook</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-17-hands-on-backup-and-restore-labs",
+          "label": "17. Hands-on backup and restore labs",
+          "depth": 2
+        },
+        {
+          "id": "theory-lab-1-backup-fundamentals",
+          "label": "Lab 1 — Backup fundamentals",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-2-tar-backups",
+          "label": "Lab 2 — tar backups",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-3-rsync",
+          "label": "Lab 3 — rsync",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-4-database-backups",
+          "label": "Lab 4 — Database backups",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-5-ebs-snapshots",
+          "label": "Lab 5 — EBS snapshots",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-6-s3-protection",
+          "label": "Lab 6 — S3 protection",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-7-backup-automation",
+          "label": "Lab 7 — Backup automation",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-8-security-and-retention",
+          "label": "Lab 8 — Security and retention",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-9-disaster-recovery",
+          "label": "Lab 9 — Disaster recovery",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-10-final-capstone",
+          "label": "Lab 10 — Final capstone",
+          "depth": 3
+        }
+      ]
+    },
+    "backup/masterclass/chapter-18": {
+      "markdown": "## 18. Backup and restore interview questions\n\nUse these questions to review the preceding chapters.\n\n1. What is the difference between backup and replication?\n\n2. What is RPO?\n\n3. What is RTO?\n\n4. What is a full backup?\n\n5. What is an incremental backup?\n\n6. What is a differential backup?\n\n7. Why is rsync not automatically a complete backup solution?\n\n8. What is the purpose of tar?\n\n9. Why must database backups be application-aware?\n\n10. What is PostgreSQL WAL?\n\n11. What is point-in-time recovery?\n\n12. What is a crash-consistent snapshot?\n\n13. Does an EBS snapshot automatically guarantee application consistency?\n\n14. How do you restore EBS data?\n\n15. What is S3 Versioning?\n\n16. What is S3 Object Lock?\n\n17. What is AWS Backup Vault Lock?\n\n18. Why use cross-account backups?\n\n19. What is the 3-2-1 backup principle?\n\n20. How do you detect a missed backup?\n\n21. How do you verify a backup?\n\n22. What is a disaster recovery drill?\n\n23. What is immutable backup storage?\n\n24. What is the difference between pilot light and warm standby?\n\n25. What should a backup incident runbook contain?",
+      "html": "<h3 id=\"theory-18-backup-and-restore-interview-questions\">18. Backup and restore interview questions</h3><p>Use these questions to review the preceding chapters.</p>\n<ol>\n<li><p>What is the difference between backup and replication?</p>\n</li>\n<li><p>What is RPO?</p>\n</li>\n<li><p>What is RTO?</p>\n</li>\n<li><p>What is a full backup?</p>\n</li>\n<li><p>What is an incremental backup?</p>\n</li>\n<li><p>What is a differential backup?</p>\n</li>\n<li><p>Why is rsync not automatically a complete backup solution?</p>\n</li>\n<li><p>What is the purpose of tar?</p>\n</li>\n<li><p>Why must database backups be application-aware?</p>\n</li>\n<li><p>What is PostgreSQL WAL?</p>\n</li>\n<li><p>What is point-in-time recovery?</p>\n</li>\n<li><p>What is a crash-consistent snapshot?</p>\n</li>\n<li><p>Does an EBS snapshot automatically guarantee application consistency?</p>\n</li>\n<li><p>How do you restore EBS data?</p>\n</li>\n<li><p>What is S3 Versioning?</p>\n</li>\n<li><p>What is S3 Object Lock?</p>\n</li>\n<li><p>What is AWS Backup Vault Lock?</p>\n</li>\n<li><p>Why use cross-account backups?</p>\n</li>\n<li><p>What is the 3-2-1 backup principle?</p>\n</li>\n<li><p>How do you detect a missed backup?</p>\n</li>\n<li><p>How do you verify a backup?</p>\n</li>\n<li><p>What is a disaster recovery drill?</p>\n</li>\n<li><p>What is immutable backup storage?</p>\n</li>\n<li><p>What is the difference between pilot light and warm standby?</p>\n</li>\n<li><p>What should a backup incident runbook contain?</p>\n</li>\n</ol>\n",
+      "headings": [
+        {
+          "id": "theory-18-backup-and-restore-interview-questions",
+          "label": "18. Backup and restore interview questions",
+          "depth": 2
+        }
+      ]
+    },
+    "backup/masterclass/chapter-19": {
+      "markdown": "## 19. Essential command reference\n\n| Category             | Commands                                          |\n| -------------------- | ------------------------------------------------- |\n| File archive         | `tar -czf`, `tar -xzf`, `tar -tzf`                |\n| Archive verification | `gzip -t`, `sha256sum -c`                         |\n| File synchronization | `rsync -av`, `rsync --dry-run`                    |\n| PostgreSQL           | `pg_dump`, `pg_restore`, `pg_basebackup`          |\n| MySQL                | `mysqldump`, `mysql`                              |\n| EBS snapshots        | `aws ec2 create-snapshot`, `describe-snapshots`   |\n| EBS recovery         | `aws ec2 create-volume`                           |\n| S3 upload            | `aws s3 cp`, `aws s3 sync`                        |\n| AWS identity         | `aws sts get-caller-identity`                     |\n| Scheduling           | `systemctl list-timers`, `systemctl enable --now` |\n| Job locking          | `flock`                                           |\n| Logging              | `journalctl -u SERVICE`                           |\n| Disk capacity        | `df -h`, `df -i`                                  |\n| Device inspection    | `lsblk -f`, `findmnt`                             |",
+      "html": "<h3 id=\"theory-19-essential-command-reference\">19. Essential command reference</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Category</th>\n<th>Commands</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>File archive</td>\n<td><code>tar -czf</code>, <code>tar -xzf</code>, <code>tar -tzf</code></td>\n</tr>\n<tr>\n<td>Archive verification</td>\n<td><code>gzip -t</code>, <code>sha256sum -c</code></td>\n</tr>\n<tr>\n<td>File synchronization</td>\n<td><code>rsync -av</code>, <code>rsync --dry-run</code></td>\n</tr>\n<tr>\n<td>PostgreSQL</td>\n<td><code>pg_dump</code>, <code>pg_restore</code>, <code>pg_basebackup</code></td>\n</tr>\n<tr>\n<td>MySQL</td>\n<td><code>mysqldump</code>, <code>mysql</code></td>\n</tr>\n<tr>\n<td>EBS snapshots</td>\n<td><code>aws ec2 create-snapshot</code>, <code>describe-snapshots</code></td>\n</tr>\n<tr>\n<td>EBS recovery</td>\n<td><code>aws ec2 create-volume</code></td>\n</tr>\n<tr>\n<td>S3 upload</td>\n<td><code>aws s3 cp</code>, <code>aws s3 sync</code></td>\n</tr>\n<tr>\n<td>AWS identity</td>\n<td><code>aws sts get-caller-identity</code></td>\n</tr>\n<tr>\n<td>Scheduling</td>\n<td><code>systemctl list-timers</code>, <code>systemctl enable --now</code></td>\n</tr>\n<tr>\n<td>Job locking</td>\n<td><code>flock</code></td>\n</tr>\n<tr>\n<td>Logging</td>\n<td><code>journalctl -u SERVICE</code></td>\n</tr>\n<tr>\n<td>Disk capacity</td>\n<td><code>df -h</code>, <code>df -i</code></td>\n</tr>\n<tr>\n<td>Device inspection</td>\n<td><code>lsblk -f</code>, <code>findmnt</code></td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-19-essential-command-reference",
+          "label": "19. Essential command reference",
+          "depth": 2
+        }
+      ]
+    },
+    "backup/masterclass/chapter-20": {
+      "markdown": "## 20. Final capstone — Production Backup & Disaster Recovery for an AWS Application\n\n### Project goal\n\nDesign a recoverable architecture for a Python/Django application running on AWS EC2 with PostgreSQL and user-uploaded files.\n\n### Reference architecture\n\n```\n                      GitHub\n                 Application code\n                         |\n                   CI/CD pipeline\n                         |\n                  AWS EC2 instance\n                         |\n           +-------------+-------------+\n           |             |             |\n       Django app     PostgreSQL     User uploads\n           |             |             |\n           |         DB backup      File backup\n           |             |             |\n           +-------------+-------------+\n                         |\n                Automated verification\n                         |\n                 Protected backup storage\n                         |\n           +-------------+-------------+\n           |                           |\n       Primary copy              Offsite copy\n           |                           |\n           +-------------+-------------+\n                         |\n                 Recovery environment\n                         |\n            Restore database + user files\n                         |\n                Deploy application\n                         |\n                Verify business functions\n                         |\n                   Recovery report\n```\n\n### Required project deliverables\n\n| Deliverable     | Acceptance criterion                                       |\n| --------------- | ---------------------------------------------------------- |\n| Backup policy   | Documented RPO, RTO, schedules and retention               |\n| Database backup | Can restore a usable database                              |\n| File backup     | Can restore required application files                     |\n| AWS protection  | Protected off-host recovery copies                         |\n| Automation      | Backups run without manual execution                       |\n| Monitoring      | Failures and stale recovery points trigger alerts          |\n| Security        | Least-privilege access, encryption and deletion protection |\n| Restore runbook | Repeatable, documented recovery steps                      |\n| DR exercise     | Application functions in an isolated recovery environment  |\n| Recovery report | Actual data loss and recovery duration measured            |\n\n### Example recovery acceptance test\n\nYour recovered application should be able to:\n\n1. Start using the correct application version.\n2. Connect to the restored database.\n3. Authenticate an authorized test user.\n4. Retrieve previously uploaded files.\n5. Read important application records.\n6. Create and update disposable test records.\n7. Pass its health checks.\n8. Demonstrate that the recovery point meets the required RPO.\n9. Demonstrate that the elapsed recovery time meets the required RTO.\n10. Produce evidence of the successful restore test.\n\n**Key engineering principle:** Backups protect data only when they are secure, complete, sufficiently recent, and demonstrably restorable. Recovery readiness—not backup creation—is the real measure of success.\n\n**Next module: Module 25 — Linux Troubleshooting & Incident Response** — integrating processes, networking, filesystems, memory, kernel, services, logs, security and recovery skills to investigate production incidents end to end.",
+      "html": "<h3 id=\"theory-20-final-capstone-production-backup-disaster-recovery-for-an-aws-application\">20. Final capstone — Production Backup &amp; Disaster Recovery for an AWS Application</h3><h4 id=\"theory-project-goal\">Project goal</h4><p>Design a recoverable architecture for a Python/Django application running on AWS EC2 with PostgreSQL and user-uploaded files.</p>\n<h4 id=\"theory-reference-architecture\">Reference architecture</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>                      GitHub\n                 Application code\n                         |\n                   CI/CD pipeline\n                         |\n                  AWS EC2 instance\n                         |\n           +-------------+-------------+\n           |             |             |\n       Django app     PostgreSQL     User uploads\n           |             |             |\n           |         DB backup      File backup\n           |             |             |\n           +-------------+-------------+\n                         |\n                Automated verification\n                         |\n                 Protected backup storage\n                         |\n           +-------------+-------------+\n           |                           |\n       Primary copy              Offsite copy\n           |                           |\n           +-------------+-------------+\n                         |\n                 Recovery environment\n                         |\n            Restore database + user files\n                         |\n                Deploy application\n                         |\n                Verify business functions\n                         |\n                   Recovery report\n</code></pre></figure>\n<h4 id=\"theory-required-project-deliverables\">Required project deliverables</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Deliverable</th>\n<th>Acceptance criterion</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Backup policy</td>\n<td>Documented RPO, RTO, schedules and retention</td>\n</tr>\n<tr>\n<td>Database backup</td>\n<td>Can restore a usable database</td>\n</tr>\n<tr>\n<td>File backup</td>\n<td>Can restore required application files</td>\n</tr>\n<tr>\n<td>AWS protection</td>\n<td>Protected off-host recovery copies</td>\n</tr>\n<tr>\n<td>Automation</td>\n<td>Backups run without manual execution</td>\n</tr>\n<tr>\n<td>Monitoring</td>\n<td>Failures and stale recovery points trigger alerts</td>\n</tr>\n<tr>\n<td>Security</td>\n<td>Least-privilege access, encryption and deletion protection</td>\n</tr>\n<tr>\n<td>Restore runbook</td>\n<td>Repeatable, documented recovery steps</td>\n</tr>\n<tr>\n<td>DR exercise</td>\n<td>Application functions in an isolated recovery environment</td>\n</tr>\n<tr>\n<td>Recovery report</td>\n<td>Actual data loss and recovery duration measured</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-example-recovery-acceptance-test\">Example recovery acceptance test</h4><p>Your recovered application should be able to:</p>\n<ol>\n<li>Start using the correct application version.</li>\n<li>Connect to the restored database.</li>\n<li>Authenticate an authorized test user.</li>\n<li>Retrieve previously uploaded files.</li>\n<li>Read important application records.</li>\n<li>Create and update disposable test records.</li>\n<li>Pass its health checks.</li>\n<li>Demonstrate that the recovery point meets the required RPO.</li>\n<li>Demonstrate that the elapsed recovery time meets the required RTO.</li>\n<li>Produce evidence of the successful restore test.</li>\n</ol>\n<p><strong>Key engineering principle:</strong> Backups protect data only when they are secure, complete, sufficiently recent, and demonstrably restorable. Recovery readiness—not backup creation—is the real measure of success.</p>\n<p><strong>Next module: Module 25 — Linux Troubleshooting &amp; Incident Response</strong> — integrating processes, networking, filesystems, memory, kernel, services, logs, security and recovery skills to investigate production incidents end to end.</p>\n",
+      "headings": [
+        {
+          "id": "theory-20-final-capstone-production-backup-disaster-recovery-for-an-aws-application",
+          "label": "20. Final capstone — Production Backup & Disaster Recovery for an AWS Application",
+          "depth": 2
+        },
+        {
+          "id": "theory-project-goal",
+          "label": "Project goal",
+          "depth": 3
+        },
+        {
+          "id": "theory-reference-architecture",
+          "label": "Reference architecture",
+          "depth": 3
+        },
+        {
+          "id": "theory-required-project-deliverables",
+          "label": "Required project deliverables",
+          "depth": 3
+        },
+        {
+          "id": "theory-example-recovery-acceptance-test",
+          "label": "Example recovery acceptance test",
+          "depth": 3
+        }
+      ]
+    }
+  }
+}

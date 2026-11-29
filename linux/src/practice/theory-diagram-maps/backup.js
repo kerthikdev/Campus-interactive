@@ -1,0 +1,33 @@
+const pages = {
+  "backup/masterclass/overview": ["The recovery path","Copy application data to separate storage and test recovery from that copy.","service|Application","storage|Backup storage","server|Restore environment"],
+  "backup/masterclass/objectives": ["Plan, protect, recover","Choose recovery targets, protect backup copies, and verify the restored application.","file|Recovery targets","auth|Protected copy","monitor|Restore verification"],
+  "backup/masterclass/chapter-1": ["Separate live data from backups","A separate recovery copy survives failures that affect the primary application.","server|Production application","storage|Separate copy","server|Recovery target"],
+  "backup/masterclass/chapter-2": ["Compare backup types","A full copy stands alone. An incremental restore needs the full copy and the required increments.","storage|Full backup","file|First increment","file|Later increment","dir|Restored files"],
+  "backup/masterclass/chapter-3": ["RPO and RTO","RPO limits tolerated data loss. RTO limits how long recovery should take.","file|Recovery point","log|Incident","monitor|Recovery deadline"],
+  "backup/masterclass/chapter-4": ["Archive the source tree","tar packages the source entries into one archive that can be listed and extracted.","dir|backup-lab/source","shell|tar","file|Archive"],
+  "backup/masterclass/chapter-5": ["Preview synchronization","rsync compares the source and destination. Preview deletions before applying them.","dir|Source","shell|rsync --dry-run","dir|Destination"],
+  "backup/masterclass/chapter-6": ["Restore a logical database dump","pg_dump exports the database; restore the dump into a test database and validate it.","db|Source database","shell|pg_dump","file|Logical dump","db|Test restore"],
+  "backup/masterclass/chapter-7": ["Coordinate the snapshot","Prepare application writes before the snapshot to improve recoverability.","service|Prepare application","disk|Volume snapshot","storage|Independent copy"],
+  "backup/masterclass/chapter-8": ["Recover a volume from EBS","A snapshot is used to create a new EBS volume that can be attached for recovery.","disk|Source EBS volume","storage|EBS snapshot","disk|Restored volume"],
+  "backup/masterclass/chapter-9": ["Copy an archive to object storage","Upload the backup as an object and confirm that the expected object exists.","file|Local archive","shell|aws s3 cp","storage|S3 object"],
+  "backup/masterclass/chapter-10": ["Apply centralized backup policy","A backup plan selects resources and stores their recovery points in a vault.","file|Backup plan","server|Selected resources","storage|Backup vault"],
+  "backup/masterclass/chapter-11": ["Schedule the backup script","The timer activates its service, which runs the script and records a result.","service|systemd timer","service|Backup service","file|Backup script","log|Run result"],
+  "backup/masterclass/chapter-12": ["Restore before switching traffic","Choose a recovery point, restore it separately, and test the application before cutover.","storage|Recovery point","server|Isolated restore","monitor|Application checks"],
+  "backup/masterclass/chapter-13": ["Bring service up in a recovery region","Replicate recoverable data to a separate region and rehearse bringing service online there.","server|Primary region","storage|Replicated backup","server|Recovery region"],
+  "backup/masterclass/chapter-14": ["Protect the recovery copy","Limit access and retain protected copies so production credentials cannot remove every recovery point.","user|Scoped identity","auth|Retention controls","storage|Protected copy"],
+  "backup/masterclass/chapter-15": ["Track successful recovery points","Watch backup age and failures, and test that successful jobs produce usable copies.","log|Job results","monitor|Backup age","server|Restore test"],
+  "backup/masterclass/chapter-16": ["Check the failing cloud identity","Confirm which identity the job is using before diagnosing storage access.","shell|sts get-caller-identity","user|Active identity","auth|Storage policy"],
+  "backup/masterclass/chapter-17": ["Practice a complete restore","Create a copy, restore it in the exercise, and compare the recovered data with the source.","dir|Test source","storage|Lab backup","dir|Restored files"],
+  "backup/masterclass/chapter-18": ["Review recovery trade-offs","Compare backup chains, recovery objectives and restore evidence before answering.","storage|Backup chains","monitor|Recovery objectives","file|Restore evidence"],
+  "backup/masterclass/chapter-19": ["Select a backup tool","Pick an archive, synchronization or database tool based on the source and restore format.","shell|tar","shell|rsync","shell|pg_dump"],
+  "backup/masterclass/chapter-20": ["Verify a cloud recovery plan","Connect the deployment, recovery copy and documented restore test.","file|GitHub workflow","server|AWS application","storage|Recovery copy","monitor|Restore proof"],
+  "backup/overview": ["Copy data and prove recovery","Verify that the backup can recreate usable files or application state.","dir|Live data","storage|Backup copy","file|Restore proof"],
+  "backup/tar": ["List archive contents first","Inspect a tar archive before extracting it to the chosen destination.","file|tar archive","shell|tar -tf","dir|Restore directory"],
+  "backup/gzip": ["Compress an archive","gzip compresses a byte stream; tar groups multiple files into a single archive first.","dir|Source files","file|tar stream","file|Compressed archive"],
+  "backup/rsync": ["Review incremental file changes","rsync compares file trees and applies the changes to the destination.","dir|Source tree","shell|rsync","dir|Updated tree"],
+  "backup/restoring": ["Restore to a clean location","Extract or copy the recovery data separately so it can be checked before replacing live data.","storage|Backup","dir|Clean restore path","monitor|Verification"],
+  "backup/recap": ["Review the backup lifecycle","Create, store and test a backup before relying on it.","file|Create copy","storage|Retain copy","server|Prove restore"],
+};
+
+export const backupDiagrams = Object.fromEntries(Object.entries(pages).map(([route, [title, caption, ...nodes]]) =>
+  [route, { title, caption, nodes }]));

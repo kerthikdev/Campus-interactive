@@ -1,0 +1,42 @@
+const pages = {
+  "containers/masterclass/overview": ["From image to running service","A runtime starts the image as a process with isolated views on a Linux kernel.","pkg|Image","service|Runtime","container|Running service"],
+  "containers/masterclass/objectives": ["Build, run and operate containers","Build an image, connect the container to its dependencies and verify the deployment.","pkg|Build image","container|Run service","monitor|Verify deployment"],
+  "containers/masterclass/chapter-1": ["Package application dependencies","A container image carries application files and dependencies for repeatable deployment.","file|Application files","pkg|Dependencies","container|Deployed container"],
+  "containers/masterclass/chapter-2": ["Compare containers and virtual machines","Containers share a kernel; virtual machines run their own guest kernels.","container|Container","kernel|Shared kernel","server|VM guest kernel"],
+  "containers/masterclass/chapter-3": ["Combine views and controls","The runtime sets resource views, resource limits and the filesystem used by the container.","auth|Namespaces","monitor|Cgroup limits","dir|Container root"],
+  "containers/masterclass/chapter-4": ["Follow a Docker request","The Docker client talks to the engine, which uses containerd and an OCI runtime to start processes.","shell|Docker CLI","service|Docker Engine","service|containerd","proc|runc"],
+  "containers/masterclass/chapter-5": ["Create a container from an image","A container uses the image as its base and records its own runtime state.","pkg|Image","container|Container instance","file|Writable state"],
+  "containers/masterclass/chapter-6": ["Copy up a changed file","A write to a file from a read-only image layer can copy it into the writable layer.","file|Lower layer file","proc|Copy-up","file|Writable layer"],
+  "containers/masterclass/chapter-7": ["Verify the installation","Use the appropriate distribution package, then inspect the engine and run the test container.","pkg|Platform package","service|Docker engine","container|Test container"],
+  "containers/masterclass/chapter-8": ["Follow container lifecycle states","A container can be created, started, stopped and removed.","container|Created","proc|Running","container|Stopped","file|Removed"],
+  "containers/masterclass/chapter-9": ["Build from a Dockerfile","The build uses the Dockerfile and build context to produce an image.","file|Dockerfile","dir|Build context","pkg|Resulting image"],
+  "containers/masterclass/chapter-10": ["Separate build and runtime contents","A multi-stage build can copy only the required artifacts into the final image.","pkg|Build stage","file|Required artifacts","pkg|Runtime stage"],
+  "containers/masterclass/chapter-11": ["Follow a published port","A published host port forwards traffic to the configured container port.","proc|Client","hw|Published host port","container|Container port"],
+  "containers/masterclass/chapter-12": ["Persist data in a volume","A named volume keeps data separate from the container's writable layer.","container|Container","storage|Named volume","file|Persistent data"],
+  "containers/masterclass/chapter-13": ["Provide runtime configuration","Pass settings at launch and use an appropriate secrets mechanism for sensitive values.","file|Runtime settings","auth|Secret access","container|App process"],
+  "containers/masterclass/chapter-14": ["Observe both constraints and health","Resource limits constrain consumption, while health checks report the app's state.","monitor|Resource limits","container|Application","monitor|Health status"],
+  "containers/masterclass/chapter-15": ["Reduce container privileges","Run with the permissions the workload needs and restrict unnecessary access.","user|Runtime user","auth|Limited privileges","container|Workload"],
+  "containers/masterclass/chapter-16": ["Start Compose services","Compose reads a project definition to configure its services, networks and volumes.","file|Compose definition","container|Project services","hw|Project network","storage|Project volumes"],
+  "containers/masterclass/chapter-17": ["Push an image to ECR","Tag the image for the registry, push it, and pull it on the deployment target.","pkg|Tagged image","storage|ECR registry","server|Deployment target"],
+  "containers/masterclass/chapter-18": ["Verify an image in CI","Build and test the image before publishing the verified artifact.","file|Code change","pkg|Built image","monitor|Test results","storage|Registry"],
+  "containers/masterclass/chapter-19": ["Connect Kubernetes workload objects","A deployment manages replicas, pods run containers and a service provides a stable endpoint.","file|Deployment","container|Pods","service|Stable endpoint"],
+  "containers/masterclass/chapter-20": ["Read container signals","Correlate application logs, metrics and health state for the same container.","container|Running app","log|App logs","monitor|Metrics and health"],
+  "containers/masterclass/chapter-21": ["Inspect a stopped container","Check lifecycle state and logs before changing the deployment.","shell|docker ps -a","container|Stopped instance","log|Exit evidence"],
+  "containers/masterclass/chapter-22": ["Review production deployment boundaries","Separate public traffic, application containers and persistent data.","gateway|Public edge","container|App tier","storage|Persistent data"],
+  "containers/masterclass/chapter-23": ["Verify a container lab","Build, start and inspect the lab container and verify the requested behavior.","pkg|Lab image","container|Lab run","monitor|Verification"],
+  "containers/masterclass/chapter-24": ["Review the container boundaries","Review image state, runtime isolation and persistent storage before answering the questions.","pkg|Image state","auth|Runtime boundary","storage|Persistent storage"],
+  "containers/masterclass/chapter-25": ["Trace the deployed container","Push the built image to the registry and verify the running AWS deployment.","pkg|Build artifact","storage|Image registry","server|AWS target","monitor|Health verification"],
+  "containers/masterclass/command-reference": ["Select a lifecycle command","Choose tools for listing containers, reading logs and inspecting runtime settings.","shell|docker ps","shell|docker logs","shell|docker inspect"],
+  "containers/overview": ["Recognize image, runtime and data","The runtime starts a container from an image and can attach persistent data.","pkg|Source image","container|Running container","storage|Data volume"],
+  "containers/docker": ["Run through the Docker engine","The Docker CLI requests a container from the engine.","shell|docker run","service|Docker daemon","container|Instance"],
+  "containers/images-dockerfiles": ["Turn build inputs into an image","A Dockerfile defines the operations used to build the image.","dir|Build context","file|Dockerfile","pkg|Built image"],
+  "containers/ports-volumes": ["Connect traffic and persistent data","Publish a port for access and mount a volume to persist application data.","hw|Host port","container|Container","storage|Volume"],
+  "containers/docker-compose": ["Define the services together","Compose uses the project file to set up related services.","file|Compose file","container|App service","container|Dependency service"],
+  "containers/podman": ["Run a container with Podman","Podman supports running containers without a central daemon.","shell|Podman CLI","proc|Container process"],
+  "containers/recap": ["Verify the completed container flow","Follow the build, launch, connection and persistence checks.","pkg|Image build","container|Launch","hw|Connectivity","storage|Persistence"],
+};
+
+export const containersDiagrams = Object.fromEntries(Object.entries(pages).map(([route, [title, caption, ...nodes]]) =>
+  [route, { title, caption, nodes }]));
+
+containersDiagrams['containers/masterclass/chapter-4'].paths = [[0, 1, 2, 3]];

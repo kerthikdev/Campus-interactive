@@ -1,0 +1,1025 @@
+{
+  "parts": [
+    {
+      "id": "text-masterclass",
+      "title": "Linux Administration Masterclass",
+      "topics": [
+        {
+          "route": "text/masterclass/overview",
+          "title": "Linux Administration Masterclass — Module 25: Text Processing",
+          "minutes": 1
+        },
+        {
+          "route": "text/masterclass/objectives",
+          "title": "Module 25 syllabus",
+          "minutes": 2
+        },
+        {
+          "route": "text/masterclass/chapter-1",
+          "title": "1. What is text processing?",
+          "minutes": 2
+        },
+        {
+          "route": "text/masterclass/chapter-2",
+          "title": "2. Create a practice workspace",
+          "minutes": 1
+        },
+        {
+          "route": "text/masterclass/chapter-3",
+          "title": "3. Viewing and inspecting files",
+          "minutes": 2
+        },
+        {
+          "route": "text/masterclass/chapter-4",
+          "title": "4. `grep` — Search and filter text",
+          "minutes": 3
+        },
+        {
+          "route": "text/masterclass/chapter-5",
+          "title": "5. Regular expressions",
+          "minutes": 3
+        },
+        {
+          "route": "text/masterclass/chapter-6",
+          "title": "6. `sed` — Stream editor",
+          "minutes": 2
+        },
+        {
+          "route": "text/masterclass/chapter-7",
+          "title": "7. `awk` — Field processing and aggregation",
+          "minutes": 3
+        },
+        {
+          "route": "text/masterclass/chapter-8",
+          "title": "8. `cut` — Extract columns and fields",
+          "minutes": 2
+        },
+        {
+          "route": "text/masterclass/chapter-9",
+          "title": "9. Sorting, counting, and identifying duplicates",
+          "minutes": 2
+        },
+        {
+          "route": "text/masterclass/chapter-10",
+          "title": "10. Character processing: `tr`, `paste`, and `join`",
+          "minutes": 2
+        },
+        {
+          "route": "text/masterclass/chapter-11",
+          "title": "11. `find` and `xargs` — Processing multiple files",
+          "minutes": 2
+        },
+        {
+          "route": "text/masterclass/chapter-12",
+          "title": "12. Pipelines, redirection, and command safety",
+          "minutes": 2
+        },
+        {
+          "route": "text/masterclass/chapter-13",
+          "title": "13. JSON, CSV, and structured data",
+          "minutes": 3
+        },
+        {
+          "route": "text/masterclass/chapter-14",
+          "title": "14. Real-world project — Nginx access log analysis",
+          "minutes": 3
+        },
+        {
+          "route": "text/masterclass/chapter-15",
+          "title": "15. Production project — Automated log analysis report",
+          "minutes": 2
+        },
+        {
+          "route": "text/masterclass/chapter-16",
+          "title": "16. Performance and security best practices",
+          "minutes": 2
+        },
+        {
+          "route": "text/masterclass/chapter-17",
+          "title": "17. Common troubleshooting problems",
+          "minutes": 2
+        },
+        {
+          "route": "text/masterclass/chapter-18",
+          "title": "18. Hands-on text-processing labs",
+          "minutes": 2
+        },
+        {
+          "route": "text/masterclass/chapter-19",
+          "title": "19. Text processing interview questions",
+          "minutes": 2
+        },
+        {
+          "route": "text/masterclass/chapter-20",
+          "title": "20. Essential text-processing command reference",
+          "minutes": 2
+        },
+        {
+          "route": "text/masterclass/chapter-21",
+          "title": "21. Final capstone — Production Linux Log Analytics Toolkit",
+          "minutes": 2
+        }
+      ]
+    }
+  ],
+  "pages": {
+    "text/masterclass/overview": {
+      "markdown": "# Linux Administration Masterclass — Module 25: Text Processing\n\nBeginner → Intermediate → Advanced → Production DevOps / Cloud / SRE\n\n**Text processing** is the ability to search, filter, extract, transform, validate, summarize, and analyze information using Linux commands and scripts.\n\nFor DevOps Engineers, this is an essential skill because Linux systems continuously generate textual information through logs, configuration files, command outputs, reports, and automation pipelines.\n\nConsider a production server generating 2 million Nginx access log entries daily. Your manager asks:\n\n> \"Between 10 AM and 11 AM, which IP addresses generated the most HTTP 500 errors, and how many requests did they make?\"\n\nYou should be able to investigate using tools such as `grep`, `awk`, `sort`, `uniq`, and appropriate log queries—without manually opening every log entry.\n\nBy completing Module 25, you will learn to build reliable, efficient text-processing pipelines that solve real Linux administration problems.",
+      "html": "<h3 id=\"theory-linux-administration-masterclass-module-25-text-processing\">Linux Administration Masterclass — Module 25: Text Processing</h3><p>Beginner → Intermediate → Advanced → Production DevOps / Cloud / SRE</p>\n<p><strong>Text processing</strong> is the ability to search, filter, extract, transform, validate, summarize, and analyze information using Linux commands and scripts.</p>\n<p>For DevOps Engineers, this is an essential skill because Linux systems continuously generate textual information through logs, configuration files, command outputs, reports, and automation pipelines.</p>\n<p>Consider a production server generating 2 million Nginx access log entries daily. Your manager asks:</p>\n<blockquote>\n<p>&quot;Between 10 AM and 11 AM, which IP addresses generated the most HTTP 500 errors, and how many requests did they make?&quot;</p>\n</blockquote>\n<p>You should be able to investigate using tools such as <code>grep</code>, <code>awk</code>, <code>sort</code>, <code>uniq</code>, and appropriate log queries—without manually opening every log entry.</p>\n<p>By completing Module 25, you will learn to build reliable, efficient text-processing pipelines that solve real Linux administration problems.</p>\n",
+      "headings": [
+        {
+          "id": "theory-linux-administration-masterclass-module-25-text-processing",
+          "label": "Linux Administration Masterclass — Module 25: Text Processing",
+          "depth": 1
+        }
+      ]
+    },
+    "text/masterclass/objectives": {
+      "markdown": "## Module 25 syllabus\n\n| Section | Topic                        | Practical outcome                    |\n| ------- | ---------------------------- | ------------------------------------ |\n| 1       | Text processing fundamentals | Understand streams, files, encodings |\n| 2       | Viewing files                | `cat`, `less`, `head`, `tail`        |\n| 3       | Searching text               | `grep`, `egrep`, `fgrep` concepts    |\n| 4       | Regular expressions          | Match patterns precisely             |\n| 5       | Text transformation          | `sed`                                |\n| 6       | Field processing             | `awk`                                |\n| 7       | Extracting columns           | `cut`                                |\n| 8       | Sorting and counting         | `sort`, `uniq`, `wc`                 |\n| 9       | Character operations         | `tr`, `paste`, `join`                |\n| 10      | Finding files                | `find`, `xargs`                      |\n| 11      | Pipelines and redirection    | Connect Linux commands               |\n| 12      | Structured data              | CSV, JSON, `jq`                      |\n| 13      | Log analysis                 | Investigate production incidents     |\n| 14      | Automation                   | Create reusable reports              |\n| 15      | Performance and security     | Process large data safely            |\n| 16      | Troubleshooting and labs     | Solve practical problems             |\n| 17      | Interview preparation        | Demonstrate job-ready knowledge      |",
+      "html": "<h3 id=\"theory-module-25-syllabus\">Module 25 syllabus</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Section</th>\n<th>Topic</th>\n<th>Practical outcome</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>1</td>\n<td>Text processing fundamentals</td>\n<td>Understand streams, files, encodings</td>\n</tr>\n<tr>\n<td>2</td>\n<td>Viewing files</td>\n<td><code>cat</code>, <code>less</code>, <code>head</code>, <code>tail</code></td>\n</tr>\n<tr>\n<td>3</td>\n<td>Searching text</td>\n<td><code>grep</code>, <code>egrep</code>, <code>fgrep</code> concepts</td>\n</tr>\n<tr>\n<td>4</td>\n<td>Regular expressions</td>\n<td>Match patterns precisely</td>\n</tr>\n<tr>\n<td>5</td>\n<td>Text transformation</td>\n<td><code>sed</code></td>\n</tr>\n<tr>\n<td>6</td>\n<td>Field processing</td>\n<td><code>awk</code></td>\n</tr>\n<tr>\n<td>7</td>\n<td>Extracting columns</td>\n<td><code>cut</code></td>\n</tr>\n<tr>\n<td>8</td>\n<td>Sorting and counting</td>\n<td><code>sort</code>, <code>uniq</code>, <code>wc</code></td>\n</tr>\n<tr>\n<td>9</td>\n<td>Character operations</td>\n<td><code>tr</code>, <code>paste</code>, <code>join</code></td>\n</tr>\n<tr>\n<td>10</td>\n<td>Finding files</td>\n<td><code>find</code>, <code>xargs</code></td>\n</tr>\n<tr>\n<td>11</td>\n<td>Pipelines and redirection</td>\n<td>Connect Linux commands</td>\n</tr>\n<tr>\n<td>12</td>\n<td>Structured data</td>\n<td>CSV, JSON, <code>jq</code></td>\n</tr>\n<tr>\n<td>13</td>\n<td>Log analysis</td>\n<td>Investigate production incidents</td>\n</tr>\n<tr>\n<td>14</td>\n<td>Automation</td>\n<td>Create reusable reports</td>\n</tr>\n<tr>\n<td>15</td>\n<td>Performance and security</td>\n<td>Process large data safely</td>\n</tr>\n<tr>\n<td>16</td>\n<td>Troubleshooting and labs</td>\n<td>Solve practical problems</td>\n</tr>\n<tr>\n<td>17</td>\n<td>Interview preparation</td>\n<td>Demonstrate job-ready knowledge</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-module-25-syllabus",
+          "label": "Module 25 syllabus",
+          "depth": 2
+        }
+      ]
+    },
+    "text/masterclass/chapter-1": {
+      "markdown": "## 1. What is text processing?\n\nLinux follows a powerful design philosophy: many programs read input, perform one task, and write output.\n\nPrograms can be combined into pipelines to solve more complex problems.\n\nFor example:\n\n```\ngrep \"ERROR\" application.log | wc -l\n```\n\nThis performs two operations:\n\n1. `grep` selects lines containing `ERROR`.\n2. `wc -l` counts the matching lines.\n\n### 1.1 How Linux text processing works\n\n```\nSource\n  |\n  +-- Log file\n  +-- Configuration file\n  +-- Linux command output\n  +-- API response\n  |\n  v\nRead input\n  |\n  v\nFilter unwanted records\n  |\n  v\nExtract required fields\n  |\n  v\nTransform and aggregate\n  |\n  v\nResult\n  |\n  +-- Terminal output\n  +-- Report file\n  +-- Monitoring metric\n  +-- Automated decision\n```\n\n### 1.2 Why DevOps Engineers need text processing\n\n| Task                     | Example                           |\n| ------------------------ | --------------------------------- |\n| Log investigation        | Count HTTP 500 responses          |\n| Security investigation   | Find failed SSH attempts          |\n| Performance analysis     | Identify high-latency requests    |\n| Configuration management | Extract a configuration value     |\n| Server monitoring        | Summarize CPU or filesystem usage |\n| CI/CD automation         | Parse test results                |\n| Cloud automation         | Process AWS CLI output            |\n| Data validation          | Check expected file contents      |\n| Incident response        | Correlate timestamps and errors   |\n\n### 1.3 Three standard streams\n\nLinux processes commonly use three streams:\n\n| Stream | File descriptor | Purpose       |\n| ------ | --------------- | ------------- |\n| stdin  | 0               | Input         |\n| stdout | 1               | Normal output |\n| stderr | 2               | Error output  |\n\nExample:\n\n```\ncat /etc/hostname\n```\n\nThe command reads a file and prints its contents to stdout.\n\nNow:\n\n```\ncat /nonexistent-file\n```\n\nThe error is normally written to stderr.\n\nUnderstanding these streams is necessary for building reliable automation.",
+      "html": "<h3 id=\"theory-1-what-is-text-processing\">1. What is text processing?</h3><p>Linux follows a powerful design philosophy: many programs read input, perform one task, and write output.</p>\n<p>Programs can be combined into pipelines to solve more complex problems.</p>\n<p>For example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>grep &quot;ERROR&quot; application.log | wc -l\n</code></pre></figure>\n<p>This performs two operations:</p>\n<ol>\n<li><code>grep</code> selects lines containing <code>ERROR</code>.</li>\n<li><code>wc -l</code> counts the matching lines.</li>\n</ol>\n<h4 id=\"theory-1-1-how-linux-text-processing-works\">1.1 How Linux text processing works</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Source\n  |\n  +-- Log file\n  +-- Configuration file\n  +-- Linux command output\n  +-- API response\n  |\n  v\nRead input\n  |\n  v\nFilter unwanted records\n  |\n  v\nExtract required fields\n  |\n  v\nTransform and aggregate\n  |\n  v\nResult\n  |\n  +-- Terminal output\n  +-- Report file\n  +-- Monitoring metric\n  +-- Automated decision\n</code></pre></figure>\n<h4 id=\"theory-1-2-why-devops-engineers-need-text-processing\">1.2 Why DevOps Engineers need text processing</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Task</th>\n<th>Example</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Log investigation</td>\n<td>Count HTTP 500 responses</td>\n</tr>\n<tr>\n<td>Security investigation</td>\n<td>Find failed SSH attempts</td>\n</tr>\n<tr>\n<td>Performance analysis</td>\n<td>Identify high-latency requests</td>\n</tr>\n<tr>\n<td>Configuration management</td>\n<td>Extract a configuration value</td>\n</tr>\n<tr>\n<td>Server monitoring</td>\n<td>Summarize CPU or filesystem usage</td>\n</tr>\n<tr>\n<td>CI/CD automation</td>\n<td>Parse test results</td>\n</tr>\n<tr>\n<td>Cloud automation</td>\n<td>Process AWS CLI output</td>\n</tr>\n<tr>\n<td>Data validation</td>\n<td>Check expected file contents</td>\n</tr>\n<tr>\n<td>Incident response</td>\n<td>Correlate timestamps and errors</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-1-3-three-standard-streams\">1.3 Three standard streams</h4><p>Linux processes commonly use three streams:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Stream</th>\n<th>File descriptor</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>stdin</td>\n<td>0</td>\n<td>Input</td>\n</tr>\n<tr>\n<td>stdout</td>\n<td>1</td>\n<td>Normal output</td>\n</tr>\n<tr>\n<td>stderr</td>\n<td>2</td>\n<td>Error output</td>\n</tr>\n</tbody></table>\n</div>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /etc/hostname\n</code></pre></figure>\n<p>The command reads a file and prints its contents to stdout.</p>\n<p>Now:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /nonexistent-file\n</code></pre></figure>\n<p>The error is normally written to stderr.</p>\n<p>Understanding these streams is necessary for building reliable automation.</p>\n",
+      "headings": [
+        {
+          "id": "theory-1-what-is-text-processing",
+          "label": "1. What is text processing?",
+          "depth": 2
+        },
+        {
+          "id": "theory-1-1-how-linux-text-processing-works",
+          "label": "1.1 How Linux text processing works",
+          "depth": 3
+        },
+        {
+          "id": "theory-1-2-why-devops-engineers-need-text-processing",
+          "label": "1.2 Why DevOps Engineers need text processing",
+          "depth": 3
+        },
+        {
+          "id": "theory-1-3-three-standard-streams",
+          "label": "1.3 Three standard streams",
+          "depth": 3
+        }
+      ]
+    },
+    "text/masterclass/chapter-2": {
+      "markdown": "## 2. Create a practice workspace\n\nWe will use consistent sample files throughout this module.\n\n### Step 1 — Create the directory\n\n```\nmkdir -p ~/text-labs\ncd ~/text-labs\n```\n\n### Step 2 — Create a sample application log\n\n```\ncat > application.log <<'EOF'\n2026-11-29T10:00:01Z INFO api Request completed\n2026-11-29T10:01:12Z ERROR api Database timeout\n2026-11-29T10:02:25Z WARNING auth Invalid password\n2026-11-29T10:03:40Z ERROR nginx Upstream unavailable\n2026-11-29T10:04:10Z INFO api Request completed\n2026-11-29T10:05:33Z ERROR api Connection refused\n2026-11-29T10:06:42Z WARNING disk Storage usage high\n2026-11-29T10:07:59Z INFO api Health check passed\nEOF\n```\n\n### Step 3 — Create a CSV file\n\n```\ncat > servers.csv <<'EOF'\nhostname,environment,region,cpu\nweb-01,production,ap-south-1,75\nweb-02,production,ap-south-1,92\napi-01,staging,ap-south-1,45\ndb-01,production,ap-south-1,88\nEOF\n```\n\nThese files will be used in the upcoming examples.",
+      "html": "<h3 id=\"theory-2-create-a-practice-workspace\">2. Create a practice workspace</h3><p>We will use consistent sample files throughout this module.</p>\n<h4 id=\"theory-step-1-create-the-directory\">Step 1 — Create the directory</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>mkdir -p ~/text-labs\ncd ~/text-labs\n</code></pre></figure>\n<h4 id=\"theory-step-2-create-a-sample-application-log\">Step 2 — Create a sample application log</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat &gt; application.log &lt;&lt;&#39;EOF&#39;\n2026-11-29T10:00:01Z INFO api Request completed\n2026-11-29T10:01:12Z ERROR api Database timeout\n2026-11-29T10:02:25Z WARNING auth Invalid password\n2026-11-29T10:03:40Z ERROR nginx Upstream unavailable\n2026-11-29T10:04:10Z INFO api Request completed\n2026-11-29T10:05:33Z ERROR api Connection refused\n2026-11-29T10:06:42Z WARNING disk Storage usage high\n2026-11-29T10:07:59Z INFO api Health check passed\nEOF\n</code></pre></figure>\n<h4 id=\"theory-step-3-create-a-csv-file\">Step 3 — Create a CSV file</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat &gt; servers.csv &lt;&lt;&#39;EOF&#39;\nhostname,environment,region,cpu\nweb-01,production,ap-south-1,75\nweb-02,production,ap-south-1,92\napi-01,staging,ap-south-1,45\ndb-01,production,ap-south-1,88\nEOF\n</code></pre></figure>\n<p>These files will be used in the upcoming examples.</p>\n",
+      "headings": [
+        {
+          "id": "theory-2-create-a-practice-workspace",
+          "label": "2. Create a practice workspace",
+          "depth": 2
+        },
+        {
+          "id": "theory-step-1-create-the-directory",
+          "label": "Step 1 — Create the directory",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-2-create-a-sample-application-log",
+          "label": "Step 2 — Create a sample application log",
+          "depth": 3
+        },
+        {
+          "id": "theory-step-3-create-a-csv-file",
+          "label": "Step 3 — Create a CSV file",
+          "depth": 3
+        }
+      ]
+    },
+    "text/masterclass/chapter-3": {
+      "markdown": "## 3. Viewing and inspecting files\n\nBefore searching or transforming a file, understand its contents and format.\n\n### 3.1 `cat` — Display file contents\n\n```\ncat application.log\n```\n\nShow multiple files:\n\n```\ncat file1.txt file2.txt\n```\n\nUse `cat` for small files. Avoid printing very large production logs directly into the terminal.\n\n### 3.2 `less` — Read large files\n\n```\nless application.log\n```\n\nUseful keys:\n\n| Key      | Purpose        |\n| -------- | -------------- |\n| `/ERROR` | Search forward |\n| `n`      | Next match     |\n| `N`      | Previous match |\n| `g`      | Beginning      |\n| `G`      | End            |\n| `q`      | Quit           |\n\n### 3.3 `head` — First lines\n\n```\nhead -n 5 application.log\n```\n\n### 3.4 `tail` — Last lines\n\n```\ntail -n 5 application.log\n```\n\n### 3.5 Follow live logs\n\n```\ntail -f application.log\n```\n\nFor logs that may be renamed or recreated during rotation:\n\n```\ntail -F application.log\n```\n\n`-F` is generally more useful for tracking a log by filename across rotation.\n\n### 3.6 `wc` — Count data\n\nCount lines:\n\n```\nwc -l application.log\n```\n\nCount words:\n\n```\nwc -w application.log\n```\n\nCount bytes:\n\n```\nwc -c application.log\n```\n\nCount characters under the active locale:\n\n```\nwc -m application.log\n```\n\n### 3.7 Identify file type and encoding\n\n```\nfile application.log\n```\n\nInspect nonprinting characters:\n\n```\ncat -A application.log\n```\n\nThis is useful when diagnosing Windows CRLF line endings, tabs, and unexpected control characters.",
+      "html": "<h3 id=\"theory-3-viewing-and-inspecting-files\">3. Viewing and inspecting files</h3><p>Before searching or transforming a file, understand its contents and format.</p>\n<h4 id=\"theory-3-1-cat-display-file-contents\">3.1 <code>cat</code> — Display file contents</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat application.log\n</code></pre></figure>\n<p>Show multiple files:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat file1.txt file2.txt\n</code></pre></figure>\n<p>Use <code>cat</code> for small files. Avoid printing very large production logs directly into the terminal.</p>\n<h4 id=\"theory-3-2-less-read-large-files\">3.2 <code>less</code> — Read large files</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>less application.log\n</code></pre></figure>\n<p>Useful keys:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Key</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>/ERROR</code></td>\n<td>Search forward</td>\n</tr>\n<tr>\n<td><code>n</code></td>\n<td>Next match</td>\n</tr>\n<tr>\n<td><code>N</code></td>\n<td>Previous match</td>\n</tr>\n<tr>\n<td><code>g</code></td>\n<td>Beginning</td>\n</tr>\n<tr>\n<td><code>G</code></td>\n<td>End</td>\n</tr>\n<tr>\n<td><code>q</code></td>\n<td>Quit</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-3-3-head-first-lines\">3.3 <code>head</code> — First lines</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>head -n 5 application.log\n</code></pre></figure>\n<h4 id=\"theory-3-4-tail-last-lines\">3.4 <code>tail</code> — Last lines</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>tail -n 5 application.log\n</code></pre></figure>\n<h4 id=\"theory-3-5-follow-live-logs\">3.5 Follow live logs</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>tail -f application.log\n</code></pre></figure>\n<p>For logs that may be renamed or recreated during rotation:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>tail -F application.log\n</code></pre></figure>\n<p><code>-F</code> is generally more useful for tracking a log by filename across rotation.</p>\n<h4 id=\"theory-3-6-wc-count-data\">3.6 <code>wc</code> — Count data</h4><p>Count lines:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>wc -l application.log\n</code></pre></figure>\n<p>Count words:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>wc -w application.log\n</code></pre></figure>\n<p>Count bytes:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>wc -c application.log\n</code></pre></figure>\n<p>Count characters under the active locale:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>wc -m application.log\n</code></pre></figure>\n<h4 id=\"theory-3-7-identify-file-type-and-encoding\">3.7 Identify file type and encoding</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>file application.log\n</code></pre></figure>\n<p>Inspect nonprinting characters:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat -A application.log\n</code></pre></figure>\n<p>This is useful when diagnosing Windows CRLF line endings, tabs, and unexpected control characters.</p>\n",
+      "headings": [
+        {
+          "id": "theory-3-viewing-and-inspecting-files",
+          "label": "3. Viewing and inspecting files",
+          "depth": 2
+        },
+        {
+          "id": "theory-3-1-cat-display-file-contents",
+          "label": "3.1 cat — Display file contents",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-2-less-read-large-files",
+          "label": "3.2 less — Read large files",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-3-head-first-lines",
+          "label": "3.3 head — First lines",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-4-tail-last-lines",
+          "label": "3.4 tail — Last lines",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-5-follow-live-logs",
+          "label": "3.5 Follow live logs",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-6-wc-count-data",
+          "label": "3.6 wc — Count data",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-7-identify-file-type-and-encoding",
+          "label": "3.7 Identify file type and encoding",
+          "depth": 3
+        }
+      ]
+    },
+    "text/masterclass/chapter-4": {
+      "markdown": "## 4. `grep` — Search and filter text\n\n`grep` is one of the most important commands in Linux administration.\n\nIt searches input records—usually lines—and returns those matching a pattern.\n\n### 4.1 Basic grep\n\n```\ngrep \"ERROR\" application.log\n```\n\nExpected result:\n\n```\n2026-11-29T10:01:12Z ERROR api Database timeout\n2026-11-29T10:03:40Z ERROR nginx Upstream unavailable\n2026-11-29T10:05:33Z ERROR api Connection refused\n```\n\n### 4.2 Case-insensitive search\n\n```\ngrep -i \"error\" application.log\n```\n\n### 4.3 Count matching lines\n\n```\ngrep -c \"ERROR\" application.log\n```\n\nOutput:\n\n```\n3\n```\n\n### 4.4 Display line numbers\n\n```\ngrep -n \"ERROR\" application.log\n```\n\n### 4.5 Invert the match\n\n```\ngrep -v \"INFO\" application.log\n```\n\nReturns all lines not containing `INFO`.\n\n### 4.6 Match multiple patterns\n\n```\ngrep -E \"ERROR|WARNING\" application.log\n```\n\n`-E` enables Extended Regular Expressions.\n\n### 4.7 Fixed-string matching\n\n```\ngrep -F \"Connection refused\" application.log\n```\n\n`-F` treats the pattern literally rather than as a regular expression.\n\nThis is useful when searching for paths, identifiers, and other strings containing special regex characters.\n\n### 4.8 Search recursively\n\n```\ngrep -R \"DATABASE_HOST\" ./config/\n```\n\nBe careful with recursive searches across sensitive, large, or binary directories.\n\n### 4.9 Context lines\n\nShow two lines before and after each match:\n\n```\ngrep -C 2 \"Database timeout\" application.log\n```\n\nBefore only:\n\n```\ngrep -B 2 \"Database timeout\" application.log\n```\n\nAfter only:\n\n```\ngrep -A 2 \"Database timeout\" application.log\n```\n\n### 4.10 Whole-word matching\n\n```\ngrep -w \"ERROR\" application.log\n```\n\n### 4.11 Exact-line matching\n\n```\ngrep -x \"production\" environment.txt\n```\n\n### 4.12 Detect whether a pattern exists\n\n```\nif grep -q \"ERROR\" application.log; then\n    echo \"Errors detected\"\nelse\n    echo \"No matching errors\"\nfi\n```\n\nFor production, remember that `grep` uses exit status `1` for no match and generally `2` for an error. Use explicit status handling if file-read failures must not be mistaken for an absence of errors.\n\n### 4.13 grep command reference\n\n| Command             | Purpose               |\n| ------------------- | --------------------- |\n| `grep PATTERN FILE` | Search                |\n| `grep -i`           | Ignore case           |\n| `grep -n`           | Show line numbers     |\n| `grep -c`           | Count matching lines  |\n| `grep -v`           | Invert match          |\n| `grep -E`           | Extended regex        |\n| `grep -F`           | Literal matching      |\n| `grep -w`           | Whole word            |\n| `grep -x`           | Whole line            |\n| `grep -q`           | Quiet existence check |\n| `grep -R`           | Recursive search      |\n| `grep -A/-B/-C`     | Show context          |\n\n**Production advice:** Prefer `grep -F` for literal search strings. It avoids accidental regular-expression interpretation.",
+      "html": "<h3 id=\"theory-4-grep-search-and-filter-text\">4. <code>grep</code> — Search and filter text</h3><p><code>grep</code> is one of the most important commands in Linux administration.</p>\n<p>It searches input records—usually lines—and returns those matching a pattern.</p>\n<h4 id=\"theory-4-1-basic-grep\">4.1 Basic grep</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>grep &quot;ERROR&quot; application.log\n</code></pre></figure>\n<p>Expected result:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>2026-11-29T10:01:12Z ERROR api Database timeout\n2026-11-29T10:03:40Z ERROR nginx Upstream unavailable\n2026-11-29T10:05:33Z ERROR api Connection refused\n</code></pre></figure>\n<h4 id=\"theory-4-2-case-insensitive-search\">4.2 Case-insensitive search</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>grep -i &quot;error&quot; application.log\n</code></pre></figure>\n<h4 id=\"theory-4-3-count-matching-lines\">4.3 Count matching lines</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>grep -c &quot;ERROR&quot; application.log\n</code></pre></figure>\n<p>Output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>3\n</code></pre></figure>\n<h4 id=\"theory-4-4-display-line-numbers\">4.4 Display line numbers</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>grep -n &quot;ERROR&quot; application.log\n</code></pre></figure>\n<h4 id=\"theory-4-5-invert-the-match\">4.5 Invert the match</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>grep -v &quot;INFO&quot; application.log\n</code></pre></figure>\n<p>Returns all lines not containing <code>INFO</code>.</p>\n<h4 id=\"theory-4-6-match-multiple-patterns\">4.6 Match multiple patterns</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>grep -E &quot;ERROR|WARNING&quot; application.log\n</code></pre></figure>\n<p><code>-E</code> enables Extended Regular Expressions.</p>\n<h4 id=\"theory-4-7-fixed-string-matching\">4.7 Fixed-string matching</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>grep -F &quot;Connection refused&quot; application.log\n</code></pre></figure>\n<p><code>-F</code> treats the pattern literally rather than as a regular expression.</p>\n<p>This is useful when searching for paths, identifiers, and other strings containing special regex characters.</p>\n<h4 id=\"theory-4-8-search-recursively\">4.8 Search recursively</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>grep -R &quot;DATABASE_HOST&quot; ./config/\n</code></pre></figure>\n<p>Be careful with recursive searches across sensitive, large, or binary directories.</p>\n<h4 id=\"theory-4-9-context-lines\">4.9 Context lines</h4><p>Show two lines before and after each match:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>grep -C 2 &quot;Database timeout&quot; application.log\n</code></pre></figure>\n<p>Before only:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>grep -B 2 &quot;Database timeout&quot; application.log\n</code></pre></figure>\n<p>After only:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>grep -A 2 &quot;Database timeout&quot; application.log\n</code></pre></figure>\n<h4 id=\"theory-4-10-whole-word-matching\">4.10 Whole-word matching</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>grep -w &quot;ERROR&quot; application.log\n</code></pre></figure>\n<h4 id=\"theory-4-11-exact-line-matching\">4.11 Exact-line matching</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>grep -x &quot;production&quot; environment.txt\n</code></pre></figure>\n<h4 id=\"theory-4-12-detect-whether-a-pattern-exists\">4.12 Detect whether a pattern exists</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>if grep -q &quot;ERROR&quot; application.log; then\n    echo &quot;Errors detected&quot;\nelse\n    echo &quot;No matching errors&quot;\nfi\n</code></pre></figure>\n<p>For production, remember that <code>grep</code> uses exit status <code>1</code> for no match and generally <code>2</code> for an error. Use explicit status handling if file-read failures must not be mistaken for an absence of errors.</p>\n<h4 id=\"theory-4-13-grep-command-reference\">4.13 grep command reference</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Command</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>grep PATTERN FILE</code></td>\n<td>Search</td>\n</tr>\n<tr>\n<td><code>grep -i</code></td>\n<td>Ignore case</td>\n</tr>\n<tr>\n<td><code>grep -n</code></td>\n<td>Show line numbers</td>\n</tr>\n<tr>\n<td><code>grep -c</code></td>\n<td>Count matching lines</td>\n</tr>\n<tr>\n<td><code>grep -v</code></td>\n<td>Invert match</td>\n</tr>\n<tr>\n<td><code>grep -E</code></td>\n<td>Extended regex</td>\n</tr>\n<tr>\n<td><code>grep -F</code></td>\n<td>Literal matching</td>\n</tr>\n<tr>\n<td><code>grep -w</code></td>\n<td>Whole word</td>\n</tr>\n<tr>\n<td><code>grep -x</code></td>\n<td>Whole line</td>\n</tr>\n<tr>\n<td><code>grep -q</code></td>\n<td>Quiet existence check</td>\n</tr>\n<tr>\n<td><code>grep -R</code></td>\n<td>Recursive search</td>\n</tr>\n<tr>\n<td><code>grep -A/-B/-C</code></td>\n<td>Show context</td>\n</tr>\n</tbody></table>\n</div>\n<p><strong>Production advice:</strong> Prefer <code>grep -F</code> for literal search strings. It avoids accidental regular-expression interpretation.</p>\n",
+      "headings": [
+        {
+          "id": "theory-4-grep-search-and-filter-text",
+          "label": "4. grep — Search and filter text",
+          "depth": 2
+        },
+        {
+          "id": "theory-4-1-basic-grep",
+          "label": "4.1 Basic grep",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-2-case-insensitive-search",
+          "label": "4.2 Case-insensitive search",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-3-count-matching-lines",
+          "label": "4.3 Count matching lines",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-4-display-line-numbers",
+          "label": "4.4 Display line numbers",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-5-invert-the-match",
+          "label": "4.5 Invert the match",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-6-match-multiple-patterns",
+          "label": "4.6 Match multiple patterns",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-7-fixed-string-matching",
+          "label": "4.7 Fixed-string matching",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-8-search-recursively",
+          "label": "4.8 Search recursively",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-9-context-lines",
+          "label": "4.9 Context lines",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-10-whole-word-matching",
+          "label": "4.10 Whole-word matching",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-11-exact-line-matching",
+          "label": "4.11 Exact-line matching",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-12-detect-whether-a-pattern-exists",
+          "label": "4.12 Detect whether a pattern exists",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-13-grep-command-reference",
+          "label": "4.13 grep command reference",
+          "depth": 3
+        }
+      ]
+    },
+    "text/masterclass/chapter-5": {
+      "markdown": "## 5. Regular expressions\n\nA regular expression, or **regex**, describes a pattern used to match text.\n\nRegex is used by `grep`, `sed`, `awk`, monitoring tools, log processors, and programming languages.\n\n### 5.1 Important regex symbols\n\n| Symbol  | Meaning                                                          | Example           |\n| ------- | ---------------------------------------------------------------- | ----------------- |\n| `^`     | Beginning of line                                                | `^ERROR`          |\n| `$`     | End of line                                                      | `failed$`         |\n| `.`     | Any one character                                                | `a.c`             |\n| `*`     | Zero or more of preceding pattern                                | `ab*`             |\n| `+`     | One or more, with extended regex                                 | `ab+`             |\n| `?`     | Optional, with extended regex                                    | `ab?`             |\n| `[0-9]` | Digit                                                            | `[0-9]`           |\n| `[A-Z]` | Uppercase character range                                        | `[A-Z]`           |\n| `{3}`   | Exactly three repetitions, extended regex                        | `[0-9]{3}`        |\n| `\\\\|`   | Alternative in extended regex, written as `\\\\|` here for display | `ERROR\\\\|WARNING` |\n| `()`    | Grouping, extended regex                                         | `(ERROR\\\\|WARN)`  |\n\nIn actual `grep -E` expressions, alternatives use a literal `|` inside the quoted regex.\n\n### 5.2 Find lines beginning with ERROR\n\n```\ngrep '^ERROR' application.log\n```\n\nThis produces no matches in the sample because the lines begin with timestamps.\n\nTo match the log-level field:\n\n```\ngrep -E '^[^ ]+ ERROR ' application.log\n```\n\n### 5.3 Find lines ending with a word\n\n```\ngrep 'timeout$' application.log\n```\n\nMatches are case-sensitive unless `-i` is used.\n\n### 5.4 Match IPv4-like strings\n\n```\ngrep -Eo '([0-9]{1,3}\\.){3}[0-9]{1,3}' access.log\n```\n\nThis matches strings shaped like IPv4 addresses but does not validate that every octet is between 0 and 255.\n\nFor true IP validation, use a proper IP-address parser.\n\n### 5.5 Regex engine differences\n\nNot every tool implements the same regex syntax.\n\n| Tool        | Typical regex support                                               |\n| ----------- | ------------------------------------------------------------------- |\n| `grep`      | Basic regex by default                                              |\n| `grep -E`   | Extended regex                                                      |\n| `grep -P`   | PCRE, where compiled/supported                                      |\n| `sed`       | Basic regex by default; extended via `-E` on common implementations |\n| `awk`       | ERE-style regular expressions                                       |\n| Python `re` | Python's regex syntax                                               |\n\nDo not assume that a regex working in Python will behave identically in `grep` or `awk`.",
+      "html": "<h3 id=\"theory-5-regular-expressions\">5. Regular expressions</h3><p>A regular expression, or <strong>regex</strong>, describes a pattern used to match text.</p>\n<p>Regex is used by <code>grep</code>, <code>sed</code>, <code>awk</code>, monitoring tools, log processors, and programming languages.</p>\n<h4 id=\"theory-5-1-important-regex-symbols\">5.1 Important regex symbols</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Symbol</th>\n<th>Meaning</th>\n<th>Example</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>^</code></td>\n<td>Beginning of line</td>\n<td><code>^ERROR</code></td>\n</tr>\n<tr>\n<td><code>$</code></td>\n<td>End of line</td>\n<td><code>failed$</code></td>\n</tr>\n<tr>\n<td><code>.</code></td>\n<td>Any one character</td>\n<td><code>a.c</code></td>\n</tr>\n<tr>\n<td><code>*</code></td>\n<td>Zero or more of preceding pattern</td>\n<td><code>ab*</code></td>\n</tr>\n<tr>\n<td><code>+</code></td>\n<td>One or more, with extended regex</td>\n<td><code>ab+</code></td>\n</tr>\n<tr>\n<td><code>?</code></td>\n<td>Optional, with extended regex</td>\n<td><code>ab?</code></td>\n</tr>\n<tr>\n<td><code>[0-9]</code></td>\n<td>Digit</td>\n<td><code>[0-9]</code></td>\n</tr>\n<tr>\n<td><code>[A-Z]</code></td>\n<td>Uppercase character range</td>\n<td><code>[A-Z]</code></td>\n</tr>\n<tr>\n<td><code>{3}</code></td>\n<td>Exactly three repetitions, extended regex</td>\n<td><code>[0-9]{3}</code></td>\n</tr>\n<tr>\n<td>`\\</td>\n<td>`</td>\n<td>Alternative in extended regex, written as `\\</td>\n</tr>\n<tr>\n<td><code>()</code></td>\n<td>Grouping, extended regex</td>\n<td>`(ERROR\\</td>\n</tr>\n</tbody></table>\n</div>\n<p>In actual <code>grep -E</code> expressions, alternatives use a literal <code>|</code> inside the quoted regex.</p>\n<h4 id=\"theory-5-2-find-lines-beginning-with-error\">5.2 Find lines beginning with ERROR</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>grep &#39;^ERROR&#39; application.log\n</code></pre></figure>\n<p>This produces no matches in the sample because the lines begin with timestamps.</p>\n<p>To match the log-level field:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>grep -E &#39;^[^ ]+ ERROR &#39; application.log\n</code></pre></figure>\n<h4 id=\"theory-5-3-find-lines-ending-with-a-word\">5.3 Find lines ending with a word</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>grep &#39;timeout$&#39; application.log\n</code></pre></figure>\n<p>Matches are case-sensitive unless <code>-i</code> is used.</p>\n<h4 id=\"theory-5-4-match-ipv4-like-strings\">5.4 Match IPv4-like strings</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>grep -Eo &#39;([0-9]{1,3}\\.){3}[0-9]{1,3}&#39; access.log\n</code></pre></figure>\n<p>This matches strings shaped like IPv4 addresses but does not validate that every octet is between 0 and 255.</p>\n<p>For true IP validation, use a proper IP-address parser.</p>\n<h4 id=\"theory-5-5-regex-engine-differences\">5.5 Regex engine differences</h4><p>Not every tool implements the same regex syntax.</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Tool</th>\n<th>Typical regex support</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>grep</code></td>\n<td>Basic regex by default</td>\n</tr>\n<tr>\n<td><code>grep -E</code></td>\n<td>Extended regex</td>\n</tr>\n<tr>\n<td><code>grep -P</code></td>\n<td>PCRE, where compiled/supported</td>\n</tr>\n<tr>\n<td><code>sed</code></td>\n<td>Basic regex by default; extended via <code>-E</code> on common implementations</td>\n</tr>\n<tr>\n<td><code>awk</code></td>\n<td>ERE-style regular expressions</td>\n</tr>\n<tr>\n<td>Python <code>re</code></td>\n<td>Python&#39;s regex syntax</td>\n</tr>\n</tbody></table>\n</div>\n<p>Do not assume that a regex working in Python will behave identically in <code>grep</code> or <code>awk</code>.</p>\n",
+      "headings": [
+        {
+          "id": "theory-5-regular-expressions",
+          "label": "5. Regular expressions",
+          "depth": 2
+        },
+        {
+          "id": "theory-5-1-important-regex-symbols",
+          "label": "5.1 Important regex symbols",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-2-find-lines-beginning-with-error",
+          "label": "5.2 Find lines beginning with ERROR",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-3-find-lines-ending-with-a-word",
+          "label": "5.3 Find lines ending with a word",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-4-match-ipv4-like-strings",
+          "label": "5.4 Match IPv4-like strings",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-5-regex-engine-differences",
+          "label": "5.5 Regex engine differences",
+          "depth": 3
+        }
+      ]
+    },
+    "text/masterclass/chapter-6": {
+      "markdown": "## 6. `sed` — Stream editor\n\n`sed` is used to transform, filter, and edit text.\n\nCommon production use cases include:\n\n- Replacing configuration values.\n- Removing or selecting lines.\n- Formatting command output.\n- Normalizing text during automation.\n\n### 6.1 Basic replacement\n\n```\necho \"environment=development\" |\nsed 's/development/production/'\n```\n\nOutput:\n\n```\nenvironment=production\n```\n\n### 6.2 Understanding the substitution syntax\n\n```\ns/old/new/g\n│  │   │  │\n│  │   │  └── Global: replace all matches in a line\n│  │   └───── Replacement\n│  └───────── Search pattern\n└──────────── Substitution command\n```\n\nWithout `g`, `sed` normally replaces the first match in each processed line.\n\n### 6.3 Replace every occurrence\n\n```\necho \"error error error\" |\nsed 's/error/ERROR/g'\n```\n\nOutput:\n\n```\nERROR ERROR ERROR\n```\n\n### 6.4 Replace only a selected line\n\n```\nsed '2s/ERROR/CRITICAL/' application.log\n```\n\nThis applies the substitution only to line 2.\n\n### 6.5 Print specific lines\n\n```\nsed -n '2,5p' application.log\n```\n\nDisplays lines 2 through 5.\n\n### 6.6 Delete matching lines from output\n\n```\nsed '/INFO/d' application.log\n```\n\nThis filters the displayed output without changing the source file.\n\n### 6.7 Modify a file\n\nGNU sed supports in-place editing:\n\n```\nsed -i.bak \\\n  's/development/staging/g' config.env\n```\n\nThis modifies `config.env` and saves a backup as `config.env.bak`.\n\nBefore editing important configuration, verify the expected content and ensure the command targets the correct file.\n\n### 6.8 Why blind replacements are dangerous\n\nSuppose your configuration contains:\n\n```\nAPP_ENV=development\nDATABASE_NAME=development_db\n```\n\nA global replacement of `development` changes both values, potentially breaking database connectivity.\n\nA more targeted pattern is:\n\n```\nsed -i.bak \\\n  's/^APP_ENV=development$/APP_ENV=production/' \\\n  config.env\n```\n\nFor YAML, JSON, TOML, and other structured formats, a format-aware parser is usually safer than `sed`.\n\n### 6.9 Common sed operations\n\n| Expression             | Purpose                           |\n| ---------------------- | --------------------------------- |\n| `s/a/b/`               | Replace first match per line      |\n| `s/a/b/g`              | Replace all matches per line      |\n| `-n '1,5p'`            | Print lines 1–5                   |\n| `/pattern/d`           | Remove matching lines from output |\n| `/pattern/p` with `-n` | Print matching lines              |\n| `-i.bak`               | Edit in place and keep backup     |",
+      "html": "<h3 id=\"theory-6-sed-stream-editor\">6. <code>sed</code> — Stream editor</h3><p><code>sed</code> is used to transform, filter, and edit text.</p>\n<p>Common production use cases include:</p>\n<ul>\n<li>Replacing configuration values.</li>\n<li>Removing or selecting lines.</li>\n<li>Formatting command output.</li>\n<li>Normalizing text during automation.</li>\n</ul>\n<h4 id=\"theory-6-1-basic-replacement\">6.1 Basic replacement</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>echo &quot;environment=development&quot; |\nsed &#39;s/development/production/&#39;\n</code></pre></figure>\n<p>Output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>environment=production\n</code></pre></figure>\n<h4 id=\"theory-6-2-understanding-the-substitution-syntax\">6.2 Understanding the substitution syntax</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>s/old/new/g\n│  │   │  │\n│  │   │  └── Global: replace all matches in a line\n│  │   └───── Replacement\n│  └───────── Search pattern\n└──────────── Substitution command\n</code></pre></figure>\n<p>Without <code>g</code>, <code>sed</code> normally replaces the first match in each processed line.</p>\n<h4 id=\"theory-6-3-replace-every-occurrence\">6.3 Replace every occurrence</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>echo &quot;error error error&quot; |\nsed &#39;s/error/ERROR/g&#39;\n</code></pre></figure>\n<p>Output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ERROR ERROR ERROR\n</code></pre></figure>\n<h4 id=\"theory-6-4-replace-only-a-selected-line\">6.4 Replace only a selected line</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sed &#39;2s/ERROR/CRITICAL/&#39; application.log\n</code></pre></figure>\n<p>This applies the substitution only to line 2.</p>\n<h4 id=\"theory-6-5-print-specific-lines\">6.5 Print specific lines</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sed -n &#39;2,5p&#39; application.log\n</code></pre></figure>\n<p>Displays lines 2 through 5.</p>\n<h4 id=\"theory-6-6-delete-matching-lines-from-output\">6.6 Delete matching lines from output</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sed &#39;/INFO/d&#39; application.log\n</code></pre></figure>\n<p>This filters the displayed output without changing the source file.</p>\n<h4 id=\"theory-6-7-modify-a-file\">6.7 Modify a file</h4><p>GNU sed supports in-place editing:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sed -i.bak \\\n  &#39;s/development/staging/g&#39; config.env\n</code></pre></figure>\n<p>This modifies <code>config.env</code> and saves a backup as <code>config.env.bak</code>.</p>\n<p>Before editing important configuration, verify the expected content and ensure the command targets the correct file.</p>\n<h4 id=\"theory-6-8-why-blind-replacements-are-dangerous\">6.8 Why blind replacements are dangerous</h4><p>Suppose your configuration contains:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>APP_ENV=development\nDATABASE_NAME=development_db\n</code></pre></figure>\n<p>A global replacement of <code>development</code> changes both values, potentially breaking database connectivity.</p>\n<p>A more targeted pattern is:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sed -i.bak \\\n  &#39;s/^APP_ENV=development$/APP_ENV=production/&#39; \\\n  config.env\n</code></pre></figure>\n<p>For YAML, JSON, TOML, and other structured formats, a format-aware parser is usually safer than <code>sed</code>.</p>\n<h4 id=\"theory-6-9-common-sed-operations\">6.9 Common sed operations</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Expression</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>s/a/b/</code></td>\n<td>Replace first match per line</td>\n</tr>\n<tr>\n<td><code>s/a/b/g</code></td>\n<td>Replace all matches per line</td>\n</tr>\n<tr>\n<td><code>-n &#39;1,5p&#39;</code></td>\n<td>Print lines 1–5</td>\n</tr>\n<tr>\n<td><code>/pattern/d</code></td>\n<td>Remove matching lines from output</td>\n</tr>\n<tr>\n<td><code>/pattern/p</code> with <code>-n</code></td>\n<td>Print matching lines</td>\n</tr>\n<tr>\n<td><code>-i.bak</code></td>\n<td>Edit in place and keep backup</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-6-sed-stream-editor",
+          "label": "6. sed — Stream editor",
+          "depth": 2
+        },
+        {
+          "id": "theory-6-1-basic-replacement",
+          "label": "6.1 Basic replacement",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-2-understanding-the-substitution-syntax",
+          "label": "6.2 Understanding the substitution syntax",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-3-replace-every-occurrence",
+          "label": "6.3 Replace every occurrence",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-4-replace-only-a-selected-line",
+          "label": "6.4 Replace only a selected line",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-5-print-specific-lines",
+          "label": "6.5 Print specific lines",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-6-delete-matching-lines-from-output",
+          "label": "6.6 Delete matching lines from output",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-7-modify-a-file",
+          "label": "6.7 Modify a file",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-8-why-blind-replacements-are-dangerous",
+          "label": "6.8 Why blind replacements are dangerous",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-9-common-sed-operations",
+          "label": "6.9 Common sed operations",
+          "depth": 3
+        }
+      ]
+    },
+    "text/masterclass/chapter-7": {
+      "markdown": "## 7. `awk` — Field processing and aggregation\n\n`awk` is one of the most useful text-processing languages for DevOps.\n\nWhile `grep` is excellent at selecting matching lines, `awk` can parse fields, apply conditions, calculate aggregates, and generate reports.\n\n### 7.1 How awk works\n\nConsider:\n\n```\nweb-01 production 75\nweb-02 production 92\napi-01 staging 45\n```\n\nAn `awk` program can select columns:\n\n```\nawk '{print $1}' file.txt\n```\n\nHere:\n\n- `$1`: first field.\n- `$2`: second field.\n- `$0`: entire record.\n- `NF`: number of fields in the current record.\n- `NR`: current total record number.\n- `FS`: input field separator.\n- `OFS`: output field separator.\n\n### 7.2 Extract log fields\n\nOur application log uses whitespace-separated fields:\n\n```\n2026-11-29T10:01:12Z ERROR api Database timeout\n```\n\nRun:\n\n```\nawk '{print $1, $2, $3}' application.log\n```\n\nExample:\n\n```\n2026-11-29T10:01:12Z ERROR api\n```\n\n### 7.3 Filter ERROR records\n\n```\nawk '$2 == \"ERROR\"' application.log\n```\n\n### 7.4 Count ERROR records\n\n```\nawk '$2 == \"ERROR\" {count++}\n     END {print count+0}' application.log\n```\n\nExpected output:\n\n```\n3\n```\n\n### 7.5 Count log entries by severity\n\n```\nawk '{count[$2]++}\n     END {\n         for (level in count)\n             print level, count[level]\n     }' application.log\n```\n\nExpected counts, in unspecified order:\n\n```\nINFO 3\nERROR 3\nWARNING 2\n```\n\n`awk` associative array iteration order is not necessarily sorted.\n\n### 7.6 Extract values from CSV\n\nFor simple CSV data without quoted commas or embedded newlines:\n\n```\nawk -F, '{print $1, $4}' servers.csv\n```\n\n`-F,` tells awk to use a comma as the input field separator.\n\n### 7.7 Filter high-CPU servers\n\n```\nawk -F, '\nNR > 1 && $4+0 >= 80 {\n    print $1, $2, $4\n}' servers.csv\n```\n\nExpected output:\n\n```\nweb-02 production 92\ndb-01 production 88\n```\n\n`$4+0` converts the field to a numeric value for this simple demonstration. A production script must validate the field before conversion.\n\n### 7.8 Calculate average CPU\n\n```\nawk -F, '\nNR > 1 {\n    sum += $4\n    count++\n}\nEND {\n    if (count > 0)\n        printf \"Average CPU: %.2f%%\\n\", sum/count\n}' servers.csv\n```\n\nOutput:\n\n```\nAverage CPU: 75.00%\n```\n\n### 7.9 Find maximum usage\n\n```\nawk -F, '\nNR > 1 && (!found || $4+0 > max) {\n    found = 1\n    max = $4+0\n    host = $1\n}\nEND {\n    if (found)\n        print host, max\n}' servers.csv\n```\n\nOutput:\n\n```\nweb-02 92\n```\n\n### 7.10 `BEGIN` and `END`\n\nAn awk script often has three parts:\n\n```\nBEGIN {\n    # Initialize\n}\n\n{\n    # Process each record\n}\n\nEND {\n    # Print final results\n}\n```\n\nThis makes awk particularly useful for report generation.\n\n### 7.11 When awk is not enough\n\nTraditional `awk -F,` does not correctly parse every valid CSV document, particularly those containing quoted commas, quoted newlines, or escaped quotes.\n\nFor complex CSV, use Python's `csv` library or another standards-aware parser.\n\nFor JSON, prefer `jq`.\n\nFor large analytics workloads, a database or data-processing engine may be more appropriate than a shell pipeline.",
+      "html": "<h3 id=\"theory-7-awk-field-processing-and-aggregation\">7. <code>awk</code> — Field processing and aggregation</h3><p><code>awk</code> is one of the most useful text-processing languages for DevOps.</p>\n<p>While <code>grep</code> is excellent at selecting matching lines, <code>awk</code> can parse fields, apply conditions, calculate aggregates, and generate reports.</p>\n<h4 id=\"theory-7-1-how-awk-works\">7.1 How awk works</h4><p>Consider:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>web-01 production 75\nweb-02 production 92\napi-01 staging 45\n</code></pre></figure>\n<p>An <code>awk</code> program can select columns:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>awk &#39;{print $1}&#39; file.txt\n</code></pre></figure>\n<p>Here:</p>\n<ul>\n<li><code>$1</code>: first field.</li>\n<li><code>$2</code>: second field.</li>\n<li><code>$0</code>: entire record.</li>\n<li><code>NF</code>: number of fields in the current record.</li>\n<li><code>NR</code>: current total record number.</li>\n<li><code>FS</code>: input field separator.</li>\n<li><code>OFS</code>: output field separator.</li>\n</ul>\n<h4 id=\"theory-7-2-extract-log-fields\">7.2 Extract log fields</h4><p>Our application log uses whitespace-separated fields:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>2026-11-29T10:01:12Z ERROR api Database timeout\n</code></pre></figure>\n<p>Run:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>awk &#39;{print $1, $2, $3}&#39; application.log\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>2026-11-29T10:01:12Z ERROR api\n</code></pre></figure>\n<h4 id=\"theory-7-3-filter-error-records\">7.3 Filter ERROR records</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>awk &#39;$2 == &quot;ERROR&quot;&#39; application.log\n</code></pre></figure>\n<h4 id=\"theory-7-4-count-error-records\">7.4 Count ERROR records</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>awk &#39;$2 == &quot;ERROR&quot; {count++}\n     END {print count+0}&#39; application.log\n</code></pre></figure>\n<p>Expected output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>3\n</code></pre></figure>\n<h4 id=\"theory-7-5-count-log-entries-by-severity\">7.5 Count log entries by severity</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>awk &#39;{count[$2]++}\n     END {\n         for (level in count)\n             print level, count[level]\n     }&#39; application.log\n</code></pre></figure>\n<p>Expected counts, in unspecified order:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>INFO 3\nERROR 3\nWARNING 2\n</code></pre></figure>\n<p><code>awk</code> associative array iteration order is not necessarily sorted.</p>\n<h4 id=\"theory-7-6-extract-values-from-csv\">7.6 Extract values from CSV</h4><p>For simple CSV data without quoted commas or embedded newlines:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>awk -F, &#39;{print $1, $4}&#39; servers.csv\n</code></pre></figure>\n<p><code>-F,</code> tells awk to use a comma as the input field separator.</p>\n<h4 id=\"theory-7-7-filter-high-cpu-servers\">7.7 Filter high-CPU servers</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>awk -F, &#39;\nNR &gt; 1 &amp;&amp; $4+0 &gt;= 80 {\n    print $1, $2, $4\n}&#39; servers.csv\n</code></pre></figure>\n<p>Expected output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>web-02 production 92\ndb-01 production 88\n</code></pre></figure>\n<p><code>$4+0</code> converts the field to a numeric value for this simple demonstration. A production script must validate the field before conversion.</p>\n<h4 id=\"theory-7-8-calculate-average-cpu\">7.8 Calculate average CPU</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>awk -F, &#39;\nNR &gt; 1 {\n    sum += $4\n    count++\n}\nEND {\n    if (count &gt; 0)\n        printf &quot;Average CPU: %.2f%%\\n&quot;, sum/count\n}&#39; servers.csv\n</code></pre></figure>\n<p>Output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Average CPU: 75.00%\n</code></pre></figure>\n<h4 id=\"theory-7-9-find-maximum-usage\">7.9 Find maximum usage</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>awk -F, &#39;\nNR &gt; 1 &amp;&amp; (!found || $4+0 &gt; max) {\n    found = 1\n    max = $4+0\n    host = $1\n}\nEND {\n    if (found)\n        print host, max\n}&#39; servers.csv\n</code></pre></figure>\n<p>Output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>web-02 92\n</code></pre></figure>\n<h4 id=\"theory-7-10-begin-and-end\">7.10 <code>BEGIN</code> and <code>END</code></h4><p>An awk script often has three parts:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>BEGIN {\n    # Initialize\n}\n\n{\n    # Process each record\n}\n\nEND {\n    # Print final results\n}\n</code></pre></figure>\n<p>This makes awk particularly useful for report generation.</p>\n<h4 id=\"theory-7-11-when-awk-is-not-enough\">7.11 When awk is not enough</h4><p>Traditional <code>awk -F,</code> does not correctly parse every valid CSV document, particularly those containing quoted commas, quoted newlines, or escaped quotes.</p>\n<p>For complex CSV, use Python&#39;s <code>csv</code> library or another standards-aware parser.</p>\n<p>For JSON, prefer <code>jq</code>.</p>\n<p>For large analytics workloads, a database or data-processing engine may be more appropriate than a shell pipeline.</p>\n",
+      "headings": [
+        {
+          "id": "theory-7-awk-field-processing-and-aggregation",
+          "label": "7. awk — Field processing and aggregation",
+          "depth": 2
+        },
+        {
+          "id": "theory-7-1-how-awk-works",
+          "label": "7.1 How awk works",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-2-extract-log-fields",
+          "label": "7.2 Extract log fields",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-3-filter-error-records",
+          "label": "7.3 Filter ERROR records",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-4-count-error-records",
+          "label": "7.4 Count ERROR records",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-5-count-log-entries-by-severity",
+          "label": "7.5 Count log entries by severity",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-6-extract-values-from-csv",
+          "label": "7.6 Extract values from CSV",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-7-filter-high-cpu-servers",
+          "label": "7.7 Filter high-CPU servers",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-8-calculate-average-cpu",
+          "label": "7.8 Calculate average CPU",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-9-find-maximum-usage",
+          "label": "7.9 Find maximum usage",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-10-begin-and-end",
+          "label": "7.10 BEGIN and END",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-11-when-awk-is-not-enough",
+          "label": "7.11 When awk is not enough",
+          "depth": 3
+        }
+      ]
+    },
+    "text/masterclass/chapter-8": {
+      "markdown": "## 8. `cut` — Extract columns and fields\n\n`cut` extracts selected character positions, bytes, or delimiter-separated fields.\n\n### 8.1 Extract usernames\n\nLinux account information is commonly represented as colon-delimited records in `/etc/passwd`.\n\n```\ncut -d: -f1 /etc/passwd\n```\n\nHere:\n\n- `-d:` specifies the delimiter.\n- `-f1` selects field 1.\n\n### 8.2 Extract multiple fields\n\n```\ncut -d: -f1,3 /etc/passwd\n```\n\nShows the username and UID fields.\n\n### 8.3 Extract CSV fields\n\n```\ncut -d, -f1,2 servers.csv\n```\n\nFor our simple example:\n\n```\nhostname,environment\nweb-01,production\nweb-02,production\napi-01,staging\ndb-01,production\n```\n\n### 8.4 Extract characters\n\n```\necho \"DEVOPS2026\" | cut -c1-6\n```\n\nOutput:\n\n```\nDEVOPS\n```\n\n### 8.5 `cut` vs `awk`\n\n| Feature                  | cut         | awk         |\n| ------------------------ | ----------- | ----------- |\n| Simple column extraction | Excellent   | Excellent   |\n| Conditional filtering    | Limited     | Excellent   |\n| Arithmetic               | No          | Yes         |\n| Aggregation              | No          | Yes         |\n| Complex reports          | Limited     | Good        |\n| Ease for simple fields   | Very simple | More syntax |\n\nUse `cut` when the task is simple and the data format is predictable.",
+      "html": "<h3 id=\"theory-8-cut-extract-columns-and-fields\">8. <code>cut</code> — Extract columns and fields</h3><p><code>cut</code> extracts selected character positions, bytes, or delimiter-separated fields.</p>\n<h4 id=\"theory-8-1-extract-usernames\">8.1 Extract usernames</h4><p>Linux account information is commonly represented as colon-delimited records in <code>/etc/passwd</code>.</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cut -d: -f1 /etc/passwd\n</code></pre></figure>\n<p>Here:</p>\n<ul>\n<li><code>-d:</code> specifies the delimiter.</li>\n<li><code>-f1</code> selects field 1.</li>\n</ul>\n<h4 id=\"theory-8-2-extract-multiple-fields\">8.2 Extract multiple fields</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cut -d: -f1,3 /etc/passwd\n</code></pre></figure>\n<p>Shows the username and UID fields.</p>\n<h4 id=\"theory-8-3-extract-csv-fields\">8.3 Extract CSV fields</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cut -d, -f1,2 servers.csv\n</code></pre></figure>\n<p>For our simple example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>hostname,environment\nweb-01,production\nweb-02,production\napi-01,staging\ndb-01,production\n</code></pre></figure>\n<h4 id=\"theory-8-4-extract-characters\">8.4 Extract characters</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>echo &quot;DEVOPS2026&quot; | cut -c1-6\n</code></pre></figure>\n<p>Output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>DEVOPS\n</code></pre></figure>\n<h4 id=\"theory-8-5-cut-vs-awk\">8.5 <code>cut</code> vs <code>awk</code></h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Feature</th>\n<th>cut</th>\n<th>awk</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Simple column extraction</td>\n<td>Excellent</td>\n<td>Excellent</td>\n</tr>\n<tr>\n<td>Conditional filtering</td>\n<td>Limited</td>\n<td>Excellent</td>\n</tr>\n<tr>\n<td>Arithmetic</td>\n<td>No</td>\n<td>Yes</td>\n</tr>\n<tr>\n<td>Aggregation</td>\n<td>No</td>\n<td>Yes</td>\n</tr>\n<tr>\n<td>Complex reports</td>\n<td>Limited</td>\n<td>Good</td>\n</tr>\n<tr>\n<td>Ease for simple fields</td>\n<td>Very simple</td>\n<td>More syntax</td>\n</tr>\n</tbody></table>\n</div>\n<p>Use <code>cut</code> when the task is simple and the data format is predictable.</p>\n",
+      "headings": [
+        {
+          "id": "theory-8-cut-extract-columns-and-fields",
+          "label": "8. cut — Extract columns and fields",
+          "depth": 2
+        },
+        {
+          "id": "theory-8-1-extract-usernames",
+          "label": "8.1 Extract usernames",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-2-extract-multiple-fields",
+          "label": "8.2 Extract multiple fields",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-3-extract-csv-fields",
+          "label": "8.3 Extract CSV fields",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-4-extract-characters",
+          "label": "8.4 Extract characters",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-5-cut-vs-awk",
+          "label": "8.5 cut vs awk",
+          "depth": 3
+        }
+      ]
+    },
+    "text/masterclass/chapter-9": {
+      "markdown": "## 9. Sorting, counting, and identifying duplicates\n\nSeveral small Linux utilities become powerful when combined.\n\n### 9.1 `sort`\n\nSort alphabetically:\n\n```\nprintf '%s\\n' banana apple cherry | sort\n```\n\nSort numerically:\n\n```\nprintf '%s\\n' 10 2 100 30 | sort -n\n```\n\nDescending numeric sort:\n\n```\nprintf '%s\\n' 10 2 100 30 | sort -nr\n```\n\n### 9.2 Sort by a particular field\n\nFor `servers.csv`, sorting by CPU percentage:\n\n```\ntail -n +2 servers.csv |\nsort -t, -k4,4nr\n```\n\nExpected result:\n\n```\nweb-02,production,ap-south-1,92\ndb-01,production,ap-south-1,88\nweb-01,production,ap-south-1,75\napi-01,staging,ap-south-1,45\n```\n\n### 9.3 `uniq`\n\n`uniq` removes or counts **adjacent** duplicate lines.\n\nFor example:\n\n```\nprintf '%s\\n' ERROR INFO ERROR |\nuniq\n```\n\nThe two `ERROR` lines are not adjacent, so both remain.\n\nCorrect deduplication for unordered lines:\n\n```\nprintf '%s\\n' ERROR INFO ERROR |\nsort |\nuniq\n```\n\n### 9.4 Count occurrences\n\n```\nawk '{print $2}' application.log |\nsort |\nuniq -c |\nsort -nr\n```\n\nExpected output:\n\n```\n3 INFO\n3 ERROR\n2 WARNING\n```\n\nThe relative order of the two categories with count 3 may differ.\n\n### 9.5 Extract the top results\n\n```\nawk '{print $2}' application.log |\nsort |\nuniq -c |\nsort -nr |\nhead -n 2\n```\n\n### 9.6 Alternative: One awk aggregation\n\nYou can also aggregate inside awk:\n\n```\nawk '{count[$2]++}\n     END {\n         for (level in count)\n             print count[level], level\n     }' application.log |\nsort -nr\n```\n\nThis avoids needing to sort the complete list of original severity values before counting, although the final output is still sorted by count.\n\n### 9.7 Why this matters in production\n\nThe familiar pipeline:\n\n```\nExtract field → Sort → Count → Rank → Show top N\n```\n\ncan answer questions such as:\n\n- Which IP generates the most requests?\n- Which HTTP status code is most common?\n- Which error appears most frequently?\n- Which service is responsible for the most warnings?\n- Which host is consuming the most resources?",
+      "html": "<h3 id=\"theory-9-sorting-counting-and-identifying-duplicates\">9. Sorting, counting, and identifying duplicates</h3><p>Several small Linux utilities become powerful when combined.</p>\n<h4 id=\"theory-9-1-sort\">9.1 <code>sort</code></h4><p>Sort alphabetically:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>printf &#39;%s\\n&#39; banana apple cherry | sort\n</code></pre></figure>\n<p>Sort numerically:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>printf &#39;%s\\n&#39; 10 2 100 30 | sort -n\n</code></pre></figure>\n<p>Descending numeric sort:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>printf &#39;%s\\n&#39; 10 2 100 30 | sort -nr\n</code></pre></figure>\n<h4 id=\"theory-9-2-sort-by-a-particular-field\">9.2 Sort by a particular field</h4><p>For <code>servers.csv</code>, sorting by CPU percentage:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>tail -n +2 servers.csv |\nsort -t, -k4,4nr\n</code></pre></figure>\n<p>Expected result:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>web-02,production,ap-south-1,92\ndb-01,production,ap-south-1,88\nweb-01,production,ap-south-1,75\napi-01,staging,ap-south-1,45\n</code></pre></figure>\n<h4 id=\"theory-9-3-uniq\">9.3 <code>uniq</code></h4><p><code>uniq</code> removes or counts <strong>adjacent</strong> duplicate lines.</p>\n<p>For example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>printf &#39;%s\\n&#39; ERROR INFO ERROR |\nuniq\n</code></pre></figure>\n<p>The two <code>ERROR</code> lines are not adjacent, so both remain.</p>\n<p>Correct deduplication for unordered lines:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>printf &#39;%s\\n&#39; ERROR INFO ERROR |\nsort |\nuniq\n</code></pre></figure>\n<h4 id=\"theory-9-4-count-occurrences\">9.4 Count occurrences</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>awk &#39;{print $2}&#39; application.log |\nsort |\nuniq -c |\nsort -nr\n</code></pre></figure>\n<p>Expected output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>3 INFO\n3 ERROR\n2 WARNING\n</code></pre></figure>\n<p>The relative order of the two categories with count 3 may differ.</p>\n<h4 id=\"theory-9-5-extract-the-top-results\">9.5 Extract the top results</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>awk &#39;{print $2}&#39; application.log |\nsort |\nuniq -c |\nsort -nr |\nhead -n 2\n</code></pre></figure>\n<h4 id=\"theory-9-6-alternative-one-awk-aggregation\">9.6 Alternative: One awk aggregation</h4><p>You can also aggregate inside awk:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>awk &#39;{count[$2]++}\n     END {\n         for (level in count)\n             print count[level], level\n     }&#39; application.log |\nsort -nr\n</code></pre></figure>\n<p>This avoids needing to sort the complete list of original severity values before counting, although the final output is still sorted by count.</p>\n<h4 id=\"theory-9-7-why-this-matters-in-production\">9.7 Why this matters in production</h4><p>The familiar pipeline:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Extract field → Sort → Count → Rank → Show top N\n</code></pre></figure>\n<p>can answer questions such as:</p>\n<ul>\n<li>Which IP generates the most requests?</li>\n<li>Which HTTP status code is most common?</li>\n<li>Which error appears most frequently?</li>\n<li>Which service is responsible for the most warnings?</li>\n<li>Which host is consuming the most resources?</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-9-sorting-counting-and-identifying-duplicates",
+          "label": "9. Sorting, counting, and identifying duplicates",
+          "depth": 2
+        },
+        {
+          "id": "theory-9-1-sort",
+          "label": "9.1 sort",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-2-sort-by-a-particular-field",
+          "label": "9.2 Sort by a particular field",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-3-uniq",
+          "label": "9.3 uniq",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-4-count-occurrences",
+          "label": "9.4 Count occurrences",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-5-extract-the-top-results",
+          "label": "9.5 Extract the top results",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-6-alternative-one-awk-aggregation",
+          "label": "9.6 Alternative: One awk aggregation",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-7-why-this-matters-in-production",
+          "label": "9.7 Why this matters in production",
+          "depth": 3
+        }
+      ]
+    },
+    "text/masterclass/chapter-10": {
+      "markdown": "## 10. Character processing: `tr`, `paste`, and `join`\n\n### 10.1 `tr` — Translate characters\n\nConvert lowercase to uppercase:\n\n```\necho \"devops engineer\" |\ntr '[:lower:]' '[:upper:]'\n```\n\nOutput:\n\n```\nDEVOPS ENGINEER\n```\n\nRemove carriage returns:\n\n```\ntr -d '\\r' < windows-file.txt > unix-file.txt\n```\n\nThis can help convert simple CRLF text into LF text. Use appropriate tools for files where preserving original encoding or line endings is critical.\n\n### 10.2 Delete characters\n\n```\necho \"a:b:c:d\" | tr -d ':'\n```\n\nOutput:\n\n```\nabcd\n```\n\n### 10.3 Squeeze repeated characters\n\n```\necho \"a    b       c\" |\ntr -s ' '\n```\n\nOutput:\n\n```\na b c\n```\n\n### 10.4 `paste` — Combine files horizontally\n\nCreate:\n\n```\nprintf 'web-01\\nweb-02\\n' > hosts.txt\nprintf '80\\n90\\n' > cpu.txt\n```\n\nCombine:\n\n```\npaste -d, hosts.txt cpu.txt\n```\n\nOutput:\n\n```\nweb-01,80\nweb-02,90\n```\n\n### 10.5 `join` — Combine matching records\n\n`join` combines records using matching fields from sorted inputs.\n\nFor example, you might combine a hostname inventory with a separate environment inventory.\n\nBoth files normally need to be sorted by the join key first.\n\nFor large or complex datasets, a relational database or Python-based processing may be more maintainable.",
+      "html": "<h3 id=\"theory-10-character-processing-tr-paste-and-join\">10. Character processing: <code>tr</code>, <code>paste</code>, and <code>join</code></h3><h4 id=\"theory-10-1-tr-translate-characters\">10.1 <code>tr</code> — Translate characters</h4><p>Convert lowercase to uppercase:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>echo &quot;devops engineer&quot; |\ntr &#39;[:lower:]&#39; &#39;[:upper:]&#39;\n</code></pre></figure>\n<p>Output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>DEVOPS ENGINEER\n</code></pre></figure>\n<p>Remove carriage returns:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>tr -d &#39;\\r&#39; &lt; windows-file.txt &gt; unix-file.txt\n</code></pre></figure>\n<p>This can help convert simple CRLF text into LF text. Use appropriate tools for files where preserving original encoding or line endings is critical.</p>\n<h4 id=\"theory-10-2-delete-characters\">10.2 Delete characters</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>echo &quot;a:b:c:d&quot; | tr -d &#39;:&#39;\n</code></pre></figure>\n<p>Output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>abcd\n</code></pre></figure>\n<h4 id=\"theory-10-3-squeeze-repeated-characters\">10.3 Squeeze repeated characters</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>echo &quot;a    b       c&quot; |\ntr -s &#39; &#39;\n</code></pre></figure>\n<p>Output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>a b c\n</code></pre></figure>\n<h4 id=\"theory-10-4-paste-combine-files-horizontally\">10.4 <code>paste</code> — Combine files horizontally</h4><p>Create:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>printf &#39;web-01\\nweb-02\\n&#39; &gt; hosts.txt\nprintf &#39;80\\n90\\n&#39; &gt; cpu.txt\n</code></pre></figure>\n<p>Combine:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>paste -d, hosts.txt cpu.txt\n</code></pre></figure>\n<p>Output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>web-01,80\nweb-02,90\n</code></pre></figure>\n<h4 id=\"theory-10-5-join-combine-matching-records\">10.5 <code>join</code> — Combine matching records</h4><p><code>join</code> combines records using matching fields from sorted inputs.</p>\n<p>For example, you might combine a hostname inventory with a separate environment inventory.</p>\n<p>Both files normally need to be sorted by the join key first.</p>\n<p>For large or complex datasets, a relational database or Python-based processing may be more maintainable.</p>\n",
+      "headings": [
+        {
+          "id": "theory-10-character-processing-tr-paste-and-join",
+          "label": "10. Character processing: tr, paste, and join",
+          "depth": 2
+        },
+        {
+          "id": "theory-10-1-tr-translate-characters",
+          "label": "10.1 tr — Translate characters",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-2-delete-characters",
+          "label": "10.2 Delete characters",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-3-squeeze-repeated-characters",
+          "label": "10.3 Squeeze repeated characters",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-4-paste-combine-files-horizontally",
+          "label": "10.4 paste — Combine files horizontally",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-5-join-combine-matching-records",
+          "label": "10.5 join — Combine matching records",
+          "depth": 3
+        }
+      ]
+    },
+    "text/masterclass/chapter-11": {
+      "markdown": "## 11. `find` and `xargs` — Processing multiple files\n\nText analysis frequently begins with finding the correct files.\n\n### 11.1 Find log files\n\n```\nfind /var/log -type f -name '*.log'\n```\n\n### 11.2 Find files modified recently\n\n```\nfind /var/log -type f -mmin -60\n```\n\nThis identifies files modified within approximately the last 60 minutes.\n\n### 11.3 Find large files\n\n```\nfind /var/log -type f -size +100M\n```\n\n### 11.4 Search matching files\n\n```\nfind /var/log -type f -name '*.log' \\\n  -exec grep -l 'ERROR' {} +\n```\n\nThe `-exec ... {} +` form batches pathnames safely, including names containing spaces.\n\n### 11.5 `xargs`\n\n`xargs` constructs command arguments from input.\n\nSimple example:\n\n```\nprintf '%s\\n' file1.txt file2.txt |\nxargs wc -l\n```\n\nBut ordinary whitespace-delimited input can break when filenames contain spaces, tabs, or newlines.\n\n### 11.6 Safe filename processing\n\n```\nfind /var/log -type f -name '*.log' -print0 |\nxargs -0 -r grep -l 'ERROR'\n```\n\nThe `-print0` and `-0` combination safely transports filenames containing unusual characters.\n\nOn GNU `xargs`, `-r` avoids running the command when there is no input.\n\n### 11.7 Why not use `for FILE in $(find ...)`?\n\nThis pattern is unsafe:\n\n```\nfor FILE in $(find /tmp -type f); do\n    echo \"$FILE\"\ndone\n```\n\nIt can split filenames on spaces and newlines and also trigger unwanted pathname expansion.\n\nA safe Bash approach:\n\n```\nwhile IFS= read -r -d '' FILE; do\n    printf '%s\\n' \"$FILE\"\ndone < <(find /tmp -type f -print0)\n```\n\nFor portability across different shells, `find -exec` is often simpler.",
+      "html": "<h3 id=\"theory-11-find-and-xargs-processing-multiple-files\">11. <code>find</code> and <code>xargs</code> — Processing multiple files</h3><p>Text analysis frequently begins with finding the correct files.</p>\n<h4 id=\"theory-11-1-find-log-files\">11.1 Find log files</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>find /var/log -type f -name &#39;*.log&#39;\n</code></pre></figure>\n<h4 id=\"theory-11-2-find-files-modified-recently\">11.2 Find files modified recently</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>find /var/log -type f -mmin -60\n</code></pre></figure>\n<p>This identifies files modified within approximately the last 60 minutes.</p>\n<h4 id=\"theory-11-3-find-large-files\">11.3 Find large files</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>find /var/log -type f -size +100M\n</code></pre></figure>\n<h4 id=\"theory-11-4-search-matching-files\">11.4 Search matching files</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>find /var/log -type f -name &#39;*.log&#39; \\\n  -exec grep -l &#39;ERROR&#39; {} +\n</code></pre></figure>\n<p>The <code>-exec ... {} +</code> form batches pathnames safely, including names containing spaces.</p>\n<h4 id=\"theory-11-5-xargs\">11.5 <code>xargs</code></h4><p><code>xargs</code> constructs command arguments from input.</p>\n<p>Simple example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>printf &#39;%s\\n&#39; file1.txt file2.txt |\nxargs wc -l\n</code></pre></figure>\n<p>But ordinary whitespace-delimited input can break when filenames contain spaces, tabs, or newlines.</p>\n<h4 id=\"theory-11-6-safe-filename-processing\">11.6 Safe filename processing</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>find /var/log -type f -name &#39;*.log&#39; -print0 |\nxargs -0 -r grep -l &#39;ERROR&#39;\n</code></pre></figure>\n<p>The <code>-print0</code> and <code>-0</code> combination safely transports filenames containing unusual characters.</p>\n<p>On GNU <code>xargs</code>, <code>-r</code> avoids running the command when there is no input.</p>\n<h4 id=\"theory-11-7-why-not-use-for-file-in-find\">11.7 Why not use <code>for FILE in $(find ...)</code>?</h4><p>This pattern is unsafe:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>for FILE in $(find /tmp -type f); do\n    echo &quot;$FILE&quot;\ndone\n</code></pre></figure>\n<p>It can split filenames on spaces and newlines and also trigger unwanted pathname expansion.</p>\n<p>A safe Bash approach:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>while IFS= read -r -d &#39;&#39; FILE; do\n    printf &#39;%s\\n&#39; &quot;$FILE&quot;\ndone &lt; &lt;(find /tmp -type f -print0)\n</code></pre></figure>\n<p>For portability across different shells, <code>find -exec</code> is often simpler.</p>\n",
+      "headings": [
+        {
+          "id": "theory-11-find-and-xargs-processing-multiple-files",
+          "label": "11. find and xargs — Processing multiple files",
+          "depth": 2
+        },
+        {
+          "id": "theory-11-1-find-log-files",
+          "label": "11.1 Find log files",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-2-find-files-modified-recently",
+          "label": "11.2 Find files modified recently",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-3-find-large-files",
+          "label": "11.3 Find large files",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-4-search-matching-files",
+          "label": "11.4 Search matching files",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-5-xargs",
+          "label": "11.5 xargs",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-6-safe-filename-processing",
+          "label": "11.6 Safe filename processing",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-7-why-not-use-for-file-in-find",
+          "label": "11.7 Why not use for FILE in $(find ...)?",
+          "depth": 3
+        }
+      ]
+    },
+    "text/masterclass/chapter-12": {
+      "markdown": "## 12. Pipelines, redirection, and command safety\n\n### 12.1 Pipe operator\n\n```\ncommand1 | command2 | command3\n```\n\nThe stdout of each stage becomes the stdin of the next stage.\n\n### 12.2 Standard redirection\n\n| Syntax | Meaning                                       |\n| ------ | --------------------------------------------- |\n| `>`    | Overwrite output file                         |\n| `>>`   | Append to output file                         |\n| `<`    | Read input from file                          |\n| `2>`   | Redirect stderr                               |\n| `2>&1` | Redirect stderr to current stdout destination |\n| `\\\\|`  | Pipe stdout to next command                   |\n\n### 12.3 Example report\n\n```\ngrep 'ERROR' application.log \\\n  > errors-report.txt\n```\n\n### 12.4 Append new output\n\n```\ndate -u >> report.log\n```\n\n### 12.5 Separate errors and normal output\n\n```\ngrep -R 'ERROR' /var/log \\\n  > matches.txt \\\n  2> search-errors.txt\n```\n\nNow you can distinguish matching records from file-permission or read errors.\n\n### 12.6 `tee`\n\nWrite to a file while also displaying output:\n\n```\ngrep 'ERROR' application.log |\ntee errors.txt\n```\n\nAppend:\n\n```\ngrep 'ERROR' application.log |\ntee -a errors.txt\n```\n\n### 12.7 `pipefail`\n\nBy default, a Bash pipeline's exit status is normally that of its last command.\n\nFor example:\n\n```\ngrep 'ERROR' missing.log | wc -l\n```\n\n`grep` may fail because the file is missing, while `wc -l` still exits successfully after counting zero input lines.\n\nFor automation:\n\n```\nset -o pipefail\n```\n\nNow an unsuccessful command in the pipeline can cause a nonzero overall pipeline result.\n\n### 12.8 The difference between no matches and an error\n\nThis matters when using:\n\n```\nset -euo pipefail\n```\n\nA normal no-match result from `grep` has status 1, which can terminate a script that treats it as an unhandled failure.\n\nWrite scripts that distinguish expected absence from execution errors.\n\n### 12.9 Secure temporary files\n\nAvoid predictable shared filenames such as:\n\n```\n/tmp/report.txt\n```\n\nfor sensitive or privileged data.\n\nInstead:\n\n```\nTEMP_FILE=\"$(mktemp)\"\n```\n\nAnd clean up:\n\n```\ntrap 'rm -f -- \"$TEMP_FILE\"' EXIT\n```\n\nControl permissions and ensure the file is created on an appropriate filesystem.",
+      "html": "<h3 id=\"theory-12-pipelines-redirection-and-command-safety\">12. Pipelines, redirection, and command safety</h3><h4 id=\"theory-12-1-pipe-operator\">12.1 Pipe operator</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>command1 | command2 | command3\n</code></pre></figure>\n<p>The stdout of each stage becomes the stdin of the next stage.</p>\n<h4 id=\"theory-12-2-standard-redirection\">12.2 Standard redirection</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Syntax</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>&gt;</code></td>\n<td>Overwrite output file</td>\n</tr>\n<tr>\n<td><code>&gt;&gt;</code></td>\n<td>Append to output file</td>\n</tr>\n<tr>\n<td><code>&lt;</code></td>\n<td>Read input from file</td>\n</tr>\n<tr>\n<td><code>2&gt;</code></td>\n<td>Redirect stderr</td>\n</tr>\n<tr>\n<td><code>2&gt;&amp;1</code></td>\n<td>Redirect stderr to current stdout destination</td>\n</tr>\n<tr>\n<td>`\\</td>\n<td>`</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-12-3-example-report\">12.3 Example report</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>grep &#39;ERROR&#39; application.log \\\n  &gt; errors-report.txt\n</code></pre></figure>\n<h4 id=\"theory-12-4-append-new-output\">12.4 Append new output</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>date -u &gt;&gt; report.log\n</code></pre></figure>\n<h4 id=\"theory-12-5-separate-errors-and-normal-output\">12.5 Separate errors and normal output</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>grep -R &#39;ERROR&#39; /var/log \\\n  &gt; matches.txt \\\n  2&gt; search-errors.txt\n</code></pre></figure>\n<p>Now you can distinguish matching records from file-permission or read errors.</p>\n<h4 id=\"theory-12-6-tee\">12.6 <code>tee</code></h4><p>Write to a file while also displaying output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>grep &#39;ERROR&#39; application.log |\ntee errors.txt\n</code></pre></figure>\n<p>Append:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>grep &#39;ERROR&#39; application.log |\ntee -a errors.txt\n</code></pre></figure>\n<h4 id=\"theory-12-7-pipefail\">12.7 <code>pipefail</code></h4><p>By default, a Bash pipeline&#39;s exit status is normally that of its last command.</p>\n<p>For example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>grep &#39;ERROR&#39; missing.log | wc -l\n</code></pre></figure>\n<p><code>grep</code> may fail because the file is missing, while <code>wc -l</code> still exits successfully after counting zero input lines.</p>\n<p>For automation:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>set -o pipefail\n</code></pre></figure>\n<p>Now an unsuccessful command in the pipeline can cause a nonzero overall pipeline result.</p>\n<h4 id=\"theory-12-8-the-difference-between-no-matches-and-an-error\">12.8 The difference between no matches and an error</h4><p>This matters when using:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>set -euo pipefail\n</code></pre></figure>\n<p>A normal no-match result from <code>grep</code> has status 1, which can terminate a script that treats it as an unhandled failure.</p>\n<p>Write scripts that distinguish expected absence from execution errors.</p>\n<h4 id=\"theory-12-9-secure-temporary-files\">12.9 Secure temporary files</h4><p>Avoid predictable shared filenames such as:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/tmp/report.txt\n</code></pre></figure>\n<p>for sensitive or privileged data.</p>\n<p>Instead:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>TEMP_FILE=&quot;$(mktemp)&quot;\n</code></pre></figure>\n<p>And clean up:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>trap &#39;rm -f -- &quot;$TEMP_FILE&quot;&#39; EXIT\n</code></pre></figure>\n<p>Control permissions and ensure the file is created on an appropriate filesystem.</p>\n",
+      "headings": [
+        {
+          "id": "theory-12-pipelines-redirection-and-command-safety",
+          "label": "12. Pipelines, redirection, and command safety",
+          "depth": 2
+        },
+        {
+          "id": "theory-12-1-pipe-operator",
+          "label": "12.1 Pipe operator",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-2-standard-redirection",
+          "label": "12.2 Standard redirection",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-3-example-report",
+          "label": "12.3 Example report",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-4-append-new-output",
+          "label": "12.4 Append new output",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-5-separate-errors-and-normal-output",
+          "label": "12.5 Separate errors and normal output",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-6-tee",
+          "label": "12.6 tee",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-7-pipefail",
+          "label": "12.7 pipefail",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-8-the-difference-between-no-matches-and-an-error",
+          "label": "12.8 The difference between no matches and an error",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-9-secure-temporary-files",
+          "label": "12.9 Secure temporary files",
+          "depth": 3
+        }
+      ]
+    },
+    "text/masterclass/chapter-13": {
+      "markdown": "## 13. JSON, CSV, and structured data\n\nModern DevOps work involves structured data as much as plain text.\n\nExamples:\n\n- AWS CLI JSON responses.\n- Kubernetes API objects.\n- Terraform output.\n- Docker inspect output.\n- CI/CD test results.\n- Application API responses.\n\n### 13.1 Why grep is not a JSON parser\n\nConsider:\n\n```\n{\n  \"service\": \"api\",\n  \"status\": \"healthy\",\n  \"replicas\": 3\n}\n```\n\nYou could search for `\"status\"` using grep, but this becomes unreliable when JSON formatting, nesting, escaping, or arrays change.\n\nUse a structured JSON parser.\n\n### 13.2 Install `jq`\n\nUbuntu:\n\n```\nsudo apt install -y jq\n```\n\nAmazon Linux 2023:\n\n```\nsudo dnf install -y jq\n```\n\n### 13.3 Create a sample JSON file\n\n```\ncat > deployment.json <<'EOF'\n{\n  \"application\": \"job-portal\",\n  \"environment\": \"production\",\n  \"replicas\": 3,\n  \"status\": \"healthy\",\n  \"containers\": [\n    {\"name\": \"frontend\", \"ready\": true},\n    {\"name\": \"backend\", \"ready\": true}\n  ]\n}\nEOF\n```\n\n### 13.4 Extract a value\n\n```\njq -r '.status' deployment.json\n```\n\nOutput:\n\n```\nhealthy\n```\n\n### 13.5 Extract nested array elements\n\n```\njq -r '.containers[].name' deployment.json\n```\n\nOutput:\n\n```\nfrontend\nbackend\n```\n\n### 13.6 Filter array records\n\n```\njq -r '.containers[] | select(.ready == true) | .name' deployment.json\n```\n\n### 13.7 Validate a required field\n\n```\njq -e '.status == \"healthy\"' deployment.json\n```\n\n`jq -e` provides an exit status suitable for many automated conditions.\n\n### 13.8 AWS CLI example\n\nList EC2 instance identifiers from an AWS account where you have authorization:\n\n```\naws ec2 describe-instances \\\n  --query 'Reservations[].Instances[].InstanceId' \\\n  --output text\n```\n\nAWS CLI supports its own JMESPath query syntax.\n\nThis can avoid passing large JSON responses through extra shell commands.\n\n### 13.9 Kubernetes example\n\n```\nkubectl get pods -n default -o json |\njq -r '.items[].metadata.name'\n```\n\nKubernetes also supports JSONPath and custom-column output.\n\n### 13.10 Tool selection\n\n| Data format               | Recommended approach                   |\n| ------------------------- | -------------------------------------- |\n| Plain line-based logs     | `grep`, `awk`, `sed`                   |\n| Simple delimited files    | `cut`, `awk`                           |\n| Complex CSV               | Python `csv` or standards-aware parser |\n| JSON                      | `jq`                                   |\n| YAML                      | `yq` or another validated YAML parser  |\n| AWS CLI output            | `--query` and `--output`               |\n| Kubernetes objects        | `-o json`, JSONPath, `jq`              |\n| Large relational datasets | Database queries                       |\n\n**Production principle:** Process data according to its actual format instead of relying on assumptions about whitespace and human-readable output.",
+      "html": "<h3 id=\"theory-13-json-csv-and-structured-data\">13. JSON, CSV, and structured data</h3><p>Modern DevOps work involves structured data as much as plain text.</p>\n<p>Examples:</p>\n<ul>\n<li>AWS CLI JSON responses.</li>\n<li>Kubernetes API objects.</li>\n<li>Terraform output.</li>\n<li>Docker inspect output.</li>\n<li>CI/CD test results.</li>\n<li>Application API responses.</li>\n</ul>\n<h4 id=\"theory-13-1-why-grep-is-not-a-json-parser\">13.1 Why grep is not a JSON parser</h4><p>Consider:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>{\n  &quot;service&quot;: &quot;api&quot;,\n  &quot;status&quot;: &quot;healthy&quot;,\n  &quot;replicas&quot;: 3\n}\n</code></pre></figure>\n<p>You could search for <code>&quot;status&quot;</code> using grep, but this becomes unreliable when JSON formatting, nesting, escaping, or arrays change.</p>\n<p>Use a structured JSON parser.</p>\n<h4 id=\"theory-13-2-install-jq\">13.2 Install <code>jq</code></h4><p>Ubuntu:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apt install -y jq\n</code></pre></figure>\n<p>Amazon Linux 2023:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dnf install -y jq\n</code></pre></figure>\n<h4 id=\"theory-13-3-create-a-sample-json-file\">13.3 Create a sample JSON file</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat &gt; deployment.json &lt;&lt;&#39;EOF&#39;\n{\n  &quot;application&quot;: &quot;job-portal&quot;,\n  &quot;environment&quot;: &quot;production&quot;,\n  &quot;replicas&quot;: 3,\n  &quot;status&quot;: &quot;healthy&quot;,\n  &quot;containers&quot;: [\n    {&quot;name&quot;: &quot;frontend&quot;, &quot;ready&quot;: true},\n    {&quot;name&quot;: &quot;backend&quot;, &quot;ready&quot;: true}\n  ]\n}\nEOF\n</code></pre></figure>\n<h4 id=\"theory-13-4-extract-a-value\">13.4 Extract a value</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>jq -r &#39;.status&#39; deployment.json\n</code></pre></figure>\n<p>Output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>healthy\n</code></pre></figure>\n<h4 id=\"theory-13-5-extract-nested-array-elements\">13.5 Extract nested array elements</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>jq -r &#39;.containers[].name&#39; deployment.json\n</code></pre></figure>\n<p>Output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>frontend\nbackend\n</code></pre></figure>\n<h4 id=\"theory-13-6-filter-array-records\">13.6 Filter array records</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>jq -r &#39;.containers[] | select(.ready == true) | .name&#39; deployment.json\n</code></pre></figure>\n<h4 id=\"theory-13-7-validate-a-required-field\">13.7 Validate a required field</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>jq -e &#39;.status == &quot;healthy&quot;&#39; deployment.json\n</code></pre></figure>\n<p><code>jq -e</code> provides an exit status suitable for many automated conditions.</p>\n<h4 id=\"theory-13-8-aws-cli-example\">13.8 AWS CLI example</h4><p>List EC2 instance identifiers from an AWS account where you have authorization:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>aws ec2 describe-instances \\\n  --query &#39;Reservations[].Instances[].InstanceId&#39; \\\n  --output text\n</code></pre></figure>\n<p>AWS CLI supports its own JMESPath query syntax.</p>\n<p>This can avoid passing large JSON responses through extra shell commands.</p>\n<h4 id=\"theory-13-9-kubernetes-example\">13.9 Kubernetes example</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>kubectl get pods -n default -o json |\njq -r &#39;.items[].metadata.name&#39;\n</code></pre></figure>\n<p>Kubernetes also supports JSONPath and custom-column output.</p>\n<h4 id=\"theory-13-10-tool-selection\">13.10 Tool selection</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Data format</th>\n<th>Recommended approach</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Plain line-based logs</td>\n<td><code>grep</code>, <code>awk</code>, <code>sed</code></td>\n</tr>\n<tr>\n<td>Simple delimited files</td>\n<td><code>cut</code>, <code>awk</code></td>\n</tr>\n<tr>\n<td>Complex CSV</td>\n<td>Python <code>csv</code> or standards-aware parser</td>\n</tr>\n<tr>\n<td>JSON</td>\n<td><code>jq</code></td>\n</tr>\n<tr>\n<td>YAML</td>\n<td><code>yq</code> or another validated YAML parser</td>\n</tr>\n<tr>\n<td>AWS CLI output</td>\n<td><code>--query</code> and <code>--output</code></td>\n</tr>\n<tr>\n<td>Kubernetes objects</td>\n<td><code>-o json</code>, JSONPath, <code>jq</code></td>\n</tr>\n<tr>\n<td>Large relational datasets</td>\n<td>Database queries</td>\n</tr>\n</tbody></table>\n</div>\n<p><strong>Production principle:</strong> Process data according to its actual format instead of relying on assumptions about whitespace and human-readable output.</p>\n",
+      "headings": [
+        {
+          "id": "theory-13-json-csv-and-structured-data",
+          "label": "13. JSON, CSV, and structured data",
+          "depth": 2
+        },
+        {
+          "id": "theory-13-1-why-grep-is-not-a-json-parser",
+          "label": "13.1 Why grep is not a JSON parser",
+          "depth": 3
+        },
+        {
+          "id": "theory-13-2-install-jq",
+          "label": "13.2 Install jq",
+          "depth": 3
+        },
+        {
+          "id": "theory-13-3-create-a-sample-json-file",
+          "label": "13.3 Create a sample JSON file",
+          "depth": 3
+        },
+        {
+          "id": "theory-13-4-extract-a-value",
+          "label": "13.4 Extract a value",
+          "depth": 3
+        },
+        {
+          "id": "theory-13-5-extract-nested-array-elements",
+          "label": "13.5 Extract nested array elements",
+          "depth": 3
+        },
+        {
+          "id": "theory-13-6-filter-array-records",
+          "label": "13.6 Filter array records",
+          "depth": 3
+        },
+        {
+          "id": "theory-13-7-validate-a-required-field",
+          "label": "13.7 Validate a required field",
+          "depth": 3
+        },
+        {
+          "id": "theory-13-8-aws-cli-example",
+          "label": "13.8 AWS CLI example",
+          "depth": 3
+        },
+        {
+          "id": "theory-13-9-kubernetes-example",
+          "label": "13.9 Kubernetes example",
+          "depth": 3
+        },
+        {
+          "id": "theory-13-10-tool-selection",
+          "label": "13.10 Tool selection",
+          "depth": 3
+        }
+      ]
+    },
+    "text/masterclass/chapter-14": {
+      "markdown": "## 14. Real-world project — Nginx access log analysis\n\nThis is a common DevOps troubleshooting task.\n\nSuppose a web application becomes slow and returns HTTP errors.\n\nYou need to identify:\n\n- Total requests.\n- HTTP status-code counts.\n- Top requesting IP addresses.\n- Requests returning HTTP 500.\n- Potentially suspicious request patterns.\n\n### 14.1 Sample access logs\n\nCreate:\n\n```\ncat > access.log <<'EOF'\n192.0.2.10 - - [29/Nov/2026:10:00:01 +0000] \"GET / HTTP/1.1\" 200 1200\n192.0.2.11 - - [29/Nov/2026:10:00:02 +0000] \"GET /api HTTP/1.1\" 500 300\n192.0.2.10 - - [29/Nov/2026:10:00:03 +0000] \"GET /login HTTP/1.1\" 200 800\n192.0.2.12 - - [29/Nov/2026:10:00:04 +0000] \"GET /api HTTP/1.1\" 502 200\n192.0.2.11 - - [29/Nov/2026:10:00:05 +0000] \"GET /api HTTP/1.1\" 500 300\n192.0.2.11 - - [29/Nov/2026:10:00:06 +0000] \"GET /api HTTP/1.1\" 500 300\n192.0.2.10 - - [29/Nov/2026:10:00:07 +0000] \"GET / HTTP/1.1\" 200 1200\nEOF\n```\n\nThis uses a common, simplified combined-log-like format. Actual Nginx log formats are configurable, so field positions and formats must be validated.\n\n### 14.2 Count total requests\n\n```\nwc -l < access.log\n```\n\nOutput:\n\n```\n7\n```\n\n### 14.3 Find top IP addresses\n\n```\nawk '{print $1}' access.log |\nsort |\nuniq -c |\nsort -nr\n```\n\nExpected counts:\n\n```\n3 192.0.2.11\n3 192.0.2.10\n1 192.0.2.12\n```\n\nTies may appear in different order.\n\n### 14.4 Count HTTP status codes\n\nIn this specific sample format, the status code is field 9:\n\n```\nawk '{print $9}' access.log |\nsort |\nuniq -c |\nsort -nr\n```\n\nExpected output:\n\n```\n3 500\n3 200\n1 502\n```\n\nThis field position will not work for every possible Nginx log format, especially where quoted request fields contain spaces or the log format differs.\n\n### 14.5 Find HTTP 500 responses\n\n```\nawk '$9 == 500' access.log\n```\n\n### 14.6 Find IP addresses generating HTTP 500\n\n```\nawk '$9 == 500 {print $1}' access.log |\nsort |\nuniq -c |\nsort -nr\n```\n\nOutput:\n\n```\n3 192.0.2.11\n```\n\n### 14.7 Count server errors\n\nFor this sample:\n\n```\nawk '$9 ~ /^5[0-9][0-9]$/ {count++}\n     END {print count+0}' access.log\n```\n\nOutput:\n\n```\n4\n```\n\n### 14.8 Root cause analysis\n\nFinding that one IP generated three HTTP 500 responses does not prove it caused the incident.\n\nHTTP 500 usually indicates that the server failed to process a request successfully.\n\nInvestigate:\n\n1. Nginx error logs.\n2. Application logs.\n3. Database availability.\n4. Recent deployments.\n5. Application latency and resource metrics.\n6. Whether the failures affect multiple clients.\n\nText processing should guide investigation, not replace root cause analysis.",
+      "html": "<h3 id=\"theory-14-real-world-project-nginx-access-log-analysis\">14. Real-world project — Nginx access log analysis</h3><p>This is a common DevOps troubleshooting task.</p>\n<p>Suppose a web application becomes slow and returns HTTP errors.</p>\n<p>You need to identify:</p>\n<ul>\n<li>Total requests.</li>\n<li>HTTP status-code counts.</li>\n<li>Top requesting IP addresses.</li>\n<li>Requests returning HTTP 500.</li>\n<li>Potentially suspicious request patterns.</li>\n</ul>\n<h4 id=\"theory-14-1-sample-access-logs\">14.1 Sample access logs</h4><p>Create:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat &gt; access.log &lt;&lt;&#39;EOF&#39;\n192.0.2.10 - - [29/Nov/2026:10:00:01 +0000] &quot;GET / HTTP/1.1&quot; 200 1200\n192.0.2.11 - - [29/Nov/2026:10:00:02 +0000] &quot;GET /api HTTP/1.1&quot; 500 300\n192.0.2.10 - - [29/Nov/2026:10:00:03 +0000] &quot;GET /login HTTP/1.1&quot; 200 800\n192.0.2.12 - - [29/Nov/2026:10:00:04 +0000] &quot;GET /api HTTP/1.1&quot; 502 200\n192.0.2.11 - - [29/Nov/2026:10:00:05 +0000] &quot;GET /api HTTP/1.1&quot; 500 300\n192.0.2.11 - - [29/Nov/2026:10:00:06 +0000] &quot;GET /api HTTP/1.1&quot; 500 300\n192.0.2.10 - - [29/Nov/2026:10:00:07 +0000] &quot;GET / HTTP/1.1&quot; 200 1200\nEOF\n</code></pre></figure>\n<p>This uses a common, simplified combined-log-like format. Actual Nginx log formats are configurable, so field positions and formats must be validated.</p>\n<h4 id=\"theory-14-2-count-total-requests\">14.2 Count total requests</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>wc -l &lt; access.log\n</code></pre></figure>\n<p>Output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>7\n</code></pre></figure>\n<h4 id=\"theory-14-3-find-top-ip-addresses\">14.3 Find top IP addresses</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>awk &#39;{print $1}&#39; access.log |\nsort |\nuniq -c |\nsort -nr\n</code></pre></figure>\n<p>Expected counts:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>3 192.0.2.11\n3 192.0.2.10\n1 192.0.2.12\n</code></pre></figure>\n<p>Ties may appear in different order.</p>\n<h4 id=\"theory-14-4-count-http-status-codes\">14.4 Count HTTP status codes</h4><p>In this specific sample format, the status code is field 9:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>awk &#39;{print $9}&#39; access.log |\nsort |\nuniq -c |\nsort -nr\n</code></pre></figure>\n<p>Expected output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>3 500\n3 200\n1 502\n</code></pre></figure>\n<p>This field position will not work for every possible Nginx log format, especially where quoted request fields contain spaces or the log format differs.</p>\n<h4 id=\"theory-14-5-find-http-500-responses\">14.5 Find HTTP 500 responses</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>awk &#39;$9 == 500&#39; access.log\n</code></pre></figure>\n<h4 id=\"theory-14-6-find-ip-addresses-generating-http-500\">14.6 Find IP addresses generating HTTP 500</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>awk &#39;$9 == 500 {print $1}&#39; access.log |\nsort |\nuniq -c |\nsort -nr\n</code></pre></figure>\n<p>Output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>3 192.0.2.11\n</code></pre></figure>\n<h4 id=\"theory-14-7-count-server-errors\">14.7 Count server errors</h4><p>For this sample:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>awk &#39;$9 ~ /^5[0-9][0-9]$/ {count++}\n     END {print count+0}&#39; access.log\n</code></pre></figure>\n<p>Output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>4\n</code></pre></figure>\n<h4 id=\"theory-14-8-root-cause-analysis\">14.8 Root cause analysis</h4><p>Finding that one IP generated three HTTP 500 responses does not prove it caused the incident.</p>\n<p>HTTP 500 usually indicates that the server failed to process a request successfully.</p>\n<p>Investigate:</p>\n<ol>\n<li>Nginx error logs.</li>\n<li>Application logs.</li>\n<li>Database availability.</li>\n<li>Recent deployments.</li>\n<li>Application latency and resource metrics.</li>\n<li>Whether the failures affect multiple clients.</li>\n</ol>\n<p>Text processing should guide investigation, not replace root cause analysis.</p>\n",
+      "headings": [
+        {
+          "id": "theory-14-real-world-project-nginx-access-log-analysis",
+          "label": "14. Real-world project — Nginx access log analysis",
+          "depth": 2
+        },
+        {
+          "id": "theory-14-1-sample-access-logs",
+          "label": "14.1 Sample access logs",
+          "depth": 3
+        },
+        {
+          "id": "theory-14-2-count-total-requests",
+          "label": "14.2 Count total requests",
+          "depth": 3
+        },
+        {
+          "id": "theory-14-3-find-top-ip-addresses",
+          "label": "14.3 Find top IP addresses",
+          "depth": 3
+        },
+        {
+          "id": "theory-14-4-count-http-status-codes",
+          "label": "14.4 Count HTTP status codes",
+          "depth": 3
+        },
+        {
+          "id": "theory-14-5-find-http-500-responses",
+          "label": "14.5 Find HTTP 500 responses",
+          "depth": 3
+        },
+        {
+          "id": "theory-14-6-find-ip-addresses-generating-http-500",
+          "label": "14.6 Find IP addresses generating HTTP 500",
+          "depth": 3
+        },
+        {
+          "id": "theory-14-7-count-server-errors",
+          "label": "14.7 Count server errors",
+          "depth": 3
+        },
+        {
+          "id": "theory-14-8-root-cause-analysis",
+          "label": "14.8 Root cause analysis",
+          "depth": 3
+        }
+      ]
+    },
+    "text/masterclass/chapter-15": {
+      "markdown": "## 15. Production project — Automated log analysis report\n\nBuild a Bash script that processes an application log, counts severity levels, and generates a report.\n\n### Create the script\n\n```\nnano log-report.sh\n```\n\n```\n#!/usr/bin/env bash\nset -Eeuo pipefail\n\nif (( $# != 2 )); then\n    echo \"Usage: $0 LOG_FILE REPORT_FILE\" >&2\n    exit 2\nfi\n\nLOG_FILE=\"$1\"\nREPORT_FILE=\"$2\"\n\nif [[ ! -f \"$LOG_FILE\" || ! -r \"$LOG_FILE\" ]]; then\n    echo \"ERROR: Log file unavailable\" >&2\n    exit 1\nfi\n\n# Protect files created by this script.\numask 077\n\nREPORT_DIR=\"$(dirname -- \"$REPORT_FILE\")\"\n\nif [[ ! -d \"$REPORT_DIR\" ]]; then\n    echo \"ERROR: Report directory does not exist\" >&2\n    exit 1\nfi\n\nTEMP_REPORT=\"$(mktemp \"$REPORT_DIR/.report.XXXXXXXX\")\"\n\ncleanup() {\n    rm -f -- \"$TEMP_REPORT\"\n}\n\ntrap cleanup EXIT\n\n{\n    printf 'LINUX APPLICATION LOG REPORT\\n'\n    printf 'Generated: %s\\n' \"$(date -u +%FT%TZ)\"\n    printf 'Source: %s\\n\\n' \"$LOG_FILE\"\n\n    printf 'Total records: '\n    wc -l < \"$LOG_FILE\"\n\n    printf '\\nSeverity counts:\\n'\n\n    awk '\n      $2 == \"INFO\" || $2 == \"WARNING\" || $2 == \"ERROR\" {\n          count[$2]++\n      }\n      END {\n          printf \"INFO: %d\\n\", count[\"INFO\"]\n          printf \"WARNING: %d\\n\", count[\"WARNING\"]\n          printf \"ERROR: %d\\n\", count[\"ERROR\"]\n      }\n    ' \"$LOG_FILE\"\n\n    printf '\\nRecent ERROR records:\\n'\n\n    awk '$2 == \"ERROR\"' \"$LOG_FILE\" |\n        tail -n 10\n\n} > \"$TEMP_REPORT\"\n\nmv -f -- \"$TEMP_REPORT\" \"$REPORT_FILE\"\n\nprintf 'Report created: %s\\n' \"$REPORT_FILE\"\n```\n\n### Run\n\n```\nchmod +x log-report.sh\n```\n\n```\n./log-report.sh application.log report.txt\n```\n\nInspect:\n\n```\ncat report.txt\n```\n\n### Expected report\n\n```\nLINUX APPLICATION LOG REPORT\nGenerated: 2026-11-29T...\n\nTotal records: 8\n\nSeverity counts:\nINFO: 3\nWARNING: 2\nERROR: 3\n\nRecent ERROR records:\n2026-11-29T10:01:12Z ERROR api Database timeout\n2026-11-29T10:03:40Z ERROR nginx Upstream unavailable\n2026-11-29T10:05:33Z ERROR api Connection refused\n```\n\n### What this project teaches\n\n- Input validation.\n- Exit-code handling.\n- `awk` aggregation.\n- Pipeline processing.\n- Temporary-file cleanup.\n- Restrictive output permissions.\n- Atomic replacement of a report within one filesystem.\n- Reusable command-line arguments.\n\n### Production improvements\n\nThe example assumes a simple and consistent log format.\n\nFor production deployment, add structured log support, log rotation handling, explicit time-window filtering, monitored execution, and tests for missing, corrupted, or unexpectedly formatted records.\n\nUse file locks when multiple scheduled executions could write to the same report.",
+      "html": "<h3 id=\"theory-15-production-project-automated-log-analysis-report\">15. Production project — Automated log analysis report</h3><p>Build a Bash script that processes an application log, counts severity levels, and generates a report.</p>\n<h4 id=\"theory-create-the-script\">Create the script</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>nano log-report.sh\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>#!/usr/bin/env bash\nset -Eeuo pipefail\n\nif (( $# != 2 )); then\n    echo &quot;Usage: $0 LOG_FILE REPORT_FILE&quot; &gt;&amp;2\n    exit 2\nfi\n\nLOG_FILE=&quot;$1&quot;\nREPORT_FILE=&quot;$2&quot;\n\nif [[ ! -f &quot;$LOG_FILE&quot; || ! -r &quot;$LOG_FILE&quot; ]]; then\n    echo &quot;ERROR: Log file unavailable&quot; &gt;&amp;2\n    exit 1\nfi\n\n# Protect files created by this script.\numask 077\n\nREPORT_DIR=&quot;$(dirname -- &quot;$REPORT_FILE&quot;)&quot;\n\nif [[ ! -d &quot;$REPORT_DIR&quot; ]]; then\n    echo &quot;ERROR: Report directory does not exist&quot; &gt;&amp;2\n    exit 1\nfi\n\nTEMP_REPORT=&quot;$(mktemp &quot;$REPORT_DIR/.report.XXXXXXXX&quot;)&quot;\n\ncleanup() {\n    rm -f -- &quot;$TEMP_REPORT&quot;\n}\n\ntrap cleanup EXIT\n\n{\n    printf &#39;LINUX APPLICATION LOG REPORT\\n&#39;\n    printf &#39;Generated: %s\\n&#39; &quot;$(date -u +%FT%TZ)&quot;\n    printf &#39;Source: %s\\n\\n&#39; &quot;$LOG_FILE&quot;\n\n    printf &#39;Total records: &#39;\n    wc -l &lt; &quot;$LOG_FILE&quot;\n\n    printf &#39;\\nSeverity counts:\\n&#39;\n\n    awk &#39;\n      $2 == &quot;INFO&quot; || $2 == &quot;WARNING&quot; || $2 == &quot;ERROR&quot; {\n          count[$2]++\n      }\n      END {\n          printf &quot;INFO: %d\\n&quot;, count[&quot;INFO&quot;]\n          printf &quot;WARNING: %d\\n&quot;, count[&quot;WARNING&quot;]\n          printf &quot;ERROR: %d\\n&quot;, count[&quot;ERROR&quot;]\n      }\n    &#39; &quot;$LOG_FILE&quot;\n\n    printf &#39;\\nRecent ERROR records:\\n&#39;\n\n    awk &#39;$2 == &quot;ERROR&quot;&#39; &quot;$LOG_FILE&quot; |\n        tail -n 10\n\n} &gt; &quot;$TEMP_REPORT&quot;\n\nmv -f -- &quot;$TEMP_REPORT&quot; &quot;$REPORT_FILE&quot;\n\nprintf &#39;Report created: %s\\n&#39; &quot;$REPORT_FILE&quot;\n</code></pre></figure>\n<h4 id=\"theory-run\">Run</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>chmod +x log-report.sh\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>./log-report.sh application.log report.txt\n</code></pre></figure>\n<p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat report.txt\n</code></pre></figure>\n<h4 id=\"theory-expected-report\">Expected report</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>LINUX APPLICATION LOG REPORT\nGenerated: 2026-11-29T...\n\nTotal records: 8\n\nSeverity counts:\nINFO: 3\nWARNING: 2\nERROR: 3\n\nRecent ERROR records:\n2026-11-29T10:01:12Z ERROR api Database timeout\n2026-11-29T10:03:40Z ERROR nginx Upstream unavailable\n2026-11-29T10:05:33Z ERROR api Connection refused\n</code></pre></figure>\n<h4 id=\"theory-what-this-project-teaches\">What this project teaches</h4><ul>\n<li>Input validation.</li>\n<li>Exit-code handling.</li>\n<li><code>awk</code> aggregation.</li>\n<li>Pipeline processing.</li>\n<li>Temporary-file cleanup.</li>\n<li>Restrictive output permissions.</li>\n<li>Atomic replacement of a report within one filesystem.</li>\n<li>Reusable command-line arguments.</li>\n</ul>\n<h4 id=\"theory-production-improvements\">Production improvements</h4><p>The example assumes a simple and consistent log format.</p>\n<p>For production deployment, add structured log support, log rotation handling, explicit time-window filtering, monitored execution, and tests for missing, corrupted, or unexpectedly formatted records.</p>\n<p>Use file locks when multiple scheduled executions could write to the same report.</p>\n",
+      "headings": [
+        {
+          "id": "theory-15-production-project-automated-log-analysis-report",
+          "label": "15. Production project — Automated log analysis report",
+          "depth": 2
+        },
+        {
+          "id": "theory-create-the-script",
+          "label": "Create the script",
+          "depth": 3
+        },
+        {
+          "id": "theory-run",
+          "label": "Run",
+          "depth": 3
+        },
+        {
+          "id": "theory-expected-report",
+          "label": "Expected report",
+          "depth": 3
+        },
+        {
+          "id": "theory-what-this-project-teaches",
+          "label": "What this project teaches",
+          "depth": 3
+        },
+        {
+          "id": "theory-production-improvements",
+          "label": "Production improvements",
+          "depth": 3
+        }
+      ]
+    },
+    "text/masterclass/chapter-16": {
+      "markdown": "## 16. Performance and security best practices\n\nText processing can become inefficient or dangerous when applied incorrectly.\n\n### 16.1 Avoid unnecessary processes\n\nFor a small log:\n\n```\ngrep -c 'ERROR' application.log\n```\n\nis usually simpler than:\n\n```\ngrep 'ERROR' application.log | wc -l\n```\n\nHowever, these expressions have different exit-status behavior and may differ depending on how multiple input files are handled.\n\n### 16.2 Process large files as streams\n\nAvoid loading an entire massive log into a shell variable:\n\n```\nLOG_CONTENT=\"$(cat enormous.log)\"\n```\n\nPrefer streaming tools:\n\n```\nawk '$2 == \"ERROR\"' enormous.log\n```\n\n### 16.3 Restrict the search scope\n\nInstead of scanning an entire filesystem:\n\n```\ngrep -R 'ERROR' /\n```\n\nsearch the relevant directory and file types:\n\n```\ngrep -R --include='*.log' \\\n  'ERROR' /var/log/myapp/\n```\n\n### 16.4 Set the locale deliberately\n\nSorting, character classes, and text processing can be locale-sensitive.\n\nFor deterministic byte-oriented sorting:\n\n```\nLC_ALL=C sort input.txt\n```\n\nUse the appropriate locale and encoding rules when processing international text.\n\n### 16.5 Protect sensitive logs\n\nLogs may contain:\n\n- Usernames and IP addresses.\n- Authentication details.\n- Internal hostnames.\n- API responses.\n- Tokens accidentally written by applications.\n- Personal or business data.\n\nAvoid sending raw production logs to public destinations or unapproved analytics systems.\n\nRedact sensitive fields and apply access controls before sharing reports.\n\n### 16.6 Never execute untrusted text\n\nDo not take arbitrary data extracted from a log and execute it as a shell command.\n\nAvoid constructing commands with `eval` or unsafe string interpolation.\n\nUse validated arguments, quoted expansions, and proper parsers.\n\n### 16.7 Preserve originals during investigations\n\nWhen analyzing security incidents, retain unmodified source logs and create derived reports separately.\n\nModifying evidence with `sed -i`, truncating active logs, or deleting files can make later investigation difficult.",
+      "html": "<h3 id=\"theory-16-performance-and-security-best-practices\">16. Performance and security best practices</h3><p>Text processing can become inefficient or dangerous when applied incorrectly.</p>\n<h4 id=\"theory-16-1-avoid-unnecessary-processes\">16.1 Avoid unnecessary processes</h4><p>For a small log:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>grep -c &#39;ERROR&#39; application.log\n</code></pre></figure>\n<p>is usually simpler than:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>grep &#39;ERROR&#39; application.log | wc -l\n</code></pre></figure>\n<p>However, these expressions have different exit-status behavior and may differ depending on how multiple input files are handled.</p>\n<h4 id=\"theory-16-2-process-large-files-as-streams\">16.2 Process large files as streams</h4><p>Avoid loading an entire massive log into a shell variable:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>LOG_CONTENT=&quot;$(cat enormous.log)&quot;\n</code></pre></figure>\n<p>Prefer streaming tools:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>awk &#39;$2 == &quot;ERROR&quot;&#39; enormous.log\n</code></pre></figure>\n<h4 id=\"theory-16-3-restrict-the-search-scope\">16.3 Restrict the search scope</h4><p>Instead of scanning an entire filesystem:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>grep -R &#39;ERROR&#39; /\n</code></pre></figure>\n<p>search the relevant directory and file types:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>grep -R --include=&#39;*.log&#39; \\\n  &#39;ERROR&#39; /var/log/myapp/\n</code></pre></figure>\n<h4 id=\"theory-16-4-set-the-locale-deliberately\">16.4 Set the locale deliberately</h4><p>Sorting, character classes, and text processing can be locale-sensitive.</p>\n<p>For deterministic byte-oriented sorting:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>LC_ALL=C sort input.txt\n</code></pre></figure>\n<p>Use the appropriate locale and encoding rules when processing international text.</p>\n<h4 id=\"theory-16-5-protect-sensitive-logs\">16.5 Protect sensitive logs</h4><p>Logs may contain:</p>\n<ul>\n<li>Usernames and IP addresses.</li>\n<li>Authentication details.</li>\n<li>Internal hostnames.</li>\n<li>API responses.</li>\n<li>Tokens accidentally written by applications.</li>\n<li>Personal or business data.</li>\n</ul>\n<p>Avoid sending raw production logs to public destinations or unapproved analytics systems.</p>\n<p>Redact sensitive fields and apply access controls before sharing reports.</p>\n<h4 id=\"theory-16-6-never-execute-untrusted-text\">16.6 Never execute untrusted text</h4><p>Do not take arbitrary data extracted from a log and execute it as a shell command.</p>\n<p>Avoid constructing commands with <code>eval</code> or unsafe string interpolation.</p>\n<p>Use validated arguments, quoted expansions, and proper parsers.</p>\n<h4 id=\"theory-16-7-preserve-originals-during-investigations\">16.7 Preserve originals during investigations</h4><p>When analyzing security incidents, retain unmodified source logs and create derived reports separately.</p>\n<p>Modifying evidence with <code>sed -i</code>, truncating active logs, or deleting files can make later investigation difficult.</p>\n",
+      "headings": [
+        {
+          "id": "theory-16-performance-and-security-best-practices",
+          "label": "16. Performance and security best practices",
+          "depth": 2
+        },
+        {
+          "id": "theory-16-1-avoid-unnecessary-processes",
+          "label": "16.1 Avoid unnecessary processes",
+          "depth": 3
+        },
+        {
+          "id": "theory-16-2-process-large-files-as-streams",
+          "label": "16.2 Process large files as streams",
+          "depth": 3
+        },
+        {
+          "id": "theory-16-3-restrict-the-search-scope",
+          "label": "16.3 Restrict the search scope",
+          "depth": 3
+        },
+        {
+          "id": "theory-16-4-set-the-locale-deliberately",
+          "label": "16.4 Set the locale deliberately",
+          "depth": 3
+        },
+        {
+          "id": "theory-16-5-protect-sensitive-logs",
+          "label": "16.5 Protect sensitive logs",
+          "depth": 3
+        },
+        {
+          "id": "theory-16-6-never-execute-untrusted-text",
+          "label": "16.6 Never execute untrusted text",
+          "depth": 3
+        },
+        {
+          "id": "theory-16-7-preserve-originals-during-investigations",
+          "label": "16.7 Preserve originals during investigations",
+          "depth": 3
+        }
+      ]
+    },
+    "text/masterclass/chapter-17": {
+      "markdown": "## 17. Common troubleshooting problems\n\n| Problem                                  | Likely reason                                | Diagnostic approach                    |\n| ---------------------------------------- | -------------------------------------------- | -------------------------------------- |\n| `grep` finds nothing                     | Case mismatch, wrong file, no matching lines | Inspect sample records and exit status |\n| `awk` extracts wrong field               | Input delimiter or format differs            | Inspect raw records and `NF`           |\n| `sed` changes too much                   | Pattern is too broad                         | Preview without `-i`                   |\n| `uniq` doesn't remove duplicates         | Input not sorted or duplicates not adjacent  | `sort` before `uniq`                   |\n| CSV parsing breaks                       | Quoted commas or newlines                    | Use a proper CSV parser                |\n| Script works locally but not in cron     | PATH, permissions, working directory         | Use absolute paths and check logs      |\n| Pipeline reports success despite failure | No `pipefail`                                | Inspect command statuses               |\n| Filenames break a loop                   | Whitespace-based splitting                   | Use NUL-delimited processing           |\n| Wrong sort order                         | Alphabetical vs numeric sorting              | Use `sort -n` or `sort -k`             |\n| JSON parsing breaks                      | Using plain-text tools on structured data    | Use `jq`                               |\n| Large job is too slow                    | Too many passes or excessive sorting         | Stream, filter early, benchmark        |\n| Text looks corrupted                     | Encoding or line-ending mismatch             | Inspect using `file`, `od`, locale     |\n\n### Troubleshooting process\n\nWhen a text-processing pipeline produces incorrect output:\n\n1. Inspect several raw input records.\n2. Confirm encoding, delimiters, and record structure.\n3. Test each pipeline stage separately.\n4. Check exit codes and stderr.\n5. Validate results against a small manually verified sample.\n6. Test missing and malformed inputs.\n7. Re-run against a larger sample.\n8. Automate the validated process.",
+      "html": "<h3 id=\"theory-17-common-troubleshooting-problems\">17. Common troubleshooting problems</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Problem</th>\n<th>Likely reason</th>\n<th>Diagnostic approach</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>grep</code> finds nothing</td>\n<td>Case mismatch, wrong file, no matching lines</td>\n<td>Inspect sample records and exit status</td>\n</tr>\n<tr>\n<td><code>awk</code> extracts wrong field</td>\n<td>Input delimiter or format differs</td>\n<td>Inspect raw records and <code>NF</code></td>\n</tr>\n<tr>\n<td><code>sed</code> changes too much</td>\n<td>Pattern is too broad</td>\n<td>Preview without <code>-i</code></td>\n</tr>\n<tr>\n<td><code>uniq</code> doesn&#39;t remove duplicates</td>\n<td>Input not sorted or duplicates not adjacent</td>\n<td><code>sort</code> before <code>uniq</code></td>\n</tr>\n<tr>\n<td>CSV parsing breaks</td>\n<td>Quoted commas or newlines</td>\n<td>Use a proper CSV parser</td>\n</tr>\n<tr>\n<td>Script works locally but not in cron</td>\n<td>PATH, permissions, working directory</td>\n<td>Use absolute paths and check logs</td>\n</tr>\n<tr>\n<td>Pipeline reports success despite failure</td>\n<td>No <code>pipefail</code></td>\n<td>Inspect command statuses</td>\n</tr>\n<tr>\n<td>Filenames break a loop</td>\n<td>Whitespace-based splitting</td>\n<td>Use NUL-delimited processing</td>\n</tr>\n<tr>\n<td>Wrong sort order</td>\n<td>Alphabetical vs numeric sorting</td>\n<td>Use <code>sort -n</code> or <code>sort -k</code></td>\n</tr>\n<tr>\n<td>JSON parsing breaks</td>\n<td>Using plain-text tools on structured data</td>\n<td>Use <code>jq</code></td>\n</tr>\n<tr>\n<td>Large job is too slow</td>\n<td>Too many passes or excessive sorting</td>\n<td>Stream, filter early, benchmark</td>\n</tr>\n<tr>\n<td>Text looks corrupted</td>\n<td>Encoding or line-ending mismatch</td>\n<td>Inspect using <code>file</code>, <code>od</code>, locale</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-troubleshooting-process\">Troubleshooting process</h4><p>When a text-processing pipeline produces incorrect output:</p>\n<ol>\n<li>Inspect several raw input records.</li>\n<li>Confirm encoding, delimiters, and record structure.</li>\n<li>Test each pipeline stage separately.</li>\n<li>Check exit codes and stderr.</li>\n<li>Validate results against a small manually verified sample.</li>\n<li>Test missing and malformed inputs.</li>\n<li>Re-run against a larger sample.</li>\n<li>Automate the validated process.</li>\n</ol>\n",
+      "headings": [
+        {
+          "id": "theory-17-common-troubleshooting-problems",
+          "label": "17. Common troubleshooting problems",
+          "depth": 2
+        },
+        {
+          "id": "theory-troubleshooting-process",
+          "label": "Troubleshooting process",
+          "depth": 3
+        }
+      ]
+    },
+    "text/masterclass/chapter-18": {
+      "markdown": "## 18. Hands-on text-processing labs\n\n### Lab 1 — File inspection\n\n- Create sample logs and CSV files\n- Use cat and less\n- Display first and last lines\n- Follow a changing log\n- Count lines, bytes and words\n\n### Lab 2 — grep\n\n- Search ERROR records\n- Use case-insensitive search\n- Find multiple patterns\n- Display context around matches\n- Distinguish no-match from read errors\n\n### Lab 3 — Regular expressions\n\n- Match beginning and end of lines\n- Use character classes\n- Use grouping and alternation\n- Match repeated patterns\n- Compare literal matching with regex\n\n### Lab 4 — sed\n\n- Replace a test configuration value\n- Replace every match on a line\n- Print selected line ranges\n- Filter unwanted records\n- Test safe in-place editing with backups\n\n### Lab 5 — awk\n\n- Extract fields from logs\n- Count records by severity\n- Filter CSV records numerically\n- Calculate average CPU\n- Generate a grouped report\n\n### Lab 6 — Sorting and aggregation\n\n- Sort text and numbers\n- Sort using a selected field\n- Remove adjacent duplicates\n- Count occurrences using uniq\n- Identify top-N results\n\n### Lab 7 — Files and streams\n\n- Use cut and tr\n- Combine files using paste\n- Locate log files using find\n- Use NUL-delimited xargs\n- Practice safe pipeline redirection\n\n### Lab 8 — Structured data\n\n- Install jq\n- Extract JSON fields\n- Filter JSON arrays\n- Query AWS CLI output where authorized\n- Query Kubernetes resources in a lab\n\n### Lab 9 — Production log analysis\n\n- Count Nginx HTTP status codes\n- Find top requesting IPs\n- Identify server errors\n- Compare error patterns with application logs\n- Write a root-cause-analysis report\n\n### Lab 10 — Automation capstone\n\n- Build a parameterized log-report script\n- Implement error handling\n- Create temporary files safely\n- Automate a daily report\n- Validate output and failure scenarios",
+      "html": "<h3 id=\"theory-18-hands-on-text-processing-labs\">18. Hands-on text-processing labs</h3><h4 id=\"theory-lab-1-file-inspection\">Lab 1 — File inspection</h4><ul>\n<li>Create sample logs and CSV files</li>\n<li>Use cat and less</li>\n<li>Display first and last lines</li>\n<li>Follow a changing log</li>\n<li>Count lines, bytes and words</li>\n</ul>\n<h4 id=\"theory-lab-2-grep\">Lab 2 — grep</h4><ul>\n<li>Search ERROR records</li>\n<li>Use case-insensitive search</li>\n<li>Find multiple patterns</li>\n<li>Display context around matches</li>\n<li>Distinguish no-match from read errors</li>\n</ul>\n<h4 id=\"theory-lab-3-regular-expressions\">Lab 3 — Regular expressions</h4><ul>\n<li>Match beginning and end of lines</li>\n<li>Use character classes</li>\n<li>Use grouping and alternation</li>\n<li>Match repeated patterns</li>\n<li>Compare literal matching with regex</li>\n</ul>\n<h4 id=\"theory-lab-4-sed\">Lab 4 — sed</h4><ul>\n<li>Replace a test configuration value</li>\n<li>Replace every match on a line</li>\n<li>Print selected line ranges</li>\n<li>Filter unwanted records</li>\n<li>Test safe in-place editing with backups</li>\n</ul>\n<h4 id=\"theory-lab-5-awk\">Lab 5 — awk</h4><ul>\n<li>Extract fields from logs</li>\n<li>Count records by severity</li>\n<li>Filter CSV records numerically</li>\n<li>Calculate average CPU</li>\n<li>Generate a grouped report</li>\n</ul>\n<h4 id=\"theory-lab-6-sorting-and-aggregation\">Lab 6 — Sorting and aggregation</h4><ul>\n<li>Sort text and numbers</li>\n<li>Sort using a selected field</li>\n<li>Remove adjacent duplicates</li>\n<li>Count occurrences using uniq</li>\n<li>Identify top-N results</li>\n</ul>\n<h4 id=\"theory-lab-7-files-and-streams\">Lab 7 — Files and streams</h4><ul>\n<li>Use cut and tr</li>\n<li>Combine files using paste</li>\n<li>Locate log files using find</li>\n<li>Use NUL-delimited xargs</li>\n<li>Practice safe pipeline redirection</li>\n</ul>\n<h4 id=\"theory-lab-8-structured-data\">Lab 8 — Structured data</h4><ul>\n<li>Install jq</li>\n<li>Extract JSON fields</li>\n<li>Filter JSON arrays</li>\n<li>Query AWS CLI output where authorized</li>\n<li>Query Kubernetes resources in a lab</li>\n</ul>\n<h4 id=\"theory-lab-9-production-log-analysis\">Lab 9 — Production log analysis</h4><ul>\n<li>Count Nginx HTTP status codes</li>\n<li>Find top requesting IPs</li>\n<li>Identify server errors</li>\n<li>Compare error patterns with application logs</li>\n<li>Write a root-cause-analysis report</li>\n</ul>\n<h4 id=\"theory-lab-10-automation-capstone\">Lab 10 — Automation capstone</h4><ul>\n<li>Build a parameterized log-report script</li>\n<li>Implement error handling</li>\n<li>Create temporary files safely</li>\n<li>Automate a daily report</li>\n<li>Validate output and failure scenarios</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-18-hands-on-text-processing-labs",
+          "label": "18. Hands-on text-processing labs",
+          "depth": 2
+        },
+        {
+          "id": "theory-lab-1-file-inspection",
+          "label": "Lab 1 — File inspection",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-2-grep",
+          "label": "Lab 2 — grep",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-3-regular-expressions",
+          "label": "Lab 3 — Regular expressions",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-4-sed",
+          "label": "Lab 4 — sed",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-5-awk",
+          "label": "Lab 5 — awk",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-6-sorting-and-aggregation",
+          "label": "Lab 6 — Sorting and aggregation",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-7-files-and-streams",
+          "label": "Lab 7 — Files and streams",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-8-structured-data",
+          "label": "Lab 8 — Structured data",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-9-production-log-analysis",
+          "label": "Lab 9 — Production log analysis",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-10-automation-capstone",
+          "label": "Lab 10 — Automation capstone",
+          "depth": 3
+        }
+      ]
+    },
+    "text/masterclass/chapter-19": {
+      "markdown": "## 19. Text processing interview questions\n\nUse these questions to review the preceding chapters.\n\n1. What is text processing in Linux?\n\n2. What is the difference between stdin, stdout and stderr?\n\n3. What is the difference between cat and less?\n\n4. What is the difference between tail -f and tail -F?\n\n5. What is grep?\n\n6. What is grep -E?\n\n7. What is grep -F?\n\n8. What is the difference between grep and awk?\n\n9. What is sed?\n\n10. What does sed -i do?\n\n11. What is awk $1?\n\n12. What are NR and NF in awk?\n\n13. What is an awk associative array?\n\n14. What is the difference between cut and awk?\n\n15. Why is sort commonly used before uniq?\n\n16. What does sort -nr do?\n\n17. What does wc -l do?\n\n18. What is the difference between > and >>?\n\n19. What is a pipeline?\n\n20. What is pipefail?\n\n21. Why use find -print0 and xargs -0?\n\n22. Why shouldn't you parse JSON using grep?\n\n23. What is jq?\n\n24. How would you find the most frequent HTTP status code?\n\n25. How would you investigate increasing HTTP 500 errors?\n\n26. How do you process extremely large log files efficiently?\n\n27. Why should production logs be treated as sensitive?",
+      "html": "<h3 id=\"theory-19-text-processing-interview-questions\">19. Text processing interview questions</h3><p>Use these questions to review the preceding chapters.</p>\n<ol>\n<li><p>What is text processing in Linux?</p>\n</li>\n<li><p>What is the difference between stdin, stdout and stderr?</p>\n</li>\n<li><p>What is the difference between cat and less?</p>\n</li>\n<li><p>What is the difference between tail -f and tail -F?</p>\n</li>\n<li><p>What is grep?</p>\n</li>\n<li><p>What is grep -E?</p>\n</li>\n<li><p>What is grep -F?</p>\n</li>\n<li><p>What is the difference between grep and awk?</p>\n</li>\n<li><p>What is sed?</p>\n</li>\n<li><p>What does sed -i do?</p>\n</li>\n<li><p>What is awk $1?</p>\n</li>\n<li><p>What are NR and NF in awk?</p>\n</li>\n<li><p>What is an awk associative array?</p>\n</li>\n<li><p>What is the difference between cut and awk?</p>\n</li>\n<li><p>Why is sort commonly used before uniq?</p>\n</li>\n<li><p>What does sort -nr do?</p>\n</li>\n<li><p>What does wc -l do?</p>\n</li>\n<li><p>What is the difference between &gt; and &gt;&gt;?</p>\n</li>\n<li><p>What is a pipeline?</p>\n</li>\n<li><p>What is pipefail?</p>\n</li>\n<li><p>Why use find -print0 and xargs -0?</p>\n</li>\n<li><p>Why shouldn&#39;t you parse JSON using grep?</p>\n</li>\n<li><p>What is jq?</p>\n</li>\n<li><p>How would you find the most frequent HTTP status code?</p>\n</li>\n<li><p>How would you investigate increasing HTTP 500 errors?</p>\n</li>\n<li><p>How do you process extremely large log files efficiently?</p>\n</li>\n<li><p>Why should production logs be treated as sensitive?</p>\n</li>\n</ol>\n",
+      "headings": [
+        {
+          "id": "theory-19-text-processing-interview-questions",
+          "label": "19. Text processing interview questions",
+          "depth": 2
+        }
+      ]
+    },
+    "text/masterclass/chapter-20": {
+      "markdown": "## 20. Essential text-processing command reference\n\n| Command      | Purpose                          |\n| ------------ | -------------------------------- |\n| `cat`        | Display file contents            |\n| `less`       | Read large files interactively   |\n| `head`       | First lines                      |\n| `tail`       | Last lines                       |\n| `tail -F`    | Follow filename across rotation  |\n| `wc`         | Count lines, words or bytes      |\n| `grep`       | Search text                      |\n| `grep -E`    | Extended regex                   |\n| `grep -F`    | Literal search                   |\n| `sed`        | Stream transformations           |\n| `awk`        | Field processing and aggregation |\n| `cut`        | Extract fields or characters     |\n| `sort`       | Sort records                     |\n| `uniq`       | Count/remove adjacent duplicates |\n| `tr`         | Character translation/deletion   |\n| `paste`      | Combine files side by side       |\n| `join`       | Join records using matching keys |\n| `find`       | Locate files                     |\n| `xargs`      | Build command arguments          |\n| `tee`        | Display and save output          |\n| `file`       | Identify file type               |\n| `jq`         | Parse and transform JSON         |\n| `journalctl` | Query systemd journal records    |\n| `zgrep`      | Search compressed log files      |",
+      "html": "<h3 id=\"theory-20-essential-text-processing-command-reference\">20. Essential text-processing command reference</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Command</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>cat</code></td>\n<td>Display file contents</td>\n</tr>\n<tr>\n<td><code>less</code></td>\n<td>Read large files interactively</td>\n</tr>\n<tr>\n<td><code>head</code></td>\n<td>First lines</td>\n</tr>\n<tr>\n<td><code>tail</code></td>\n<td>Last lines</td>\n</tr>\n<tr>\n<td><code>tail -F</code></td>\n<td>Follow filename across rotation</td>\n</tr>\n<tr>\n<td><code>wc</code></td>\n<td>Count lines, words or bytes</td>\n</tr>\n<tr>\n<td><code>grep</code></td>\n<td>Search text</td>\n</tr>\n<tr>\n<td><code>grep -E</code></td>\n<td>Extended regex</td>\n</tr>\n<tr>\n<td><code>grep -F</code></td>\n<td>Literal search</td>\n</tr>\n<tr>\n<td><code>sed</code></td>\n<td>Stream transformations</td>\n</tr>\n<tr>\n<td><code>awk</code></td>\n<td>Field processing and aggregation</td>\n</tr>\n<tr>\n<td><code>cut</code></td>\n<td>Extract fields or characters</td>\n</tr>\n<tr>\n<td><code>sort</code></td>\n<td>Sort records</td>\n</tr>\n<tr>\n<td><code>uniq</code></td>\n<td>Count/remove adjacent duplicates</td>\n</tr>\n<tr>\n<td><code>tr</code></td>\n<td>Character translation/deletion</td>\n</tr>\n<tr>\n<td><code>paste</code></td>\n<td>Combine files side by side</td>\n</tr>\n<tr>\n<td><code>join</code></td>\n<td>Join records using matching keys</td>\n</tr>\n<tr>\n<td><code>find</code></td>\n<td>Locate files</td>\n</tr>\n<tr>\n<td><code>xargs</code></td>\n<td>Build command arguments</td>\n</tr>\n<tr>\n<td><code>tee</code></td>\n<td>Display and save output</td>\n</tr>\n<tr>\n<td><code>file</code></td>\n<td>Identify file type</td>\n</tr>\n<tr>\n<td><code>jq</code></td>\n<td>Parse and transform JSON</td>\n</tr>\n<tr>\n<td><code>journalctl</code></td>\n<td>Query systemd journal records</td>\n</tr>\n<tr>\n<td><code>zgrep</code></td>\n<td>Search compressed log files</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-20-essential-text-processing-command-reference",
+          "label": "20. Essential text-processing command reference",
+          "depth": 2
+        }
+      ]
+    },
+    "text/masterclass/chapter-21": {
+      "markdown": "## 21. Final capstone — Production Linux Log Analytics Toolkit\n\n### Project objective\n\nBuild a reusable Linux text-processing toolkit for monitoring and investigating an EC2-hosted application.\n\n### Recommended repository structure\n\n```\nlinux-log-analytics/\n├── sample-data/\n│   ├── application.log\n│   ├── access.log\n│   ├── servers.csv\n│   └── deployment.json\n├── scripts/\n│   ├── count-errors.sh\n│   ├── http-status-report.sh\n│   ├── top-ips.sh\n│   ├── disk-report.sh\n│   └── service-summary.sh\n├── tests/\n├── reports/\n├── .github/\n│   └── workflows/\n│       └── validate.yml\n└── README.md\n```\n\n### Required project features\n\n1. Accept log paths and time ranges as inputs.\n2. Validate missing or unreadable files.\n3. Count ERROR and WARNING events.\n4. Calculate HTTP status-code distributions.\n5. Identify top request sources.\n6. Extract and summarize application errors.\n7. Support simple CSV and structured JSON inputs.\n8. Produce timestamped reports.\n9. Handle malformed input gracefully.\n10. Avoid modifying the original logs.\n11. Run syntax and static-analysis checks in CI.\n12. Provide repeatable tests using sample data.\n13. Schedule report generation with cron or systemd.\n14. Restrict access to sensitive reports.\n15. Document how the toolkit supports production incident response.\n\n### Success criteria\n\nYou have mastered this module when you can inspect an unfamiliar log format, select the appropriate processing tool, construct an accurate pipeline, validate the output, handle failures and edge cases, and turn the process into reusable automation.\n\n**Key engineering principle:** The goal of Linux text processing is not to memorize commands. It is to transform raw operating-system and application data into trustworthy information that supports engineering decisions.\n\n**Next module: Module 26 — Linux Troubleshooting & Incident Response** — combining all previous Linux administration skills to diagnose real production failures through a structured root-cause-analysis methodology.",
+      "html": "<h3 id=\"theory-21-final-capstone-production-linux-log-analytics-toolkit\">21. Final capstone — Production Linux Log Analytics Toolkit</h3><h4 id=\"theory-project-objective\">Project objective</h4><p>Build a reusable Linux text-processing toolkit for monitoring and investigating an EC2-hosted application.</p>\n<h4 id=\"theory-recommended-repository-structure\">Recommended repository structure</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>linux-log-analytics/\n├── sample-data/\n│   ├── application.log\n│   ├── access.log\n│   ├── servers.csv\n│   └── deployment.json\n├── scripts/\n│   ├── count-errors.sh\n│   ├── http-status-report.sh\n│   ├── top-ips.sh\n│   ├── disk-report.sh\n│   └── service-summary.sh\n├── tests/\n├── reports/\n├── .github/\n│   └── workflows/\n│       └── validate.yml\n└── README.md\n</code></pre></figure>\n<h4 id=\"theory-required-project-features\">Required project features</h4><ol>\n<li>Accept log paths and time ranges as inputs.</li>\n<li>Validate missing or unreadable files.</li>\n<li>Count ERROR and WARNING events.</li>\n<li>Calculate HTTP status-code distributions.</li>\n<li>Identify top request sources.</li>\n<li>Extract and summarize application errors.</li>\n<li>Support simple CSV and structured JSON inputs.</li>\n<li>Produce timestamped reports.</li>\n<li>Handle malformed input gracefully.</li>\n<li>Avoid modifying the original logs.</li>\n<li>Run syntax and static-analysis checks in CI.</li>\n<li>Provide repeatable tests using sample data.</li>\n<li>Schedule report generation with cron or systemd.</li>\n<li>Restrict access to sensitive reports.</li>\n<li>Document how the toolkit supports production incident response.</li>\n</ol>\n<h4 id=\"theory-success-criteria\">Success criteria</h4><p>You have mastered this module when you can inspect an unfamiliar log format, select the appropriate processing tool, construct an accurate pipeline, validate the output, handle failures and edge cases, and turn the process into reusable automation.</p>\n<p><strong>Key engineering principle:</strong> The goal of Linux text processing is not to memorize commands. It is to transform raw operating-system and application data into trustworthy information that supports engineering decisions.</p>\n<p><strong>Next module: Module 26 — Linux Troubleshooting &amp; Incident Response</strong> — combining all previous Linux administration skills to diagnose real production failures through a structured root-cause-analysis methodology.</p>\n",
+      "headings": [
+        {
+          "id": "theory-21-final-capstone-production-linux-log-analytics-toolkit",
+          "label": "21. Final capstone — Production Linux Log Analytics Toolkit",
+          "depth": 2
+        },
+        {
+          "id": "theory-project-objective",
+          "label": "Project objective",
+          "depth": 3
+        },
+        {
+          "id": "theory-recommended-repository-structure",
+          "label": "Recommended repository structure",
+          "depth": 3
+        },
+        {
+          "id": "theory-required-project-features",
+          "label": "Required project features",
+          "depth": 3
+        },
+        {
+          "id": "theory-success-criteria",
+          "label": "Success criteria",
+          "depth": 3
+        }
+      ]
+    }
+  }
+}

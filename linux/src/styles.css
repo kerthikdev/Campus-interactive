@@ -30,6 +30,13 @@
   --drop: var(--ink);
   --shadow-card: inset 0 1px 0 #ffffffa6, 0 1px 0 #503c230f, 0 10px 22px -16px #503c2359;
   --radius: 12px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --type-label: 11px;
+  --type-body: 13px;
+  --control-size: 28px;
   --font: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* diagram faces: top / left / right */
@@ -209,7 +216,7 @@ kbd { font-size: 10px; color: var(--muted); }
 .chapter.is-open .chev { transform: rotate(90deg); }
 .folder { color: var(--folder); display: grid; }
 .folder .ico { fill: var(--folder); stroke: color-mix(in srgb, var(--folder) 70%, #000); stroke-width: 1.3; }
-.chapter__name { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chapter__name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .chapter__count { font-size: 10.5px; color: var(--muted); }
 .chapter__lessons { list-style: none; margin: 2px 0 6px 21px; padding: 0 0 0 12px; border-left: 1px solid var(--line-strong); display: none; }
 .chapter.is-open .chapter__lessons { display: block; }
@@ -290,7 +297,7 @@ h1 { margin: 2px 0 4px; font-size: 27px; line-height: 1.2; font-weight: 800; let
   display: flex; flex-direction: column;
   transition: background 0.3s, border-color 0.3s;
 }
-.metric__label { display: flex; align-items: center; gap: 4px; font-size: 8.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); white-space: nowrap; }
+.metric__label { display: flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); white-space: nowrap; }
 .metric__value { font-size: 13px; font-weight: 700; overflow-wrap: anywhere; }
 .stage--landscape .metric__value {
   white-space: nowrap; text-overflow: ellipsis; overflow: hidden;
@@ -563,7 +570,7 @@ h1 { margin: 2px 0 4px; font-size: 27px; line-height: 1.2; font-weight: 800; let
 .tag {
   height: 20px; padding: 0 8px; display: inline-flex; align-items: center;
   border: 1.5px solid var(--ink); border-radius: 999px;
-  font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
   box-shadow: 1px 1.5px 0 var(--drop);
 }
 .tag--problem { background: var(--red); color: var(--red-ink); border-color: var(--red-ink); box-shadow: 1px 1.5px 0 var(--red-ink); }
@@ -597,12 +604,12 @@ h1 { margin: 2px 0 4px; font-size: 27px; line-height: 1.2; font-weight: 800; let
 }
 :is(.service-state-table, .package-tool-table, .disk-tool-table, .filesystem-table) :is(th, td) { padding: 4px 6px; border-bottom: 1px solid var(--violet-line); }
 :is(.service-state-table, .package-tool-table, .disk-tool-table, .filesystem-table) tr:last-child td { border-bottom: 0; }
-.callout .eyebrow { font-size: 9px; color: var(--muted); }
+.callout .eyebrow { font-size: 10px; color: var(--muted); }
 .callout__icon { width: 26px; height: 26px; flex-shrink: 0; display: grid; place-items: center; border: 1.5px solid var(--edge); border-radius: 7px; background: var(--sheet); }
 .callout--tip { background: color-mix(in srgb, var(--green) 45%, var(--card)); border-color: var(--green-2); }
 .callout--warn { background: color-mix(in srgb, var(--red) 55%, var(--card)); border-color: var(--red-line); }
 .callout--warn .callout__icon { color: var(--red-ink); border-color: var(--red-ink); }
-.changes__title { display: block; margin: 4px 0 6px; font-size: 9.5px; color: var(--muted); }
+.changes__title { display: block; margin: 4px 0 6px; font-size: 10px; color: var(--muted); }
 .changes { list-style: none; margin: 0; padding: 0; font-size: 11px; }
 .changes li { display: flex; align-items: center; gap: 8px; padding: 2px 0; }
 .op { width: 16px; height: 16px; display: grid; place-items: center; border-radius: 4px; font-size: 10px; flex-shrink: 0; }
@@ -615,7 +622,7 @@ h1 { margin: 2px 0 4px; font-size: 27px; line-height: 1.2; font-weight: 800; let
   min-width: 0; white-space: normal; text-align: left;
 }
 .main--canvas:has(:is([data-metric="service"], [data-metric="package"])) .guide__nav .btn--primary svg { flex-shrink: 0; }
-.hints { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 10px; font-size: 9.5px; color: var(--muted); }
+.hints { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 10px; font-size: 10px; color: var(--muted); }
 .hints kbd { padding: 0 4px; }
 .learn-card { padding: 14px 16px; flex-shrink: 0; }
 .learn-card summary { cursor: pointer; }
@@ -626,19 +633,11 @@ h1 { margin: 2px 0 4px; font-size: 27px; line-height: 1.2; font-weight: 800; let
 
 /* ============================================================ other views */
 .other-view { grid-column: 2 / 4; }
-.placeholder-grid, .cheats { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; padding: 6px 15px; }
+.placeholder-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; padding: 6px 15px; }
 .placeholder { padding: 20px; }
 .placeholder h3 { margin: 12px 0 6px; font-size: 14px; }
 .placeholder p { margin: 0; color: var(--muted); font-size: 12px; }
 .placeholder__icon { width: 40px; height: 40px; display: grid; place-items: center; border: 1.5px solid var(--ink); border-radius: 10px; background: var(--green); box-shadow: 1.5px 2.5px 0 var(--drop); }
-.cheat { padding: 16px; }
-.cheat dl { margin: 10px 0 0; }
-.cheat dl div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px dashed var(--line); font-size: 11.5px; }
-.cheat dt { color: var(--ink-2); }
-.cheat dd { margin: 0; font-weight: 700; text-align: right; }
-
-.cheat__head { display: flex; justify-content: space-between; align-items: center; }
-
 /* ============================================================ practice */
 .quiz-bar { display: flex; align-items: center; gap: 12px; padding: 0 15px; }
 .progress-track { flex: 1; height: 8px; border-radius: 99px; background: var(--line-soft); border: 1px solid var(--line); overflow: hidden; }
@@ -828,7 +827,7 @@ h1 { margin: 2px 0 4px; font-size: 27px; line-height: 1.2; font-weight: 800; let
 .logo--term .lt-cursor { stroke: #fde3a7; stroke-width: 2.6; stroke-linecap: round; }
 .topic-num {
   display: inline-grid; place-items: center; min-width: 19px; height: 17px; margin-right: 6px; padding: 0 3px;
-  border-radius: 5px; background: var(--card-2); border: 1px solid var(--line); font-size: 9.5px; font-style: normal; color: var(--muted);
+  border-radius: 5px; background: var(--card-2); border: 1px solid var(--line); font-size: 10px; font-style: normal; color: var(--muted);
 }
 .lesson-link.is-active .topic-num { background: var(--sheet); color: var(--ink); border-color: var(--ink); }
 .lesson-link span { display: flex; align-items: center; }
@@ -1271,3 +1270,73 @@ h1 { margin: 2px 0 4px; font-size: 27px; line-height: 1.2; font-weight: 800; let
 .lesson-scene:has(.stage__svg.is-suspended) .term-line::after {
   animation-play-state: paused;
 }
+
+/* Interface controls share a minimum hit area across course views. */
+:where(button, a, input, select, summary, textarea):focus-visible {
+  outline: 2px solid var(--green-ink);
+  outline-offset: 2px;
+}
+@media (pointer: coarse) {
+  #app :is(.btn--sm, .icon-btn, .tab) { position: relative; }
+  #app :is(.btn--sm, .icon-btn, .tab)::after {
+    content: ''; position: absolute; inset-inline: 0; top: 50%; height: 40px; transform: translateY(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.btn, .sidebar, .chev, .progress-track i, .modal) { transition: none; animation: none; }
+}
+
+@media (min-width: 1200px) {
+  body.view-practice:not(.view-theory, .view-practice-workspace) #app .sidebar { display: flex; }
+  body.view-practice:not(.view-theory, .view-practice-workspace) #app .other-view { grid-column: 2 / -1; }
+}
+
+.section-next { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-block: var(--space-2); }
+.main--canvas .guide__body { flex: 0 0 auto; overflow: visible; }
+@media (min-width: 900px) {
+  .main--canvas .lesson-side { overflow-y: auto; scrollbar-gutter: stable; }
+  .main--canvas .guide, .main--canvas .guide__card { flex: 0 0 auto; }
+  .main--canvas .learn-card { max-height: none; overflow: visible; }
+}
+
+#app .practice-project__rail {
+  position: sticky; top: 0; z-index: 2; display: flex; align-items: center;
+  justify-content: space-between; flex-wrap: wrap; gap: var(--space-2);
+  background: var(--card); border-block: 1px solid var(--line); padding: var(--space-2) 0;
+}
+#app .practice-project__rail nav { display: flex; gap: var(--space-1); }
+#app .practice-project__rail .practice-project__meter { margin: 0; }
+.practice-project--guided [data-requirement] { scroll-margin-top: 120px; }
+
+.practice-quiz-progress { width: 100%; height: 9px; margin-block: var(--space-2) var(--space-4); accent-color: var(--green-ink); }
+
+.results .results__group { color: var(--muted); font-weight: 700; cursor: default; padding-block: var(--space-1); }
+.results .results__group:hover { background: none; }
+.play-help div { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+#app #term-input { min-width: 0; }
+
+@media (min-width: 1150px) {
+  #app .practice-project--guided .practice-project__main {
+    display: grid; grid-template-columns: minmax(200px, .75fr) minmax(0, 1.25fr);
+    align-items: start; gap: var(--space-4);
+  }
+  #app .practice-project__setup { position: sticky; top: 66px; }
+}
+
+.has-section-mode .practice-toolbar { display: none; }
+.has-section-mode .theory-toolbar:empty { display: none; }
+.has-section-mode .practice-shell:has(.theory-toolbar__tools:empty) > .theory-toolbar { display: none; }
+#app .lab-guide__tabs button { min-height: 32px; }
+
+@media (min-width: 960px) {
+  .main--canvas .guide__nav { order: -1; margin: 0 0 9px; }
+}
+.lab-layout:has(.lab-catalog:not([open])) { grid-template-columns: minmax(0, 1fr); }
+.lab-layout:has(.lab-catalog:not([open])) .lab-catalog { position: static; }
+
+body:is(.view-theory, .view-cheats, .view-practice-workspace, .view-playground) #app .other-view { grid-column: 1 / -1; }
+@media (max-width: 959px) {
+  body:is(.view-theory, .view-cheats, .view-practice-workspace, .view-playground) .topbar .brand { grid-column: 1 / 3; }
+}
+
+.view-practice-workspace .lab-workspace { max-width: 1180px; margin-inline: auto; }

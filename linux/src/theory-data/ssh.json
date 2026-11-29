@@ -1,0 +1,874 @@
+{
+  "parts": [
+    {
+      "id": "ssh-overview",
+      "title": "Secure remote login",
+      "topics": [
+        {
+          "route": "ssh/overview/part-1",
+          "title": "Why SSH",
+          "minutes": 1
+        },
+        {
+          "route": "ssh/overview/part-2",
+          "title": "How a connection works",
+          "minutes": 1
+        },
+        {
+          "route": "ssh/overview/part-3",
+          "title": "Install and check the service",
+          "minutes": 1
+        },
+        {
+          "route": "ssh/overview/part-4",
+          "title": "Summary and review",
+          "minutes": 1
+        }
+      ]
+    },
+    {
+      "id": "ssh-ssh",
+      "title": "Connect with ssh",
+      "topics": [
+        {
+          "route": "ssh/ssh/part-1",
+          "title": "Address, port and identity",
+          "minutes": 1
+        },
+        {
+          "route": "ssh/ssh/part-2",
+          "title": "First connection and changed host keys",
+          "minutes": 1
+        },
+        {
+          "route": "ssh/ssh/part-3",
+          "title": "Remote commands and session timeouts",
+          "minutes": 1
+        },
+        {
+          "route": "ssh/ssh/part-4",
+          "title": "Practical · verify your remote identity",
+          "minutes": 1
+        },
+        {
+          "route": "ssh/ssh/part-5",
+          "title": "Summary and review",
+          "minutes": 1
+        }
+      ]
+    },
+    {
+      "id": "ssh-ssh-keys",
+      "title": "Keys and key-based login",
+      "topics": [
+        {
+          "route": "ssh/ssh-keys/part-1",
+          "title": "Public and private keys",
+          "minutes": 2
+        },
+        {
+          "route": "ssh/ssh-keys/part-2",
+          "title": "Generate and load a key",
+          "minutes": 1
+        },
+        {
+          "route": "ssh/ssh-keys/part-3",
+          "title": "Install, verify and rotate",
+          "minutes": 1
+        },
+        {
+          "route": "ssh/ssh-keys/part-4",
+          "title": "Practical · install and verify a disposable key",
+          "minutes": 1
+        },
+        {
+          "route": "ssh/ssh-keys/part-5",
+          "title": "Summary and review",
+          "minutes": 1
+        }
+      ]
+    },
+    {
+      "id": "ssh-masterclass",
+      "title": "Linux Administration Masterclass",
+      "topics": [
+        {
+          "route": "ssh/masterclass/overview",
+          "title": "Linux Administration Masterclass — Module 14: SSH & Remote Access",
+          "minutes": 1
+        },
+        {
+          "route": "ssh/masterclass/objectives",
+          "title": "What you will learn",
+          "minutes": 2
+        },
+        {
+          "route": "ssh/masterclass/chapter-1",
+          "title": "1. SSH fundamentals",
+          "minutes": 2
+        },
+        {
+          "route": "ssh/masterclass/chapter-2",
+          "title": "2. How SSH works internally",
+          "minutes": 2
+        },
+        {
+          "route": "ssh/masterclass/chapter-3",
+          "title": "3. Installing and configuring OpenSSH",
+          "minutes": 1
+        },
+        {
+          "route": "ssh/masterclass/chapter-4",
+          "title": "4. Essential SSH commands",
+          "minutes": 1
+        },
+        {
+          "route": "ssh/masterclass/chapter-5",
+          "title": "5. SSH key-based authentication",
+          "minutes": 3
+        },
+        {
+          "route": "ssh/masterclass/chapter-6",
+          "title": "6. SSH client and server configuration",
+          "minutes": 2
+        },
+        {
+          "route": "ssh/masterclass/chapter-7",
+          "title": "7. SSH security in production",
+          "minutes": 2
+        },
+        {
+          "route": "ssh/masterclass/chapter-8",
+          "title": "8. SCP — Secure file copying",
+          "minutes": 1
+        },
+        {
+          "route": "ssh/masterclass/chapter-9",
+          "title": "9. SFTP — SSH File Transfer Protocol",
+          "minutes": 2
+        },
+        {
+          "route": "ssh/masterclass/chapter-10",
+          "title": "10. SSH tunneling and port forwarding",
+          "minutes": 2
+        },
+        {
+          "route": "ssh/masterclass/chapter-11",
+          "title": "11. Bastion hosts and private server access",
+          "minutes": 2
+        },
+        {
+          "route": "ssh/masterclass/chapter-12",
+          "title": "12. SSH with AWS EC2",
+          "minutes": 2
+        },
+        {
+          "route": "ssh/masterclass/chapter-13",
+          "title": "13. SSH automation in CI/CD",
+          "minutes": 2
+        },
+        {
+          "route": "ssh/masterclass/chapter-14",
+          "title": "14. Advanced SSH troubleshooting",
+          "minutes": 3
+        },
+        {
+          "route": "ssh/masterclass/chapter-15",
+          "title": "15. Hands-on SSH and remote access labs",
+          "minutes": 2
+        },
+        {
+          "route": "ssh/masterclass/chapter-16",
+          "title": "16. SSH interview questions",
+          "minutes": 1
+        },
+        {
+          "route": "ssh/masterclass/chapter-17",
+          "title": "17. Essential SSH command reference",
+          "minutes": 2
+        },
+        {
+          "route": "ssh/masterclass/chapter-18",
+          "title": "18. Final capstone — Secure EC2 remote management architecture",
+          "minutes": 2
+        }
+      ]
+    }
+  ],
+  "pages": {
+    "ssh/overview/part-1": {
+      "markdown": "## Why SSH\n\nSSH lets you open a shell, run a command, or transfer files on a remote machine. Telnet sends the session in clear text, including credentials entered during login. Use SSH for administration on networks where other devices could observe traffic.\n\n| Component | Purpose |\n| --- | --- |\n| SSH client | Starts the connection and checks server identity |\n| sshd | Accepts connections and authenticates the user |\n| TCP port 22 | Default server port, unless configured differently |\n\n",
+      "html": "<h3 id=\"theory-why-ssh\">Why SSH</h3><p>SSH lets you open a shell, run a command, or transfer files on a remote machine. Telnet sends the session in clear text, including credentials entered during login. Use SSH for administration on networks where other devices could observe traffic.</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Component</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>SSH client</td>\n<td>Starts the connection and checks server identity</td>\n</tr>\n<tr>\n<td>sshd</td>\n<td>Accepts connections and authenticates the user</td>\n</tr>\n<tr>\n<td>TCP port 22</td>\n<td>Default server port, unless configured differently</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-why-ssh",
+          "label": "Why SSH",
+          "depth": 2
+        }
+      ]
+    },
+    "ssh/overview/part-2": {
+      "markdown": "## How a connection works\n\n```text\nClient → TCP connection to sshd\n       ↔ Key exchange and server identity check\n       ↔ Encrypted channel using negotiated session keys\n       → User authentication\n       ↔ Remote shell, command or file transfer\n```\n\nThe server proves it holds the host private key during key exchange. The client checks the host key against a trusted fingerprint or known host entry. User authentication comes later and answers a different question: whether the account permits this user to log in. A successful host check alone grants no account access.\n\n> [!IMPORTANT]\n> Get the fingerprint from an administrator, VM console or other trusted channel before accepting a new host key. The prompt itself cannot establish trust.\n\n",
+      "html": "<h3 id=\"theory-how-a-connection-works\">How a connection works</h3><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Client → TCP connection to sshd\n       ↔ Key exchange and server identity check\n       ↔ Encrypted channel using negotiated session keys\n       → User authentication\n       ↔ Remote shell, command or file transfer\n</code></pre></figure>\n<p>The server proves it holds the host private key during key exchange. The client checks the host key against a trusted fingerprint or known host entry. User authentication comes later and answers a different question: whether the account permits this user to log in. A successful host check alone grants no account access.</p>\n<aside class=\"theory-alert theory-alert--important\"><strong><span aria-hidden=\"true\">ⓘ</span> Important</strong><p>Get the fingerprint from an administrator, VM console or other trusted channel before accepting a new host key. The prompt itself cannot establish trust.</p>\n</aside>\n",
+      "headings": [
+        {
+          "id": "theory-how-a-connection-works",
+          "label": "How a connection works",
+          "depth": 2
+        }
+      ]
+    },
+    "ssh/overview/part-3": {
+      "markdown": "## Install and check the service\n\nUse the VM console to prepare a disposable Linux VM. On Ubuntu or Debian install the server with `sudo apt install openssh-server`. On RHEL-family systems use `sudo dnf install openssh-server`. The systemd service is commonly `ssh.service` on Debian-family systems and `sshd.service` on RHEL-family systems. Some installations use socket activation. Check the actual unit and listener before starting another service.\n\n```bash\nsystemctl list-unit-files 'ssh*'\nsudo ss -ltn\n```\n\n**Example output** (excerpt)\n\n```text\nLISTEN 0 128 192.0.2.10:22 0.0.0.0:*\n```\n\nA listener confirms that a process accepts TCP connections on an address and port. Verify an authorized client can connect and that its host-key check succeeds. If the service is running but no listener appears, inspect the service or socket status and journal before changing network rules.\n\n",
+      "html": "<h3 id=\"theory-install-and-check-the-service\">Install and check the service</h3><p>Use the VM console to prepare a disposable Linux VM. On Ubuntu or Debian install the server with <code>sudo apt install openssh-server</code>. On RHEL-family systems use <code>sudo dnf install openssh-server</code>. The systemd service is commonly <code>ssh.service</code> on Debian-family systems and <code>sshd.service</code> on RHEL-family systems. Some installations use socket activation. Check the actual unit and listener before starting another service.</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl list-unit-files &#39;ssh*&#39;\nsudo ss -ltn\n</code></pre></figure>\n<p><strong>Example output</strong> (excerpt)</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>LISTEN 0 128 192.0.2.10:22 0.0.0.0:*\n</code></pre></figure>\n<p>A listener confirms that a process accepts TCP connections on an address and port. Verify an authorized client can connect and that its host-key check succeeds. If the service is running but no listener appears, inspect the service or socket status and journal before changing network rules.</p>\n",
+      "headings": [
+        {
+          "id": "theory-install-and-check-the-service",
+          "label": "Install and check the service",
+          "depth": 2
+        }
+      ]
+    },
+    "ssh/overview/part-4": {
+      "markdown": "## Summary and review\n\n1. **What does the host key identify?** The server being contacted.\n2. **What is the default SSH port?** TCP 22, unless overridden.\n3. **When does user authentication happen?** Once the protected channel is established.\n4. **Why avoid Telnet for administration?** Its session travels in clear text.\n\n[OpenSSH ssh](https://man.openbsd.org/ssh) · [OpenSSH sshd](https://man.openbsd.org/sshd)",
+      "html": "<h3 id=\"theory-summary-and-review\">Summary and review</h3><ol>\n<li><strong>What does the host key identify?</strong> The server being contacted.</li>\n<li><strong>What is the default SSH port?</strong> TCP 22, unless overridden.</li>\n<li><strong>When does user authentication happen?</strong> Once the protected channel is established.</li>\n<li><strong>Why avoid Telnet for administration?</strong> Its session travels in clear text.</li>\n</ol>\n<p><a href=\"https://man.openbsd.org/ssh\" target=\"_blank\" rel=\"noopener noreferrer\">OpenSSH ssh</a> · <a href=\"https://man.openbsd.org/sshd\" target=\"_blank\" rel=\"noopener noreferrer\">OpenSSH sshd</a></p>\n",
+      "headings": [
+        {
+          "id": "theory-summary-and-review",
+          "label": "Summary and review",
+          "depth": 2
+        }
+      ]
+    },
+    "ssh/ssh/part-1": {
+      "markdown": "## Address, port and identity\n\nUse `ssh user@host` to choose a remote username and server. Without a remote username, the client typically uses your local username or configured `User` value.\n\n| Option | What it changes |\n| --- | --- |\n| `-p PORT` | Connects to a specific remote port |\n| `-i FILE` | Selects an identity file to try |\n| `-v` | Shows negotiation and authentication diagnostics |\n\n```bash\nssh -v -p 22 -i ~/.ssh/training_ed25519 trainee@192.0.2.10\n```\n\n**Example output** (excerpt)\n\n```text\ndebug1: Connecting to 192.0.2.10 [192.0.2.10] port 22.\n```\n\n",
+      "html": "<h3 id=\"theory-address-port-and-identity\">Address, port and identity</h3><p>Use <code>ssh user@host</code> to choose a remote username and server. Without a remote username, the client typically uses your local username or configured <code>User</code> value.</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Option</th>\n<th>What it changes</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>-p PORT</code></td>\n<td>Connects to a specific remote port</td>\n</tr>\n<tr>\n<td><code>-i FILE</code></td>\n<td>Selects an identity file to try</td>\n</tr>\n<tr>\n<td><code>-v</code></td>\n<td>Shows negotiation and authentication diagnostics</td>\n</tr>\n</tbody></table>\n</div>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ssh -v -p 22 -i ~/.ssh/training_ed25519 trainee@192.0.2.10\n</code></pre></figure>\n<p><strong>Example output</strong> (excerpt)</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>debug1: Connecting to 192.0.2.10 [192.0.2.10] port 22.\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-address-port-and-identity",
+          "label": "Address, port and identity",
+          "depth": 2
+        }
+      ]
+    },
+    "ssh/ssh/part-2": {
+      "markdown": "## First connection and changed host keys\n\nA new host may prompt you to accept its fingerprint. Compare it with a trusted value first. The accepted entry is typically saved in `~/.ssh/known_hosts`. If a saved key changes, stop and confirm whether the machine was rebuilt, readdressed, or legitimately rekeyed. If the change is authorized and you have verified the new fingerprint, remove only the affected stale entry using `ssh-keygen -R host`, or `ssh-keygen -R '[host]:port'` for a non-default port. Reconnect and verify the new fingerprint.\n\n> [!WARNING]\n> A changed key can indicate interception. Keep host-key checking enabled and do not clear the whole known_hosts file to silence the warning.\n\n",
+      "html": "<h3 id=\"theory-first-connection-and-changed-host-keys\">First connection and changed host keys</h3><p>A new host may prompt you to accept its fingerprint. Compare it with a trusted value first. The accepted entry is typically saved in <code>~/.ssh/known_hosts</code>. If a saved key changes, stop and confirm whether the machine was rebuilt, readdressed, or legitimately rekeyed. If the change is authorized and you have verified the new fingerprint, remove only the affected stale entry using <code>ssh-keygen -R host</code>, or <code>ssh-keygen -R &#39;[host]:port&#39;</code> for a non-default port. Reconnect and verify the new fingerprint.</p>\n<aside class=\"theory-alert theory-alert--warning\"><strong><span aria-hidden=\"true\">⚠</span> Warning</strong><p>A changed key can indicate interception. Keep host-key checking enabled and do not clear the whole known_hosts file to silence the warning.</p>\n</aside>\n",
+      "headings": [
+        {
+          "id": "theory-first-connection-and-changed-host-keys",
+          "label": "First connection and changed host keys",
+          "depth": 2
+        }
+      ]
+    },
+    "ssh/ssh/part-3": {
+      "markdown": "## Remote commands and session timeouts\n\nAn interactive session stays open until you exit or it disconnects. With a command argument, SSH runs the command remotely and returns its exit status. A connection or client error returns 255. A remote command could also return 255, so read the accompanying diagnostics. `ConnectTimeout` limits connection and initial handshake time. `ServerAliveInterval` and `ServerAliveCountMax` let the client detect an unresponsive peer after login.\n\n```bash\nssh -o ConnectTimeout=5 trainee@192.0.2.10 'id -un'\necho \"$?\"\n```\n\n**Example output**\n\n```text\ntrainee\n0\n```\n\nA common mistake is to inspect the wrong machine after login. Check the account and hostname on the remote side before editing files.\n\n",
+      "html": "<h3 id=\"theory-remote-commands-and-session-timeouts\">Remote commands and session timeouts</h3><p>An interactive session stays open until you exit or it disconnects. With a command argument, SSH runs the command remotely and returns its exit status. A connection or client error returns 255. A remote command could also return 255, so read the accompanying diagnostics. <code>ConnectTimeout</code> limits connection and initial handshake time. <code>ServerAliveInterval</code> and <code>ServerAliveCountMax</code> let the client detect an unresponsive peer after login.</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ssh -o ConnectTimeout=5 trainee@192.0.2.10 &#39;id -un&#39;\necho &quot;$?&quot;\n</code></pre></figure>\n<p><strong>Example output</strong></p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>trainee\n0\n</code></pre></figure>\n<p>A common mistake is to inspect the wrong machine after login. Check the account and hostname on the remote side before editing files.</p>\n",
+      "headings": [
+        {
+          "id": "theory-remote-commands-and-session-timeouts",
+          "label": "Remote commands and session timeouts",
+          "depth": 2
+        }
+      ]
+    },
+    "ssh/ssh/part-4": {
+      "markdown": "## Practical · verify your remote identity\n\n**Environment:** Real lab VM. Use two disposable machines on an isolated network, an existing trainee account, an authorized login method and a trusted host fingerprint. The documentation address in the examples is a placeholder for the lab VM's assigned address.\n\n1. Confirm the service and fingerprint from the VM console.\n2. Start a client session, compare the fingerprint, and run `id -un` and `hostname`.\n3. Exit and run `id -un` remotely as a one-shot command.\n4. Check the output and local exit status immediately.\n\n**Expected result and verification:** The command reports the lab user and succeeds. Confirm the interactive hostname matches the VM console. **Cleanup:** Exit any session still open and shut down the VM when done.\n\n",
+      "html": "<h3 id=\"theory-practical-verify-your-remote-identity\">Practical · verify your remote identity</h3><p><strong>Environment:</strong> Real lab VM. Use two disposable machines on an isolated network, an existing trainee account, an authorized login method and a trusted host fingerprint. The documentation address in the examples is a placeholder for the lab VM&#39;s assigned address.</p>\n<ol>\n<li>Confirm the service and fingerprint from the VM console.</li>\n<li>Start a client session, compare the fingerprint, and run <code>id -un</code> and <code>hostname</code>.</li>\n<li>Exit and run <code>id -un</code> remotely as a one-shot command.</li>\n<li>Check the output and local exit status immediately.</li>\n</ol>\n<p><strong>Expected result and verification:</strong> The command reports the lab user and succeeds. Confirm the interactive hostname matches the VM console. <strong>Cleanup:</strong> Exit any session still open and shut down the VM when done.</p>\n",
+      "headings": [
+        {
+          "id": "theory-practical-verify-your-remote-identity",
+          "label": "Practical · verify your remote identity",
+          "depth": 2
+        }
+      ]
+    },
+    "ssh/ssh/part-5": {
+      "markdown": "## Summary and review\n\n1. **What does lowercase -p select?** The remote TCP port.\n2. **How do you verify a changed fingerprint?** Check it through a trusted channel before proceeding.\n3. **What does SSH return when a remote command runs?** The remote command’s exit status.\n4. **Which option adds diagnostics?** `-v`.\n\n[OpenSSH ssh](https://man.openbsd.org/ssh) · [Client configuration](https://man.openbsd.org/ssh_config)",
+      "html": "<h3 id=\"theory-summary-and-review\">Summary and review</h3><ol>\n<li><strong>What does lowercase -p select?</strong> The remote TCP port.</li>\n<li><strong>How do you verify a changed fingerprint?</strong> Check it through a trusted channel before proceeding.</li>\n<li><strong>What does SSH return when a remote command runs?</strong> The remote command’s exit status.</li>\n<li><strong>Which option adds diagnostics?</strong> <code>-v</code>.</li>\n</ol>\n<p><a href=\"https://man.openbsd.org/ssh\" target=\"_blank\" rel=\"noopener noreferrer\">OpenSSH ssh</a> · <a href=\"https://man.openbsd.org/ssh_config\" target=\"_blank\" rel=\"noopener noreferrer\">Client configuration</a></p>\n",
+      "headings": [
+        {
+          "id": "theory-summary-and-review",
+          "label": "Summary and review",
+          "depth": 2
+        }
+      ]
+    },
+    "ssh/ssh-keys/part-1": {
+      "markdown": "## Public and private keys\n\nPlace the public key on the server. Keep the private key on the client. During authentication the client signs session-specific data and the server verifies the signature using the allowed public key. This proves possession without sending the private key.\n\n```text\nClient keeps private key        Server stores authorized public key\nClient signs session data   →   sshd verifies the signature\nTransport data             ↔   Separate keys negotiated by key exchange\n```\n\nUse Ed25519 where supported and permitted by policy. Some compatibility or compliance environments require RSA. Modern RSA keys can use RSA/SHA-2 signatures. The old SHA-1 `ssh-rsa` signature algorithm is a separate setting and should not be enabled casually.\n\n| Command or option | Purpose |\n| --- | --- |\n| `ssh-keygen -t ed25519` | Generate an Ed25519 key |\n| `ssh-keygen -t rsa -b 3072` | Generate a 3072-bit RSA key when policy requires it |\n| `-f PATH` | Set the output filename |\n| `ssh-add PATH` | Load a private key into the current agent |\n| `ssh-add -l` | List identities held by that agent |\n\n",
+      "html": "<h3 id=\"theory-public-and-private-keys\">Public and private keys</h3><p>Place the public key on the server. Keep the private key on the client. During authentication the client signs session-specific data and the server verifies the signature using the allowed public key. This proves possession without sending the private key.</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Client keeps private key        Server stores authorized public key\nClient signs session data   →   sshd verifies the signature\nTransport data             ↔   Separate keys negotiated by key exchange\n</code></pre></figure>\n<p>Use Ed25519 where supported and permitted by policy. Some compatibility or compliance environments require RSA. Modern RSA keys can use RSA/SHA-2 signatures. The old SHA-1 <code>ssh-rsa</code> signature algorithm is a separate setting and should not be enabled casually.</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Command or option</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>ssh-keygen -t ed25519</code></td>\n<td>Generate an Ed25519 key</td>\n</tr>\n<tr>\n<td><code>ssh-keygen -t rsa -b 3072</code></td>\n<td>Generate a 3072-bit RSA key when policy requires it</td>\n</tr>\n<tr>\n<td><code>-f PATH</code></td>\n<td>Set the output filename</td>\n</tr>\n<tr>\n<td><code>ssh-add PATH</code></td>\n<td>Load a private key into the current agent</td>\n</tr>\n<tr>\n<td><code>ssh-add -l</code></td>\n<td>List identities held by that agent</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-public-and-private-keys",
+          "label": "Public and private keys",
+          "depth": 2
+        }
+      ]
+    },
+    "ssh/ssh-keys/part-2": {
+      "markdown": "## Generate and load a key\n\nUse a distinct filename so you do not overwrite an existing key. Enter a passphrase to protect the private key at rest. An SSH agent can hold the unlocked identity for a session. Use an existing agent if one is available.\n\n```bash\nssh-keygen -t ed25519 -f ~/.ssh/training_ed25519\nssh-add ~/.ssh/training_ed25519\nssh-add -l\n```\n\n**Example output** (abridged)\n\n```text\n256 SHA256:<fingerprint> trainee@lab-client (ED25519)\n```\n\nIf `ssh-add` cannot connect to an agent, check `SSH_AUTH_SOCK` and whether your session has an agent. Avoid loading a training identity into a shared agent.\n\n",
+      "html": "<h3 id=\"theory-generate-and-load-a-key\">Generate and load a key</h3><p>Use a distinct filename so you do not overwrite an existing key. Enter a passphrase to protect the private key at rest. An SSH agent can hold the unlocked identity for a session. Use an existing agent if one is available.</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ssh-keygen -t ed25519 -f ~/.ssh/training_ed25519\nssh-add ~/.ssh/training_ed25519\nssh-add -l\n</code></pre></figure>\n<p><strong>Example output</strong> (abridged)</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>256 SHA256:&lt;fingerprint&gt; trainee@lab-client (ED25519)\n</code></pre></figure>\n<p>If <code>ssh-add</code> cannot connect to an agent, check <code>SSH_AUTH_SOCK</code> and whether your session has an agent. Avoid loading a training identity into a shared agent.</p>\n",
+      "headings": [
+        {
+          "id": "theory-generate-and-load-a-key",
+          "label": "Generate and load a key",
+          "depth": 2
+        }
+      ]
+    },
+    "ssh/ssh-keys/part-3": {
+      "markdown": "## Install, verify and rotate\n\nWhere available, `ssh-copy-id -i ~/.ssh/training_ed25519.pub trainee@192.0.2.10` uses an existing authorized login to add a public key. With console access, you can instead append the exact public-key line to the target user’s `~/.ssh/authorized_keys`. Retain other authorized entries. The target account should own its SSH directory and file, with conservative modes such as 700 for the directory and 600 for the file. Ensure that others cannot write to the relevant paths. The server can set a different authorized-keys location.\n\nWhen rotating, add the replacement key, test it in a second session, then remove the old public-key entry. Revoking access also means reviewing other copies, alternate login paths and active sessions as appropriate.\n\n> [!WARNING]\n> Copy only the `.pub` file. Never paste a private key into a ticket or place it in authorized_keys. Keep a recovery session open when changing access.\n\n",
+      "html": "<h3 id=\"theory-install-verify-and-rotate\">Install, verify and rotate</h3><p>Where available, <code>ssh-copy-id -i ~/.ssh/training_ed25519.pub trainee@192.0.2.10</code> uses an existing authorized login to add a public key. With console access, you can instead append the exact public-key line to the target user’s <code>~/.ssh/authorized_keys</code>. Retain other authorized entries. The target account should own its SSH directory and file, with conservative modes such as 700 for the directory and 600 for the file. Ensure that others cannot write to the relevant paths. The server can set a different authorized-keys location.</p>\n<p>When rotating, add the replacement key, test it in a second session, then remove the old public-key entry. Revoking access also means reviewing other copies, alternate login paths and active sessions as appropriate.</p>\n<aside class=\"theory-alert theory-alert--warning\"><strong><span aria-hidden=\"true\">⚠</span> Warning</strong><p>Copy only the <code>.pub</code> file. Never paste a private key into a ticket or place it in authorized_keys. Keep a recovery session open when changing access.</p>\n</aside>\n",
+      "headings": [
+        {
+          "id": "theory-install-verify-and-rotate",
+          "label": "Install, verify and rotate",
+          "depth": 2
+        }
+      ]
+    },
+    "ssh/ssh-keys/part-4": {
+      "markdown": "## Practical · install and verify a disposable key\n\n**Environment:** Real lab VM. Use a dedicated trainee account on two disposable VMs, a verified host key and an existing authorized console or SSH login.\n\n1. Generate the training identity at a new filename and protect it with a passphrase.\n2. Install the public key through the approved path. Check the target account and permissions from the console.\n3. Open a second client session with the new identity and keep the first session available.\n4. Verify the correct identity was used with client diagnostics and confirm the remote username.\n\n```bash\nssh -v -o IdentitiesOnly=yes -o PreferredAuthentications=publickey -i ~/.ssh/training_ed25519 trainee@192.0.2.10 'id -un'\n```\n\n**Example output** (excerpt)\n\n```text\nAuthenticated to 192.0.2.10 ([192.0.2.10]:22) using \"publickey\".\ntrainee\n```\n\n**Expected result:** The remote account is `trainee` and the client reports public-key authentication. **Cleanup:** Use the VM console to remove the training public-key line, unload the training identity from the agent if used, and dispose of the training VMs or their temporary keys.\n\n",
+      "html": "<h3 id=\"theory-practical-install-and-verify-a-disposable-key\">Practical · install and verify a disposable key</h3><p><strong>Environment:</strong> Real lab VM. Use a dedicated trainee account on two disposable VMs, a verified host key and an existing authorized console or SSH login.</p>\n<ol>\n<li>Generate the training identity at a new filename and protect it with a passphrase.</li>\n<li>Install the public key through the approved path. Check the target account and permissions from the console.</li>\n<li>Open a second client session with the new identity and keep the first session available.</li>\n<li>Verify the correct identity was used with client diagnostics and confirm the remote username.</li>\n</ol>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>bash</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ssh -v -o IdentitiesOnly=yes -o PreferredAuthentications=publickey -i ~/.ssh/training_ed25519 trainee@192.0.2.10 &#39;id -un&#39;\n</code></pre></figure>\n<p><strong>Example output</strong> (excerpt)</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Authenticated to 192.0.2.10 ([192.0.2.10]:22) using &quot;publickey&quot;.\ntrainee\n</code></pre></figure>\n<p><strong>Expected result:</strong> The remote account is <code>trainee</code> and the client reports public-key authentication. <strong>Cleanup:</strong> Use the VM console to remove the training public-key line, unload the training identity from the agent if used, and dispose of the training VMs or their temporary keys.</p>\n",
+      "headings": [
+        {
+          "id": "theory-practical-install-and-verify-a-disposable-key",
+          "label": "Practical · install and verify a disposable key",
+          "depth": 2
+        }
+      ]
+    },
+    "ssh/ssh-keys/part-5": {
+      "markdown": "## Summary and review\n\n1. **Which file can be shared with the server?** The public key ending in `.pub`.\n2. **Does the login key encrypt the whole connection?** No. Transport encryption uses session keys from key exchange.\n3. **What should you do before removing the old key?** Confirm that the replacement works in a separate session.\n4. **What does IdentitiesOnly help control?** Which configured identities the client offers.\n\n[OpenSSH ssh-keygen](https://man.openbsd.org/ssh-keygen) · [ssh-agent](https://man.openbsd.org/ssh-agent) · [ssh-add](https://man.openbsd.org/ssh-add) · [sshd](https://man.openbsd.org/sshd)",
+      "html": "<h3 id=\"theory-summary-and-review\">Summary and review</h3><ol>\n<li><strong>Which file can be shared with the server?</strong> The public key ending in <code>.pub</code>.</li>\n<li><strong>Does the login key encrypt the whole connection?</strong> No. Transport encryption uses session keys from key exchange.</li>\n<li><strong>What should you do before removing the old key?</strong> Confirm that the replacement works in a separate session.</li>\n<li><strong>What does IdentitiesOnly help control?</strong> Which configured identities the client offers.</li>\n</ol>\n<p><a href=\"https://man.openbsd.org/ssh-keygen\" target=\"_blank\" rel=\"noopener noreferrer\">OpenSSH ssh-keygen</a> · <a href=\"https://man.openbsd.org/ssh-agent\" target=\"_blank\" rel=\"noopener noreferrer\">ssh-agent</a> · <a href=\"https://man.openbsd.org/ssh-add\" target=\"_blank\" rel=\"noopener noreferrer\">ssh-add</a> · <a href=\"https://man.openbsd.org/sshd\" target=\"_blank\" rel=\"noopener noreferrer\">sshd</a></p>\n",
+      "headings": [
+        {
+          "id": "theory-summary-and-review",
+          "label": "Summary and review",
+          "depth": 2
+        }
+      ]
+    },
+    "ssh/masterclass/overview": {
+      "markdown": "# Linux Administration Masterclass — Module 14: SSH & Remote Access\nBeginner → Intermediate → Advanced → Production DevOps / Cloud / SRE\n\n**SSH (Secure Shell)** is a cryptographic network protocol used to securely access remote servers, execute commands, transfer files, and automate infrastructure management.\n\nFor DevOps and Cloud Engineers, SSH is a foundational skill. It is used to administer Linux servers, troubleshoot AWS EC2 instances, transfer deployment artifacts, access private infrastructure through bastion hosts, and support CI/CD automation.\n\nThis module moves beyond basic SSH commands to explain **how SSH works internally, how authentication and encryption function, how to secure remote access, and how to diagnose real-world SSH failures**.",
+      "html": "<h3 id=\"theory-linux-administration-masterclass-module-14-ssh-remote-access\">Linux Administration Masterclass — Module 14: SSH &amp; Remote Access</h3><p>Beginner → Intermediate → Advanced → Production DevOps / Cloud / SRE</p>\n<p><strong>SSH (Secure Shell)</strong> is a cryptographic network protocol used to securely access remote servers, execute commands, transfer files, and automate infrastructure management.</p>\n<p>For DevOps and Cloud Engineers, SSH is a foundational skill. It is used to administer Linux servers, troubleshoot AWS EC2 instances, transfer deployment artifacts, access private infrastructure through bastion hosts, and support CI/CD automation.</p>\n<p>This module moves beyond basic SSH commands to explain <strong>how SSH works internally, how authentication and encryption function, how to secure remote access, and how to diagnose real-world SSH failures</strong>.</p>\n",
+      "headings": [
+        {
+          "id": "theory-linux-administration-masterclass-module-14-ssh-remote-access",
+          "label": "Linux Administration Masterclass — Module 14: SSH & Remote Access",
+          "depth": 1
+        }
+      ]
+    },
+    "ssh/masterclass/objectives": {
+      "markdown": "## What you will learn\n| Section | Topic                 | Skill outcome                                |\n| ------- | --------------------- | -------------------------------------------- |\n| 1       | SSH fundamentals      | Understand client-server communication       |\n| 2       | SSH architecture      | Explain encryption and authentication        |\n| 3       | OpenSSH installation  | Configure SSH client and server              |\n| 4       | SSH commands          | Connect to and manage remote servers         |\n| 5       | SSH keys              | Generate, install, and protect keys          |\n| 6       | SSH configuration     | Manage `ssh_config` and `sshd_config`        |\n| 7       | SSH security          | Harden access and prevent unauthorized login |\n| 8       | SCP and SFTP          | Transfer files securely                      |\n| 9       | SSH tunneling         | Local, remote, and dynamic forwarding        |\n| 10      | Bastion hosts         | Access private infrastructure                |\n| 11      | AWS EC2 SSH           | Diagnose cloud connectivity                  |\n| 12      | Automation            | Use SSH in GitHub Actions and scripts        |\n| 13      | Troubleshooting       | Identify and resolve failures                |\n| 14      | Practical labs        | Develop production-ready skills              |\n| 15      | Interview preparation | Explain SSH in technical interviews          |",
+      "html": "<h3 id=\"theory-what-you-will-learn\">What you will learn</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Section</th>\n<th>Topic</th>\n<th>Skill outcome</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>1</td>\n<td>SSH fundamentals</td>\n<td>Understand client-server communication</td>\n</tr>\n<tr>\n<td>2</td>\n<td>SSH architecture</td>\n<td>Explain encryption and authentication</td>\n</tr>\n<tr>\n<td>3</td>\n<td>OpenSSH installation</td>\n<td>Configure SSH client and server</td>\n</tr>\n<tr>\n<td>4</td>\n<td>SSH commands</td>\n<td>Connect to and manage remote servers</td>\n</tr>\n<tr>\n<td>5</td>\n<td>SSH keys</td>\n<td>Generate, install, and protect keys</td>\n</tr>\n<tr>\n<td>6</td>\n<td>SSH configuration</td>\n<td>Manage <code>ssh_config</code> and <code>sshd_config</code></td>\n</tr>\n<tr>\n<td>7</td>\n<td>SSH security</td>\n<td>Harden access and prevent unauthorized login</td>\n</tr>\n<tr>\n<td>8</td>\n<td>SCP and SFTP</td>\n<td>Transfer files securely</td>\n</tr>\n<tr>\n<td>9</td>\n<td>SSH tunneling</td>\n<td>Local, remote, and dynamic forwarding</td>\n</tr>\n<tr>\n<td>10</td>\n<td>Bastion hosts</td>\n<td>Access private infrastructure</td>\n</tr>\n<tr>\n<td>11</td>\n<td>AWS EC2 SSH</td>\n<td>Diagnose cloud connectivity</td>\n</tr>\n<tr>\n<td>12</td>\n<td>Automation</td>\n<td>Use SSH in GitHub Actions and scripts</td>\n</tr>\n<tr>\n<td>13</td>\n<td>Troubleshooting</td>\n<td>Identify and resolve failures</td>\n</tr>\n<tr>\n<td>14</td>\n<td>Practical labs</td>\n<td>Develop production-ready skills</td>\n</tr>\n<tr>\n<td>15</td>\n<td>Interview preparation</td>\n<td>Explain SSH in technical interviews</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-what-you-will-learn",
+          "label": "What you will learn",
+          "depth": 2
+        }
+      ]
+    },
+    "ssh/masterclass/chapter-1": {
+      "markdown": "## 1. SSH fundamentals\n### 1.1 What problem does SSH solve?\nImagine you manage a Linux server running in an AWS data center, but you are working from your laptop.\n\nYou need to:\n\n- Install Docker.\n- Update system packages.\n- Restart Nginx.\n- Inspect application logs.\n- Deploy new application versions.\n- Diagnose network failures.\n\nYou cannot physically access the server, so you need a secure remote management mechanism.\n\nSSH provides encrypted communication between your computer and the remote server.\n\n### 1.2 SSH architecture\n**Local computer — SSH client**\n\nLinux / macOS / Windows PowerShell\n\nssh -i key.pem ubuntu\\@SERVER_IP\n\nEncrypted SSH connection over TCP\n\n**Remote Linux server — SSH daemon**\n\nsshd listens on TCP port 22 by default\n\n### 1.3 SSH vs Telnet\n| Feature                      | SSH                                             | Telnet                            |\n| ---------------------------- | ----------------------------------------------- | --------------------------------- |\n| Encryption                   | Yes                                             | No                                |\n| Authentication               | Passwords, public keys, other supported methods | Typically passwords               |\n| Default port                 | TCP 22                                          | TCP 23                            |\n| Server identity verification | Yes                                             | No comparable built-in protection |\n| Secure remote administration | Yes                                             | No                                |\n| Recommended for production   | Yes                                             | No                                |\n\nSSH protects confidentiality and integrity of the session and supports authentication of the server and user.\n\n**Important:** SSH does not make a server secure by itself. Weak access controls, stolen keys, vulnerable software, and excessive privileges can still lead to compromise.",
+      "html": "<h3 id=\"theory-1-ssh-fundamentals\">1. SSH fundamentals</h3><h4 id=\"theory-1-1-what-problem-does-ssh-solve\">1.1 What problem does SSH solve?</h4><p>Imagine you manage a Linux server running in an AWS data center, but you are working from your laptop.</p>\n<p>You need to:</p>\n<ul>\n<li>Install Docker.</li>\n<li>Update system packages.</li>\n<li>Restart Nginx.</li>\n<li>Inspect application logs.</li>\n<li>Deploy new application versions.</li>\n<li>Diagnose network failures.</li>\n</ul>\n<p>You cannot physically access the server, so you need a secure remote management mechanism.</p>\n<p>SSH provides encrypted communication between your computer and the remote server.</p>\n<h4 id=\"theory-1-2-ssh-architecture\">1.2 SSH architecture</h4><p><strong>Local computer — SSH client</strong></p>\n<p>Linux / macOS / Windows PowerShell</p>\n<p>ssh -i key.pem ubuntu@SERVER_IP</p>\n<p>Encrypted SSH connection over TCP</p>\n<p><strong>Remote Linux server — SSH daemon</strong></p>\n<p>sshd listens on TCP port 22 by default</p>\n<h4 id=\"theory-1-3-ssh-vs-telnet\">1.3 SSH vs Telnet</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Feature</th>\n<th>SSH</th>\n<th>Telnet</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Encryption</td>\n<td>Yes</td>\n<td>No</td>\n</tr>\n<tr>\n<td>Authentication</td>\n<td>Passwords, public keys, other supported methods</td>\n<td>Typically passwords</td>\n</tr>\n<tr>\n<td>Default port</td>\n<td>TCP 22</td>\n<td>TCP 23</td>\n</tr>\n<tr>\n<td>Server identity verification</td>\n<td>Yes</td>\n<td>No comparable built-in protection</td>\n</tr>\n<tr>\n<td>Secure remote administration</td>\n<td>Yes</td>\n<td>No</td>\n</tr>\n<tr>\n<td>Recommended for production</td>\n<td>Yes</td>\n<td>No</td>\n</tr>\n</tbody></table>\n</div>\n<p>SSH protects confidentiality and integrity of the session and supports authentication of the server and user.</p>\n<p><strong>Important:</strong> SSH does not make a server secure by itself. Weak access controls, stolen keys, vulnerable software, and excessive privileges can still lead to compromise.</p>\n",
+      "headings": [
+        {
+          "id": "theory-1-ssh-fundamentals",
+          "label": "1. SSH fundamentals",
+          "depth": 2
+        },
+        {
+          "id": "theory-1-1-what-problem-does-ssh-solve",
+          "label": "1.1 What problem does SSH solve?",
+          "depth": 3
+        },
+        {
+          "id": "theory-1-2-ssh-architecture",
+          "label": "1.2 SSH architecture",
+          "depth": 3
+        },
+        {
+          "id": "theory-1-3-ssh-vs-telnet",
+          "label": "1.3 SSH vs Telnet",
+          "depth": 3
+        }
+      ]
+    },
+    "ssh/masterclass/chapter-2": {
+      "markdown": "## 2. How SSH works internally\nA typical SSH connection involves several stages.\n\n1\n\nTCP connection\n\nClient contacts the SSH server, commonly on port 22\n\n2\n\nProtocol negotiation\n\nClient and server identify SSH versions and compatible algorithms\n\n3\n\nKey exchange\n\nEstablish encrypted-session keys\n\n4\n\nServer authentication\n\nClient verifies the server's host identity\n\n5\n\nUser authentication\n\nServer verifies the user's credentials or public-key proof\n\n6\n\nSession establishment\n\nShell, remote command, file transfer or forwarding begins\n\n### 2.1 Encryption\nSSH typically negotiates a key exchange algorithm, establishes shared session secrets, and uses symmetric cryptography to protect the data stream.\n\nModern SSH implementations support authenticated encryption algorithms such as ChaCha20-Poly1305 and AES-GCM.\n\nThe exact algorithms depend on client and server configuration.\n\n### 2.2 SSH key exchange\nKey exchange algorithms such as Curve25519-based methods allow the parties to establish a shared secret without transmitting that secret directly.\n\nThis is separate from public-key user authentication.\n\nA useful distinction:\n\n| Mechanism                    | Purpose                                    |\n| ---------------------------- | ------------------------------------------ |\n| Key exchange                 | Establish secure session keys              |\n| Server host key              | Authenticate the remote server             |\n| User private/public key pair | Authenticate a user or automation identity |\n| Session encryption           | Protect transmitted commands and data      |\n\n### 2.3 What is `sshd`?\n`sshd` is the OpenSSH server daemon.\n\nIt listens for incoming SSH connections and handles authentication and session establishment.\n\nCheck it on Ubuntu:\n\n```\nsudo systemctl status ssh\n```\n\nOn Amazon Linux 2023:\n\n```\nsudo systemctl status sshd\n```\n\nCheck listening ports:\n\n```\nsudo ss -lntp | grep sshd\n```",
+      "html": "<h3 id=\"theory-2-how-ssh-works-internally\">2. How SSH works internally</h3><p>A typical SSH connection involves several stages.</p>\n<p>1</p>\n<p>TCP connection</p>\n<p>Client contacts the SSH server, commonly on port 22</p>\n<p>2</p>\n<p>Protocol negotiation</p>\n<p>Client and server identify SSH versions and compatible algorithms</p>\n<p>3</p>\n<p>Key exchange</p>\n<p>Establish encrypted-session keys</p>\n<p>4</p>\n<p>Server authentication</p>\n<p>Client verifies the server&#39;s host identity</p>\n<p>5</p>\n<p>User authentication</p>\n<p>Server verifies the user&#39;s credentials or public-key proof</p>\n<p>6</p>\n<p>Session establishment</p>\n<p>Shell, remote command, file transfer or forwarding begins</p>\n<h4 id=\"theory-2-1-encryption\">2.1 Encryption</h4><p>SSH typically negotiates a key exchange algorithm, establishes shared session secrets, and uses symmetric cryptography to protect the data stream.</p>\n<p>Modern SSH implementations support authenticated encryption algorithms such as ChaCha20-Poly1305 and AES-GCM.</p>\n<p>The exact algorithms depend on client and server configuration.</p>\n<h4 id=\"theory-2-2-ssh-key-exchange\">2.2 SSH key exchange</h4><p>Key exchange algorithms such as Curve25519-based methods allow the parties to establish a shared secret without transmitting that secret directly.</p>\n<p>This is separate from public-key user authentication.</p>\n<p>A useful distinction:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Mechanism</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Key exchange</td>\n<td>Establish secure session keys</td>\n</tr>\n<tr>\n<td>Server host key</td>\n<td>Authenticate the remote server</td>\n</tr>\n<tr>\n<td>User private/public key pair</td>\n<td>Authenticate a user or automation identity</td>\n</tr>\n<tr>\n<td>Session encryption</td>\n<td>Protect transmitted commands and data</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-2-3-what-is-sshd\">2.3 What is <code>sshd</code>?</h4><p><code>sshd</code> is the OpenSSH server daemon.</p>\n<p>It listens for incoming SSH connections and handles authentication and session establishment.</p>\n<p>Check it on Ubuntu:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl status ssh\n</code></pre></figure>\n<p>On Amazon Linux 2023:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl status sshd\n</code></pre></figure>\n<p>Check listening ports:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ss -lntp | grep sshd\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-2-how-ssh-works-internally",
+          "label": "2. How SSH works internally",
+          "depth": 2
+        },
+        {
+          "id": "theory-2-1-encryption",
+          "label": "2.1 Encryption",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-2-ssh-key-exchange",
+          "label": "2.2 SSH key exchange",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-3-what-is-sshd",
+          "label": "2.3 What is sshd?",
+          "depth": 3
+        }
+      ]
+    },
+    "ssh/masterclass/chapter-3": {
+      "markdown": "## 3. Installing and configuring OpenSSH\n### 3.1 Ubuntu\nInstall the server:\n\n```\nsudo apt update\nsudo apt install -y openssh-server\n```\n\nStart and enable:\n\n```\nsudo systemctl enable --now ssh\n```\n\nVerify:\n\n```\nsystemctl status ssh\n```\n\n### 3.2 Amazon Linux 2023\nInstall if required:\n\n```\nsudo dnf install -y openssh-server\n```\n\nStart and enable:\n\n```\nsudo systemctl enable --now sshd\n```\n\nVerify:\n\n```\nsystemctl status sshd\n```\n\n### 3.3 Important SSH files\n| File                      | Purpose                                 |\n| ------------------------- | --------------------------------------- |\n| `/etc/ssh/sshd_config`    | Server configuration                    |\n| `/etc/ssh/sshd_config.d/` | Additional server configuration         |\n| `/etc/ssh/ssh_config`     | System-wide client configuration        |\n| `~/.ssh/config`           | User-specific SSH client settings       |\n| `~/.ssh/authorized_keys`  | Public keys permitted to authenticate   |\n| `~/.ssh/known_hosts`      | Previously trusted SSH server host keys |\n| `~/.ssh/id_ed25519`       | Example client private key              |\n| `~/.ssh/id_ed25519.pub`   | Example client public key               |\n| `/etc/ssh/ssh_host_*`     | SSH server host keys                    |\n\n**Client configuration and server configuration are different.** A common beginner mistake is editing `/etc/ssh/ssh_config` when intending to change the SSH server.",
+      "html": "<h3 id=\"theory-3-installing-and-configuring-openssh\">3. Installing and configuring OpenSSH</h3><h4 id=\"theory-3-1-ubuntu\">3.1 Ubuntu</h4><p>Install the server:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apt update\nsudo apt install -y openssh-server\n</code></pre></figure>\n<p>Start and enable:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl enable --now ssh\n</code></pre></figure>\n<p>Verify:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl status ssh\n</code></pre></figure>\n<h4 id=\"theory-3-2-amazon-linux-2023\">3.2 Amazon Linux 2023</h4><p>Install if required:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dnf install -y openssh-server\n</code></pre></figure>\n<p>Start and enable:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl enable --now sshd\n</code></pre></figure>\n<p>Verify:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl status sshd\n</code></pre></figure>\n<h4 id=\"theory-3-3-important-ssh-files\">3.3 Important SSH files</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>File</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>/etc/ssh/sshd_config</code></td>\n<td>Server configuration</td>\n</tr>\n<tr>\n<td><code>/etc/ssh/sshd_config.d/</code></td>\n<td>Additional server configuration</td>\n</tr>\n<tr>\n<td><code>/etc/ssh/ssh_config</code></td>\n<td>System-wide client configuration</td>\n</tr>\n<tr>\n<td><code>~/.ssh/config</code></td>\n<td>User-specific SSH client settings</td>\n</tr>\n<tr>\n<td><code>~/.ssh/authorized_keys</code></td>\n<td>Public keys permitted to authenticate</td>\n</tr>\n<tr>\n<td><code>~/.ssh/known_hosts</code></td>\n<td>Previously trusted SSH server host keys</td>\n</tr>\n<tr>\n<td><code>~/.ssh/id_ed25519</code></td>\n<td>Example client private key</td>\n</tr>\n<tr>\n<td><code>~/.ssh/id_ed25519.pub</code></td>\n<td>Example client public key</td>\n</tr>\n<tr>\n<td><code>/etc/ssh/ssh_host_*</code></td>\n<td>SSH server host keys</td>\n</tr>\n</tbody></table>\n</div>\n<p><strong>Client configuration and server configuration are different.</strong> A common beginner mistake is editing <code>/etc/ssh/ssh_config</code> when intending to change the SSH server.</p>\n",
+      "headings": [
+        {
+          "id": "theory-3-installing-and-configuring-openssh",
+          "label": "3. Installing and configuring OpenSSH",
+          "depth": 2
+        },
+        {
+          "id": "theory-3-1-ubuntu",
+          "label": "3.1 Ubuntu",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-2-amazon-linux-2023",
+          "label": "3.2 Amazon Linux 2023",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-3-important-ssh-files",
+          "label": "3.3 Important SSH files",
+          "depth": 3
+        }
+      ]
+    },
+    "ssh/masterclass/chapter-4": {
+      "markdown": "## 4. Essential SSH commands\n### 4.1 Basic connection\n```\nssh username@SERVER_IP\n```\n\nExample:\n\n```\nssh ubuntu@203.0.113.10\n```\n\nThe address is for documentation.\n\n### 4.2 Connect using a private key\n```\nssh -i ~/.ssh/ec2-key.pem ubuntu@SERVER_IP\n```\n\n### 4.3 Connect to a custom port\n```\nssh -p 2222 ubuntu@SERVER_IP\n```\n\nNotice lowercase `-p`.\n\n### 4.4 Execute a remote command\n```\nssh ubuntu@SERVER_IP 'hostname'\n```\n\nRun several commands:\n\n```\nssh ubuntu@SERVER_IP 'uptime; df -h; free -h'\n```\n\nThis is commonly used for lightweight administration and troubleshooting.\n\n### 4.5 Enable verbose debugging\n```\nssh -v ubuntu@SERVER_IP\n```\n\nMore detailed:\n\n```\nssh -vvv ubuntu@SERVER_IP\n```\n\nVerbose logs are essential for diagnosing authentication, network, and protocol-negotiation failures.\n\n### 4.6 Keepalive options\n```\nssh -o ServerAliveInterval=30 \\\n    -o ServerAliveCountMax=3 \\\n    ubuntu@SERVER_IP\n```\n\nThese settings help detect unresponsive SSH connections.\n\nThey do not guarantee that an unstable connection will remain established.\n\n### 4.7 Close an SSH session\n```\nexit\n```\n\nOr press `Ctrl+D` in a normal shell session.",
+      "html": "<h3 id=\"theory-4-essential-ssh-commands\">4. Essential SSH commands</h3><h4 id=\"theory-4-1-basic-connection\">4.1 Basic connection</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ssh username@SERVER_IP\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ssh ubuntu@203.0.113.10\n</code></pre></figure>\n<p>The address is for documentation.</p>\n<h4 id=\"theory-4-2-connect-using-a-private-key\">4.2 Connect using a private key</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ssh -i ~/.ssh/ec2-key.pem ubuntu@SERVER_IP\n</code></pre></figure>\n<h4 id=\"theory-4-3-connect-to-a-custom-port\">4.3 Connect to a custom port</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ssh -p 2222 ubuntu@SERVER_IP\n</code></pre></figure>\n<p>Notice lowercase <code>-p</code>.</p>\n<h4 id=\"theory-4-4-execute-a-remote-command\">4.4 Execute a remote command</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ssh ubuntu@SERVER_IP &#39;hostname&#39;\n</code></pre></figure>\n<p>Run several commands:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ssh ubuntu@SERVER_IP &#39;uptime; df -h; free -h&#39;\n</code></pre></figure>\n<p>This is commonly used for lightweight administration and troubleshooting.</p>\n<h4 id=\"theory-4-5-enable-verbose-debugging\">4.5 Enable verbose debugging</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ssh -v ubuntu@SERVER_IP\n</code></pre></figure>\n<p>More detailed:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ssh -vvv ubuntu@SERVER_IP\n</code></pre></figure>\n<p>Verbose logs are essential for diagnosing authentication, network, and protocol-negotiation failures.</p>\n<h4 id=\"theory-4-6-keepalive-options\">4.6 Keepalive options</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ssh -o ServerAliveInterval=30 \\\n    -o ServerAliveCountMax=3 \\\n    ubuntu@SERVER_IP\n</code></pre></figure>\n<p>These settings help detect unresponsive SSH connections.</p>\n<p>They do not guarantee that an unstable connection will remain established.</p>\n<h4 id=\"theory-4-7-close-an-ssh-session\">4.7 Close an SSH session</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>exit\n</code></pre></figure>\n<p>Or press <code>Ctrl+D</code> in a normal shell session.</p>\n",
+      "headings": [
+        {
+          "id": "theory-4-essential-ssh-commands",
+          "label": "4. Essential SSH commands",
+          "depth": 2
+        },
+        {
+          "id": "theory-4-1-basic-connection",
+          "label": "4.1 Basic connection",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-2-connect-using-a-private-key",
+          "label": "4.2 Connect using a private key",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-3-connect-to-a-custom-port",
+          "label": "4.3 Connect to a custom port",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-4-execute-a-remote-command",
+          "label": "4.4 Execute a remote command",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-5-enable-verbose-debugging",
+          "label": "4.5 Enable verbose debugging",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-6-keepalive-options",
+          "label": "4.6 Keepalive options",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-7-close-an-ssh-session",
+          "label": "4.7 Close an SSH session",
+          "depth": 3
+        }
+      ]
+    },
+    "ssh/masterclass/chapter-5": {
+      "markdown": "## 5. SSH key-based authentication\nSSH public-key authentication is one of the most important skills for managing Linux servers.\n\nInstead of transmitting a reusable password for authentication, the client proves possession of a private key.\n\n### 5.1 Public vs private keys\n| Public key                  | Private key                               |\n| --------------------------- | ----------------------------------------- |\n| Can be shared               | Must remain secret                        |\n| Stored in `authorized_keys` | Stored securely on client                 |\n| Used to verify signatures   | Used to produce authentication signatures |\n| Typically ends in `.pub`    | Usually has no `.pub` extension           |\n\nA public key alone cannot be used to log in as its owner.\n\n### 5.2 Generate an SSH key pair\nOn Linux or macOS:\n\n```\nssh-keygen -t ed25519 -a 100 \\\n  -f ~/.ssh/devops_admin \\\n  -C \"devops-admin\"\n```\n\nFor Windows PowerShell:\n\n```\nssh-keygen -t ed25519 -a 100 -f \"$HOME\\.ssh\\devops_admin\"\n```\n\nUse a strong passphrase for interactive administration keys.\n\nFiles created:\n\n```\ndevops_admin       Private key\ndevops_admin.pub   Public key\n```\n\n### 5.3 Inspect the public key\nLinux:\n\n```\ncat ~/.ssh/devops_admin.pub\n```\n\nPowerShell:\n\n```\nGet-Content \"$HOME\\.ssh\\devops_admin.pub\"\n```\n\nExample:\n\n```\nssh-ed25519 AAAAC3Nza... devops-admin\n```\n\n### 5.4 Authorize a public key on a Linux server\nIf you already have legitimate access:\n\n```\nmkdir -p ~/.ssh\nchmod 700 ~/.ssh\n```\n\nUsing a trusted source for the public key:\n\n```\ncat devops_admin.pub >> ~/.ssh/authorized_keys\n```\n\nThen:\n\n```\nchmod 600 ~/.ssh/authorized_keys\n```\n\nCheck ownership:\n\n```\nls -ld ~/.ssh\nls -l ~/.ssh/authorized_keys\n```\n\nOn systems with SELinux, you may also need to verify and restore the correct security contexts.\n\nAlternatively, from a client where password-based or another approved authentication method is already available:\n\n```\nssh-copy-id -i ~/.ssh/devops_admin.pub user@SERVER_IP\n```\n\n### 5.5 Test authentication\n```\nssh -o IdentitiesOnly=yes \\\n  -i ~/.ssh/devops_admin \\\n  user@SERVER_IP\n```\n\n`IdentitiesOnly=yes` limits the identities SSH offers to those configured or explicitly specified.\n\n### 5.6 Private-key security\nOn Linux:\n\n```\nchmod 600 ~/.ssh/devops_admin\nchmod 700 ~/.ssh\n```\n\nWindows uses ACL-based file permissions instead of Linux `chmod` semantics.\n\nAvoid copying private keys between servers unnecessarily. Prefer separate identities for administration, CI/CD, and service automation.\n\n### 5.7 SSH agent\n`ssh-agent` can securely hold unlocked authentication identities for the client session.\n\n```\nssh-add ~/.ssh/devops_admin\n```\n\nList loaded identities:\n\n```\nssh-add -l\n```\n\nRemove identities:\n\n```\nssh-add -D\n```\n\nThe agent makes repeated authentication convenient, but access to its socket must remain protected.",
+      "html": "<h3 id=\"theory-5-ssh-key-based-authentication\">5. SSH key-based authentication</h3><p>SSH public-key authentication is one of the most important skills for managing Linux servers.</p>\n<p>Instead of transmitting a reusable password for authentication, the client proves possession of a private key.</p>\n<h4 id=\"theory-5-1-public-vs-private-keys\">5.1 Public vs private keys</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Public key</th>\n<th>Private key</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Can be shared</td>\n<td>Must remain secret</td>\n</tr>\n<tr>\n<td>Stored in <code>authorized_keys</code></td>\n<td>Stored securely on client</td>\n</tr>\n<tr>\n<td>Used to verify signatures</td>\n<td>Used to produce authentication signatures</td>\n</tr>\n<tr>\n<td>Typically ends in <code>.pub</code></td>\n<td>Usually has no <code>.pub</code> extension</td>\n</tr>\n</tbody></table>\n</div>\n<p>A public key alone cannot be used to log in as its owner.</p>\n<h4 id=\"theory-5-2-generate-an-ssh-key-pair\">5.2 Generate an SSH key pair</h4><p>On Linux or macOS:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ssh-keygen -t ed25519 -a 100 \\\n  -f ~/.ssh/devops_admin \\\n  -C &quot;devops-admin&quot;\n</code></pre></figure>\n<p>For Windows PowerShell:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ssh-keygen -t ed25519 -a 100 -f &quot;$HOME\\.ssh\\devops_admin&quot;\n</code></pre></figure>\n<p>Use a strong passphrase for interactive administration keys.</p>\n<p>Files created:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>devops_admin       Private key\ndevops_admin.pub   Public key\n</code></pre></figure>\n<h4 id=\"theory-5-3-inspect-the-public-key\">5.3 Inspect the public key</h4><p>Linux:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat ~/.ssh/devops_admin.pub\n</code></pre></figure>\n<p>PowerShell:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Get-Content &quot;$HOME\\.ssh\\devops_admin.pub&quot;\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ssh-ed25519 AAAAC3Nza... devops-admin\n</code></pre></figure>\n<h4 id=\"theory-5-4-authorize-a-public-key-on-a-linux-server\">5.4 Authorize a public key on a Linux server</h4><p>If you already have legitimate access:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>mkdir -p ~/.ssh\nchmod 700 ~/.ssh\n</code></pre></figure>\n<p>Using a trusted source for the public key:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat devops_admin.pub &gt;&gt; ~/.ssh/authorized_keys\n</code></pre></figure>\n<p>Then:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>chmod 600 ~/.ssh/authorized_keys\n</code></pre></figure>\n<p>Check ownership:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ls -ld ~/.ssh\nls -l ~/.ssh/authorized_keys\n</code></pre></figure>\n<p>On systems with SELinux, you may also need to verify and restore the correct security contexts.</p>\n<p>Alternatively, from a client where password-based or another approved authentication method is already available:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ssh-copy-id -i ~/.ssh/devops_admin.pub user@SERVER_IP\n</code></pre></figure>\n<h4 id=\"theory-5-5-test-authentication\">5.5 Test authentication</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ssh -o IdentitiesOnly=yes \\\n  -i ~/.ssh/devops_admin \\\n  user@SERVER_IP\n</code></pre></figure>\n<p><code>IdentitiesOnly=yes</code> limits the identities SSH offers to those configured or explicitly specified.</p>\n<h4 id=\"theory-5-6-private-key-security\">5.6 Private-key security</h4><p>On Linux:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>chmod 600 ~/.ssh/devops_admin\nchmod 700 ~/.ssh\n</code></pre></figure>\n<p>Windows uses ACL-based file permissions instead of Linux <code>chmod</code> semantics.</p>\n<p>Avoid copying private keys between servers unnecessarily. Prefer separate identities for administration, CI/CD, and service automation.</p>\n<h4 id=\"theory-5-7-ssh-agent\">5.7 SSH agent</h4><p><code>ssh-agent</code> can securely hold unlocked authentication identities for the client session.</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ssh-add ~/.ssh/devops_admin\n</code></pre></figure>\n<p>List loaded identities:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ssh-add -l\n</code></pre></figure>\n<p>Remove identities:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ssh-add -D\n</code></pre></figure>\n<p>The agent makes repeated authentication convenient, but access to its socket must remain protected.</p>\n",
+      "headings": [
+        {
+          "id": "theory-5-ssh-key-based-authentication",
+          "label": "5. SSH key-based authentication",
+          "depth": 2
+        },
+        {
+          "id": "theory-5-1-public-vs-private-keys",
+          "label": "5.1 Public vs private keys",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-2-generate-an-ssh-key-pair",
+          "label": "5.2 Generate an SSH key pair",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-3-inspect-the-public-key",
+          "label": "5.3 Inspect the public key",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-4-authorize-a-public-key-on-a-linux-server",
+          "label": "5.4 Authorize a public key on a Linux server",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-5-test-authentication",
+          "label": "5.5 Test authentication",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-6-private-key-security",
+          "label": "5.6 Private-key security",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-7-ssh-agent",
+          "label": "5.7 SSH agent",
+          "depth": 3
+        }
+      ]
+    },
+    "ssh/masterclass/chapter-6": {
+      "markdown": "## 6. SSH client and server configuration\n### 6.1 Client configuration\nInstead of repeatedly typing:\n\n```\nssh -i ~/.ssh/devops_admin -p 22 ubuntu@SERVER_IP\n```\n\nconfigure an alias:\n\n```\nnano ~/.ssh/config\n```\n\nExample:\n\n```\nHost dev-ec2\n    HostName 203.0.113.10\n    User ubuntu\n    Port 22\n    IdentityFile ~/.ssh/devops_admin\n    IdentitiesOnly yes\n    ServerAliveInterval 30\n```\n\nConnect:\n\n```\nssh dev-ec2\n```\n\nView the computed client configuration:\n\n```\nssh -G dev-ec2\n```\n\n### 6.2 Server configuration\nServer settings are usually in:\n\n```\n/etc/ssh/sshd_config\n/etc/ssh/sshd_config.d/\n```\n\nCommon settings:\n\n| Directive                      | Purpose                                      |\n| ------------------------------ | -------------------------------------------- |\n| `Port`                         | Listening TCP port                           |\n| `PermitRootLogin`              | Controls direct root login                   |\n| `PubkeyAuthentication`         | Controls public-key authentication           |\n| `PasswordAuthentication`       | Controls password authentication             |\n| `KbdInteractiveAuthentication` | Controls keyboard-interactive authentication |\n| `AllowUsers`                   | Restricts eligible usernames                 |\n| `MaxAuthTries`                 | Limits attempts per connection               |\n| `LoginGraceTime`               | Authentication time limit                    |\n| `AllowTcpForwarding`           | Controls SSH TCP forwarding                  |\n| `X11Forwarding`                | Controls X11 forwarding                      |\n\n### 6.3 Example SSH hardening\nAn illustrative key-only configuration:\n\n```\nPermitRootLogin no\nPubkeyAuthentication yes\nPasswordAuthentication no\nKbdInteractiveAuthentication no\nPermitEmptyPasswords no\nMaxAuthTries 3\nLoginGraceTime 30\nX11Forwarding no\n```\n\nDo not disable password authentication until you've verified the required public-key logins from a second session.\n\nBefore reload:\n\n```\nsudo sshd -t\n```\n\nInspect effective settings:\n\n```\nsudo sshd -T\n```\n\nFor settings subject to `Match` rules, provide connection details with `sshd -T -C`.\n\nOpenSSH configuration has ordering and first-value semantics, so a later drop-in does not always override an earlier setting.\n\n### 6.4 Apply changes safely\nKeep your existing SSH session open.\n\nOn Ubuntu:\n\n```\nsudo systemctl reload ssh\n```\n\nOn Amazon Linux 2023:\n\n```\nsudo systemctl reload sshd\n```\n\nTest a **new** connection before closing the existing one.\n\nFor cloud instances, ensure you have a working recovery method, such as an approved console or Systems Manager access.",
+      "html": "<h3 id=\"theory-6-ssh-client-and-server-configuration\">6. SSH client and server configuration</h3><h4 id=\"theory-6-1-client-configuration\">6.1 Client configuration</h4><p>Instead of repeatedly typing:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ssh -i ~/.ssh/devops_admin -p 22 ubuntu@SERVER_IP\n</code></pre></figure>\n<p>configure an alias:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>nano ~/.ssh/config\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Host dev-ec2\n    HostName 203.0.113.10\n    User ubuntu\n    Port 22\n    IdentityFile ~/.ssh/devops_admin\n    IdentitiesOnly yes\n    ServerAliveInterval 30\n</code></pre></figure>\n<p>Connect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ssh dev-ec2\n</code></pre></figure>\n<p>View the computed client configuration:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ssh -G dev-ec2\n</code></pre></figure>\n<h4 id=\"theory-6-2-server-configuration\">6.2 Server configuration</h4><p>Server settings are usually in:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/etc/ssh/sshd_config\n/etc/ssh/sshd_config.d/\n</code></pre></figure>\n<p>Common settings:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Directive</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>Port</code></td>\n<td>Listening TCP port</td>\n</tr>\n<tr>\n<td><code>PermitRootLogin</code></td>\n<td>Controls direct root login</td>\n</tr>\n<tr>\n<td><code>PubkeyAuthentication</code></td>\n<td>Controls public-key authentication</td>\n</tr>\n<tr>\n<td><code>PasswordAuthentication</code></td>\n<td>Controls password authentication</td>\n</tr>\n<tr>\n<td><code>KbdInteractiveAuthentication</code></td>\n<td>Controls keyboard-interactive authentication</td>\n</tr>\n<tr>\n<td><code>AllowUsers</code></td>\n<td>Restricts eligible usernames</td>\n</tr>\n<tr>\n<td><code>MaxAuthTries</code></td>\n<td>Limits attempts per connection</td>\n</tr>\n<tr>\n<td><code>LoginGraceTime</code></td>\n<td>Authentication time limit</td>\n</tr>\n<tr>\n<td><code>AllowTcpForwarding</code></td>\n<td>Controls SSH TCP forwarding</td>\n</tr>\n<tr>\n<td><code>X11Forwarding</code></td>\n<td>Controls X11 forwarding</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-6-3-example-ssh-hardening\">6.3 Example SSH hardening</h4><p>An illustrative key-only configuration:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>PermitRootLogin no\nPubkeyAuthentication yes\nPasswordAuthentication no\nKbdInteractiveAuthentication no\nPermitEmptyPasswords no\nMaxAuthTries 3\nLoginGraceTime 30\nX11Forwarding no\n</code></pre></figure>\n<p>Do not disable password authentication until you&#39;ve verified the required public-key logins from a second session.</p>\n<p>Before reload:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo sshd -t\n</code></pre></figure>\n<p>Inspect effective settings:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo sshd -T\n</code></pre></figure>\n<p>For settings subject to <code>Match</code> rules, provide connection details with <code>sshd -T -C</code>.</p>\n<p>OpenSSH configuration has ordering and first-value semantics, so a later drop-in does not always override an earlier setting.</p>\n<h4 id=\"theory-6-4-apply-changes-safely\">6.4 Apply changes safely</h4><p>Keep your existing SSH session open.</p>\n<p>On Ubuntu:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl reload ssh\n</code></pre></figure>\n<p>On Amazon Linux 2023:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl reload sshd\n</code></pre></figure>\n<p>Test a <strong>new</strong> connection before closing the existing one.</p>\n<p>For cloud instances, ensure you have a working recovery method, such as an approved console or Systems Manager access.</p>\n",
+      "headings": [
+        {
+          "id": "theory-6-ssh-client-and-server-configuration",
+          "label": "6. SSH client and server configuration",
+          "depth": 2
+        },
+        {
+          "id": "theory-6-1-client-configuration",
+          "label": "6.1 Client configuration",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-2-server-configuration",
+          "label": "6.2 Server configuration",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-3-example-ssh-hardening",
+          "label": "6.3 Example SSH hardening",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-4-apply-changes-safely",
+          "label": "6.4 Apply changes safely",
+          "depth": 3
+        }
+      ]
+    },
+    "ssh/masterclass/chapter-7": {
+      "markdown": "## 7. SSH security in production\n### 7.1 Restrict source IPs\nThe most effective first defense for an administrative SSH service is often reducing who can reach it.\n\nFor example, in an AWS security group:\n\n| Rule     | Value                                                         |\n| -------- | ------------------------------------------------------------- |\n| Protocol | TCP                                                           |\n| Port     | 22                                                            |\n| Source   | Trusted administrator IP `/32` or approved management network |\n\nA security group allowing SSH from `0.0.0.0/0` makes the service reachable from anywhere with internet routing. It is usually unnecessary for private administration.\n\n### 7.2 Host firewall\nUbuntu UFW example:\n\n```\nsudo ufw allow from 203.0.113.10 \\\n  to any port 22 proto tcp\n```\n\nConfirm existing rules before enabling or changing the firewall.\n\n### 7.3 Authentication hardening\nProduction practices include:\n\n- Prefer public-key or identity-based authentication.\n- Avoid direct root SSH login.\n- Require appropriate MFA where supported by the access architecture.\n- Restrict accounts and privileges.\n- Rotate or revoke compromised keys.\n- Keep OpenSSH patched.\n- Monitor successful and failed authentication events.\n\n### 7.4 Host key verification\nSSH needs to verify that the remote server is really the intended host.\n\nOn first connection, a host-key fingerprint may appear.\n\nVerify the fingerprint through a trusted channel before accepting it.\n\nKnown server keys are stored in:\n\n```\n~/.ssh/known_hosts\n```\n\nDo not make this a standard automation setting:\n\n```\n-o StrictHostKeyChecking=no\n```\n\nIt weakens protection against server impersonation.\n\nFor automation, provision trusted host keys or use an approved host-certificate infrastructure.",
+      "html": "<h3 id=\"theory-7-ssh-security-in-production\">7. SSH security in production</h3><h4 id=\"theory-7-1-restrict-source-ips\">7.1 Restrict source IPs</h4><p>The most effective first defense for an administrative SSH service is often reducing who can reach it.</p>\n<p>For example, in an AWS security group:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Rule</th>\n<th>Value</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Protocol</td>\n<td>TCP</td>\n</tr>\n<tr>\n<td>Port</td>\n<td>22</td>\n</tr>\n<tr>\n<td>Source</td>\n<td>Trusted administrator IP <code>/32</code> or approved management network</td>\n</tr>\n</tbody></table>\n</div>\n<p>A security group allowing SSH from <code>0.0.0.0/0</code> makes the service reachable from anywhere with internet routing. It is usually unnecessary for private administration.</p>\n<h4 id=\"theory-7-2-host-firewall\">7.2 Host firewall</h4><p>Ubuntu UFW example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ufw allow from 203.0.113.10 \\\n  to any port 22 proto tcp\n</code></pre></figure>\n<p>Confirm existing rules before enabling or changing the firewall.</p>\n<h4 id=\"theory-7-3-authentication-hardening\">7.3 Authentication hardening</h4><p>Production practices include:</p>\n<ul>\n<li>Prefer public-key or identity-based authentication.</li>\n<li>Avoid direct root SSH login.</li>\n<li>Require appropriate MFA where supported by the access architecture.</li>\n<li>Restrict accounts and privileges.</li>\n<li>Rotate or revoke compromised keys.</li>\n<li>Keep OpenSSH patched.</li>\n<li>Monitor successful and failed authentication events.</li>\n</ul>\n<h4 id=\"theory-7-4-host-key-verification\">7.4 Host key verification</h4><p>SSH needs to verify that the remote server is really the intended host.</p>\n<p>On first connection, a host-key fingerprint may appear.</p>\n<p>Verify the fingerprint through a trusted channel before accepting it.</p>\n<p>Known server keys are stored in:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>~/.ssh/known_hosts\n</code></pre></figure>\n<p>Do not make this a standard automation setting:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>-o StrictHostKeyChecking=no\n</code></pre></figure>\n<p>It weakens protection against server impersonation.</p>\n<p>For automation, provision trusted host keys or use an approved host-certificate infrastructure.</p>\n",
+      "headings": [
+        {
+          "id": "theory-7-ssh-security-in-production",
+          "label": "7. SSH security in production",
+          "depth": 2
+        },
+        {
+          "id": "theory-7-1-restrict-source-ips",
+          "label": "7.1 Restrict source IPs",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-2-host-firewall",
+          "label": "7.2 Host firewall",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-3-authentication-hardening",
+          "label": "7.3 Authentication hardening",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-4-host-key-verification",
+          "label": "7.4 Host key verification",
+          "depth": 3
+        }
+      ]
+    },
+    "ssh/masterclass/chapter-8": {
+      "markdown": "## 8. SCP — Secure file copying\nSCP is useful for transferring deployment artifacts, configuration files, and diagnostic files.\n\n### 8.1 Upload a file\n```\nscp -i ~/.ssh/devops_admin \\\n  app.tar.gz \\\n  ubuntu@SERVER_IP:/home/ubuntu/\n```\n\n### 8.2 Download a file\n```\nscp -i ~/.ssh/devops_admin \\\n  ubuntu@SERVER_IP:/var/tmp/app.log \\\n  ./app.log\n```\n\n### 8.3 Copy a directory\n```\nscp -r -i ~/.ssh/devops_admin \\\n  ./project \\\n  ubuntu@SERVER_IP:/home/ubuntu/\n```\n\n### 8.4 Custom port\n```\nscp -P 2222 file.txt user@SERVER_IP:/tmp/\n```\n\nSSH uses lowercase `-p` for the port, while `scp` uses uppercase `-P`.\n\nModern OpenSSH `scp` commonly uses SFTP internally by default, though behavior can depend on version and compatibility settings.",
+      "html": "<h3 id=\"theory-8-scp-secure-file-copying\">8. SCP — Secure file copying</h3><p>SCP is useful for transferring deployment artifacts, configuration files, and diagnostic files.</p>\n<h4 id=\"theory-8-1-upload-a-file\">8.1 Upload a file</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>scp -i ~/.ssh/devops_admin \\\n  app.tar.gz \\\n  ubuntu@SERVER_IP:/home/ubuntu/\n</code></pre></figure>\n<h4 id=\"theory-8-2-download-a-file\">8.2 Download a file</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>scp -i ~/.ssh/devops_admin \\\n  ubuntu@SERVER_IP:/var/tmp/app.log \\\n  ./app.log\n</code></pre></figure>\n<h4 id=\"theory-8-3-copy-a-directory\">8.3 Copy a directory</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>scp -r -i ~/.ssh/devops_admin \\\n  ./project \\\n  ubuntu@SERVER_IP:/home/ubuntu/\n</code></pre></figure>\n<h4 id=\"theory-8-4-custom-port\">8.4 Custom port</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>scp -P 2222 file.txt user@SERVER_IP:/tmp/\n</code></pre></figure>\n<p>SSH uses lowercase <code>-p</code> for the port, while <code>scp</code> uses uppercase <code>-P</code>.</p>\n<p>Modern OpenSSH <code>scp</code> commonly uses SFTP internally by default, though behavior can depend on version and compatibility settings.</p>\n",
+      "headings": [
+        {
+          "id": "theory-8-scp-secure-file-copying",
+          "label": "8. SCP — Secure file copying",
+          "depth": 2
+        },
+        {
+          "id": "theory-8-1-upload-a-file",
+          "label": "8.1 Upload a file",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-2-download-a-file",
+          "label": "8.2 Download a file",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-3-copy-a-directory",
+          "label": "8.3 Copy a directory",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-4-custom-port",
+          "label": "8.4 Custom port",
+          "depth": 3
+        }
+      ]
+    },
+    "ssh/masterclass/chapter-9": {
+      "markdown": "## 9. SFTP — SSH File Transfer Protocol\nSFTP supports interactive file transfer operations over SSH.\n\nConnect:\n\n```\nsftp -i ~/.ssh/devops_admin ubuntu@SERVER_IP\n```\n\nCommon interactive commands:\n\n| Command | Purpose                  |\n| ------- | ------------------------ |\n| `pwd`   | Remote working directory |\n| `lpwd`  | Local working directory  |\n| `ls`    | Remote file listing      |\n| `lls`   | Local file listing       |\n| `cd`    | Remote directory change  |\n| `lcd`   | Local directory change   |\n| `put`   | Upload a file            |\n| `get`   | Download a file          |\n| `mkdir` | Create remote directory  |\n| `bye`   | Exit                     |\n\nExample:\n\n```\nsftp> cd uploads\nsftp> put application.tar.gz\nsftp> ls\nsftp> get output.log\nsftp> bye\n```\n\n### SCP vs SFTP vs rsync\n| Tool    | Best suited for                                    |\n| ------- | -------------------------------------------------- |\n| `scp`   | Simple secure file copying                         |\n| `sftp`  | Interactive or programmatic remote file management |\n| `rsync` | Repeated synchronization of large file trees       |\n\nFor production deployments, a CI/CD artifact or container registry is often more repeatable than manually copying entire project directories.",
+      "html": "<h3 id=\"theory-9-sftp-ssh-file-transfer-protocol\">9. SFTP — SSH File Transfer Protocol</h3><p>SFTP supports interactive file transfer operations over SSH.</p>\n<p>Connect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sftp -i ~/.ssh/devops_admin ubuntu@SERVER_IP\n</code></pre></figure>\n<p>Common interactive commands:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Command</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>pwd</code></td>\n<td>Remote working directory</td>\n</tr>\n<tr>\n<td><code>lpwd</code></td>\n<td>Local working directory</td>\n</tr>\n<tr>\n<td><code>ls</code></td>\n<td>Remote file listing</td>\n</tr>\n<tr>\n<td><code>lls</code></td>\n<td>Local file listing</td>\n</tr>\n<tr>\n<td><code>cd</code></td>\n<td>Remote directory change</td>\n</tr>\n<tr>\n<td><code>lcd</code></td>\n<td>Local directory change</td>\n</tr>\n<tr>\n<td><code>put</code></td>\n<td>Upload a file</td>\n</tr>\n<tr>\n<td><code>get</code></td>\n<td>Download a file</td>\n</tr>\n<tr>\n<td><code>mkdir</code></td>\n<td>Create remote directory</td>\n</tr>\n<tr>\n<td><code>bye</code></td>\n<td>Exit</td>\n</tr>\n</tbody></table>\n</div>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sftp&gt; cd uploads\nsftp&gt; put application.tar.gz\nsftp&gt; ls\nsftp&gt; get output.log\nsftp&gt; bye\n</code></pre></figure>\n<h4 id=\"theory-scp-vs-sftp-vs-rsync\">SCP vs SFTP vs rsync</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Tool</th>\n<th>Best suited for</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>scp</code></td>\n<td>Simple secure file copying</td>\n</tr>\n<tr>\n<td><code>sftp</code></td>\n<td>Interactive or programmatic remote file management</td>\n</tr>\n<tr>\n<td><code>rsync</code></td>\n<td>Repeated synchronization of large file trees</td>\n</tr>\n</tbody></table>\n</div>\n<p>For production deployments, a CI/CD artifact or container registry is often more repeatable than manually copying entire project directories.</p>\n",
+      "headings": [
+        {
+          "id": "theory-9-sftp-ssh-file-transfer-protocol",
+          "label": "9. SFTP — SSH File Transfer Protocol",
+          "depth": 2
+        },
+        {
+          "id": "theory-scp-vs-sftp-vs-rsync",
+          "label": "SCP vs SFTP vs rsync",
+          "depth": 3
+        }
+      ]
+    },
+    "ssh/masterclass/chapter-10": {
+      "markdown": "## 10. SSH tunneling and port forwarding\nSSH tunneling allows you to forward TCP connections through an encrypted SSH connection.\n\nThis is useful for securely accessing internal services without opening them directly to the public internet.\n\nThree common forms are:\n\n- Local port forwarding (`-L`)\n- Remote port forwarding (`-R`)\n- Dynamic port forwarding (`-D`)\n\n### 10.1 Local port forwarding\nSuppose a database is accessible from an SSH server but not publicly accessible from your laptop.\n\nRun:\n\n```\nssh -N \\\n  -L 127.0.0.1:15432:127.0.0.1:5432 \\\n  user@SERVER_IP\n```\n\nThis forwards your laptop's local TCP port `15432` to TCP port `5432` on the remote server's loopback interface.\n\nThen your local database client can connect to:\n\n```\n127.0.0.1:15432\n```\n\nThe remote database must exist and allow the connection.\n\n**Laptop**\n\n127.0.0.1:15432\n\n**Encrypted SSH tunnel**\n\n**Remote server**\n\n127.0.0.1:5432\n\n`-N` tells SSH not to execute a remote command; it is convenient for a tunnel-only connection.\n\n### 10.2 Remote port forwarding\n```\nssh -N -R 127.0.0.1:9000:127.0.0.1:8000 user@SERVER_IP\n```\n\nThis makes a service on your local port 8000 accessible via port 9000 on the SSH server's loopback interface, subject to server forwarding policy.\n\nBe cautious: SSH forwarding can bypass intended network segmentation if not controlled.\n\n### 10.3 Dynamic port forwarding\n```\nssh -N -D 127.0.0.1:1080 user@SERVER_IP\n```\n\nThis creates a local SOCKS proxy.\n\nApplications configured to use the proxy can forward supported traffic through SSH.\n\n### 10.4 Port-forwarding security\nUse local loopback bindings unless broader access is explicitly needed. Restrict forwarding permissions in `sshd_config` and with account-level controls.\n\nA tunnel does not replace application authentication, authorization, or a properly designed private network.",
+      "html": "<h3 id=\"theory-10-ssh-tunneling-and-port-forwarding\">10. SSH tunneling and port forwarding</h3><p>SSH tunneling allows you to forward TCP connections through an encrypted SSH connection.</p>\n<p>This is useful for securely accessing internal services without opening them directly to the public internet.</p>\n<p>Three common forms are:</p>\n<ul>\n<li>Local port forwarding (<code>-L</code>)</li>\n<li>Remote port forwarding (<code>-R</code>)</li>\n<li>Dynamic port forwarding (<code>-D</code>)</li>\n</ul>\n<h4 id=\"theory-10-1-local-port-forwarding\">10.1 Local port forwarding</h4><p>Suppose a database is accessible from an SSH server but not publicly accessible from your laptop.</p>\n<p>Run:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ssh -N \\\n  -L 127.0.0.1:15432:127.0.0.1:5432 \\\n  user@SERVER_IP\n</code></pre></figure>\n<p>This forwards your laptop&#39;s local TCP port <code>15432</code> to TCP port <code>5432</code> on the remote server&#39;s loopback interface.</p>\n<p>Then your local database client can connect to:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>127.0.0.1:15432\n</code></pre></figure>\n<p>The remote database must exist and allow the connection.</p>\n<p><strong>Laptop</strong></p>\n<p>127.0.0.1:15432</p>\n<p><strong>Encrypted SSH tunnel</strong></p>\n<p><strong>Remote server</strong></p>\n<p>127.0.0.1:5432</p>\n<p><code>-N</code> tells SSH not to execute a remote command; it is convenient for a tunnel-only connection.</p>\n<h4 id=\"theory-10-2-remote-port-forwarding\">10.2 Remote port forwarding</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ssh -N -R 127.0.0.1:9000:127.0.0.1:8000 user@SERVER_IP\n</code></pre></figure>\n<p>This makes a service on your local port 8000 accessible via port 9000 on the SSH server&#39;s loopback interface, subject to server forwarding policy.</p>\n<p>Be cautious: SSH forwarding can bypass intended network segmentation if not controlled.</p>\n<h4 id=\"theory-10-3-dynamic-port-forwarding\">10.3 Dynamic port forwarding</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ssh -N -D 127.0.0.1:1080 user@SERVER_IP\n</code></pre></figure>\n<p>This creates a local SOCKS proxy.</p>\n<p>Applications configured to use the proxy can forward supported traffic through SSH.</p>\n<h4 id=\"theory-10-4-port-forwarding-security\">10.4 Port-forwarding security</h4><p>Use local loopback bindings unless broader access is explicitly needed. Restrict forwarding permissions in <code>sshd_config</code> and with account-level controls.</p>\n<p>A tunnel does not replace application authentication, authorization, or a properly designed private network.</p>\n",
+      "headings": [
+        {
+          "id": "theory-10-ssh-tunneling-and-port-forwarding",
+          "label": "10. SSH tunneling and port forwarding",
+          "depth": 2
+        },
+        {
+          "id": "theory-10-1-local-port-forwarding",
+          "label": "10.1 Local port forwarding",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-2-remote-port-forwarding",
+          "label": "10.2 Remote port forwarding",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-3-dynamic-port-forwarding",
+          "label": "10.3 Dynamic port forwarding",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-4-port-forwarding-security",
+          "label": "10.4 Port-forwarding security",
+          "depth": 3
+        }
+      ]
+    },
+    "ssh/masterclass/chapter-11": {
+      "markdown": "## 11. Bastion hosts and private server access\nA bastion host, also called a jump host, is an intermediary system used to access infrastructure that is not directly reachable from your workstation.\n\n### 11.1 Example AWS architecture\n**Administrator laptop**\n\n**Public subnet**\n\nBastion EC2\n\nSSH restricted to approved sources\n\n**Private subnet**\n\nApplication EC2\n\nNo direct public SSH exposure\n\n### 11.2 Connect with ProxyJump\nAssume your SSH client config contains:\n\n```\nHost bastion\n    HostName 203.0.113.10\n    User ec2-user\n    IdentityFile ~/.ssh/bastion_key\n\nHost private-app\n    HostName 10.0.2.50\n    User ec2-user\n    IdentityFile ~/.ssh/private_app_key\n    ProxyJump bastion\n```\n\nThen:\n\n```\nssh private-app\n```\n\nOr directly:\n\n```\nssh -J ec2-user@BASTION_IP ec2-user@PRIVATE_IP\n```\n\n`ProxyJump` avoids having to copy your private SSH key onto the bastion host.\n\nThe private instance must permit SSH from the bastion's network identity, and the bastion must have a network route to the private instance.\n\n### 11.3 Bastion vs VPN vs AWS Systems Manager\n| Method                              | Advantages                                          | Limitations                                                                            |\n| ----------------------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------- |\n| Bastion host                        | Simple SSH workflow, established tools              | Requires patching and monitoring another host                                          |\n| VPN                                 | Provides controlled network connectivity            | Requires VPN infrastructure and routing                                                |\n| AWS Systems Manager Session Manager | Can avoid public SSH exposure and inbound SSH rules | Requires suitable agent, IAM permissions, and connectivity to Systems Manager services |\n| Identity-aware access gateway       | Centralized access policy and auditing              | May require additional infrastructure or service integration                           |\n\nFor AWS-native administration, Session Manager is often worth evaluating before deploying a traditional bastion.",
+      "html": "<h3 id=\"theory-11-bastion-hosts-and-private-server-access\">11. Bastion hosts and private server access</h3><p>A bastion host, also called a jump host, is an intermediary system used to access infrastructure that is not directly reachable from your workstation.</p>\n<h4 id=\"theory-11-1-example-aws-architecture\">11.1 Example AWS architecture</h4><p><strong>Administrator laptop</strong></p>\n<p><strong>Public subnet</strong></p>\n<p>Bastion EC2</p>\n<p>SSH restricted to approved sources</p>\n<p><strong>Private subnet</strong></p>\n<p>Application EC2</p>\n<p>No direct public SSH exposure</p>\n<h4 id=\"theory-11-2-connect-with-proxyjump\">11.2 Connect with ProxyJump</h4><p>Assume your SSH client config contains:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Host bastion\n    HostName 203.0.113.10\n    User ec2-user\n    IdentityFile ~/.ssh/bastion_key\n\nHost private-app\n    HostName 10.0.2.50\n    User ec2-user\n    IdentityFile ~/.ssh/private_app_key\n    ProxyJump bastion\n</code></pre></figure>\n<p>Then:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ssh private-app\n</code></pre></figure>\n<p>Or directly:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ssh -J ec2-user@BASTION_IP ec2-user@PRIVATE_IP\n</code></pre></figure>\n<p><code>ProxyJump</code> avoids having to copy your private SSH key onto the bastion host.</p>\n<p>The private instance must permit SSH from the bastion&#39;s network identity, and the bastion must have a network route to the private instance.</p>\n<h4 id=\"theory-11-3-bastion-vs-vpn-vs-aws-systems-manager\">11.3 Bastion vs VPN vs AWS Systems Manager</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Method</th>\n<th>Advantages</th>\n<th>Limitations</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Bastion host</td>\n<td>Simple SSH workflow, established tools</td>\n<td>Requires patching and monitoring another host</td>\n</tr>\n<tr>\n<td>VPN</td>\n<td>Provides controlled network connectivity</td>\n<td>Requires VPN infrastructure and routing</td>\n</tr>\n<tr>\n<td>AWS Systems Manager Session Manager</td>\n<td>Can avoid public SSH exposure and inbound SSH rules</td>\n<td>Requires suitable agent, IAM permissions, and connectivity to Systems Manager services</td>\n</tr>\n<tr>\n<td>Identity-aware access gateway</td>\n<td>Centralized access policy and auditing</td>\n<td>May require additional infrastructure or service integration</td>\n</tr>\n</tbody></table>\n</div>\n<p>For AWS-native administration, Session Manager is often worth evaluating before deploying a traditional bastion.</p>\n",
+      "headings": [
+        {
+          "id": "theory-11-bastion-hosts-and-private-server-access",
+          "label": "11. Bastion hosts and private server access",
+          "depth": 2
+        },
+        {
+          "id": "theory-11-1-example-aws-architecture",
+          "label": "11.1 Example AWS architecture",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-2-connect-with-proxyjump",
+          "label": "11.2 Connect with ProxyJump",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-3-bastion-vs-vpn-vs-aws-systems-manager",
+          "label": "11.3 Bastion vs VPN vs AWS Systems Manager",
+          "depth": 3
+        }
+      ]
+    },
+    "ssh/masterclass/chapter-12": {
+      "markdown": "## 12. SSH with AWS EC2\n### 12.1 Typical default usernames\n| AMI family         | Common SSH username             |\n| ------------------ | ------------------------------- |\n| Ubuntu             | `ubuntu`                        |\n| Amazon Linux 2023  | `ec2-user`                      |\n| Some Debian images | `admin`                         |\n| RHEL               | `ec2-user` on common AWS images |\n\nThese are conventions, not guarantees. Check the AMI documentation or image configuration.\n\n### 12.2 Connect to Ubuntu EC2\n```\nssh -i my-key.pem ubuntu@PUBLIC_IP\n```\n\n### 12.3 Connect to Amazon Linux 2023\n```\nssh -i my-key.pem ec2-user@PUBLIC_IP\n```\n\n### 12.4 Prerequisites for public SSH connectivity\nFor a normal publicly reachable EC2 instance:\n\n- Instance running and healthy.\n- Appropriate public IPv4 address, or suitable public IPv6 configuration.\n- Subnet routing to the relevant internet gateway.\n- Security group permitting inbound SSH from the client's source.\n- Network ACL allowing required traffic.\n- Host firewall permitting SSH.\n- SSH daemon listening.\n- Correct username and authorized key.\n\nA public IP alone does not guarantee SSH access.\n\n### 12.5 EC2 connection failure analysis\n| Error                                    | Likely investigation area                                     |\n| ---------------------------------------- | ------------------------------------------------------------- |\n| `Connection timed out`                   | Network path, firewall, security group, instance availability |\n| `Connection refused`                     | SSH listener, host filtering, wrong port                      |\n| `Permission denied (publickey)`          | Username, key, authorized_keys, permissions                   |\n| `UNPROTECTED PRIVATE KEY FILE`           | Local key permissions                                         |\n| `REMOTE HOST IDENTIFICATION HAS CHANGED` | Host key identity and trust                                   |\n| `No route to host`                       | Routing or network-layer reachability                         |\n| `Could not resolve hostname`             | DNS or host naming                                            |\n\nThese are diagnostic indicators, not absolute proof of a particular cause.\n\n### 12.6 Useful EC2 troubleshooting sequence\nStart with basic reachability:\n\n```\nnc -vz -w 5 PUBLIC_IP 22\n```\n\nIf the TCP connection succeeds, attempt verbose SSH:\n\n```\nssh -vvv -i my-key.pem ec2-user@PUBLIC_IP\n```\n\nIf you can access the instance through an authorized alternative channel, inspect:\n\n```\nsudo systemctl status sshd\nsudo ss -lntp\nsudo journalctl -u sshd -n 100\n```\n\nFor Ubuntu, the service unit is commonly `ssh`.",
+      "html": "<h3 id=\"theory-12-ssh-with-aws-ec2\">12. SSH with AWS EC2</h3><h4 id=\"theory-12-1-typical-default-usernames\">12.1 Typical default usernames</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>AMI family</th>\n<th>Common SSH username</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Ubuntu</td>\n<td><code>ubuntu</code></td>\n</tr>\n<tr>\n<td>Amazon Linux 2023</td>\n<td><code>ec2-user</code></td>\n</tr>\n<tr>\n<td>Some Debian images</td>\n<td><code>admin</code></td>\n</tr>\n<tr>\n<td>RHEL</td>\n<td><code>ec2-user</code> on common AWS images</td>\n</tr>\n</tbody></table>\n</div>\n<p>These are conventions, not guarantees. Check the AMI documentation or image configuration.</p>\n<h4 id=\"theory-12-2-connect-to-ubuntu-ec2\">12.2 Connect to Ubuntu EC2</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ssh -i my-key.pem ubuntu@PUBLIC_IP\n</code></pre></figure>\n<h4 id=\"theory-12-3-connect-to-amazon-linux-2023\">12.3 Connect to Amazon Linux 2023</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ssh -i my-key.pem ec2-user@PUBLIC_IP\n</code></pre></figure>\n<h4 id=\"theory-12-4-prerequisites-for-public-ssh-connectivity\">12.4 Prerequisites for public SSH connectivity</h4><p>For a normal publicly reachable EC2 instance:</p>\n<ul>\n<li>Instance running and healthy.</li>\n<li>Appropriate public IPv4 address, or suitable public IPv6 configuration.</li>\n<li>Subnet routing to the relevant internet gateway.</li>\n<li>Security group permitting inbound SSH from the client&#39;s source.</li>\n<li>Network ACL allowing required traffic.</li>\n<li>Host firewall permitting SSH.</li>\n<li>SSH daemon listening.</li>\n<li>Correct username and authorized key.</li>\n</ul>\n<p>A public IP alone does not guarantee SSH access.</p>\n<h4 id=\"theory-12-5-ec2-connection-failure-analysis\">12.5 EC2 connection failure analysis</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Error</th>\n<th>Likely investigation area</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>Connection timed out</code></td>\n<td>Network path, firewall, security group, instance availability</td>\n</tr>\n<tr>\n<td><code>Connection refused</code></td>\n<td>SSH listener, host filtering, wrong port</td>\n</tr>\n<tr>\n<td><code>Permission denied (publickey)</code></td>\n<td>Username, key, authorized_keys, permissions</td>\n</tr>\n<tr>\n<td><code>UNPROTECTED PRIVATE KEY FILE</code></td>\n<td>Local key permissions</td>\n</tr>\n<tr>\n<td><code>REMOTE HOST IDENTIFICATION HAS CHANGED</code></td>\n<td>Host key identity and trust</td>\n</tr>\n<tr>\n<td><code>No route to host</code></td>\n<td>Routing or network-layer reachability</td>\n</tr>\n<tr>\n<td><code>Could not resolve hostname</code></td>\n<td>DNS or host naming</td>\n</tr>\n</tbody></table>\n</div>\n<p>These are diagnostic indicators, not absolute proof of a particular cause.</p>\n<h4 id=\"theory-12-6-useful-ec2-troubleshooting-sequence\">12.6 Useful EC2 troubleshooting sequence</h4><p>Start with basic reachability:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>nc -vz -w 5 PUBLIC_IP 22\n</code></pre></figure>\n<p>If the TCP connection succeeds, attempt verbose SSH:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ssh -vvv -i my-key.pem ec2-user@PUBLIC_IP\n</code></pre></figure>\n<p>If you can access the instance through an authorized alternative channel, inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo systemctl status sshd\nsudo ss -lntp\nsudo journalctl -u sshd -n 100\n</code></pre></figure>\n<p>For Ubuntu, the service unit is commonly <code>ssh</code>.</p>\n",
+      "headings": [
+        {
+          "id": "theory-12-ssh-with-aws-ec2",
+          "label": "12. SSH with AWS EC2",
+          "depth": 2
+        },
+        {
+          "id": "theory-12-1-typical-default-usernames",
+          "label": "12.1 Typical default usernames",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-2-connect-to-ubuntu-ec2",
+          "label": "12.2 Connect to Ubuntu EC2",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-3-connect-to-amazon-linux-2023",
+          "label": "12.3 Connect to Amazon Linux 2023",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-4-prerequisites-for-public-ssh-connectivity",
+          "label": "12.4 Prerequisites for public SSH connectivity",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-5-ec2-connection-failure-analysis",
+          "label": "12.5 EC2 connection failure analysis",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-6-useful-ec2-troubleshooting-sequence",
+          "label": "12.6 Useful EC2 troubleshooting sequence",
+          "depth": 3
+        }
+      ]
+    },
+    "ssh/masterclass/chapter-13": {
+      "markdown": "## 13. SSH automation in CI/CD\nSSH is frequently used in GitHub Actions to deploy applications to EC2.\n\nA typical workflow is:\n\n```\nDeveloper pushes code\n        ↓\nGitHub Actions workflow\n        ↓\nBuild and test\n        ↓\nAuthenticate to deployment target\n        ↓\nDeploy application\n        ↓\nVerify application health\n```\n\n### 13.1 Using a dedicated deployment account\nAvoid using a general-purpose administrator account for CI/CD when possible.\n\nCreate an identity such as `deploy` with only the permissions necessary for the deployment.\n\nFor a Docker-based deployment, evaluate the security impact of Docker access: membership in the Docker group can effectively grant root-level control of the host.\n\n### 13.2 GitHub Actions SSH deployment example\nThis example invokes a server-side script already installed and permissioned for deployment.\n\n```\nname: Deploy to EC2\n\non:\n  push:\n    branches:\n      - main\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n\n    steps:\n      - name: Configure SSH identity\n        env:\n          SSH_PRIVATE_KEY: ${{ secrets.EC2_SSH_KEY }}\n          SSH_KNOWN_HOSTS: ${{ secrets.EC2_KNOWN_HOSTS }}\n        run: |\n          install -m 700 -d ~/.ssh\n          printf '%s\\n' \"$SSH_PRIVATE_KEY\" > ~/.ssh/id_ed25519\n          chmod 600 ~/.ssh/id_ed25519\n          printf '%s\\n' \"$SSH_KNOWN_HOSTS\" > ~/.ssh/known_hosts\n          chmod 600 ~/.ssh/known_hosts\n\n      - name: Deploy\n        env:\n          EC2_HOST: ${{ secrets.EC2_HOST }}\n          EC2_USER: ${{ secrets.EC2_USER }}\n        run: |\n          ssh -o BatchMode=yes \\\n              -o StrictHostKeyChecking=yes \\\n              \"$EC2_USER@$EC2_HOST\" \\\n              '/usr/local/bin/deploy-app.sh'\n```\n\nRequired GitHub secrets in this example are `EC2_SSH_KEY`, `EC2_KNOWN_HOSTS`, `EC2_HOST`, and `EC2_USER`.\n\n`EC2_KNOWN_HOSTS` must contain the verified SSH host-key record obtained through a trusted process. Merely trusting an unverified `ssh-keyscan` result is not equivalent to authenticating the server.\n\n### Production considerations\nFor real deployments, also address:\n\n- GitHub environment approval and access controls.\n- Dedicated deployment identity.\n- Restricted SSH permissions.\n- Dependency and artifact integrity.\n- Atomic releases and rollback.\n- Post-deployment health verification.\n- Secret rotation.\n- Deployment audit logs.\n\nA stronger architecture may avoid SSH-based deployments altogether, using an approved agent, container orchestration, or cloud-native deployment service.",
+      "html": "<h3 id=\"theory-13-ssh-automation-in-ci-cd\">13. SSH automation in CI/CD</h3><p>SSH is frequently used in GitHub Actions to deploy applications to EC2.</p>\n<p>A typical workflow is:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Developer pushes code\n        ↓\nGitHub Actions workflow\n        ↓\nBuild and test\n        ↓\nAuthenticate to deployment target\n        ↓\nDeploy application\n        ↓\nVerify application health\n</code></pre></figure>\n<h4 id=\"theory-13-1-using-a-dedicated-deployment-account\">13.1 Using a dedicated deployment account</h4><p>Avoid using a general-purpose administrator account for CI/CD when possible.</p>\n<p>Create an identity such as <code>deploy</code> with only the permissions necessary for the deployment.</p>\n<p>For a Docker-based deployment, evaluate the security impact of Docker access: membership in the Docker group can effectively grant root-level control of the host.</p>\n<h4 id=\"theory-13-2-github-actions-ssh-deployment-example\">13.2 GitHub Actions SSH deployment example</h4><p>This example invokes a server-side script already installed and permissioned for deployment.</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>name: Deploy to EC2\n\non:\n  push:\n    branches:\n      - main\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n\n    steps:\n      - name: Configure SSH identity\n        env:\n          SSH_PRIVATE_KEY: ${{ secrets.EC2_SSH_KEY }}\n          SSH_KNOWN_HOSTS: ${{ secrets.EC2_KNOWN_HOSTS }}\n        run: |\n          install -m 700 -d ~/.ssh\n          printf &#39;%s\\n&#39; &quot;$SSH_PRIVATE_KEY&quot; &gt; ~/.ssh/id_ed25519\n          chmod 600 ~/.ssh/id_ed25519\n          printf &#39;%s\\n&#39; &quot;$SSH_KNOWN_HOSTS&quot; &gt; ~/.ssh/known_hosts\n          chmod 600 ~/.ssh/known_hosts\n\n      - name: Deploy\n        env:\n          EC2_HOST: ${{ secrets.EC2_HOST }}\n          EC2_USER: ${{ secrets.EC2_USER }}\n        run: |\n          ssh -o BatchMode=yes \\\n              -o StrictHostKeyChecking=yes \\\n              &quot;$EC2_USER@$EC2_HOST&quot; \\\n              &#39;/usr/local/bin/deploy-app.sh&#39;\n</code></pre></figure>\n<p>Required GitHub secrets in this example are <code>EC2_SSH_KEY</code>, <code>EC2_KNOWN_HOSTS</code>, <code>EC2_HOST</code>, and <code>EC2_USER</code>.</p>\n<p><code>EC2_KNOWN_HOSTS</code> must contain the verified SSH host-key record obtained through a trusted process. Merely trusting an unverified <code>ssh-keyscan</code> result is not equivalent to authenticating the server.</p>\n<h4 id=\"theory-production-considerations\">Production considerations</h4><p>For real deployments, also address:</p>\n<ul>\n<li>GitHub environment approval and access controls.</li>\n<li>Dedicated deployment identity.</li>\n<li>Restricted SSH permissions.</li>\n<li>Dependency and artifact integrity.</li>\n<li>Atomic releases and rollback.</li>\n<li>Post-deployment health verification.</li>\n<li>Secret rotation.</li>\n<li>Deployment audit logs.</li>\n</ul>\n<p>A stronger architecture may avoid SSH-based deployments altogether, using an approved agent, container orchestration, or cloud-native deployment service.</p>\n",
+      "headings": [
+        {
+          "id": "theory-13-ssh-automation-in-ci-cd",
+          "label": "13. SSH automation in CI/CD",
+          "depth": 2
+        },
+        {
+          "id": "theory-13-1-using-a-dedicated-deployment-account",
+          "label": "13.1 Using a dedicated deployment account",
+          "depth": 3
+        },
+        {
+          "id": "theory-13-2-github-actions-ssh-deployment-example",
+          "label": "13.2 GitHub Actions SSH deployment example",
+          "depth": 3
+        },
+        {
+          "id": "theory-production-considerations",
+          "label": "Production considerations",
+          "depth": 3
+        }
+      ]
+    },
+    "ssh/masterclass/chapter-14": {
+      "markdown": "## 14. Advanced SSH troubleshooting\nTroubleshooting should follow the connection sequence.\n\n### Stage 1 — DNS resolution\n```\ngetent hosts server.example.com\n```\n\nIf the hostname does not resolve, investigate DNS before examining authentication.\n\n### Stage 2 — Network reachability\n```\nip route get SERVER_IP\n```\n\n```\nnc -vz -w 5 SERVER_IP 22\n```\n\nIf TCP port 22 is unreachable, inspect routing, firewalls, instance state, and the SSH listener.\n\n### Stage 3 — SSH negotiation\n```\nssh -vvv user@SERVER_IP\n```\n\nPossible failure:\n\n```\nUnable to negotiate with ... no matching host key type found\n```\n\nThis indicates an algorithm compatibility problem.\n\nPrefer updating unsupported or outdated clients and server configurations rather than permanently enabling deprecated cryptography.\n\n### Stage 4 — Authentication\n```\nssh -vvv -i ~/.ssh/devops_admin user@SERVER_IP\n```\n\nLook for messages indicating whether the key was offered, accepted, or rejected.\n\nOn the server:\n\n```\nsudo journalctl -u sshd -n 100 --no-pager\n```\n\n### Stage 5 — Account and filesystem permissions\nCheck the user's account:\n\n```\nid username\n```\n\nInspect the authorized key directory:\n\n```\nsudo namei -l /home/username/.ssh/authorized_keys\n```\n\nCheck the key file:\n\n```\nsudo ls -l /home/username/.ssh/authorized_keys\n```\n\nOn SELinux-enabled systems, inspect file contexts and AVC denials.\n\n### Stage 6 — Session establishment\nA client might authenticate successfully but fail to open a shell.\n\nPossible causes include:\n\n- Invalid login shell.\n- Broken shell startup files.\n- Account restrictions.\n- Resource exhaustion.\n- PAM session failures.\n- Full disk or unavailable home directory.\n\nUseful checks:\n\n```\ndf -h\ndf -i\n```\n\n```\nsudo journalctl -u sshd --since \"15 minutes ago\"\n```\n\n### Root-cause-analysis table\n| Symptom                       | Diagnostic command           | Common corrective action                      |\n| ----------------------------- | ---------------------------- | --------------------------------------------- |\n| Timeout                       | `nc -vz HOST 22`             | Correct network route or access policy        |\n| Refused                       | `ss -lntp`                   | Start listener or correct target port         |\n| Wrong key                     | `ssh -vvv -i KEY`            | Install correct public key                    |\n| Bad permissions               | `namei -l`                   | Fix ownership or permissions                  |\n| Host key changed              | Inspect verified fingerprint | Validate new host identity                    |\n| Login works but commands fail | `id`, shell logs             | Fix account or shell configuration            |\n| Disconnects after idle period | SSH debug logs               | Diagnose network timeout and keepalive policy |\n\n**Do not modify several unrelated settings simultaneously.** Change one cause at a time and verify the result.",
+      "html": "<h3 id=\"theory-14-advanced-ssh-troubleshooting\">14. Advanced SSH troubleshooting</h3><p>Troubleshooting should follow the connection sequence.</p>\n<h4 id=\"theory-stage-1-dns-resolution\">Stage 1 — DNS resolution</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>getent hosts server.example.com\n</code></pre></figure>\n<p>If the hostname does not resolve, investigate DNS before examining authentication.</p>\n<h4 id=\"theory-stage-2-network-reachability\">Stage 2 — Network reachability</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ip route get SERVER_IP\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>nc -vz -w 5 SERVER_IP 22\n</code></pre></figure>\n<p>If TCP port 22 is unreachable, inspect routing, firewalls, instance state, and the SSH listener.</p>\n<h4 id=\"theory-stage-3-ssh-negotiation\">Stage 3 — SSH negotiation</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ssh -vvv user@SERVER_IP\n</code></pre></figure>\n<p>Possible failure:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Unable to negotiate with ... no matching host key type found\n</code></pre></figure>\n<p>This indicates an algorithm compatibility problem.</p>\n<p>Prefer updating unsupported or outdated clients and server configurations rather than permanently enabling deprecated cryptography.</p>\n<h4 id=\"theory-stage-4-authentication\">Stage 4 — Authentication</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ssh -vvv -i ~/.ssh/devops_admin user@SERVER_IP\n</code></pre></figure>\n<p>Look for messages indicating whether the key was offered, accepted, or rejected.</p>\n<p>On the server:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -u sshd -n 100 --no-pager\n</code></pre></figure>\n<h4 id=\"theory-stage-5-account-and-filesystem-permissions\">Stage 5 — Account and filesystem permissions</h4><p>Check the user&#39;s account:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>id username\n</code></pre></figure>\n<p>Inspect the authorized key directory:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo namei -l /home/username/.ssh/authorized_keys\n</code></pre></figure>\n<p>Check the key file:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ls -l /home/username/.ssh/authorized_keys\n</code></pre></figure>\n<p>On SELinux-enabled systems, inspect file contexts and AVC denials.</p>\n<h4 id=\"theory-stage-6-session-establishment\">Stage 6 — Session establishment</h4><p>A client might authenticate successfully but fail to open a shell.</p>\n<p>Possible causes include:</p>\n<ul>\n<li>Invalid login shell.</li>\n<li>Broken shell startup files.</li>\n<li>Account restrictions.</li>\n<li>Resource exhaustion.</li>\n<li>PAM session failures.</li>\n<li>Full disk or unavailable home directory.</li>\n</ul>\n<p>Useful checks:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>df -h\ndf -i\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -u sshd --since &quot;15 minutes ago&quot;\n</code></pre></figure>\n<h4 id=\"theory-root-cause-analysis-table\">Root-cause-analysis table</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Symptom</th>\n<th>Diagnostic command</th>\n<th>Common corrective action</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Timeout</td>\n<td><code>nc -vz HOST 22</code></td>\n<td>Correct network route or access policy</td>\n</tr>\n<tr>\n<td>Refused</td>\n<td><code>ss -lntp</code></td>\n<td>Start listener or correct target port</td>\n</tr>\n<tr>\n<td>Wrong key</td>\n<td><code>ssh -vvv -i KEY</code></td>\n<td>Install correct public key</td>\n</tr>\n<tr>\n<td>Bad permissions</td>\n<td><code>namei -l</code></td>\n<td>Fix ownership or permissions</td>\n</tr>\n<tr>\n<td>Host key changed</td>\n<td>Inspect verified fingerprint</td>\n<td>Validate new host identity</td>\n</tr>\n<tr>\n<td>Login works but commands fail</td>\n<td><code>id</code>, shell logs</td>\n<td>Fix account or shell configuration</td>\n</tr>\n<tr>\n<td>Disconnects after idle period</td>\n<td>SSH debug logs</td>\n<td>Diagnose network timeout and keepalive policy</td>\n</tr>\n</tbody></table>\n</div>\n<p><strong>Do not modify several unrelated settings simultaneously.</strong> Change one cause at a time and verify the result.</p>\n",
+      "headings": [
+        {
+          "id": "theory-14-advanced-ssh-troubleshooting",
+          "label": "14. Advanced SSH troubleshooting",
+          "depth": 2
+        },
+        {
+          "id": "theory-stage-1-dns-resolution",
+          "label": "Stage 1 — DNS resolution",
+          "depth": 3
+        },
+        {
+          "id": "theory-stage-2-network-reachability",
+          "label": "Stage 2 — Network reachability",
+          "depth": 3
+        },
+        {
+          "id": "theory-stage-3-ssh-negotiation",
+          "label": "Stage 3 — SSH negotiation",
+          "depth": 3
+        },
+        {
+          "id": "theory-stage-4-authentication",
+          "label": "Stage 4 — Authentication",
+          "depth": 3
+        },
+        {
+          "id": "theory-stage-5-account-and-filesystem-permissions",
+          "label": "Stage 5 — Account and filesystem permissions",
+          "depth": 3
+        },
+        {
+          "id": "theory-stage-6-session-establishment",
+          "label": "Stage 6 — Session establishment",
+          "depth": 3
+        },
+        {
+          "id": "theory-root-cause-analysis-table",
+          "label": "Root-cause-analysis table",
+          "depth": 3
+        }
+      ]
+    },
+    "ssh/masterclass/chapter-15": {
+      "markdown": "## 15. Hands-on SSH and remote access labs\nThese exercises are designed for a disposable Linux VM or non-production EC2 instance.\n\n**SSH practical lab tracker**\n\n0/45 tasks\n\nLab 1 — SSH fundamentals\n\nInstall and inspect OpenSSH\n\nIdentify SSH client and server processes\n\nCheck port 22 listening status\n\nConnect to a test Linux server\n\nInspect SSH server logs\n\nLab 2 — SSH key authentication\n\nGenerate an Ed25519 key pair\n\nInspect and compare public/private keys\n\nInstall the public key on a test account\n\nAuthenticate using the private key\n\nVerify file ownership and permissions\n\nLab 3 — Client configuration\n\nCreate an SSH config alias\n\nConfigure the intended username and identity\n\nUse a custom SSH port on a lab server\n\nInspect effective client configuration with ssh -G\n\nTest a remote command\n\nLab 4 — SSH server hardening\n\nInspect the effective sshd configuration\n\nDisable root SSH login in a lab\n\nTest key-only authentication\n\nValidate and reload SSH safely\n\nVerify a second session before closing the first\n\nLab 5 — SCP and SFTP\n\nUpload a file with scp\n\nDownload a file with scp\n\nTransfer a directory\n\nOpen an SFTP session\n\nVerify transferred file checksums\n\nLab 6 — SSH tunneling\n\nCreate a local TCP tunnel\n\nConnect to a test service through the tunnel\n\nCreate a dynamic SOCKS proxy\n\nInspect active SSH connections\n\nClose tunnels and verify cleanup\n\nLab 7 — Bastion architecture\n\nCreate or identify a lab bastion host\n\nVerify private-host network access\n\nConfigure ProxyJump\n\nConnect without copying private keys to the bastion\n\nReview access restrictions and logs\n\nLab 8 — AWS EC2 SSH\n\nIdentify the correct AMI username\n\nReview instance addressing and subnet routing\n\nRestrict SSH in the security group\n\nConnect using the EC2 private key\n\nVerify a recovery path for lockout scenarios\n\nLab 9 — Automation and incident response\n\nCreate a dedicated SSH automation identity\n\nValidate host key verification\n\nRun a non-destructive remote command\n\nSimulate a public-key authentication failure\n\nWrite a root-cause analysis and prevention checklist\n\nOpen next practical lab",
+      "html": "<h3 id=\"theory-15-hands-on-ssh-and-remote-access-labs\">15. Hands-on SSH and remote access labs</h3><p>These exercises are designed for a disposable Linux VM or non-production EC2 instance.</p>\n<p><strong>SSH practical lab tracker</strong></p>\n<p>0/45 tasks</p>\n<p>Lab 1 — SSH fundamentals</p>\n<p>Install and inspect OpenSSH</p>\n<p>Identify SSH client and server processes</p>\n<p>Check port 22 listening status</p>\n<p>Connect to a test Linux server</p>\n<p>Inspect SSH server logs</p>\n<p>Lab 2 — SSH key authentication</p>\n<p>Generate an Ed25519 key pair</p>\n<p>Inspect and compare public/private keys</p>\n<p>Install the public key on a test account</p>\n<p>Authenticate using the private key</p>\n<p>Verify file ownership and permissions</p>\n<p>Lab 3 — Client configuration</p>\n<p>Create an SSH config alias</p>\n<p>Configure the intended username and identity</p>\n<p>Use a custom SSH port on a lab server</p>\n<p>Inspect effective client configuration with ssh -G</p>\n<p>Test a remote command</p>\n<p>Lab 4 — SSH server hardening</p>\n<p>Inspect the effective sshd configuration</p>\n<p>Disable root SSH login in a lab</p>\n<p>Test key-only authentication</p>\n<p>Validate and reload SSH safely</p>\n<p>Verify a second session before closing the first</p>\n<p>Lab 5 — SCP and SFTP</p>\n<p>Upload a file with scp</p>\n<p>Download a file with scp</p>\n<p>Transfer a directory</p>\n<p>Open an SFTP session</p>\n<p>Verify transferred file checksums</p>\n<p>Lab 6 — SSH tunneling</p>\n<p>Create a local TCP tunnel</p>\n<p>Connect to a test service through the tunnel</p>\n<p>Create a dynamic SOCKS proxy</p>\n<p>Inspect active SSH connections</p>\n<p>Close tunnels and verify cleanup</p>\n<p>Lab 7 — Bastion architecture</p>\n<p>Create or identify a lab bastion host</p>\n<p>Verify private-host network access</p>\n<p>Configure ProxyJump</p>\n<p>Connect without copying private keys to the bastion</p>\n<p>Review access restrictions and logs</p>\n<p>Lab 8 — AWS EC2 SSH</p>\n<p>Identify the correct AMI username</p>\n<p>Review instance addressing and subnet routing</p>\n<p>Restrict SSH in the security group</p>\n<p>Connect using the EC2 private key</p>\n<p>Verify a recovery path for lockout scenarios</p>\n<p>Lab 9 — Automation and incident response</p>\n<p>Create a dedicated SSH automation identity</p>\n<p>Validate host key verification</p>\n<p>Run a non-destructive remote command</p>\n<p>Simulate a public-key authentication failure</p>\n<p>Write a root-cause analysis and prevention checklist</p>\n<p>Open next practical lab</p>\n",
+      "headings": [
+        {
+          "id": "theory-15-hands-on-ssh-and-remote-access-labs",
+          "label": "15. Hands-on SSH and remote access labs",
+          "depth": 2
+        }
+      ]
+    },
+    "ssh/masterclass/chapter-16": {
+      "markdown": "## 16. SSH interview questions\nSelect a question to reveal the answer.\n\n01What is SSH?\n\n02What is the default SSH port?\n\n03What is the difference between ssh and sshd?\n\n04How does SSH establish a secure connection?\n\n05What is public-key authentication?\n\n06What is authorized_keys?\n\n07What is known_hosts?\n\n08Why should private keys have restricted permissions?\n\n09What is ssh-agent?\n\n10What is ProxyJump?\n\n11What is the difference between SCP and SFTP?\n\n12What is local SSH port forwarding?\n\n13What is remote SSH port forwarding?\n\n14What is dynamic port forwarding?\n\n15Why might SSH time out?\n\n16What causes Permission denied (publickey)?\n\n17How do you debug SSH authentication?\n\n18What is the difference between SSH authentication and authorization?\n\n19How do you secure SSH access to EC2?\n\n20Why use Session Manager instead of SSH?",
+      "html": "<h3 id=\"theory-16-ssh-interview-questions\">16. SSH interview questions</h3><p>Select a question to reveal the answer.</p>\n<p>01What is SSH?</p>\n<p>02What is the default SSH port?</p>\n<p>03What is the difference between ssh and sshd?</p>\n<p>04How does SSH establish a secure connection?</p>\n<p>05What is public-key authentication?</p>\n<p>06What is authorized_keys?</p>\n<p>07What is known_hosts?</p>\n<p>08Why should private keys have restricted permissions?</p>\n<p>09What is ssh-agent?</p>\n<p>10What is ProxyJump?</p>\n<p>11What is the difference between SCP and SFTP?</p>\n<p>12What is local SSH port forwarding?</p>\n<p>13What is remote SSH port forwarding?</p>\n<p>14What is dynamic port forwarding?</p>\n<p>15Why might SSH time out?</p>\n<p>16What causes Permission denied (publickey)?</p>\n<p>17How do you debug SSH authentication?</p>\n<p>18What is the difference between SSH authentication and authorization?</p>\n<p>19How do you secure SSH access to EC2?</p>\n<p>20Why use Session Manager instead of SSH?</p>\n",
+      "headings": [
+        {
+          "id": "theory-16-ssh-interview-questions",
+          "label": "16. SSH interview questions",
+          "depth": 2
+        }
+      ]
+    },
+    "ssh/masterclass/chapter-17": {
+      "markdown": "## 17. Essential SSH command reference\n| Command                 | Purpose                                             |\n| ----------------------- | --------------------------------------------------- |\n| `ssh user@host`         | Connect to a remote host                            |\n| `ssh -i KEY user@host`  | Specify private key                                 |\n| `ssh -p PORT user@host` | Connect to a custom port                            |\n| `ssh -vvv user@host`    | Debug connection                                    |\n| `ssh -G HOST`           | Inspect effective client settings                   |\n| `ssh-keygen -t ed25519` | Generate a key pair                                 |\n| `ssh-copy-id`           | Install a public key                                |\n| `ssh-add`               | Manage agent identities                             |\n| `sshd -t`               | Validate server configuration                       |\n| `sshd -T`               | Inspect effective server settings                   |\n| `ssh -J BASTION TARGET` | Connect using a jump host                           |\n| `ssh -L ...`            | Local port forwarding                               |\n| `ssh -R ...`            | Remote port forwarding                              |\n| `ssh -D ...`            | Dynamic SOCKS forwarding                            |\n| `scp`                   | Secure file copy                                    |\n| `sftp`                  | Secure file transfer                                |\n| `journalctl -u sshd`    | Inspect SSH server logs on applicable distributions |\n| `ss -lntp`              | Inspect listening TCP ports                         |",
+      "html": "<h3 id=\"theory-17-essential-ssh-command-reference\">17. Essential SSH command reference</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Command</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>ssh user@host</code></td>\n<td>Connect to a remote host</td>\n</tr>\n<tr>\n<td><code>ssh -i KEY user@host</code></td>\n<td>Specify private key</td>\n</tr>\n<tr>\n<td><code>ssh -p PORT user@host</code></td>\n<td>Connect to a custom port</td>\n</tr>\n<tr>\n<td><code>ssh -vvv user@host</code></td>\n<td>Debug connection</td>\n</tr>\n<tr>\n<td><code>ssh -G HOST</code></td>\n<td>Inspect effective client settings</td>\n</tr>\n<tr>\n<td><code>ssh-keygen -t ed25519</code></td>\n<td>Generate a key pair</td>\n</tr>\n<tr>\n<td><code>ssh-copy-id</code></td>\n<td>Install a public key</td>\n</tr>\n<tr>\n<td><code>ssh-add</code></td>\n<td>Manage agent identities</td>\n</tr>\n<tr>\n<td><code>sshd -t</code></td>\n<td>Validate server configuration</td>\n</tr>\n<tr>\n<td><code>sshd -T</code></td>\n<td>Inspect effective server settings</td>\n</tr>\n<tr>\n<td><code>ssh -J BASTION TARGET</code></td>\n<td>Connect using a jump host</td>\n</tr>\n<tr>\n<td><code>ssh -L ...</code></td>\n<td>Local port forwarding</td>\n</tr>\n<tr>\n<td><code>ssh -R ...</code></td>\n<td>Remote port forwarding</td>\n</tr>\n<tr>\n<td><code>ssh -D ...</code></td>\n<td>Dynamic SOCKS forwarding</td>\n</tr>\n<tr>\n<td><code>scp</code></td>\n<td>Secure file copy</td>\n</tr>\n<tr>\n<td><code>sftp</code></td>\n<td>Secure file transfer</td>\n</tr>\n<tr>\n<td><code>journalctl -u sshd</code></td>\n<td>Inspect SSH server logs on applicable distributions</td>\n</tr>\n<tr>\n<td><code>ss -lntp</code></td>\n<td>Inspect listening TCP ports</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-17-essential-ssh-command-reference",
+          "label": "17. Essential SSH command reference",
+          "depth": 2
+        }
+      ]
+    },
+    "ssh/masterclass/chapter-18": {
+      "markdown": "## 18. Final capstone — Secure EC2 remote management architecture\nDesign an AWS environment containing:\n\n- A management entry point using an approved bastion host or Systems Manager.\n- A private application EC2 instance with no direct public SSH access.\n- Individual administrative identities.\n- Restricted security group rules.\n- Automated deployment using a dedicated identity or deployment agent.\n- Centralized authentication logs.\n- A tested recovery and access-revocation procedure.\n\n**Administrator / CI/CD identity**\n\nApproved authentication and authorization\n\n**Secure management entry**\n\nBastion / Systems Manager / private connectivity\n\n**Private EC2 application server**\n\nRestricted ingress, hardened SSH where used\n\n**Audit logs**\n\nAccess and change records\n\n**Recovery controls**\n\nRevocation and access restoration\n\n### Capstone acceptance criteria\nYour implementation is complete when you can securely access a private EC2 instance, verify SSH host identity, use separate accounts and authentication keys, transfer a file, execute an approved remote command, diagnose a simulated authentication failure, and revoke access without disrupting unrelated users.\n\nYou should also be able to explain why the chosen access architecture is more secure and maintainable than exposing SSH directly to the entire internet.\n\n**Key engineering principle:** Secure remote access requires trusted server identity, strong user authentication, least-privilege authorization, restricted network reachability, monitoring, and reliable recovery.\n\n**Next module: Module 15 — Linux Performance Monitoring & Troubleshooting** — CPU, memory, swap, disk I/O, network diagnostics, `top`, `vmstat`, `iostat`, `sar`, performance bottlenecks, and real production incident investigation.",
+      "html": "<h3 id=\"theory-18-final-capstone-secure-ec2-remote-management-architecture\">18. Final capstone — Secure EC2 remote management architecture</h3><p>Design an AWS environment containing:</p>\n<ul>\n<li>A management entry point using an approved bastion host or Systems Manager.</li>\n<li>A private application EC2 instance with no direct public SSH access.</li>\n<li>Individual administrative identities.</li>\n<li>Restricted security group rules.</li>\n<li>Automated deployment using a dedicated identity or deployment agent.</li>\n<li>Centralized authentication logs.</li>\n<li>A tested recovery and access-revocation procedure.</li>\n</ul>\n<p><strong>Administrator / CI/CD identity</strong></p>\n<p>Approved authentication and authorization</p>\n<p><strong>Secure management entry</strong></p>\n<p>Bastion / Systems Manager / private connectivity</p>\n<p><strong>Private EC2 application server</strong></p>\n<p>Restricted ingress, hardened SSH where used</p>\n<p><strong>Audit logs</strong></p>\n<p>Access and change records</p>\n<p><strong>Recovery controls</strong></p>\n<p>Revocation and access restoration</p>\n<h4 id=\"theory-capstone-acceptance-criteria\">Capstone acceptance criteria</h4><p>Your implementation is complete when you can securely access a private EC2 instance, verify SSH host identity, use separate accounts and authentication keys, transfer a file, execute an approved remote command, diagnose a simulated authentication failure, and revoke access without disrupting unrelated users.</p>\n<p>You should also be able to explain why the chosen access architecture is more secure and maintainable than exposing SSH directly to the entire internet.</p>\n<p><strong>Key engineering principle:</strong> Secure remote access requires trusted server identity, strong user authentication, least-privilege authorization, restricted network reachability, monitoring, and reliable recovery.</p>\n<p><strong>Next module: Module 15 — Linux Performance Monitoring &amp; Troubleshooting</strong> — CPU, memory, swap, disk I/O, network diagnostics, <code>top</code>, <code>vmstat</code>, <code>iostat</code>, <code>sar</code>, performance bottlenecks, and real production incident investigation.</p>\n",
+      "headings": [
+        {
+          "id": "theory-18-final-capstone-secure-ec2-remote-management-architecture",
+          "label": "18. Final capstone — Secure EC2 remote management architecture",
+          "depth": 2
+        },
+        {
+          "id": "theory-capstone-acceptance-criteria",
+          "label": "Capstone acceptance criteria",
+          "depth": 3
+        }
+      ]
+    }
+  }
+}

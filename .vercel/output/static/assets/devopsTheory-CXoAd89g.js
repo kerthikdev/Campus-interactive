@@ -1,0 +1,103 @@
+import{i as k,t as X,a as le,b as ce}from"./storage-CW8vmDPD.js";const de="modulepreload",ue=function(t){return"/"+t},z={},h=function(n,f,v){let _=Promise.resolve();if(f&&f.length>0){document.getElementsByTagName("link");const u=document.querySelector("meta[property=csp-nonce]"),y=(u==null?void 0:u.nonce)||(u==null?void 0:u.getAttribute("nonce"));_=Promise.allSettled(f.map(S=>{if(S=ue(S),S in z)return;z[S]=!0;const A=S.endsWith(".css"),T=A?'[rel="stylesheet"]':"";if(document.querySelector(`link[href="${S}"]${T}`))return;const g=document.createElement("link");if(g.rel=A?"stylesheet":de,A||(g.as="script"),g.crossOrigin="",g.href=S,y&&g.setAttribute("nonce",y),document.head.appendChild(g),A)return new Promise((l,C)=>{g.addEventListener("load",l),g.addEventListener("error",()=>C(new Error(`Unable to preload CSS for ${S}`)))})}))}function w(u){const y=new Event("vite:preloadError",{cancelable:!0});if(y.payload=u,window.dispatchEvent(y),!y.defaultPrevented)throw u}return _.then(u=>{for(const y of u||[])y.status==="rejected"&&w(y.reason);return n().catch(w)})};function he({modules:t,root:n,store:f,title:v,description:_,libraryHref:w,courseHref:u,loadModule:y,loadSearch:S}){const A=new Map,T=t.flatMap(e=>e.parts.flatMap(r=>r.topics.map(a=>({...a,part:r,module:e})))),g=new Map(T.map((e,r)=>[e.route,r])),l=e=>String(e??"").replace(/[&<>"']/g,r=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[r]),C=e=>n+"/"+e.route,I=()=>{const e=f.get("theory-read",[]);return new Set(Array.isArray(e)?e.filter(r=>g.has(r)):[])},M=(e,r)=>e.parts.flatMap(a=>a.topics).reduce((a,o)=>a+Number(r.has(o.route)),0),te=e=>e.parts[0].topics[0],x=e=>T[g.get(e)],U=(e,r)=>x(f.get("theory-module:"+e.id,null))??e.parts.flatMap(a=>a.topics).find(a=>!r.has(a.route))??te(e);let q;function G(e,r){return`<nav class="theory-tree" aria-label="Theory modules"><a class="theory-tree__home" href="${n}">All modules</a>
+    ${t.map(a=>`<details${a===(e==null?void 0:e.module)?" open":""}>
+      <summary><span>${String(a.number).padStart(2,"0")}. ${l(a.title)}</span>
+      <span class="theory-tree__count" data-theory-module="${a.id}">${M(a,r)}/${a.topics}</span></summary>
+      ${a.parts.map(o=>`<details class="theory-part"${o===(e==null?void 0:e.part)?" open":""}>
+        <summary>${l(o.title)}</summary><ul>${o.topics.map(d=>`<li>
+          <a href="${C(d)}"${d.route===(e==null?void 0:e.route)?' aria-current="page"':""}>
+            <span data-theory-tick="${d.route}" class="theory-tick" aria-label="${r.has(d.route)?"Read":"Unread"}">${r.has(d.route)?"✓":"○"}</span>
+            <span>${l(d.title)}</span>
+          </a></li>`).join("")}</ul>
+      </details>`).join("")}
+    </details>`).join("")}</nav>`}function re(e){const r=x(f.get("theory-last",null));return`<div class="theory-home">
+      ${r?`<section class="card theory-resume">
+        <div><h2>Continue where you left off</h2><p>${l(r.module.title)} · ${l(r.title)}</p></div>
+        <a class="btn btn--sm btn--primary" href="${C(r)}">Continue ${k("right",14)}</a>
+      </section>`:""}
+      <div class="theory-grid">${t.map(a=>{const o=M(a,e),d=o||f.get("theory-module:"+a.id,null);return`<section class="card theory-module">
+          <span class="eyebrow">Module ${String(a.number).padStart(2,"0")}</span>
+          <h2>${l(a.title)}</h2>
+          <p>${a.parts.filter(({id:b})=>b!=="overview").length} parts · ${a.topics} topics · ${a.minutes} min</p>
+          <div class="theory-module__progress"><progress aria-label="${l(a.title)} reading progress" max="${a.topics}" value="${o}"></progress>
+          <small>${o}/${a.topics} read</small></div>
+          <a class="btn btn--sm" href="${C(U(a,e))}">${d?"Continue":"Start"} ${k("right",13)}</a>
+        </section>`}).join("")}</div>
+    </div>`}function ae(e){return e.related?`<div class="theory-crosslinks">
+      <details><summary>Learn this</summary><ul>${e.related.map(({id:r,title:a})=>`<li><a href="#/${r}/1">${l(a)}</a></li>`).join("")}</ul></details>
+      <details><summary>Practise this</summary><ul>${e.related.filter(({count:r})=>r).map(({id:r,title:a,count:o})=>`<li><a href="#/practice/${r}">${l(a)} · ${o} labs</a></li>`).join("")||'<li><a href="#/practice">Browse labs</a></li>'}</ul></details>
+    </div>`:u?`<div class="theory-crosslinks"><a href="${l(u)}">Open interactive course ${k("right",12)}</a></div>`:""}function K(e,r,a){return e?`<a class="btn theory-page-${a}" href="${C(e)}">
+      <span>${r}</span><strong>${l(e.title)}</strong>
+    </a>`:""}function oe(e,r,a){const o=g.get(e.route);return`<div class="theory-layout">
+      <aside class="card theory-desktop-contents">${G(e,a)}</aside>
+      <article id="theory-reading" class="card theory-reading" aria-labelledby="theory-topic-title" tabindex="-1">
+        <header class="theory-reading__head">
+          <nav class="theory-breadcrumbs" aria-label="Breadcrumb"><a href="${n}">Theory</a>
+            <span aria-hidden="true">›</span><a href="${n}/${e.module.id}">${l(e.module.title)}</a>
+            ${e.title===e.part.title?"":`<span aria-hidden="true">›</span><span>${l(e.part.title)}</span>`}
+          </nav>
+          <h2 id="theory-topic-title">${l(e.title)}</h2>
+          <div class="theory-reading__meta"><span>${e.minutes} min read</span>
+            <span id="theory-status" role="status">${a.has(e.route)?"✓ Read":"In progress"}</span></div>
+          ${ae(e.module)}
+        </header>
+        <div class="theory-prose">${r.html}</div>
+        <div class="theory-end" aria-hidden="true"></div>
+        <nav class="theory-pager" aria-label="Next and previous theory topics">
+          ${K(T[o-1],"← Previous","prev")}
+          ${K(T[o+1],"Next →","next")}
+        </nav>
+      </article>
+      ${r.headings.length?`<aside class="card theory-outline">
+        <nav aria-label="On this page"><h3>On this page</h3>
+          ${r.headings.map(({id:d,label:b,depth:c})=>`<button type="button" class="theory-jump theory-jump--${c}" data-heading="${d}">${l(b)}</button>`).join("")}
+        </nav></aside>`:""}
+    </div>`}function ne(e,r){const a=e.querySelector("#theory-search"),o=e.querySelector(".theory-results");let d=0;return a.addEventListener("input",async()=>{const b=++d,c=a.value.trim().toLowerCase();if(o.hidden=c.length<2,o.hidden)return;o.textContent="Searching…";let E;try{q??(q=S().catch(i=>{throw q=null,i})),E=await q}catch{b===d&&!r.aborted&&(o.textContent="Search is unavailable. Try again.");return}if(b!==d||r.aborted)return;const p=[];for(const i of E){const L=T[g.get(i.route)],V=[i.title,L.part.title,L.module.title].join(" ").toLowerCase(),R=i.body.toLowerCase().indexOf(c);if(!V.includes(c)&&R<0)continue;const s=Math.max(0,R-44),m=(s?"…":"")+i.body.slice(s,s+145)+(s+145<i.body.length?"…":"");p.push({topic:L,snippet:m,score:i.title.toLowerCase().includes(c)?2:R>=0?1:0})}p.sort((i,L)=>L.score-i.score),o.innerHTML=p.length?`<ul>${p.slice(0,12).map(({topic:i,snippet:L})=>`<li><a href="${C(i)}">
+        <strong>${l(i.title)}</strong><span>${l(i.module.title)}</span><small>${l(L)}</small>
+      </a></li>`).join("")}</ul>`:"<p>No topics match your search.</p>"},{signal:r}),{input:a,results:o}}function se(e,r,a){if(I().has(r.route))return;let o=!1,d=!1;const b=()=>{if(a.aborted||!o||!d||document.hidden)return;const p=I();p.add(r.route),f.set("theory-read",[...p]),e.querySelector("#theory-status").textContent="✓ Read";for(const i of e.querySelectorAll("[data-theory-tick]"))i.dataset.theoryTick===r.route&&(i.textContent="✓",i.setAttribute("aria-label","Read"));for(const i of e.querySelectorAll("[data-theory-module]"))i.dataset.theoryModule===r.module.id&&(i.textContent=M(r.module,p)+"/"+r.module.topics);o=!1,c.disconnect()},c=new IntersectionObserver(([p])=>{o=p.isIntersecting,b()});c.observe(e.querySelector(".theory-end"));const E=setTimeout(()=>{d=!0,b()},3e3);document.addEventListener("visibilitychange",b,{signal:a}),a.addEventListener("abort",()=>{clearTimeout(E),c.disconnect()},{once:!0})}async function ie(e,r){var R;const a=new AbortController,{signal:o}=a;window.addEventListener("hashchange",()=>a.abort(),{once:!0,signal:o});const d=I(),b=t.find(({id:s})=>s===r[0]),c=r.length>1?x(r.join("/")):b?T[g.get(U(b,d).route)]:null;e.innerHTML=`<section class="theory" aria-label="Linux theory">
+      <a class="theory-skip" href="#theory-reading">Skip to reading</a>
+      <div class="theory-controls">
+        <div><h2>${l(v)}</h2><p>${l(_)}</p>
+          ${`<a class="theory-library-link" href="${l(w)}">All DevOps theory ${k("right",12)}</a>`}</div>
+        <button type="button" class="btn btn--sm theory-contents-button">${k("list",14)} Contents</button>
+        <div class="theory-search"><label for="theory-search">Search theory</label>
+          <input id="theory-search" type="search" placeholder="Search topics or commands…" autocomplete="off" />
+          <div class="card theory-results" aria-live="polite" hidden></div>
+        </div>
+      </div>
+      <dialog class="card theory-drawer" aria-label="Theory contents">
+        <form method="dialog"><button class="btn btn--sm">Close</button></form>
+        ${G(c,d)}
+      </dialog>
+      <div class="theory-content"></div>
+    </section>`,e.removeAttribute("aria-busy");const E=e.closest(".main");E==null||E.scrollTo(0,0),(R=E==null?void 0:E.closest(".layout"))==null||R.scrollTo(0,0);const p=e.querySelector(".theory-drawer");o.addEventListener("abort",()=>{p.open&&p.close()},{once:!0}),p.addEventListener("click",s=>{s.target.closest("a")&&p.close()},{signal:o});const i=e.querySelector(".theory-content"),{input:L,results:V}=ne(e,o);if(e.querySelector(".theory-contents-button").onclick=()=>p.showModal(),e.querySelector(".theory-skip").addEventListener("click",s=>{s.preventDefault(),(e.querySelector("#theory-reading")??L).focus()}),!c)r.length&&(i.innerHTML='<p role="status">That theory topic could not be found.</p>'),i.insertAdjacentHTML("beforeend",re(d));else{i.textContent="Loading topic…";let s;try{const m=c.module.id;if(A.has(m)||A.set(m,await y(m)),s=A.get(m).pages[c.route],!s)throw Error("Missing topic")}catch{o.aborted||(i.innerHTML='<p role="alert">Could not open this topic. Reload the page to try again.</p>');return}if(o.aborted||!e.isConnected||e.closest("[hidden]"))return;i.innerHTML=oe(c,s,d),document.title=c.title+" — "+v,f.set("theory-last",c.route),f.set("theory-module:"+c.module.id,c.route),se(e,c,o)}e.addEventListener("click",async s=>{var W,J;const m=s.target.closest("button");if(m){if(m.dataset.heading){const $=document.getElementById(m.dataset.heading);$==null||$.scrollIntoView({block:"start"}),$==null||$.setAttribute("tabindex","-1"),$==null||$.focus({preventScroll:!0})}if(m.hasAttribute("data-copy-theory")){const $=m.closest(".theory-code").querySelector("code");try{await navigator.clipboard.writeText($.textContent),m.textContent="Copied"}catch{const F=document.createRange();F.selectNodeContents($),(W=getSelection())==null||W.removeAllRanges(),(J=getSelection())==null||J.addRange(F),m.textContent="Text selected"}}}},{signal:o}),document.addEventListener("keydown",s=>{if(!(s.defaultPrevented||p.open||e.closest("[hidden]")||!e.isConnected||s.metaKey||s.ctrlKey||s.altKey)){if(s.key==="Escape"){V.hidden=!0;return}if(!s.target.closest("input, textarea, select, button, a, [contenteditable], pre, .theory-table")&&(s.key==="/"&&(s.preventDefault(),L.focus()),c&&["ArrowLeft","ArrowRight"].includes(s.key))){const m=g.get(c.route)+(s.key==="ArrowLeft"?-1:1);if(!T[m])return;s.preventDefault(),location.hash=C(T[m])}}},{signal:o})}return ie}const P=[{id:"linux",number:1,title:"Linux",outcome:"Manage users, files, permissions, processes and services on your own lab server.",phase:"foundation",modules:16,topics:658},{id:"networking",number:2,title:"Networking",outcome:"Trace a request through DNS, routing, ports and firewalls; explain where it fails.",phase:"foundation",modules:4,topics:12},{id:"git",number:3,title:"Git & GitHub",outcome:"Use branches, pull requests and conflict resolution to deliver a reviewed change.",phase:"foundation",modules:4,topics:12},{id:"shell-scripting",number:4,title:"Shell Scripting",outcome:"Automate a repeatable task with arguments, exit codes and error handling.",phase:"foundation",modules:4,topics:12},{id:"python",number:5,title:"Python",outcome:"Write a small automation tool that reads configuration, calls an API and reports errors.",phase:"foundation",modules:4,topics:12},{id:"cicd",number:6,title:"CI/CD",outcome:"Build a pipeline that tests a change and produces a versioned deployment artifact.",phase:"delivery",modules:4,topics:12},{id:"docker",number:7,title:"Docker",outcome:"Build an application image and run it with explicit configuration and persistent data.",phase:"delivery",modules:4,topics:12},{id:"docker-compose",number:8,title:"Docker Compose",outcome:"Run a local multi-service application with networks, volumes and health checks.",phase:"delivery",modules:4,topics:12},{id:"kubernetes",number:9,title:"Kubernetes",outcome:"Deploy an application and investigate its pods, services, configuration and rollout.",phase:"infrastructure",modules:4,topics:12},{id:"helm",number:10,title:"Helm",outcome:"Package a deployment with reusable templates and environment-specific values.",phase:"infrastructure",modules:4,topics:12},{id:"aws",number:11,title:"Cloud (AWS)",outcome:"Explain the identity, network, compute and storage boundaries of a lab application.",phase:"infrastructure",modules:4,topics:12},{id:"terraform",number:12,title:"Terraform",outcome:"Review a plan, manage state and provision a small infrastructure change.",phase:"infrastructure",modules:4,topics:12},{id:"ansible",number:13,title:"Ansible",outcome:"Configure a lab host with an idempotent playbook and verify the result.",phase:"infrastructure",modules:4,topics:12},{id:"monitoring",number:14,title:"Monitoring (Prometheus, Grafana)",outcome:"Collect useful metrics, build a dashboard and explain an actionable alert.",phase:"operations",modules:4,topics:12},{id:"logging-tracing",number:15,title:"Logging & Tracing",outcome:"Follow one failed request across logs and traces to locate the failing component.",phase:"operations",modules:4,topics:12},{id:"security-secrets",number:16,title:"Security & Secrets",outcome:"Apply least privilege and describe how application secrets are stored and rotated.",phase:"operations",modules:4,topics:12},{id:"performance-testing",number:17,title:"Performance Testing",outcome:"Measure latency and error rates under a controlled load and explain the bottleneck.",phase:"operations",modules:4,topics:12},{id:"gitops",number:18,title:"GitOps (ArgoCD)",outcome:"Use a reviewed Git change to reconcile a deployment and investigate drift.",phase:"reliability",modules:4,topics:12},{id:"service-mesh",number:19,title:"Service Mesh",outcome:"Explain and inspect service traffic policy, identity and telemetry in a lab.",phase:"reliability",modules:4,topics:12},{id:"sre-concepts",number:20,title:"SRE Concepts",outcome:"Define a service indicator and objective, then write a useful incident review.",phase:"reliability",modules:4,topics:12}],pe=Object.assign({"./data/ansible.json":()=>h(()=>import("./ansible-CvrRzTaq.js"),[]).then(t=>t.default),"./data/aws.json":()=>h(()=>import("./aws-CU2ZCkFs.js"),[]).then(t=>t.default),"./data/cicd.json":()=>h(()=>import("./cicd-YCozHnMD.js"),[]).then(t=>t.default),"./data/docker-compose.json":()=>h(()=>import("./docker-compose-BoazRteY.js"),[]).then(t=>t.default),"./data/docker.json":()=>h(()=>import("./docker-TzzBcMQC.js"),[]).then(t=>t.default),"./data/git.json":()=>h(()=>import("./git-CJYa-p3M.js"),[]).then(t=>t.default),"./data/gitops.json":()=>h(()=>import("./gitops-Bm4IuZny.js"),[]).then(t=>t.default),"./data/helm.json":()=>h(()=>import("./helm-BiexjK_5.js"),[]).then(t=>t.default),"./data/kubernetes.json":()=>h(()=>import("./kubernetes-CU-wlob_.js"),[]).then(t=>t.default),"./data/logging-tracing.json":()=>h(()=>import("./logging-tracing-Dz33XPKF.js"),[]).then(t=>t.default),"./data/monitoring.json":()=>h(()=>import("./monitoring-yhbkPcEG.js"),[]).then(t=>t.default),"./data/networking.json":()=>h(()=>import("./networking-DJ4KbfX9.js"),[]).then(t=>t.default),"./data/performance-testing.json":()=>h(()=>import("./performance-testing-CwlpNj1i.js"),[]).then(t=>t.default),"./data/python.json":()=>h(()=>import("./python-CnPRNKQh.js"),[]).then(t=>t.default),"./data/security-secrets.json":()=>h(()=>import("./security-secrets-Bc6uaT4r.js"),[]).then(t=>t.default),"./data/service-mesh.json":()=>h(()=>import("./service-mesh-CxKm52vi.js"),[]).then(t=>t.default),"./data/shell-scripting.json":()=>h(()=>import("./shell-scripting-CtJgSpZC.js"),[]).then(t=>t.default),"./data/sre-concepts.json":()=>h(()=>import("./sre-concepts-ChD66Txo.js"),[]).then(t=>t.default),"./data/terraform.json":()=>h(()=>import("./terraform-BqfVuAnP.js"),[]).then(t=>t.default)}),H=new Map,O=t=>String(t).replace(/[&<>"']/g,n=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[n]),me=t=>{try{return le(JSON.parse(localStorage.getItem(ce(t))))}catch{return 0}},Y={get(){try{return localStorage.getItem("devops-theory:last-course")}catch{return null}},set(t){try{localStorage.setItem("devops-theory:last-course",t)}catch{}}},j=t=>t==="linux"?"../linux/#/practice/theory":"#/"+t,Q=t=>{if(t==="linux")return j(t);const n=X(t).get("theory-last",null);return typeof n=="string"&&/^m\d{2}\/p\d+\/s\d+$/.test(n)?j(t)+"/"+n:j(t)},ye=P.reduce((t,n)=>t+n.topics,0);document.querySelector("#app").innerHTML=`<div class="window theory-library-window">
+  <header class="topbar theory-library-top">
+    <a class="brand" href="#/" aria-label="DevOps Theory library">${k("book",20)} <span>DevOps <mark>Theory</mark></span></a>
+    <div class="topbar__right">
+      <a class="btn btn--sm" href="../#/devops">${k("left",13)} DevOps dashboard</a>
+      <button class="icon-btn" id="theme-btn" type="button" aria-label="Toggle dark mode"></button>
+    </div>
+  </header>
+  <div class="theory-library-scroll">
+    <main class="main theory-library-main" id="theory-app"></main>
+  </div>
+</div>`;const D=document.querySelector("#theory-app"),fe=D.parentElement,B=document.querySelector("#theme-btn"),Z=()=>{const t=document.documentElement.dataset.theme==="dark";B.innerHTML=k(t?"sun":"moon",17),B.setAttribute("aria-pressed",String(t))};B.onclick=()=>{const t=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=t;for(const n of["hub:theme","lx:theme"])try{localStorage.setItem(n,JSON.stringify(t))}catch{}Z()};Z();function ge(){const t=P.find(({id:n})=>n===Y.get());document.title="DevOps Theory — LearnHub",D.innerHTML=`
+    <header class="theory-library-heading"><h1>DevOps Theory</h1>
+      <p>Read across ${P.length} courses, from Linux fundamentals through SRE Concepts.</p>
+      <span class="tag tag--technique">${ye} reading topics</span>
+    </header>
+    ${t?`<section class="card theory-resume theory-library-resume">
+      <div><h2>Continue reading</h2><p>${O(t.title)}</p></div>
+      <a class="btn btn--sm btn--primary" href="${Q(t.id)}">Continue ${k("right",13)}</a>
+    </section>`:""}
+    <div class="theory-grid">
+      ${P.map(({id:n,number:f,title:v,outcome:_,modules:w,topics:u})=>{const y=Math.min(me(n),u);return`<article class="card theory-module">
+          <span class="eyebrow">Course ${String(f).padStart(2,"0")}</span>
+          <h2>${O(v)}</h2><p class="theory-library-outcome">${O(_)}</p>
+          <p>${w} modules · ${u} topics</p>
+          <div class="theory-module__progress">
+            <progress max="${u}" value="${y}" aria-label="${O(v)} reading progress"></progress>
+            <small>${y}/${u} read</small>
+          </div>
+          <a class="btn btn--sm" href="${y?Q(n):j(n)}">${y?"Continue":"Open theory"} ${k("right",13)}</a>
+        </article>`}).join("")}
+    </div>`}let N=0;async function ee(){const t=++N,[n,...f]=location.hash.replace(/^#\/?/,"").split("/").filter(Boolean),v=P.find(_=>_.id===n);if(fe.scrollTop=0,!v){ge();return}if(n==="linux"){location.replace(j(n));return}try{const _=document.createElement("div");if(D.replaceChildren(_),_.textContent="Loading theory…",!H.has(n)){const w=await pe[`./data/${n}.json`]();H.set(n,he({modules:w.modules,root:"#/"+n,store:X(n),title:v.title+" Theory",description:v.modules+" modules · "+v.topics+" topics",libraryHref:"#/",courseHref:"../"+n+"/",loadModule:()=>w,loadSearch:()=>Promise.resolve(w.search)}))}if(t!==N)return;Y.set(n),document.title=v.title+" Theory — LearnHub",await H.get(n)(_,f)}catch{t===N&&(D.innerHTML='<p role="alert">Could not load course theory. Reload the page to try again.</p>')}}window.addEventListener("hashchange",ee);ee();

@@ -1,0 +1,929 @@
+{
+  "parts": [
+    {
+      "id": "kernel-masterclass",
+      "title": "Linux Administration Masterclass",
+      "topics": [
+        {
+          "route": "kernel/masterclass/overview",
+          "title": "Linux Administration Masterclass — Module 22: Kernel Management",
+          "minutes": 2
+        },
+        {
+          "route": "kernel/masterclass/objectives",
+          "title": "Module 22 syllabus",
+          "minutes": 2
+        },
+        {
+          "route": "kernel/masterclass/chapter-1",
+          "title": "1. What is the Linux kernel?",
+          "minutes": 2
+        },
+        {
+          "route": "kernel/masterclass/chapter-2",
+          "title": "2. Kernel space vs user space",
+          "minutes": 2
+        },
+        {
+          "route": "kernel/masterclass/chapter-3",
+          "title": "3. Understanding kernel versions",
+          "minutes": 2
+        },
+        {
+          "route": "kernel/masterclass/chapter-4",
+          "title": "4. System calls — How applications interact with the kernel",
+          "minutes": 2
+        },
+        {
+          "route": "kernel/masterclass/chapter-5",
+          "title": "5. Kernel module management",
+          "minutes": 2
+        },
+        {
+          "route": "kernel/masterclass/chapter-6",
+          "title": "6. Kernel parameters and `sysctl`",
+          "minutes": 3
+        },
+        {
+          "route": "kernel/masterclass/chapter-7",
+          "title": "7. Kernel process scheduling",
+          "minutes": 2
+        },
+        {
+          "route": "kernel/masterclass/chapter-8",
+          "title": "8. Kernel memory management",
+          "minutes": 3
+        },
+        {
+          "route": "kernel/masterclass/chapter-9",
+          "title": "9. Cgroups and namespaces — The kernel behind containers",
+          "minutes": 3
+        },
+        {
+          "route": "kernel/masterclass/chapter-10",
+          "title": "10. Kernel filesystem and I/O management",
+          "minutes": 2
+        },
+        {
+          "route": "kernel/masterclass/chapter-11",
+          "title": "11. Linux kernel networking",
+          "minutes": 2
+        },
+        {
+          "route": "kernel/masterclass/chapter-12",
+          "title": "12. Kernel updates and production patching",
+          "minutes": 3
+        },
+        {
+          "route": "kernel/masterclass/chapter-13",
+          "title": "13. Kernel security and hardening",
+          "minutes": 2
+        },
+        {
+          "route": "kernel/masterclass/chapter-14",
+          "title": "14. Kernel monitoring, tracing, and eBPF",
+          "minutes": 2
+        },
+        {
+          "route": "kernel/masterclass/chapter-15",
+          "title": "15. Kernel troubleshooting — Production incidents",
+          "minutes": 3
+        },
+        {
+          "route": "kernel/masterclass/chapter-16",
+          "title": "16. Kernel management on AWS EC2",
+          "minutes": 2
+        },
+        {
+          "route": "kernel/masterclass/chapter-17",
+          "title": "17. Hands-on kernel management labs",
+          "minutes": 3
+        },
+        {
+          "route": "kernel/masterclass/chapter-18",
+          "title": "18. Kernel management interview questions",
+          "minutes": 2
+        },
+        {
+          "route": "kernel/masterclass/chapter-19",
+          "title": "19. Essential kernel management commands",
+          "minutes": 1
+        },
+        {
+          "route": "kernel/masterclass/chapter-20",
+          "title": "20. Final capstone — Production Linux kernel management on AWS",
+          "minutes": 2
+        }
+      ]
+    }
+  ],
+  "pages": {
+    "kernel/masterclass/overview": {
+      "markdown": "# Linux Administration Masterclass — Module 22: Kernel Management\n\nBeginner → Intermediate → Advanced → Production DevOps / Cloud / SRE\n\n**Kernel Management** is the practice of inspecting, configuring, updating, securing, monitoring, and troubleshooting the Linux kernel—the core component responsible for managing hardware, processes, memory, filesystems, devices, and networking.\n\nFor DevOps and Cloud Engineers, kernel knowledge becomes essential when working with Docker, Kubernetes, AWS EC2, performance optimization, security, and incident response.\n\nIn Module 21, we learned how Linux boots and loads its kernel. In **Module 22**, we will explore what the kernel does after booting, how its internal subsystems work, and how engineers manage kernel-related changes in production.\n\n## Learning objectives\n\nBy completing this module, you should be able to:\n\n- Explain kernel architecture and its interaction with applications.\n- Inspect the running kernel and installed versions.\n- Understand system calls and kernel mode.\n- Manage kernel modules and drivers.\n- Configure kernel parameters using `sysctl`.\n- Understand memory management and the OOM killer.\n- Explain cgroups and namespaces in Docker and Kubernetes.\n- Diagnose kernel logs, crashes, and performance problems.\n- Update kernels safely on Ubuntu and Amazon Linux 2023.\n- Understand kernel security, eBPF, tracing, and live patching.\n- Implement a production kernel-management and recovery strategy.",
+      "html": "<h3 id=\"theory-linux-administration-masterclass-module-22-kernel-management\">Linux Administration Masterclass — Module 22: Kernel Management</h3><p>Beginner → Intermediate → Advanced → Production DevOps / Cloud / SRE</p>\n<p><strong>Kernel Management</strong> is the practice of inspecting, configuring, updating, securing, monitoring, and troubleshooting the Linux kernel—the core component responsible for managing hardware, processes, memory, filesystems, devices, and networking.</p>\n<p>For DevOps and Cloud Engineers, kernel knowledge becomes essential when working with Docker, Kubernetes, AWS EC2, performance optimization, security, and incident response.</p>\n<p>In Module 21, we learned how Linux boots and loads its kernel. In <strong>Module 22</strong>, we will explore what the kernel does after booting, how its internal subsystems work, and how engineers manage kernel-related changes in production.</p>\n<h4 id=\"theory-learning-objectives\">Learning objectives</h4><p>By completing this module, you should be able to:</p>\n<ul>\n<li>Explain kernel architecture and its interaction with applications.</li>\n<li>Inspect the running kernel and installed versions.</li>\n<li>Understand system calls and kernel mode.</li>\n<li>Manage kernel modules and drivers.</li>\n<li>Configure kernel parameters using <code>sysctl</code>.</li>\n<li>Understand memory management and the OOM killer.</li>\n<li>Explain cgroups and namespaces in Docker and Kubernetes.</li>\n<li>Diagnose kernel logs, crashes, and performance problems.</li>\n<li>Update kernels safely on Ubuntu and Amazon Linux 2023.</li>\n<li>Understand kernel security, eBPF, tracing, and live patching.</li>\n<li>Implement a production kernel-management and recovery strategy.</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-linux-administration-masterclass-module-22-kernel-management",
+          "label": "Linux Administration Masterclass — Module 22: Kernel Management",
+          "depth": 1
+        },
+        {
+          "id": "theory-learning-objectives",
+          "label": "Learning objectives",
+          "depth": 2
+        }
+      ]
+    },
+    "kernel/masterclass/objectives": {
+      "markdown": "## Module 22 syllabus\n\n| Section | Topic                   | Production outcome                          |\n| ------- | ----------------------- | ------------------------------------------- |\n| 1       | Kernel fundamentals     | Understand kernel responsibilities          |\n| 2       | Kernel architecture     | Explain user mode vs kernel mode            |\n| 3       | Kernel versions         | Inspect running and installed kernels       |\n| 4       | System calls            | Understand how programs interact with Linux |\n| 5       | Kernel modules          | Manage drivers and loadable functionality   |\n| 6       | Kernel parameters       | Configure runtime behavior with sysctl      |\n| 7       | Process scheduling      | Understand CPU scheduling and priorities    |\n| 8       | Memory management       | Diagnose memory pressure and OOM            |\n| 9       | Cgroups and namespaces  | Understand container isolation              |\n| 10      | Filesystems and I/O     | Understand kernel storage operations        |\n| 11      | Network stack           | Understand packet handling and tuning       |\n| 12      | Kernel updates          | Safely patch and reboot servers             |\n| 13      | Kernel security         | Apply hardening controls                    |\n| 14      | Kernel monitoring       | Use logs, tracing, and eBPF                 |\n| 15      | Kernel failures         | Troubleshoot crashes and regressions        |\n| 16      | AWS and Kubernetes      | Apply kernel knowledge in cloud workloads   |\n| 17      | Hands-on projects       | Build practical experience                  |\n| 18      | Interviews and capstone | Validate production readiness               |",
+      "html": "<h3 id=\"theory-module-22-syllabus\">Module 22 syllabus</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Section</th>\n<th>Topic</th>\n<th>Production outcome</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>1</td>\n<td>Kernel fundamentals</td>\n<td>Understand kernel responsibilities</td>\n</tr>\n<tr>\n<td>2</td>\n<td>Kernel architecture</td>\n<td>Explain user mode vs kernel mode</td>\n</tr>\n<tr>\n<td>3</td>\n<td>Kernel versions</td>\n<td>Inspect running and installed kernels</td>\n</tr>\n<tr>\n<td>4</td>\n<td>System calls</td>\n<td>Understand how programs interact with Linux</td>\n</tr>\n<tr>\n<td>5</td>\n<td>Kernel modules</td>\n<td>Manage drivers and loadable functionality</td>\n</tr>\n<tr>\n<td>6</td>\n<td>Kernel parameters</td>\n<td>Configure runtime behavior with sysctl</td>\n</tr>\n<tr>\n<td>7</td>\n<td>Process scheduling</td>\n<td>Understand CPU scheduling and priorities</td>\n</tr>\n<tr>\n<td>8</td>\n<td>Memory management</td>\n<td>Diagnose memory pressure and OOM</td>\n</tr>\n<tr>\n<td>9</td>\n<td>Cgroups and namespaces</td>\n<td>Understand container isolation</td>\n</tr>\n<tr>\n<td>10</td>\n<td>Filesystems and I/O</td>\n<td>Understand kernel storage operations</td>\n</tr>\n<tr>\n<td>11</td>\n<td>Network stack</td>\n<td>Understand packet handling and tuning</td>\n</tr>\n<tr>\n<td>12</td>\n<td>Kernel updates</td>\n<td>Safely patch and reboot servers</td>\n</tr>\n<tr>\n<td>13</td>\n<td>Kernel security</td>\n<td>Apply hardening controls</td>\n</tr>\n<tr>\n<td>14</td>\n<td>Kernel monitoring</td>\n<td>Use logs, tracing, and eBPF</td>\n</tr>\n<tr>\n<td>15</td>\n<td>Kernel failures</td>\n<td>Troubleshoot crashes and regressions</td>\n</tr>\n<tr>\n<td>16</td>\n<td>AWS and Kubernetes</td>\n<td>Apply kernel knowledge in cloud workloads</td>\n</tr>\n<tr>\n<td>17</td>\n<td>Hands-on projects</td>\n<td>Build practical experience</td>\n</tr>\n<tr>\n<td>18</td>\n<td>Interviews and capstone</td>\n<td>Validate production readiness</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-module-22-syllabus",
+          "label": "Module 22 syllabus",
+          "depth": 2
+        }
+      ]
+    },
+    "kernel/masterclass/chapter-1": {
+      "markdown": "## 1. What is the Linux kernel?\n\nThe **Linux kernel** is the core software component that manages access to system resources and provides interfaces that applications use to interact with those resources.\n\nA Linux operating system contains more than just the kernel.\n\nIt also includes user-space utilities, libraries, service managers, shells, applications, and configuration.\n\n### 1.1 Linux architecture\n\n**Applications and services**\n\nPython, Django, Docker CLI, Nginx, PostgreSQL\n\n**System libraries and system calls**\n\nglibc and Linux kernel interfaces\n\nLinux kernel\n\nProcess scheduler\n\nMemory manager\n\nVirtual filesystem\n\nNetwork stack\n\nDevice drivers\n\nSecurity subsystem\n\n**Physical or virtual hardware**\n\nCPU, RAM, NVMe/EBS devices, network interfaces\n\n### 1.2 Kernel responsibilities\n\n| Component             | Responsibility                                            | Example                       |\n| --------------------- | --------------------------------------------------------- | ----------------------------- |\n| Process management    | Schedule processes and threads                            | Multiple Python workers       |\n| Memory management     | Allocate memory and manage virtual address spaces         | Application requests RAM      |\n| Filesystem management | Organize and access file data                             | Read `/etc/nginx/nginx.conf`  |\n| Device drivers        | Communicate with hardware and virtual devices             | NVMe storage                  |\n| Networking            | Implement TCP/IP and socket operations                    | HTTP requests                 |\n| Security              | Enforce permissions, capabilities, MAC and other controls | Deny unauthorized file access |\n| Resource control      | Manage usage and isolation                                | Docker container memory limit |\n\n### Real-world example\n\nSuppose a Django application receives an HTTP request.\n\nThe Linux kernel helps:\n\n1. Receive packets through the network interface.\n2. Deliver bytes through the TCP socket.\n3. Schedule an application worker.\n4. Allocate memory.\n5. Read application and configuration files.\n6. Perform storage operations when required.\n7. Transmit the HTTP response.\n\nThe Django application does not directly control the physical CPU, NIC, or disk controller. It relies on kernel abstractions and interfaces.",
+      "html": "<h3 id=\"theory-1-what-is-the-linux-kernel\">1. What is the Linux kernel?</h3><p>The <strong>Linux kernel</strong> is the core software component that manages access to system resources and provides interfaces that applications use to interact with those resources.</p>\n<p>A Linux operating system contains more than just the kernel.</p>\n<p>It also includes user-space utilities, libraries, service managers, shells, applications, and configuration.</p>\n<h4 id=\"theory-1-1-linux-architecture\">1.1 Linux architecture</h4><p><strong>Applications and services</strong></p>\n<p>Python, Django, Docker CLI, Nginx, PostgreSQL</p>\n<p><strong>System libraries and system calls</strong></p>\n<p>glibc and Linux kernel interfaces</p>\n<p>Linux kernel</p>\n<p>Process scheduler</p>\n<p>Memory manager</p>\n<p>Virtual filesystem</p>\n<p>Network stack</p>\n<p>Device drivers</p>\n<p>Security subsystem</p>\n<p><strong>Physical or virtual hardware</strong></p>\n<p>CPU, RAM, NVMe/EBS devices, network interfaces</p>\n<h4 id=\"theory-1-2-kernel-responsibilities\">1.2 Kernel responsibilities</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Component</th>\n<th>Responsibility</th>\n<th>Example</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Process management</td>\n<td>Schedule processes and threads</td>\n<td>Multiple Python workers</td>\n</tr>\n<tr>\n<td>Memory management</td>\n<td>Allocate memory and manage virtual address spaces</td>\n<td>Application requests RAM</td>\n</tr>\n<tr>\n<td>Filesystem management</td>\n<td>Organize and access file data</td>\n<td>Read <code>/etc/nginx/nginx.conf</code></td>\n</tr>\n<tr>\n<td>Device drivers</td>\n<td>Communicate with hardware and virtual devices</td>\n<td>NVMe storage</td>\n</tr>\n<tr>\n<td>Networking</td>\n<td>Implement TCP/IP and socket operations</td>\n<td>HTTP requests</td>\n</tr>\n<tr>\n<td>Security</td>\n<td>Enforce permissions, capabilities, MAC and other controls</td>\n<td>Deny unauthorized file access</td>\n</tr>\n<tr>\n<td>Resource control</td>\n<td>Manage usage and isolation</td>\n<td>Docker container memory limit</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-real-world-example\">Real-world example</h4><p>Suppose a Django application receives an HTTP request.</p>\n<p>The Linux kernel helps:</p>\n<ol>\n<li>Receive packets through the network interface.</li>\n<li>Deliver bytes through the TCP socket.</li>\n<li>Schedule an application worker.</li>\n<li>Allocate memory.</li>\n<li>Read application and configuration files.</li>\n<li>Perform storage operations when required.</li>\n<li>Transmit the HTTP response.</li>\n</ol>\n<p>The Django application does not directly control the physical CPU, NIC, or disk controller. It relies on kernel abstractions and interfaces.</p>\n",
+      "headings": [
+        {
+          "id": "theory-1-what-is-the-linux-kernel",
+          "label": "1. What is the Linux kernel?",
+          "depth": 2
+        },
+        {
+          "id": "theory-1-1-linux-architecture",
+          "label": "1.1 Linux architecture",
+          "depth": 3
+        },
+        {
+          "id": "theory-1-2-kernel-responsibilities",
+          "label": "1.2 Kernel responsibilities",
+          "depth": 3
+        },
+        {
+          "id": "theory-real-world-example",
+          "label": "Real-world example",
+          "depth": 3
+        }
+      ]
+    },
+    "kernel/masterclass/chapter-2": {
+      "markdown": "## 2. Kernel space vs user space\n\nLinux separates normal application execution from privileged kernel execution.\n\n### 2.1 User space\n\nMost programs operate in user mode.\n\nExamples:\n\n```\nbash\npython3\nnginx\npostgres\ndocker\n```\n\nUser-space programs generally cannot directly modify kernel memory or execute privileged hardware instructions.\n\n### 2.2 Kernel space\n\nThe kernel executes privileged operations, including:\n\n- Managing page tables.\n- Scheduling threads.\n- Handling interrupts.\n- Managing device drivers.\n- Enforcing access controls.\n- Processing filesystem and network operations.\n\n### 2.3 What happens when an application reads a file?\n\nPython application\n\nRequests to open /etc/hostname\n\nSystem call\n\nThe process invokes openat() through a library or system interface\n\nKernel validation\n\nChecks paths, permissions, mounts and applicable policies\n\nVFS and filesystem\n\nFinds the file and retrieves data, potentially through storage I/O\n\nReturn to user space\n\nThe application receives a file descriptor and can read data\n\n### 2.4 Why separation matters\n\nWithout enforced protection between applications and kernel memory, a defect in one program could overwrite operating-system data and affect every process.\n\nThis separation provides fault isolation and forms part of the operating system's security model.\n\nIt is not absolute protection: kernel vulnerabilities, privileged interfaces, and unsafe drivers can compromise the boundary.",
+      "html": "<h3 id=\"theory-2-kernel-space-vs-user-space\">2. Kernel space vs user space</h3><p>Linux separates normal application execution from privileged kernel execution.</p>\n<h4 id=\"theory-2-1-user-space\">2.1 User space</h4><p>Most programs operate in user mode.</p>\n<p>Examples:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>bash\npython3\nnginx\npostgres\ndocker\n</code></pre></figure>\n<p>User-space programs generally cannot directly modify kernel memory or execute privileged hardware instructions.</p>\n<h4 id=\"theory-2-2-kernel-space\">2.2 Kernel space</h4><p>The kernel executes privileged operations, including:</p>\n<ul>\n<li>Managing page tables.</li>\n<li>Scheduling threads.</li>\n<li>Handling interrupts.</li>\n<li>Managing device drivers.</li>\n<li>Enforcing access controls.</li>\n<li>Processing filesystem and network operations.</li>\n</ul>\n<h4 id=\"theory-2-3-what-happens-when-an-application-reads-a-file\">2.3 What happens when an application reads a file?</h4><p>Python application</p>\n<p>Requests to open /etc/hostname</p>\n<p>System call</p>\n<p>The process invokes openat() through a library or system interface</p>\n<p>Kernel validation</p>\n<p>Checks paths, permissions, mounts and applicable policies</p>\n<p>VFS and filesystem</p>\n<p>Finds the file and retrieves data, potentially through storage I/O</p>\n<p>Return to user space</p>\n<p>The application receives a file descriptor and can read data</p>\n<h4 id=\"theory-2-4-why-separation-matters\">2.4 Why separation matters</h4><p>Without enforced protection between applications and kernel memory, a defect in one program could overwrite operating-system data and affect every process.</p>\n<p>This separation provides fault isolation and forms part of the operating system&#39;s security model.</p>\n<p>It is not absolute protection: kernel vulnerabilities, privileged interfaces, and unsafe drivers can compromise the boundary.</p>\n",
+      "headings": [
+        {
+          "id": "theory-2-kernel-space-vs-user-space",
+          "label": "2. Kernel space vs user space",
+          "depth": 2
+        },
+        {
+          "id": "theory-2-1-user-space",
+          "label": "2.1 User space",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-2-kernel-space",
+          "label": "2.2 Kernel space",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-3-what-happens-when-an-application-reads-a-file",
+          "label": "2.3 What happens when an application reads a file?",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-4-why-separation-matters",
+          "label": "2.4 Why separation matters",
+          "depth": 3
+        }
+      ]
+    },
+    "kernel/masterclass/chapter-3": {
+      "markdown": "## 3. Understanding kernel versions\n\nThe kernel changes over time through security fixes, driver additions, performance improvements, and new features.\n\n### 3.1 Check the running kernel\n\n```\nuname -r\n```\n\nExample version format:\n\n```\n6.8.0-xx-generic\n```\n\nCheck more information:\n\n```\nuname -a\n```\n\n```\ncat /proc/version\n```\n\n### 3.2 Understand version components\n\nA version string often contains:\n\n```\n6.8.0-xx-generic\n```\n\n| Part                | Meaning                                               |\n| ------------------- | ----------------------------------------------------- |\n| `6`                 | Upstream major version                                |\n| `8`                 | Upstream minor version                                |\n| `0`                 | Patch-level component                                 |\n| Distribution suffix | Distribution-specific build and packaging information |\n\nDistribution kernels can contain security and bug fixes backported from later upstream versions.\n\n**Important:** A numerically older-looking enterprise kernel is not automatically less secure than a newer upstream kernel. Review the distribution's security advisories and package release metadata.\n\n### 3.3 Running kernel vs installed kernel\n\nThese are not necessarily the same.\n\n```\nuname -r\n```\n\nshows the kernel currently executing.\n\nInstalled kernel packages may include other versions.\n\nUbuntu:\n\n```\ndpkg -l 'linux-image*'\n```\n\nAmazon Linux 2023:\n\n```\nrpm -q kernel\n```\n\n### 3.4 Why might they differ?\n\nSuppose you install a new kernel package but do not reboot.\n\n```\nInstalled kernel:  newer version\nRunning kernel:    previous version\n```\n\nThe new kernel normally becomes active only after booting it.\n\nA package update alone does not prove that the running kernel has been replaced.",
+      "html": "<h3 id=\"theory-3-understanding-kernel-versions\">3. Understanding kernel versions</h3><p>The kernel changes over time through security fixes, driver additions, performance improvements, and new features.</p>\n<h4 id=\"theory-3-1-check-the-running-kernel\">3.1 Check the running kernel</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>uname -r\n</code></pre></figure>\n<p>Example version format:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>6.8.0-xx-generic\n</code></pre></figure>\n<p>Check more information:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>uname -a\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /proc/version\n</code></pre></figure>\n<h4 id=\"theory-3-2-understand-version-components\">3.2 Understand version components</h4><p>A version string often contains:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>6.8.0-xx-generic\n</code></pre></figure>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Part</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>6</code></td>\n<td>Upstream major version</td>\n</tr>\n<tr>\n<td><code>8</code></td>\n<td>Upstream minor version</td>\n</tr>\n<tr>\n<td><code>0</code></td>\n<td>Patch-level component</td>\n</tr>\n<tr>\n<td>Distribution suffix</td>\n<td>Distribution-specific build and packaging information</td>\n</tr>\n</tbody></table>\n</div>\n<p>Distribution kernels can contain security and bug fixes backported from later upstream versions.</p>\n<p><strong>Important:</strong> A numerically older-looking enterprise kernel is not automatically less secure than a newer upstream kernel. Review the distribution&#39;s security advisories and package release metadata.</p>\n<h4 id=\"theory-3-3-running-kernel-vs-installed-kernel\">3.3 Running kernel vs installed kernel</h4><p>These are not necessarily the same.</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>uname -r\n</code></pre></figure>\n<p>shows the kernel currently executing.</p>\n<p>Installed kernel packages may include other versions.</p>\n<p>Ubuntu:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>dpkg -l &#39;linux-image*&#39;\n</code></pre></figure>\n<p>Amazon Linux 2023:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>rpm -q kernel\n</code></pre></figure>\n<h4 id=\"theory-3-4-why-might-they-differ\">3.4 Why might they differ?</h4><p>Suppose you install a new kernel package but do not reboot.</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Installed kernel:  newer version\nRunning kernel:    previous version\n</code></pre></figure>\n<p>The new kernel normally becomes active only after booting it.</p>\n<p>A package update alone does not prove that the running kernel has been replaced.</p>\n",
+      "headings": [
+        {
+          "id": "theory-3-understanding-kernel-versions",
+          "label": "3. Understanding kernel versions",
+          "depth": 2
+        },
+        {
+          "id": "theory-3-1-check-the-running-kernel",
+          "label": "3.1 Check the running kernel",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-2-understand-version-components",
+          "label": "3.2 Understand version components",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-3-running-kernel-vs-installed-kernel",
+          "label": "3.3 Running kernel vs installed kernel",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-4-why-might-they-differ",
+          "label": "3.4 Why might they differ?",
+          "depth": 3
+        }
+      ]
+    },
+    "kernel/masterclass/chapter-4": {
+      "markdown": "## 4. System calls — How applications interact with the kernel\n\nA **system call** is a controlled interface through which a process requests functionality from the kernel.\n\nCommon Linux system calls include:\n\n| System call              | Purpose                                                 |\n| ------------------------ | ------------------------------------------------------- |\n| `openat()`               | Open or create files relative to a directory descriptor |\n| `read()`                 | Read data                                               |\n| `write()`                | Write data                                              |\n| `clone()`                | Create tasks with specified sharing behavior            |\n| `execve()`               | Execute a program                                       |\n| `mmap()`                 | Map memory                                              |\n| `socket()`               | Create a socket                                         |\n| `connect()`              | Initiate a socket connection                            |\n| `accept()` / `accept4()` | Accept incoming connections                             |\n| `futex()`                | Support synchronization                                 |\n\n### 4.1 Practical example using `strace`\n\n`strace` observes selected system calls and signals.\n\nInstall on Ubuntu:\n\n```\nsudo apt install strace\n```\n\nOn Amazon Linux:\n\n```\nsudo dnf install strace\n```\n\nTrace file operations:\n\n```\nstrace -e trace=openat,read,write \\\n  cat /etc/hostname\n```\n\nYou will see system calls made while executing the command.\n\n### 4.2 When is `strace` useful?\n\nSuppose an application fails with:\n\n```\nPermission denied\n```\n\nUse a controlled test:\n\n```\nstrace -f -e trace=file \\\n  python3 app.py\n```\n\nThis can reveal which file operation fails.\n\nFor production, be careful: tracing introduces overhead and may expose sensitive filenames, arguments, and application data.\n\n### 4.3 Kernel system calls vs Bash commands\n\nA Bash command such as:\n\n```\nmkdir test\n```\n\nis not itself a kernel system call.\n\nBash executes a builtin or external program, which invokes kernel interfaces such as `mkdirat()`.\n\nThis distinction is important when troubleshooting application behavior at the operating-system level.",
+      "html": "<h3 id=\"theory-4-system-calls-how-applications-interact-with-the-kernel\">4. System calls — How applications interact with the kernel</h3><p>A <strong>system call</strong> is a controlled interface through which a process requests functionality from the kernel.</p>\n<p>Common Linux system calls include:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>System call</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>openat()</code></td>\n<td>Open or create files relative to a directory descriptor</td>\n</tr>\n<tr>\n<td><code>read()</code></td>\n<td>Read data</td>\n</tr>\n<tr>\n<td><code>write()</code></td>\n<td>Write data</td>\n</tr>\n<tr>\n<td><code>clone()</code></td>\n<td>Create tasks with specified sharing behavior</td>\n</tr>\n<tr>\n<td><code>execve()</code></td>\n<td>Execute a program</td>\n</tr>\n<tr>\n<td><code>mmap()</code></td>\n<td>Map memory</td>\n</tr>\n<tr>\n<td><code>socket()</code></td>\n<td>Create a socket</td>\n</tr>\n<tr>\n<td><code>connect()</code></td>\n<td>Initiate a socket connection</td>\n</tr>\n<tr>\n<td><code>accept()</code> / <code>accept4()</code></td>\n<td>Accept incoming connections</td>\n</tr>\n<tr>\n<td><code>futex()</code></td>\n<td>Support synchronization</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-4-1-practical-example-using-strace\">4.1 Practical example using <code>strace</code></h4><p><code>strace</code> observes selected system calls and signals.</p>\n<p>Install on Ubuntu:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apt install strace\n</code></pre></figure>\n<p>On Amazon Linux:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dnf install strace\n</code></pre></figure>\n<p>Trace file operations:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>strace -e trace=openat,read,write \\\n  cat /etc/hostname\n</code></pre></figure>\n<p>You will see system calls made while executing the command.</p>\n<h4 id=\"theory-4-2-when-is-strace-useful\">4.2 When is <code>strace</code> useful?</h4><p>Suppose an application fails with:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Permission denied\n</code></pre></figure>\n<p>Use a controlled test:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>strace -f -e trace=file \\\n  python3 app.py\n</code></pre></figure>\n<p>This can reveal which file operation fails.</p>\n<p>For production, be careful: tracing introduces overhead and may expose sensitive filenames, arguments, and application data.</p>\n<h4 id=\"theory-4-3-kernel-system-calls-vs-bash-commands\">4.3 Kernel system calls vs Bash commands</h4><p>A Bash command such as:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>mkdir test\n</code></pre></figure>\n<p>is not itself a kernel system call.</p>\n<p>Bash executes a builtin or external program, which invokes kernel interfaces such as <code>mkdirat()</code>.</p>\n<p>This distinction is important when troubleshooting application behavior at the operating-system level.</p>\n",
+      "headings": [
+        {
+          "id": "theory-4-system-calls-how-applications-interact-with-the-kernel",
+          "label": "4. System calls — How applications interact with the kernel",
+          "depth": 2
+        },
+        {
+          "id": "theory-4-1-practical-example-using-strace",
+          "label": "4.1 Practical example using strace",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-2-when-is-strace-useful",
+          "label": "4.2 When is strace useful?",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-3-kernel-system-calls-vs-bash-commands",
+          "label": "4.3 Kernel system calls vs Bash commands",
+          "depth": 3
+        }
+      ]
+    },
+    "kernel/masterclass/chapter-5": {
+      "markdown": "## 5. Kernel module management\n\nLinux supports loadable kernel modules, which add functionality to the kernel without requiring a complete kernel rebuild.\n\nExamples include:\n\n- Device drivers.\n- Filesystem drivers.\n- Network functionality.\n- Virtualization-related components.\n- Selected security and monitoring features.\n\n### 5.1 List loaded modules\n\n```\nlsmod\n```\n\nExample output:\n\n```\nModule                  Size  Used by\noverlay               212992  2\nbr_netfilter           32768  0\nnf_conntrack          200704  1\n```\n\nThe actual output varies by kernel and workload.\n\n### 5.2 Inspect a module\n\n```\nmodinfo overlay\n```\n\nUseful fields can include:\n\n```\nfilename\nversion\ndescription\nlicense\ndepends\nvermagic\n```\n\n### 5.3 Check whether a module is loaded\n\n```\nlsmod | grep '^overlay '\n```\n\nNote that some kernel functionality may be built into the kernel rather than provided as a separately loaded module.\n\n### 5.4 Load a module\n\nIn an appropriate test environment:\n\n```\nsudo modprobe overlay\n```\n\n`modprobe` resolves module dependencies and uses the kernel module configuration system.\n\n### 5.5 Unload a module\n\n```\nsudo modprobe -r MODULE_NAME\n```\n\nDo not remove modules that support active networking, storage, container runtimes, or other required services.\n\nA module may refuse to unload while in use.\n\n### 5.6 Persistent module loading\n\nDistributions using `systemd-modules-load` commonly support configuration files under:\n\n```\n/etc/modules-load.d/\n```\n\nExample:\n\n```\noverlay\n```\n\nWhether persistent loading is needed depends on the kernel build and application requirements.\n\n### 5.7 Kernel module security\n\nA kernel module executes privileged kernel code.\n\nA malicious or defective module can affect the entire host.\n\nProduction practices include:\n\n- Install modules only from trusted sources.\n- Prefer vendor-supported kernel packages.\n- Control who can load modules.\n- Use supported module-signing enforcement when appropriate.\n- Avoid unnecessary out-of-tree drivers.\n- Test module compatibility before kernel upgrades.\n\n### Real-world example: Docker\n\nDocker commonly depends on kernel functionality related to:\n\n- Namespaces.\n- Cgroups.\n- Overlay filesystems.\n- Networking and NAT.\n- Connection tracking.\n\nIf required kernel capabilities are missing or incorrectly configured, Docker may fail to start or create containers.",
+      "html": "<h3 id=\"theory-5-kernel-module-management\">5. Kernel module management</h3><p>Linux supports loadable kernel modules, which add functionality to the kernel without requiring a complete kernel rebuild.</p>\n<p>Examples include:</p>\n<ul>\n<li>Device drivers.</li>\n<li>Filesystem drivers.</li>\n<li>Network functionality.</li>\n<li>Virtualization-related components.</li>\n<li>Selected security and monitoring features.</li>\n</ul>\n<h4 id=\"theory-5-1-list-loaded-modules\">5.1 List loaded modules</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsmod\n</code></pre></figure>\n<p>Example output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Module                  Size  Used by\noverlay               212992  2\nbr_netfilter           32768  0\nnf_conntrack          200704  1\n</code></pre></figure>\n<p>The actual output varies by kernel and workload.</p>\n<h4 id=\"theory-5-2-inspect-a-module\">5.2 Inspect a module</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>modinfo overlay\n</code></pre></figure>\n<p>Useful fields can include:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>filename\nversion\ndescription\nlicense\ndepends\nvermagic\n</code></pre></figure>\n<h4 id=\"theory-5-3-check-whether-a-module-is-loaded\">5.3 Check whether a module is loaded</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsmod | grep &#39;^overlay &#39;\n</code></pre></figure>\n<p>Note that some kernel functionality may be built into the kernel rather than provided as a separately loaded module.</p>\n<h4 id=\"theory-5-4-load-a-module\">5.4 Load a module</h4><p>In an appropriate test environment:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo modprobe overlay\n</code></pre></figure>\n<p><code>modprobe</code> resolves module dependencies and uses the kernel module configuration system.</p>\n<h4 id=\"theory-5-5-unload-a-module\">5.5 Unload a module</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo modprobe -r MODULE_NAME\n</code></pre></figure>\n<p>Do not remove modules that support active networking, storage, container runtimes, or other required services.</p>\n<p>A module may refuse to unload while in use.</p>\n<h4 id=\"theory-5-6-persistent-module-loading\">5.6 Persistent module loading</h4><p>Distributions using <code>systemd-modules-load</code> commonly support configuration files under:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/etc/modules-load.d/\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>overlay\n</code></pre></figure>\n<p>Whether persistent loading is needed depends on the kernel build and application requirements.</p>\n<h4 id=\"theory-5-7-kernel-module-security\">5.7 Kernel module security</h4><p>A kernel module executes privileged kernel code.</p>\n<p>A malicious or defective module can affect the entire host.</p>\n<p>Production practices include:</p>\n<ul>\n<li>Install modules only from trusted sources.</li>\n<li>Prefer vendor-supported kernel packages.</li>\n<li>Control who can load modules.</li>\n<li>Use supported module-signing enforcement when appropriate.</li>\n<li>Avoid unnecessary out-of-tree drivers.</li>\n<li>Test module compatibility before kernel upgrades.</li>\n</ul>\n<h4 id=\"theory-real-world-example-docker\">Real-world example: Docker</h4><p>Docker commonly depends on kernel functionality related to:</p>\n<ul>\n<li>Namespaces.</li>\n<li>Cgroups.</li>\n<li>Overlay filesystems.</li>\n<li>Networking and NAT.</li>\n<li>Connection tracking.</li>\n</ul>\n<p>If required kernel capabilities are missing or incorrectly configured, Docker may fail to start or create containers.</p>\n",
+      "headings": [
+        {
+          "id": "theory-5-kernel-module-management",
+          "label": "5. Kernel module management",
+          "depth": 2
+        },
+        {
+          "id": "theory-5-1-list-loaded-modules",
+          "label": "5.1 List loaded modules",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-2-inspect-a-module",
+          "label": "5.2 Inspect a module",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-3-check-whether-a-module-is-loaded",
+          "label": "5.3 Check whether a module is loaded",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-4-load-a-module",
+          "label": "5.4 Load a module",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-5-unload-a-module",
+          "label": "5.5 Unload a module",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-6-persistent-module-loading",
+          "label": "5.6 Persistent module loading",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-7-kernel-module-security",
+          "label": "5.7 Kernel module security",
+          "depth": 3
+        },
+        {
+          "id": "theory-real-world-example-docker",
+          "label": "Real-world example: Docker",
+          "depth": 3
+        }
+      ]
+    },
+    "kernel/masterclass/chapter-6": {
+      "markdown": "## 6. Kernel parameters and `sysctl`\n\nKernel parameters control aspects of Linux runtime behavior.\n\nFor example:\n\n- Whether IPv4 forwarding is enabled.\n- How the kernel manages some virtual memory behavior.\n- Certain network queue and buffer limits.\n- Selected security restrictions.\n- System-wide resource limits.\n\nMany parameters are exposed through `/proc/sys/` and managed using `sysctl`.\n\n### 6.1 Inspect parameters\n\nShow all visible parameters:\n\n```\nsysctl -a\n```\n\nSearch specific settings:\n\n```\nsysctl -a 2>/dev/null | grep net.ipv4\n```\n\nInspect one parameter:\n\n```\nsysctl vm.swappiness\n```\n\n### 6.2 Temporary configuration\n\nFor an isolated lab:\n\n```\nsudo sysctl -w vm.swappiness=30\n```\n\nVerify:\n\n```\nsysctl vm.swappiness\n```\n\nThis changes the running system's parameter and normally does not survive reboot unless persistence is configured.\n\n`vm.swappiness` influences the balance between reclaiming anonymous memory and filesystem cache. It is not simply a percentage of RAM at which swapping begins.\n\n### 6.3 Persistent configuration\n\nCreate a drop-in:\n\n```\nsudo nano /etc/sysctl.d/90-lab-tuning.conf\n```\n\nExample:\n\n```\nvm.swappiness = 30\n```\n\nApply the specific file:\n\n```\nsudo sysctl -p /etc/sysctl.d/90-lab-tuning.conf\n```\n\nAlternatively, `sysctl --system` loads system-wide configuration according to the supported configuration search paths and precedence.\n\n### 6.4 Important configuration locations\n\n```\n/etc/sysctl.conf\n/etc/sysctl.d/\n/usr/lib/sysctl.d/\n/run/sysctl.d/\n/proc/sys/\n```\n\nDifferent distributions and boot environments may use different defaults and configuration management.\n\n### 6.5 Common parameters\n\n| Parameter                   | Purpose                                       |\n| --------------------------- | --------------------------------------------- |\n| `vm.swappiness`             | Influences memory reclaim preferences         |\n| `vm.max_map_count`          | Limit on memory-mapped areas per process      |\n| `vm.dirty_ratio`            | Dirty-memory threshold based on percentage    |\n| `vm.dirty_background_ratio` | Threshold influencing background writeback    |\n| `fs.file-max`               | System-wide file-handle allocation ceiling    |\n| `net.ipv4.ip_forward`       | IPv4 packet forwarding                        |\n| `net.core.somaxconn`        | Upper bound relevant to socket listen backlog |\n| `kernel.pid_max`            | Upper bound for process IDs                   |\n\n### 6.6 Example: `vm.max_map_count`\n\nCertain search and database applications may require an adequate `vm.max_map_count` value.\n\nInspect:\n\n```\nsysctl vm.max_map_count\n```\n\nChange it only if the application documentation and workload requirements justify doing so.\n\n### 6.7 Example: IP forwarding\n\n```\nsysctl net.ipv4.ip_forward\n```\n\nIf enabled:\n\n```\nnet.ipv4.ip_forward = 1\n```\n\nThe kernel can forward IPv4 packets, subject to routing and firewall configuration.\n\nThis setting can be important for routers, VPNs, and certain container networking architectures.\n\n**Do not disable forwarding blindly on Docker or Kubernetes hosts.**\n\n### 6.8 Production tuning workflow\n\n1\n\nObserve\n\nMeasure the actual application problem\n\n2\n\nForm a hypothesis\n\nIdentify the suspected kernel limit or behavior\n\n3\n\nRecord the baseline\n\nCapture current configuration and metrics\n\n4\n\nTest one change\n\nApply in a representative staging environment\n\n5\n\nMeasure again\n\nCompare latency, errors and resource usage\n\n6\n\nDeploy safely\n\nUse configuration management and rollback\n\n7\n\nMonitor\n\nCheck for regressions and unexpected side effects\n\nAvoid copying generic lists of “100 Linux performance tweaks.” Kernel tuning without measurements can worsen reliability or create security weaknesses.",
+      "html": "<h3 id=\"theory-6-kernel-parameters-and-sysctl\">6. Kernel parameters and <code>sysctl</code></h3><p>Kernel parameters control aspects of Linux runtime behavior.</p>\n<p>For example:</p>\n<ul>\n<li>Whether IPv4 forwarding is enabled.</li>\n<li>How the kernel manages some virtual memory behavior.</li>\n<li>Certain network queue and buffer limits.</li>\n<li>Selected security restrictions.</li>\n<li>System-wide resource limits.</li>\n</ul>\n<p>Many parameters are exposed through <code>/proc/sys/</code> and managed using <code>sysctl</code>.</p>\n<h4 id=\"theory-6-1-inspect-parameters\">6.1 Inspect parameters</h4><p>Show all visible parameters:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sysctl -a\n</code></pre></figure>\n<p>Search specific settings:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sysctl -a 2&gt;/dev/null | grep net.ipv4\n</code></pre></figure>\n<p>Inspect one parameter:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sysctl vm.swappiness\n</code></pre></figure>\n<h4 id=\"theory-6-2-temporary-configuration\">6.2 Temporary configuration</h4><p>For an isolated lab:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo sysctl -w vm.swappiness=30\n</code></pre></figure>\n<p>Verify:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sysctl vm.swappiness\n</code></pre></figure>\n<p>This changes the running system&#39;s parameter and normally does not survive reboot unless persistence is configured.</p>\n<p><code>vm.swappiness</code> influences the balance between reclaiming anonymous memory and filesystem cache. It is not simply a percentage of RAM at which swapping begins.</p>\n<h4 id=\"theory-6-3-persistent-configuration\">6.3 Persistent configuration</h4><p>Create a drop-in:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo nano /etc/sysctl.d/90-lab-tuning.conf\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>vm.swappiness = 30\n</code></pre></figure>\n<p>Apply the specific file:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo sysctl -p /etc/sysctl.d/90-lab-tuning.conf\n</code></pre></figure>\n<p>Alternatively, <code>sysctl --system</code> loads system-wide configuration according to the supported configuration search paths and precedence.</p>\n<h4 id=\"theory-6-4-important-configuration-locations\">6.4 Important configuration locations</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/etc/sysctl.conf\n/etc/sysctl.d/\n/usr/lib/sysctl.d/\n/run/sysctl.d/\n/proc/sys/\n</code></pre></figure>\n<p>Different distributions and boot environments may use different defaults and configuration management.</p>\n<h4 id=\"theory-6-5-common-parameters\">6.5 Common parameters</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Parameter</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>vm.swappiness</code></td>\n<td>Influences memory reclaim preferences</td>\n</tr>\n<tr>\n<td><code>vm.max_map_count</code></td>\n<td>Limit on memory-mapped areas per process</td>\n</tr>\n<tr>\n<td><code>vm.dirty_ratio</code></td>\n<td>Dirty-memory threshold based on percentage</td>\n</tr>\n<tr>\n<td><code>vm.dirty_background_ratio</code></td>\n<td>Threshold influencing background writeback</td>\n</tr>\n<tr>\n<td><code>fs.file-max</code></td>\n<td>System-wide file-handle allocation ceiling</td>\n</tr>\n<tr>\n<td><code>net.ipv4.ip_forward</code></td>\n<td>IPv4 packet forwarding</td>\n</tr>\n<tr>\n<td><code>net.core.somaxconn</code></td>\n<td>Upper bound relevant to socket listen backlog</td>\n</tr>\n<tr>\n<td><code>kernel.pid_max</code></td>\n<td>Upper bound for process IDs</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-6-6-example-vm-maxmapcount\">6.6 Example: <code>vm.max_map_count</code></h4><p>Certain search and database applications may require an adequate <code>vm.max_map_count</code> value.</p>\n<p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sysctl vm.max_map_count\n</code></pre></figure>\n<p>Change it only if the application documentation and workload requirements justify doing so.</p>\n<h4 id=\"theory-6-7-example-ip-forwarding\">6.7 Example: IP forwarding</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sysctl net.ipv4.ip_forward\n</code></pre></figure>\n<p>If enabled:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>net.ipv4.ip_forward = 1\n</code></pre></figure>\n<p>The kernel can forward IPv4 packets, subject to routing and firewall configuration.</p>\n<p>This setting can be important for routers, VPNs, and certain container networking architectures.</p>\n<p><strong>Do not disable forwarding blindly on Docker or Kubernetes hosts.</strong></p>\n<h4 id=\"theory-6-8-production-tuning-workflow\">6.8 Production tuning workflow</h4><p>1</p>\n<p>Observe</p>\n<p>Measure the actual application problem</p>\n<p>2</p>\n<p>Form a hypothesis</p>\n<p>Identify the suspected kernel limit or behavior</p>\n<p>3</p>\n<p>Record the baseline</p>\n<p>Capture current configuration and metrics</p>\n<p>4</p>\n<p>Test one change</p>\n<p>Apply in a representative staging environment</p>\n<p>5</p>\n<p>Measure again</p>\n<p>Compare latency, errors and resource usage</p>\n<p>6</p>\n<p>Deploy safely</p>\n<p>Use configuration management and rollback</p>\n<p>7</p>\n<p>Monitor</p>\n<p>Check for regressions and unexpected side effects</p>\n<p>Avoid copying generic lists of “100 Linux performance tweaks.” Kernel tuning without measurements can worsen reliability or create security weaknesses.</p>\n",
+      "headings": [
+        {
+          "id": "theory-6-kernel-parameters-and-sysctl",
+          "label": "6. Kernel parameters and sysctl",
+          "depth": 2
+        },
+        {
+          "id": "theory-6-1-inspect-parameters",
+          "label": "6.1 Inspect parameters",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-2-temporary-configuration",
+          "label": "6.2 Temporary configuration",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-3-persistent-configuration",
+          "label": "6.3 Persistent configuration",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-4-important-configuration-locations",
+          "label": "6.4 Important configuration locations",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-5-common-parameters",
+          "label": "6.5 Common parameters",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-6-example-vm-maxmapcount",
+          "label": "6.6 Example: vm.maxmapcount",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-7-example-ip-forwarding",
+          "label": "6.7 Example: IP forwarding",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-8-production-tuning-workflow",
+          "label": "6.8 Production tuning workflow",
+          "depth": 3
+        }
+      ]
+    },
+    "kernel/masterclass/chapter-7": {
+      "markdown": "## 7. Kernel process scheduling\n\nLinux uses kernel scheduling mechanisms to decide when runnable tasks execute on available CPUs.\n\n### 7.1 Processes and threads\n\nA process has its own execution context and resources.\n\nThreads within a process can share an address space and other resources while being scheduled as individual tasks.\n\nInspect processes:\n\n```\nps aux\n```\n\nInspect threads:\n\n```\nps -T -p PID\n```\n\n### 7.2 Process priorities\n\nThe `nice` value influences priority for ordinary scheduling classes.\n\nInspect:\n\n```\nps -eo pid,comm,ni,pri --sort=ni\n```\n\nStart a CPU-intensive command with lower priority:\n\n```\nnice -n 10 command\n```\n\nChange the nice value of an existing process, with appropriate permissions:\n\n```\nrenice 10 -p PID\n```\n\nFor ordinary scheduling, nice values typically range from `-20` to `19`.\n\nA lower nice value generally increases the task's scheduling weight, but does not guarantee execution time or eliminate all contention.\n\n### 7.3 CPU affinity\n\nCPU affinity controls which logical CPUs a task may execute on.\n\nInspect:\n\n```\ntaskset -pc PID\n```\n\nOn a suitable lab host, start a task restricted to a chosen CPU:\n\n```\ntaskset -c 0 command\n```\n\nThe host must actually have CPU 0 available to the task.\n\n### 7.4 Load average\n\n```\nuptime\n```\n\nLoad average incorporates runnable tasks and tasks in uninterruptible sleep.\n\nIt is not the same as CPU percentage.\n\n### 7.5 Scheduler pressure\n\nOn kernels supporting PSI:\n\n```\ncat /proc/pressure/cpu\n```\n\nThis can help identify CPU contention and scheduling pressure that utilization metrics alone do not fully describe.\n\n### Industry usage\n\nCPU scheduling knowledge is useful when:\n\n- Multiple services compete for CPU.\n- Containers receive restricted CPU quotas.\n- A latency-sensitive process is affected by batch workloads.\n- An EC2 instance is undersized.\n- A Kubernetes pod is throttled.\n\nFor most production services, adjust resource allocations and workload design before experimenting with advanced scheduling policies.",
+      "html": "<h3 id=\"theory-7-kernel-process-scheduling\">7. Kernel process scheduling</h3><p>Linux uses kernel scheduling mechanisms to decide when runnable tasks execute on available CPUs.</p>\n<h4 id=\"theory-7-1-processes-and-threads\">7.1 Processes and threads</h4><p>A process has its own execution context and resources.</p>\n<p>Threads within a process can share an address space and other resources while being scheduled as individual tasks.</p>\n<p>Inspect processes:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ps aux\n</code></pre></figure>\n<p>Inspect threads:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ps -T -p PID\n</code></pre></figure>\n<h4 id=\"theory-7-2-process-priorities\">7.2 Process priorities</h4><p>The <code>nice</code> value influences priority for ordinary scheduling classes.</p>\n<p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ps -eo pid,comm,ni,pri --sort=ni\n</code></pre></figure>\n<p>Start a CPU-intensive command with lower priority:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>nice -n 10 command\n</code></pre></figure>\n<p>Change the nice value of an existing process, with appropriate permissions:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>renice 10 -p PID\n</code></pre></figure>\n<p>For ordinary scheduling, nice values typically range from <code>-20</code> to <code>19</code>.</p>\n<p>A lower nice value generally increases the task&#39;s scheduling weight, but does not guarantee execution time or eliminate all contention.</p>\n<h4 id=\"theory-7-3-cpu-affinity\">7.3 CPU affinity</h4><p>CPU affinity controls which logical CPUs a task may execute on.</p>\n<p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>taskset -pc PID\n</code></pre></figure>\n<p>On a suitable lab host, start a task restricted to a chosen CPU:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>taskset -c 0 command\n</code></pre></figure>\n<p>The host must actually have CPU 0 available to the task.</p>\n<h4 id=\"theory-7-4-load-average\">7.4 Load average</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>uptime\n</code></pre></figure>\n<p>Load average incorporates runnable tasks and tasks in uninterruptible sleep.</p>\n<p>It is not the same as CPU percentage.</p>\n<h4 id=\"theory-7-5-scheduler-pressure\">7.5 Scheduler pressure</h4><p>On kernels supporting PSI:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /proc/pressure/cpu\n</code></pre></figure>\n<p>This can help identify CPU contention and scheduling pressure that utilization metrics alone do not fully describe.</p>\n<h4 id=\"theory-industry-usage\">Industry usage</h4><p>CPU scheduling knowledge is useful when:</p>\n<ul>\n<li>Multiple services compete for CPU.</li>\n<li>Containers receive restricted CPU quotas.</li>\n<li>A latency-sensitive process is affected by batch workloads.</li>\n<li>An EC2 instance is undersized.</li>\n<li>A Kubernetes pod is throttled.</li>\n</ul>\n<p>For most production services, adjust resource allocations and workload design before experimenting with advanced scheduling policies.</p>\n",
+      "headings": [
+        {
+          "id": "theory-7-kernel-process-scheduling",
+          "label": "7. Kernel process scheduling",
+          "depth": 2
+        },
+        {
+          "id": "theory-7-1-processes-and-threads",
+          "label": "7.1 Processes and threads",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-2-process-priorities",
+          "label": "7.2 Process priorities",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-3-cpu-affinity",
+          "label": "7.3 CPU affinity",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-4-load-average",
+          "label": "7.4 Load average",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-5-scheduler-pressure",
+          "label": "7.5 Scheduler pressure",
+          "depth": 3
+        },
+        {
+          "id": "theory-industry-usage",
+          "label": "Industry usage",
+          "depth": 3
+        }
+      ]
+    },
+    "kernel/masterclass/chapter-8": {
+      "markdown": "## 8. Kernel memory management\n\nThe Linux kernel uses virtual memory to give processes controlled address spaces.\n\nIt maps virtual addresses to physical memory, handles page faults, manages page cache, and reclaims memory when necessary.\n\n### 8.1 Virtual vs physical memory\n\n**Process A**\n\nVirtual address space\n\n**Process B**\n\nVirtual address space\n\n**Kernel memory manager**\n\nPage tables, allocation, reclaim, protection\n\n**Physical RAM and backing storage**\n\n### 8.2 Inspect memory\n\n```\nfree -h\n```\n\n```\ncat /proc/meminfo\n```\n\nKey values:\n\n| Field          | Interpretation                                                  |\n| -------------- | --------------------------------------------------------------- |\n| `MemTotal`     | Total reported RAM                                              |\n| `MemFree`      | Completely unused memory                                        |\n| `MemAvailable` | Estimate available to applications without substantial swapping |\n| `Cached`       | Filesystem page-cache-related memory                            |\n| `SwapTotal`    | Configured swap                                                 |\n| `SwapFree`     | Available swap                                                  |\n| `Dirty`        | Modified pages awaiting writeback                               |\n\n### 8.3 Page cache\n\nLinux caches filesystem data in RAM to reduce disk reads.\n\nAs a result, seeing low `MemFree` does not automatically indicate a problem.\n\nThe kernel can reclaim suitable cached pages when applications need memory.\n\n### 8.4 Swap\n\nSwap provides backing storage for eligible memory pages.\n\nInspect:\n\n```\nswapon --show\n```\n\n```\nvmstat 1 5\n```\n\nImportant `vmstat` fields:\n\n- `si`: swap-in activity.\n- `so`: swap-out activity.\n- `r`: runnable tasks.\n- `b`: blocked tasks.\n- `wa`: I/O wait accounting.\n\nSustained swapping combined with poor application latency is more concerning than a small amount of swap already in use.\n\n### 8.5 OOM killer\n\nWhen memory cannot be allocated or reclaimed adequately, the kernel may invoke an out-of-memory mechanism.\n\nA process can be terminated to free memory.\n\nInspect events:\n\n```\nsudo journalctl -k -b |\ngrep -Ei 'out of memory|oom|killed process'\n```\n\n### 8.6 OOM score\n\nInspect a process's OOM score:\n\n```\ncat /proc/PID/oom_score\n```\n\nInspect adjustment:\n\n```\ncat /proc/PID/oom_score_adj\n```\n\nReplace `PID` with a real process ID.\n\nThe adjustment influences how the process is considered for OOM killing.\n\nDo not set arbitrary extreme values to protect every important process. If all workloads are protected or memory limits are poorly designed, the entire host may become unstable.\n\n### 8.7 System-wide OOM vs cgroup OOM\n\n| Type              | Cause                                                                     |\n| ----------------- | ------------------------------------------------------------------------- |\n| System-wide OOM   | Host-level memory exhaustion under relevant allocation/reclaim conditions |\n| Memory-cgroup OOM | A cgroup exceeds its configured memory constraints                        |\n\nA container can be killed for exceeding its memory limit even while the host still has free RAM.\n\nThis is highly relevant to Kubernetes.\n\n### 8.8 Inspect memory pressure\n\n```\ncat /proc/pressure/memory\n```\n\nPSI can indicate time lost because tasks cannot make progress due to memory pressure.\n\n### Production example\n\nA Kubernetes pod restarts with:\n\n```\nReason: OOMKilled\n```\n\nInvestigate:\n\n```\nkubectl describe pod POD_NAME -n NAMESPACE\n```\n\nReview container memory requests, limits, actual usage, and application behavior.\n\nPotential root causes include:\n\n- Memory leak.\n- Too many workers.\n- Large in-memory data sets.\n- Incorrect container limits.\n- Unexpected traffic.\n- Dependency or caching behavior.\n\nIncreasing memory limits may help, but the correct solution depends on evidence.",
+      "html": "<h3 id=\"theory-8-kernel-memory-management\">8. Kernel memory management</h3><p>The Linux kernel uses virtual memory to give processes controlled address spaces.</p>\n<p>It maps virtual addresses to physical memory, handles page faults, manages page cache, and reclaims memory when necessary.</p>\n<h4 id=\"theory-8-1-virtual-vs-physical-memory\">8.1 Virtual vs physical memory</h4><p><strong>Process A</strong></p>\n<p>Virtual address space</p>\n<p><strong>Process B</strong></p>\n<p>Virtual address space</p>\n<p><strong>Kernel memory manager</strong></p>\n<p>Page tables, allocation, reclaim, protection</p>\n<p><strong>Physical RAM and backing storage</strong></p>\n<h4 id=\"theory-8-2-inspect-memory\">8.2 Inspect memory</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>free -h\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /proc/meminfo\n</code></pre></figure>\n<p>Key values:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Field</th>\n<th>Interpretation</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>MemTotal</code></td>\n<td>Total reported RAM</td>\n</tr>\n<tr>\n<td><code>MemFree</code></td>\n<td>Completely unused memory</td>\n</tr>\n<tr>\n<td><code>MemAvailable</code></td>\n<td>Estimate available to applications without substantial swapping</td>\n</tr>\n<tr>\n<td><code>Cached</code></td>\n<td>Filesystem page-cache-related memory</td>\n</tr>\n<tr>\n<td><code>SwapTotal</code></td>\n<td>Configured swap</td>\n</tr>\n<tr>\n<td><code>SwapFree</code></td>\n<td>Available swap</td>\n</tr>\n<tr>\n<td><code>Dirty</code></td>\n<td>Modified pages awaiting writeback</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-8-3-page-cache\">8.3 Page cache</h4><p>Linux caches filesystem data in RAM to reduce disk reads.</p>\n<p>As a result, seeing low <code>MemFree</code> does not automatically indicate a problem.</p>\n<p>The kernel can reclaim suitable cached pages when applications need memory.</p>\n<h4 id=\"theory-8-4-swap\">8.4 Swap</h4><p>Swap provides backing storage for eligible memory pages.</p>\n<p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>swapon --show\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>vmstat 1 5\n</code></pre></figure>\n<p>Important <code>vmstat</code> fields:</p>\n<ul>\n<li><code>si</code>: swap-in activity.</li>\n<li><code>so</code>: swap-out activity.</li>\n<li><code>r</code>: runnable tasks.</li>\n<li><code>b</code>: blocked tasks.</li>\n<li><code>wa</code>: I/O wait accounting.</li>\n</ul>\n<p>Sustained swapping combined with poor application latency is more concerning than a small amount of swap already in use.</p>\n<h4 id=\"theory-8-5-oom-killer\">8.5 OOM killer</h4><p>When memory cannot be allocated or reclaimed adequately, the kernel may invoke an out-of-memory mechanism.</p>\n<p>A process can be terminated to free memory.</p>\n<p>Inspect events:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -k -b |\ngrep -Ei &#39;out of memory|oom|killed process&#39;\n</code></pre></figure>\n<h4 id=\"theory-8-6-oom-score\">8.6 OOM score</h4><p>Inspect a process&#39;s OOM score:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /proc/PID/oom_score\n</code></pre></figure>\n<p>Inspect adjustment:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /proc/PID/oom_score_adj\n</code></pre></figure>\n<p>Replace <code>PID</code> with a real process ID.</p>\n<p>The adjustment influences how the process is considered for OOM killing.</p>\n<p>Do not set arbitrary extreme values to protect every important process. If all workloads are protected or memory limits are poorly designed, the entire host may become unstable.</p>\n<h4 id=\"theory-8-7-system-wide-oom-vs-cgroup-oom\">8.7 System-wide OOM vs cgroup OOM</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Type</th>\n<th>Cause</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>System-wide OOM</td>\n<td>Host-level memory exhaustion under relevant allocation/reclaim conditions</td>\n</tr>\n<tr>\n<td>Memory-cgroup OOM</td>\n<td>A cgroup exceeds its configured memory constraints</td>\n</tr>\n</tbody></table>\n</div>\n<p>A container can be killed for exceeding its memory limit even while the host still has free RAM.</p>\n<p>This is highly relevant to Kubernetes.</p>\n<h4 id=\"theory-8-8-inspect-memory-pressure\">8.8 Inspect memory pressure</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /proc/pressure/memory\n</code></pre></figure>\n<p>PSI can indicate time lost because tasks cannot make progress due to memory pressure.</p>\n<h4 id=\"theory-production-example\">Production example</h4><p>A Kubernetes pod restarts with:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Reason: OOMKilled\n</code></pre></figure>\n<p>Investigate:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>kubectl describe pod POD_NAME -n NAMESPACE\n</code></pre></figure>\n<p>Review container memory requests, limits, actual usage, and application behavior.</p>\n<p>Potential root causes include:</p>\n<ul>\n<li>Memory leak.</li>\n<li>Too many workers.</li>\n<li>Large in-memory data sets.</li>\n<li>Incorrect container limits.</li>\n<li>Unexpected traffic.</li>\n<li>Dependency or caching behavior.</li>\n</ul>\n<p>Increasing memory limits may help, but the correct solution depends on evidence.</p>\n",
+      "headings": [
+        {
+          "id": "theory-8-kernel-memory-management",
+          "label": "8. Kernel memory management",
+          "depth": 2
+        },
+        {
+          "id": "theory-8-1-virtual-vs-physical-memory",
+          "label": "8.1 Virtual vs physical memory",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-2-inspect-memory",
+          "label": "8.2 Inspect memory",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-3-page-cache",
+          "label": "8.3 Page cache",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-4-swap",
+          "label": "8.4 Swap",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-5-oom-killer",
+          "label": "8.5 OOM killer",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-6-oom-score",
+          "label": "8.6 OOM score",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-7-system-wide-oom-vs-cgroup-oom",
+          "label": "8.7 System-wide OOM vs cgroup OOM",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-8-inspect-memory-pressure",
+          "label": "8.8 Inspect memory pressure",
+          "depth": 3
+        },
+        {
+          "id": "theory-production-example",
+          "label": "Production example",
+          "depth": 3
+        }
+      ]
+    },
+    "kernel/masterclass/chapter-9": {
+      "markdown": "## 9. Cgroups and namespaces — The kernel behind containers\n\nThis section directly connects Linux kernel management to Docker and Kubernetes.\n\n**Containers do not run their own independent Linux kernel on a conventional shared-kernel Linux container host.**\n\nThey use kernel mechanisms to isolate workloads and manage resource usage.\n\n### 9.1 Namespaces\n\nNamespaces provide different views of selected operating-system resources.\n\nCommon namespace types include:\n\n| Namespace | Isolation purpose                                             |\n| --------- | ------------------------------------------------------------- |\n| PID       | Process ID visibility                                         |\n| NET       | Network devices, addresses, routing and related network state |\n| MNT       | Mount points                                                  |\n| UTS       | Hostname and domain name                                      |\n| IPC       | Selected interprocess communication resources                 |\n| USER      | User and group ID mappings                                    |\n| CGROUP    | Cgroup hierarchy visibility                                   |\n| TIME      | Selected clocks and time namespaces                           |\n\n### 9.2 Practical example\n\nRun a container:\n\n```\ndocker run --rm alpine:latest hostname\n```\n\nThe container usually reports its own hostname rather than the host's configured hostname.\n\nThis behavior is supported by namespace isolation.\n\n### 9.3 Cgroups\n\nControl groups, or **cgroups**, provide resource accounting and controls for groups of processes.\n\nThey can limit or measure:\n\n- CPU usage.\n- Memory usage.\n- Process counts.\n- I/O activity.\n- Other supported resource subsystems.\n\n### 9.4 Cgroups v2\n\nModern Linux systems often use a unified cgroup v2 hierarchy.\n\nInspect:\n\n```\nstat -fc %T /sys/fs/cgroup\n```\n\nIf cgroup v2 is mounted at that location, the output is commonly:\n\n```\ncgroup2fs\n```\n\nInspect:\n\n```\ncat /proc/self/cgroup\n```\n\n### 9.5 Memory cgroup controls\n\nWithin an appropriate cgroup v2 directory:\n\n```\nmemory.current\nmemory.max\nmemory.events\n```\n\nThese expose current usage, memory limit, and selected memory-related event counters.\n\n### 9.6 CPU controls\n\nWithin a cgroup v2 directory:\n\n```\ncpu.max\ncpu.stat\n```\n\nThese help describe CPU quota and usage statistics.\n\n### 9.7 Docker connection\n\nExample:\n\n```\ndocker run --rm \\\n  --memory=512m \\\n  --cpus=1 \\\n  alpine:latest \\\n  sh -c 'echo Container started'\n```\n\nThe Docker engine configures resource controls using supported kernel facilities.\n\n### 9.8 Kubernetes connection\n\nExample:\n\n```\nresources:\n  requests:\n    cpu: \"250m\"\n    memory: \"256Mi\"\n  limits:\n    cpu: \"1\"\n    memory: \"512Mi\"\n```\n\nKubernetes uses resource requests for scheduling decisions and enforces supported limits through container runtime and kernel mechanisms.\n\n### 9.9 Why this matters for troubleshooting\n\nImagine a host with 16 GiB RAM running a container limited to 512 MiB.\n\nThe container may encounter a memory limit while the host still has ample RAM available.\n\nTherefore, checking only `free -h` on the host can be misleading.\n\nYou must examine both host-level and container-level resource accounting.",
+      "html": "<h3 id=\"theory-9-cgroups-and-namespaces-the-kernel-behind-containers\">9. Cgroups and namespaces — The kernel behind containers</h3><p>This section directly connects Linux kernel management to Docker and Kubernetes.</p>\n<p><strong>Containers do not run their own independent Linux kernel on a conventional shared-kernel Linux container host.</strong></p>\n<p>They use kernel mechanisms to isolate workloads and manage resource usage.</p>\n<h4 id=\"theory-9-1-namespaces\">9.1 Namespaces</h4><p>Namespaces provide different views of selected operating-system resources.</p>\n<p>Common namespace types include:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Namespace</th>\n<th>Isolation purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>PID</td>\n<td>Process ID visibility</td>\n</tr>\n<tr>\n<td>NET</td>\n<td>Network devices, addresses, routing and related network state</td>\n</tr>\n<tr>\n<td>MNT</td>\n<td>Mount points</td>\n</tr>\n<tr>\n<td>UTS</td>\n<td>Hostname and domain name</td>\n</tr>\n<tr>\n<td>IPC</td>\n<td>Selected interprocess communication resources</td>\n</tr>\n<tr>\n<td>USER</td>\n<td>User and group ID mappings</td>\n</tr>\n<tr>\n<td>CGROUP</td>\n<td>Cgroup hierarchy visibility</td>\n</tr>\n<tr>\n<td>TIME</td>\n<td>Selected clocks and time namespaces</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-9-2-practical-example\">9.2 Practical example</h4><p>Run a container:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>docker run --rm alpine:latest hostname\n</code></pre></figure>\n<p>The container usually reports its own hostname rather than the host&#39;s configured hostname.</p>\n<p>This behavior is supported by namespace isolation.</p>\n<h4 id=\"theory-9-3-cgroups\">9.3 Cgroups</h4><p>Control groups, or <strong>cgroups</strong>, provide resource accounting and controls for groups of processes.</p>\n<p>They can limit or measure:</p>\n<ul>\n<li>CPU usage.</li>\n<li>Memory usage.</li>\n<li>Process counts.</li>\n<li>I/O activity.</li>\n<li>Other supported resource subsystems.</li>\n</ul>\n<h4 id=\"theory-9-4-cgroups-v2\">9.4 Cgroups v2</h4><p>Modern Linux systems often use a unified cgroup v2 hierarchy.</p>\n<p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>stat -fc %T /sys/fs/cgroup\n</code></pre></figure>\n<p>If cgroup v2 is mounted at that location, the output is commonly:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cgroup2fs\n</code></pre></figure>\n<p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /proc/self/cgroup\n</code></pre></figure>\n<h4 id=\"theory-9-5-memory-cgroup-controls\">9.5 Memory cgroup controls</h4><p>Within an appropriate cgroup v2 directory:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>memory.current\nmemory.max\nmemory.events\n</code></pre></figure>\n<p>These expose current usage, memory limit, and selected memory-related event counters.</p>\n<h4 id=\"theory-9-6-cpu-controls\">9.6 CPU controls</h4><p>Within a cgroup v2 directory:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cpu.max\ncpu.stat\n</code></pre></figure>\n<p>These help describe CPU quota and usage statistics.</p>\n<h4 id=\"theory-9-7-docker-connection\">9.7 Docker connection</h4><p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>docker run --rm \\\n  --memory=512m \\\n  --cpus=1 \\\n  alpine:latest \\\n  sh -c &#39;echo Container started&#39;\n</code></pre></figure>\n<p>The Docker engine configures resource controls using supported kernel facilities.</p>\n<h4 id=\"theory-9-8-kubernetes-connection\">9.8 Kubernetes connection</h4><p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>resources:\n  requests:\n    cpu: &quot;250m&quot;\n    memory: &quot;256Mi&quot;\n  limits:\n    cpu: &quot;1&quot;\n    memory: &quot;512Mi&quot;\n</code></pre></figure>\n<p>Kubernetes uses resource requests for scheduling decisions and enforces supported limits through container runtime and kernel mechanisms.</p>\n<h4 id=\"theory-9-9-why-this-matters-for-troubleshooting\">9.9 Why this matters for troubleshooting</h4><p>Imagine a host with 16 GiB RAM running a container limited to 512 MiB.</p>\n<p>The container may encounter a memory limit while the host still has ample RAM available.</p>\n<p>Therefore, checking only <code>free -h</code> on the host can be misleading.</p>\n<p>You must examine both host-level and container-level resource accounting.</p>\n",
+      "headings": [
+        {
+          "id": "theory-9-cgroups-and-namespaces-the-kernel-behind-containers",
+          "label": "9. Cgroups and namespaces — The kernel behind containers",
+          "depth": 2
+        },
+        {
+          "id": "theory-9-1-namespaces",
+          "label": "9.1 Namespaces",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-2-practical-example",
+          "label": "9.2 Practical example",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-3-cgroups",
+          "label": "9.3 Cgroups",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-4-cgroups-v2",
+          "label": "9.4 Cgroups v2",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-5-memory-cgroup-controls",
+          "label": "9.5 Memory cgroup controls",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-6-cpu-controls",
+          "label": "9.6 CPU controls",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-7-docker-connection",
+          "label": "9.7 Docker connection",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-8-kubernetes-connection",
+          "label": "9.8 Kubernetes connection",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-9-why-this-matters-for-troubleshooting",
+          "label": "9.9 Why this matters for troubleshooting",
+          "depth": 3
+        }
+      ]
+    },
+    "kernel/masterclass/chapter-10": {
+      "markdown": "## 10. Kernel filesystem and I/O management\n\nThe kernel's Virtual Filesystem Switch (VFS) provides common interfaces for accessing different filesystem implementations.\n\nExamples include:\n\n- ext4\n- XFS\n- Btrfs\n- tmpfs\n- procfs\n- sysfs\n- OverlayFS\n\n### 10.1 VFS abstraction\n\n```\nApplication\n    |\nopen() / read() / write()\n    |\nKernel VFS\n    |\n    +-- ext4\n    +-- XFS\n    +-- tmpfs\n    +-- OverlayFS\n    |\nBlock layer / memory / underlying storage\n```\n\nApplications can generally use consistent file-related system calls even though the underlying filesystem implementations differ.\n\n### 10.2 Inspect filesystems\n\n```\nfindmnt\n```\n\n```\nlsblk -f\n```\n\n```\ndf -Th\n```\n\n### 10.3 Inspect block I/O\n\n```\niostat -xz 1 5\n```\n\n### 10.4 Inspect kernel storage messages\n\n```\nsudo journalctl -k -b |\ngrep -Ei 'I/O error|nvme|ext4|xfs'\n```\n\n### 10.5 Page cache and writeback\n\nA process may write data into the kernel's page cache before it reaches persistent storage.\n\nKernel writeback mechanisms later flush modified pages.\n\nTherefore, a successful `write()` does not necessarily mean that the bytes have been made durable on physical storage.\n\nApplications requiring durability use suitable synchronization and transactional mechanisms such as `fsync()`, along with appropriate filesystem and storage guarantees.\n\nThis matters for databases, payment processing, and other stateful systems.\n\n### 10.6 Docker OverlayFS\n\nMany Docker storage configurations use OverlayFS to compose image layers and writable container layers.\n\nA basic model:\n\n```\nWritable container layer\n          |\nRead-only image layers\n          |\nOverlay filesystem view\n          |\nContainer root filesystem\n```\n\nUnderstanding this helps explain container storage behavior, copy-on-write, and why persistent application data should generally use suitable volumes or external storage.",
+      "html": "<h3 id=\"theory-10-kernel-filesystem-and-i-o-management\">10. Kernel filesystem and I/O management</h3><p>The kernel&#39;s Virtual Filesystem Switch (VFS) provides common interfaces for accessing different filesystem implementations.</p>\n<p>Examples include:</p>\n<ul>\n<li>ext4</li>\n<li>XFS</li>\n<li>Btrfs</li>\n<li>tmpfs</li>\n<li>procfs</li>\n<li>sysfs</li>\n<li>OverlayFS</li>\n</ul>\n<h4 id=\"theory-10-1-vfs-abstraction\">10.1 VFS abstraction</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Application\n    |\nopen() / read() / write()\n    |\nKernel VFS\n    |\n    +-- ext4\n    +-- XFS\n    +-- tmpfs\n    +-- OverlayFS\n    |\nBlock layer / memory / underlying storage\n</code></pre></figure>\n<p>Applications can generally use consistent file-related system calls even though the underlying filesystem implementations differ.</p>\n<h4 id=\"theory-10-2-inspect-filesystems\">10.2 Inspect filesystems</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>findmnt\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsblk -f\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>df -Th\n</code></pre></figure>\n<h4 id=\"theory-10-3-inspect-block-i-o\">10.3 Inspect block I/O</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>iostat -xz 1 5\n</code></pre></figure>\n<h4 id=\"theory-10-4-inspect-kernel-storage-messages\">10.4 Inspect kernel storage messages</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -k -b |\ngrep -Ei &#39;I/O error|nvme|ext4|xfs&#39;\n</code></pre></figure>\n<h4 id=\"theory-10-5-page-cache-and-writeback\">10.5 Page cache and writeback</h4><p>A process may write data into the kernel&#39;s page cache before it reaches persistent storage.</p>\n<p>Kernel writeback mechanisms later flush modified pages.</p>\n<p>Therefore, a successful <code>write()</code> does not necessarily mean that the bytes have been made durable on physical storage.</p>\n<p>Applications requiring durability use suitable synchronization and transactional mechanisms such as <code>fsync()</code>, along with appropriate filesystem and storage guarantees.</p>\n<p>This matters for databases, payment processing, and other stateful systems.</p>\n<h4 id=\"theory-10-6-docker-overlayfs\">10.6 Docker OverlayFS</h4><p>Many Docker storage configurations use OverlayFS to compose image layers and writable container layers.</p>\n<p>A basic model:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Writable container layer\n          |\nRead-only image layers\n          |\nOverlay filesystem view\n          |\nContainer root filesystem\n</code></pre></figure>\n<p>Understanding this helps explain container storage behavior, copy-on-write, and why persistent application data should generally use suitable volumes or external storage.</p>\n",
+      "headings": [
+        {
+          "id": "theory-10-kernel-filesystem-and-i-o-management",
+          "label": "10. Kernel filesystem and I/O management",
+          "depth": 2
+        },
+        {
+          "id": "theory-10-1-vfs-abstraction",
+          "label": "10.1 VFS abstraction",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-2-inspect-filesystems",
+          "label": "10.2 Inspect filesystems",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-3-inspect-block-i-o",
+          "label": "10.3 Inspect block I/O",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-4-inspect-kernel-storage-messages",
+          "label": "10.4 Inspect kernel storage messages",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-5-page-cache-and-writeback",
+          "label": "10.5 Page cache and writeback",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-6-docker-overlayfs",
+          "label": "10.6 Docker OverlayFS",
+          "depth": 3
+        }
+      ]
+    },
+    "kernel/masterclass/chapter-11": {
+      "markdown": "## 11. Linux kernel networking\n\nThe Linux kernel implements much of the host's networking stack.\n\nWhen a server receives a TCP connection, the kernel handles packet processing, connection state, buffering, and socket operations.\n\n### 11.1 Networking path\n\n```\nNetwork interface\n       |\nDevice driver\n       |\nKernel packet processing\n       |\nIP layer and routing\n       |\nTCP / UDP processing\n       |\nSocket\n       |\nApplication\n```\n\n### 11.2 Inspect networking interfaces\n\n```\nip addr\n```\n\n```\nip -s link\n```\n\n### 11.3 Inspect routes\n\n```\nip route\n```\n\n### 11.4 Inspect TCP connections\n\n```\nss -tn\n```\n\nListening sockets:\n\n```\nsudo ss -lntp\n```\n\n### 11.5 Inspect network statistics\n\n```\nnstat\n```\n\nThe `nstat` utility is available on many systems through relevant networking tool packages.\n\n### 11.6 Kernel network parameters\n\nInspect:\n\n```\nsysctl net.core.somaxconn\n```\n\n```\nsysctl net.ipv4.tcp_fin_timeout\n```\n\n```\nsysctl net.ipv4.ip_local_port_range\n```\n\nThese parameters influence different parts of networking behavior, but their names should not be treated as complete explanations of their effects.\n\nFor example, increasing `somaxconn` does not guarantee higher HTTP request capacity if the application, socket backlog argument, or other constraints remain limiting factors.\n\n### 11.7 Real-world example: Connection backlog\n\nSuppose your application receives a sudden traffic spike.\n\nPotential problems include:\n\n- Application workers processing requests too slowly.\n- Accept queue pressure.\n- Network or socket resource exhaustion.\n- Database connection saturation.\n- Load balancer or upstream timeouts.\n\nInvestigate with application metrics, `ss`, relevant kernel counters, and workload evidence.\n\nDo not increase every TCP buffer or queue limit without identifying the actual bottleneck.",
+      "html": "<h3 id=\"theory-11-linux-kernel-networking\">11. Linux kernel networking</h3><p>The Linux kernel implements much of the host&#39;s networking stack.</p>\n<p>When a server receives a TCP connection, the kernel handles packet processing, connection state, buffering, and socket operations.</p>\n<h4 id=\"theory-11-1-networking-path\">11.1 Networking path</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Network interface\n       |\nDevice driver\n       |\nKernel packet processing\n       |\nIP layer and routing\n       |\nTCP / UDP processing\n       |\nSocket\n       |\nApplication\n</code></pre></figure>\n<h4 id=\"theory-11-2-inspect-networking-interfaces\">11.2 Inspect networking interfaces</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ip addr\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ip -s link\n</code></pre></figure>\n<h4 id=\"theory-11-3-inspect-routes\">11.3 Inspect routes</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ip route\n</code></pre></figure>\n<h4 id=\"theory-11-4-inspect-tcp-connections\">11.4 Inspect TCP connections</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ss -tn\n</code></pre></figure>\n<p>Listening sockets:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ss -lntp\n</code></pre></figure>\n<h4 id=\"theory-11-5-inspect-network-statistics\">11.5 Inspect network statistics</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>nstat\n</code></pre></figure>\n<p>The <code>nstat</code> utility is available on many systems through relevant networking tool packages.</p>\n<h4 id=\"theory-11-6-kernel-network-parameters\">11.6 Kernel network parameters</h4><p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sysctl net.core.somaxconn\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sysctl net.ipv4.tcp_fin_timeout\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sysctl net.ipv4.ip_local_port_range\n</code></pre></figure>\n<p>These parameters influence different parts of networking behavior, but their names should not be treated as complete explanations of their effects.</p>\n<p>For example, increasing <code>somaxconn</code> does not guarantee higher HTTP request capacity if the application, socket backlog argument, or other constraints remain limiting factors.</p>\n<h4 id=\"theory-11-7-real-world-example-connection-backlog\">11.7 Real-world example: Connection backlog</h4><p>Suppose your application receives a sudden traffic spike.</p>\n<p>Potential problems include:</p>\n<ul>\n<li>Application workers processing requests too slowly.</li>\n<li>Accept queue pressure.</li>\n<li>Network or socket resource exhaustion.</li>\n<li>Database connection saturation.</li>\n<li>Load balancer or upstream timeouts.</li>\n</ul>\n<p>Investigate with application metrics, <code>ss</code>, relevant kernel counters, and workload evidence.</p>\n<p>Do not increase every TCP buffer or queue limit without identifying the actual bottleneck.</p>\n",
+      "headings": [
+        {
+          "id": "theory-11-linux-kernel-networking",
+          "label": "11. Linux kernel networking",
+          "depth": 2
+        },
+        {
+          "id": "theory-11-1-networking-path",
+          "label": "11.1 Networking path",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-2-inspect-networking-interfaces",
+          "label": "11.2 Inspect networking interfaces",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-3-inspect-routes",
+          "label": "11.3 Inspect routes",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-4-inspect-tcp-connections",
+          "label": "11.4 Inspect TCP connections",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-5-inspect-network-statistics",
+          "label": "11.5 Inspect network statistics",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-6-kernel-network-parameters",
+          "label": "11.6 Kernel network parameters",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-7-real-world-example-connection-backlog",
+          "label": "11.7 Real-world example: Connection backlog",
+          "depth": 3
+        }
+      ]
+    },
+    "kernel/masterclass/chapter-12": {
+      "markdown": "## 12. Kernel updates and production patching\n\nKernel maintenance is a reliability and security responsibility.\n\nUpdates can fix vulnerabilities and bugs, but they may also affect:\n\n- Device drivers.\n- Container runtime compatibility.\n- Third-party kernel modules.\n- Security monitoring agents.\n- Performance characteristics.\n- Boot behavior.\n\n### 12.1 Ubuntu kernel updates\n\nInspect installed kernel packages:\n\n```\ndpkg -l 'linux-image*'\n```\n\nReview available package updates:\n\n```\nsudo apt update\napt list --upgradable\n```\n\nApply approved updates:\n\n```\nsudo apt upgrade\n```\n\nA production workflow should review what will change before applying packages.\n\n### 12.2 Amazon Linux 2023 kernel updates\n\nInspect:\n\n```\nrpm -q kernel\n```\n\nReview package updates:\n\n```\nsudo dnf check-update\n```\n\nApply an approved update:\n\n```\nsudo dnf upgrade\n```\n\nAmazon Linux 2023 has distribution-specific repository and release-version behavior. Follow supported image and package-management practices rather than assuming it behaves exactly like Ubuntu.\n\n### 12.3 Verify running version\n\nBefore:\n\n```\nuname -r\n```\n\nAfter a planned reboot:\n\n```\nuname -r\n```\n\nCompare with the expected installed kernel.\n\n### 12.4 Kernel update checklist\n\nConfirm the reason for updating: security advisory, bug, or supported feature\n\nCheck filesystem capacity under /boot and the root filesystem\n\nIdentify third-party modules and driver compatibility\n\nTest the kernel in a comparable staging environment\n\nCreate backups or snapshots and confirm recovery access\n\nSchedule the reboot or instance replacement\n\nVerify the running kernel and systemd services\n\nVerify Docker/Kubernetes and application readiness\n\nMonitor resource usage and errors for regressions\n\nRetain an approved rollback or replacement path\n\n### 12.5 Live kernel patching\n\nSome vendors support applying certain kernel fixes without a traditional reboot.\n\nThis is known as **live patching**.\n\nExamples include supported vendor services for Ubuntu and enterprise Linux distributions.\n\nLive patching can reduce downtime, but it has limitations:\n\n- Not every vulnerability or code change is live-patchable.\n- Supported kernel versions and configurations are restricted.\n- Some updates still require a reboot.\n- Third-party modules and compatibility may require special attention.\n\nLive patching reduces certain reboot requirements; it does not eliminate lifecycle patching and maintenance.\n\n### 12.6 Immutable infrastructure\n\nFor EC2 autoscaling fleets, a common production approach is to bake a new AMI with a tested kernel rather than manually updating every instance.\n\n```\nKernel/package update\n         |\nBuild new AMI\n         |\nRun automated tests\n         |\nDeploy replacement instances\n         |\nValidate application health\n         |\nTerminate old instances\n```\n\nFor stateless services, this can reduce configuration drift and improve rollback.\n\nStateful systems require additional data protection and migration planning.",
+      "html": "<h3 id=\"theory-12-kernel-updates-and-production-patching\">12. Kernel updates and production patching</h3><p>Kernel maintenance is a reliability and security responsibility.</p>\n<p>Updates can fix vulnerabilities and bugs, but they may also affect:</p>\n<ul>\n<li>Device drivers.</li>\n<li>Container runtime compatibility.</li>\n<li>Third-party kernel modules.</li>\n<li>Security monitoring agents.</li>\n<li>Performance characteristics.</li>\n<li>Boot behavior.</li>\n</ul>\n<h4 id=\"theory-12-1-ubuntu-kernel-updates\">12.1 Ubuntu kernel updates</h4><p>Inspect installed kernel packages:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>dpkg -l &#39;linux-image*&#39;\n</code></pre></figure>\n<p>Review available package updates:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apt update\napt list --upgradable\n</code></pre></figure>\n<p>Apply approved updates:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apt upgrade\n</code></pre></figure>\n<p>A production workflow should review what will change before applying packages.</p>\n<h4 id=\"theory-12-2-amazon-linux-2023-kernel-updates\">12.2 Amazon Linux 2023 kernel updates</h4><p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>rpm -q kernel\n</code></pre></figure>\n<p>Review package updates:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dnf check-update\n</code></pre></figure>\n<p>Apply an approved update:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dnf upgrade\n</code></pre></figure>\n<p>Amazon Linux 2023 has distribution-specific repository and release-version behavior. Follow supported image and package-management practices rather than assuming it behaves exactly like Ubuntu.</p>\n<h4 id=\"theory-12-3-verify-running-version\">12.3 Verify running version</h4><p>Before:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>uname -r\n</code></pre></figure>\n<p>After a planned reboot:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>uname -r\n</code></pre></figure>\n<p>Compare with the expected installed kernel.</p>\n<h4 id=\"theory-12-4-kernel-update-checklist\">12.4 Kernel update checklist</h4><p>Confirm the reason for updating: security advisory, bug, or supported feature</p>\n<p>Check filesystem capacity under /boot and the root filesystem</p>\n<p>Identify third-party modules and driver compatibility</p>\n<p>Test the kernel in a comparable staging environment</p>\n<p>Create backups or snapshots and confirm recovery access</p>\n<p>Schedule the reboot or instance replacement</p>\n<p>Verify the running kernel and systemd services</p>\n<p>Verify Docker/Kubernetes and application readiness</p>\n<p>Monitor resource usage and errors for regressions</p>\n<p>Retain an approved rollback or replacement path</p>\n<h4 id=\"theory-12-5-live-kernel-patching\">12.5 Live kernel patching</h4><p>Some vendors support applying certain kernel fixes without a traditional reboot.</p>\n<p>This is known as <strong>live patching</strong>.</p>\n<p>Examples include supported vendor services for Ubuntu and enterprise Linux distributions.</p>\n<p>Live patching can reduce downtime, but it has limitations:</p>\n<ul>\n<li>Not every vulnerability or code change is live-patchable.</li>\n<li>Supported kernel versions and configurations are restricted.</li>\n<li>Some updates still require a reboot.</li>\n<li>Third-party modules and compatibility may require special attention.</li>\n</ul>\n<p>Live patching reduces certain reboot requirements; it does not eliminate lifecycle patching and maintenance.</p>\n<h4 id=\"theory-12-6-immutable-infrastructure\">12.6 Immutable infrastructure</h4><p>For EC2 autoscaling fleets, a common production approach is to bake a new AMI with a tested kernel rather than manually updating every instance.</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Kernel/package update\n         |\nBuild new AMI\n         |\nRun automated tests\n         |\nDeploy replacement instances\n         |\nValidate application health\n         |\nTerminate old instances\n</code></pre></figure>\n<p>For stateless services, this can reduce configuration drift and improve rollback.</p>\n<p>Stateful systems require additional data protection and migration planning.</p>\n",
+      "headings": [
+        {
+          "id": "theory-12-kernel-updates-and-production-patching",
+          "label": "12. Kernel updates and production patching",
+          "depth": 2
+        },
+        {
+          "id": "theory-12-1-ubuntu-kernel-updates",
+          "label": "12.1 Ubuntu kernel updates",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-2-amazon-linux-2023-kernel-updates",
+          "label": "12.2 Amazon Linux 2023 kernel updates",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-3-verify-running-version",
+          "label": "12.3 Verify running version",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-4-kernel-update-checklist",
+          "label": "12.4 Kernel update checklist",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-5-live-kernel-patching",
+          "label": "12.5 Live kernel patching",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-6-immutable-infrastructure",
+          "label": "12.6 Immutable infrastructure",
+          "depth": 3
+        }
+      ]
+    },
+    "kernel/masterclass/chapter-13": {
+      "markdown": "## 13. Kernel security and hardening\n\nKernel security controls protect the host from unauthorized actions and reduce the effects of compromised processes.\n\n### 13.1 Linux Security Modules\n\nThe Linux Security Module framework supports security implementations such as SELinux and AppArmor.\n\nCheck active security modules where exposed:\n\n```\ncat /sys/kernel/security/lsm\n```\n\nThe path may be unavailable if securityfs is not mounted or access is restricted.\n\n### 13.2 Seccomp\n\n**Seccomp** restricts which system calls a process can make.\n\nIt is used in container isolation and other sandboxing architectures.\n\nFor example, a container workload may not need certain privileged or uncommon system calls.\n\nRestricting these calls can reduce its attack surface.\n\nSeccomp is not a substitute for filesystem permissions, capabilities, MAC policies, or network filtering.\n\n### 13.3 Kernel hardening parameters\n\nCommonly reviewed settings include:\n\n```\nsysctl kernel.kptr_restrict\n```\n\n```\nsysctl kernel.dmesg_restrict\n```\n\n```\nsysctl kernel.yama.ptrace_scope\n```\n\nTheir availability and accepted values depend on the running kernel and enabled security features.\n\n### 13.4 Kernel module loading controls\n\nSome security-sensitive systems restrict module loading after initialization.\n\nDo not blindly apply a permanent module-loading restriction to production hosts.\n\nIt can interfere with legitimate driver loading, security tools, and operational maintenance.\n\n### 13.5 Attack surface reduction\n\nProduction kernel security typically includes:\n\n- Supported kernel updates.\n- Restricted privileged access.\n- Reduced Linux capabilities.\n- SELinux or AppArmor policies.\n- Seccomp profiles.\n- Appropriate namespace isolation.\n- Protected kernel module loading.\n- Secure boot features where supported.\n- Monitoring for unexpected privilege use.\n\nA secure host needs complementary protections. Kernel hardening alone cannot compensate for vulnerable applications or stolen cloud credentials.",
+      "html": "<h3 id=\"theory-13-kernel-security-and-hardening\">13. Kernel security and hardening</h3><p>Kernel security controls protect the host from unauthorized actions and reduce the effects of compromised processes.</p>\n<h4 id=\"theory-13-1-linux-security-modules\">13.1 Linux Security Modules</h4><p>The Linux Security Module framework supports security implementations such as SELinux and AppArmor.</p>\n<p>Check active security modules where exposed:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /sys/kernel/security/lsm\n</code></pre></figure>\n<p>The path may be unavailable if securityfs is not mounted or access is restricted.</p>\n<h4 id=\"theory-13-2-seccomp\">13.2 Seccomp</h4><p><strong>Seccomp</strong> restricts which system calls a process can make.</p>\n<p>It is used in container isolation and other sandboxing architectures.</p>\n<p>For example, a container workload may not need certain privileged or uncommon system calls.</p>\n<p>Restricting these calls can reduce its attack surface.</p>\n<p>Seccomp is not a substitute for filesystem permissions, capabilities, MAC policies, or network filtering.</p>\n<h4 id=\"theory-13-3-kernel-hardening-parameters\">13.3 Kernel hardening parameters</h4><p>Commonly reviewed settings include:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sysctl kernel.kptr_restrict\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sysctl kernel.dmesg_restrict\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sysctl kernel.yama.ptrace_scope\n</code></pre></figure>\n<p>Their availability and accepted values depend on the running kernel and enabled security features.</p>\n<h4 id=\"theory-13-4-kernel-module-loading-controls\">13.4 Kernel module loading controls</h4><p>Some security-sensitive systems restrict module loading after initialization.</p>\n<p>Do not blindly apply a permanent module-loading restriction to production hosts.</p>\n<p>It can interfere with legitimate driver loading, security tools, and operational maintenance.</p>\n<h4 id=\"theory-13-5-attack-surface-reduction\">13.5 Attack surface reduction</h4><p>Production kernel security typically includes:</p>\n<ul>\n<li>Supported kernel updates.</li>\n<li>Restricted privileged access.</li>\n<li>Reduced Linux capabilities.</li>\n<li>SELinux or AppArmor policies.</li>\n<li>Seccomp profiles.</li>\n<li>Appropriate namespace isolation.</li>\n<li>Protected kernel module loading.</li>\n<li>Secure boot features where supported.</li>\n<li>Monitoring for unexpected privilege use.</li>\n</ul>\n<p>A secure host needs complementary protections. Kernel hardening alone cannot compensate for vulnerable applications or stolen cloud credentials.</p>\n",
+      "headings": [
+        {
+          "id": "theory-13-kernel-security-and-hardening",
+          "label": "13. Kernel security and hardening",
+          "depth": 2
+        },
+        {
+          "id": "theory-13-1-linux-security-modules",
+          "label": "13.1 Linux Security Modules",
+          "depth": 3
+        },
+        {
+          "id": "theory-13-2-seccomp",
+          "label": "13.2 Seccomp",
+          "depth": 3
+        },
+        {
+          "id": "theory-13-3-kernel-hardening-parameters",
+          "label": "13.3 Kernel hardening parameters",
+          "depth": 3
+        },
+        {
+          "id": "theory-13-4-kernel-module-loading-controls",
+          "label": "13.4 Kernel module loading controls",
+          "depth": 3
+        },
+        {
+          "id": "theory-13-5-attack-surface-reduction",
+          "label": "13.5 Attack surface reduction",
+          "depth": 3
+        }
+      ]
+    },
+    "kernel/masterclass/chapter-14": {
+      "markdown": "## 14. Kernel monitoring, tracing, and eBPF\n\nAdvanced Linux troubleshooting uses kernel-provided telemetry to understand what processes and devices are doing internally.\n\n### 14.1 Kernel logs\n\n```\nsudo journalctl -k -b\n```\n\n### 14.2 Previous boot kernel logs\n\n```\nsudo journalctl -k -b -1\n```\n\nThis requires historical journal records.\n\n### 14.3 Process system calls\n\n```\nstrace -c ls /tmp\n```\n\nThis summarizes system-call activity during a command.\n\n### 14.4 perf\n\nThe Linux `perf` subsystem supports performance event collection and profiling.\n\nExample:\n\n```\nperf stat -- sleep 2\n```\n\nCPU profiling, when supported and permitted:\n\n```\nsudo perf top\n```\n\nThe required utilities, kernel features, and permissions vary across distributions.\n\n### 14.5 eBPF fundamentals\n\n**Extended Berkeley Packet Filter (eBPF)** is a Linux kernel technology that allows verified programs to run in supported kernel execution contexts.\n\nIt is used for:\n\n- Performance observability.\n- Networking.\n- Tracing.\n- Security monitoring.\n- Selected packet-processing functions.\n\n### 14.6 eBPF architecture\n\n```\nUserspace monitoring tool\n          |\nLoad eBPF program\n          |\nKernel verifier\n          |\nApproved kernel attachment point\n          |\nCollect events and metrics\n          |\nExport results to userspace\n```\n\n### 14.7 Useful tools\n\n| Tool            | Purpose                                      |\n| --------------- | -------------------------------------------- |\n| `strace`        | Trace system calls                           |\n| `perf`          | Profile CPU and performance events           |\n| `bpftrace`      | Dynamic tracing with eBPF                    |\n| BCC tools       | Collection of eBPF-based diagnostics         |\n| `bpftool`       | Inspect supported BPF objects and facilities |\n| `ftrace`        | Kernel function tracing infrastructure       |\n| `journalctl -k` | Kernel messages                              |\n\n### 14.8 Example with bpftrace\n\nIf installed and supported:\n\n```\nsudo bpftrace -e \\\n  'tracepoint:syscalls:sys_enter_execve { @[comm] = count(); }'\n```\n\nThis counts selected program-execution system-call events by process command name while the tracing program runs.\n\nStop with `Ctrl+C` to print the collected counts.\n\nThis requires appropriate kernel support and permissions.\n\n### 14.9 Tracing limitations\n\nKernel tracing can:\n\n- Add overhead.\n- Expose sensitive operational information.\n- Require elevated privileges.\n- Depend on kernel versions and build options.\n- Affect a busy production system if probes are poorly designed.\n\nUse established tools and controlled observation windows.",
+      "html": "<h3 id=\"theory-14-kernel-monitoring-tracing-and-ebpf\">14. Kernel monitoring, tracing, and eBPF</h3><p>Advanced Linux troubleshooting uses kernel-provided telemetry to understand what processes and devices are doing internally.</p>\n<h4 id=\"theory-14-1-kernel-logs\">14.1 Kernel logs</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -k -b\n</code></pre></figure>\n<h4 id=\"theory-14-2-previous-boot-kernel-logs\">14.2 Previous boot kernel logs</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -k -b -1\n</code></pre></figure>\n<p>This requires historical journal records.</p>\n<h4 id=\"theory-14-3-process-system-calls\">14.3 Process system calls</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>strace -c ls /tmp\n</code></pre></figure>\n<p>This summarizes system-call activity during a command.</p>\n<h4 id=\"theory-14-4-perf\">14.4 perf</h4><p>The Linux <code>perf</code> subsystem supports performance event collection and profiling.</p>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>perf stat -- sleep 2\n</code></pre></figure>\n<p>CPU profiling, when supported and permitted:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo perf top\n</code></pre></figure>\n<p>The required utilities, kernel features, and permissions vary across distributions.</p>\n<h4 id=\"theory-14-5-ebpf-fundamentals\">14.5 eBPF fundamentals</h4><p><strong>Extended Berkeley Packet Filter (eBPF)</strong> is a Linux kernel technology that allows verified programs to run in supported kernel execution contexts.</p>\n<p>It is used for:</p>\n<ul>\n<li>Performance observability.</li>\n<li>Networking.</li>\n<li>Tracing.</li>\n<li>Security monitoring.</li>\n<li>Selected packet-processing functions.</li>\n</ul>\n<h4 id=\"theory-14-6-ebpf-architecture\">14.6 eBPF architecture</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Userspace monitoring tool\n          |\nLoad eBPF program\n          |\nKernel verifier\n          |\nApproved kernel attachment point\n          |\nCollect events and metrics\n          |\nExport results to userspace\n</code></pre></figure>\n<h4 id=\"theory-14-7-useful-tools\">14.7 Useful tools</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Tool</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>strace</code></td>\n<td>Trace system calls</td>\n</tr>\n<tr>\n<td><code>perf</code></td>\n<td>Profile CPU and performance events</td>\n</tr>\n<tr>\n<td><code>bpftrace</code></td>\n<td>Dynamic tracing with eBPF</td>\n</tr>\n<tr>\n<td>BCC tools</td>\n<td>Collection of eBPF-based diagnostics</td>\n</tr>\n<tr>\n<td><code>bpftool</code></td>\n<td>Inspect supported BPF objects and facilities</td>\n</tr>\n<tr>\n<td><code>ftrace</code></td>\n<td>Kernel function tracing infrastructure</td>\n</tr>\n<tr>\n<td><code>journalctl -k</code></td>\n<td>Kernel messages</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-14-8-example-with-bpftrace\">14.8 Example with bpftrace</h4><p>If installed and supported:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo bpftrace -e \\\n  &#39;tracepoint:syscalls:sys_enter_execve { @[comm] = count(); }&#39;\n</code></pre></figure>\n<p>This counts selected program-execution system-call events by process command name while the tracing program runs.</p>\n<p>Stop with <code>Ctrl+C</code> to print the collected counts.</p>\n<p>This requires appropriate kernel support and permissions.</p>\n<h4 id=\"theory-14-9-tracing-limitations\">14.9 Tracing limitations</h4><p>Kernel tracing can:</p>\n<ul>\n<li>Add overhead.</li>\n<li>Expose sensitive operational information.</li>\n<li>Require elevated privileges.</li>\n<li>Depend on kernel versions and build options.</li>\n<li>Affect a busy production system if probes are poorly designed.</li>\n</ul>\n<p>Use established tools and controlled observation windows.</p>\n",
+      "headings": [
+        {
+          "id": "theory-14-kernel-monitoring-tracing-and-ebpf",
+          "label": "14. Kernel monitoring, tracing, and eBPF",
+          "depth": 2
+        },
+        {
+          "id": "theory-14-1-kernel-logs",
+          "label": "14.1 Kernel logs",
+          "depth": 3
+        },
+        {
+          "id": "theory-14-2-previous-boot-kernel-logs",
+          "label": "14.2 Previous boot kernel logs",
+          "depth": 3
+        },
+        {
+          "id": "theory-14-3-process-system-calls",
+          "label": "14.3 Process system calls",
+          "depth": 3
+        },
+        {
+          "id": "theory-14-4-perf",
+          "label": "14.4 perf",
+          "depth": 3
+        },
+        {
+          "id": "theory-14-5-ebpf-fundamentals",
+          "label": "14.5 eBPF fundamentals",
+          "depth": 3
+        },
+        {
+          "id": "theory-14-6-ebpf-architecture",
+          "label": "14.6 eBPF architecture",
+          "depth": 3
+        },
+        {
+          "id": "theory-14-7-useful-tools",
+          "label": "14.7 Useful tools",
+          "depth": 3
+        },
+        {
+          "id": "theory-14-8-example-with-bpftrace",
+          "label": "14.8 Example with bpftrace",
+          "depth": 3
+        },
+        {
+          "id": "theory-14-9-tracing-limitations",
+          "label": "14.9 Tracing limitations",
+          "depth": 3
+        }
+      ]
+    },
+    "kernel/masterclass/chapter-15": {
+      "markdown": "## 15. Kernel troubleshooting — Production incidents\n\n### Incident 1 — Kernel panic after an update\n\n**Symptoms:**\n\n```\nKernel panic - not syncing\nVFS: Unable to mount root fs\n```\n\n**Possible causes:**\n\n- Incorrect root filesystem specification.\n- Missing storage driver.\n- Broken initramfs.\n- Filesystem corruption.\n- Kernel regression.\n\n**Diagnostic approach:**\n\nInspect the boot console and determine:\n\n1. Which kernel was selected?\n2. Which root filesystem was requested?\n3. Does the initramfs contain required drivers?\n4. Is the volume available?\n5. Is a known-good kernel or recovery image available?\n\n**Remediation:** Use a supported rescue method, previous working kernel, or a tested replacement image.\n\n**Prevention:** Stage kernel updates, preserve recovery options, and verify boot plus application readiness after updates.\n\n### Incident 2 — Application killed by OOM\n\n**Symptoms:**\n\n```\nKilled process 4321 (python3)\n```\n\nCheck:\n\n```\nsudo journalctl -k -b |\ngrep -Ei 'oom|killed process'\n```\n\nInspect:\n\n```\nfree -h\n```\n\n```\ncat /proc/pressure/memory\n```\n\nFor systemd services:\n\n```\nsystemctl show myapp.service \\\n  -p MemoryCurrent \\\n  -p MemoryMax\n```\n\n**Possible causes:** Memory leak, excessive worker count, host memory exhaustion, or cgroup limits.\n\n**Fix:** Identify the actual cause through process/container metrics and application profiling.\n\n### Incident 3 — Docker fails after a kernel change\n\n**Symptoms:**\n\n```\nDocker daemon startup failure\nContainer networking unavailable\nOverlay filesystem errors\n```\n\nInspect:\n\n```\nsudo journalctl -u docker -b -n 100\n```\n\n```\nlsmod | grep -E 'overlay|br_netfilter'\n```\n\n```\nsudo journalctl -k -b -p err\n```\n\n**Possible causes:** Kernel module incompatibility, unsupported storage configuration, networking backend changes, or runtime incompatibility.\n\n**Fix:** Identify the component failure and restore a supported kernel/runtime combination.\n\n### Incident 4 — High CPU but low application throughput\n\nCheck:\n\n```\nmpstat -P ALL 1 5\n```\n\n```\npidstat -u 1 5\n```\n\n```\ncat /proc/pressure/cpu\n```\n\nInvestigate whether CPU time is consumed by application threads, system calls, interrupts, or competing workloads.\n\n**Prevention:** Performance baselines, resource isolation, capacity planning, and application profiling.\n\n### Incident 5 — Filesystem suddenly becomes read-only\n\nCheck:\n\n```\nfindmnt -no SOURCE,FSTYPE,OPTIONS /\n```\n\nInspect kernel errors:\n\n```\nsudo journalctl -k -b |\ngrep -Ei 'I/O error|ext4|xfs|read-only'\n```\n\n**Possible causes:** Filesystem errors, storage failures, or a deliberately configured read-only mount.\n\nDo not immediately force the filesystem back into read-write mode. Preserve data and investigate the storage failure first.\n\n### Incident 6 — Network packets are being dropped\n\nInspect:\n\n```\nip -s link\n```\n\n```\nnstat\n```\n\n```\nss -s\n```\n\nCheck firewall rules and host networking configuration.\n\nHigh drops may come from interface queues, network configuration, packet filtering, or workload saturation.\n\n**Fix:** Determine precisely where packets are dropped before changing buffers, queue lengths, or sysctl parameters.\n\n### Incident 7 — Kubernetes CPU throttling\n\nSymptoms:\n\n- Pod latency rises.\n- CPU usage appears to plateau near its configured limit.\n- CPU throttling metrics increase.\n\nInvestigate workload CPU requests and limits, cgroup statistics, and Prometheus container metrics.\n\n**Possible fixes:** Adjust resource allocations, improve application performance, or change workload concurrency based on measurements.\n\nThe correct solution is not automatically removing all CPU limits.",
+      "html": "<h3 id=\"theory-15-kernel-troubleshooting-production-incidents\">15. Kernel troubleshooting — Production incidents</h3><h4 id=\"theory-incident-1-kernel-panic-after-an-update\">Incident 1 — Kernel panic after an update</h4><p><strong>Symptoms:</strong></p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Kernel panic - not syncing\nVFS: Unable to mount root fs\n</code></pre></figure>\n<p><strong>Possible causes:</strong></p>\n<ul>\n<li>Incorrect root filesystem specification.</li>\n<li>Missing storage driver.</li>\n<li>Broken initramfs.</li>\n<li>Filesystem corruption.</li>\n<li>Kernel regression.</li>\n</ul>\n<p><strong>Diagnostic approach:</strong></p>\n<p>Inspect the boot console and determine:</p>\n<ol>\n<li>Which kernel was selected?</li>\n<li>Which root filesystem was requested?</li>\n<li>Does the initramfs contain required drivers?</li>\n<li>Is the volume available?</li>\n<li>Is a known-good kernel or recovery image available?</li>\n</ol>\n<p><strong>Remediation:</strong> Use a supported rescue method, previous working kernel, or a tested replacement image.</p>\n<p><strong>Prevention:</strong> Stage kernel updates, preserve recovery options, and verify boot plus application readiness after updates.</p>\n<h4 id=\"theory-incident-2-application-killed-by-oom\">Incident 2 — Application killed by OOM</h4><p><strong>Symptoms:</strong></p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Killed process 4321 (python3)\n</code></pre></figure>\n<p>Check:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -k -b |\ngrep -Ei &#39;oom|killed process&#39;\n</code></pre></figure>\n<p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>free -h\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /proc/pressure/memory\n</code></pre></figure>\n<p>For systemd services:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl show myapp.service \\\n  -p MemoryCurrent \\\n  -p MemoryMax\n</code></pre></figure>\n<p><strong>Possible causes:</strong> Memory leak, excessive worker count, host memory exhaustion, or cgroup limits.</p>\n<p><strong>Fix:</strong> Identify the actual cause through process/container metrics and application profiling.</p>\n<h4 id=\"theory-incident-3-docker-fails-after-a-kernel-change\">Incident 3 — Docker fails after a kernel change</h4><p><strong>Symptoms:</strong></p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Docker daemon startup failure\nContainer networking unavailable\nOverlay filesystem errors\n</code></pre></figure>\n<p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -u docker -b -n 100\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsmod | grep -E &#39;overlay|br_netfilter&#39;\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -k -b -p err\n</code></pre></figure>\n<p><strong>Possible causes:</strong> Kernel module incompatibility, unsupported storage configuration, networking backend changes, or runtime incompatibility.</p>\n<p><strong>Fix:</strong> Identify the component failure and restore a supported kernel/runtime combination.</p>\n<h4 id=\"theory-incident-4-high-cpu-but-low-application-throughput\">Incident 4 — High CPU but low application throughput</h4><p>Check:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>mpstat -P ALL 1 5\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>pidstat -u 1 5\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /proc/pressure/cpu\n</code></pre></figure>\n<p>Investigate whether CPU time is consumed by application threads, system calls, interrupts, or competing workloads.</p>\n<p><strong>Prevention:</strong> Performance baselines, resource isolation, capacity planning, and application profiling.</p>\n<h4 id=\"theory-incident-5-filesystem-suddenly-becomes-read-only\">Incident 5 — Filesystem suddenly becomes read-only</h4><p>Check:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>findmnt -no SOURCE,FSTYPE,OPTIONS /\n</code></pre></figure>\n<p>Inspect kernel errors:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -k -b |\ngrep -Ei &#39;I/O error|ext4|xfs|read-only&#39;\n</code></pre></figure>\n<p><strong>Possible causes:</strong> Filesystem errors, storage failures, or a deliberately configured read-only mount.</p>\n<p>Do not immediately force the filesystem back into read-write mode. Preserve data and investigate the storage failure first.</p>\n<h4 id=\"theory-incident-6-network-packets-are-being-dropped\">Incident 6 — Network packets are being dropped</h4><p>Inspect:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ip -s link\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>nstat\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ss -s\n</code></pre></figure>\n<p>Check firewall rules and host networking configuration.</p>\n<p>High drops may come from interface queues, network configuration, packet filtering, or workload saturation.</p>\n<p><strong>Fix:</strong> Determine precisely where packets are dropped before changing buffers, queue lengths, or sysctl parameters.</p>\n<h4 id=\"theory-incident-7-kubernetes-cpu-throttling\">Incident 7 — Kubernetes CPU throttling</h4><p>Symptoms:</p>\n<ul>\n<li>Pod latency rises.</li>\n<li>CPU usage appears to plateau near its configured limit.</li>\n<li>CPU throttling metrics increase.</li>\n</ul>\n<p>Investigate workload CPU requests and limits, cgroup statistics, and Prometheus container metrics.</p>\n<p><strong>Possible fixes:</strong> Adjust resource allocations, improve application performance, or change workload concurrency based on measurements.</p>\n<p>The correct solution is not automatically removing all CPU limits.</p>\n",
+      "headings": [
+        {
+          "id": "theory-15-kernel-troubleshooting-production-incidents",
+          "label": "15. Kernel troubleshooting — Production incidents",
+          "depth": 2
+        },
+        {
+          "id": "theory-incident-1-kernel-panic-after-an-update",
+          "label": "Incident 1 — Kernel panic after an update",
+          "depth": 3
+        },
+        {
+          "id": "theory-incident-2-application-killed-by-oom",
+          "label": "Incident 2 — Application killed by OOM",
+          "depth": 3
+        },
+        {
+          "id": "theory-incident-3-docker-fails-after-a-kernel-change",
+          "label": "Incident 3 — Docker fails after a kernel change",
+          "depth": 3
+        },
+        {
+          "id": "theory-incident-4-high-cpu-but-low-application-throughput",
+          "label": "Incident 4 — High CPU but low application throughput",
+          "depth": 3
+        },
+        {
+          "id": "theory-incident-5-filesystem-suddenly-becomes-read-only",
+          "label": "Incident 5 — Filesystem suddenly becomes read-only",
+          "depth": 3
+        },
+        {
+          "id": "theory-incident-6-network-packets-are-being-dropped",
+          "label": "Incident 6 — Network packets are being dropped",
+          "depth": 3
+        },
+        {
+          "id": "theory-incident-7-kubernetes-cpu-throttling",
+          "label": "Incident 7 — Kubernetes CPU throttling",
+          "depth": 3
+        }
+      ]
+    },
+    "kernel/masterclass/chapter-16": {
+      "markdown": "## 16. Kernel management on AWS EC2\n\nAn EC2 Linux instance runs a guest operating-system kernel on AWS-supported virtualized infrastructure.\n\nThe kernel manages the guest's processes, memory, storage interfaces, and networking.\n\n### 16.1 AWS-specific kernel considerations\n\n| Component         | Why it matters                                                           |\n| ----------------- | ------------------------------------------------------------------------ |\n| EC2 instance type | Determines vCPU and memory characteristics                               |\n| AMI               | Defines initial OS and kernel configuration                              |\n| ENA networking    | Supported enhanced networking driver                                     |\n| NVMe              | Storage interface used by relevant EBS and instance-store configurations |\n| EBS               | Cloud block storage exposed to the guest                                 |\n| CloudWatch        | Infrastructure telemetry                                                 |\n| Cloud-init        | Instance initialization                                                  |\n| Kernel updates    | Security, performance and compatibility                                  |\n\n### 16.2 Check available drivers\n\n```\nlsmod | grep ena\n```\n\n```\nlsmod | grep nvme\n```\n\nKernel support may be built in, so absence from `lsmod` does not always mean functionality is unavailable.\n\nInspect hardware-facing interfaces:\n\n```\nlspci\n```\n\n```\nlsblk\n```\n\n### 16.3 Example: EBS performance issue\n\nSuppose an EC2 application experiences slow disk writes.\n\nInvestigate both sides:\n\n**Inside Linux:**\n\n```\niostat -xz 1 5\n```\n\n**Within AWS:**\n\nReview relevant EBS metrics, volume provisioning, and instance EBS throughput constraints.\n\nPerformance bottlenecks can exist at either layer.\n\n### 16.4 Recommended EC2 kernel update process\n\nFor a production application:\n\n1. Build an updated AMI.\n2. Launch a staging instance.\n3. Verify kernel boot.\n4. Test networking, EBS, and Docker.\n5. Test application health.\n6. Deploy via a controlled rolling replacement.\n7. Observe metrics and logs.\n8. Roll back to the previous image if necessary.\n\nThis is often more reproducible than applying untested in-place kernel updates across an entire fleet.",
+      "html": "<h3 id=\"theory-16-kernel-management-on-aws-ec2\">16. Kernel management on AWS EC2</h3><p>An EC2 Linux instance runs a guest operating-system kernel on AWS-supported virtualized infrastructure.</p>\n<p>The kernel manages the guest&#39;s processes, memory, storage interfaces, and networking.</p>\n<h4 id=\"theory-16-1-aws-specific-kernel-considerations\">16.1 AWS-specific kernel considerations</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Component</th>\n<th>Why it matters</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>EC2 instance type</td>\n<td>Determines vCPU and memory characteristics</td>\n</tr>\n<tr>\n<td>AMI</td>\n<td>Defines initial OS and kernel configuration</td>\n</tr>\n<tr>\n<td>ENA networking</td>\n<td>Supported enhanced networking driver</td>\n</tr>\n<tr>\n<td>NVMe</td>\n<td>Storage interface used by relevant EBS and instance-store configurations</td>\n</tr>\n<tr>\n<td>EBS</td>\n<td>Cloud block storage exposed to the guest</td>\n</tr>\n<tr>\n<td>CloudWatch</td>\n<td>Infrastructure telemetry</td>\n</tr>\n<tr>\n<td>Cloud-init</td>\n<td>Instance initialization</td>\n</tr>\n<tr>\n<td>Kernel updates</td>\n<td>Security, performance and compatibility</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-16-2-check-available-drivers\">16.2 Check available drivers</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsmod | grep ena\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsmod | grep nvme\n</code></pre></figure>\n<p>Kernel support may be built in, so absence from <code>lsmod</code> does not always mean functionality is unavailable.</p>\n<p>Inspect hardware-facing interfaces:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lspci\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsblk\n</code></pre></figure>\n<h4 id=\"theory-16-3-example-ebs-performance-issue\">16.3 Example: EBS performance issue</h4><p>Suppose an EC2 application experiences slow disk writes.</p>\n<p>Investigate both sides:</p>\n<p><strong>Inside Linux:</strong></p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>iostat -xz 1 5\n</code></pre></figure>\n<p><strong>Within AWS:</strong></p>\n<p>Review relevant EBS metrics, volume provisioning, and instance EBS throughput constraints.</p>\n<p>Performance bottlenecks can exist at either layer.</p>\n<h4 id=\"theory-16-4-recommended-ec2-kernel-update-process\">16.4 Recommended EC2 kernel update process</h4><p>For a production application:</p>\n<ol>\n<li>Build an updated AMI.</li>\n<li>Launch a staging instance.</li>\n<li>Verify kernel boot.</li>\n<li>Test networking, EBS, and Docker.</li>\n<li>Test application health.</li>\n<li>Deploy via a controlled rolling replacement.</li>\n<li>Observe metrics and logs.</li>\n<li>Roll back to the previous image if necessary.</li>\n</ol>\n<p>This is often more reproducible than applying untested in-place kernel updates across an entire fleet.</p>\n",
+      "headings": [
+        {
+          "id": "theory-16-kernel-management-on-aws-ec2",
+          "label": "16. Kernel management on AWS EC2",
+          "depth": 2
+        },
+        {
+          "id": "theory-16-1-aws-specific-kernel-considerations",
+          "label": "16.1 AWS-specific kernel considerations",
+          "depth": 3
+        },
+        {
+          "id": "theory-16-2-check-available-drivers",
+          "label": "16.2 Check available drivers",
+          "depth": 3
+        },
+        {
+          "id": "theory-16-3-example-ebs-performance-issue",
+          "label": "16.3 Example: EBS performance issue",
+          "depth": 3
+        },
+        {
+          "id": "theory-16-4-recommended-ec2-kernel-update-process",
+          "label": "16.4 Recommended EC2 kernel update process",
+          "depth": 3
+        }
+      ]
+    },
+    "kernel/masterclass/chapter-17": {
+      "markdown": "## 17. Hands-on kernel management labs\n\nPractice on a disposable Linux VM or test EC2 instance. Kernel configuration, module loading, and boot changes can disrupt connectivity or make a system unbootable.\n\n### Lab 1 — Kernel fundamentals\n\n- Identify the running kernel\n- Inspect /proc/version\n- List installed kernel packages\n- Explain kernel space vs user space\n- Inspect the kernel command line\n\n### Lab 2 — Kernel architecture\n\n- Identify process and memory interfaces\n- Inspect system calls using strace\n- Explain VFS and device drivers\n- Inspect /proc and /sys\n- Describe application-to-kernel communication\n\n### Lab 3 — Kernel modules\n\n- List loaded kernel modules\n- Inspect module metadata using modinfo\n- Identify storage and network drivers\n- Inspect module-loading configuration\n- Document safe module management procedures\n\n### Lab 4 — sysctl configuration\n\n- Inspect existing kernel parameters\n- Read vm.swappiness\n- Test a temporary parameter change in a lab\n- Create a controlled sysctl drop-in\n- Restore baseline settings\n\n### Lab 5 — CPU and memory\n\n- Inspect CPU scheduling statistics\n- Use pidstat to identify CPU usage\n- Inspect /proc/meminfo\n- Inspect memory PSI\n- Investigate simulated memory pressure\n\n### Lab 6 — Containers and cgroups\n\n- Inspect available namespace types\n- Identify cgroup version\n- Inspect cgroup memory and CPU files\n- Run a resource-limited test container\n- Explain a container OOM event\n\n### Lab 7 — Kernel storage and networking\n\n- Inspect supported filesystems\n- Monitor block I/O\n- Inspect kernel filesystem messages\n- Inspect TCP socket statistics\n- Identify relevant network sysctl settings\n\n### Lab 8 — Kernel security\n\n- Inspect active LSMs\n- Review selected security sysctls\n- Understand seccomp filtering\n- Review container capabilities\n- Document module trust requirements\n\n### Lab 9 — Performance tracing\n\n- Trace a test program using strace\n- Inspect available perf tools\n- Review eBPF capabilities\n- Run a safe tracing example when supported\n- Document performance and security overhead\n\n### Lab 10 — Kernel lifecycle capstone\n\n- Record a known-good kernel baseline\n- Check update and driver compatibility\n- Prepare a snapshot/recovery plan\n- Test an approved kernel update\n- Verify boot, containers and application readiness",
+      "html": "<h3 id=\"theory-17-hands-on-kernel-management-labs\">17. Hands-on kernel management labs</h3><p>Practice on a disposable Linux VM or test EC2 instance. Kernel configuration, module loading, and boot changes can disrupt connectivity or make a system unbootable.</p>\n<h4 id=\"theory-lab-1-kernel-fundamentals\">Lab 1 — Kernel fundamentals</h4><ul>\n<li>Identify the running kernel</li>\n<li>Inspect /proc/version</li>\n<li>List installed kernel packages</li>\n<li>Explain kernel space vs user space</li>\n<li>Inspect the kernel command line</li>\n</ul>\n<h4 id=\"theory-lab-2-kernel-architecture\">Lab 2 — Kernel architecture</h4><ul>\n<li>Identify process and memory interfaces</li>\n<li>Inspect system calls using strace</li>\n<li>Explain VFS and device drivers</li>\n<li>Inspect /proc and /sys</li>\n<li>Describe application-to-kernel communication</li>\n</ul>\n<h4 id=\"theory-lab-3-kernel-modules\">Lab 3 — Kernel modules</h4><ul>\n<li>List loaded kernel modules</li>\n<li>Inspect module metadata using modinfo</li>\n<li>Identify storage and network drivers</li>\n<li>Inspect module-loading configuration</li>\n<li>Document safe module management procedures</li>\n</ul>\n<h4 id=\"theory-lab-4-sysctl-configuration\">Lab 4 — sysctl configuration</h4><ul>\n<li>Inspect existing kernel parameters</li>\n<li>Read vm.swappiness</li>\n<li>Test a temporary parameter change in a lab</li>\n<li>Create a controlled sysctl drop-in</li>\n<li>Restore baseline settings</li>\n</ul>\n<h4 id=\"theory-lab-5-cpu-and-memory\">Lab 5 — CPU and memory</h4><ul>\n<li>Inspect CPU scheduling statistics</li>\n<li>Use pidstat to identify CPU usage</li>\n<li>Inspect /proc/meminfo</li>\n<li>Inspect memory PSI</li>\n<li>Investigate simulated memory pressure</li>\n</ul>\n<h4 id=\"theory-lab-6-containers-and-cgroups\">Lab 6 — Containers and cgroups</h4><ul>\n<li>Inspect available namespace types</li>\n<li>Identify cgroup version</li>\n<li>Inspect cgroup memory and CPU files</li>\n<li>Run a resource-limited test container</li>\n<li>Explain a container OOM event</li>\n</ul>\n<h4 id=\"theory-lab-7-kernel-storage-and-networking\">Lab 7 — Kernel storage and networking</h4><ul>\n<li>Inspect supported filesystems</li>\n<li>Monitor block I/O</li>\n<li>Inspect kernel filesystem messages</li>\n<li>Inspect TCP socket statistics</li>\n<li>Identify relevant network sysctl settings</li>\n</ul>\n<h4 id=\"theory-lab-8-kernel-security\">Lab 8 — Kernel security</h4><ul>\n<li>Inspect active LSMs</li>\n<li>Review selected security sysctls</li>\n<li>Understand seccomp filtering</li>\n<li>Review container capabilities</li>\n<li>Document module trust requirements</li>\n</ul>\n<h4 id=\"theory-lab-9-performance-tracing\">Lab 9 — Performance tracing</h4><ul>\n<li>Trace a test program using strace</li>\n<li>Inspect available perf tools</li>\n<li>Review eBPF capabilities</li>\n<li>Run a safe tracing example when supported</li>\n<li>Document performance and security overhead</li>\n</ul>\n<h4 id=\"theory-lab-10-kernel-lifecycle-capstone\">Lab 10 — Kernel lifecycle capstone</h4><ul>\n<li>Record a known-good kernel baseline</li>\n<li>Check update and driver compatibility</li>\n<li>Prepare a snapshot/recovery plan</li>\n<li>Test an approved kernel update</li>\n<li>Verify boot, containers and application readiness</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-17-hands-on-kernel-management-labs",
+          "label": "17. Hands-on kernel management labs",
+          "depth": 2
+        },
+        {
+          "id": "theory-lab-1-kernel-fundamentals",
+          "label": "Lab 1 — Kernel fundamentals",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-2-kernel-architecture",
+          "label": "Lab 2 — Kernel architecture",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-3-kernel-modules",
+          "label": "Lab 3 — Kernel modules",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-4-sysctl-configuration",
+          "label": "Lab 4 — sysctl configuration",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-5-cpu-and-memory",
+          "label": "Lab 5 — CPU and memory",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-6-containers-and-cgroups",
+          "label": "Lab 6 — Containers and cgroups",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-7-kernel-storage-and-networking",
+          "label": "Lab 7 — Kernel storage and networking",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-8-kernel-security",
+          "label": "Lab 8 — Kernel security",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-9-performance-tracing",
+          "label": "Lab 9 — Performance tracing",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-10-kernel-lifecycle-capstone",
+          "label": "Lab 10 — Kernel lifecycle capstone",
+          "depth": 3
+        }
+      ]
+    },
+    "kernel/masterclass/chapter-18": {
+      "markdown": "## 18. Kernel management interview questions\n\nUse these questions to review the preceding chapters.\n\n1. What is the Linux kernel?\n\n2. What is the difference between Linux and the Linux kernel?\n\n3. What is kernel space vs user space?\n\n4. What is a system call?\n\n5. How do you check the running kernel version?\n\n6. Why can the installed kernel differ from the running kernel?\n\n7. What is a kernel module?\n\n8. What is the difference between insmod and modprobe?\n\n9. What is sysctl?\n\n10. What is the difference between temporary and persistent sysctl configuration?\n\n11. What is a process scheduler?\n\n12. What does nice control?\n\n13. What is virtual memory?\n\n14. What is the Linux page cache?\n\n15. What is the OOM killer?\n\n16. What is the difference between host OOM and container OOM?\n\n17. What are Linux namespaces?\n\n18. What are cgroups?\n\n19. Why do containers share the host kernel?\n\n20. What is OverlayFS?\n\n21. What is seccomp?\n\n22. What is eBPF?\n\n23. What is live kernel patching?\n\n24. How do you investigate a kernel panic?\n\n25. How do you manage kernel updates on EC2?",
+      "html": "<h3 id=\"theory-18-kernel-management-interview-questions\">18. Kernel management interview questions</h3><p>Use these questions to review the preceding chapters.</p>\n<ol>\n<li><p>What is the Linux kernel?</p>\n</li>\n<li><p>What is the difference between Linux and the Linux kernel?</p>\n</li>\n<li><p>What is kernel space vs user space?</p>\n</li>\n<li><p>What is a system call?</p>\n</li>\n<li><p>How do you check the running kernel version?</p>\n</li>\n<li><p>Why can the installed kernel differ from the running kernel?</p>\n</li>\n<li><p>What is a kernel module?</p>\n</li>\n<li><p>What is the difference between insmod and modprobe?</p>\n</li>\n<li><p>What is sysctl?</p>\n</li>\n<li><p>What is the difference between temporary and persistent sysctl configuration?</p>\n</li>\n<li><p>What is a process scheduler?</p>\n</li>\n<li><p>What does nice control?</p>\n</li>\n<li><p>What is virtual memory?</p>\n</li>\n<li><p>What is the Linux page cache?</p>\n</li>\n<li><p>What is the OOM killer?</p>\n</li>\n<li><p>What is the difference between host OOM and container OOM?</p>\n</li>\n<li><p>What are Linux namespaces?</p>\n</li>\n<li><p>What are cgroups?</p>\n</li>\n<li><p>Why do containers share the host kernel?</p>\n</li>\n<li><p>What is OverlayFS?</p>\n</li>\n<li><p>What is seccomp?</p>\n</li>\n<li><p>What is eBPF?</p>\n</li>\n<li><p>What is live kernel patching?</p>\n</li>\n<li><p>How do you investigate a kernel panic?</p>\n</li>\n<li><p>How do you manage kernel updates on EC2?</p>\n</li>\n</ol>\n",
+      "headings": [
+        {
+          "id": "theory-18-kernel-management-interview-questions",
+          "label": "18. Kernel management interview questions",
+          "depth": 2
+        }
+      ]
+    },
+    "kernel/masterclass/chapter-19": {
+      "markdown": "## 19. Essential kernel management commands\n\n| Category                     | Commands                                 |\n| ---------------------------- | ---------------------------------------- |\n| Kernel version               | `uname -r`, `uname -a`                   |\n| Kernel details               | `cat /proc/version`, `cat /proc/cmdline` |\n| Loaded modules               | `lsmod`                                  |\n| Module metadata              | `modinfo`                                |\n| Module management            | `modprobe`, `modprobe -r`                |\n| Kernel parameters            | `sysctl`, `sysctl -a`                    |\n| Persistent sysctl            | `/etc/sysctl.d/*.conf`                   |\n| System calls                 | `strace`                                 |\n| Performance                  | `perf`, `pidstat`, `mpstat`              |\n| Memory                       | `free`, `vmstat`, `/proc/meminfo`        |\n| Memory pressure              | `/proc/pressure/memory`                  |\n| OOM investigation            | `journalctl -k`, `/proc/PID/oom_score`   |\n| Cgroups                      | `/sys/fs/cgroup/`, `/proc/PID/cgroup`    |\n| Storage                      | `lsblk`, `iostat`, `findmnt`             |\n| Networking                   | `ip`, `ss`, `nstat`                      |\n| Kernel logs                  | `dmesg`, `journalctl -k`                 |\n| Security                     | `getcap`, `capsh`, `sysctl`              |\n| eBPF                         | `bpftrace`, `bpftool`                    |\n| Ubuntu kernel packages       | `dpkg -l 'linux-image*'`                 |\n| Amazon Linux kernel packages | `rpm -q kernel`                          |\n| Boot verification            | `systemctl --failed`, `journalctl -b`    |",
+      "html": "<h3 id=\"theory-19-essential-kernel-management-commands\">19. Essential kernel management commands</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Category</th>\n<th>Commands</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Kernel version</td>\n<td><code>uname -r</code>, <code>uname -a</code></td>\n</tr>\n<tr>\n<td>Kernel details</td>\n<td><code>cat /proc/version</code>, <code>cat /proc/cmdline</code></td>\n</tr>\n<tr>\n<td>Loaded modules</td>\n<td><code>lsmod</code></td>\n</tr>\n<tr>\n<td>Module metadata</td>\n<td><code>modinfo</code></td>\n</tr>\n<tr>\n<td>Module management</td>\n<td><code>modprobe</code>, <code>modprobe -r</code></td>\n</tr>\n<tr>\n<td>Kernel parameters</td>\n<td><code>sysctl</code>, <code>sysctl -a</code></td>\n</tr>\n<tr>\n<td>Persistent sysctl</td>\n<td><code>/etc/sysctl.d/*.conf</code></td>\n</tr>\n<tr>\n<td>System calls</td>\n<td><code>strace</code></td>\n</tr>\n<tr>\n<td>Performance</td>\n<td><code>perf</code>, <code>pidstat</code>, <code>mpstat</code></td>\n</tr>\n<tr>\n<td>Memory</td>\n<td><code>free</code>, <code>vmstat</code>, <code>/proc/meminfo</code></td>\n</tr>\n<tr>\n<td>Memory pressure</td>\n<td><code>/proc/pressure/memory</code></td>\n</tr>\n<tr>\n<td>OOM investigation</td>\n<td><code>journalctl -k</code>, <code>/proc/PID/oom_score</code></td>\n</tr>\n<tr>\n<td>Cgroups</td>\n<td><code>/sys/fs/cgroup/</code>, <code>/proc/PID/cgroup</code></td>\n</tr>\n<tr>\n<td>Storage</td>\n<td><code>lsblk</code>, <code>iostat</code>, <code>findmnt</code></td>\n</tr>\n<tr>\n<td>Networking</td>\n<td><code>ip</code>, <code>ss</code>, <code>nstat</code></td>\n</tr>\n<tr>\n<td>Kernel logs</td>\n<td><code>dmesg</code>, <code>journalctl -k</code></td>\n</tr>\n<tr>\n<td>Security</td>\n<td><code>getcap</code>, <code>capsh</code>, <code>sysctl</code></td>\n</tr>\n<tr>\n<td>eBPF</td>\n<td><code>bpftrace</code>, <code>bpftool</code></td>\n</tr>\n<tr>\n<td>Ubuntu kernel packages</td>\n<td><code>dpkg -l &#39;linux-image*&#39;</code></td>\n</tr>\n<tr>\n<td>Amazon Linux kernel packages</td>\n<td><code>rpm -q kernel</code></td>\n</tr>\n<tr>\n<td>Boot verification</td>\n<td><code>systemctl --failed</code>, <code>journalctl -b</code></td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-19-essential-kernel-management-commands",
+          "label": "19. Essential kernel management commands",
+          "depth": 2
+        }
+      ]
+    },
+    "kernel/masterclass/chapter-20": {
+      "markdown": "## 20. Final capstone — Production Linux kernel management on AWS\n\n### Project objective\n\nManage the complete kernel lifecycle for an EC2-hosted application, including inspection, configuration, monitoring, updates, troubleshooting, and rollback.\n\n### Architecture\n\n```\n                   GitHub Repository\n                          |\n                 Infrastructure Code\n                          |\n                   AMI Build Pipeline\n                          |\n                Updated Linux Kernel\n                          |\n                   Staging EC2\n                          |\n             +------------+------------+\n             |            |            |\n           Boot        Docker       Application\n           Test        Test         Health Test\n             |            |            |\n             +------------+------------+\n                          |\n                    Approval Gate\n                          |\n                  Production Rollout\n                          |\n             +------------+------------+\n             |                         |\n         CloudWatch                Kernel Logs\n             |                         |\n             +------------+------------+\n                          |\n                  Monitoring & Alerts\n                          |\n                 Rollback if Needed\n```\n\n### Implementation tasks\n\n1. Launch a disposable Ubuntu or Amazon Linux 2023 EC2 instance.\n2. Record its running kernel version and installed kernel packages.\n3. Inspect loaded modules and relevant drivers.\n4. Identify the kernel facilities used by Docker.\n5. Inspect active memory and CPU cgroup controls.\n6. Record baseline CPU, memory, disk, and network metrics.\n7. Inspect relevant security sysctl values.\n8. Create a reviewed, non-disruptive sysctl configuration.\n9. Test a kernel update on a staging instance.\n10. Verify successful reboot and application readiness.\n11. Inspect kernel logs for new warnings or errors.\n12. Test Docker networking and persistent storage.\n13. Document recovery through a known-good kernel or AMI.\n14. Create a kernel incident runbook.\n15. Automate validation through the deployment pipeline.\n\n### Production readiness criteria\n\nYou should be able to:\n\n- Explain how Linux applications interact with the kernel.\n- Manage supported kernel modules.\n- Identify the difference between runtime and persistent kernel parameters.\n- Troubleshoot CPU, memory, network, and storage kernel issues.\n- Explain cgroups and namespaces in Docker and Kubernetes.\n- Investigate OOM kills and kernel panics.\n- Use kernel logs and diagnostic tracing tools appropriately.\n- Apply kernel security updates with controlled downtime and recovery.\n- Verify kernel and application compatibility after upgrades.\n\n**Key engineering principle:** Kernel management is about maintaining a secure, stable, and measurable operating-system foundation. Every kernel change must be justified, tested, observable, and recoverable.\n\n**Next module: Module 23 — Linux Troubleshooting & Incident Response** — diagnosing complex production outages using logs, metrics, kernel evidence, network diagnostics, root cause analysis, recovery procedures, and post-incident reviews.",
+      "html": "<h3 id=\"theory-20-final-capstone-production-linux-kernel-management-on-aws\">20. Final capstone — Production Linux kernel management on AWS</h3><h4 id=\"theory-project-objective\">Project objective</h4><p>Manage the complete kernel lifecycle for an EC2-hosted application, including inspection, configuration, monitoring, updates, troubleshooting, and rollback.</p>\n<h4 id=\"theory-architecture\">Architecture</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>                   GitHub Repository\n                          |\n                 Infrastructure Code\n                          |\n                   AMI Build Pipeline\n                          |\n                Updated Linux Kernel\n                          |\n                   Staging EC2\n                          |\n             +------------+------------+\n             |            |            |\n           Boot        Docker       Application\n           Test        Test         Health Test\n             |            |            |\n             +------------+------------+\n                          |\n                    Approval Gate\n                          |\n                  Production Rollout\n                          |\n             +------------+------------+\n             |                         |\n         CloudWatch                Kernel Logs\n             |                         |\n             +------------+------------+\n                          |\n                  Monitoring &amp; Alerts\n                          |\n                 Rollback if Needed\n</code></pre></figure>\n<h4 id=\"theory-implementation-tasks\">Implementation tasks</h4><ol>\n<li>Launch a disposable Ubuntu or Amazon Linux 2023 EC2 instance.</li>\n<li>Record its running kernel version and installed kernel packages.</li>\n<li>Inspect loaded modules and relevant drivers.</li>\n<li>Identify the kernel facilities used by Docker.</li>\n<li>Inspect active memory and CPU cgroup controls.</li>\n<li>Record baseline CPU, memory, disk, and network metrics.</li>\n<li>Inspect relevant security sysctl values.</li>\n<li>Create a reviewed, non-disruptive sysctl configuration.</li>\n<li>Test a kernel update on a staging instance.</li>\n<li>Verify successful reboot and application readiness.</li>\n<li>Inspect kernel logs for new warnings or errors.</li>\n<li>Test Docker networking and persistent storage.</li>\n<li>Document recovery through a known-good kernel or AMI.</li>\n<li>Create a kernel incident runbook.</li>\n<li>Automate validation through the deployment pipeline.</li>\n</ol>\n<h4 id=\"theory-production-readiness-criteria\">Production readiness criteria</h4><p>You should be able to:</p>\n<ul>\n<li>Explain how Linux applications interact with the kernel.</li>\n<li>Manage supported kernel modules.</li>\n<li>Identify the difference between runtime and persistent kernel parameters.</li>\n<li>Troubleshoot CPU, memory, network, and storage kernel issues.</li>\n<li>Explain cgroups and namespaces in Docker and Kubernetes.</li>\n<li>Investigate OOM kills and kernel panics.</li>\n<li>Use kernel logs and diagnostic tracing tools appropriately.</li>\n<li>Apply kernel security updates with controlled downtime and recovery.</li>\n<li>Verify kernel and application compatibility after upgrades.</li>\n</ul>\n<p><strong>Key engineering principle:</strong> Kernel management is about maintaining a secure, stable, and measurable operating-system foundation. Every kernel change must be justified, tested, observable, and recoverable.</p>\n<p><strong>Next module: Module 23 — Linux Troubleshooting &amp; Incident Response</strong> — diagnosing complex production outages using logs, metrics, kernel evidence, network diagnostics, root cause analysis, recovery procedures, and post-incident reviews.</p>\n",
+      "headings": [
+        {
+          "id": "theory-20-final-capstone-production-linux-kernel-management-on-aws",
+          "label": "20. Final capstone — Production Linux kernel management on AWS",
+          "depth": 2
+        },
+        {
+          "id": "theory-project-objective",
+          "label": "Project objective",
+          "depth": 3
+        },
+        {
+          "id": "theory-architecture",
+          "label": "Architecture",
+          "depth": 3
+        },
+        {
+          "id": "theory-implementation-tasks",
+          "label": "Implementation tasks",
+          "depth": 3
+        },
+        {
+          "id": "theory-production-readiness-criteria",
+          "label": "Production readiness criteria",
+          "depth": 3
+        }
+      ]
+    }
+  }
+}

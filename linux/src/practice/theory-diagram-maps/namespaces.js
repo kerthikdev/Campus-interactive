@@ -1,0 +1,31 @@
+const pages = {
+  "namespaces/masterclass/overview": ["One kernel, separate views","Processes can see different resource views while sharing the Linux kernel.","kernel|Shared kernel","proc|Host view","container|Isolated view"],
+  "namespaces/masterclass/objectives": ["Inspect and verify isolation","Identify namespace types, inspect membership and compare what a process can see.","file|Namespace types","shell|Inspect membership","monitor|Compare views"],
+  "namespaces/masterclass/chapter-1": ["See a different hostname","UTS members can share a hostname that differs from another UTS namespace.","proc|Host process","auth|UTS boundary","proc|Isolated process"],
+  "namespaces/masterclass/chapter-2": ["Distinguish three mechanisms","Namespaces isolate views, cgroups govern resources, and VMs typically run separate guest kernels.","auth|Namespace views","monitor|Cgroup limits","server|VM guest kernel"],
+  "namespaces/masterclass/chapter-3": ["Classify the eight views","The eight namespace types cover mounts, processes, network, UTS, users, IPC, cgroups and time.","dir|Mount and PID","hw|Network and UTS","user|User and IPC","kernel|Cgroup and time"],
+  "namespaces/masterclass/chapter-4": ["Reference a namespace from a process","The kernel associates each process with namespaces that can be inspected through /proc/PID/ns.","proc|Process","kernel|Namespace membership","dir|/proc/PID/ns"],
+  "namespaces/masterclass/chapter-5": ["Choose a namespace tool","lsns inspects namespaces, unshare creates a new namespace context, and nsenter runs a program in a target context.","shell|lsns","shell|unshare","shell|nsenter"],
+  "namespaces/masterclass/chapter-6": ["Change the hostname in one view","A hostname change in a separate UTS namespace is visible to members of that namespace.","server|Host hostname","auth|UTS separation","container|Local hostname"],
+  "namespaces/masterclass/chapter-7": ["Read PIDs from each side","The host can see a process in its child PID namespace, while the child view has its own PID numbering.","proc|Host PID","auth|PID namespace","proc|Namespace PID"],
+  "namespaces/masterclass/chapter-8": ["Compare mount tables","Processes in different mount namespaces can see different mounts, depending on propagation settings.","dir|Host mounts","auth|Mount namespace","dir|Private view"],
+  "namespaces/masterclass/chapter-9": ["Compare network stacks","Each network namespace can have its own interfaces, routes and sockets.","hw|Host interface","auth|Network namespace","hw|Local interface","file|Local routes"],
+  "namespaces/masterclass/chapter-10": ["Map user IDs across the boundary","UID mappings connect IDs inside and outside a user namespace. Capabilities are scoped to the namespace.","user|Namespace UID","file|uid_map","user|Host UID"],
+  "namespaces/masterclass/chapter-11": ["Separate IPC resources","System V IPC objects and POSIX message queues can be isolated by IPC namespace.","queue|Host IPC objects","auth|IPC namespace","queue|Local IPC objects"],
+  "namespaces/masterclass/chapter-12": ["Change where the cgroup path starts","A cgroup namespace changes the hierarchy view seen by the process.","dir|Host cgroup path","auth|Cgroup namespace","dir|Relative path"],
+  "namespaces/masterclass/chapter-13": ["Inspect clocks with namespace offsets","Time namespaces can offset monotonic and boot-time clocks.","hw|Host clocks","file|Time offsets","proc|Namespace clocks"],
+  "namespaces/masterclass/chapter-14": ["Assemble a lab isolation environment","Combine process, mount and hostname views in a disposable Linux environment and verify each one.","server|Disposable lab","proc|Process view","dir|Mount view","file|Host name"],
+  "namespaces/masterclass/chapter-15": ["See the namespaces a container uses","A container runtime configures resource views for the application process on the shared kernel.","service|Container runtime","kernel|Shared kernel","container|App process views"],
+  "namespaces/masterclass/chapter-16": ["Distinguish pod and container views","Containers in a pod share the pod network namespace. Process sharing depends on pod settings.","hw|Pod network","container|Container A","container|Container B"],
+  "namespaces/masterclass/chapter-17": ["Layer isolation controls","Namespace boundaries complement capabilities, resource controls and security policy.","auth|Namespace views","user|Capabilities","monitor|Resource control","file|Security policy"],
+  "namespaces/masterclass/chapter-18": ["Inspect a failing namespace boundary","Compare namespace membership and the permissions needed for the intended operation.","shell|lsns","proc|Target process","auth|Permission check"],
+  "namespaces/masterclass/chapter-19": ["Observe the correct namespace","Compare the measurement’s namespace context before interpreting process or network data.","monitor|Host metric","proc|Target context","monitor|Local metric"],
+  "namespaces/masterclass/chapter-20": ["Test one view at a time","Compare the host and namespace results before combining the lab exercises.","server|Lab host","container|Isolated context","file|Observed differences"],
+  "namespaces/masterclass/chapter-21": ["Review the isolation boundaries","Recall which views change and which kernel resources are shared before attempting the questions.","kernel|Shared kernel","auth|Isolated views","proc|Process membership"],
+  "namespaces/masterclass/chapter-22": ["Inspect namespace membership","Choose a command or proc path that exposes the namespace identity you need.","shell|lsns","shell|ip netns","dir|/proc/PID/ns"],
+  "namespaces/masterclass/chapter-23": ["Validate an isolated lab application","Check the app’s process, filesystem and network views from the host and isolated context.","server|Lab host","container|Isolated app","monitor|View verification"],
+  "namespaces/overview": ["Compare host and isolated views","A namespace changes which resources a process can see.","proc|Host context","auth|Namespace boundary","proc|Isolated context"],
+};
+
+export const namespacesDiagrams = Object.fromEntries(Object.entries(pages).map(([route, [title, caption, ...nodes]]) =>
+  [route, { title, caption, nodes }]));

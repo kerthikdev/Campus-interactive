@@ -1,0 +1,818 @@
+{
+  "parts": [
+    {
+      "id": "monitoring-masterclass",
+      "title": "Linux Administration Masterclass",
+      "topics": [
+        {
+          "route": "monitoring/masterclass/overview",
+          "title": "Linux Administration Masterclass — Module 18: System Monitoring",
+          "minutes": 1
+        },
+        {
+          "route": "monitoring/masterclass/objectives",
+          "title": "Module 18 syllabus",
+          "minutes": 2
+        },
+        {
+          "route": "monitoring/masterclass/chapter-1",
+          "title": "1. What is system monitoring?",
+          "minutes": 3
+        },
+        {
+          "route": "monitoring/masterclass/chapter-2",
+          "title": "2. CPU monitoring",
+          "minutes": 4
+        },
+        {
+          "route": "monitoring/masterclass/chapter-3",
+          "title": "3. Memory and swap monitoring",
+          "minutes": 3
+        },
+        {
+          "route": "monitoring/masterclass/chapter-4",
+          "title": "4. Disk capacity monitoring",
+          "minutes": 2
+        },
+        {
+          "route": "monitoring/masterclass/chapter-5",
+          "title": "5. Disk I/O performance monitoring",
+          "minutes": 2
+        },
+        {
+          "route": "monitoring/masterclass/chapter-6",
+          "title": "6. Process monitoring",
+          "minutes": 2
+        },
+        {
+          "route": "monitoring/masterclass/chapter-7",
+          "title": "7. Network monitoring",
+          "minutes": 2
+        },
+        {
+          "route": "monitoring/masterclass/chapter-8",
+          "title": "8. Service monitoring",
+          "minutes": 1
+        },
+        {
+          "route": "monitoring/masterclass/chapter-9",
+          "title": "9. Historical monitoring using `sar`",
+          "minutes": 2
+        },
+        {
+          "route": "monitoring/masterclass/chapter-10",
+          "title": "10. Understanding `/proc` and `/sys`",
+          "minutes": 2
+        },
+        {
+          "route": "monitoring/masterclass/chapter-11",
+          "title": "11. Production monitoring with Prometheus and Grafana",
+          "minutes": 2
+        },
+        {
+          "route": "monitoring/masterclass/chapter-12",
+          "title": "12. AWS EC2 monitoring with CloudWatch",
+          "minutes": 2
+        },
+        {
+          "route": "monitoring/masterclass/chapter-13",
+          "title": "13. Alerting and SRE monitoring",
+          "minutes": 2
+        },
+        {
+          "route": "monitoring/masterclass/chapter-14",
+          "title": "14. Production troubleshooting and root cause analysis",
+          "minutes": 3
+        },
+        {
+          "route": "monitoring/masterclass/chapter-15",
+          "title": "15. Interactive Linux monitoring dashboard practice",
+          "minutes": 1
+        },
+        {
+          "route": "monitoring/masterclass/chapter-16",
+          "title": "16. Hands-on monitoring labs",
+          "minutes": 2
+        },
+        {
+          "route": "monitoring/masterclass/chapter-17",
+          "title": "17. System monitoring interview questions",
+          "minutes": 1
+        },
+        {
+          "route": "monitoring/masterclass/chapter-18",
+          "title": "18. Essential command reference",
+          "minutes": 1
+        },
+        {
+          "route": "monitoring/masterclass/chapter-19",
+          "title": "19. Final capstone — Build a production monitoring system on AWS",
+          "minutes": 2
+        }
+      ]
+    }
+  ],
+  "pages": {
+    "monitoring/masterclass/overview": {
+      "markdown": "# Linux Administration Masterclass — Module 18: System Monitoring\n\nBeginner → Intermediate → Advanced → Production DevOps / Cloud / SRE\n\n**System monitoring** is the continuous observation of a Linux server's health, resource consumption, performance, and availability to detect problems before they affect users.\n\nA DevOps Engineer must be able to answer:\n\n- Why is the server slow?\n- Which process is consuming CPU or memory?\n- Is the application running but failing to serve requests?\n- Is the disk full, or is the disk simply slow?\n- Is the problem caused by Linux, the application, the network, or AWS infrastructure?\n- How can we detect the same failure automatically next time?\n\nIn this module, we'll progress from basic Linux monitoring commands to production observability, alerting, capacity planning, and root cause analysis.",
+      "html": "<h3 id=\"theory-linux-administration-masterclass-module-18-system-monitoring\">Linux Administration Masterclass — Module 18: System Monitoring</h3><p>Beginner → Intermediate → Advanced → Production DevOps / Cloud / SRE</p>\n<p><strong>System monitoring</strong> is the continuous observation of a Linux server&#39;s health, resource consumption, performance, and availability to detect problems before they affect users.</p>\n<p>A DevOps Engineer must be able to answer:</p>\n<ul>\n<li>Why is the server slow?</li>\n<li>Which process is consuming CPU or memory?</li>\n<li>Is the application running but failing to serve requests?</li>\n<li>Is the disk full, or is the disk simply slow?</li>\n<li>Is the problem caused by Linux, the application, the network, or AWS infrastructure?</li>\n<li>How can we detect the same failure automatically next time?</li>\n</ul>\n<p>In this module, we&#39;ll progress from basic Linux monitoring commands to production observability, alerting, capacity planning, and root cause analysis.</p>\n",
+      "headings": [
+        {
+          "id": "theory-linux-administration-masterclass-module-18-system-monitoring",
+          "label": "Linux Administration Masterclass — Module 18: System Monitoring",
+          "depth": 1
+        }
+      ]
+    },
+    "monitoring/masterclass/objectives": {
+      "markdown": "## Module 18 syllabus\n\n| Section | Topic                    | Practical outcome                       |\n| ------- | ------------------------ | --------------------------------------- |\n| 1       | Monitoring fundamentals  | Understand what and why to monitor      |\n| 2       | CPU monitoring           | Use `top`, `htop`, `mpstat`, `pidstat`  |\n| 3       | Memory and swap          | Use `free`, `vmstat`, `/proc/meminfo`   |\n| 4       | Disk capacity            | Use `df`, `du`, `lsblk`                 |\n| 5       | Disk I/O performance     | Diagnose IOPS, latency and saturation   |\n| 6       | Process monitoring       | Investigate running processes           |\n| 7       | Network monitoring       | Analyze connections, traffic and errors |\n| 8       | Service monitoring       | Verify systemd and application health   |\n| 9       | Historical monitoring    | Collect metrics using `sar`             |\n| 10      | Linux `/proc` and `/sys` | Understand kernel metrics               |\n| 11      | Monitoring architecture  | Prometheus, Grafana and exporters       |\n| 12      | AWS EC2 monitoring       | CloudWatch and infrastructure metrics   |\n| 13      | Alerts and SRE           | Design meaningful production alerts     |\n| 14      | Troubleshooting          | Investigate performance incidents       |\n| 15      | Practical labs           | Build hands-on skills                   |\n| 16      | Interview preparation    | Explain monitoring in production        |",
+      "html": "<h3 id=\"theory-module-18-syllabus\">Module 18 syllabus</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Section</th>\n<th>Topic</th>\n<th>Practical outcome</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>1</td>\n<td>Monitoring fundamentals</td>\n<td>Understand what and why to monitor</td>\n</tr>\n<tr>\n<td>2</td>\n<td>CPU monitoring</td>\n<td>Use <code>top</code>, <code>htop</code>, <code>mpstat</code>, <code>pidstat</code></td>\n</tr>\n<tr>\n<td>3</td>\n<td>Memory and swap</td>\n<td>Use <code>free</code>, <code>vmstat</code>, <code>/proc/meminfo</code></td>\n</tr>\n<tr>\n<td>4</td>\n<td>Disk capacity</td>\n<td>Use <code>df</code>, <code>du</code>, <code>lsblk</code></td>\n</tr>\n<tr>\n<td>5</td>\n<td>Disk I/O performance</td>\n<td>Diagnose IOPS, latency and saturation</td>\n</tr>\n<tr>\n<td>6</td>\n<td>Process monitoring</td>\n<td>Investigate running processes</td>\n</tr>\n<tr>\n<td>7</td>\n<td>Network monitoring</td>\n<td>Analyze connections, traffic and errors</td>\n</tr>\n<tr>\n<td>8</td>\n<td>Service monitoring</td>\n<td>Verify systemd and application health</td>\n</tr>\n<tr>\n<td>9</td>\n<td>Historical monitoring</td>\n<td>Collect metrics using <code>sar</code></td>\n</tr>\n<tr>\n<td>10</td>\n<td>Linux <code>/proc</code> and <code>/sys</code></td>\n<td>Understand kernel metrics</td>\n</tr>\n<tr>\n<td>11</td>\n<td>Monitoring architecture</td>\n<td>Prometheus, Grafana and exporters</td>\n</tr>\n<tr>\n<td>12</td>\n<td>AWS EC2 monitoring</td>\n<td>CloudWatch and infrastructure metrics</td>\n</tr>\n<tr>\n<td>13</td>\n<td>Alerts and SRE</td>\n<td>Design meaningful production alerts</td>\n</tr>\n<tr>\n<td>14</td>\n<td>Troubleshooting</td>\n<td>Investigate performance incidents</td>\n</tr>\n<tr>\n<td>15</td>\n<td>Practical labs</td>\n<td>Build hands-on skills</td>\n</tr>\n<tr>\n<td>16</td>\n<td>Interview preparation</td>\n<td>Explain monitoring in production</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-module-18-syllabus",
+          "label": "Module 18 syllabus",
+          "depth": 2
+        }
+      ]
+    },
+    "monitoring/masterclass/chapter-1": {
+      "markdown": "## 1. What is system monitoring?\n\nSystem monitoring measures the behavior and health of an operating system and its workloads over time.\n\nFor example, imagine an application deployed on an AWS EC2 instance.\n\nThe application suddenly becomes slow.\n\nYou inspect the instance:\n\n```\nuptime\nfree -h\ndf -h\ntop\n```\n\nYou observe:\n\n```\nCPU utilization:       95%\nMemory utilization:    72%\nDisk utilization:      65%\nApplication latency:   4.5 seconds\n```\n\nThese observations suggest CPU pressure may be contributing to the latency, but they do not establish the root cause.\n\nYou need to determine which process is using CPU, whether the usage is expected, and whether application latency correlates with the resource pressure.\n\n**Monitoring tells you what is happening. Troubleshooting determines why it is happening.**\n\n### 1.1 Monitoring vs logging vs observability\n\n| Concept       | Purpose                                              | Example                                   |\n| ------------- | ---------------------------------------------------- | ----------------------------------------- |\n| Monitoring    | Continuously evaluate system health                  | Alert when disk usage exceeds a threshold |\n| Logging       | Record discrete events                               | Python application throws an exception    |\n| Metrics       | Measure numeric behavior over time                   | CPU usage is 85%                          |\n| Tracing       | Follow requests across components                    | API → database → payment service          |\n| Observability | Understand internal behavior using available signals | Determine why latency increased           |\n\n### 1.2 The four main Linux resources\n\nA useful starting framework is USE: **Utilization, Saturation, Errors**.\n\n| Resource | Utilization                     | Saturation                                    | Errors                                         |\n| -------- | ------------------------------- | --------------------------------------------- | ---------------------------------------------- |\n| CPU      | Busy CPU time                   | Runnable queue, scheduling delay              | Hardware or processing errors where observable |\n| Memory   | Used memory                     | Reclaim pressure, swapping, allocation stalls | OOM events, allocation failures                |\n| Disk     | Busy time, throughput           | I/O queueing and latency                      | I/O and filesystem errors                      |\n| Network  | Throughput relative to capacity | Queuing and drops                             | Interface errors, packet loss                  |\n\nMonitoring only utilization misses important problems.\n\nFor example, a disk may show moderate throughput but severe latency because the workload generates many small random requests.\n\n### 1.3 Production monitoring architecture\n\n```\n                  PRODUCTION APPLICATION\n                           |\n          +----------------+----------------+\n          |                |                |\n       Linux OS         Application      Infrastructure\n          |                |                |\n    CPU, memory, disk   Requests, errors   EBS, load balancer\n          |                |                |\n          +----------------+----------------+\n                           |\n                     Metrics collection\n                           |\n                     Time-series storage\n                           |\n                   Dashboards and queries\n                           |\n                     Alerting rules\n                           |\n                On-call engineer / automation\n                           |\n                    Incident response\n```\n\nGood monitoring must provide historical data, not just a live terminal view.",
+      "html": "<h3 id=\"theory-1-what-is-system-monitoring\">1. What is system monitoring?</h3><p>System monitoring measures the behavior and health of an operating system and its workloads over time.</p>\n<p>For example, imagine an application deployed on an AWS EC2 instance.</p>\n<p>The application suddenly becomes slow.</p>\n<p>You inspect the instance:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>uptime\nfree -h\ndf -h\ntop\n</code></pre></figure>\n<p>You observe:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>CPU utilization:       95%\nMemory utilization:    72%\nDisk utilization:      65%\nApplication latency:   4.5 seconds\n</code></pre></figure>\n<p>These observations suggest CPU pressure may be contributing to the latency, but they do not establish the root cause.</p>\n<p>You need to determine which process is using CPU, whether the usage is expected, and whether application latency correlates with the resource pressure.</p>\n<p><strong>Monitoring tells you what is happening. Troubleshooting determines why it is happening.</strong></p>\n<h4 id=\"theory-1-1-monitoring-vs-logging-vs-observability\">1.1 Monitoring vs logging vs observability</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Concept</th>\n<th>Purpose</th>\n<th>Example</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Monitoring</td>\n<td>Continuously evaluate system health</td>\n<td>Alert when disk usage exceeds a threshold</td>\n</tr>\n<tr>\n<td>Logging</td>\n<td>Record discrete events</td>\n<td>Python application throws an exception</td>\n</tr>\n<tr>\n<td>Metrics</td>\n<td>Measure numeric behavior over time</td>\n<td>CPU usage is 85%</td>\n</tr>\n<tr>\n<td>Tracing</td>\n<td>Follow requests across components</td>\n<td>API → database → payment service</td>\n</tr>\n<tr>\n<td>Observability</td>\n<td>Understand internal behavior using available signals</td>\n<td>Determine why latency increased</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-1-2-the-four-main-linux-resources\">1.2 The four main Linux resources</h4><p>A useful starting framework is USE: <strong>Utilization, Saturation, Errors</strong>.</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Resource</th>\n<th>Utilization</th>\n<th>Saturation</th>\n<th>Errors</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>CPU</td>\n<td>Busy CPU time</td>\n<td>Runnable queue, scheduling delay</td>\n<td>Hardware or processing errors where observable</td>\n</tr>\n<tr>\n<td>Memory</td>\n<td>Used memory</td>\n<td>Reclaim pressure, swapping, allocation stalls</td>\n<td>OOM events, allocation failures</td>\n</tr>\n<tr>\n<td>Disk</td>\n<td>Busy time, throughput</td>\n<td>I/O queueing and latency</td>\n<td>I/O and filesystem errors</td>\n</tr>\n<tr>\n<td>Network</td>\n<td>Throughput relative to capacity</td>\n<td>Queuing and drops</td>\n<td>Interface errors, packet loss</td>\n</tr>\n</tbody></table>\n</div>\n<p>Monitoring only utilization misses important problems.</p>\n<p>For example, a disk may show moderate throughput but severe latency because the workload generates many small random requests.</p>\n<h4 id=\"theory-1-3-production-monitoring-architecture\">1.3 Production monitoring architecture</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>                  PRODUCTION APPLICATION\n                           |\n          +----------------+----------------+\n          |                |                |\n       Linux OS         Application      Infrastructure\n          |                |                |\n    CPU, memory, disk   Requests, errors   EBS, load balancer\n          |                |                |\n          +----------------+----------------+\n                           |\n                     Metrics collection\n                           |\n                     Time-series storage\n                           |\n                   Dashboards and queries\n                           |\n                     Alerting rules\n                           |\n                On-call engineer / automation\n                           |\n                    Incident response\n</code></pre></figure>\n<p>Good monitoring must provide historical data, not just a live terminal view.</p>\n",
+      "headings": [
+        {
+          "id": "theory-1-what-is-system-monitoring",
+          "label": "1. What is system monitoring?",
+          "depth": 2
+        },
+        {
+          "id": "theory-1-1-monitoring-vs-logging-vs-observability",
+          "label": "1.1 Monitoring vs logging vs observability",
+          "depth": 3
+        },
+        {
+          "id": "theory-1-2-the-four-main-linux-resources",
+          "label": "1.2 The four main Linux resources",
+          "depth": 3
+        },
+        {
+          "id": "theory-1-3-production-monitoring-architecture",
+          "label": "1.3 Production monitoring architecture",
+          "depth": 3
+        }
+      ]
+    },
+    "monitoring/masterclass/chapter-2": {
+      "markdown": "## 2. CPU monitoring\n\nThe CPU executes instructions for applications and the operating system.\n\nHigh CPU usage is not automatically bad. A server performing useful work may use most of its available CPU without problems.\n\nThe real questions are whether CPU demand exceeds available capacity and whether this harms application performance.\n\n### 2.1 `uptime`\n\n```\nuptime\n```\n\nIllustrative output:\n\n```\n10:15:30 up 12 days, 4:22, 2 users, load average: 2.10, 1.85, 1.40\n```\n\nThe load averages represent approximately the previous 1, 5 and 15 minutes.\n\nOn Linux, load average counts tasks that are runnable and tasks in uninterruptible sleep, often associated with I/O.\n\nIt is **not CPU utilization percentage**.\n\nFor example, a load average of 4 has a different meaning on a 2-vCPU system than on a 32-vCPU system.\n\nCheck available logical CPUs:\n\n```\nnproc\n```\n\n### 2.2 `top`\n\n```\ntop\n```\n\n`top` displays live CPU, memory, and process information.\n\nExample:\n\n```\n%Cpu(s):  70.0 us, 12.0 sy, 10.0 id, 5.0 wa, 3.0 si\nMiB Mem :  4096 total,  800 free, 2500 used, 796 buff/cache\n```\n\nCPU fields:\n\n| Field | Meaning                                     |\n| ----- | ------------------------------------------- |\n| `us`  | User-space CPU time                         |\n| `sy`  | Kernel CPU time                             |\n| `ni`  | CPU time for niced user tasks               |\n| `id`  | Idle CPU time                               |\n| `wa`  | Time accounted as I/O wait                  |\n| `hi`  | Hardware interrupt handling                 |\n| `si`  | Software interrupt handling                 |\n| `st`  | Stolen time reported by a virtualized guest |\n\n`wa` is not a direct measurement of disk utilization, and `st` is not universally available or meaningful on every virtualization platform.\n\n### 2.3 Useful `top` controls\n\n| Key | Action                   |\n| --- | ------------------------ |\n| `P` | Sort by CPU              |\n| `M` | Sort by memory           |\n| `1` | Toggle per-CPU display   |\n| `H` | Toggle thread display    |\n| `k` | Send signal to a process |\n| `q` | Quit                     |\n\nUse the kill function cautiously on production servers.\n\n### 2.4 `htop`\n\nInstall on Ubuntu:\n\n```\nsudo apt install htop\n```\n\nOn Amazon Linux 2023, check package availability:\n\n```\nsudo dnf install htop\n```\n\nRun:\n\n```\nhtop\n```\n\n`htop` provides an interactive process viewer with convenient sorting and filtering.\n\n### 2.5 `mpstat`\n\n`mpstat` comes from the `sysstat` package.\n\nUbuntu:\n\n```\nsudo apt install sysstat\n```\n\nAmazon Linux:\n\n```\nsudo dnf install sysstat\n```\n\nInspect per-CPU activity every second for five samples:\n\n```\nmpstat -P ALL 1 5\n```\n\nThis helps identify uneven CPU usage across logical CPUs.\n\n### 2.6 `pidstat`\n\nIdentify which processes consume CPU:\n\n```\npidstat -u 1 5\n```\n\nInspect a particular PID:\n\n```\npidstat -u -p 1234 1 5\n```\n\n### Real production scenario\n\nYour Django application responds slowly.\n\nYou execute:\n\n```\ntop\n```\n\nOne Python worker consumes nearly one logical CPU continuously.\n\nPossible causes include expensive serialization, an inefficient algorithm, compression, or an infinite loop.\n\nNext steps:\n\n1. Identify the responsible process and request.\n2. Correlate its CPU usage with application latency.\n3. Inspect application logs or profiling data.\n4. Determine whether the workload is legitimate or defective.\n5. Fix the code or scale capacity if appropriate.\n\n**Do not automatically restart the application just because CPU usage is high.** A restart may temporarily hide the cause.",
+      "html": "<h3 id=\"theory-2-cpu-monitoring\">2. CPU monitoring</h3><p>The CPU executes instructions for applications and the operating system.</p>\n<p>High CPU usage is not automatically bad. A server performing useful work may use most of its available CPU without problems.</p>\n<p>The real questions are whether CPU demand exceeds available capacity and whether this harms application performance.</p>\n<h4 id=\"theory-2-1-uptime\">2.1 <code>uptime</code></h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>uptime\n</code></pre></figure>\n<p>Illustrative output:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>10:15:30 up 12 days, 4:22, 2 users, load average: 2.10, 1.85, 1.40\n</code></pre></figure>\n<p>The load averages represent approximately the previous 1, 5 and 15 minutes.</p>\n<p>On Linux, load average counts tasks that are runnable and tasks in uninterruptible sleep, often associated with I/O.</p>\n<p>It is <strong>not CPU utilization percentage</strong>.</p>\n<p>For example, a load average of 4 has a different meaning on a 2-vCPU system than on a 32-vCPU system.</p>\n<p>Check available logical CPUs:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>nproc\n</code></pre></figure>\n<h4 id=\"theory-2-2-top\">2.2 <code>top</code></h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>top\n</code></pre></figure>\n<p><code>top</code> displays live CPU, memory, and process information.</p>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>%Cpu(s):  70.0 us, 12.0 sy, 10.0 id, 5.0 wa, 3.0 si\nMiB Mem :  4096 total,  800 free, 2500 used, 796 buff/cache\n</code></pre></figure>\n<p>CPU fields:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Field</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>us</code></td>\n<td>User-space CPU time</td>\n</tr>\n<tr>\n<td><code>sy</code></td>\n<td>Kernel CPU time</td>\n</tr>\n<tr>\n<td><code>ni</code></td>\n<td>CPU time for niced user tasks</td>\n</tr>\n<tr>\n<td><code>id</code></td>\n<td>Idle CPU time</td>\n</tr>\n<tr>\n<td><code>wa</code></td>\n<td>Time accounted as I/O wait</td>\n</tr>\n<tr>\n<td><code>hi</code></td>\n<td>Hardware interrupt handling</td>\n</tr>\n<tr>\n<td><code>si</code></td>\n<td>Software interrupt handling</td>\n</tr>\n<tr>\n<td><code>st</code></td>\n<td>Stolen time reported by a virtualized guest</td>\n</tr>\n</tbody></table>\n</div>\n<p><code>wa</code> is not a direct measurement of disk utilization, and <code>st</code> is not universally available or meaningful on every virtualization platform.</p>\n<h4 id=\"theory-2-3-useful-top-controls\">2.3 Useful <code>top</code> controls</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Key</th>\n<th>Action</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>P</code></td>\n<td>Sort by CPU</td>\n</tr>\n<tr>\n<td><code>M</code></td>\n<td>Sort by memory</td>\n</tr>\n<tr>\n<td><code>1</code></td>\n<td>Toggle per-CPU display</td>\n</tr>\n<tr>\n<td><code>H</code></td>\n<td>Toggle thread display</td>\n</tr>\n<tr>\n<td><code>k</code></td>\n<td>Send signal to a process</td>\n</tr>\n<tr>\n<td><code>q</code></td>\n<td>Quit</td>\n</tr>\n</tbody></table>\n</div>\n<p>Use the kill function cautiously on production servers.</p>\n<h4 id=\"theory-2-4-htop\">2.4 <code>htop</code></h4><p>Install on Ubuntu:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apt install htop\n</code></pre></figure>\n<p>On Amazon Linux 2023, check package availability:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dnf install htop\n</code></pre></figure>\n<p>Run:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>htop\n</code></pre></figure>\n<p><code>htop</code> provides an interactive process viewer with convenient sorting and filtering.</p>\n<h4 id=\"theory-2-5-mpstat\">2.5 <code>mpstat</code></h4><p><code>mpstat</code> comes from the <code>sysstat</code> package.</p>\n<p>Ubuntu:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apt install sysstat\n</code></pre></figure>\n<p>Amazon Linux:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dnf install sysstat\n</code></pre></figure>\n<p>Inspect per-CPU activity every second for five samples:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>mpstat -P ALL 1 5\n</code></pre></figure>\n<p>This helps identify uneven CPU usage across logical CPUs.</p>\n<h4 id=\"theory-2-6-pidstat\">2.6 <code>pidstat</code></h4><p>Identify which processes consume CPU:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>pidstat -u 1 5\n</code></pre></figure>\n<p>Inspect a particular PID:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>pidstat -u -p 1234 1 5\n</code></pre></figure>\n<h4 id=\"theory-real-production-scenario\">Real production scenario</h4><p>Your Django application responds slowly.</p>\n<p>You execute:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>top\n</code></pre></figure>\n<p>One Python worker consumes nearly one logical CPU continuously.</p>\n<p>Possible causes include expensive serialization, an inefficient algorithm, compression, or an infinite loop.</p>\n<p>Next steps:</p>\n<ol>\n<li>Identify the responsible process and request.</li>\n<li>Correlate its CPU usage with application latency.</li>\n<li>Inspect application logs or profiling data.</li>\n<li>Determine whether the workload is legitimate or defective.</li>\n<li>Fix the code or scale capacity if appropriate.</li>\n</ol>\n<p><strong>Do not automatically restart the application just because CPU usage is high.</strong> A restart may temporarily hide the cause.</p>\n",
+      "headings": [
+        {
+          "id": "theory-2-cpu-monitoring",
+          "label": "2. CPU monitoring",
+          "depth": 2
+        },
+        {
+          "id": "theory-2-1-uptime",
+          "label": "2.1 uptime",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-2-top",
+          "label": "2.2 top",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-3-useful-top-controls",
+          "label": "2.3 Useful top controls",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-4-htop",
+          "label": "2.4 htop",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-5-mpstat",
+          "label": "2.5 mpstat",
+          "depth": 3
+        },
+        {
+          "id": "theory-2-6-pidstat",
+          "label": "2.6 pidstat",
+          "depth": 3
+        },
+        {
+          "id": "theory-real-production-scenario",
+          "label": "Real production scenario",
+          "depth": 3
+        }
+      ]
+    },
+    "monitoring/masterclass/chapter-3": {
+      "markdown": "## 3. Memory and swap monitoring\n\nMemory monitoring is more complex than checking the percentage of RAM labeled used.\n\nLinux aggressively uses otherwise available RAM for filesystem cache.\n\nThis often improves performance and does not necessarily indicate memory pressure.\n\n### 3.1 `free`\n\n```\nfree -h\n```\n\nExample:\n\n```\n               total   used   free   shared   buff/cache   available\nMem:           7.7Gi   4.2Gi  400Mi     200Mi      3.1Gi       3.0Gi\nSwap:          2.0Gi   100Mi  1.9Gi\n```\n\n### Important memory fields\n\n| Field      | Meaning                                                                        |\n| ---------- | ------------------------------------------------------------------------------ |\n| total      | Physical memory total                                                          |\n| used       | Memory considered used by the reporting calculation                            |\n| free       | Completely unused memory                                                       |\n| buff/cache | Memory used for kernel buffers and caches                                      |\n| available  | Estimate of memory available for new applications without substantial swapping |\n| swap       | Swap space usage                                                               |\n\n`available` is often a more useful first indicator than `free`.\n\n### 3.2 Inspect `/proc/meminfo`\n\n```\ncat /proc/meminfo\n```\n\nImportant fields include:\n\n```\nMemTotal\nMemFree\nMemAvailable\nCached\nBuffers\nSwapTotal\nSwapFree\nDirty\nWriteback\n```\n\n### 3.3 `vmstat`\n\n```\nvmstat 1 5\n```\n\nImportant fields:\n\n| Field | Meaning                                |\n| ----- | -------------------------------------- |\n| `r`   | Runnable tasks                         |\n| `b`   | Tasks blocked in uninterruptible sleep |\n| `si`  | Swap-in rate                           |\n| `so`  | Swap-out rate                          |\n| `bi`  | Blocks received from block devices     |\n| `bo`  | Blocks sent to block devices           |\n| `us`  | User CPU time                          |\n| `sy`  | Kernel CPU time                        |\n| `id`  | Idle CPU time                          |\n| `wa`  | I/O wait                               |\n\nThe first `vmstat` report often reflects averages since boot; subsequent reports reflect the requested intervals.\n\n### 3.4 Swap monitoring\n\n```\nswapon --show\n```\n\n```\nfree -h\n```\n\nSwap is not automatically a problem.\n\nMore concerning indicators include sustained swap activity, memory allocation stalls, rising latency, and out-of-memory events.\n\n### 3.5 Diagnose OOM events\n\n```\nsudo journalctl -k -b |\ngrep -Ei 'out of memory|oom|killed process'\n```\n\nAlso inspect cgroup memory restrictions:\n\n```\nsystemctl show myapp.service \\\n  -p MemoryCurrent \\\n  -p MemoryMax\n```\n\n### 3.6 Memory pressure information\n\nOn kernels supporting Pressure Stall Information:\n\n```\ncat /proc/pressure/memory\n```\n\nExample:\n\n```\nsome avg10=0.50 avg60=0.20 avg300=0.10 total=123456\nfull avg10=0.05 avg60=0.01 avg300=0.00 total=1234\n```\n\nPSI measures time that tasks are delayed by resource pressure. It can identify contention that utilization percentages alone do not reveal.\n\n### Production example\n\nAn EC2 instance with 2 GiB RAM hosts a Python application.\n\nSymptoms:\n\n```\nApplication restarts frequently\nHTTP requests intermittently fail\nKernel logs contain OOM messages\n```\n\nLikely investigation areas:\n\n- Memory leak.\n- Too many application workers.\n- Large in-memory objects.\n- Incorrect container memory limits.\n- Insufficient instance memory.\n\nThe correct fix depends on the cause. Increasing instance size can be necessary, but it should not replace investigation of a memory leak.",
+      "html": "<h3 id=\"theory-3-memory-and-swap-monitoring\">3. Memory and swap monitoring</h3><p>Memory monitoring is more complex than checking the percentage of RAM labeled used.</p>\n<p>Linux aggressively uses otherwise available RAM for filesystem cache.</p>\n<p>This often improves performance and does not necessarily indicate memory pressure.</p>\n<h4 id=\"theory-3-1-free\">3.1 <code>free</code></h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>free -h\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>               total   used   free   shared   buff/cache   available\nMem:           7.7Gi   4.2Gi  400Mi     200Mi      3.1Gi       3.0Gi\nSwap:          2.0Gi   100Mi  1.9Gi\n</code></pre></figure>\n<h4 id=\"theory-important-memory-fields\">Important memory fields</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Field</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>total</td>\n<td>Physical memory total</td>\n</tr>\n<tr>\n<td>used</td>\n<td>Memory considered used by the reporting calculation</td>\n</tr>\n<tr>\n<td>free</td>\n<td>Completely unused memory</td>\n</tr>\n<tr>\n<td>buff/cache</td>\n<td>Memory used for kernel buffers and caches</td>\n</tr>\n<tr>\n<td>available</td>\n<td>Estimate of memory available for new applications without substantial swapping</td>\n</tr>\n<tr>\n<td>swap</td>\n<td>Swap space usage</td>\n</tr>\n</tbody></table>\n</div>\n<p><code>available</code> is often a more useful first indicator than <code>free</code>.</p>\n<h4 id=\"theory-3-2-inspect-proc-meminfo\">3.2 Inspect <code>/proc/meminfo</code></h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /proc/meminfo\n</code></pre></figure>\n<p>Important fields include:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>MemTotal\nMemFree\nMemAvailable\nCached\nBuffers\nSwapTotal\nSwapFree\nDirty\nWriteback\n</code></pre></figure>\n<h4 id=\"theory-3-3-vmstat\">3.3 <code>vmstat</code></h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>vmstat 1 5\n</code></pre></figure>\n<p>Important fields:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Field</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>r</code></td>\n<td>Runnable tasks</td>\n</tr>\n<tr>\n<td><code>b</code></td>\n<td>Tasks blocked in uninterruptible sleep</td>\n</tr>\n<tr>\n<td><code>si</code></td>\n<td>Swap-in rate</td>\n</tr>\n<tr>\n<td><code>so</code></td>\n<td>Swap-out rate</td>\n</tr>\n<tr>\n<td><code>bi</code></td>\n<td>Blocks received from block devices</td>\n</tr>\n<tr>\n<td><code>bo</code></td>\n<td>Blocks sent to block devices</td>\n</tr>\n<tr>\n<td><code>us</code></td>\n<td>User CPU time</td>\n</tr>\n<tr>\n<td><code>sy</code></td>\n<td>Kernel CPU time</td>\n</tr>\n<tr>\n<td><code>id</code></td>\n<td>Idle CPU time</td>\n</tr>\n<tr>\n<td><code>wa</code></td>\n<td>I/O wait</td>\n</tr>\n</tbody></table>\n</div>\n<p>The first <code>vmstat</code> report often reflects averages since boot; subsequent reports reflect the requested intervals.</p>\n<h4 id=\"theory-3-4-swap-monitoring\">3.4 Swap monitoring</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>swapon --show\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>free -h\n</code></pre></figure>\n<p>Swap is not automatically a problem.</p>\n<p>More concerning indicators include sustained swap activity, memory allocation stalls, rising latency, and out-of-memory events.</p>\n<h4 id=\"theory-3-5-diagnose-oom-events\">3.5 Diagnose OOM events</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -k -b |\ngrep -Ei &#39;out of memory|oom|killed process&#39;\n</code></pre></figure>\n<p>Also inspect cgroup memory restrictions:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl show myapp.service \\\n  -p MemoryCurrent \\\n  -p MemoryMax\n</code></pre></figure>\n<h4 id=\"theory-3-6-memory-pressure-information\">3.6 Memory pressure information</h4><p>On kernels supporting Pressure Stall Information:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /proc/pressure/memory\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>some avg10=0.50 avg60=0.20 avg300=0.10 total=123456\nfull avg10=0.05 avg60=0.01 avg300=0.00 total=1234\n</code></pre></figure>\n<p>PSI measures time that tasks are delayed by resource pressure. It can identify contention that utilization percentages alone do not reveal.</p>\n<h4 id=\"theory-production-example\">Production example</h4><p>An EC2 instance with 2 GiB RAM hosts a Python application.</p>\n<p>Symptoms:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Application restarts frequently\nHTTP requests intermittently fail\nKernel logs contain OOM messages\n</code></pre></figure>\n<p>Likely investigation areas:</p>\n<ul>\n<li>Memory leak.</li>\n<li>Too many application workers.</li>\n<li>Large in-memory objects.</li>\n<li>Incorrect container memory limits.</li>\n<li>Insufficient instance memory.</li>\n</ul>\n<p>The correct fix depends on the cause. Increasing instance size can be necessary, but it should not replace investigation of a memory leak.</p>\n",
+      "headings": [
+        {
+          "id": "theory-3-memory-and-swap-monitoring",
+          "label": "3. Memory and swap monitoring",
+          "depth": 2
+        },
+        {
+          "id": "theory-3-1-free",
+          "label": "3.1 free",
+          "depth": 3
+        },
+        {
+          "id": "theory-important-memory-fields",
+          "label": "Important memory fields",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-2-inspect-proc-meminfo",
+          "label": "3.2 Inspect /proc/meminfo",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-3-vmstat",
+          "label": "3.3 vmstat",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-4-swap-monitoring",
+          "label": "3.4 Swap monitoring",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-5-diagnose-oom-events",
+          "label": "3.5 Diagnose OOM events",
+          "depth": 3
+        },
+        {
+          "id": "theory-3-6-memory-pressure-information",
+          "label": "3.6 Memory pressure information",
+          "depth": 3
+        },
+        {
+          "id": "theory-production-example",
+          "label": "Production example",
+          "depth": 3
+        }
+      ]
+    },
+    "monitoring/masterclass/chapter-4": {
+      "markdown": "## 4. Disk capacity monitoring\n\nDisk capacity monitoring determines whether filesystems have sufficient free space and inodes.\n\n### 4.1 `df`\n\n```\ndf -h\n```\n\nExample:\n\n```\nFilesystem       Size  Used Avail Use% Mounted on\n/dev/nvme0n1p1    30G   24G   6G   80% /\n```\n\nCheck a particular filesystem:\n\n```\ndf -h /\n```\n\n### 4.2 Inode monitoring\n\n```\ndf -i\n```\n\nA filesystem can have available storage space but still fail to create files if its inodes are exhausted.\n\nThis often occurs when an application generates millions of tiny files.\n\n### 4.3 `du`\n\nMeasure directory size:\n\n```\nsudo du -sh /var/log\n```\n\nFind large directories:\n\n```\nsudo du -x -h --max-depth=1 /var | sort -h\n```\n\nThe `-x` option keeps the traversal within one filesystem.\n\n### 4.4 `lsblk`\n\n```\nlsblk -f\n```\n\nDisplays block devices, filesystems, UUIDs, and mount information.\n\n### 4.5 Why `df` and `du` may disagree\n\nSuppose:\n\n```\ndf reports: 25 GB used\ndu reports: 18 GB\n```\n\nPossible causes include:\n\n- Deleted files that remain open.\n- Filesystem metadata.\n- Files hidden by mounted filesystems.\n- Permission or traversal limitations.\n\nInvestigate deleted-but-open files:\n\n```\nsudo lsof +L1\n```\n\nDo not delete random files to recover space. Identify the ownership and purpose of the data first.\n\n### 4.6 Disk capacity thresholds\n\nIllustrative policy:\n\n| Usage     | Example response                     |\n| --------- | ------------------------------------ |\n| Under 70% | Normal observation                   |\n| 70–80%    | Watch growth                         |\n| 80–90%    | Investigate capacity trend           |\n| Above 90% | High-priority capacity investigation |\n\nThresholds should reflect filesystem size, data growth rate, and time needed for remediation.\n\nA large filesystem with 15% free space may still have far more remaining capacity than a small filesystem with 40% free space.",
+      "html": "<h3 id=\"theory-4-disk-capacity-monitoring\">4. Disk capacity monitoring</h3><p>Disk capacity monitoring determines whether filesystems have sufficient free space and inodes.</p>\n<h4 id=\"theory-4-1-df\">4.1 <code>df</code></h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>df -h\n</code></pre></figure>\n<p>Example:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Filesystem       Size  Used Avail Use% Mounted on\n/dev/nvme0n1p1    30G   24G   6G   80% /\n</code></pre></figure>\n<p>Check a particular filesystem:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>df -h /\n</code></pre></figure>\n<h4 id=\"theory-4-2-inode-monitoring\">4.2 Inode monitoring</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>df -i\n</code></pre></figure>\n<p>A filesystem can have available storage space but still fail to create files if its inodes are exhausted.</p>\n<p>This often occurs when an application generates millions of tiny files.</p>\n<h4 id=\"theory-4-3-du\">4.3 <code>du</code></h4><p>Measure directory size:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo du -sh /var/log\n</code></pre></figure>\n<p>Find large directories:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo du -x -h --max-depth=1 /var | sort -h\n</code></pre></figure>\n<p>The <code>-x</code> option keeps the traversal within one filesystem.</p>\n<h4 id=\"theory-4-4-lsblk\">4.4 <code>lsblk</code></h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>lsblk -f\n</code></pre></figure>\n<p>Displays block devices, filesystems, UUIDs, and mount information.</p>\n<h4 id=\"theory-4-5-why-df-and-du-may-disagree\">4.5 Why <code>df</code> and <code>du</code> may disagree</h4><p>Suppose:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>df reports: 25 GB used\ndu reports: 18 GB\n</code></pre></figure>\n<p>Possible causes include:</p>\n<ul>\n<li>Deleted files that remain open.</li>\n<li>Filesystem metadata.</li>\n<li>Files hidden by mounted filesystems.</li>\n<li>Permission or traversal limitations.</li>\n</ul>\n<p>Investigate deleted-but-open files:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo lsof +L1\n</code></pre></figure>\n<p>Do not delete random files to recover space. Identify the ownership and purpose of the data first.</p>\n<h4 id=\"theory-4-6-disk-capacity-thresholds\">4.6 Disk capacity thresholds</h4><p>Illustrative policy:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Usage</th>\n<th>Example response</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Under 70%</td>\n<td>Normal observation</td>\n</tr>\n<tr>\n<td>70–80%</td>\n<td>Watch growth</td>\n</tr>\n<tr>\n<td>80–90%</td>\n<td>Investigate capacity trend</td>\n</tr>\n<tr>\n<td>Above 90%</td>\n<td>High-priority capacity investigation</td>\n</tr>\n</tbody></table>\n</div>\n<p>Thresholds should reflect filesystem size, data growth rate, and time needed for remediation.</p>\n<p>A large filesystem with 15% free space may still have far more remaining capacity than a small filesystem with 40% free space.</p>\n",
+      "headings": [
+        {
+          "id": "theory-4-disk-capacity-monitoring",
+          "label": "4. Disk capacity monitoring",
+          "depth": 2
+        },
+        {
+          "id": "theory-4-1-df",
+          "label": "4.1 df",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-2-inode-monitoring",
+          "label": "4.2 Inode monitoring",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-3-du",
+          "label": "4.3 du",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-4-lsblk",
+          "label": "4.4 lsblk",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-5-why-df-and-du-may-disagree",
+          "label": "4.5 Why df and du may disagree",
+          "depth": 3
+        },
+        {
+          "id": "theory-4-6-disk-capacity-thresholds",
+          "label": "4.6 Disk capacity thresholds",
+          "depth": 3
+        }
+      ]
+    },
+    "monitoring/masterclass/chapter-5": {
+      "markdown": "## 5. Disk I/O performance monitoring\n\n**Disk capacity and disk performance are different.**\n\nA filesystem can be only 30% full while the underlying storage has severe I/O latency.\n\n### 5.1 Key storage metrics\n\n| Metric      | Meaning                            |\n| ----------- | ---------------------------------- |\n| IOPS        | Input/output operations per second |\n| Throughput  | Data transferred per second        |\n| Latency     | Time to complete I/O operations    |\n| Queue depth | Outstanding I/O operations         |\n| Utilization | Time a device reports I/O activity |\n| Errors      | Failed I/O operations              |\n\n### 5.2 `iostat`\n\nInstall `sysstat` if necessary.\n\nRun:\n\n```\niostat -xz 1 5\n```\n\nExample fields:\n\n| Field     | Meaning                                 |\n| --------- | --------------------------------------- |\n| `r/s`     | Reads per second                        |\n| `w/s`     | Writes per second                       |\n| `rkB/s`   | Read throughput                         |\n| `wkB/s`   | Write throughput                        |\n| `r_await` | Average read completion latency         |\n| `w_await` | Average write completion latency        |\n| `aqu-sz`  | Average I/O queue size                  |\n| `%util`   | Percentage of time with I/O in progress |\n\nField names vary across `sysstat` versions.\n\n### 5.3 What does `%util` mean?\n\nA `%util` value close to 100% can indicate sustained activity and possible saturation on some traditional devices.\n\nHowever, modern SSDs and NVMe storage support parallel I/O. A single utilization percentage does not reliably establish saturation.\n\nExamine latency, queueing, throughput, provider limits, and application performance together.\n\n### 5.4 Find processes generating I/O\n\n```\npidstat -d 1 5\n```\n\nIf `iotop` is installed and supported:\n\n```\nsudo iotop\n```\n\n### 5.5 Kernel storage errors\n\n```\nsudo journalctl -k -b |\ngrep -Ei 'I/O error|nvme|ext4|xfs'\n```\n\n### Production scenario: Slow database\n\nA PostgreSQL database shows slow queries.\n\nYou observe:\n\n```\nCPU:                 35%\nMemory available:    3 GB\nDisk latency:        80 ms\nI/O queue:           Growing\n```\n\nThis suggests investigating storage performance, rather than assuming CPU is the bottleneck.\n\nPotential causes:\n\n- Excessive random I/O.\n- Inefficient queries.\n- Missing indexes.\n- Storage throughput or IOPS limits.\n- Heavy background writes.\n- Insufficient cache.\n- Storage contention.\n\nOn AWS EBS, correlate host-level measurements with relevant EBS metrics and the provisioned volume capabilities.",
+      "html": "<h3 id=\"theory-5-disk-i-o-performance-monitoring\">5. Disk I/O performance monitoring</h3><p><strong>Disk capacity and disk performance are different.</strong></p>\n<p>A filesystem can be only 30% full while the underlying storage has severe I/O latency.</p>\n<h4 id=\"theory-5-1-key-storage-metrics\">5.1 Key storage metrics</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Metric</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>IOPS</td>\n<td>Input/output operations per second</td>\n</tr>\n<tr>\n<td>Throughput</td>\n<td>Data transferred per second</td>\n</tr>\n<tr>\n<td>Latency</td>\n<td>Time to complete I/O operations</td>\n</tr>\n<tr>\n<td>Queue depth</td>\n<td>Outstanding I/O operations</td>\n</tr>\n<tr>\n<td>Utilization</td>\n<td>Time a device reports I/O activity</td>\n</tr>\n<tr>\n<td>Errors</td>\n<td>Failed I/O operations</td>\n</tr>\n</tbody></table>\n</div>\n<h4 id=\"theory-5-2-iostat\">5.2 <code>iostat</code></h4><p>Install <code>sysstat</code> if necessary.</p>\n<p>Run:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>iostat -xz 1 5\n</code></pre></figure>\n<p>Example fields:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Field</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>r/s</code></td>\n<td>Reads per second</td>\n</tr>\n<tr>\n<td><code>w/s</code></td>\n<td>Writes per second</td>\n</tr>\n<tr>\n<td><code>rkB/s</code></td>\n<td>Read throughput</td>\n</tr>\n<tr>\n<td><code>wkB/s</code></td>\n<td>Write throughput</td>\n</tr>\n<tr>\n<td><code>r_await</code></td>\n<td>Average read completion latency</td>\n</tr>\n<tr>\n<td><code>w_await</code></td>\n<td>Average write completion latency</td>\n</tr>\n<tr>\n<td><code>aqu-sz</code></td>\n<td>Average I/O queue size</td>\n</tr>\n<tr>\n<td><code>%util</code></td>\n<td>Percentage of time with I/O in progress</td>\n</tr>\n</tbody></table>\n</div>\n<p>Field names vary across <code>sysstat</code> versions.</p>\n<h4 id=\"theory-5-3-what-does-util-mean\">5.3 What does <code>%util</code> mean?</h4><p>A <code>%util</code> value close to 100% can indicate sustained activity and possible saturation on some traditional devices.</p>\n<p>However, modern SSDs and NVMe storage support parallel I/O. A single utilization percentage does not reliably establish saturation.</p>\n<p>Examine latency, queueing, throughput, provider limits, and application performance together.</p>\n<h4 id=\"theory-5-4-find-processes-generating-i-o\">5.4 Find processes generating I/O</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>pidstat -d 1 5\n</code></pre></figure>\n<p>If <code>iotop</code> is installed and supported:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo iotop\n</code></pre></figure>\n<h4 id=\"theory-5-5-kernel-storage-errors\">5.5 Kernel storage errors</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -k -b |\ngrep -Ei &#39;I/O error|nvme|ext4|xfs&#39;\n</code></pre></figure>\n<h4 id=\"theory-production-scenario-slow-database\">Production scenario: Slow database</h4><p>A PostgreSQL database shows slow queries.</p>\n<p>You observe:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>CPU:                 35%\nMemory available:    3 GB\nDisk latency:        80 ms\nI/O queue:           Growing\n</code></pre></figure>\n<p>This suggests investigating storage performance, rather than assuming CPU is the bottleneck.</p>\n<p>Potential causes:</p>\n<ul>\n<li>Excessive random I/O.</li>\n<li>Inefficient queries.</li>\n<li>Missing indexes.</li>\n<li>Storage throughput or IOPS limits.</li>\n<li>Heavy background writes.</li>\n<li>Insufficient cache.</li>\n<li>Storage contention.</li>\n</ul>\n<p>On AWS EBS, correlate host-level measurements with relevant EBS metrics and the provisioned volume capabilities.</p>\n",
+      "headings": [
+        {
+          "id": "theory-5-disk-i-o-performance-monitoring",
+          "label": "5. Disk I/O performance monitoring",
+          "depth": 2
+        },
+        {
+          "id": "theory-5-1-key-storage-metrics",
+          "label": "5.1 Key storage metrics",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-2-iostat",
+          "label": "5.2 iostat",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-3-what-does-util-mean",
+          "label": "5.3 What does %util mean?",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-4-find-processes-generating-i-o",
+          "label": "5.4 Find processes generating I/O",
+          "depth": 3
+        },
+        {
+          "id": "theory-5-5-kernel-storage-errors",
+          "label": "5.5 Kernel storage errors",
+          "depth": 3
+        },
+        {
+          "id": "theory-production-scenario-slow-database",
+          "label": "Production scenario: Slow database",
+          "depth": 3
+        }
+      ]
+    },
+    "monitoring/masterclass/chapter-6": {
+      "markdown": "## 6. Process monitoring\n\nA process is a running instance of a program.\n\nProcess monitoring helps identify resource consumption, abnormal execution, and unexpected termination.\n\n### 6.1 `ps`\n\n```\nps aux\n```\n\nShow top processes by CPU:\n\n```\nps aux --sort=-%cpu | head -n 11\n```\n\nShow top processes by memory:\n\n```\nps aux --sort=-%mem | head -n 11\n```\n\n### 6.2 `pgrep`\n\nFind PIDs:\n\n```\npgrep -a nginx\n```\n\n### 6.3 `pstree`\n\n```\npstree -p\n```\n\nDisplays relationships between processes.\n\n### 6.4 Monitor a particular process\n\n```\ntop -p 1234\n```\n\n```\npidstat -r -u -d -p 1234 1 5\n```\n\nThis helps correlate CPU, memory, and disk behavior for the selected process.\n\n### 6.5 Process states\n\n| State | Meaning                                  |\n| ----- | ---------------------------------------- |\n| `R`   | Running or runnable                      |\n| `S`   | Interruptible sleep                      |\n| `D`   | Uninterruptible sleep                    |\n| `T`   | Stopped or traced                        |\n| `Z`   | Zombie                                   |\n| `I`   | Idle kernel thread on applicable kernels |\n\nA process in `D` state may be waiting on I/O or another kernel operation. Repeated or sustained uninterruptible waits deserve investigation.\n\n### 6.6 File descriptors\n\n```\nsudo lsof -p 1234\n```\n\nCount open descriptors:\n\n```\nls /proc/1234/fd | wc -l\n```\n\nCheck limits:\n\n```\ncat /proc/1234/limits\n```\n\nA continuously increasing file-descriptor count can indicate a descriptor leak, though a growing count may also be legitimate under rising workload.\n\n### 6.7 Thread monitoring\n\n```\nps -T -p 1234\n```\n\nOr:\n\n```\ntop -H -p 1234\n```\n\nUseful for debugging multithreaded applications.",
+      "html": "<h3 id=\"theory-6-process-monitoring\">6. Process monitoring</h3><p>A process is a running instance of a program.</p>\n<p>Process monitoring helps identify resource consumption, abnormal execution, and unexpected termination.</p>\n<h4 id=\"theory-6-1-ps\">6.1 <code>ps</code></h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ps aux\n</code></pre></figure>\n<p>Show top processes by CPU:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ps aux --sort=-%cpu | head -n 11\n</code></pre></figure>\n<p>Show top processes by memory:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ps aux --sort=-%mem | head -n 11\n</code></pre></figure>\n<h4 id=\"theory-6-2-pgrep\">6.2 <code>pgrep</code></h4><p>Find PIDs:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>pgrep -a nginx\n</code></pre></figure>\n<h4 id=\"theory-6-3-pstree\">6.3 <code>pstree</code></h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>pstree -p\n</code></pre></figure>\n<p>Displays relationships between processes.</p>\n<h4 id=\"theory-6-4-monitor-a-particular-process\">6.4 Monitor a particular process</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>top -p 1234\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>pidstat -r -u -d -p 1234 1 5\n</code></pre></figure>\n<p>This helps correlate CPU, memory, and disk behavior for the selected process.</p>\n<h4 id=\"theory-6-5-process-states\">6.5 Process states</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>State</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>R</code></td>\n<td>Running or runnable</td>\n</tr>\n<tr>\n<td><code>S</code></td>\n<td>Interruptible sleep</td>\n</tr>\n<tr>\n<td><code>D</code></td>\n<td>Uninterruptible sleep</td>\n</tr>\n<tr>\n<td><code>T</code></td>\n<td>Stopped or traced</td>\n</tr>\n<tr>\n<td><code>Z</code></td>\n<td>Zombie</td>\n</tr>\n<tr>\n<td><code>I</code></td>\n<td>Idle kernel thread on applicable kernels</td>\n</tr>\n</tbody></table>\n</div>\n<p>A process in <code>D</code> state may be waiting on I/O or another kernel operation. Repeated or sustained uninterruptible waits deserve investigation.</p>\n<h4 id=\"theory-6-6-file-descriptors\">6.6 File descriptors</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo lsof -p 1234\n</code></pre></figure>\n<p>Count open descriptors:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ls /proc/1234/fd | wc -l\n</code></pre></figure>\n<p>Check limits:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /proc/1234/limits\n</code></pre></figure>\n<p>A continuously increasing file-descriptor count can indicate a descriptor leak, though a growing count may also be legitimate under rising workload.</p>\n<h4 id=\"theory-6-7-thread-monitoring\">6.7 Thread monitoring</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ps -T -p 1234\n</code></pre></figure>\n<p>Or:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>top -H -p 1234\n</code></pre></figure>\n<p>Useful for debugging multithreaded applications.</p>\n",
+      "headings": [
+        {
+          "id": "theory-6-process-monitoring",
+          "label": "6. Process monitoring",
+          "depth": 2
+        },
+        {
+          "id": "theory-6-1-ps",
+          "label": "6.1 ps",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-2-pgrep",
+          "label": "6.2 pgrep",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-3-pstree",
+          "label": "6.3 pstree",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-4-monitor-a-particular-process",
+          "label": "6.4 Monitor a particular process",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-5-process-states",
+          "label": "6.5 Process states",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-6-file-descriptors",
+          "label": "6.6 File descriptors",
+          "depth": 3
+        },
+        {
+          "id": "theory-6-7-thread-monitoring",
+          "label": "6.7 Thread monitoring",
+          "depth": 3
+        }
+      ]
+    },
+    "monitoring/masterclass/chapter-7": {
+      "markdown": "## 7. Network monitoring\n\nNetwork monitoring helps diagnose latency, packet loss, connection failures, drops, and unusual traffic patterns.\n\n### 7.1 Interfaces\n\n```\nip -s link\n```\n\nLook for transmit/receive errors and dropped packets.\n\n### 7.2 IP addresses and routes\n\n```\nip addr\nip route\n```\n\nDetermine routing to a destination:\n\n```\nip route get 8.8.8.8\n```\n\n### 7.3 Listening sockets\n\n```\nsudo ss -tulnp\n```\n\nInspect established TCP sessions:\n\n```\nss -tn state established\n```\n\n### 7.4 TCP statistics\n\n```\nss -s\n```\n\nThis summarizes socket usage.\n\n### 7.5 Connectivity\n\n```\nping -c 4 1.1.1.1\n```\n\nA failed ping does not necessarily imply an application is unreachable; ICMP may be filtered.\n\n### 7.6 DNS resolution\n\n```\ndig example.com\n```\n\n```\ngetent ahosts example.com\n```\n\n### 7.7 HTTP performance\n\n```\ncurl -sS -o /dev/null \\\n  -w 'DNS=%{time_namelookup} TCP=%{time_connect} TLS=%{time_appconnect} Total=%{time_total}\\n' \\\n  https://example.com\n```\n\nThis helps identify the phase contributing to total request time.\n\n### 7.8 Packet capture\n\nFor authorized diagnostics:\n\n```\nsudo tcpdump -ni any 'tcp port 443'\n```\n\nPacket captures can contain sensitive metadata and application data. Restrict collection and access.\n\n### Production example\n\nAn API is reachable locally but not from another server.\n\nDiagnostic sequence:\n\n```\nsudo ss -lntp\n```\n\n```\ncurl -v http://127.0.0.1:8000/health\n```\n\n```\nip route\n```\n\nThen inspect the host firewall, AWS security groups, NACLs, and relevant network paths.\n\nA healthy application process does not guarantee network reachability.",
+      "html": "<h3 id=\"theory-7-network-monitoring\">7. Network monitoring</h3><p>Network monitoring helps diagnose latency, packet loss, connection failures, drops, and unusual traffic patterns.</p>\n<h4 id=\"theory-7-1-interfaces\">7.1 Interfaces</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ip -s link\n</code></pre></figure>\n<p>Look for transmit/receive errors and dropped packets.</p>\n<h4 id=\"theory-7-2-ip-addresses-and-routes\">7.2 IP addresses and routes</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ip addr\nip route\n</code></pre></figure>\n<p>Determine routing to a destination:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ip route get 8.8.8.8\n</code></pre></figure>\n<h4 id=\"theory-7-3-listening-sockets\">7.3 Listening sockets</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ss -tulnp\n</code></pre></figure>\n<p>Inspect established TCP sessions:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ss -tn state established\n</code></pre></figure>\n<h4 id=\"theory-7-4-tcp-statistics\">7.4 TCP statistics</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ss -s\n</code></pre></figure>\n<p>This summarizes socket usage.</p>\n<h4 id=\"theory-7-5-connectivity\">7.5 Connectivity</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ping -c 4 1.1.1.1\n</code></pre></figure>\n<p>A failed ping does not necessarily imply an application is unreachable; ICMP may be filtered.</p>\n<h4 id=\"theory-7-6-dns-resolution\">7.6 DNS resolution</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>dig example.com\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>getent ahosts example.com\n</code></pre></figure>\n<h4 id=\"theory-7-7-http-performance\">7.7 HTTP performance</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>curl -sS -o /dev/null \\\n  -w &#39;DNS=%{time_namelookup} TCP=%{time_connect} TLS=%{time_appconnect} Total=%{time_total}\\n&#39; \\\n  https://example.com\n</code></pre></figure>\n<p>This helps identify the phase contributing to total request time.</p>\n<h4 id=\"theory-7-8-packet-capture\">7.8 Packet capture</h4><p>For authorized diagnostics:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo tcpdump -ni any &#39;tcp port 443&#39;\n</code></pre></figure>\n<p>Packet captures can contain sensitive metadata and application data. Restrict collection and access.</p>\n<h4 id=\"theory-production-example\">Production example</h4><p>An API is reachable locally but not from another server.</p>\n<p>Diagnostic sequence:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo ss -lntp\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>curl -v http://127.0.0.1:8000/health\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ip route\n</code></pre></figure>\n<p>Then inspect the host firewall, AWS security groups, NACLs, and relevant network paths.</p>\n<p>A healthy application process does not guarantee network reachability.</p>\n",
+      "headings": [
+        {
+          "id": "theory-7-network-monitoring",
+          "label": "7. Network monitoring",
+          "depth": 2
+        },
+        {
+          "id": "theory-7-1-interfaces",
+          "label": "7.1 Interfaces",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-2-ip-addresses-and-routes",
+          "label": "7.2 IP addresses and routes",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-3-listening-sockets",
+          "label": "7.3 Listening sockets",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-4-tcp-statistics",
+          "label": "7.4 TCP statistics",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-5-connectivity",
+          "label": "7.5 Connectivity",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-6-dns-resolution",
+          "label": "7.6 DNS resolution",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-7-http-performance",
+          "label": "7.7 HTTP performance",
+          "depth": 3
+        },
+        {
+          "id": "theory-7-8-packet-capture",
+          "label": "7.8 Packet capture",
+          "depth": 3
+        },
+        {
+          "id": "theory-production-example",
+          "label": "Production example",
+          "depth": 3
+        }
+      ]
+    },
+    "monitoring/masterclass/chapter-8": {
+      "markdown": "## 8. Service monitoring\n\nA service might be active but unable to perform its function.\n\n### 8.1 Inspect systemd services\n\n```\nsystemctl status nginx\n```\n\n```\nsystemctl --failed\n```\n\n### 8.2 Check service state\n\n```\nsystemctl is-active nginx\n```\n\n### 8.3 Inspect service logs\n\n```\nsudo journalctl -u nginx -n 100 --no-pager\n```\n\n### 8.4 Process health vs application health\n\n| Check                          | What it confirms                                              |\n| ------------------------------ | ------------------------------------------------------------- |\n| `systemctl is-active`          | Unit is active according to systemd                           |\n| `ss -lntp`                     | Service is listening on a socket                              |\n| `curl /health`                 | Application responded to an HTTP health request               |\n| Database-aware readiness check | Required database dependency is available                     |\n| External synthetic request     | User-facing operation works through the intended network path |\n\n**A good production monitoring system uses multiple layers of health checks.**\n\nFor example, `/health/live` might indicate that the application process is alive, while `/health/ready` indicates that it can serve traffic.\n\nAvoid making liveness checks depend on every external service; otherwise, a temporary downstream outage can cause unnecessary restart loops.",
+      "html": "<h3 id=\"theory-8-service-monitoring\">8. Service monitoring</h3><p>A service might be active but unable to perform its function.</p>\n<h4 id=\"theory-8-1-inspect-systemd-services\">8.1 Inspect systemd services</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl status nginx\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl --failed\n</code></pre></figure>\n<h4 id=\"theory-8-2-check-service-state\">8.2 Check service state</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>systemctl is-active nginx\n</code></pre></figure>\n<h4 id=\"theory-8-3-inspect-service-logs\">8.3 Inspect service logs</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo journalctl -u nginx -n 100 --no-pager\n</code></pre></figure>\n<h4 id=\"theory-8-4-process-health-vs-application-health\">8.4 Process health vs application health</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Check</th>\n<th>What it confirms</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>systemctl is-active</code></td>\n<td>Unit is active according to systemd</td>\n</tr>\n<tr>\n<td><code>ss -lntp</code></td>\n<td>Service is listening on a socket</td>\n</tr>\n<tr>\n<td><code>curl /health</code></td>\n<td>Application responded to an HTTP health request</td>\n</tr>\n<tr>\n<td>Database-aware readiness check</td>\n<td>Required database dependency is available</td>\n</tr>\n<tr>\n<td>External synthetic request</td>\n<td>User-facing operation works through the intended network path</td>\n</tr>\n</tbody></table>\n</div>\n<p><strong>A good production monitoring system uses multiple layers of health checks.</strong></p>\n<p>For example, <code>/health/live</code> might indicate that the application process is alive, while <code>/health/ready</code> indicates that it can serve traffic.</p>\n<p>Avoid making liveness checks depend on every external service; otherwise, a temporary downstream outage can cause unnecessary restart loops.</p>\n",
+      "headings": [
+        {
+          "id": "theory-8-service-monitoring",
+          "label": "8. Service monitoring",
+          "depth": 2
+        },
+        {
+          "id": "theory-8-1-inspect-systemd-services",
+          "label": "8.1 Inspect systemd services",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-2-check-service-state",
+          "label": "8.2 Check service state",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-3-inspect-service-logs",
+          "label": "8.3 Inspect service logs",
+          "depth": 3
+        },
+        {
+          "id": "theory-8-4-process-health-vs-application-health",
+          "label": "8.4 Process health vs application health",
+          "depth": 3
+        }
+      ]
+    },
+    "monitoring/masterclass/chapter-9": {
+      "markdown": "## 9. Historical monitoring using `sar`\n\nCommands such as `top` and `free` show what is happening now.\n\nBut a user might report:\n\n> The server was slow at 3 AM. It is working normally now.\n\nTo investigate historical behavior, you need metrics collected over time.\n\n`sar`, from the `sysstat` package, can report recorded CPU, memory, disk, and network statistics.\n\n### 9.1 Install sysstat\n\nUbuntu:\n\n```\nsudo apt install -y sysstat\n```\n\nAmazon Linux 2023:\n\n```\nsudo dnf install -y sysstat\n```\n\nHistorical collection must be configured and active. Installing the package alone does not guarantee historical records exist.\n\n### 9.2 CPU statistics\n\n```\nsar -u 1 5\n```\n\n### 9.3 Memory statistics\n\n```\nsar -r 1 5\n```\n\n### 9.4 Swap activity\n\n```\nsar -W 1 5\n```\n\n### 9.5 Disk statistics\n\n```\nsar -d -p 1 5\n```\n\n### 9.6 Network statistics\n\n```\nsar -n DEV 1 5\n```\n\n### 9.7 Historical records\n\nA typical historical data directory is:\n\n```\n/var/log/sysstat/\n```\n\nSome distributions use:\n\n```\n/var/log/sa/\n```\n\nOn systems with an active collection schedule, a command such as:\n\n```\nsar -u\n```\n\ncan display recorded CPU activity.\n\n### Production value\n\nHistorical metrics allow you to compare:\n\n- Before vs after deployment.\n- Normal vs abnormal traffic periods.\n- Weekday vs weekend demand.\n- Current usage vs previous capacity trends.\n\nHowever, `sar` history is local to the host and may be lost if an EC2 instance is replaced. Central metrics storage is preferable for long-term production monitoring.",
+      "html": "<h3 id=\"theory-9-historical-monitoring-using-sar\">9. Historical monitoring using <code>sar</code></h3><p>Commands such as <code>top</code> and <code>free</code> show what is happening now.</p>\n<p>But a user might report:</p>\n<blockquote>\n<p>The server was slow at 3 AM. It is working normally now.</p>\n</blockquote>\n<p>To investigate historical behavior, you need metrics collected over time.</p>\n<p><code>sar</code>, from the <code>sysstat</code> package, can report recorded CPU, memory, disk, and network statistics.</p>\n<h4 id=\"theory-9-1-install-sysstat\">9.1 Install sysstat</h4><p>Ubuntu:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo apt install -y sysstat\n</code></pre></figure>\n<p>Amazon Linux 2023:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sudo dnf install -y sysstat\n</code></pre></figure>\n<p>Historical collection must be configured and active. Installing the package alone does not guarantee historical records exist.</p>\n<h4 id=\"theory-9-2-cpu-statistics\">9.2 CPU statistics</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sar -u 1 5\n</code></pre></figure>\n<h4 id=\"theory-9-3-memory-statistics\">9.3 Memory statistics</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sar -r 1 5\n</code></pre></figure>\n<h4 id=\"theory-9-4-swap-activity\">9.4 Swap activity</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sar -W 1 5\n</code></pre></figure>\n<h4 id=\"theory-9-5-disk-statistics\">9.5 Disk statistics</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sar -d -p 1 5\n</code></pre></figure>\n<h4 id=\"theory-9-6-network-statistics\">9.6 Network statistics</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sar -n DEV 1 5\n</code></pre></figure>\n<h4 id=\"theory-9-7-historical-records\">9.7 Historical records</h4><p>A typical historical data directory is:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/var/log/sysstat/\n</code></pre></figure>\n<p>Some distributions use:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/var/log/sa/\n</code></pre></figure>\n<p>On systems with an active collection schedule, a command such as:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>sar -u\n</code></pre></figure>\n<p>can display recorded CPU activity.</p>\n<h4 id=\"theory-production-value\">Production value</h4><p>Historical metrics allow you to compare:</p>\n<ul>\n<li>Before vs after deployment.</li>\n<li>Normal vs abnormal traffic periods.</li>\n<li>Weekday vs weekend demand.</li>\n<li>Current usage vs previous capacity trends.</li>\n</ul>\n<p>However, <code>sar</code> history is local to the host and may be lost if an EC2 instance is replaced. Central metrics storage is preferable for long-term production monitoring.</p>\n",
+      "headings": [
+        {
+          "id": "theory-9-historical-monitoring-using-sar",
+          "label": "9. Historical monitoring using sar",
+          "depth": 2
+        },
+        {
+          "id": "theory-9-1-install-sysstat",
+          "label": "9.1 Install sysstat",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-2-cpu-statistics",
+          "label": "9.2 CPU statistics",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-3-memory-statistics",
+          "label": "9.3 Memory statistics",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-4-swap-activity",
+          "label": "9.4 Swap activity",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-5-disk-statistics",
+          "label": "9.5 Disk statistics",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-6-network-statistics",
+          "label": "9.6 Network statistics",
+          "depth": 3
+        },
+        {
+          "id": "theory-9-7-historical-records",
+          "label": "9.7 Historical records",
+          "depth": 3
+        },
+        {
+          "id": "theory-production-value",
+          "label": "Production value",
+          "depth": 3
+        }
+      ]
+    },
+    "monitoring/masterclass/chapter-10": {
+      "markdown": "## 10. Understanding `/proc` and `/sys`\n\nLinux exposes significant runtime information through virtual filesystems.\n\n### 10.1 `/proc`\n\n`/proc` provides process and kernel information.\n\nUseful paths:\n\n| Path               | Information                |\n| ------------------ | -------------------------- |\n| `/proc/cpuinfo`    | CPU details                |\n| `/proc/meminfo`    | Memory statistics          |\n| `/proc/loadavg`    | Load averages              |\n| `/proc/uptime`     | System uptime              |\n| `/proc/diskstats`  | Block-device statistics    |\n| `/proc/net/dev`    | Network interface counters |\n| `/proc/pressure/`  | Resource pressure metrics  |\n| `/proc/PID/status` | Process status             |\n| `/proc/PID/limits` | Process resource limits    |\n\nExamples:\n\n```\ncat /proc/loadavg\n```\n\n```\ncat /proc/pressure/cpu\n```\n\n```\ncat /proc/1234/status\n```\n\n### 10.2 `/sys`\n\n`/sys` exposes kernel device and subsystem information.\n\nUseful locations:\n\n```\n/sys/class/net/\n/sys/block/\n/sys/fs/cgroup/\n```\n\nExamples:\n\n```\ncat /sys/class/net/eth0/operstate\n```\n\nReplace `eth0` with the actual interface.\n\nFor cgroup v2:\n\n```\ncat /sys/fs/cgroup/memory.current\n```\n\nThe path shown refers to the cgroup mounted at that location. Individual systemd services usually have their own cgroup paths.\n\n### 10.3 Why these matter\n\nTools such as `free`, `top`, `vmstat`, and system exporters often obtain metrics from kernel interfaces.\n\nUnderstanding these underlying sources helps you verify monitoring values rather than treating command output as a black box.",
+      "html": "<h3 id=\"theory-10-understanding-proc-and-sys\">10. Understanding <code>/proc</code> and <code>/sys</code></h3><p>Linux exposes significant runtime information through virtual filesystems.</p>\n<h4 id=\"theory-10-1-proc\">10.1 <code>/proc</code></h4><p><code>/proc</code> provides process and kernel information.</p>\n<p>Useful paths:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Path</th>\n<th>Information</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>/proc/cpuinfo</code></td>\n<td>CPU details</td>\n</tr>\n<tr>\n<td><code>/proc/meminfo</code></td>\n<td>Memory statistics</td>\n</tr>\n<tr>\n<td><code>/proc/loadavg</code></td>\n<td>Load averages</td>\n</tr>\n<tr>\n<td><code>/proc/uptime</code></td>\n<td>System uptime</td>\n</tr>\n<tr>\n<td><code>/proc/diskstats</code></td>\n<td>Block-device statistics</td>\n</tr>\n<tr>\n<td><code>/proc/net/dev</code></td>\n<td>Network interface counters</td>\n</tr>\n<tr>\n<td><code>/proc/pressure/</code></td>\n<td>Resource pressure metrics</td>\n</tr>\n<tr>\n<td><code>/proc/PID/status</code></td>\n<td>Process status</td>\n</tr>\n<tr>\n<td><code>/proc/PID/limits</code></td>\n<td>Process resource limits</td>\n</tr>\n</tbody></table>\n</div>\n<p>Examples:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /proc/loadavg\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /proc/pressure/cpu\n</code></pre></figure>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /proc/1234/status\n</code></pre></figure>\n<h4 id=\"theory-10-2-sys\">10.2 <code>/sys</code></h4><p><code>/sys</code> exposes kernel device and subsystem information.</p>\n<p>Useful locations:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>/sys/class/net/\n/sys/block/\n/sys/fs/cgroup/\n</code></pre></figure>\n<p>Examples:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /sys/class/net/eth0/operstate\n</code></pre></figure>\n<p>Replace <code>eth0</code> with the actual interface.</p>\n<p>For cgroup v2:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>cat /sys/fs/cgroup/memory.current\n</code></pre></figure>\n<p>The path shown refers to the cgroup mounted at that location. Individual systemd services usually have their own cgroup paths.</p>\n<h4 id=\"theory-10-3-why-these-matter\">10.3 Why these matter</h4><p>Tools such as <code>free</code>, <code>top</code>, <code>vmstat</code>, and system exporters often obtain metrics from kernel interfaces.</p>\n<p>Understanding these underlying sources helps you verify monitoring values rather than treating command output as a black box.</p>\n",
+      "headings": [
+        {
+          "id": "theory-10-understanding-proc-and-sys",
+          "label": "10. Understanding /proc and /sys",
+          "depth": 2
+        },
+        {
+          "id": "theory-10-1-proc",
+          "label": "10.1 /proc",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-2-sys",
+          "label": "10.2 /sys",
+          "depth": 3
+        },
+        {
+          "id": "theory-10-3-why-these-matter",
+          "label": "10.3 Why these matter",
+          "depth": 3
+        }
+      ]
+    },
+    "monitoring/masterclass/chapter-11": {
+      "markdown": "## 11. Production monitoring with Prometheus and Grafana\n\nManual Linux commands are useful for investigation, but production systems need automated metric collection, historical storage, queries, dashboards, and alerts.\n\nA common open-source stack is:\n\n- **Node Exporter:** Exposes Linux host metrics.\n- **Prometheus:** Scrapes and stores time-series metrics.\n- **Grafana:** Visualizes metrics and supports alerting workflows.\n- **Alertmanager:** Groups, routes, and manages alerts from Prometheus-style alerting systems.\n\n### 11.1 Monitoring architecture\n\n```\nEC2 Linux Server A\n   |\n   +-- Node Exporter :9100\n              |\n              |\nEC2 Linux Server B\n   |          |\n   +-- Node Exporter :9100\n              |\n              v\n        Prometheus\n        (scrapes metrics)\n              |\n        +-----+------+\n        |            |\n     Grafana     Alert rules\n        |            |\n    Dashboard    Alertmanager\n                     |\n                On-call team\n```\n\nNode Exporter's metrics endpoint should not be publicly exposed without appropriate network and authentication controls.\n\n### 11.2 Example Prometheus metrics\n\nNode Exporter can expose metrics such as:\n\n```\nnode_cpu_seconds_total\nnode_memory_MemAvailable_bytes\nnode_filesystem_avail_bytes\nnode_filesystem_size_bytes\nnode_disk_read_bytes_total\nnode_network_receive_bytes_total\n```\n\nMetrics have labels and may represent counters, gauges, histograms, or other types.\n\n### 11.3 PromQL examples\n\nCPU busy time ratio, averaged across CPUs:\n\n```\n100 * (\n  1 - avg by (instance) (\n    rate(node_cpu_seconds_total{mode=\"idle\"}[5m])\n  )\n)\n```\n\nApproximate memory utilization:\n\n```\n100 * (\n  1 -\n  node_memory_MemAvailable_bytes\n  /\n  node_memory_MemTotal_bytes\n)\n```\n\nRoot filesystem usage:\n\n```\n100 * (\n  1 -\n  node_filesystem_avail_bytes{mountpoint=\"/\"}\n  /\n  node_filesystem_size_bytes{mountpoint=\"/\"}\n)\n```\n\nUse the correct label selectors for your deployment; the examples assume relevant exporter metrics and compatible filesystem labels.\n\n### 11.4 Useful dashboards\n\nA Linux infrastructure dashboard commonly includes:\n\n| Dashboard area | Metrics                           |\n| -------------- | --------------------------------- |\n| Overview       | Availability, CPU, memory, disk   |\n| CPU            | Busy time, load, runnable tasks   |\n| Memory         | Available RAM, swap, PSI          |\n| Disk           | Capacity, IOPS, latency, errors   |\n| Network        | Throughput, drops, errors         |\n| Services       | Health, restarts, failures        |\n| Application    | Request rate, latency, error rate |\n\nDashboards should answer operational questions rather than simply display every available metric.",
+      "html": "<h3 id=\"theory-11-production-monitoring-with-prometheus-and-grafana\">11. Production monitoring with Prometheus and Grafana</h3><p>Manual Linux commands are useful for investigation, but production systems need automated metric collection, historical storage, queries, dashboards, and alerts.</p>\n<p>A common open-source stack is:</p>\n<ul>\n<li><strong>Node Exporter:</strong> Exposes Linux host metrics.</li>\n<li><strong>Prometheus:</strong> Scrapes and stores time-series metrics.</li>\n<li><strong>Grafana:</strong> Visualizes metrics and supports alerting workflows.</li>\n<li><strong>Alertmanager:</strong> Groups, routes, and manages alerts from Prometheus-style alerting systems.</li>\n</ul>\n<h4 id=\"theory-11-1-monitoring-architecture\">11.1 Monitoring architecture</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>EC2 Linux Server A\n   |\n   +-- Node Exporter :9100\n              |\n              |\nEC2 Linux Server B\n   |          |\n   +-- Node Exporter :9100\n              |\n              v\n        Prometheus\n        (scrapes metrics)\n              |\n        +-----+------+\n        |            |\n     Grafana     Alert rules\n        |            |\n    Dashboard    Alertmanager\n                     |\n                On-call team\n</code></pre></figure>\n<p>Node Exporter&#39;s metrics endpoint should not be publicly exposed without appropriate network and authentication controls.</p>\n<h4 id=\"theory-11-2-example-prometheus-metrics\">11.2 Example Prometheus metrics</h4><p>Node Exporter can expose metrics such as:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>node_cpu_seconds_total\nnode_memory_MemAvailable_bytes\nnode_filesystem_avail_bytes\nnode_filesystem_size_bytes\nnode_disk_read_bytes_total\nnode_network_receive_bytes_total\n</code></pre></figure>\n<p>Metrics have labels and may represent counters, gauges, histograms, or other types.</p>\n<h4 id=\"theory-11-3-promql-examples\">11.3 PromQL examples</h4><p>CPU busy time ratio, averaged across CPUs:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>100 * (\n  1 - avg by (instance) (\n    rate(node_cpu_seconds_total{mode=&quot;idle&quot;}[5m])\n  )\n)\n</code></pre></figure>\n<p>Approximate memory utilization:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>100 * (\n  1 -\n  node_memory_MemAvailable_bytes\n  /\n  node_memory_MemTotal_bytes\n)\n</code></pre></figure>\n<p>Root filesystem usage:</p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>100 * (\n  1 -\n  node_filesystem_avail_bytes{mountpoint=&quot;/&quot;}\n  /\n  node_filesystem_size_bytes{mountpoint=&quot;/&quot;}\n)\n</code></pre></figure>\n<p>Use the correct label selectors for your deployment; the examples assume relevant exporter metrics and compatible filesystem labels.</p>\n<h4 id=\"theory-11-4-useful-dashboards\">11.4 Useful dashboards</h4><p>A Linux infrastructure dashboard commonly includes:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Dashboard area</th>\n<th>Metrics</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Overview</td>\n<td>Availability, CPU, memory, disk</td>\n</tr>\n<tr>\n<td>CPU</td>\n<td>Busy time, load, runnable tasks</td>\n</tr>\n<tr>\n<td>Memory</td>\n<td>Available RAM, swap, PSI</td>\n</tr>\n<tr>\n<td>Disk</td>\n<td>Capacity, IOPS, latency, errors</td>\n</tr>\n<tr>\n<td>Network</td>\n<td>Throughput, drops, errors</td>\n</tr>\n<tr>\n<td>Services</td>\n<td>Health, restarts, failures</td>\n</tr>\n<tr>\n<td>Application</td>\n<td>Request rate, latency, error rate</td>\n</tr>\n</tbody></table>\n</div>\n<p>Dashboards should answer operational questions rather than simply display every available metric.</p>\n",
+      "headings": [
+        {
+          "id": "theory-11-production-monitoring-with-prometheus-and-grafana",
+          "label": "11. Production monitoring with Prometheus and Grafana",
+          "depth": 2
+        },
+        {
+          "id": "theory-11-1-monitoring-architecture",
+          "label": "11.1 Monitoring architecture",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-2-example-prometheus-metrics",
+          "label": "11.2 Example Prometheus metrics",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-3-promql-examples",
+          "label": "11.3 PromQL examples",
+          "depth": 3
+        },
+        {
+          "id": "theory-11-4-useful-dashboards",
+          "label": "11.4 Useful dashboards",
+          "depth": 3
+        }
+      ]
+    },
+    "monitoring/masterclass/chapter-12": {
+      "markdown": "## 12. AWS EC2 monitoring with CloudWatch\n\nCloudWatch is the AWS-native monitoring service used for infrastructure metrics, logs, dashboards, and alarms.\n\n### 12.1 Default EC2 metrics vs guest-level metrics\n\n| Metric                   | Standard EC2 metrics | CloudWatch Agent usually needed |\n| ------------------------ | -------------------- | ------------------------------- |\n| CPU utilization          | Yes                  | No                              |\n| Network in/out           | Yes                  | No                              |\n| EC2 status checks        | Yes                  | No                              |\n| Memory utilization       | No                   | Yes                             |\n| Filesystem disk usage    | No                   | Yes                             |\n| Swap usage               | No                   | Yes                             |\n| Guest OS process metrics | No                   | Agent or other instrumentation  |\n\nThe CloudWatch Agent must be installed, configured, and granted the necessary permissions to publish guest metrics.\n\n### 12.2 CloudWatch Agent architecture\n\n```\nLinux EC2\n   |\n   +-- CPU and memory metrics\n   +-- Filesystem metrics\n   +-- Selected logs\n   |\nCloudWatch Agent\n   |\n   v\nAmazon CloudWatch\n   |\n   +-- Metrics\n   +-- Logs\n   +-- Dashboards\n   +-- Alarms\n   |\nSNS / Incident management\n```\n\n### 12.3 Important CloudWatch metrics\n\nCommon EC2 metrics include:\n\n- `CPUUtilization`\n- `NetworkIn`\n- `NetworkOut`\n- `StatusCheckFailed`\n- `StatusCheckFailed_Instance`\n- `StatusCheckFailed_System`\n\nEBS monitoring provides additional volume-level metrics, depending on the EBS volume type and available metric set.\n\n### 12.4 AWS operational considerations\n\nWhen designing EC2 monitoring, account for:\n\n- Instance type and vCPU capacity.\n- EBS IOPS and throughput provisioning.\n- Network performance limits.\n- CloudWatch metric resolution.\n- Alarm evaluation periods.\n- Agent reliability.\n- CloudWatch ingestion, retention, and alarm costs.\n\nFor burstable instance families, CPU credit metrics are also relevant when diagnosing sustained performance limitations.",
+      "html": "<h3 id=\"theory-12-aws-ec2-monitoring-with-cloudwatch\">12. AWS EC2 monitoring with CloudWatch</h3><p>CloudWatch is the AWS-native monitoring service used for infrastructure metrics, logs, dashboards, and alarms.</p>\n<h4 id=\"theory-12-1-default-ec2-metrics-vs-guest-level-metrics\">12.1 Default EC2 metrics vs guest-level metrics</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Metric</th>\n<th>Standard EC2 metrics</th>\n<th>CloudWatch Agent usually needed</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>CPU utilization</td>\n<td>Yes</td>\n<td>No</td>\n</tr>\n<tr>\n<td>Network in/out</td>\n<td>Yes</td>\n<td>No</td>\n</tr>\n<tr>\n<td>EC2 status checks</td>\n<td>Yes</td>\n<td>No</td>\n</tr>\n<tr>\n<td>Memory utilization</td>\n<td>No</td>\n<td>Yes</td>\n</tr>\n<tr>\n<td>Filesystem disk usage</td>\n<td>No</td>\n<td>Yes</td>\n</tr>\n<tr>\n<td>Swap usage</td>\n<td>No</td>\n<td>Yes</td>\n</tr>\n<tr>\n<td>Guest OS process metrics</td>\n<td>No</td>\n<td>Agent or other instrumentation</td>\n</tr>\n</tbody></table>\n</div>\n<p>The CloudWatch Agent must be installed, configured, and granted the necessary permissions to publish guest metrics.</p>\n<h4 id=\"theory-12-2-cloudwatch-agent-architecture\">12.2 CloudWatch Agent architecture</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Linux EC2\n   |\n   +-- CPU and memory metrics\n   +-- Filesystem metrics\n   +-- Selected logs\n   |\nCloudWatch Agent\n   |\n   v\nAmazon CloudWatch\n   |\n   +-- Metrics\n   +-- Logs\n   +-- Dashboards\n   +-- Alarms\n   |\nSNS / Incident management\n</code></pre></figure>\n<h4 id=\"theory-12-3-important-cloudwatch-metrics\">12.3 Important CloudWatch metrics</h4><p>Common EC2 metrics include:</p>\n<ul>\n<li><code>CPUUtilization</code></li>\n<li><code>NetworkIn</code></li>\n<li><code>NetworkOut</code></li>\n<li><code>StatusCheckFailed</code></li>\n<li><code>StatusCheckFailed_Instance</code></li>\n<li><code>StatusCheckFailed_System</code></li>\n</ul>\n<p>EBS monitoring provides additional volume-level metrics, depending on the EBS volume type and available metric set.</p>\n<h4 id=\"theory-12-4-aws-operational-considerations\">12.4 AWS operational considerations</h4><p>When designing EC2 monitoring, account for:</p>\n<ul>\n<li>Instance type and vCPU capacity.</li>\n<li>EBS IOPS and throughput provisioning.</li>\n<li>Network performance limits.</li>\n<li>CloudWatch metric resolution.</li>\n<li>Alarm evaluation periods.</li>\n<li>Agent reliability.</li>\n<li>CloudWatch ingestion, retention, and alarm costs.</li>\n</ul>\n<p>For burstable instance families, CPU credit metrics are also relevant when diagnosing sustained performance limitations.</p>\n",
+      "headings": [
+        {
+          "id": "theory-12-aws-ec2-monitoring-with-cloudwatch",
+          "label": "12. AWS EC2 monitoring with CloudWatch",
+          "depth": 2
+        },
+        {
+          "id": "theory-12-1-default-ec2-metrics-vs-guest-level-metrics",
+          "label": "12.1 Default EC2 metrics vs guest-level metrics",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-2-cloudwatch-agent-architecture",
+          "label": "12.2 CloudWatch Agent architecture",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-3-important-cloudwatch-metrics",
+          "label": "12.3 Important CloudWatch metrics",
+          "depth": 3
+        },
+        {
+          "id": "theory-12-4-aws-operational-considerations",
+          "label": "12.4 AWS operational considerations",
+          "depth": 3
+        }
+      ]
+    },
+    "monitoring/masterclass/chapter-13": {
+      "markdown": "## 13. Alerting and SRE monitoring\n\nMonitoring becomes operationally useful when it supports actionable alerting.\n\nA poorly designed alerting system may generate thousands of notifications without helping engineers resolve incidents.\n\n### 13.1 Example alert severity\n\n| Severity      | Example                         | Response           |\n| ------------- | ------------------------------- | ------------------ |\n| Informational | Disk usage trending upward      | Capacity review    |\n| Warning       | Filesystem 85% full             | Investigate growth |\n| Critical      | Filesystem 98% full and growing | Immediate response |\n| Critical      | Application requests failing    | Incident response  |\n\nThese thresholds are illustrative. Appropriate values depend on workload and remaining time to failure.\n\n### 13.2 Golden signals\n\nGoogle SRE popularized four useful service monitoring signals:\n\n| Signal     | What it measures                                |\n| ---------- | ----------------------------------------------- |\n| Latency    | Time taken to serve requests                    |\n| Traffic    | Demand on the service                           |\n| Errors     | Failed operations                               |\n| Saturation | How close resources are to capacity constraints |\n\nFor application reliability, these often provide more direct evidence of user impact than CPU utilization alone.\n\n### 13.3 Example alert rule\n\n```\ngroups:\n  - name: linux-alerts\n    rules:\n      - alert: HighRootFilesystemUsage\n        expr: |\n          100 * (\n            1 -\n            node_filesystem_avail_bytes{mountpoint=\"/\"}\n            /\n            node_filesystem_size_bytes{mountpoint=\"/\"}\n          ) > 90\n        for: 10m\n        labels:\n          severity: warning\n        annotations:\n          summary: \"Root filesystem usage exceeds 90%\"\n```\n\nThis is an illustrative Prometheus rule. Production rules need suitable label selection, validation, and contextual thresholds.\n\n### 13.4 Avoid alert fatigue\n\nPrefer alerts that:\n\n- Identify a meaningful failure or risk.\n- Include the affected service and host.\n- Have a clear owner.\n- Include a troubleshooting runbook.\n- Are tested.\n- Avoid repeated duplicate notifications.\n\n**Alert on user impact and imminent resource exhaustion, not every transient fluctuation.**",
+      "html": "<h3 id=\"theory-13-alerting-and-sre-monitoring\">13. Alerting and SRE monitoring</h3><p>Monitoring becomes operationally useful when it supports actionable alerting.</p>\n<p>A poorly designed alerting system may generate thousands of notifications without helping engineers resolve incidents.</p>\n<h4 id=\"theory-13-1-example-alert-severity\">13.1 Example alert severity</h4><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Severity</th>\n<th>Example</th>\n<th>Response</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Informational</td>\n<td>Disk usage trending upward</td>\n<td>Capacity review</td>\n</tr>\n<tr>\n<td>Warning</td>\n<td>Filesystem 85% full</td>\n<td>Investigate growth</td>\n</tr>\n<tr>\n<td>Critical</td>\n<td>Filesystem 98% full and growing</td>\n<td>Immediate response</td>\n</tr>\n<tr>\n<td>Critical</td>\n<td>Application requests failing</td>\n<td>Incident response</td>\n</tr>\n</tbody></table>\n</div>\n<p>These thresholds are illustrative. Appropriate values depend on workload and remaining time to failure.</p>\n<h4 id=\"theory-13-2-golden-signals\">13.2 Golden signals</h4><p>Google SRE popularized four useful service monitoring signals:</p>\n<div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Signal</th>\n<th>What it measures</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Latency</td>\n<td>Time taken to serve requests</td>\n</tr>\n<tr>\n<td>Traffic</td>\n<td>Demand on the service</td>\n</tr>\n<tr>\n<td>Errors</td>\n<td>Failed operations</td>\n</tr>\n<tr>\n<td>Saturation</td>\n<td>How close resources are to capacity constraints</td>\n</tr>\n</tbody></table>\n</div>\n<p>For application reliability, these often provide more direct evidence of user impact than CPU utilization alone.</p>\n<h4 id=\"theory-13-3-example-alert-rule\">13.3 Example alert rule</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>groups:\n  - name: linux-alerts\n    rules:\n      - alert: HighRootFilesystemUsage\n        expr: |\n          100 * (\n            1 -\n            node_filesystem_avail_bytes{mountpoint=&quot;/&quot;}\n            /\n            node_filesystem_size_bytes{mountpoint=&quot;/&quot;}\n          ) &gt; 90\n        for: 10m\n        labels:\n          severity: warning\n        annotations:\n          summary: &quot;Root filesystem usage exceeds 90%&quot;\n</code></pre></figure>\n<p>This is an illustrative Prometheus rule. Production rules need suitable label selection, validation, and contextual thresholds.</p>\n<h4 id=\"theory-13-4-avoid-alert-fatigue\">13.4 Avoid alert fatigue</h4><p>Prefer alerts that:</p>\n<ul>\n<li>Identify a meaningful failure or risk.</li>\n<li>Include the affected service and host.</li>\n<li>Have a clear owner.</li>\n<li>Include a troubleshooting runbook.</li>\n<li>Are tested.</li>\n<li>Avoid repeated duplicate notifications.</li>\n</ul>\n<p><strong>Alert on user impact and imminent resource exhaustion, not every transient fluctuation.</strong></p>\n",
+      "headings": [
+        {
+          "id": "theory-13-alerting-and-sre-monitoring",
+          "label": "13. Alerting and SRE monitoring",
+          "depth": 2
+        },
+        {
+          "id": "theory-13-1-example-alert-severity",
+          "label": "13.1 Example alert severity",
+          "depth": 3
+        },
+        {
+          "id": "theory-13-2-golden-signals",
+          "label": "13.2 Golden signals",
+          "depth": 3
+        },
+        {
+          "id": "theory-13-3-example-alert-rule",
+          "label": "13.3 Example alert rule",
+          "depth": 3
+        },
+        {
+          "id": "theory-13-4-avoid-alert-fatigue",
+          "label": "13.4 Avoid alert fatigue",
+          "depth": 3
+        }
+      ]
+    },
+    "monitoring/masterclass/chapter-14": {
+      "markdown": "## 14. Production troubleshooting and root cause analysis\n\nHere are common incidents Linux and Cloud Engineers investigate.\n\n### Incident 1 — High CPU usage\n\n**Symptoms:** Slow HTTP responses and high CPU utilization.\n\n**Diagnostics:**\n\n```\nuptime\ntop\nmpstat -P ALL 1 5\npidstat -u 1 5\n```\n\n**Possible causes:** CPU-intensive application work, inefficient code, an unexpected process, excessive concurrency, or insufficient capacity.\n\n**Verification:** Compare CPU pressure and application latency before and after remediation.\n\n### Incident 2 — Memory exhaustion\n\n**Symptoms:** Application restarts and OOM messages.\n\n**Diagnostics:**\n\n```\nfree -h\nvmstat 1 5\ncat /proc/pressure/memory\nsudo journalctl -k -b | grep -Ei 'oom|out of memory'\n```\n\n**Possible causes:** Memory leak, excessive worker count, insufficient RAM, or cgroup memory limits.\n\n**Verification:** Confirm stable memory behavior under a representative workload.\n\n### Incident 3 — Disk full\n\n**Symptoms:** Applications fail to write files, logs stop appearing, or databases report storage errors.\n\n**Diagnostics:**\n\n```\ndf -h\ndf -i\nsudo du -x -h --max-depth=1 /var | sort -h\nsudo lsof +L1\n```\n\n**Possible causes:** Log growth, temporary data, backups, inode exhaustion, or deleted files still held open.\n\n**Verification:** Confirm sufficient free capacity and that growth is controlled.\n\n### Incident 4 — High disk latency\n\n**Symptoms:** Database queries and filesystem operations become slow.\n\n**Diagnostics:**\n\n```\niostat -xz 1 5\npidstat -d 1 5\nsudo journalctl -k -b -p warning\n```\n\n**Possible causes:** Excessive I/O, storage limits, inefficient queries, queueing, or filesystem/device errors.\n\n**Verification:** Measure improvement in I/O latency and affected application operations.\n\n### Incident 5 — Network connectivity failure\n\n**Symptoms:** A service works locally but is unavailable remotely.\n\n**Diagnostics:**\n\n```\nip addr\nip route\nsudo ss -lntp\ncurl -v http://127.0.0.1:8000/health\n```\n\n**Possible causes:** Incorrect binding address, firewall rules, missing routes, security groups, or upstream networking failures.\n\n**Verification:** Test from the actual client network path, not just localhost.\n\n### Incident 6 — EC2 CPU spikes after deployment\n\n**Symptoms:** Application latency increases immediately after a new release.\n\n**Investigation procedure:**\n\n1. Identify deployment time and version.\n2. Compare CPU and latency before and after deployment.\n3. Identify high-CPU processes.\n4. Check application logs and recent code changes.\n5. Determine whether the new version introduced inefficient behavior.\n6. Roll back when necessary.\n7. Verify metrics return to expected levels.\n8. Add a regression test or capacity control to prevent recurrence.\n\n### Root cause analysis template\n\n```\nIncident ID:\nDate and time:\nAffected services:\nCustomer impact:\n\nDetection:\nHow was the incident identified?\n\nTimeline:\nWhat happened and when?\n\nEvidence:\nRelevant metrics, logs, traces and changes.\n\nRoot cause:\nWhat technical condition caused the failure?\n\nContributing factors:\nWhat made the impact worse?\n\nRemediation:\nWhat restored normal service?\n\nPrevention:\nWhat changes will prevent recurrence?\n\nVerification:\nHow was recovery confirmed?\n```",
+      "html": "<h3 id=\"theory-14-production-troubleshooting-and-root-cause-analysis\">14. Production troubleshooting and root cause analysis</h3><p>Here are common incidents Linux and Cloud Engineers investigate.</p>\n<h4 id=\"theory-incident-1-high-cpu-usage\">Incident 1 — High CPU usage</h4><p><strong>Symptoms:</strong> Slow HTTP responses and high CPU utilization.</p>\n<p><strong>Diagnostics:</strong></p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>uptime\ntop\nmpstat -P ALL 1 5\npidstat -u 1 5\n</code></pre></figure>\n<p><strong>Possible causes:</strong> CPU-intensive application work, inefficient code, an unexpected process, excessive concurrency, or insufficient capacity.</p>\n<p><strong>Verification:</strong> Compare CPU pressure and application latency before and after remediation.</p>\n<h4 id=\"theory-incident-2-memory-exhaustion\">Incident 2 — Memory exhaustion</h4><p><strong>Symptoms:</strong> Application restarts and OOM messages.</p>\n<p><strong>Diagnostics:</strong></p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>free -h\nvmstat 1 5\ncat /proc/pressure/memory\nsudo journalctl -k -b | grep -Ei &#39;oom|out of memory&#39;\n</code></pre></figure>\n<p><strong>Possible causes:</strong> Memory leak, excessive worker count, insufficient RAM, or cgroup memory limits.</p>\n<p><strong>Verification:</strong> Confirm stable memory behavior under a representative workload.</p>\n<h4 id=\"theory-incident-3-disk-full\">Incident 3 — Disk full</h4><p><strong>Symptoms:</strong> Applications fail to write files, logs stop appearing, or databases report storage errors.</p>\n<p><strong>Diagnostics:</strong></p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>df -h\ndf -i\nsudo du -x -h --max-depth=1 /var | sort -h\nsudo lsof +L1\n</code></pre></figure>\n<p><strong>Possible causes:</strong> Log growth, temporary data, backups, inode exhaustion, or deleted files still held open.</p>\n<p><strong>Verification:</strong> Confirm sufficient free capacity and that growth is controlled.</p>\n<h4 id=\"theory-incident-4-high-disk-latency\">Incident 4 — High disk latency</h4><p><strong>Symptoms:</strong> Database queries and filesystem operations become slow.</p>\n<p><strong>Diagnostics:</strong></p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>iostat -xz 1 5\npidstat -d 1 5\nsudo journalctl -k -b -p warning\n</code></pre></figure>\n<p><strong>Possible causes:</strong> Excessive I/O, storage limits, inefficient queries, queueing, or filesystem/device errors.</p>\n<p><strong>Verification:</strong> Measure improvement in I/O latency and affected application operations.</p>\n<h4 id=\"theory-incident-5-network-connectivity-failure\">Incident 5 — Network connectivity failure</h4><p><strong>Symptoms:</strong> A service works locally but is unavailable remotely.</p>\n<p><strong>Diagnostics:</strong></p>\n<figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>ip addr\nip route\nsudo ss -lntp\ncurl -v http://127.0.0.1:8000/health\n</code></pre></figure>\n<p><strong>Possible causes:</strong> Incorrect binding address, firewall rules, missing routes, security groups, or upstream networking failures.</p>\n<p><strong>Verification:</strong> Test from the actual client network path, not just localhost.</p>\n<h4 id=\"theory-incident-6-ec2-cpu-spikes-after-deployment\">Incident 6 — EC2 CPU spikes after deployment</h4><p><strong>Symptoms:</strong> Application latency increases immediately after a new release.</p>\n<p><strong>Investigation procedure:</strong></p>\n<ol>\n<li>Identify deployment time and version.</li>\n<li>Compare CPU and latency before and after deployment.</li>\n<li>Identify high-CPU processes.</li>\n<li>Check application logs and recent code changes.</li>\n<li>Determine whether the new version introduced inefficient behavior.</li>\n<li>Roll back when necessary.</li>\n<li>Verify metrics return to expected levels.</li>\n<li>Add a regression test or capacity control to prevent recurrence.</li>\n</ol>\n<h4 id=\"theory-root-cause-analysis-template\">Root cause analysis template</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>Incident ID:\nDate and time:\nAffected services:\nCustomer impact:\n\nDetection:\nHow was the incident identified?\n\nTimeline:\nWhat happened and when?\n\nEvidence:\nRelevant metrics, logs, traces and changes.\n\nRoot cause:\nWhat technical condition caused the failure?\n\nContributing factors:\nWhat made the impact worse?\n\nRemediation:\nWhat restored normal service?\n\nPrevention:\nWhat changes will prevent recurrence?\n\nVerification:\nHow was recovery confirmed?\n</code></pre></figure>\n",
+      "headings": [
+        {
+          "id": "theory-14-production-troubleshooting-and-root-cause-analysis",
+          "label": "14. Production troubleshooting and root cause analysis",
+          "depth": 2
+        },
+        {
+          "id": "theory-incident-1-high-cpu-usage",
+          "label": "Incident 1 — High CPU usage",
+          "depth": 3
+        },
+        {
+          "id": "theory-incident-2-memory-exhaustion",
+          "label": "Incident 2 — Memory exhaustion",
+          "depth": 3
+        },
+        {
+          "id": "theory-incident-3-disk-full",
+          "label": "Incident 3 — Disk full",
+          "depth": 3
+        },
+        {
+          "id": "theory-incident-4-high-disk-latency",
+          "label": "Incident 4 — High disk latency",
+          "depth": 3
+        },
+        {
+          "id": "theory-incident-5-network-connectivity-failure",
+          "label": "Incident 5 — Network connectivity failure",
+          "depth": 3
+        },
+        {
+          "id": "theory-incident-6-ec2-cpu-spikes-after-deployment",
+          "label": "Incident 6 — EC2 CPU spikes after deployment",
+          "depth": 3
+        },
+        {
+          "id": "theory-root-cause-analysis-template",
+          "label": "Root cause analysis template",
+          "depth": 3
+        }
+      ]
+    },
+    "monitoring/masterclass/chapter-15": {
+      "markdown": "## 15. Interactive Linux monitoring dashboard practice\n\nThe following example uses **simulated metrics** to practice incident triage. It is not connected to a real server.\n\nChoose a scenario below. Compare utilization and HTTP latency, then check the suggested next measurement.",
+      "html": "<h3 id=\"theory-15-interactive-linux-monitoring-dashboard-practice\">15. Interactive Linux monitoring dashboard practice</h3><p>The following example uses <strong>simulated metrics</strong> to practice incident triage. It is not connected to a real server.</p>\n<p>Choose a scenario below. Compare utilization and HTTP latency, then check the suggested next measurement.</p>\n",
+      "headings": [
+        {
+          "id": "theory-15-interactive-linux-monitoring-dashboard-practice",
+          "label": "15. Interactive Linux monitoring dashboard practice",
+          "depth": 2
+        }
+      ]
+    },
+    "monitoring/masterclass/chapter-16": {
+      "markdown": "## 16. Hands-on monitoring labs\n\n\n### Lab 1 — CPU monitoring\n\n- Inspect uptime and load average\n- Use top and htop\n- Inspect individual CPUs with mpstat\n- Identify CPU-heavy processes using pidstat\n- Explain utilization vs saturation\n\n### Lab 2 — Memory and swap\n\n- Inspect memory using free\n- Read /proc/meminfo\n- Monitor memory with vmstat\n- Inspect swap usage\n- Investigate memory pressure and OOM events\n\n### Lab 3 — Disk capacity\n\n- Inspect filesystem usage using df\n- Inspect inode utilization\n- Identify large directories using du\n- Inspect block devices using lsblk\n- Investigate deleted-but-open files\n\n### Lab 4 — Disk performance\n\n- Use iostat for I/O metrics\n- Identify high-I/O processes\n- Inspect disk latency and queues\n- Inspect kernel storage errors\n- Document possible storage bottlenecks\n\n### Lab 5 — Process and service monitoring\n\n- List processes using ps\n- Find processes using pgrep\n- Inspect file descriptors\n- Inspect systemd service status\n- Create an application health check\n\n### Lab 6 — Network monitoring\n\n- Inspect interface errors\n- Analyze listening sockets using ss\n- Inspect routes and IP addresses\n- Test DNS and HTTP latency\n- Perform a controlled tcpdump capture\n\n### Lab 7 — Historical monitoring\n\n- Install and configure sysstat\n- Collect CPU history\n- Inspect memory history\n- Inspect disk and network statistics\n- Compare two periods of system activity\n\n### Lab 8 — Central monitoring\n\n- Understand Node Exporter metrics\n- Create PromQL CPU and memory queries\n- Design a Grafana infrastructure dashboard\n- Create an example alert rule\n- Document secure metric collection\n\n### Lab 9 — AWS EC2 monitoring\n\n- Inspect EC2 CPU metrics in CloudWatch\n- Identify required guest-level metrics\n- Review EBS performance metrics\n- Design a CloudWatch alarm\n- Document monitoring cost and retention\n\n### Lab 10 — Production incident response\n\n- Investigate a simulated CPU incident\n- Investigate memory pressure\n- Investigate a full filesystem\n- Diagnose slow application responses\n- Write a complete RCA report",
+      "html": "<h3 id=\"theory-16-hands-on-monitoring-labs\">16. Hands-on monitoring labs</h3><h4 id=\"theory-lab-1-cpu-monitoring\">Lab 1 — CPU monitoring</h4><ul>\n<li>Inspect uptime and load average</li>\n<li>Use top and htop</li>\n<li>Inspect individual CPUs with mpstat</li>\n<li>Identify CPU-heavy processes using pidstat</li>\n<li>Explain utilization vs saturation</li>\n</ul>\n<h4 id=\"theory-lab-2-memory-and-swap\">Lab 2 — Memory and swap</h4><ul>\n<li>Inspect memory using free</li>\n<li>Read /proc/meminfo</li>\n<li>Monitor memory with vmstat</li>\n<li>Inspect swap usage</li>\n<li>Investigate memory pressure and OOM events</li>\n</ul>\n<h4 id=\"theory-lab-3-disk-capacity\">Lab 3 — Disk capacity</h4><ul>\n<li>Inspect filesystem usage using df</li>\n<li>Inspect inode utilization</li>\n<li>Identify large directories using du</li>\n<li>Inspect block devices using lsblk</li>\n<li>Investigate deleted-but-open files</li>\n</ul>\n<h4 id=\"theory-lab-4-disk-performance\">Lab 4 — Disk performance</h4><ul>\n<li>Use iostat for I/O metrics</li>\n<li>Identify high-I/O processes</li>\n<li>Inspect disk latency and queues</li>\n<li>Inspect kernel storage errors</li>\n<li>Document possible storage bottlenecks</li>\n</ul>\n<h4 id=\"theory-lab-5-process-and-service-monitoring\">Lab 5 — Process and service monitoring</h4><ul>\n<li>List processes using ps</li>\n<li>Find processes using pgrep</li>\n<li>Inspect file descriptors</li>\n<li>Inspect systemd service status</li>\n<li>Create an application health check</li>\n</ul>\n<h4 id=\"theory-lab-6-network-monitoring\">Lab 6 — Network monitoring</h4><ul>\n<li>Inspect interface errors</li>\n<li>Analyze listening sockets using ss</li>\n<li>Inspect routes and IP addresses</li>\n<li>Test DNS and HTTP latency</li>\n<li>Perform a controlled tcpdump capture</li>\n</ul>\n<h4 id=\"theory-lab-7-historical-monitoring\">Lab 7 — Historical monitoring</h4><ul>\n<li>Install and configure sysstat</li>\n<li>Collect CPU history</li>\n<li>Inspect memory history</li>\n<li>Inspect disk and network statistics</li>\n<li>Compare two periods of system activity</li>\n</ul>\n<h4 id=\"theory-lab-8-central-monitoring\">Lab 8 — Central monitoring</h4><ul>\n<li>Understand Node Exporter metrics</li>\n<li>Create PromQL CPU and memory queries</li>\n<li>Design a Grafana infrastructure dashboard</li>\n<li>Create an example alert rule</li>\n<li>Document secure metric collection</li>\n</ul>\n<h4 id=\"theory-lab-9-aws-ec2-monitoring\">Lab 9 — AWS EC2 monitoring</h4><ul>\n<li>Inspect EC2 CPU metrics in CloudWatch</li>\n<li>Identify required guest-level metrics</li>\n<li>Review EBS performance metrics</li>\n<li>Design a CloudWatch alarm</li>\n<li>Document monitoring cost and retention</li>\n</ul>\n<h4 id=\"theory-lab-10-production-incident-response\">Lab 10 — Production incident response</h4><ul>\n<li>Investigate a simulated CPU incident</li>\n<li>Investigate memory pressure</li>\n<li>Investigate a full filesystem</li>\n<li>Diagnose slow application responses</li>\n<li>Write a complete RCA report</li>\n</ul>\n",
+      "headings": [
+        {
+          "id": "theory-16-hands-on-monitoring-labs",
+          "label": "16. Hands-on monitoring labs",
+          "depth": 2
+        },
+        {
+          "id": "theory-lab-1-cpu-monitoring",
+          "label": "Lab 1 — CPU monitoring",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-2-memory-and-swap",
+          "label": "Lab 2 — Memory and swap",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-3-disk-capacity",
+          "label": "Lab 3 — Disk capacity",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-4-disk-performance",
+          "label": "Lab 4 — Disk performance",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-5-process-and-service-monitoring",
+          "label": "Lab 5 — Process and service monitoring",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-6-network-monitoring",
+          "label": "Lab 6 — Network monitoring",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-7-historical-monitoring",
+          "label": "Lab 7 — Historical monitoring",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-8-central-monitoring",
+          "label": "Lab 8 — Central monitoring",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-9-aws-ec2-monitoring",
+          "label": "Lab 9 — AWS EC2 monitoring",
+          "depth": 3
+        },
+        {
+          "id": "theory-lab-10-production-incident-response",
+          "label": "Lab 10 — Production incident response",
+          "depth": 3
+        }
+      ]
+    },
+    "monitoring/masterclass/chapter-17": {
+      "markdown": "## 17. System monitoring interview questions\n\nUse these questions to review the preceding chapters.\n\n1. What is Linux system monitoring?\n\n2. What is the difference between monitoring and observability?\n\n3. What is load average?\n\n4. Does load average equal CPU utilization?\n\n5. What is the difference between top and htop?\n\n6. What is vmstat?\n\n7. What is the difference between free and available memory?\n\n8. What is swap?\n\n9. What is an OOM kill?\n\n10. What is the difference between df and du?\n\n11. What is inode exhaustion?\n\n12. What is iostat?\n\n13. What is IOPS?\n\n14. What is disk latency?\n\n15. What is pidstat?\n\n16. What is sar?\n\n17. What is Node Exporter?\n\n18. What is the difference between Prometheus and Grafana?\n\n19. Does CloudWatch collect EC2 memory utilization by default?\n\n20. What are the four golden signals?\n\n21. What is alert fatigue?\n\n22. How do you troubleshoot a slow Linux server?",
+      "html": "<h3 id=\"theory-17-system-monitoring-interview-questions\">17. System monitoring interview questions</h3><p>Use these questions to review the preceding chapters.</p>\n<ol>\n<li><p>What is Linux system monitoring?</p>\n</li>\n<li><p>What is the difference between monitoring and observability?</p>\n</li>\n<li><p>What is load average?</p>\n</li>\n<li><p>Does load average equal CPU utilization?</p>\n</li>\n<li><p>What is the difference between top and htop?</p>\n</li>\n<li><p>What is vmstat?</p>\n</li>\n<li><p>What is the difference between free and available memory?</p>\n</li>\n<li><p>What is swap?</p>\n</li>\n<li><p>What is an OOM kill?</p>\n</li>\n<li><p>What is the difference between df and du?</p>\n</li>\n<li><p>What is inode exhaustion?</p>\n</li>\n<li><p>What is iostat?</p>\n</li>\n<li><p>What is IOPS?</p>\n</li>\n<li><p>What is disk latency?</p>\n</li>\n<li><p>What is pidstat?</p>\n</li>\n<li><p>What is sar?</p>\n</li>\n<li><p>What is Node Exporter?</p>\n</li>\n<li><p>What is the difference between Prometheus and Grafana?</p>\n</li>\n<li><p>Does CloudWatch collect EC2 memory utilization by default?</p>\n</li>\n<li><p>What are the four golden signals?</p>\n</li>\n<li><p>What is alert fatigue?</p>\n</li>\n<li><p>How do you troubleshoot a slow Linux server?</p>\n</li>\n</ol>\n",
+      "headings": [
+        {
+          "id": "theory-17-system-monitoring-interview-questions",
+          "label": "17. System monitoring interview questions",
+          "depth": 2
+        }
+      ]
+    },
+    "monitoring/masterclass/chapter-18": {
+      "markdown": "## 18. Essential command reference\n\n| Category               | Commands                                                           |\n| ---------------------- | ------------------------------------------------------------------ |\n| System overview        | `uptime`, `hostnamectl`                                            |\n| CPU                    | `top`, `htop`, `mpstat`                                            |\n| Per-process CPU        | `pidstat -u`                                                       |\n| Memory                 | `free -h`, `vmstat`, `/proc/meminfo`                               |\n| Swap                   | `swapon --show`                                                    |\n| Resource pressure      | `/proc/pressure/cpu`, `/proc/pressure/memory`, `/proc/pressure/io` |\n| Filesystem capacity    | `df -h`, `df -i`                                                   |\n| Directory sizes        | `du -sh`, `du --max-depth`                                         |\n| Block devices          | `lsblk`                                                            |\n| Disk performance       | `iostat -xz`                                                       |\n| Per-process I/O        | `pidstat -d`, `iotop`                                              |\n| Processes              | `ps`, `pgrep`, `pstree`, `lsof`                                    |\n| Network interfaces     | `ip -s link`                                                       |\n| Network sockets        | `ss -tulnp`, `ss -s`                                               |\n| DNS and connectivity   | `dig`, `ping`, `curl`                                              |\n| Packet inspection      | `tcpdump`                                                          |\n| Services               | `systemctl`, `journalctl`                                          |\n| Historical performance | `sar`                                                              |\n| EC2 infrastructure     | CloudWatch metrics and alarms                                      |",
+      "html": "<h3 id=\"theory-18-essential-command-reference\">18. Essential command reference</h3><div class=\"theory-table\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>\n<thead>\n<tr>\n<th>Category</th>\n<th>Commands</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>System overview</td>\n<td><code>uptime</code>, <code>hostnamectl</code></td>\n</tr>\n<tr>\n<td>CPU</td>\n<td><code>top</code>, <code>htop</code>, <code>mpstat</code></td>\n</tr>\n<tr>\n<td>Per-process CPU</td>\n<td><code>pidstat -u</code></td>\n</tr>\n<tr>\n<td>Memory</td>\n<td><code>free -h</code>, <code>vmstat</code>, <code>/proc/meminfo</code></td>\n</tr>\n<tr>\n<td>Swap</td>\n<td><code>swapon --show</code></td>\n</tr>\n<tr>\n<td>Resource pressure</td>\n<td><code>/proc/pressure/cpu</code>, <code>/proc/pressure/memory</code>, <code>/proc/pressure/io</code></td>\n</tr>\n<tr>\n<td>Filesystem capacity</td>\n<td><code>df -h</code>, <code>df -i</code></td>\n</tr>\n<tr>\n<td>Directory sizes</td>\n<td><code>du -sh</code>, <code>du --max-depth</code></td>\n</tr>\n<tr>\n<td>Block devices</td>\n<td><code>lsblk</code></td>\n</tr>\n<tr>\n<td>Disk performance</td>\n<td><code>iostat -xz</code></td>\n</tr>\n<tr>\n<td>Per-process I/O</td>\n<td><code>pidstat -d</code>, <code>iotop</code></td>\n</tr>\n<tr>\n<td>Processes</td>\n<td><code>ps</code>, <code>pgrep</code>, <code>pstree</code>, <code>lsof</code></td>\n</tr>\n<tr>\n<td>Network interfaces</td>\n<td><code>ip -s link</code></td>\n</tr>\n<tr>\n<td>Network sockets</td>\n<td><code>ss -tulnp</code>, <code>ss -s</code></td>\n</tr>\n<tr>\n<td>DNS and connectivity</td>\n<td><code>dig</code>, <code>ping</code>, <code>curl</code></td>\n</tr>\n<tr>\n<td>Packet inspection</td>\n<td><code>tcpdump</code></td>\n</tr>\n<tr>\n<td>Services</td>\n<td><code>systemctl</code>, <code>journalctl</code></td>\n</tr>\n<tr>\n<td>Historical performance</td>\n<td><code>sar</code></td>\n</tr>\n<tr>\n<td>EC2 infrastructure</td>\n<td>CloudWatch metrics and alarms</td>\n</tr>\n</tbody></table>\n</div>\n",
+      "headings": [
+        {
+          "id": "theory-18-essential-command-reference",
+          "label": "18. Essential command reference",
+          "depth": 2
+        }
+      ]
+    },
+    "monitoring/masterclass/chapter-19": {
+      "markdown": "## 19. Final capstone — Build a production monitoring system on AWS\n\n### Project goal\n\nDeploy a Python application on an EC2 instance and implement a complete monitoring workflow.\n\n### Architecture\n\n```\n                       Application users\n                               |\n                             HTTPS\n                               |\n                        AWS Load Balancer\n                               |\n                           EC2 Linux\n                               |\n               +---------------+---------------+\n               |               |               |\n          Node Exporter   Application     CloudWatch Agent\n               |            Metrics            |\n               |               |               +--> CloudWatch\n               +-------+-------+\n                       |\n                   Prometheus\n                       |\n              +--------+--------+\n              |                 |\n           Grafana          Alertmanager\n              |                 |\n          Dashboards       Notifications\n                                |\n                         On-call engineer\n                                |\n                        Incident runbook\n```\n\n### Required tasks\n\n1. Deploy a test Python application on EC2.\n2. Measure CPU, RAM, disk capacity, disk latency, and network activity using Linux commands.\n3. Set up Node Exporter with restricted network access.\n4. Configure Prometheus to scrape metrics.\n5. Create a Grafana dashboard for host and application health.\n6. Define alerts for application downtime and critical capacity conditions.\n7. Configure CloudWatch monitoring for relevant AWS infrastructure metrics.\n8. Simulate high CPU usage on a disposable instance.\n9. Simulate an application outage.\n10. Investigate the failure using metrics and logs.\n11. Document root cause, remediation, and prevention.\n\n### Success criteria\n\nThe monitoring environment should demonstrate that you can identify an unhealthy server, determine whether the problem affects users, locate the most likely bottleneck, access historical evidence, and confirm recovery.\n\nFor an advanced version, automate monitoring installation using Ansible or Terraform and manage dashboard and alert definitions as code.\n\n**Key engineering principle:** Monitoring is not about collecting every possible metric. It is about collecting reliable evidence that enables fast detection, accurate diagnosis, and measurable recovery.\n\n**Next module: Module 19 — Linux Troubleshooting & Incident Management** — A systematic approach to boot failures, service outages, high CPU, memory leaks, network failures, disk problems, kernel errors, root cause analysis, and production incident runbooks.",
+      "html": "<h3 id=\"theory-19-final-capstone-build-a-production-monitoring-system-on-aws\">19. Final capstone — Build a production monitoring system on AWS</h3><h4 id=\"theory-project-goal\">Project goal</h4><p>Deploy a Python application on an EC2 instance and implement a complete monitoring workflow.</p>\n<h4 id=\"theory-architecture\">Architecture</h4><figure class=\"theory-code\"><div class=\"theory-code__bar\"><span>text</span><button type=\"button\" data-copy-theory>Copy</button></div><pre tabindex=\"0\"><code>                       Application users\n                               |\n                             HTTPS\n                               |\n                        AWS Load Balancer\n                               |\n                           EC2 Linux\n                               |\n               +---------------+---------------+\n               |               |               |\n          Node Exporter   Application     CloudWatch Agent\n               |            Metrics            |\n               |               |               +--&gt; CloudWatch\n               +-------+-------+\n                       |\n                   Prometheus\n                       |\n              +--------+--------+\n              |                 |\n           Grafana          Alertmanager\n              |                 |\n          Dashboards       Notifications\n                                |\n                         On-call engineer\n                                |\n                        Incident runbook\n</code></pre></figure>\n<h4 id=\"theory-required-tasks\">Required tasks</h4><ol>\n<li>Deploy a test Python application on EC2.</li>\n<li>Measure CPU, RAM, disk capacity, disk latency, and network activity using Linux commands.</li>\n<li>Set up Node Exporter with restricted network access.</li>\n<li>Configure Prometheus to scrape metrics.</li>\n<li>Create a Grafana dashboard for host and application health.</li>\n<li>Define alerts for application downtime and critical capacity conditions.</li>\n<li>Configure CloudWatch monitoring for relevant AWS infrastructure metrics.</li>\n<li>Simulate high CPU usage on a disposable instance.</li>\n<li>Simulate an application outage.</li>\n<li>Investigate the failure using metrics and logs.</li>\n<li>Document root cause, remediation, and prevention.</li>\n</ol>\n<h4 id=\"theory-success-criteria\">Success criteria</h4><p>The monitoring environment should demonstrate that you can identify an unhealthy server, determine whether the problem affects users, locate the most likely bottleneck, access historical evidence, and confirm recovery.</p>\n<p>For an advanced version, automate monitoring installation using Ansible or Terraform and manage dashboard and alert definitions as code.</p>\n<p><strong>Key engineering principle:</strong> Monitoring is not about collecting every possible metric. It is about collecting reliable evidence that enables fast detection, accurate diagnosis, and measurable recovery.</p>\n<p><strong>Next module: Module 19 — Linux Troubleshooting &amp; Incident Management</strong> — A systematic approach to boot failures, service outages, high CPU, memory leaks, network failures, disk problems, kernel errors, root cause analysis, and production incident runbooks.</p>\n",
+      "headings": [
+        {
+          "id": "theory-19-final-capstone-build-a-production-monitoring-system-on-aws",
+          "label": "19. Final capstone — Build a production monitoring system on AWS",
+          "depth": 2
+        },
+        {
+          "id": "theory-project-goal",
+          "label": "Project goal",
+          "depth": 3
+        },
+        {
+          "id": "theory-architecture",
+          "label": "Architecture",
+          "depth": 3
+        },
+        {
+          "id": "theory-required-tasks",
+          "label": "Required tasks",
+          "depth": 3
+        },
+        {
+          "id": "theory-success-criteria",
+          "label": "Success criteria",
+          "depth": 3
+        }
+      ]
+    }
+  }
+}

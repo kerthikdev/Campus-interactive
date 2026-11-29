@@ -1,0 +1,30 @@
+const pages = {
+  "scheduling/masterclass/overview": ["Turn a schedule into a verified run","A scheduler starts the job, which records a result for review.","file|Schedule","proc|Job","log|Run result"],
+  "scheduling/masterclass/objectives": ["Compare scheduling mechanisms","Choose recurring, one-time or service-based activation according to the task.","service|Cron","service|atd","file|systemd timer"],
+  "scheduling/masterclass/chapter-1": ["Separate trigger from execution","The trigger chooses when a command starts. The job itself determines success or failure.","file|Time condition","proc|Command","log|Exit result"],
+  "scheduling/masterclass/chapter-2": ["Follow a crontab entry","Cron evaluates the time fields and invokes the remaining command in its configured environment.","file|Crontab entry","service|Cron daemon","proc|Command"],
+  "scheduling/masterclass/chapter-3": ["Build a cron expression","Compare the minute, hour, day-of-month, month and weekday fields with the intended schedule.","file|Minute and hour","file|Day and month","file|Weekday","monitor|Matching times"],
+  "scheduling/masterclass/chapter-4": ["Queue a one-time job","at schedules one invocation and atq displays queued jobs.","shell|at","queue|Pending job","proc|One execution"],
+  "scheduling/masterclass/chapter-5": ["Run eligible overdue tasks","Anacron checks when a periodic job last ran and can run it after downtime.","file|Last-run timestamp","service|Anacron","proc|Overdue job"],
+  "scheduling/masterclass/chapter-6": ["Activate a service with a timer","A systemd timer triggers its service. Persistent calendar timers can catch up after downtime.","file|Timer unit","service|Service unit","log|Run journal"],
+  "scheduling/masterclass/chapter-7": ["Express execution dependencies","Model required units and ordering so prerequisites can be ready before the job runs.","service|Prerequisite","file|Ordering rules","proc|Dependent job"],
+  "scheduling/masterclass/chapter-8": ["Keep two runs from overlapping","A lock lets the job enforce one active execution at a time.","proc|First run","auth|Lock","proc|Second run waits or exits"],
+  "scheduling/masterclass/chapter-9": ["Handle failed runs deliberately","A failed exit status can trigger a bounded retry or a notification.","proc|Job attempt","log|Failure status","monitor|Retry or alert"],
+  "scheduling/masterclass/chapter-10": ["Trace a scheduled run","Capture the job output and review the result at the expected time.","proc|Scheduled job","log|Recorded output","monitor|Run status"],
+  "scheduling/masterclass/chapter-11": ["Inspect cron’s execution context","Check which account, environment and command path the scheduler uses.","user|Job account","file|Environment","proc|Command path"],
+  "scheduling/masterclass/chapter-12": ["Schedule EC2 maintenance","Run the maintenance task with the intended scheduler and inspect its result.","file|Maintenance schedule","server|EC2 target","log|Run evidence"],
+  "scheduling/masterclass/chapter-13": ["Diagnose a missed job","Compare the schedule with the job environment and scheduler logs.","file|Expected schedule","proc|Execution environment","log|Scheduler evidence"],
+  "scheduling/masterclass/chapter-14": ["Prove a scheduled lab job ran","Schedule the lab job and check the output at the expected time.","file|Lab schedule","proc|Lab job","log|Expected output"],
+  "scheduling/masterclass/chapter-15": ["Review scheduling choices","Review recurrence, missed runs and one-time jobs before the interview questions.","file|Recurrence","log|Missed run","queue|One-time job"],
+  "scheduling/masterclass/chapter-16": ["Choose a scheduling inspection tool","Inspect a crontab, queued at jobs, or systemd timers with the matching command.","shell|crontab -l","shell|atq","shell|systemctl list-timers"],
+  "scheduling/masterclass/chapter-17": ["Build a reliable scheduled workflow","Connect the trigger, job safeguards and observable outcome.","file|Trigger","auth|Job safeguards","proc|Execution","monitor|Monitored outcome"],
+  "scheduling/overview": ["Know what starts the job","Decide if the work needs a recurring or one-time schedule.","file|Job definition","service|Scheduler","proc|Execution"],
+  "scheduling/crontab": ["Edit and inspect a user crontab","Edit the user’s recurring schedule and list it to confirm the entry.","shell|crontab -e","file|User schedule","shell|crontab -l"],
+  "scheduling/cron-schedules": ["Read field positions","Read the five cron time fields before interpreting the command.","file|Minute and hour","file|Month day and month","file|Weekday","proc|Job command"],
+  "scheduling/at": ["Check the pending at job","The job appears in the queue before its scheduled one-time run.","shell|atq","queue|Pending job","log|Execution result"],
+  "scheduling/systemd-timers": ["Check the timer and service","Inspect the timer’s next run and the associated service’s journal.","shell|systemctl list-timers","service|Triggered service","log|Journal"],
+  "scheduling/recap": ["Compare the three schedules","Review recurring cron, one-time at and systemd timer activation.","file|Recurring cron","queue|One-time at","service|Timer and service"],
+};
+
+export const schedulingDiagrams = Object.fromEntries(Object.entries(pages).map(([route, [title, caption, ...nodes]]) =>
+  [route, { title, caption, nodes }]));
