@@ -1,5 +1,6 @@
 import { icon } from './icons.js';
 import './theory.css';
+import { readStudy, startStudy, studyEntry, studyKey, studyStatus } from './theory-study.js';
 
 export function createTheoryReader({ modules, root, store, title, description, libraryHref, libraryLabel = 'All DevOps theory', courseHref, loadModule, loadSearch, workspace = false, autoRead = true, mountPage, sectionNavigation = false }) {
   const cache = new Map();
@@ -29,10 +30,52 @@ export function createTheoryReader({ modules, root, store, title, description, l
       .find(topic => !seen.has(topic.route) && !(sectionNavigation && /\/masterclass\/(?:overview|objectives)$/.test(topic.route))) : null) ?? firstOf(module);
   let searchIndex;
 
-  function topicLinks(items, current, seen) {
+  let studyFilter = 'All';
+  const studySymbols = { New: '○', 'Quick look': '◔', Studied: '●', Read: '✓' };
+  function automaticReads() {
+    const value = store.get('theory-study-auto-read', []);
+    return new Set(Array.isArray(value) ? value : []);
+  }
+
+  function refreshStudy(box) {
+    if (!sectionNavigation) return;
+    const records = readStudy(store);
+    const read = readIds();
+    const automatic = automaticReads();
+    const state = topic => {
+      const saved = read.has(topic.route);
+      const status = studyStatus(records[topic.route], topic.minutes, saved && !automatic.has(topic.route));
+      return saved && status === 'New' ? 'Quick look' : status;
+    };
+    for (const pill of box.querySelectorAll('[data-study-route]')) {
+      const topic = savedPosition(pill.dataset.studyRoute);
+      if (!topic) continue;
+      const status = state(topic);
+      const seconds = Math.floor(studyEntry(records[topic.route]).ms / 1000);
+      const time = seconds < 60 ? seconds + ' seconds' : Math.floor(seconds / 60) + ' minutes ' + seconds % 60 + ' seconds';
+      pill.dataset.studyStatus = status;
+      pill.textContent = studySymbols[status] + ' ' + status;
+      const row = pill.closest('a');
+      row.setAttribute('aria-label', row.querySelector('.theory-study-title').textContent + ', ' + status + ', ' + time);
+      row.querySelector('.theory-study-time').textContent = time + ' active reading';
+      pill.closest('li').hidden = studyFilter !== 'All' && status !== studyFilter && !row.hasAttribute('aria-current');
+    }
+    for (const summary of box.querySelectorAll('[data-theory-module], [data-level-progress]')) {
+      const id = summary.dataset.theoryModule ?? summary.closest('[data-theory-section]')?.dataset.theorySection;
+      const module = modules.find(item => item.id === id);
+      if (!module) continue;
+      const level = summary.closest('[data-theory-level]')?.dataset.theoryLevel;
+      const items = module.parts.flatMap(part => part.topics.map(topic => /^overview$/i.test(topic.title)
+        ? { ...topic, title: part.title + ' overview' } : topic)).filter(topic => !level || levelOf(topic) === level);
+      const done = items.filter(topic => ['Studied', 'Read'].includes(state(topic))).length;
+      summary.textContent = (done === items.length && done ? '● ' : '') + done + '/' + items.length + ' studied';
+    }
+    for (const filter of box.querySelectorAll('[data-study-filter]')) filter.value = studyFilter;
+  }
+
+  function topicLinks(items, current) {
     return items.map(topic => `<li><a href="${address(topic)}"${topic.route === current?.route ? ' aria-current="page"' : ''}>
-      <span data-theory-tick="${topic.route}" class="theory-tick" aria-label="${seen.has(topic.route) ? 'Read' : 'Unread'}">${seen.has(topic.route) ? '✓' : '○'}</span>
-      <span>${esc(topic.title)}</span></a></li>`).join('');
+      <span class="theory-study-name"><span class="theory-study-title">${esc(topic.title)}</span> <span class="theory-study-pill" data-study-route="${esc(topic.route)}"></span></span><small class="theory-study-time" aria-hidden="true"></small></a></li>`).join('');
   }
 
   function levelOf(topic) {
@@ -42,14 +85,23 @@ export function createTheoryReader({ modules, root, store, title, description, l
     return 'Core';
   }
 
-  function levelLinks(module, current, seen) {
+  function readingLevels(module) {
     const items = module.parts.flatMap(part => part.topics.map(topic => /^overview$/i.test(topic.title)
       ? { ...topic, title: part.title + ' overview' } : topic));
-    const selected = items.find(topic => topic.route === current?.route);
-    const open = selected ? levelOf(selected) : 'Basics';
-    const levels = ['Basics', 'Core', 'Advanced'].map(name => ({
+    return ['Basics', 'Core', 'Advanced'].map(name => ({
       name, group: items.filter(topic => levelOf(topic) === name),
     })).filter(({ group }) => group.length);
+  }
+
+  function adjacentTopic(topic, offset) {
+    if (!sectionNavigation) return allTopics[routes.get(topic.route) + offset];
+    const sequence = readingLevels(topic.module).flatMap(({ group }) => group);
+    return sequence[sequence.findIndex(item => item.route === topic.route) + offset];
+  }
+
+  function levelLinks(module, current, seen) {
+    const levels = readingLevels(module);
+    const open = levels.find(({ group }) => group.some(topic => topic.route === current?.route))?.name ?? 'Basics';
     const active = levels.find(({ name }) => name === open)?.name ?? levels[0]?.name;
     return `<div class="theory-level-picker" role="group" aria-label="Reading level">
       ${levels.map(({ name, group }) => {
@@ -58,7 +110,7 @@ export function createTheoryReader({ modules, root, store, title, description, l
           <strong>${name}</strong><span data-level-progress>${levelProgressText(done, group.length)}</span></button>`;
       }).join('')}</div>
       ${levels.map(({ name, group }) => `<ul class="theory-level-topics" data-theory-topics="${name}" aria-label="${name} topics"${name === active ? '' : ' hidden'}>
-        ${topicLinks(group, current, seen)}</ul>`).join('')}`;
+        ${topicLinks(group, current)}</ul>`).join('')}`;
   }
 
   function levelProgressText(done, total) {
@@ -91,11 +143,21 @@ export function createTheoryReader({ modules, root, store, title, description, l
         if (other !== details) other.open = false;
       }
       if (!list.childElementCount) list.innerHTML = levelLinks(moduleById.get(id), topic, readIds());
+      refreshStudy(box);
     }, { capture: true, signal });
   }
 
   function tree(current, seen) {
     return `<nav class="theory-tree" aria-label="Theory modules"><a class="theory-tree__home" href="${root}">All modules</a>
+    ${sectionNavigation ? `<details class="theory-study-tools">
+      <summary>Study filters &amp; legend</summary>
+      <ul class="theory-study-legend" aria-label="Study status legend">
+        ${Object.entries(studySymbols).map(([status, symbol]) => `<li><span class="theory-study-pill" data-study-status="${status}">${symbol} ${status}</span></li>`).join('')}
+      </ul>
+      <label>Show <select data-study-filter><option>All</option><option>New</option><option>Quick look</option></select></label>
+      <p>Study time is saved in this browser.</p>
+      <button class="btn btn--sm" type="button" data-study-reset>Reset study time</button>
+    </details>` : ''}
     ${modules.map((module) => `<details${module === current?.module ? ' open' : ''}${sectionNavigation ? ` data-theory-section="${module.id}"` : ''}>
       <summary><span>${String(module.number).padStart(2, '0')}. ${esc(module.title)}</span>
       <span class="theory-tree__count" data-theory-module="${module.id}">${byModule(module, seen)}/${module.topics}</span></summary>
@@ -177,7 +239,6 @@ export function createTheoryReader({ modules, root, store, title, description, l
   }
 
   function reader(topic, body, finish, notes) {
-    const index = routes.get(topic.route);
     return `<div class="theory-layout${workspace ? ' theory-layout--workspace' : ''}">
       <aside class="card theory-desktop-contents"${workspace ? ' tabindex="0" aria-label="Theory contents"' : ''}>${tree(topic, finish)}</aside>
       ${workspace && !sectionNavigation ? `<div class="theory-compact">
@@ -196,7 +257,7 @@ export function createTheoryReader({ modules, root, store, title, description, l
           <div class="theory-reading__meta"><span>${topic.minutes} min read</span>
             ${workspace ? `<span>Topic ${topic.part.topics.findIndex(item => item.route === topic.route) + 1} of ${topic.part.topics.length}</span>` : ''}
             <span id="theory-status" role="status">${finish.has(topic.route) ? '✓ Read' : 'In progress'}</span>
-            ${workspace ? `<button type="button" class="btn btn--sm" data-mark-theory ${finish.has(topic.route) ? 'hidden' : ''}>Mark as read</button>` : ''}</div>
+            ${workspace ? `<button type="button" class="btn btn--sm" data-mark-theory ${finish.has(topic.route) && !automaticReads().has(topic.route) ? 'hidden' : ''}>Mark as read</button>` : ''}</div>
           ${topic.module.practice ? `<nav class="theory-practice-actions" aria-label="Hands-on practice">
             <a class="btn btn--sm btn--primary" href="${esc(topic.module.practice.labHref)}">Start guided lab</a>
             <a class="btn btn--sm" href="${esc(topic.module.practice.projectHref)}" aria-label="Open project: ${esc(topic.module.practice.projectTitle)}">Open project</a>
@@ -211,8 +272,8 @@ export function createTheoryReader({ modules, root, store, title, description, l
         </nav>` : ''}
         ${workspace ? `<div class="theory-phone">${takeawayCard(notes)}</div>` : ''}
         <nav class="theory-pager" aria-label="Next and previous theory topics">
-          ${changePage(allTopics[index - 1], '← Previous', 'prev')}
-          ${changePage(allTopics[index + 1], 'Next →', 'next')}
+          ${changePage(adjacentTopic(topic, -1), '← Previous', 'prev')}
+          ${changePage(adjacentTopic(topic, 1), 'Next →', 'next')}
         </nav>
         ${workspace ? `<div class="theory-narrow-links">${links(topic.module)}</div></div>` : ''}
       </article>
@@ -263,13 +324,19 @@ export function createTheoryReader({ modules, root, store, title, description, l
     return { input, results };
   }
 
-  function markRead(box, topic) {
+  function markRead(box, topic, manual = false) {
+    if (sectionNavigation) {
+      const automatic = automaticReads();
+      if (manual) automatic.delete(topic.route);
+      else if (!readIds().has(topic.route)) automatic.add(topic.route);
+      store.set('theory-study-auto-read', [...automatic]);
+    }
     const seen = readIds();
     seen.add(topic.route);
     const persisted = store.get('theory-read', []);
     store.set('theory-read', [...new Set([...(Array.isArray(persisted) ? persisted : []), topic.route])]);
     const markButton = box.querySelector('[data-mark-theory]');
-    if (markButton) {
+    if (markButton && (!sectionNavigation || manual)) {
       if (document.activeElement === markButton) box.querySelector('#theory-topic-title').focus({ preventScroll: true });
       markButton.hidden = true;
     }
@@ -289,6 +356,7 @@ export function createTheoryReader({ modules, root, store, title, description, l
     box.querySelectorAll('[data-theory-module]').forEach(count => {
       if (count.dataset.theoryModule === topic.module.id) count.textContent = byModule(topic.module, seen) + '/' + topic.module.topics;
     });
+    refreshStudy(box);
   }
 
   function trackReading(box, topic, signal) {
@@ -357,7 +425,7 @@ export function createTheoryReader({ modules, root, store, title, description, l
     let completed = readIds().has(topic.route);
     article.querySelector('[data-mark-theory]').addEventListener('click', () => {
       completed = true;
-      markRead(box, topic);
+      markRead(box, topic, true);
     }, { signal });
     let ready = false;
     let active;
@@ -561,6 +629,10 @@ export function createTheoryReader({ modules, root, store, title, description, l
         refresh();
       }
       if (workspace) jump = connectWorkspace(box, topic, signal);
+      if (sectionNavigation) startStudy({
+        store, topic, marker: box.querySelector('.theory-end'), signal,
+        refresh: () => { if (!signal.aborted) refreshStudy(box); },
+      });
       if (sectionNavigation && new URLSearchParams(location.hash.split('?')[1]).has('contents')) {
         drawer.showModal();
       }
@@ -568,6 +640,23 @@ export function createTheoryReader({ modules, root, store, title, description, l
     }
 
     connectSectionTree(box, topic, signal);
+    if (sectionNavigation) {
+      refreshStudy(box);
+      box.addEventListener('change', event => {
+        if (!event.target.matches('[data-study-filter]')) return;
+        studyFilter = event.target.value;
+        refreshStudy(box);
+      }, { signal });
+      box.addEventListener('click', event => {
+        if (!event.target.closest('[data-study-reset]') || !confirm('Reset study time? Read progress will be kept.')) return;
+        const reset = () => { store.set(studyKey + '-reset', Date.now()); store.set(studyKey, {}); refreshStudy(box); };
+        if (navigator.locks) navigator.locks.request('lx:theory-study', reset);
+        else reset();
+      }, { signal });
+      window.addEventListener('storage', event => {
+        if (event.key === 'lx:' + studyKey || event.key === 'lx:theory-read') refreshStudy(box);
+      }, { signal });
+    }
 
     // Hash navigation owns the route. In-page controls never replace it.
     box.addEventListener('click', async (event) => {
@@ -607,10 +696,10 @@ export function createTheoryReader({ modules, root, store, title, description, l
         input.focus();
       }
       if (topic && ['ArrowLeft', 'ArrowRight', ...(workspace ? ['j', 'k'] : [])].includes(event.key)) {
-        const index = routes.get(topic.route) + (['ArrowLeft', 'k'].includes(event.key) ? -1 : 1);
-        if (!allTopics[index]) return;
+        const target = adjacentTopic(topic, ['ArrowLeft', 'k'].includes(event.key) ? -1 : 1);
+        if (!target) return;
         event.preventDefault();
-        location.hash = address(allTopics[index]);
+        location.hash = address(target);
       }
     }, { signal });
   }

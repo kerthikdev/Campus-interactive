@@ -9,6 +9,9 @@ import { validateFoundationLesson } from './scripts/validate-foundations.mjs';
 
 export default defineConfig({
   base: '/linux/',
+  server: { host: '127.0.0.1', port: 4191, strictPort: true },
+  resolve: { dedupe: ['react', 'react-dom'] },
+  optimizeDeps: { include: ['react', 'react-dom/client', '@excalidraw/excalidraw'] },
   plugins: [{
     name: 'validate-linux-foundations',
     apply: 'build',

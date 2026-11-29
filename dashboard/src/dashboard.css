@@ -106,5 +106,5 @@ body { overflow-y: auto; }
   .explorer__search input { width: 130px; }
 }
 
-.hero-theory { margin-top: 10px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .course__actions--theory { flex-wrap: wrap; }

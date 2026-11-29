@@ -1,5 +1,4 @@
 export const TARGET = '/dev/sdb';
-export const PARTITION = '/dev/sdb1';
 export const ROOT = '/dev/sda2';
 const fdiskInput = (keys) => "printf '" + keys.join('\\n') + "\\n' | sudo fdisk " + TARGET;
 export const FDISK_MENU = fdiskInput(['m', 'q']);

@@ -69,19 +69,25 @@ const state = {
   open: store.get('open', { foundations: true }), // expanded chapters
 };
 
+const dashboardHref = import.meta.env.DEV
+  ? import.meta.env.VITE_DASHBOARD_URL || 'http://127.0.0.1:4170/#/devops'
+  : '../#/devops';
+
 // ---------------------------------------------------------------- shell
 
 $('#app').innerHTML = `
 <div class="window">
   <header class="topbar">
     <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open the course menu" aria-controls="sidebar" aria-expanded="false">${icon('menu', 18)}<span>Sections</span></button>
-    <a class="brand" href="../#/devops" title="Back to dashboard" aria-label="Back to dashboard">
+    <a class="brand" href="${esc(dashboardHref)}" title="Back to dashboard" aria-label="Back to dashboard">
       <svg class="logo logo--term" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect x="2.5" y="4.5" width="27" height="23" rx="4" class="lt-bg"/><path d="M8 12l5 4-5 4" class="lt-prompt"/><path d="M15.5 21h8" class="lt-cursor"/></svg>
       <span>Learn <mark>Linux</mark></span>
     </a>
     <nav class="tabs" aria-label="Sections">
+      <a class="tab tab--dashboard" href="${esc(dashboardHref)}" aria-label="Dashboard">${icon('grid', 15)}<span>Dashboard</span></a>
       <button class="tab" data-view="learn">${icon('book', 15)}<span>Learn</span></button>
       <button class="tab" data-view="practice">${icon('cog', 15)}<span>Practice</span></button>
+      <button class="tab" data-view="classroom">${icon('grid', 15)}<span>Classroom</span></button>
       <button class="tab" data-view="play">${icon('terminal', 15)}<span>Playground</span></button>
       <button class="tab" data-view="cheats">${icon('grid', 15)}<span>Cheatsheets</span></button>
     </nav>
@@ -90,7 +96,7 @@ $('#app').innerHTML = `
         ${icon('search', 15)}<span>Search topics &amp; commands…</span><kbd>Ctrl K</kbd>
       </button>
       <button class="icon-btn search-icon" id="search-open-2" aria-label="Search the course">${icon('search', 17)}</button>
-      <a class="icon-btn" href="../#/devops" title="All DevOps courses" aria-label="All courses">${icon('grid', 17)}</a>
+      <a class="icon-btn" href="${esc(dashboardHref)}" title="All DevOps courses" aria-label="All courses">${icon('grid', 17)}</a>
       <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode"></button>
     </div>
   </header>
@@ -611,8 +617,27 @@ $('#reader-switch').onchange = (event) => {
 const VIEWS = ['practice', 'play', 'cheats'];
 
 
+let disposeClassroom;
+let classroomRender = 0;
 function renderOther(view) {
+  const current = ++classroomRender;
+  disposeClassroom?.();
+  disposeClassroom = undefined;
   const box = $('#other-view');
+  if (view === 'classroom') {
+    const id = location.hash.split('/')[3];
+    box.textContent = 'Opening Classroom…';
+    import('../../shared/classroom/classroom.js').then(({ mountClassroom }) => {
+      if (current !== classroomRender || state.view !== 'classroom') return;
+      disposeClassroom = mountClassroom(box, {
+        id, openSections: () => $('#menu-btn').click(),
+        loadEditor: async () => (await import('./practice/classroom-editor.js')).mountEditor,
+      });
+    }).catch(() => {
+      if (current === classroomRender) box.textContent = 'Classroom did not load. Try refreshing this page.';
+    });
+    return;
+  }
   if (view === 'cheats') {
     renderCheatsheets(box);
     return;
@@ -632,6 +657,12 @@ function setView(view) {
   stage.setPaused(view !== 'learn' || state.paused);
   document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('is-active', t.dataset.view === view));
   const learn = view === 'learn';
+  if (learn) {
+    classroomRender++;
+    disposeClassroom?.();
+    disposeClassroom = undefined;
+  }
+  document.body.classList.toggle('view-classroom', view === 'classroom');
   document.body.classList.toggle('view-other', !learn);
   document.body.classList.toggle('view-practice', view === 'practice');
   const practice = view === 'practice' ? practiceRoute(location.hash, { legacyTopics }) : null;
@@ -647,7 +678,7 @@ function setView(view) {
   document.body.classList.toggle('view-journey-home', journeyHome);
   document.body.classList.toggle('view-cheats', reference);
   document.body.classList.toggle('view-playground', view === 'play');
-  const overview = journeyHome || (view === 'practice' && Boolean(state.sectionId)
+  const overview = view === 'classroom' || journeyHome || (view === 'practice' && Boolean(state.sectionId)
     && ['theory', 'lab', 'projects'].includes(practice?.section));
   document.body.classList.toggle('view-section-overview', overview);
   $('#menu-btn').setAttribute('aria-label', overview ? 'Sections' : 'Open the course menu');
@@ -656,8 +687,9 @@ function setView(view) {
   document.body.classList.toggle('section-sidebar-overlay', drawerOnly);
   const focusView = (theory || reference || workspace || view === 'play') && !overview;
   $('#sidebar').hidden = focusView;
-  $('#menu-btn').hidden = focusView || drawerOnly;
+  $('#menu-btn').hidden = focusView || (drawerOnly && view !== 'classroom');
   if (focusView || overview) closeDrawer();
+  if (view === 'classroom') document.title = 'Classroom — Learn Linux';
   if (reference) document.title = 'Cheatsheets — Learn Linux';
   if (view === 'practice') document.title = 'Practice — Learn Linux';
   $('#learn-view').hidden = !learn;
@@ -666,9 +698,10 @@ function setView(view) {
 }
 
 document.querySelector('.tabs').addEventListener('click', (e) => {
-  const t = e.target.closest('.tab');
+  const t = e.target.closest('.tab[data-view]');
   if (!t) return;
   if (t.dataset.view === 'learn') location.hash = sectionJourney(lessonById(state.sectionId || store.get('last', 'basics')) ?? LESSONS[0], journeyContext).activities[0].href;
+  else if (t.dataset.view === 'classroom') location.hash = '#/practice/classroom';
   else location.hash = t.dataset.view === 'practice' ? '#/practice/home' : `#/${t.dataset.view}`;
 });
 
@@ -761,6 +794,12 @@ function route() {
   }
   if (!location.hash || location.hash === '#/') {
     history.replaceState(history.state, '', '#/practice/home');
+  }
+  if (/^#\/practice\/classroom(?:\/[\w-]+)?\/?$/.test(location.hash)) {
+    updateSection(null);
+    setView('classroom');
+    renderTree();
+    return;
   }
   const practice = practiceRoute(location.hash, { legacyTopics });
   if (practice) {

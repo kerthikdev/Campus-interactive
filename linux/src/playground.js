@@ -48,10 +48,14 @@ export function renderPlayground(box) {
     <section class="lesson-head">
       <div class="lesson-head__text">
         <h1>Playground</h1>
-        <p class="subtitle">A safe, simulated Linux shell in your browser. Type <code>help</code> to see what works — nothing here touches a real machine.</p>
+        <p class="subtitle">Practice Linux commands or connect to your own server.</p>
       </div>
-      <div class="badges"><span class="badge badge--green">${icon('terminal', 13)} simulated bash</span></div>
     </section>
+    <div class="ssh-actions play-modes" role="group" aria-label="Terminal mode">
+      <button class="btn btn--sm btn--primary" type="button" data-play-mode="practice" aria-pressed="true">Practice shell</button>
+      <button class="btn btn--sm" type="button" data-play-mode="ssh" aria-pressed="false">Remote SSH</button>
+    </div>
+    <section class="play-ssh" hidden></section>
     <div class="play">
       <section class="term" id="term">
         <div class="term__bar"><i></i><i></i><i></i><span>${USER}@${HOST}: bash</span></div>
@@ -88,12 +92,12 @@ export function renderPlayground(box) {
 
   const inputLine = document.createElement('div');
   inputLine.className = 't-line t-input';
-  inputLine.innerHTML = `<span class="t-prompt"></span><input id="term-input" autocomplete="off" spellcheck="false" aria-label="Shell input" /><button class="lab-run" type="button">Run</button>`;
-  screen.appendChild(inputLine);
+  inputLine.innerHTML = `<span class="t-prompt"></span><input id="term-input" autocomplete="off" spellcheck="false" placeholder="Type a command" autocapitalize="off" autocorrect="off" enterkeyhint="go" aria-label="Shell input" /><button class="lab-run play-run" type="button" aria-label="Run command">↵</button>`;
+  screen.append(inputLine);
   const input = inputLine.querySelector('input');
   const refreshPrompt = () => { inputLine.querySelector('.t-prompt').innerHTML = promptHTML(); };
 
-  print(`<span class="t-dim">Welcome to the Learn Linux playground. Type <b>help</b> to begin, or work through the challenges →</span>`);
+  print(`<span class="t-dim">Welcome to the Learn Linux playground. Type <b>help</b> at the prompt below.</span>`);
   refreshPrompt();
 
   function renderChallenges() {
@@ -128,7 +132,7 @@ export function renderPlayground(box) {
   }
 
   input.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') execute();
+    if (e.key === 'Enter' && !e.isComposing) execute();
     else if (e.key === 'ArrowUp') {
       if (histIdx > 0) input.value = shell.state.history[--histIdx];
       e.preventDefault();
@@ -151,7 +155,15 @@ export function renderPlayground(box) {
       [...screen.querySelectorAll('.t-line:not(.t-input)')].forEach((n) => n.remove());
     }
   });
-  const focus = () => input.focus();
+  const focus = () => {
+    input.focus({ preventScroll: true });
+    screen.scrollTop = screen.scrollHeight;
+  };
+  const terminal = box.querySelector('#term');
+  terminal.addEventListener('click', event => {
+    if (event.target.closest('input, button, a') || !window.getSelection()?.isCollapsed) return;
+    focus();
+  });
   inputLine.querySelector('button').onclick = () => { execute(); focus(); };
   box.querySelectorAll('[data-example]').forEach(button => {
     button.onclick = () => { input.value = button.dataset.example; focus(); };
@@ -168,7 +180,36 @@ export function renderPlayground(box) {
     renderChallenges();
     focus();
   });
-  cleanup = () => {};
+  if (matchMedia('(pointer: fine)').matches && document.activeElement === document.body) focus();
+  let disposeSSH;
+  let mode = 'practice';
+  const sshPanel = box.querySelector('.play-ssh');
+  const practicePanel = box.querySelector('.play');
+  const controls = [...box.querySelectorAll('[data-play-mode]')];
+  let mounted = true;
+  let generation = 0;
+  for (const control of controls) control.onclick = async () => {
+    if (mode === control.dataset.playMode) return;
+    mode = control.dataset.playMode;
+    const current = ++generation;
+    disposeSSH?.();
+    disposeSSH = undefined;
+    practicePanel.hidden = mode === 'ssh';
+    sshPanel.hidden = mode !== 'ssh';
+    for (const item of controls) {
+      item.setAttribute('aria-pressed', String(item === control));
+      item.classList.toggle('btn--primary', item === control);
+    }
+    if (mode === 'practice') { focus(); return; }
+    sshPanel.textContent = 'Loading SSH terminal…';
+    try {
+      const { mountSSH } = await import('./ssh/terminal.js');
+      if (mounted && current === generation) disposeSSH = mountSSH(sshPanel);
+    } catch {
+      if (mounted && current === generation) sshPanel.textContent = 'SSH terminal could not load. Reload and try again.';
+    }
+  };
+  cleanup = () => { mounted = false; disposeSSH?.(); };
 }
 
 const escapeHtml = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);

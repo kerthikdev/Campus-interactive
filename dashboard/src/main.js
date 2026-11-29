@@ -62,6 +62,9 @@ const ui = { tab: read('hub:tab', 'cloud'), query: '' };
 
 // ------------------------------------------------------------------ stats
 const theoryId = (c) => c.id === 'lx' ? 'linux' : c.id === 'nw' ? 'networking' : c.id;
+const interactiveLinuxHome = import.meta.env.DEV
+  ? 'http://127.0.0.1:4191/linux/#/practice/section/basics'
+  : './linux/#/practice/section/basics';
 const theoryLink = (c) => c.id === 'lx' ? './linux/#/practice/theory/library' : './devops-theory/#/' + theoryId(c);
 
 function stats(c) {
@@ -121,7 +124,7 @@ function render() {
           ${program ? `<a class="crumb" href="#/">${icon('left', 13)} All tracks</a>` : '<span class="eyebrow">Your learning</span>'}
           <h1>${program ? `${program.name}: ${program.courses.length} courses` : overall ? `You’re ${overall}% through everything.` : `${TRACKS.length} learning tracks, one place.`}</h1>
           <p class="subtitle">${program ? `${esc(program.blurb)} Take them in order, or jump to the one you need.` : 'Every idea is an animated diagram you step through. Pick up where you left off, or start something new.'}</p>
-          ${program?.id === 'devops' ? `<a class="btn btn--sm hero-theory" href="./devops-theory/">${icon('book', 14)} DevOps Theory</a>` : ''}
+          ${program?.id === 'devops' ? `<div class="hero-actions"><a class="btn btn--sm btn--primary" href="${interactiveLinuxHome}">${icon('terminal', 14)} Interactive Linux</a><a class="btn btn--sm" href="./devops-theory/">${icon('book', 14)} DevOps Theory</a></div>` : ''}
         </div>
         <div class="kpis">
           ${program ? kpi('layers', 'Courses', program.courses.length) : kpi('layers', 'Tracks', TRACKS.length)}
