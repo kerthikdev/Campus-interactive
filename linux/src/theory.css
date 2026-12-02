@@ -376,3 +376,20 @@ body.view-theory [data-reader-outline] { display:none; }
 }
 .theory-study-time { display: none; font-size: 11px; color: var(--ink-2); }
 .theory-tree a:is(:hover, :focus-visible) .theory-study-time { display: block; }
+
+.theory-toolbar .theory-controls > .theory-controls__intro { flex:1 0 auto; }
+body.view-theory .labs--theory-topic .theory-toolbar .theory-controls { justify-content:flex-end; gap:6px; }
+body.view-theory .labs--theory-topic .theory-controls > .theory-search { display:block; flex:1 1 150px; max-width:280px; }
+.theory-reader-wide .theory-reading__inner { padding-block-start:12px; }
+.theory-reader-wide .theory-reading__head h2 { font-size:24px; margin-block:6px; }
+.theory-reader-wide .theory-reading__meta { margin-block:5px; }
+.theory-diagram > .theory-diagram__svg { max-height:300px; }
+@media (max-width:600px) {
+  body.view-theory .labs--theory-topic .theory-controls > .theory-search { max-width:none; }
+  .theory-reader-wide .theory-reading__inner { padding-block-start:8px; }
+}
+@media (360px <= width <= 600px) {
+  body.view-theory .labs--theory-topic .theory-toolbar .theory-controls > .theory-search { flex-basis:68px; min-width:68px; }
+  body.view-theory .labs--theory-topic .theory-toolbar .theory-controls { flex-wrap:nowrap; }
+  .theory-toolbar .theory-search input { padding-inline:6px; }
+}

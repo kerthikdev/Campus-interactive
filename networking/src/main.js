@@ -1,6 +1,8 @@
 import './styles.css';
+import '../../shared/course/theme.css';
+import { dashboardTab, dashboardUrl } from '../../shared/course/navigation.js';
 import { createPractice, renderPlaygroundUnavailable } from '../../shared/practice/shell.js';
-import { coursePracticeData, labAddress, practiceHome, practiceRoute } from '../../shared/practice/model.js';
+import { coursePracticeData, labAddress, practiceRoute } from '../../shared/practice/model.js';
 import { icon } from './icons.js';
 import { store, progress } from './store.js';
 import { CHAPTERS, LESSONS, GROUPS, lessonById, resolveStep } from './course.js';
@@ -33,19 +35,25 @@ const state = {
   group: store.get('group', 'all'), // sidebar filter
 };
 
+const dashboardHref = esc(dashboardUrl());
+const networkingTheoryHref = esc(new URL('./devops-theory/#/networking',
+  new URL(dashboardUrl(), location.href)).href);
+
 // ---------------------------------------------------------------- shell
 
 $('#app').innerHTML = `
 <div class="window">
   <header class="topbar">
-    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open the course menu">${icon('menu', 18)}</button>
-    <a class="brand" href="../#/devops" title="Back to dashboard" aria-label="Back to dashboard">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Sections" aria-controls="sidebar" aria-expanded="false">${icon('menu', 18)}<span>Sections</span></button>
+    <a class="brand" href="${dashboardHref}" title="Back to dashboard" aria-label="Back to dashboard">
       <svg class="logo logo--net" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9v6M7 21v-4h18v4" class="ln-wire"/><circle cx="16" cy="7" r="4.5" class="ln-a"/><circle cx="7" cy="24" r="4.5" class="ln-b"/><circle cx="25" cy="24" r="4.5" class="ln-c"/></svg>
       <span>Learn <mark>Networking</mark></span>
     </a>
     <nav class="tabs" aria-label="Sections">
+      ${dashboardTab(icon, dashboardHref)}
       <button class="tab" data-view="learn">${icon('book', 15)}<span>Learn</span></button>
       <button class="tab" data-view="practice">${icon('cog', 15)}<span>Practice</span></button>
+      <button class="tab" data-view="classroom">${icon('grid', 15)}<span>Classroom</span></button>
       <button class="tab" data-view="play">${icon('terminal', 15)}<span>Playground</span></button>
       <button class="tab" data-view="cheats">${icon('grid', 15)}<span>Cheatsheets</span></button>
     </nav>
@@ -54,7 +62,7 @@ $('#app').innerHTML = `
         ${icon('search', 15)}<span>Search protocols…</span><kbd>Ctrl K</kbd>
       </button>
       <button class="icon-btn search-icon" id="search-open-2" aria-label="Search the course">${icon('search', 17)}</button>
-      <a class="icon-btn" href="../#/devops" title="All DevOps courses" aria-label="All courses">${icon('grid', 17)}</a>
+      <a class="icon-btn" href="${dashboardHref}" title="All DevOps courses" aria-label="All courses">${icon('grid', 17)}</a>
       <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode"></button>
     </div>
   </header>
@@ -67,7 +75,7 @@ $('#app').innerHTML = `
         <span class="muted small">${LESSONS.length} topics</span>
       </div>
       <div class="group-chips" id="group-chips"></div>
-      <a class="btn btn--sm" href="../devops-theory/#/networking">${icon('book', 13)} Read theory</a>
+      <a class="btn btn--sm" href="${networkingTheoryHref}">${icon('book', 13)} Read theory</a>
       <nav class="tree" id="tree"></nav>
       <button class="progress-box" id="progress-box">
         <span>Progress</span><span id="progress-count"></span>${icon('chevron', 14)}
@@ -217,8 +225,18 @@ $('#progress-box').onclick = () => {
   }
 };
 
-const closeDrawer = () => document.body.classList.remove('drawer-open');
-$('#menu-btn').onclick = () => document.body.classList.toggle('drawer-open');
+const menu = $('#menu-btn');
+const closeDrawer = () => {
+  document.body.classList.remove('drawer-open');
+  if (menu.getAttribute('aria-expanded') === 'true') menu.focus();
+  menu.setAttribute('aria-expanded', 'false');
+};
+menu.onclick = () => {
+  if (document.body.classList.contains('drawer-open')) return closeDrawer();
+  document.body.classList.add('drawer-open');
+  menu.setAttribute('aria-expanded', 'true');
+  $('#sidebar a')?.focus();
+};
 $('#scrim').onclick = closeDrawer;
 
 // ---------------------------------------------------------------- lesson
@@ -407,9 +425,37 @@ const CHEATS = [
   ]],
 ];
 
+let disposeClassroom;
+let viewRevision = 0;
+
 function renderOther(view) {
   const box = $('#other-view');
-  if (view === 'practice') { renderCoursePractice(box, practiceRoute(location.hash)); return; }
+  if (view === 'classroom') {
+    const revision = viewRevision;
+    box.textContent = 'Opening Classroom…';
+    import('../../shared/classroom/classroom.js').then(({ mountClassroom }) => {
+      if (revision !== viewRevision) return;
+      disposeClassroom = mountClassroom(box, {
+        courseId: 'networking',
+        id: location.hash.split('/')[3],
+        openSections: () => menu.click(),
+        loadEditor: async () => (await import('../../shared/classroom/editor.js')).mountEditor,
+      });
+    }).catch(() => {
+      if (revision === viewRevision) box.textContent = 'Classroom did not load. Try refreshing this page.';
+    });
+    return;
+  }
+  if (view === 'practice') {
+    const route = practiceRoute(location.hash);
+    if (/^#\/practice(?:\/home)?\/?$/.test(location.hash) && !Object.values(practiceData).some(items => items.length)) {
+      box.innerHTML = `<section class="course-practice-home">
+        <h1>Networking practice</h1>
+        <div class="card"><h2>Theory</h2><a class="btn btn--primary" href="${networkingTheoryHref}">Read networking theory</a></div>
+      </section>`;
+    } else renderCoursePractice(box, route);
+    return;
+  }
   if (view === 'play') { renderPlaygroundUnavailable(box); return; }
   if (view === 'cheats') {
     box.innerHTML = `
@@ -423,6 +469,12 @@ function renderOther(view) {
 }
 
 function setView(view) {
+  viewRevision++;
+  disposeClassroom?.();
+  disposeClassroom = undefined;
+  document.body.classList.toggle('view-classroom', view === 'classroom');
+  document.body.classList.toggle('section-sidebar-overlay', view === 'classroom');
+  closeDrawer();
   state.view = view;
   stage.setPaused(view !== 'learn' || state.paused);
   document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('is-active', t.dataset.view === view));
@@ -436,10 +488,11 @@ function setView(view) {
 }
 
 document.querySelector('.tabs').addEventListener('click', (e) => {
-  const t = e.target.closest('.tab');
+  const t = e.target.closest('.tab[data-view]');
   if (!t) return;
   if (t.dataset.view === 'learn') location.hash = state.lesson ? `#/${state.lesson.id}/${state.step + 1}` : '#/';
-  else location.hash = t.dataset.view === 'practice' ? practiceHome(store) : `#/${t.dataset.view}`;
+  else if (t.dataset.view === 'classroom') location.hash = '#/practice/classroom';
+  else location.hash = t.dataset.view === 'practice' ? '#/practice' : `#/${t.dataset.view}`;
 });
 
 // ---------------------------------------------------------------- search
@@ -504,6 +557,11 @@ document.addEventListener('keydown', (e) => {
 // ---------------------------------------------------------------- routing: #/lesson-id/step
 
 function route() {
+  if (/^#\/practice\/classroom(?:\/[\w-]+)?\/?$/.test(location.hash)) {
+    setView('classroom');
+    renderTree();
+    return;
+  }
   if (practiceRoute(location.hash)) {
     setView('practice');
     renderTree();

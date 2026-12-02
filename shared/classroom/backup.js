@@ -8,10 +8,10 @@ export function cleanScene(elements, appState, files) {
   return { elements, files, appState: { viewBackgroundColor: appState.viewBackgroundColor } };
 }
 
-export function parseBackup(text) {
+export function parseBackup(text, courseId = 'linux') {
   if (new Blob([text]).size > backupLimit) throw new Error('Backup exceeds 32 MB.');
   const data = JSON.parse(text);
-  if (data?.type !== 'linux-classroom' || data.version !== 1 ||
+  if (data?.type !== courseId + '-classroom' || data.version !== 1 ||
       !Array.isArray(data.boards) || data.boards.length > 500) throw new Error('Unrecognized Classroom backup.');
   return data.boards.map(board => {
     const { elements, files, appState } = board?.scene ?? {};
@@ -34,13 +34,13 @@ export function parseBackup(text) {
   });
 }
 
-export function downloadBackup(boards) {
-  const blob = new Blob([JSON.stringify({ type: 'linux-classroom', version: 1, boards })],
+export function downloadBackup(boards, courseId = 'linux') {
+  const blob = new Blob([JSON.stringify({ type: courseId + '-classroom', version: 1, boards })],
     { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = 'linux-classroom-backup.json';
+  link.download = courseId + '-classroom-backup.json';
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

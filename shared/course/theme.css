@@ -1,0 +1,12 @@
+.tab--dashboard { text-decoration: none; }
+.topbar .menu-btn span { margin-inline-start: 4px; }
+.view-classroom .topbar .menu-btn { display: inline-flex; align-items: center; }
+.view-classroom:not(.drawer-open) .sidebar { visibility: hidden; }
+.view-classroom.drawer-open .sidebar {
+  position: fixed; inset: 0 auto 0 0; z-index: 41;
+  width: min(320px, 90vw); transform: none; background: var(--paper);
+}
+.view-classroom.drawer-open .scrim { display: block; position: fixed; inset: 0; z-index: 39; background: #1d1b1840; }
+.course-practice-home { padding: 12px; }
+.course-practice-home > .card { margin-top: 12px; padding: 16px; max-width: 440px; }
+.course-practice-home h2 { margin: 0 0 10px; }

@@ -1,5 +1,5 @@
 import './classroom.css';
-import { addBoards, changeBoard, getBoard, listBoards, newBoard } from './storage.js';
+import { createBoardStorage, newBoard } from './storage.js';
 import { backupLimit, cleanScene, downloadBackup, parseBackup } from './backup.js';
 
 const root = '#/practice/classroom';
@@ -21,7 +21,8 @@ function link(parent, title, href) {
   el.href = href;
   return el;
 }
-export function mountClassroom(box, { id, loadEditor, openSections }) {
+export function mountClassroom(box, { id, loadEditor, openSections, courseId = 'linux' }) {
+  const { addBoards, changeBoard, getBoard, listBoards } = createBoardStorage(courseId);
   const panel = document.createElement('section');
   panel.className = 'classroom';
   box.replaceChildren(panel);
@@ -63,7 +64,7 @@ export function mountClassroom(box, { id, loadEditor, openSections }) {
     storage.className = 'classroom-menu';
     node('summary', 'Backup & restore', storage);
     const storageActions = node('div', '', storage);
-    button(storageActions, 'Back up all boards', safely(async () => downloadBackup(await listBoards())));
+    button(storageActions, 'Back up all boards', safely(async () => downloadBackup(await listBoards(), courseId)));
     const file = node('input', '', toolbar);
     file.type = 'file';
     file.accept = '.json,application/json';
@@ -162,7 +163,7 @@ export function mountClassroom(box, { id, loadEditor, openSections }) {
       file.value = '';
       if (!selected) return;
       if (selected.size > backupLimit) throw new Error('Backup exceeds 32 MB.');
-      const imported = parseBackup(await selected.text());
+      const imported = parseBackup(await selected.text(), courseId);
       await addBoards(imported);
       status.textContent = 'Restored ' + imported.length + ' boards as copies.';
       await refresh();
@@ -202,7 +203,7 @@ export function mountClassroom(box, { id, loadEditor, openSections }) {
       let stopped = false;
       const recovery = button(header, 'Download unsaved board', () => downloadBackup([
         { ...board, title: title.value.trim() || board.title, scene: draft },
-      ]));
+      ], courseId));
       recovery.hidden = true;
       function save() {
         clearTimeout(timer);

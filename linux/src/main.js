@@ -1,7 +1,9 @@
 import './styles.css';
+import { renderBible } from './bible/view.js';
+import { dashboardUrl } from '../../shared/course/navigation.js';
 import { icon } from './icons.js';
 import { store, progress } from './store.js';
-import { CHAPTERS, LESSONS, lessonById, resolveStep } from './course.js';
+import { LESSONS, lessonById, resolveStep } from './course.js';
 import { Stage } from './stage.js';
 import { initialSearchIndex, guideSearchIndex, rankCourseSearch } from './practice/search-index.js';
 import { createPractice } from '../../shared/practice/shell.js';
@@ -66,37 +68,45 @@ const state = {
   lesson: null,
   step: 0,
   paused: false,
-  open: store.get('open', { foundations: true }), // expanded chapters
 };
 
-const dashboardHref = import.meta.env.DEV
-  ? import.meta.env.VITE_DASHBOARD_URL || 'http://127.0.0.1:4170/#/devops'
-  : '../#/devops';
+const dashboardHref = dashboardUrl();
+const desktopSections = matchMedia('(min-width: 1200px)');
+document.body.classList.toggle('sections-collapsed', store.get('sections-collapsed', false));
+function syncSectionToggle() {
+  const pinned = desktopSections.matches && !document.body.classList.contains('section-sidebar-overlay');
+  $('#menu-btn').setAttribute('aria-expanded', String(pinned
+    ? !document.body.classList.contains('sections-collapsed') : document.body.classList.contains('drawer-open')));
+}
+desktopSections.addEventListener('change', syncSectionToggle);
 
 // ---------------------------------------------------------------- shell
 
 $('#app').innerHTML = `
 <div class="window">
   <header class="topbar">
-    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open the course menu" aria-controls="sidebar" aria-expanded="false">${icon('menu', 18)}<span>Sections</span></button>
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Sections" aria-controls="sidebar" aria-expanded="false">${icon('menu', 18)}<span>Sections</span></button>
     <a class="brand" href="${esc(dashboardHref)}" title="Back to dashboard" aria-label="Back to dashboard">
       <svg class="logo logo--term" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect x="2.5" y="4.5" width="27" height="23" rx="4" class="lt-bg"/><path d="M8 12l5 4-5 4" class="lt-prompt"/><path d="M15.5 21h8" class="lt-cursor"/></svg>
       <span>Learn <mark>Linux</mark></span>
     </a>
-    <nav class="tabs" aria-label="Sections">
-      <a class="tab tab--dashboard" href="${esc(dashboardHref)}" aria-label="Dashboard">${icon('grid', 15)}<span>Dashboard</span></a>
-      <button class="tab" data-view="learn">${icon('book', 15)}<span>Learn</span></button>
-      <button class="tab" data-view="practice">${icon('cog', 15)}<span>Practice</span></button>
-      <button class="tab" data-view="classroom">${icon('grid', 15)}<span>Classroom</span></button>
+    <button type="button" class="icon-btn" id="site-menu-toggle" aria-label="Course navigation" aria-controls="site-navigation" aria-expanded="false">${icon('menu', 17)}</button>
+    <nav class="tabs" id="site-navigation" aria-label="Course navigation">
+      <button class="tab" data-view="learn">${icon('play', 15)}<span>Learn</span></button>
+      <button class="tab" data-view="practice">${icon('target', 15)}<span>Practice</span></button>
+      <button class="tab" data-view="bible" aria-label="DevOps Bible">${icon('book', 15)}<span>Bible</span></button>
+      <button class="tab" data-view="classroom">${icon('layout', 15)}<span>Classroom</span></button>
       <button class="tab" data-view="play">${icon('terminal', 15)}<span>Playground</span></button>
-      <button class="tab" data-view="cheats">${icon('grid', 15)}<span>Cheatsheets</span></button>
+      <div class="site-more">
+        <button type="button" class="tab" id="site-more-toggle" aria-controls="site-more-links" aria-expanded="false">More ${icon('chevron', 13)}</button>
+        <div class="site-more__links" id="site-more-links">
+          <button class="tab" data-view="cheats">${icon('list', 15)}<span>Cheatsheets</span></button>
+          <a class="tab" href="${esc(dashboardHref)}">${icon('grid', 15)}<span>Dashboard</span></a>
+        </div>
+      </div>
     </nav>
     <div class="topbar__right">
-      <button class="search-trigger" id="search-open" aria-label="Search the course">
-        ${icon('search', 15)}<span>Search topics &amp; commands…</span><kbd>Ctrl K</kbd>
-      </button>
-      <button class="icon-btn search-icon" id="search-open-2" aria-label="Search the course">${icon('search', 17)}</button>
-      <a class="icon-btn" href="${esc(dashboardHref)}" title="All DevOps courses" aria-label="All courses">${icon('grid', 17)}</a>
+      <button class="icon-btn" id="search-open" aria-label="Search the course" title="Search the course (Ctrl+K)">${icon('search', 17)}</button>
       <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode"></button>
     </div>
   </header>
@@ -275,72 +285,24 @@ function overviewSection() {
 }
 
 function renderTree() {
-  const overview = document.body.classList.contains('view-section-overview');
   const search = $('#overview-search');
-  search.hidden = !overview;
-  $('#close-sections').hidden = !document.body.classList.contains('section-sidebar-overlay');
-  $('#sidebar .sidebar__head').hidden = overview;
-  $('#progress-box').hidden = overview;
-  if (overview) {
-    const selected = state.sectionId || overviewSection();
-    $('#tree').innerHTML = overviewSidebar(LESSONS, selected, journeyContext, search.value);
-    if (!search.value) $('#tree [aria-current="page"]')?.scrollIntoView({ block: 'nearest' });
-    return;
-  }
-  const done = progress.all();
-  const isDone = (l) => (done[l.id] ?? -1) >= l.steps.length - 1;
-  // one folder per section; inside: Overview + the section's "what you learn" items,
-  // each linking to the step that covers it
-  $('#tree').innerHTML = CHAPTERS.map((ch) => {
-    const l = ch.lessonObjs[0];
-    const reached = done[l.id] ?? -1;
-    const subtopics = ch.items.filter(([label]) => label !== 'Recap');
-    const itemsDone = subtopics.filter(([, st]) => reached >= st).length;
-    const open = state.open[ch.id];
-    const inPractice = state.view === 'practice';
-    const here = (inPractice ? state.sectionId : state.lesson?.id) === l.id;
-    return `
-      <div class="chapter ${open ? 'is-open' : ''} ${here ? 'is-here' : ''}">
-        <button class="chapter__btn" data-chapter="${ch.id}" aria-expanded="${!!open}">
-          ${icon('chevron', 14, 'chev')}
-          <span class="folder" style="--folder:${ch.color}">${icon('folder', 17)}</span>
-          <span class="chapter__name" title="${esc(ch.title)}">${ch.number}. ${esc(ch.title)}</span>
-          <span class="chapter__count">${isDone(l) ? icon('check', 12) : `${itemsDone}/${subtopics.length}`}</span>
-        </button>
-        <ul class="chapter__lessons">
-          ${inPractice ? `<li><a class="lesson-link" href="#/practice/section/${l.id}">${icon('book', 14)}<span>Section practice</span></a></li>` : ''}
-          <li><a href="#/${l.id}/1" class="lesson-link ${here && state.step === 0 ? 'is-active' : ''} ${l.outline ? 'is-stub' : ''}">${icon('book', 14)}<span>Overview</span></a></li>
-          ${ch.items.map(([label, st]) => `
-            <li><a href="#/${l.id}/${st + 1}" class="lesson-link ${here && state.step === st ? 'is-active' : ''} ${reached >= st ? 'is-done' : ''} ${l.outline ? 'is-stub' : ''}">
-              ${icon(reached >= st ? 'check' : 'file', 14)}<span>${esc(label)}</span></a></li>`).join('')}
-        </ul>
-      </div>`;
-  }).join('');
-  const total = LESSONS.filter(isDone).length;
-  $('#progress-count').textContent = `${total} / ${LESSONS.length}`;
-  $('#tree .chapter.is-here')?.scrollIntoView({ block: 'nearest' });
+  const overlay = document.body.classList.contains('section-sidebar-overlay');
+  search.hidden = false;
+  $('#close-sections').hidden = !overlay && !['learn', 'practice'].includes(state.view);
+  $('#sidebar .sidebar__head').hidden = true;
+  $('#progress-box').hidden = true;
+  const selected = state.sectionId || overviewSection();
+  $('#tree').innerHTML = overviewSidebar(LESSONS, selected, journeyContext, search.value, state.sectionMode,
+    state.view === 'learn' ? state.step : null);
+  if (!search.value) $('#tree [aria-current="page"]')?.scrollIntoView({ block: 'nearest' });
 }
 
 $('#overview-search').addEventListener('input', renderTree);
-$('#tree').addEventListener('click', (e) => {
-  if (e.target.closest('.overview-sidebar__item')) closeDrawer();
-  const btn = e.target.closest('[data-chapter]');
-  if (btn) {
-    const id = btn.dataset.chapter;
-    if (state.sectionMode && id !== state.sectionId) {
-      const activity = sectionJourney(lessonById(id), journeyContext).activities.find(item => item.title === state.sectionMode);
-      if (activity?.href) {
-        closeDrawer();
-        location.hash = activity.href;
-        return;
-      }
-    }
-    state.open[id] = !state.open[id];
-    store.set('open', state.open);
-    renderTree();
-  } else if (e.target.closest('.lesson-link')) {
-    closeDrawer();
-  }
+$('#tree').addEventListener('toggle', event => {
+  if (event.target.matches('.overview-sidebar__steps')) store.set('section-steps-open', event.target.open);
+}, true);
+$('#tree').addEventListener('click', event => {
+  if (event.target.closest('a')) closeDrawer();
 });
 
 $('#progress-box').onclick = () => {
@@ -356,17 +318,23 @@ const closeDrawer = () => {
   document.body.classList.remove('drawer-open');
   const trigger = $('#section-sidebar-toggle');
   trigger?.setAttribute('aria-expanded', 'false');
-  if (wasOpen && trigger && !trigger.closest('[hidden]')) trigger.focus({ preventScroll: true });
-  $('#menu-btn').setAttribute('aria-expanded', 'false');
+  if (wasOpen) (trigger && !trigger.closest('[hidden]') ? trigger : $('#menu-btn')).focus({ preventScroll: true });
+  syncSectionToggle();
 };
 $('#menu-btn').onclick = () => {
+  if (desktopSections.matches && !document.body.classList.contains('section-sidebar-overlay')) {
+    const hidden = document.body.classList.toggle('sections-collapsed');
+    store.set('sections-collapsed', hidden);
+    syncSectionToggle();
+    return;
+  }
   const open = document.body.classList.toggle('drawer-open');
   $('#menu-btn').setAttribute('aria-expanded', String(open));
   if (open && document.body.classList.contains('view-section-overview')) $('#overview-search').focus();
 };
 $('#scrim').onclick = $('#close-sections').onclick = closeDrawer;
 $('#sidebar').addEventListener('keydown', event => {
-  if (event.key !== 'Tab' || !document.body.matches('.section-sidebar-overlay.drawer-open')) return;
+  if (event.key !== 'Tab' || !document.body.classList.contains('drawer-open')) return;
   const items = [...$('#sidebar').querySelectorAll('button, input, a[href]')].filter(item => item.getClientRects().length);
   const first = items[0], last = items.at(-1);
   if (event.shiftKey ? event.target !== first : event.target !== last) return;
@@ -384,7 +352,6 @@ function openLesson(lesson, step) {
   state.step = nextStep;
   store.set("learn-position:" + lesson.id, nextStep);
   if (changed) {
-    state.open[lesson.chapter.id] = true;
     stage.load(lesson);
     renderLessonHead();
   }
@@ -624,6 +591,12 @@ function renderOther(view) {
   disposeClassroom?.();
   disposeClassroom = undefined;
   const box = $('#other-view');
+  if (view === 'bible') {
+    const [, , courseOrDomain, domain] = location.hash.split('/');
+    const namedCourse = /^[a-z]/.test(courseOrDomain ?? '');
+    renderBible(box, namedCourse ? domain : courseOrDomain, namedCourse ? courseOrDomain : 'linux');
+    return;
+  }
   if (view === 'classroom') {
     const id = location.hash.split('/')[3];
     box.textContent = 'Opening Classroom…';
@@ -655,17 +628,24 @@ function setView(view) {
   if (state.view === 'play' && view !== 'play') stopPlayground();
   state.view = view;
   stage.setPaused(view !== 'learn' || state.paused);
-  document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('is-active', t.dataset.view === view));
+  document.querySelectorAll('.tab[data-view]').forEach(tab => {
+    const active = tab.dataset.view === view;
+    tab.classList.toggle('is-active', active);
+    if (active) tab.setAttribute('aria-current', 'page');
+    else tab.removeAttribute('aria-current');
+  });
   const learn = view === 'learn';
   if (learn) {
     classroomRender++;
     disposeClassroom?.();
     disposeClassroom = undefined;
   }
+  document.body.classList.toggle('view-bible', view === 'bible');
   document.body.classList.toggle('view-classroom', view === 'classroom');
   document.body.classList.toggle('view-other', !learn);
   document.body.classList.toggle('view-practice', view === 'practice');
-  const practice = view === 'practice' ? practiceRoute(location.hash, { legacyTopics }) : null;
+  const journeyHome = view === 'practice' && /^#\/practice(?:\/(?:home|section\/[\w-]+))?\/?$/.test(location.hash);
+  const practice = view === 'practice' && !journeyHome ? practiceRoute(location.hash, { legacyTopics }) : null;
   const theory = practice?.section === 'theory';
   const [itemId] = practice?.parts ?? [];
   const workspace = Boolean(itemId && (practice.section === 'lab'
@@ -674,22 +654,22 @@ function setView(view) {
   document.body.classList.toggle('view-practice-workspace', workspace);
   document.body.classList.toggle('view-theory', theory);
   const reference = view === 'cheats';
-  const journeyHome = view === 'practice' && /^#\/practice(?:\/(?:home|section\/[\w-]+))?\/?$/.test(location.hash);
   document.body.classList.toggle('view-journey-home', journeyHome);
   document.body.classList.toggle('view-cheats', reference);
   document.body.classList.toggle('view-playground', view === 'play');
-  const overview = view === 'classroom' || journeyHome || (view === 'practice' && Boolean(state.sectionId)
-    && ['theory', 'lab', 'projects'].includes(practice?.section));
+  const overview = view === 'classroom' || journeyHome || learn
+    || ['theory', 'lab', 'projects', 'quiz'].includes(practice?.section);
   document.body.classList.toggle('view-section-overview', overview);
-  $('#menu-btn').setAttribute('aria-label', overview ? 'Sections' : 'Open the course menu');
   $('#menu-btn').classList.toggle('menu-btn--sections', overview);
-  const drawerOnly = overview && !journeyHome;
+  const drawerOnly = overview && !journeyHome && !learn;
   document.body.classList.toggle('section-sidebar-overlay', drawerOnly);
-  const focusView = (theory || reference || workspace || view === 'play') && !overview;
+  const focusView = (theory || reference || workspace || view === 'play' || view === 'bible') && !overview;
   $('#sidebar').hidden = focusView;
-  $('#menu-btn').hidden = focusView || (drawerOnly && view !== 'classroom');
+  $('#menu-btn').hidden = focusView || (drawerOnly && Boolean(state.sectionId));
   if (focusView || overview) closeDrawer();
+  syncSectionToggle();
   if (view === 'classroom') document.title = 'Classroom — Learn Linux';
+  if (view === 'bible') document.title = 'DevOps Bible — Learn Linux';
   if (reference) document.title = 'Cheatsheets — Learn Linux';
   if (view === 'practice') document.title = 'Practice — Learn Linux';
   $('#learn-view').hidden = !learn;
@@ -697,9 +677,37 @@ function setView(view) {
   if (!learn) renderOther(view);
 }
 
+const siteNavigation = $('#site-navigation');
+const navigationToggle = $('#site-menu-toggle');
+const moreToggle = $('#site-more-toggle');
+function closeSiteNavigation() {
+  navigationToggle.setAttribute('aria-expanded', 'false');
+  moreToggle.setAttribute('aria-expanded', 'false');
+}
+moreToggle.onclick = () => moreToggle.setAttribute('aria-expanded', String(moreToggle.getAttribute('aria-expanded') !== 'true'));
+navigationToggle.onclick = () => {
+  if (navigationToggle.getAttribute('aria-expanded') === 'true') closeSiteNavigation();
+  else navigationToggle.setAttribute('aria-expanded', 'true');
+};
+document.addEventListener('click', event => {
+  if (!event.target.closest('#site-navigation, #site-menu-toggle')) closeSiteNavigation();
+});
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  if (moreToggle.getAttribute('aria-expanded') === 'true') {
+    moreToggle.setAttribute('aria-expanded', 'false');
+    moreToggle.focus();
+  } else if (navigationToggle.getAttribute('aria-expanded') === 'true') {
+    closeSiteNavigation();
+    navigationToggle.focus();
+  }
+});
+window.addEventListener('hashchange', closeSiteNavigation);
 document.querySelector('.tabs').addEventListener('click', (e) => {
   const t = e.target.closest('.tab[data-view]');
   if (!t) return;
+  if (navigationToggle.getAttribute('aria-expanded') === 'true') navigationToggle.focus();
+  closeSiteNavigation();
   if (t.dataset.view === 'learn') location.hash = sectionJourney(lessonById(state.sectionId || store.get('last', 'basics')) ?? LESSONS[0], journeyContext).activities[0].href;
   else if (t.dataset.view === 'classroom') location.hash = '#/practice/classroom';
   else location.hash = t.dataset.view === 'practice' ? '#/practice/home' : `#/${t.dataset.view}`;
@@ -760,7 +768,7 @@ function pick(r) {
   closeSearch();
   location.hash = r.href;
 }
-$('#search-open').onclick = $('#search-open-2').onclick = openSearch;
+$('#search-open').onclick = openSearch;
 $('#search-input').addEventListener('input', runSearch);
 $('#search-results').addEventListener('click', (e) => {
   const li = e.target.closest('[data-k]');
@@ -788,6 +796,11 @@ document.addEventListener('keydown', (e) => {
 // ---------------------------------------------------------------- routing: #/lesson-id/step
 
 function route() {
+  if (/^#\/bible(?:\/[a-z][a-z0-9-]*(?:\/\d+)?|\/\d+)?\/?$/.test(location.hash)) {
+    updateSection(null);
+    setView('bible');
+    return;
+  }
   // Bookmarks from the retired player return to the original overview.
   if (/^#\/basics\/\d+\/\d+\/\d+$/.test(location.hash)) {
     history.replaceState(history.state, '', '#/basics/1');
@@ -801,16 +814,20 @@ function route() {
     renderTree();
     return;
   }
+  if (/^#\/practice(?:\/(?:home|section\/[\w-]+))?\/?$/.test(location.hash)) {
+    store.set('overview-section', overviewSection());
+    updateSection(null);
+    setView('practice');
+    renderTree();
+    return;
+  }
   const practice = practiceRoute(location.hash, { legacyTopics });
   if (practice) {
-    if (/^#\/practice\/section\/[\w-]+$/.test(location.hash)) {
-      store.set('overview-section', overviewSection());
-    }
     const [part] = practice.parts;
-    const project = data.projects.find(project => project.id === part);
+    const project = [...data.projects, ...legacy.projects].find(project => project.id === part);
     const lab = [...data.labs, ...legacy.labs].find(lab => lab.id === part);
     const requested = practice.query.get('topic');
-    const section = practice.section === 'projects' && project ? (project.sections?.includes(requested) ? requested : project.sections?.[0])
+    const section = practice.section === 'projects' ? (project ? (project.sections?.includes(requested) ? requested : project.sections?.[0] ?? requested) : requested)
       : practice.section === 'lab' ? lab?.topic ?? requested
       : practice.section === 'theory' || practice.section === 'quiz' ? part : null;
     const mode = { theory: 'Theory', lab: 'Lab', quiz: 'Quiz', projects: 'Project' }[practice.section];
@@ -830,6 +847,8 @@ function route() {
   }
   const lesson = (m && lessonById(m[1])) || lessonById(store.get('last', 'basics')) || LESSONS[0];
   const step = m && m[2] ? +m[2] - 1 : 0;
+  state.sectionId = lesson.id;
+  state.sectionMode = 'Learn';
   setView('learn');
   store.set('last', lesson.id);
   openLesson(lesson, step);
@@ -838,28 +857,27 @@ function route() {
 function updateSection(id, mode, position) {
   const lesson = id && lessonById(id);
   state.sectionId = lesson?.id;
-  state.sectionMode = lesson && mode;
+  state.sectionMode = mode;
   const bar = $('#section-mode');
   bar.hidden = !lesson;
   document.body.classList.toggle('has-section-mode', Boolean(lesson));
   if (!lesson) return;
-  state.open[lesson.chapter.id] = true;
   const section = sectionJourney(lesson, journeyContext);
-  const overview = ['Theory', 'Lab', 'Project'].includes(mode);
-  bar.hidden = !overview;
-  bar.classList.toggle('section-mode--reference', overview);
-  if (!overview) return;
-  bar.innerHTML = `<button type="button" class="btn btn--sm" id="section-sidebar-toggle" aria-controls="sidebar" aria-expanded="false">☰ Sections</button><a class="section-mode__home" href="${overviewHref(id)}">← Section overview</a>
-    <strong>${esc(section.title)}</strong><div class="journey__links"></div>`;
+  bar.classList.add('section-mode--reference');
+  bar.innerHTML = `<button type="button" class="btn btn--sm" id="section-sidebar-toggle" aria-controls="sidebar" aria-expanded="false" ${mode === 'Learn' ? 'hidden' : ''}>☰ Sections</button>
+    <a class="section-mode__home" href="${overviewHref(id)}" aria-label="${esc(section.title)} section overview">${esc(section.title)}</a>
+    <div class="journey__links"></div>`;
   $('#section-sidebar-toggle').onclick = event => {
     if (document.body.classList.contains('drawer-open')) { closeDrawer(); return; }
     document.body.classList.add('drawer-open');
     event.currentTarget.setAttribute('aria-expanded', 'true');
     $('#close-sections').focus();
   };
-  store.set('overview-section', id);
   paintSectionProgress();
+  if (!['Theory', 'Lab', 'Project'].includes(mode)) return;
+  store.set('overview-section', id);
   loadJourneyProgress([id]).then(paintSectionProgress).catch(() => {});
+  if ((mode === 'Lab' || mode === 'Project') && position === mode) return;
   const href = mode === 'Theory'
     ? (location.hash.split('?')[0].split('/').length > 4 ? location.hash : section.activities[1].href)
     : location.hash;

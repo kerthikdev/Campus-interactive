@@ -258,7 +258,7 @@ export function createTheoryReader({ modules, root, store, title, description, l
             ${workspace ? `<span>Topic ${topic.part.topics.findIndex(item => item.route === topic.route) + 1} of ${topic.part.topics.length}</span>` : ''}
             <span id="theory-status" role="status">${finish.has(topic.route) ? '✓ Read' : 'In progress'}</span>
             ${workspace ? `<button type="button" class="btn btn--sm" data-mark-theory ${finish.has(topic.route) && !automaticReads().has(topic.route) ? 'hidden' : ''}>Mark as read</button>` : ''}</div>
-          ${topic.module.practice ? `<nav class="theory-practice-actions" aria-label="Hands-on practice">
+          ${!sectionNavigation && topic.module.practice ? `<nav class="theory-practice-actions" aria-label="Hands-on practice">
             <a class="btn btn--sm btn--primary" href="${esc(topic.module.practice.labHref)}">Start guided lab</a>
             <a class="btn btn--sm" href="${esc(topic.module.practice.projectHref)}" aria-label="Open project: ${esc(topic.module.practice.projectTitle)}">Open project</a>
           </nav>` : ''}
@@ -268,7 +268,7 @@ export function createTheoryReader({ modules, root, store, title, description, l
         <div class="theory-end" aria-hidden="true"></div>
         ${sectionNavigation && topic.module.practice ? `<nav class="theory-practice-actions" aria-label="Continue after reading">
           <a class="btn btn--sm btn--primary" href="${esc(topic.module.practice.labHref)}">Start guided lab</a>
-          <a class="btn btn--sm" href="#/practice/section/${esc(topic.module.id)}">Section practice</a>
+          <a class="btn btn--sm" href="${esc(topic.module.practice.projectHref)}">Open project</a>
         </nav>` : ''}
         ${workspace ? `<div class="theory-phone">${takeawayCard(notes)}</div>` : ''}
         <nav class="theory-pager" aria-label="Next and previous theory topics">
@@ -520,8 +520,8 @@ export function createTheoryReader({ modules, root, store, title, description, l
     const toolbar = workspace && topic && box.closest('.labs')?.querySelector('.theory-toolbar__tools');
     if (!toolbar) box.closest('.labs')?.classList.remove('labs--theory-topic');
     const controls = `<div class="theory-controls">
-      <div><h2>${esc(title)}</h2><p>${esc(description)}</p>
-        ${libraryHref ? `<a class="theory-library-link" href="${esc(libraryHref)}">${esc(libraryLabel)} ${icon('right', 12)}</a>` : ''}</div>
+      ${topic && sectionNavigation ? '' : `<div class="theory-controls__intro"><h2>${esc(title)}</h2><p>${esc(description)}</p>
+        ${libraryHref ? `<a class="theory-library-link" href="${esc(libraryHref)}">${esc(libraryLabel)} ${icon('right', 12)}</a>` : ''}</div>`}
       <button type="button" class="btn btn--sm theory-contents-button">${icon('list', 14)} Contents</button>
       ${sectionNavigation && topic ? `<button class="btn btn--sm" type="button" data-reader-outline>On this page</button>
         <button class="btn btn--sm" type="button" data-reader-focus>Focus mode</button>` : ''}

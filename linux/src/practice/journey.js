@@ -5,27 +5,14 @@ import { groupTopicLabs, labVariants } from './topic-lab-groups.js';
 import { activityLabel, sectionJourney } from './journey-progress.js';
 export { sectionJourney };
 
-const modes = ['Theory', 'Lab', 'Project'];
-const featured = section => section.activities.filter(item => modes.includes(item.title));
-
-function cellText(item) {
-  if (!item.href) return '—';
-  if (item.done) return '✓ Completed';
-  if (item.title === 'Project') return item.started ? 'In progress' : 'Open';
-  if (item.total == null) return 'Open';
-  if (!item.started) return item.total + (item.title === 'Theory' ? ' pages' : ' labs');
-  return item.count + ' / ' + item.total + (item.title === 'Theory' ? ' read' : ' done');
-}
-
 export function referenceCells(section, current) {
-  return featured(section).map(item => {
-    const name = activityLabel(item.title);
-    const text = cellText(item);
-    const label = esc([section.title, name, item.href ? text : 'Not available'].join(', '));
-    const content = `<span class="journey__activity-name">${name}</span><span>${text}</span>
-      ${item.started && !item.done && item.total ? `<progress aria-hidden="true" value="${item.count}" max="${item.total}"></progress>` : ''}`;
-    return item.href ? `<a class="journey__cell" href="${esc(item.href)}" aria-label="${label}"${item.title === current ? ' aria-current="page"' : ''}>${content}</a>`
-      : `<span class="journey__cell" aria-disabled="true" aria-label="${label}">${content}</span>`;
+  const order = ['Learn', 'Theory', 'Lab', 'Project', 'Quiz'];
+  return order.map(mode => {
+    const item = section.activities.find(activity => activity.title === mode);
+    const name = mode === 'Learn' ? mode : activityLabel(mode);
+    const label = esc([section.title, name, item?.href ? item.status : 'Not available'].join(', '));
+    return item?.href ? `<a class="journey__cell" href="${esc(item.href)}" aria-label="${label}"${mode === current ? ' aria-current="page"' : ''}>${name}</a>`
+      : `<span class="journey__cell" aria-disabled="true" aria-label="${label}">${name}</span>`;
   }).join('');
 }
 
@@ -34,19 +21,24 @@ export const overviewGroups = [[0, 'Foundations'], [3, 'Administration'], [9, 'S
 export const overviewHref = id => '#/practice/section/' + id;
 const percent = (count, total) => total ? Math.round(100 * count / total) : 0;
 
-export function overviewSidebar(lessons, selected, context, phrase = '') {
+export function overviewSidebar(lessons, selected, context, phrase = '', mode, step = null) {
   const query = phrase.trim().toLowerCase();
   return lessons.map((lesson, index) => {
     if (!lesson.title.toLowerCase().includes(query)) return '';
     const group = !query && overviewGroups.find(([start]) => start === index);
-    const tracked = sectionJourney(lesson, context).activities.filter(activity => ['Theory', 'Lab', 'Project'].includes(activity.title));
+    const activities = sectionJourney(lesson, context).activities;
+    const href = activities.find(item => item.title === mode)?.href ?? (mode === 'Lab' ? labAddress(null, { topic: lesson.id }) : overviewHref(lesson.id));
+    const tracked = activities.filter(activity => ['Theory', 'Lab', 'Project'].includes(activity.title));
     const total = tracked.reduce((sum, item) => sum + (item.total ?? 0), 0);
     const done = tracked.reduce((sum, item) => sum + (item.done ? item.total ?? 0 : item.count ?? 0), 0);
     return `${group ? `<div class="overview-sidebar__group">${group[1]}</div>` : ''}
-      <a class="overview-sidebar__item" href="${overviewHref(lesson.id)}"${lesson.id === selected ? ' aria-current="page"' : ''}>
+      <a class="overview-sidebar__item" href="${esc(href)}"${lesson.id === selected ? ' aria-current="page"' : ''}>
         <span>${String(index + 1).padStart(2, '0')}</span><strong>${esc(lesson.title)}</strong>
         ${tracked.some(item => item.started || item.done) ? `<small>${percent(done, total)}%</small>` : ''}
-      </a>`;
+      </a>${step !== null && lesson.id === selected && !query ? `<details class="overview-sidebar__steps" ${context.store.get('section-steps-open', true) ? 'open' : ''}>
+        <summary>Lesson steps</summary>
+        ${lesson.steps.map((item, index) => `<a href="#/${lesson.id}/${index + 1}"${index === step ? ' aria-current="step"' : ''}>${index + 1}. ${esc(item.title)}</a>`).join('')}
+      </details>` : ''}`;
   }).join('') || '<p role="status">No section found.</p>';
 }
 
@@ -107,12 +99,14 @@ export function renderJourney(box, topic, lessons, context) {
     title, done: project.done || checks.includes(i), href: project.href + '&milestone=' + (i + 1),
   }));
   const next = rows => rows.find(item => !item.done) ?? rows[0];
-  const saved = store.get('overview-recent:' + id, null)
-    ?? store.get('journey-recent', []).find(item => item.section === id && ['Theory', 'Lab', 'Project'].includes(item.mode));
+  const recent = [store.get('overview-recent:' + id, null), ...store.get('journey-recent', [])];
+  const saved = recent.find(item => item?.section === id && ['Theory', 'Lab', 'Project'].includes(item.mode)
+    && (item.mode === 'Theory' || item.position !== item.mode));
+  const resumedMilestone = saved?.mode === 'Project' && new URLSearchParams(saved.href.split('?')[1]).get('milestone');
   const resume = saved ? {
     title: activityLabel(saved.mode) + ' · ' + (saved.mode === 'Theory' ? store.get('theory-position-title:' + id, saved.position)
-      : saved.mode === 'Project' ? next(projectRows)?.title ?? saved.position : saved.position),
-    href: saved.mode === 'Theory' ? theory.href : saved.mode === 'Project' ? next(projectRows)?.href ?? project.href : saved.href,
+      : saved.mode === 'Project' && resumedMilestone ? projectRows[Number(resumedMilestone) - 1]?.title ?? saved.position : saved.position),
+    href: saved.mode === 'Theory' ? theory.href : saved.href,
   } : next(partRows) && { title: 'Theory · ' + next(partRows).title, href: next(partRows).href };
   const sectionLink = (other, label) => other ? `<a href="${overviewHref(other.id)}">${label}</a>` : `<span aria-disabled="true">${label}</span>`;
   box.innerHTML = `<section class="overview" aria-labelledby="overview-title">
