@@ -28,7 +28,4 @@ for (const app of apps) {
   }
 }
 
-const seo = spawnSync(process.execPath, [resolve(root, "scripts/prerender-seo.mjs")], { cwd: root, stdio: "inherit" });
-if (seo.status !== 0) process.exit(seo.status ?? 1);
-
 console.log('\n🎉 Successfully built all courses into /site!');

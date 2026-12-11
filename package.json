@@ -22,8 +22,7 @@
     "test:codex": "node --test scripts/test-codex-companion.mjs",
     "dev:frontend": "node scripts/prepare-classroom-assets.mjs && vite",
     "dev:api": "python3 scripts/run-local-api.py",
-    "dev:lan": "node scripts/run-local-dev.mjs --lan",
-    "seo:check": "node scripts/seo-check.mjs"
+    "dev:lan": "node scripts/run-local-dev.mjs --lan"
   },
   "dependencies": {
     "@excalidraw/excalidraw": "0.18.1",
