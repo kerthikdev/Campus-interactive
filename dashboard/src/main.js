@@ -6,6 +6,7 @@
 import '../../system-design/src/styles.css';
 import './dashboard.css';
 import { icon } from '../../linux/src/icons.js'; // superset of the course icon sets
+import { renderTopbar } from './topbar.js';
 import * as SD from '../../system-design/src/course.js';
 import * as LX from '../../linux/src/course.js';
 import * as NW from '../../networking/src/course.js';
@@ -106,17 +107,7 @@ function render() {
 
   $('#app').innerHTML = `
   <div class="hub">
-    <header class="topbar">
-      <a class="brand" href="#/" aria-label="Course dashboard">
-        <svg class="hub-logo" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="11" height="11" rx="3" class="h1"/><rect x="18" y="3" width="11" height="11" rx="3" class="h2"/><rect x="3" y="18" width="11" height="11" rx="3" class="h3"/><rect x="18" y="18" width="11" height="11" rx="3" class="h4"/></svg>
-        <span>Course <mark>Dashboard</mark></span>
-      </a>
-      <nav class="hub-nav">${TRACKS.map((t) => { const c = t.course ? courseById(t.course) : t; return `<a href="${t.course ? c.path : `#/${t.id}`}" class="tab ${program === t ? 'is-active' : ''}">${icon(c.icon, 15)}<span>${c.name}</span></a>`; }).join('')}</nav>
-      <div class="topbar__right">
-        <a class="topbar__login" href="./login.html">Sign in</a>
-        <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">${icon(document.documentElement.dataset.theme === 'dark' ? 'sun' : 'moon', 17)}</button>
-      </div>
-    </header>
+    ${renderTopbar({ active: program?.id || '', tracks: TRACKS, courseById, homeHref: '#/' })}
 
     <main class="hub-main">
       <section class="hero">

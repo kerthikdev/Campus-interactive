@@ -1,0 +1,70 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { applicationNextSteps, deadlineStatus, enabledRoles, isConfigured, validateApplication } from '../internship/helpers.js';
+import { renderApplication } from '../internship/application.js';
+
+test('configuration values hide empty and owner TODO placeholders', () => {
+  assert.equal(isConfigured(''), false);
+  assert.equal(isConfigured('TODO_OWNER: cohort'), false);
+  assert.equal(isConfigured('Remote'), true);
+  assert.deepEqual(enabledRoles([{ id: 'x', title: 'X', enabled: true }, { id: 'y', title: 'Y', enabled: false }]).map(({ id }) => id), ['x']);
+});
+
+test('deadline status handles absent, future, today and past dates', () => {
+  const now = Date.parse('2026-12-12T12:00:00.000Z');
+  assert.equal(deadlineStatus('', now), null);
+  assert.deepEqual(deadlineStatus('2026-12-13', now), { state: 'open', days: 1, label: '1 day left' });
+  assert.deepEqual(deadlineStatus('2026-12-12', now), { state: 'open', days: 0, label: 'Deadline today' });
+  assert.equal(deadlineStatus('2026-12-11', now).state, 'closed');
+});
+
+test('post-application next steps come from the configured timeline and omit Apply', () => {
+  assert.deepEqual(applicationNextSteps([
+    { title: 'Apply', date: '' },
+    { title: 'Screening task', date: 'Within 5 days' },
+    { title: 'Interview', date: '' },
+    { title: 'Offer decision', date: 'Week 2' },
+    { title: 'Onboarding', date: 'Week 3' },
+  ]), [
+    { title: 'Screening task', date: 'Within 5 days' },
+    { title: 'Interview' },
+    { title: 'Offer decision', date: 'Week 2' },
+  ]);
+});
+
+test('closed applications show a contact path when configured and never collect applicant data', () => {
+  const html = renderApplication({ internship: { open: false, contact: { email: 'team@example.com' } }, roles: [] });
+  assert.match(html, /Applications closed/);
+  assert.match(html, /Get notified about the next cohort/);
+  assert.match(html, /mailto:team@example.com/);
+  assert.doesNotMatch(html, /<form|<input/);
+  const withoutContact = renderApplication({ internship: { open: false, contact: {} }, roles: [] });
+  assert.match(withoutContact, /contact for next-cohort updates will be published/);
+});
+
+test('application form names the email recipient, keeps delivery disabled until configured, and provides spam trap', () => {
+  const html = renderApplication({ internship: { open: true, contact: {}, apply: {} }, roles: [], destinationReady: false });
+  assert.match(html, /id="internship-form"/);
+  assert.match(html, /fieldset disabled/);
+  assert.match(html, /orivianlabs\.tech@gmail\.com/);
+  assert.match(html, /name="companyWebsite"/);
+  assert.match(html, /Your draft is stored in this browser/);
+  const enabled = renderApplication({ internship: { open: true, contact: {}, apply: {} }, roles: [], destinationReady: true });
+  assert.doesNotMatch(enabled, /<fieldset disabled/);
+  assert.doesNotMatch(enabled, /checking secure email delivery/i);
+});
+
+test('application validation covers required values, contact formats, hours and consent', () => {
+  const valid = {
+    name: 'Sam Example', email: 'sam@example.com', college: 'Example College', degreeYear: 'BSc, year 3',
+    city: 'Pune', role: 'devops', hours: '8', url: 'https://example.com/profile',
+    why: 'I want to practice connecting the systems topics I have learned in a practical project.', consent: true,
+  };
+  assert.deepEqual(validateApplication(valid), {});
+  assert.equal(validateApplication({ ...valid, email: 'not-an-email' }).email, 'Enter a valid email address.');
+  assert.equal(validateApplication({ ...valid, url: 'javascript:alert(1)' }).url, 'Enter a complete URL starting with https://.');
+  assert.equal(validateApplication({ ...valid, hours: '0' }).hours, 'Enter at least one hour per week.');
+  assert.equal(validateApplication({ ...valid, why: 'Too short.' }).why, 'Please write at least 50 characters.');
+  assert.equal(validateApplication({ ...valid, consent: false }).consent, 'Please agree before continuing.');
+  assert.ok(validateApplication({}).name);
+});
