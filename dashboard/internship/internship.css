@@ -209,3 +209,21 @@ body { min-height: 100%; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* Applicant screening flow */
+.internship-assessment-card { max-width: 840px; margin: 0 auto; padding: clamp(20px, 4vw, 44px); }
+.internship-assessment-card > h1 { margin: 8px 0 10px; font-size: clamp(28px, 4vw, 42px); }
+.internship-assessment-card > p { color: var(--ink-2); line-height: 1.65; }
+.assessment-question-list { display: grid; gap: 12px; margin: 24px 0; }
+.assessment-question { min-width: 0; padding: 16px; border: 1px solid var(--line); border-radius: 8px; }
+.assessment-question legend { display: flex; align-items: flex-start; gap: 10px; width: 100%; padding: 0 0 10px; font-weight: 700; }
+.assessment-question legend > span { color: var(--green-ink); font-size: 10px; }
+.assessment-question label { display: flex; align-items: flex-start; gap: 9px; padding: 7px 9px; border-radius: 5px; font-size: 11px; line-height: 1.5; cursor: pointer; }
+.assessment-question label:hover { background: var(--card-2); }
+.assessment-question input { flex: 0 0 auto; margin-top: 2px; accent-color: var(--green-ink); }
+#internship-assessment-error { color: var(--red-ink); font-size: 11px; }
+.assessment-result-mark { display: grid; place-items: center; width: 52px; height: 52px; border: 2px solid currentColor; border-radius: 50%; font-size: 30px; font-weight: 800; }
+.assessment-result-mark.is-pass { color: var(--green-ink); background: var(--green); }
+.assessment-result-mark.is-fail { color: var(--red-ink); background: var(--red); }
+.assessment-score { display: block; font-size: clamp(42px, 8vw, 72px); line-height: 1.1; }
+@media (max-width: 700px) { .internship-assessment-card { padding: 20px 14px; } .assessment-question { padding: 12px; } }

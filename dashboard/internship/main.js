@@ -6,6 +6,7 @@ import { renderTopbar } from '../src/topbar.js';
 import { COURSE_LINKS, INTERNSHIP } from './data.js';
 import { applyCompletedCourseProgress, attachApplication, FORM_SUBMIT_RECIPIENT, renderApplication } from './application.js';
 import { deadlineStatus, enabledRoles, isConfigured } from './helpers.js';
+import { renderAssessment } from './assessment.js';
 
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const roles = enabledRoles(INTERNSHIP.tracks);
@@ -216,7 +217,15 @@ function toggleTheme() {
 
 missingConfiguration();
 render();
-loadCourseProgress();
+const assessmentReference = new URLSearchParams(window.location.search).get('assessment');
+if (assessmentReference) {
+  document.title = 'Internship screening — Orivian Campus';
+  const main = document.querySelector('#main-content');
+  main.innerHTML = `<section class="intern-section" id="internship-assessment" aria-live="polite"></section>`;
+  void renderAssessment(assessmentReference);
+} else {
+  loadCourseProgress();
+}
 if (INTERNSHIP.deadline) {
   const nextDay = () => {
     const now = new Date();

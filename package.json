@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/run-local-dev.mjs",
+    "configure:internship": "node scripts/configure-internship.mjs",
     "dev:v2": "npm --prefix interactive/dashboard run dev",
     "build": "node scripts/prepare-classroom-assets.mjs && node scripts/build-admin-catalog.mjs && tsc && vite build",
     "build:v2": "node scripts/build-v2.mjs",
@@ -33,6 +34,7 @@
     "jspdf": "4.2.1",
     "lucide-react": "^0.468.0",
     "marked": "16.4.2",
+    "mongodb": "^6.22.0",
     "pptxgenjs": "4.0.1",
     "qrcode.react": "4.2.0",
     "react": "^18.3.1",

@@ -42,15 +42,16 @@ test('closed applications show a contact path when configured and never collect 
   assert.match(withoutContact, /contact for next-cohort updates will be published/);
 });
 
-test('application form submits through FormSubmit and makes the external email handling clear', () => {
+test('application form clearly explains independent database storage and email delivery', () => {
   const html = renderApplication({ internship: { open: true, contact: {}, apply: {} }, roles: [] });
   assert.match(html, /id="internship-form"/);
   assert.doesNotMatch(html, /<fieldset disabled/);
-  assert.match(html, /action="https:\/\/formsubmit\.co\/orivianlabs\.tech@gmail\.com"/);
+  assert.match(html, /Applications are saved in the Orivian Campus internship portal database/);
+  assert.match(html, /emailed to orivianlabs\.tech@gmail\.com/);
   assert.match(html, /name="_honey"/);
-  assert.match(html, /share my application with FormSubmit/);
-  assert.match(html, /retains submissions for 30 days/);
-  assert.match(html, /Your draft is stored in this browser/);
+  assert.match(html, /may store my application for internship review and share it with FormSubmit/);
+  assert.match(html, /Your draft stays in this browser/);
+  assert.match(html, /id="submission-status"/);
   assert.equal(FORM_SUBMIT_ENDPOINT, 'https://formsubmit.co/ajax/orivianlabs.tech@gmail.com');
 });
 
