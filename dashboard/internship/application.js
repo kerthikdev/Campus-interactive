@@ -3,7 +3,7 @@ import { applicationNextSteps, validateApplication } from './helpers.js';
 
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const DRAFT_KEY = 'internship:draft';
-export const FORM_SUBMIT_RECIPIENT = 'kerthikdev@gmail.com';
+export const FORM_SUBMIT_RECIPIENT = 'orivianlabs.tech@gmail.com';
 export const FORM_SUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${FORM_SUBMIT_RECIPIENT}`;
 const FIELD_IDS = ['name', 'email', 'phone', 'college', 'degreeYear', 'city', 'role', 'hours', 'url', 'why', 'consent'];
 

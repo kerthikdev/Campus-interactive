@@ -1,7 +1,7 @@
 # Internship application email setup
 
 The application form posts to FormSubmit's AJAX endpoint for
-`kerthikdev@gmail.com`. FormSubmit forwards the submitted fields to that inbox;
+`orivianlabs.tech@gmail.com`. FormSubmit forwards the submitted fields to that inbox;
 this site does not keep a submitted copy. Applicant drafts remain in the
 applicant's browser until submission or clearing.
 
@@ -9,7 +9,7 @@ applicant's browser until submission or clearing.
 
 1. Open the production Internship page and submit a clearly labeled test
    application using non-sensitive test details.
-2. Check `kerthikdev@gmail.com` for FormSubmit's activation message and confirm
+2. Check `orivianlabs.tech@gmail.com` for FormSubmit's activation message and confirm
    the form address. FormSubmit may not forward submissions until the recipient
    confirms the first-time activation request.
 3. Submit a second test application and verify the message arrives. Remove the

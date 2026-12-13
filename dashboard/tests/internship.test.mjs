@@ -46,12 +46,12 @@ test('application form submits through FormSubmit and makes the external email h
   const html = renderApplication({ internship: { open: true, contact: {}, apply: {} }, roles: [] });
   assert.match(html, /id="internship-form"/);
   assert.doesNotMatch(html, /<fieldset disabled/);
-  assert.match(html, /action="https:\/\/formsubmit\.co\/kerthikdev@gmail\.com"/);
+  assert.match(html, /action="https:\/\/formsubmit\.co\/orivianlabs\.tech@gmail\.com"/);
   assert.match(html, /name="_honey"/);
   assert.match(html, /share my application with FormSubmit/);
   assert.match(html, /retains submissions for 30 days/);
   assert.match(html, /Your draft is stored in this browser/);
-  assert.equal(FORM_SUBMIT_ENDPOINT, 'https://formsubmit.co/ajax/kerthikdev@gmail.com');
+  assert.equal(FORM_SUBMIT_ENDPOINT, 'https://formsubmit.co/ajax/orivianlabs.tech@gmail.com');
 });
 
 test('FormSubmit payload contains the application fields and reply-to without secrets', () => {

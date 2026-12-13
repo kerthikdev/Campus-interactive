@@ -136,7 +136,7 @@ The production PostgreSQL migration script is available in:
 ### Internship application email
 
 The internship form sends submissions through FormSubmit to the temporary
-recipient `kerthikdev@gmail.com`. The first production submission may require
+recipient `orivianlabs.tech@gmail.com`. The first production submission may require
 confirming FormSubmit's activation email in that inbox. No Resend key or sender
 variable is used. See [`INTERNSHIP_EMAIL_SETUP.md`](INTERNSHIP_EMAIL_SETUP.md)
 for activation and recipient-change steps.
