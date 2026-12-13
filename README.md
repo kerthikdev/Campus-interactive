@@ -133,6 +133,16 @@ The production PostgreSQL migration script is available in:
 
 # oriviancampus
 
+### Internship application email (Vercel)
+
+The internship form enables submission only when the production deployment has both
+`RESEND_API_KEY` and `INTERNSHIP_FROM_EMAIL` configured in the Vercel project. The
+sender must use a domain verified with Resend. After changing these variables,
+redeploy the Production deployment, then check `/api/internship-application` for
+`{"enabled":true}`. Keep provider keys in Vercel environment variables; never add
+them to this repository. See [`INTERNSHIP_EMAIL_SETUP.md`](INTERNSHIP_EMAIL_SETUP.md)
+for setup and testing details.
+
 ## Personal student SSH connections
 
 Each signed-in account enters its own host (or `username@host`) and uploads/pastes its own unencrypted PEM/OpenSSH private key in the terminal connection form. The key is never returned by the API or stored in browser localStorage. Configuration and key files are stored in separate account directories with permissions 0700/0600. The old shared `ssh_config.json`, `remote_ubuntu.pem` and MongoDB `default` credential record are not used or assigned to any student.
