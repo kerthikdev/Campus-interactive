@@ -133,15 +133,13 @@ The production PostgreSQL migration script is available in:
 
 # oriviancampus
 
-### Internship application email (Vercel)
+### Internship application email
 
-The internship form enables submission only when the production deployment has both
-`RESEND_API_KEY` and `INTERNSHIP_FROM_EMAIL` configured in the Vercel project. The
-sender must use a domain verified with Resend. After changing these variables,
-redeploy the Production deployment, then check `/api/internship-application` for
-`{"enabled":true}`. Keep provider keys in Vercel environment variables; never add
-them to this repository. See [`INTERNSHIP_EMAIL_SETUP.md`](INTERNSHIP_EMAIL_SETUP.md)
-for setup and testing details.
+The internship form sends submissions through FormSubmit to the temporary
+recipient `kerthikdev@gmail.com`. The first production submission may require
+confirming FormSubmit's activation email in that inbox. No Resend key or sender
+variable is used. See [`INTERNSHIP_EMAIL_SETUP.md`](INTERNSHIP_EMAIL_SETUP.md)
+for activation and recipient-change steps.
 
 ## Personal student SSH connections
 

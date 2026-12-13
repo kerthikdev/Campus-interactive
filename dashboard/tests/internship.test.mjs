@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { applicationNextSteps, deadlineStatus, enabledRoles, isConfigured, validateApplication } from '../internship/helpers.js';
-import { renderApplication } from '../internship/application.js';
+import { FORM_SUBMIT_ENDPOINT, formSubmitPayload, renderApplication } from '../internship/application.js';
 
 test('configuration values hide empty and owner TODO placeholders', () => {
   assert.equal(isConfigured(''), false);
@@ -42,16 +42,33 @@ test('closed applications show a contact path when configured and never collect 
   assert.match(withoutContact, /contact for next-cohort updates will be published/);
 });
 
-test('application form names the email recipient, keeps delivery disabled until configured, and provides spam trap', () => {
-  const html = renderApplication({ internship: { open: true, contact: {}, apply: {} }, roles: [], destinationReady: false });
+test('application form submits through FormSubmit and makes the external email handling clear', () => {
+  const html = renderApplication({ internship: { open: true, contact: {}, apply: {} }, roles: [] });
   assert.match(html, /id="internship-form"/);
-  assert.match(html, /fieldset disabled/);
-  assert.match(html, /orivianlabs\.tech@gmail\.com/);
-  assert.match(html, /name="companyWebsite"/);
+  assert.doesNotMatch(html, /<fieldset disabled/);
+  assert.match(html, /action="https:\/\/formsubmit\.co\/kerthikdev@gmail\.com"/);
+  assert.match(html, /name="_honey"/);
+  assert.match(html, /share my application with FormSubmit/);
+  assert.match(html, /retains submissions for 30 days/);
   assert.match(html, /Your draft is stored in this browser/);
-  const enabled = renderApplication({ internship: { open: true, contact: {}, apply: {} }, roles: [], destinationReady: true });
-  assert.doesNotMatch(enabled, /<fieldset disabled/);
-  assert.doesNotMatch(enabled, /checking secure email delivery/i);
+  assert.equal(FORM_SUBMIT_ENDPOINT, 'https://formsubmit.co/ajax/kerthikdev@gmail.com');
+});
+
+test('FormSubmit payload contains the application fields and reply-to without secrets', () => {
+  const payload = formSubmitPayload({
+    name: 'Sam Example', email: 'sam@example.com', phone: '', college: 'Example College',
+    degreeYear: 'BSc, year 3', city: 'Pune', hours: '8', url: '', why: 'A practical motivation statement.',
+    completedCourses: ['lx'],
+  }, { title: 'DevOps Engineering' });
+  assert.equal(payload.name, 'Sam Example');
+  assert.equal(payload.email, 'sam@example.com');
+  assert.equal(payload._replyto, 'sam@example.com');
+  assert.equal(payload.internship_role, 'DevOps Engineering');
+  assert.equal(payload.phone, 'Not provided');
+  assert.equal(payload.completed_courses, 'Linux');
+  assert.equal(payload._honey, '');
+  assert.equal(payload._template, 'table');
+  assert.doesNotMatch(JSON.stringify(payload), /api[_-]?key|resend/i);
 });
 
 test('application validation covers required values, contact formats, hours and consent', () => {

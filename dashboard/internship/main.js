@@ -4,7 +4,7 @@ import './internship.css';
 import { icon } from '../../linux/src/icons.js';
 import { renderTopbar } from '../src/topbar.js';
 import { COURSE_LINKS, INTERNSHIP } from './data.js';
-import { applyCompletedCourseProgress, attachApplication, renderApplication } from './application.js';
+import { applyCompletedCourseProgress, attachApplication, FORM_SUBMIT_RECIPIENT, renderApplication } from './application.js';
 import { deadlineStatus, enabledRoles, isConfigured } from './helpers.js';
 
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
@@ -21,7 +21,6 @@ const TRACK_COURSES = [
 ];
 const courseById = (id) => TRACK_COURSES.find((course) => course.id === id);
 let progressState = null;
-let applicationServiceReady = false;
 
 function missingConfiguration() {
   const fields = [
@@ -134,7 +133,7 @@ function schema() {
 function render() {
   const deadline = deadlineStatus(INTERNSHIP.deadline);
   const applicationData = { ...INTERNSHIP, open: INTERNSHIP.open === true && deadline?.state !== 'closed' };
-  const destinationReady = applicationData.open && applicationServiceReady;
+  const destinationReady = applicationData.open;
   document.title = 'Internship — Orivian Campus';
   const contact = isConfigured(INTERNSHIP.contact?.email) ? `<a href="mailto:${encodeURIComponent(INTERNSHIP.contact.email)}">${esc(INTERNSHIP.contact.email)}</a>` : '';
   document.querySelector('#app').innerHTML = `<div class="hub internship-shell">
@@ -162,9 +161,9 @@ function render() {
       ${eligibility()}
       ${timeline()}
       ${outcomes()}
-      ${renderApplication({ internship: applicationData, roles, destinationReady, completedIds: progressState?.completedIds || [] })}
+      ${renderApplication({ internship: applicationData, roles, completedIds: progressState?.completedIds || [] })}
       ${faq()}
-      <footer class="intern-footer"><span>Orivian Campus · Internship</span>${contact ? `<span>Questions? ${contact}</span>` : ''}<span>Drafts stay in this browser. Submitted applications are emailed to orivianlabs.tech@gmail.com for review.</span></footer>
+      <footer class="intern-footer"><span>Orivian Campus · Internship</span>${contact ? `<span>Questions? ${contact}</span>` : ''}<span>Drafts stay in this browser. Submitted applications are emailed to ${esc(FORM_SUBMIT_RECIPIENT)} for review.</span></footer>
     </main>
   </div>${schema()}`;
 
@@ -176,37 +175,6 @@ function render() {
     (select?.matches(':disabled') ? document.querySelector('#apply-title') : select)?.focus({ preventScroll: true });
   }));
   attachApplication({ internship: applicationData, roles, timeline: INTERNSHIP.timeline });
-}
-
-async function checkApplicationService() {
-  const deadline = deadlineStatus(INTERNSHIP.deadline);
-  if (INTERNSHIP.open !== true || deadline?.state === 'closed') return;
-  const notice = document.querySelector('#application-availability');
-  const localPreview = ['localhost', '127.0.0.1', '::1'].includes(location.hostname);
-  try {
-    const response = await fetch('/api/internship-application', { headers: { accept: 'application/json' }, cache: 'no-store', credentials: 'same-origin' });
-    const status = await response.json();
-    if (!response.ok) throw new Error('service unavailable');
-    if (status?.enabled !== true) {
-      if (notice) notice.innerHTML = localPreview
-        ? '<strong>Email delivery is not connected to this local preview.</strong> The form stays disabled here; it unlocks on production after the email service is configured.'
-        : '<strong>Applications are temporarily unavailable.</strong> Secure email delivery is not configured for this deployment, so your information will not be sent.';
-      return;
-    }
-    applicationServiceReady = true;
-    const fieldset = document.querySelector('#internship-form fieldset');
-    if (fieldset) fieldset.disabled = false;
-    notice?.remove();
-    const cta = document.querySelector('[data-application-cta]');
-    if (cta) cta.innerHTML = `Apply now ${icon('right', 15)}`;
-    document.querySelectorAll('[data-role]').forEach((button) => {
-      button.innerHTML = `Apply for this role ${icon('right', 14)}`;
-    });
-  } catch {
-    if (notice) notice.innerHTML = localPreview
-      ? '<strong>Email delivery is not connected to this local preview.</strong> The form stays disabled here; it unlocks on production after the email service is configured.'
-      : '<strong>We could not reach the application service.</strong> Your details have not been sent. Please try again later.';
-  }
 }
 
 async function loadCourseProgress() {
@@ -249,7 +217,6 @@ function toggleTheme() {
 missingConfiguration();
 render();
 loadCourseProgress();
-checkApplicationService();
 if (INTERNSHIP.deadline) {
   const nextDay = () => {
     const now = new Date();

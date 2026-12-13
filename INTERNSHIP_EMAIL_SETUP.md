@@ -1,46 +1,35 @@
 # Internship application email setup
 
-Applications are sent from a Vercel serverless function to the fixed inbox
-`orivianlabs.tech@gmail.com`. The browser never receives the email provider key.
-Submitted applications are not saved in this site's storage; the mail provider
-delivers the message and the recipient mailbox may retain it. Drafts remain in
-the applicant's browser until they submit or clear them.
+The application form posts to FormSubmit's AJAX endpoint for
+`kerthikdev@gmail.com`. FormSubmit forwards the submitted fields to that inbox;
+this site does not keep a submitted copy. Applicant drafts remain in the
+applicant's browser until submission or clearing.
 
-## Production configuration
+## First-time activation
 
-1. Create a Resend account and verify the `orivianlabs.tech` sending domain. Add
-   the DNS records Resend provides, including SPF and DKIM, before sending.
-2. Create a restricted Resend API key that can send from that verified domain.
-3. In the Vercel project for Orivian Campus, add these Production environment
-   variables under Project Settings → Environment Variables:
+1. Open the production Internship page and submit a clearly labeled test
+   application using non-sensitive test details.
+2. Check `kerthikdev@gmail.com` for FormSubmit's activation message and confirm
+   the form address. FormSubmit may not forward submissions until the recipient
+   confirms the first-time activation request.
+3. Submit a second test application and verify the message arrives. Remove the
+   test email from the inbox afterward.
 
-   - `RESEND_API_KEY`: the restricted key. Do not use a `VITE_` prefix.
-   - `INTERNSHIP_FROM_EMAIL`: for example,
-     `Orivian Campus <internships@orivianlabs.tech>`.
+The form keeps FormSubmit's spam protection enabled and includes a honeypot. Do
+not disable CAPTCHA in the FormSubmit dashboard. FormSubmit's documentation says
+it retains submissions for 30 days; the recipient mailbox may retain the email
+longer. Make the external processing and retention clear to applicants.
 
-4. Leave these variables unset in Preview and Development unless those deployments
-   are deliberately meant to deliver real applications to the production inbox.
-   The application form stays disabled when the server endpoint reports that email
-   delivery is not configured.
-5. Redeploy the Production deployment after adding or changing environment
-   variables. Open `/api/internship-application` on that deployment and confirm it
-   returns `{"enabled":true}`. Do not submit a real application just to test setup.
+## Changing the temporary recipient
 
-The API accepts same-origin JSON POST requests, checks the currently enabled
-application window, validates every field and role, caps request size, uses a
-honeypot and a best-effort per-runtime request limit, and forwards the email to
-Resend with an idempotency key. Provider details and applicant data are not written
-to server logs or returned by the API. Resend's idempotency window is 24 hours;
-retries from the same open form reuse one key.
+Update `FORM_SUBMIT_RECIPIENT` in `dashboard/internship/application.js`, then
+redeploy. The browser sends directly to FormSubmit, so no provider secret or
+Vercel environment variable is needed. The current recipient is a temporary
+inbox and should be replaced with the intended internship inbox after setup.
 
-The rate limiter is in-memory and best-effort because Vercel functions are
-stateless and can run in multiple instances. Before promoting the form to a high
-volume public launch, add a shared rate-limit service or Vercel Firewall rule and
-monitor Resend sending limits. The fixed recipient cannot be changed by a browser
-request.
+## Verification
 
-## Local preview
-
-The Vite/static preview does not run the Vercel function, so the form correctly
-remains disabled there. API behavior is covered with mocked provider requests in
-`dashboard/tests/internship-api.test.mjs`; those tests never send an email.
+Automated tests cover field mapping, the fixed recipient, honeypot and form
+consent/privacy copy. Do not submit real applicant information as a delivery
+test. A production test requires a clearly identified test submission and
+confirmation from the recipient inbox owner.

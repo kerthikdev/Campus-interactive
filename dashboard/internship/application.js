@@ -3,6 +3,8 @@ import { applicationNextSteps, validateApplication } from './helpers.js';
 
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const DRAFT_KEY = 'internship:draft';
+export const FORM_SUBMIT_RECIPIENT = 'kerthikdev@gmail.com';
+export const FORM_SUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${FORM_SUBMIT_RECIPIENT}`;
 const FIELD_IDS = ['name', 'email', 'phone', 'college', 'degreeYear', 'city', 'role', 'hours', 'url', 'why', 'consent'];
 
 function readDraft() {
@@ -25,7 +27,7 @@ function field(id, label, options = {}) {
   </div>`;
 }
 
-export function renderApplication({ internship, roles, selectedRole = '', destinationReady, completedIds = [] }) {
+export function renderApplication({ internship, roles, selectedRole = '', completedIds = [] }) {
   if (!internship.open) {
     const notification = internship.contact.email
       ? `<p class="apply-notify">Get notified about the next cohort: <a href="mailto:${encodeURIComponent(internship.contact.email).replace(/%40/gi, '@')}">${esc(internship.contact.email)}</a></p>`
@@ -45,9 +47,11 @@ export function renderApplication({ internship, roles, selectedRole = '', destin
 
   return `<section class="apply-section" id="apply" aria-labelledby="apply-title">
     <div class="apply-heading"><div><p class="eyebrow">Take the next step</p><h2 id="apply-title" tabindex="-1">Apply for the internship</h2><p>Complete the fields below. Your draft stays in this browser until you submit it to the internship team.</p></div><span class="apply-local-note">Saved in this browser only</span></div>
-    ${!destinationReady ? `<p class="apply-notice" id="application-availability" role="status"><strong>Checking secure email delivery.</strong> The form stays disabled until the application service is available.</p>` : ''}
-    <form id="internship-form" novalidate>
-      <fieldset ${destinationReady ? '' : 'disabled'}>
+    <p class="apply-notice" id="application-availability" role="status">Applications are emailed to ${esc(FORM_SUBMIT_RECIPIENT)} through FormSubmit. The first submission may require confirming the activation email sent to that inbox.</p>
+    <form id="internship-form" action="https://formsubmit.co/${esc(FORM_SUBMIT_RECIPIENT)}" method="POST" novalidate>
+      <input type="hidden" name="_subject" value="Orivian Campus internship application" />
+      <input type="hidden" name="_template" value="table" />
+      <fieldset>
         <legend class="sr-only">Internship application details</legend>
         <div class="apply-fields">
           ${field('name', 'Full name', { autocomplete: 'name', value: draft.name })}
@@ -61,15 +65,15 @@ export function renderApplication({ internship, roles, selectedRole = '', destin
           ${field('url', 'GitHub, LinkedIn, or portfolio URL (optional)', { type: 'url', required: false, autocomplete: 'url', placeholder: 'https://', value: draft.url, full: true })}
           <fieldset class="course-fieldset apply-field--full"><legend>Which Orivian courses have you finished?</legend><p class="field-hint">Completed courses are preselected from progress saved in this browser. You can change these selections.</p><div class="course-checks">${courses}</div><span class="field-error" id="error-completedCourses"></span></fieldset>
           <div class="apply-field apply-field--full"><label for="apply-why">Why do you want this internship? <span aria-hidden="true">*</span></label><textarea id="apply-why" name="why" minlength="50" maxlength="600" rows="5" required aria-describedby="error-why why-counter">${esc(draft.why)}</textarea><div class="field-footer"><span class="field-error" id="error-why"></span><span id="why-counter" class="field-hint" aria-live="polite">${String(draft.why || '').length} / 600 · minimum 50</span></div></div>
-          <div class="apply-field apply-field--full"><label class="consent-label"><input id="apply-consent" name="consent" type="checkbox" required aria-describedby="error-consent"${draft.consent ? ' checked' : ''} /><span>I agree that Orivian Campus may email my application to orivianlabs.tech@gmail.com for review and contact about this application.</span></label><span class="field-error" id="error-consent"></span></div>
+          <div class="apply-field apply-field--full"><label class="consent-label"><input id="apply-consent" name="consent" type="checkbox" required aria-describedby="error-consent"${draft.consent ? ' checked' : ''} /><span>I agree that Orivian Campus may share my application with FormSubmit to email it to ${esc(FORM_SUBMIT_RECIPIENT)} for review and contact about this application.</span></label><span class="field-error" id="error-consent"></span></div>
         </div>
-        <div class="apply-trap" aria-hidden="true"><label for="apply-company-website">Leave this field empty</label><input id="apply-company-website" name="companyWebsite" type="text" tabindex="-1" autocomplete="off" /></div>
+        <div class="apply-trap" aria-hidden="true"><label for="apply-company-website">Leave this field empty</label><input id="apply-company-website" name="_honey" type="text" tabindex="-1" autocomplete="off" /></div>
         <div class="apply-actions"><button class="btn btn--primary" type="submit">Submit application ${arrow()}</button><button class="btn" type="button" id="clear-draft">Clear form</button><span id="draft-status" class="field-hint" role="status" aria-live="polite"></span></div>
         <p id="submission-status" class="field-hint apply-submit-status" role="status" aria-live="polite"></p>
       </fieldset>
     </form>
     <div id="application-result" class="application-result" hidden aria-live="polite"></div>
-    <p class="apply-privacy-note">Your draft is stored in this browser. On submit, the application is sent to orivianlabs.tech@gmail.com for review. The mail service processes it, and the recipient mailbox may retain it; this site does not keep a submitted copy.</p>
+    <p class="apply-privacy-note">Your draft is stored in this browser. On submit, FormSubmit processes the application and emails it to ${esc(FORM_SUBMIT_RECIPIENT)}. FormSubmit says it retains submissions for 30 days; the recipient mailbox may retain the email. This site does not keep a submitted copy.</p>
   </section>`;
 }
 
@@ -85,7 +89,7 @@ function collect(form) {
     role: String(data.get('role') || '').trim(), hours: String(data.get('hours') || '').trim(),
     url: String(data.get('url') || '').trim(), why: String(data.get('why') || '').trim(),
     consent: data.get('consent') === 'on', completedCourses: data.getAll('completedCourses').map(String),
-    companyWebsite: String(data.get('companyWebsite') || '').trim(),
+    companyWebsite: String(data.get('_honey') || '').trim(),
   };
 }
 
@@ -101,7 +105,27 @@ function successHtml({ applicationId, role, nextSteps = [] }) {
   const afterApply = nextSteps.length ? `<div class="wait-next"><h3>What happens next</h3><ol>${nextSteps.map((step) => `<li>${esc(step.title)}${step.date ? ` · ${esc(step.date)}` : ''}</li>`).join('')}</ol></div>` : '';
   const roleCourses = (role.prerequisites || []).map((id) => COURSE_LINKS[id]).filter(Boolean);
   const whatNext = `<div class="wait-next"><h3>What to do while you wait</h3><p>Continue with the courses linked to your selected role:</p><div>${roleCourses.map((course) => `<a href="${esc(course.href)}">${esc(course.name)} ${arrow()}</a>`).join('')}</div></div>`;
-  return `<div class="result-heading"><span class="result-check" aria-hidden="true">✓</span><div><h3 tabindex="-1">Application sent</h3><p>Your application has been emailed to the internship team for review. A copy is not stored on this website.</p><p class="field-hint">Reference: ${esc(applicationId || 'received')}</p></div></div>${afterApply}${whatNext}`;
+  return `<div class="result-heading"><span class="result-check" aria-hidden="true">✓</span><div><h3 tabindex="-1">Application submitted</h3><p>FormSubmit accepted your application for email delivery to ${esc(FORM_SUBMIT_RECIPIENT)}. If this is the first submission, confirm FormSubmit's activation email in that inbox.</p><p class="field-hint">Reference: ${esc(applicationId || 'received')}</p></div></div>${afterApply}${whatNext}`;
+}
+
+export function formSubmitPayload(values, role) {
+  return {
+    name: values.name,
+    email: values.email,
+    _replyto: values.email,
+    _subject: `Orivian Campus internship application · ${role.title}`,
+    phone: values.phone || 'Not provided',
+    college: values.college,
+    degree_and_year: values.degreeYear,
+    city: values.city,
+    internship_role: role.title,
+    available_hours_per_week: values.hours,
+    portfolio: values.url || 'Not provided',
+    completed_courses: values.completedCourses.length ? values.completedCourses.map((id) => COURSE_LINKS[id]?.name || id).join(', ') : 'None selected',
+    motivation: values.why,
+    _template: 'table',
+    _honey: '',
+  };
 }
 
 export function attachApplication({ internship, roles, timeline = [] }) {
@@ -112,8 +136,6 @@ export function attachApplication({ internship, roles, timeline = [] }) {
   const submissionStatus = document.querySelector('#submission-status');
   const why = form.elements.namedItem('why');
   let activeRequest = false;
-  let lastPayload = '';
-  let lastIdempotencyKey = '';
   const updateCounter = () => { document.querySelector('#why-counter').textContent = `${why.value.length} / 600 · minimum 50`; };
   const saveDraft = () => {
     try { localStorage.setItem(DRAFT_KEY, JSON.stringify(collect(form))); status.textContent = 'Draft saved'; }
@@ -128,15 +150,11 @@ export function attachApplication({ internship, roles, timeline = [] }) {
     const key = event.target.name;
     if (FIELD_IDS.includes(key)) { touched.add(key); validateTouched(); }
     if (key === 'why') updateCounter();
-    lastPayload = '';
-    lastIdempotencyKey = '';
     saveDraft();
   });
   form.addEventListener('change', (event) => {
     const key = event.target.name;
     if (FIELD_IDS.includes(key)) { touched.add(key); validateTouched(); }
-    lastPayload = '';
-    lastIdempotencyKey = '';
     saveDraft();
   });
   form.addEventListener('blur', (event) => {
@@ -159,11 +177,8 @@ export function attachApplication({ internship, roles, timeline = [] }) {
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     if (activeRequest) return;
-    if (form.querySelector('fieldset').disabled) {
-      submissionStatus.textContent = 'Secure application delivery is not available on this preview yet.';
-      return;
-    }
     const values = collect(form);
+    if (values.companyWebsite) return;
     const errors = validateApplication(values);
     touched = new Set(FIELD_IDS);
     for (const key of FIELD_IDS) showFieldError(form, key, errors[key]);
@@ -172,31 +187,20 @@ export function attachApplication({ internship, roles, timeline = [] }) {
 
     const role = roles.find(({ id }) => id === values.role);
     if (!role) { form.elements.namedItem('role').focus(); return; }
-    const payload = { ...values };
-    const payloadKey = JSON.stringify(payload);
-    if (payloadKey !== lastPayload) {
-      const savedDraft = readDraft();
-      const savedKey = savedDraft.submissionKey;
-      delete savedDraft.submissionKey;
-      const savedMatches = JSON.stringify(savedDraft) === payloadKey;
-      lastPayload = payloadKey;
-      lastIdempotencyKey = savedMatches && typeof savedKey === 'string' && /^[A-Za-z0-9._:-]{16,128}$/.test(savedKey)
-        ? savedKey : crypto.randomUUID();
-      try { localStorage.setItem(DRAFT_KEY, JSON.stringify({ ...payload, submissionKey: lastIdempotencyKey })); } catch {}
-    }
     const submitButton = form.querySelector('[type="submit"]');
     activeRequest = true;
     const formFieldset = form.querySelector('fieldset');
     formFieldset.disabled = true;
     status.textContent = 'Draft saved';
-    submissionStatus.textContent = 'Sending your application securely…';
-    fetch('/api/internship-application', {
-      method: 'POST', credentials: 'same-origin',
-      headers: { 'content-type': 'application/json', 'accept': 'application/json', 'idempotency-key': lastIdempotencyKey },
-      body: JSON.stringify(payload),
+    submissionStatus.textContent = 'Sending your application to the internship team…';
+    fetch(FORM_SUBMIT_ENDPOINT, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'accept': 'application/json' },
+      body: JSON.stringify(formSubmitPayload(values, role)),
     }).then(async (response) => {
       const data = await response.json().catch(() => ({}));
-      if (!response.ok || data.ok !== true) throw new Error(data?.error?.message || 'We could not send your application. Your draft is still here; please try again.');
+      const accepted = data?.success === true || data?.success === 'true';
+      if (!response.ok || !accepted) throw new Error('FormSubmit could not accept this application. Your draft is still saved. Check the recipient activation email, then try again.');
       try { localStorage.removeItem(DRAFT_KEY); } catch {}
       form.hidden = true;
       const result = document.querySelector('#application-result');
@@ -205,7 +209,7 @@ export function attachApplication({ internship, roles, timeline = [] }) {
       submissionStatus.textContent = '';
       result.querySelector('h3')?.focus();
     }).catch((error) => {
-      submissionStatus.textContent = error.message || 'We could not confirm delivery. Retry the same application; duplicate delivery is protected for this attempt.';
+      submissionStatus.textContent = error.message || 'We could not confirm submission. Your draft is still saved; check the recipient inbox before retrying to avoid a duplicate.';
     }).finally(() => {
       activeRequest = false;
       if (submitButton.isConnected && !form.hidden) formFieldset.disabled = false;
