@@ -129,6 +129,11 @@ body { min-height: 100%; }
 .result-heading h3 { margin: 0; font-size: 17px; }
 .result-heading p { margin: 4px 0 0; color: var(--muted); font-size: 10.5px; }
 .result-check { display: grid; place-items: center; width: 30px; height: 30px; flex: 0 0 30px; border: 1px solid var(--green-ink); border-radius: 50%; background: var(--green); color: var(--green-ink); font-weight: 800; }
+.application-reference { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; width: fit-content; margin: 16px 0 0 41px; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--sheet); }
+.application-reference > span { color: var(--muted); font-size: 10px; }
+.application-reference code { padding: 5px 8px; border-radius: 5px; background: var(--green); color: var(--green-ink); font: 700 13px/1.2 var(--font); letter-spacing: .04em; }
+.application-reference .btn { min-height: 34px; padding: 5px 9px; font-size: 10px; }
+.application-result > .field-hint, .application-result > p { margin-left: 41px; }
 .application-summary { max-width: 700px; margin: 16px 0 0 41px; padding: 13px; border: 1px solid var(--line); border-radius: 8px; background: var(--sheet); }
 .application-summary h3 { margin: 0 0 8px; font-size: 11px; }
 .application-summary dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 12px; margin: 0; }
@@ -187,7 +192,8 @@ body { min-height: 100%; }
   .apply-local-note { display: inline-block; margin-top: 12px; }
   .apply-fields { grid-template-columns: 1fr; }
   .apply-field--full { grid-column: auto; }
-  .application-summary, .result-actions, .wait-next, .copy-fallback { margin-left: 0; }
+  .application-summary, .result-actions, .wait-next, .copy-fallback, .application-reference { margin-left: 0; }
+  .application-result > .field-hint, .application-result > p { margin-left: 0; }
   .application-summary dl { grid-template-columns: 1fr; }
   .intern-footer { flex-direction: column; }
   .intern-hero__actions .btn, .role-apply, .apply-actions .btn, .result-actions .btn { min-height: 44px; }

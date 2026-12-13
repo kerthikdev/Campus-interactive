@@ -20,6 +20,13 @@ not disable CAPTCHA in the FormSubmit dashboard. FormSubmit's documentation says
 it retains submissions for 30 days; the recipient mailbox may retain the email
 longer. Make the external processing and retention clear to applicants.
 
+Every accepted application includes an `OC-YYYYMMDD-...` reference in the email
+subject and body. Applicants see and can copy it after submission. The success
+screen offers a prefilled email to request a status update. FormSubmit only
+forwards the application email; it does not provide this site with review
+statuses, so live online status lookup requires a separate persistent application
+store and a staff workflow for updating statuses.
+
 ## Changing the temporary recipient
 
 Update `FORM_SUBMIT_RECIPIENT` in `dashboard/internship/application.js`, then

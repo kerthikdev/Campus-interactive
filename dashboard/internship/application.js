@@ -6,6 +6,19 @@ const DRAFT_KEY = 'internship:draft';
 export const FORM_SUBMIT_RECIPIENT = 'orivianlabs.tech@gmail.com';
 export const FORM_SUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${FORM_SUBMIT_RECIPIENT}`;
 const FIELD_IDS = ['name', 'email', 'phone', 'college', 'degreeYear', 'city', 'role', 'hours', 'url', 'why', 'consent'];
+const REFERENCE_RE = /^OC-\d{8}-[A-F0-9]{16}$/;
+
+export function createApplicationReference(date = new Date(), uuid = globalThis.crypto.randomUUID()) {
+  const day = date.toISOString().slice(0, 10).replaceAll('-', '');
+  const suffix = uuid.replaceAll('-', '').slice(0, 16).toUpperCase();
+  return `OC-${day}-${suffix}`;
+}
+
+export function applicationStatusRequestHref(referenceId) {
+  const subject = `Internship application status · ${referenceId}`;
+  const body = `Hello,\n\nPlease share a status update for my internship application.\nReference ID: ${referenceId}`;
+  return `mailto:${encodeURIComponent(FORM_SUBMIT_RECIPIENT)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
 
 function readDraft() {
   try {
@@ -101,19 +114,20 @@ function showFieldError(form, key, message) {
   if (error) error.textContent = message || '';
 }
 
-function successHtml({ applicationId, role, nextSteps = [] }) {
+function successHtml({ referenceId, role, nextSteps = [] }) {
   const afterApply = nextSteps.length ? `<div class="wait-next"><h3>What happens next</h3><ol>${nextSteps.map((step) => `<li>${esc(step.title)}${step.date ? ` · ${esc(step.date)}` : ''}</li>`).join('')}</ol></div>` : '';
   const roleCourses = (role.prerequisites || []).map((id) => COURSE_LINKS[id]).filter(Boolean);
   const whatNext = `<div class="wait-next"><h3>What to do while you wait</h3><p>Continue with the courses linked to your selected role:</p><div>${roleCourses.map((course) => `<a href="${esc(course.href)}">${esc(course.name)} ${arrow()}</a>`).join('')}</div></div>`;
-  return `<div class="result-heading"><span class="result-check" aria-hidden="true">✓</span><div><h3 tabindex="-1">Application submitted</h3><p>FormSubmit accepted your application for email delivery to ${esc(FORM_SUBMIT_RECIPIENT)}. If this is the first submission, confirm FormSubmit's activation email in that inbox.</p><p class="field-hint">Reference: ${esc(applicationId || 'received')}</p></div></div>${afterApply}${whatNext}`;
+  return `<div class="result-heading"><span class="result-check" aria-hidden="true">✓</span><div><h3 tabindex="-1">Application submitted</h3><p>FormSubmit accepted your application for email delivery to ${esc(FORM_SUBMIT_RECIPIENT)}. Keep this reference ID for status requests.</p></div></div><div class="application-reference"><span>Application reference</span><code id="application-reference">${esc(referenceId)}</code><button class="btn" id="copy-application-reference" type="button">Copy reference</button></div><p class="field-hint">For a status update, email the internship team with this reference. Review status is not available online yet.</p><p><a class="btn" href="${esc(applicationStatusRequestHref(referenceId))}">Request a status update ${arrow()}</a></p>${afterApply}${whatNext}`;
 }
 
-export function formSubmitPayload(values, role) {
+export function formSubmitPayload(values, role, referenceId) {
   return {
+    reference_id: referenceId,
     name: values.name,
     email: values.email,
     _replyto: values.email,
-    _subject: `Orivian Campus internship application · ${role.title}`,
+    _subject: `Internship ${referenceId} · ${role.title}`,
     phone: values.phone || 'Not provided',
     college: values.college,
     degree_and_year: values.degreeYear,
@@ -187,6 +201,9 @@ export function attachApplication({ internship, roles, timeline = [] }) {
 
     const role = roles.find(({ id }) => id === values.role);
     if (!role) { form.elements.namedItem('role').focus(); return; }
+    const savedDraft = readDraft();
+    const referenceId = REFERENCE_RE.test(savedDraft.referenceId || '') ? savedDraft.referenceId : createApplicationReference();
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify({ ...values, referenceId })); } catch {}
     const submitButton = form.querySelector('[type="submit"]');
     activeRequest = true;
     const formFieldset = form.querySelector('fieldset');
@@ -196,7 +213,7 @@ export function attachApplication({ internship, roles, timeline = [] }) {
     fetch(FORM_SUBMIT_ENDPOINT, {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'accept': 'application/json' },
-      body: JSON.stringify(formSubmitPayload(values, role)),
+      body: JSON.stringify(formSubmitPayload(values, role, referenceId)),
     }).then(async (response) => {
       const data = await response.json().catch(() => ({}));
       const accepted = data?.success === true || data?.success === 'true';
@@ -204,10 +221,24 @@ export function attachApplication({ internship, roles, timeline = [] }) {
       try { localStorage.removeItem(DRAFT_KEY); } catch {}
       form.hidden = true;
       const result = document.querySelector('#application-result');
-      result.innerHTML = successHtml({ applicationId: data.applicationId, role, nextSteps: applicationNextSteps(timeline) });
+      result.innerHTML = successHtml({ referenceId, role, nextSteps: applicationNextSteps(timeline) });
       result.hidden = false;
       submissionStatus.textContent = '';
       result.querySelector('h3')?.focus();
+      result.querySelector('#copy-application-reference')?.addEventListener('click', async (clickEvent) => {
+        const button = clickEvent.currentTarget;
+        try {
+          await navigator.clipboard.writeText(referenceId);
+          button.textContent = 'Copied';
+        } catch {
+          button.textContent = 'Select the ID to copy';
+          const range = document.createRange();
+          range.selectNodeContents(result.querySelector('#application-reference'));
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+        }
+      });
     }).catch((error) => {
       submissionStatus.textContent = error.message || 'We could not confirm submission. Your draft is still saved; check the recipient inbox before retrying to avoid a duplicate.';
     }).finally(() => {

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { applicationNextSteps, deadlineStatus, enabledRoles, isConfigured, validateApplication } from '../internship/helpers.js';
-import { FORM_SUBMIT_ENDPOINT, formSubmitPayload, renderApplication } from '../internship/application.js';
+import { applicationStatusRequestHref, createApplicationReference, FORM_SUBMIT_ENDPOINT, formSubmitPayload, renderApplication } from '../internship/application.js';
 
 test('configuration values hide empty and owner TODO placeholders', () => {
   assert.equal(isConfigured(''), false);
@@ -55,11 +55,15 @@ test('application form submits through FormSubmit and makes the external email h
 });
 
 test('FormSubmit payload contains the application fields and reply-to without secrets', () => {
+  const referenceId = createApplicationReference(new Date('2026-12-13T10:00:00Z'), 'abcd-1234-ef56-7890');
+  assert.equal(referenceId, 'OC-20261213-ABCD1234EF567890');
   const payload = formSubmitPayload({
     name: 'Sam Example', email: 'sam@example.com', phone: '', college: 'Example College',
     degreeYear: 'BSc, year 3', city: 'Pune', hours: '8', url: '', why: 'A practical motivation statement.',
     completedCourses: ['lx'],
-  }, { title: 'DevOps Engineering' });
+  }, { title: 'DevOps Engineering' }, referenceId);
+  assert.equal(payload.reference_id, referenceId);
+  assert.match(payload._subject, new RegExp(referenceId));
   assert.equal(payload.name, 'Sam Example');
   assert.equal(payload.email, 'sam@example.com');
   assert.equal(payload._replyto, 'sam@example.com');
@@ -69,6 +73,8 @@ test('FormSubmit payload contains the application fields and reply-to without se
   assert.equal(payload._honey, '');
   assert.equal(payload._template, 'table');
   assert.doesNotMatch(JSON.stringify(payload), /api[_-]?key|resend/i);
+  assert.match(decodeURIComponent(applicationStatusRequestHref(referenceId)), /Internship application status/);
+  assert.match(decodeURIComponent(applicationStatusRequestHref(referenceId)), /Reference ID: OC-20261213-ABCD1234/);
 });
 
 test('application validation covers required values, contact formats, hours and consent', () => {
