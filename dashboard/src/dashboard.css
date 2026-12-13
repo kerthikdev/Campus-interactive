@@ -7,6 +7,9 @@ body { overflow-y: auto; }
 .hub-logo .h1 { fill: var(--dns-1); } .hub-logo .h2 { fill: var(--server-1); } .hub-logo .h3 { fill: var(--cache-1); } .hub-logo .h4 { fill: var(--db-1); }
 .hub-nav { display: flex; gap: 4px; margin-left: 40px; }
 .hub-nav .tab { text-decoration: none; }
+.hub-nav .tab--internship { background: var(--orange); border-color: var(--orange-line); color: var(--ink); }
+.hub-nav .tab--internship:hover { border-color: var(--ink); }
+.hub-nav .tab.tab--internship.is-active { background: var(--orange-line); border-color: var(--ink); box-shadow: 1.5px 2.5px 0 var(--drop); font-weight: 600; }
 .hub-main { max-width: 1240px; margin: 0 auto; padding: 18px 22px 40px; display: flex; flex-direction: column; gap: 26px; }
 .section-head { margin-bottom: 10px; }
 
