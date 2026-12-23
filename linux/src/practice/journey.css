@@ -152,6 +152,10 @@ body.view-section-overview:not(.view-other) #layout { grid-template-columns:244p
   body.view-journey-home.sections-collapsed #app #layout { grid-template-columns:minmax(0,1fr); }
   body.view-journey-home.sections-collapsed #app #other-view { grid-column:1; }
   body.sections-collapsed:not(.view-other) #app #layout { grid-template-columns:minmax(0,1fr) 300px; }
+  /* The Learn view keeps its notes inside #learn-view, so it must span the trailing 300px track
+     like #other-view does; otherwise that track stays empty and the lesson sits to the left. */
+  body.view-section-overview:not(.view-other) #app #learn-view { grid-column:2 / -1; }
+  body.sections-collapsed:not(.view-other) #app #learn-view { grid-column:1 / -1; }
 }
 @media (width < 900px) {
   .topbar .brand { order:-1; }
