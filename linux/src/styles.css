@@ -330,8 +330,7 @@ h1 { margin: 2px 0 4px; font-size: 27px; line-height: 1.2; font-weight: 800; let
 .beat__dots i.is-past { background: var(--green-3); border-color: var(--green-3); }
 .beat__dots i.is-on { background: var(--orange); border-color: var(--ink); }
 .stage__caption:has(.beat-controls:not([hidden])) {
-  flex-basis: 100px;
-  grid-template: 34px minmax(0, 1fr) / minmax(0, 1fr);
+  grid-template: auto auto / minmax(0, 1fr);
   gap: 4px;
   padding: 4px 10px 8px;
 }
@@ -342,10 +341,10 @@ h1 { margin: 2px 0 4px; font-size: 27px; line-height: 1.2; font-weight: 800; let
   min-width: 0;
   gap: 5px;
   padding: 2px 2px 4px;
-  overflow-x: auto;
-  scrollbar-width: thin;
+  flex-wrap: wrap;
 }
 .beat-controls button {
+  min-height: 26px;
   flex: 1 0 auto;
   padding: 3px 8px;
   border: 1px solid var(--line-strong);
@@ -540,9 +539,9 @@ h1 { margin: 2px 0 4px; font-size: 27px; line-height: 1.2; font-weight: 800; let
 .stepper__list {
   position: relative;
   list-style: none; margin: 0; padding: 0;
-  display: flex; overflow-x: auto; scrollbar-width: none;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(27px, 1fr)); row-gap: 4px; overflow: clip;
 }
-.stepper__list li { flex: 1 0 30px; position: relative; }
+.stepper__list li { position: relative; }
 .stepper__list li::before {
   content: ''; position: absolute; top: 14px; left: -50%; right: 50%;
   height: 2px; background: var(--line);
@@ -618,11 +617,13 @@ h1 { margin: 2px 0 4px; font-size: 27px; line-height: 1.2; font-weight: 800; let
 .op--rem { background: var(--red); color: var(--red-ink); }
 .op--mod { background: var(--orange); color: var(--amber-ink); }
 .guide__nav { display: flex; gap: 8px; margin-top: 12px; }
-.guide__nav .btn--primary { flex: 1; }
-.main--canvas:has(:is([data-metric="service"], [data-metric="package"])) .guide__nav .btn--primary {
-  min-width: 0; white-space: normal; text-align: left;
+:is(.guide__nav, .mobile-nav) .btn--primary {
+  flex: 1; min-width: 0; white-space: normal; text-align: left;
+  height: auto; min-height: 34px; padding-block: 6px; line-height: 1.35;
 }
-.main--canvas:has(:is([data-metric="service"], [data-metric="package"])) .guide__nav .btn--primary svg { flex-shrink: 0; }
+:is(.guide__nav, .mobile-nav) .btn--primary span { min-width: 0; overflow-wrap: anywhere; }
+:is(.guide__nav, .mobile-nav) .btn--primary svg { flex-shrink: 0; }
+:is(.guide__nav, .mobile-nav) .btn:not(.btn--primary) { height: auto; min-height: 34px; }
 .hints { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 10px; font-size: 10px; color: var(--muted); }
 .hints kbd { padding: 0 4px; }
 .learn-card { padding: 14px 16px; flex-shrink: 0; }
@@ -805,7 +806,6 @@ h1 { margin: 2px 0 4px; font-size: 27px; line-height: 1.2; font-weight: 800; let
     backdrop-filter: blur(8px);
     border-top: 1px solid var(--line);
   }
-  .mobile-nav .btn--primary { flex: 1; }
   .view-other .mobile-nav { display: none; }
 }
 
@@ -904,12 +904,20 @@ h1 { margin: 2px 0 4px; font-size: 27px; line-height: 1.2; font-weight: 800; let
 .main--canvas .badges { padding-top: 0; }
 .lesson-scene {
   grid-area: scene; min-width: 0; min-height: 0;
-  display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 10px;
+  display: grid; grid-template-rows: minmax(min-content, 1fr) min-content; gap: 10px;
 }
 .lesson-scene .stage { min-width: 0; min-height: 0; height: auto; }
 .lesson-scene .stage__top { flex-basis: auto; min-height: 0; }
 .lesson-scene .stage__caption { order: 1; flex-basis: 56px; }
-.lesson-scene .stage__caption:has(.beat-controls:not([hidden])) { flex-basis: 92px; }
+.lesson-scene .stage__caption:has(.beat-controls:not([hidden])) {
+  flex-basis: auto; min-height: 92px; overflow: visible;
+}
+.lesson-scene .beat { border-radius: 16px; overflow-wrap: anywhere; }
+/* Keep the diagram readable when the controls need several rows. */
+.lesson-scene { overflow-y: auto; }
+.lesson-scene .metric__label { white-space: normal; overflow-wrap: anywhere; }
+.lesson-scene .metric__label svg { flex: none; }
+.lesson-scene .stage__svg { min-height: 210px; }
 .lesson-scene .stage__caption:has(#beat[hidden]) { display: none; }
 .lesson-scene .legend { order: 2; }
 .lesson-scene:fullscreen { padding: 12px; height: 100%; background: var(--paper); }
@@ -972,9 +980,9 @@ h1 { margin: 2px 0 4px; font-size: 27px; line-height: 1.2; font-weight: 800; let
     overflow: visible;
   }
   .lesson-scene { grid-template-rows: auto auto; gap: 8px; }
-  .lesson-scene .stage { height: clamp(340px, 47svh, 475px); }
+  .lesson-scene .stage { height: auto; min-height: clamp(340px, 47svh, 475px); }
   .lesson-scene .stage__caption { flex-basis: 70px; }
-  .lesson-scene:fullscreen { grid-template-rows: minmax(0, 1fr) auto; }
+  .lesson-scene:fullscreen { grid-template-rows: minmax(min-content, 1fr) min-content; }
   .lesson-scene:fullscreen .stage { height: auto; }
   .term-card__body { font-size: 12px; padding-inline: 8px; }
   .main--canvas .guide__body { overflow: visible; }
@@ -983,7 +991,8 @@ h1 { margin: 2px 0 4px; font-size: 27px; line-height: 1.2; font-weight: 800; let
 
 @media (max-width: 699px) {
   .stage--landscape .stage__top { flex-wrap: nowrap; align-items: center; gap: 6px; }
-  .stage--landscape .metrics { flex: 1; order: 0; gap: 4px; }
+  .stage--landscape .metrics { flex: 1; order: 0; gap: 4px; grid-auto-flow: row; }
+  .lesson-scene .stage--landscape .metric__value { white-space: normal; }
   .stage--landscape .metric { padding-inline: 5px; }
   .stage--landscape .stage__controls { gap: 4px; }
   .stage--landscape .stage__controls .btn { position: relative; padding-inline: 6px; }
@@ -1060,10 +1069,6 @@ h1 { margin: 2px 0 4px; font-size: 27px; line-height: 1.2; font-weight: 800; let
     grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row;
   }
 }
-.main--canvas:has(:is([data-metric="purpose"], [data-metric="use"])) .guide__nav .btn--primary {
-  min-width: 0; white-space: normal; text-align: left;
-}
-.main--canvas:has(:is([data-metric="purpose"], [data-metric="use"])) .guide__nav .btn--primary svg { flex-shrink: 0; }
 /* a stopped node: the ✕ replaces its icon */
 .node.is-down .node__deco > .node__icon { opacity: 0; }
 
@@ -1258,14 +1263,6 @@ h1 { margin: 2px 0 4px; font-size: 27px; line-height: 1.2; font-weight: 800; let
 }
 .node[role="button"] { cursor: pointer; }
 .node[role="button"]:focus-visible .pilot-shape { filter: drop-shadow(0 0 4px var(--green-ink)); }
-
-.lesson-scene .stage:is([data-lesson="scripting"], [data-lesson="scheduling"], [data-lesson="logs"], [data-lesson="monitoring"], [data-lesson="security"], [data-lesson="firewall"], [data-lesson="boot"], [data-lesson="kernel"], [data-lesson="swap"], [data-lesson="backup"], [data-lesson="text"], [data-lesson="env"], [data-lesson="troubleshooting"], [data-lesson="webserver"], [data-lesson="containers"], [data-lesson="automation"], [data-lesson="namespaces"], [data-lesson="cgroups"])
-.stage__caption:has(.beat-controls:not([hidden])) {
-  flex-basis: auto;
-  min-height: 92px;
-  grid-template-rows: 34px auto;
-  overflow: visible;
-}
 
 .lesson-scene:has(.stage__svg.is-suspended) .term-line,
 .lesson-scene:has(.stage__svg.is-suspended) .term-line::after {
