@@ -106,6 +106,8 @@ addEventListener('hashchange', () => {
   if (changed) {
     lessonIndex = target.index;
     lesson = LESSONS[lessonIndex];
+    current = 0;
+    beat = 0;
     runFurthest = 0;
     loadStageLayout();
   }
@@ -731,6 +733,7 @@ function restartLesson() {
   stage.setPaused(false);
   setPauseButton(false);
   current = 0;
+  beat = 0;
   runFurthest = 0;
   loadStageLayout();
   lessonPlayback = true;
