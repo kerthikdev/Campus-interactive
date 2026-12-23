@@ -8,8 +8,8 @@ const transfer = (path, label, kind = 'request', labelAt = 0.52) => ({ path, kin
 
 export const nodes = {
   attacker: { kind: 'otAttacker', x: 0, y: 0, label: 'Attacker', sub: 'on the network' },
-  ews: { kind: 'shell', x: 0, y: 0, label: 'Engineering WS', sub: '' },
-  ams: { kind: 'server', x: 0, y: 0, label: 'Asset management', sub: 'device configs' },
+  ews: { kind: 'otEWS', x: 0, y: 0, label: 'Engineering WS', sub: '' },
+  ams: { kind: 'otServer', x: 0, y: 0, label: 'Asset management', sub: 'device configs' },
   hart: { kind: 'otHandheld', x: 0, y: 0, label: 'HART handheld', sub: 'configurator' },
   cal: { kind: 'otHandheld', x: 0, y: 0, label: 'Calibrator', sub: 'reference source' },
   plc: { kind: 'otPLC', x: 0, y: 0, label: 'PLC', sub: 'AI · AO · DI · DO' },

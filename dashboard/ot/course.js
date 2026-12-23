@@ -5,9 +5,14 @@ import * as PROCESS from './deep/ot-process.js';
 import * as ITOT from './deep/ot-it-vs-ot.js';
 import * as SECBASICS from './deep/ot-sec-basics.js';
 import * as FIELD from './deep/ot-field.js';
+import * as PLCDEEP from './deep/ot-plc.js';
+import * as SUPDEEP from './deep/ot-supervisory.js';
+import * as SISDEEP from './deep/ot-servers-sis.js';
+import * as NETDEEP from './deep/ot-net-basics.js';
+import * as INDNET from './deep/ot-ind-net.js';
 
 // Hand-built walkthroughs: a sub-section (step) can hold several animated beats.
-const DEEP = { 'ot-intro': INTRO, 'ot-process': PROCESS, 'ot-it-vs-ot': ITOT, 'ot-sec-basics': SECBASICS, 'ot-field': FIELD };
+const DEEP = { 'ot-intro': INTRO, 'ot-process': PROCESS, 'ot-it-vs-ot': ITOT, 'ot-sec-basics': SECBASICS, 'ot-field': FIELD, 'ot-plc': PLCDEEP, 'ot-supervisory': SUPDEEP, 'ot-servers-sis': SISDEEP, 'ot-net-basics': NETDEEP, 'ot-ind-net': INDNET };
 
 const edge = (from, to, label, route = 'straight', style, heads = 'end') => ({ from, to, route, ...(style ? { style } : {}), heads, ...(label ? { label } : {}) });
 const flow = (path, kind = 'request', dur = 2400) => ({ path, kind, dur, period: 3000, count: 1 });
@@ -35,9 +40,9 @@ export const TOPICS = DOMAINS.flatMap((domain, di) => domain.topics.map((topic, 
 
 // OT cast kinds → stage art (OT-specific art is registered in main.js; the rest reuse shared art).
 const KIND = {
-  sensor: 'otSensor', valve: 'otValve', plc: 'otPLC', hmi: 'client', scada: 'server', historian: 'db',
-  ews: 'shell', sis: 'auth', switch: 'lb', firewall: 'firewall', server: 'server', cloud: 'cdn',
-  attacker: 'otAttacker', soc: 'monitor', siem: 'log', browser: 'client', dmz: 'gateway', file: 'file', users: 'users',
+  sensor: 'otSensor', valve: 'otValve', plc: 'otPLC', hmi: 'client', scada: 'otRack', historian: 'otHistorian',
+  ews: 'otEWS', sis: 'otPLC', switch: 'otNetSwitch', firewall: 'otFirewall', server: 'otServer', cloud: 'otCloud',
+  attacker: 'otAttacker', soc: 'otSIEM', siem: 'otSIEM', browser: 'client', dmz: 'otGateway', file: 'otFile', users: 'users',
 };
 const FLOWS = [
   [['a', 'b'], 'request'], [['b', 'c'], 'request'], [['c', 'b', 'a'], 'response'],
@@ -46,7 +51,7 @@ const FLOWS = [
 function buildLesson([id, title, tagline, , label, cast, topics]) {
   const notes = CONTENT[id] || [];
   const deep = DEEP[id];
-  const nodes = { ...Object.fromEntries(cast.map(([kind, name], i) => ['abc'[i], { kind: KIND[kind] || 'server', x: 0, y: 0, label: name, labelOffset: 74 }])), ...(deep?.nodes || {}) };
+  const nodes = { ...Object.fromEntries(cast.map(([kind, name], i) => ['abc'[i], { kind: KIND[kind] || 'otServer', x: 0, y: 0, label: name, labelOffset: 74 }])), ...(deep?.nodes || {}) };
   return {
     id, title, subtitle: tagline, generic: true, deep: deep ? { layout: deep.layout } : null, tank: Boolean(deep?.nodes?.tank), minutes: Math.max(5, Math.round(topics.length * 1.5)),
     diagramLabel: label === 'All levels' || label === 'Career' ? label : `Purdue ${label}`,

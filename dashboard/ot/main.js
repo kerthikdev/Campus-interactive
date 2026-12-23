@@ -47,6 +47,15 @@ KINDS.otSwitch = { shape: 'otSwitch', tone: 'server', s: 4.2, h: 1.8 };
 KINDS.otHandheld = { shape: 'otHandheld', tone: 'server', s: 4.2, h: 2.0 };
 KINDS.otVFD = { shape: 'otVFD', tone: 'server', s: 4.2, h: 2.2 };
 KINDS.otMotor = { shape: 'otMotor', tone: 'server', s: 4.4, h: 1.8 };
+KINDS.otRTU = { shape: 'otRTU', tone: 'server', s: 4.4, h: 2.4 };
+KINDS.otIED = { shape: 'otIED', tone: 'server', s: 4.2, h: 2.2 };
+KINDS.otBreaker = { shape: 'otBreaker', tone: 'server', s: 4.2, h: 2.4 };
+KINDS.otConsole = { shape: 'otConsole', tone: 'server', s: 4.6, h: 1.9 };
+KINDS.otRack = { shape: 'otRack', tone: 'server', s: 4.0, h: 2.6 };
+for (const [k, s, h] of [['otEWS', 4.6, 2.0], ['otServer', 4.2, 2.2], ['otHistorian', 4.4, 2.2], ['otDomain', 4.2, 2.3], ['otNAS', 4.2, 2.0],
+  ['otGateway', 4.2, 1.9], ['otFirewall', 4.2, 1.9], ['otIDS', 4.2, 1.8], ['otSIEM', 4.4, 2.0], ['otFile', 4.0, 1.4], ['otUSB', 3.8, 1.3],
+  ['otChip', 4.0, 1.3], ['otCloud', 4.4, 2.0], ['otNetSwitch', 4.2, 1.5], ['otPerson', 3.8, 2.0],
+  ['otMast', 4.2, 2.6], ['otDish', 4.2, 2.1], ['otWInst', 4.0, 2.0], ['otWGate', 4.2, 2.1], ['otSerial', 4.0, 1.8], ['otFibre', 4.2, 1.6], ['otDrawing', 4.2, 1.3]]) KINDS[k] = { shape: k, tone: 'server', s, h };
 
 const key = 'ot:learn-progress';
 const read = () => {
@@ -177,6 +186,49 @@ function declutter(step) {
 }
 
 // Keep the two comparison rows fixed while the lesson changes focus.
+// ---- keep link/flow label pills off device names ----
+// Short links between stacked devices can leave a label pill sitting on a node's name or
+// subtitle. After each draw, slide any colliding pill to the nearest clear spot beside its
+// line (small vertical / sideways steps), keeping its original spot when it is already clear.
+const PILL_STEPS = [[0, 0], [0, -16], [0, 16], [0, -30], [0, 30], [-46, 0], [46, 0], [0, -44], [0, 44], [-46, -24], [46, -24], [-46, 24], [46, 24], [-80, 0], [80, 0]];
+function clearPills() {
+  const svg = stage.svg;
+  const ctm = svg.getScreenCTM();
+  if (!ctm) return;
+  const k = ctm.a || 1;
+  const shown = (e) => { for (let n = e; n && n !== svg; n = n.parentNode) { const cs = getComputedStyle(n); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < 0.05) return false; } return true; };
+  const box = (e, pad = 3) => { const r = e.getBoundingClientRect(); return [r.left - pad, r.top - pad, r.right + pad, r.bottom + pad]; };
+  const hit = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  const blocks = [...svg.querySelectorAll('.node:not(.is-hidden) .node__label, .node:not(.is-hidden) .node__sub, .node:not(.is-hidden) .pill--label, .ot-fx .fx-badge')]
+    .filter((e) => (e.textContent || '').trim() && shown(e)).map((e) => box(e));
+  const pills = [...svg.querySelectorAll('.labels .pill')].filter(shown);
+  for (const g of pills) {
+    if (!g.dataset.ox) {
+      const m = /translate\(([-\d.]+)[ ,]([-\d.]+)\)/.exec(g.getAttribute('transform') || '');
+      if (!m) continue;
+      g.dataset.ox = m[1]; g.dataset.oy = m[2];
+    }
+    const ox = +g.dataset.ox, oy = +g.dataset.oy;
+    g.setAttribute('transform', `translate(${ox},${oy})`);
+    const base = box(g, 2);
+    let best = null;
+    for (const [dx, dy] of PILL_STEPS) {
+      const b = [base[0] + dx * k, base[1] + dy * k, base[2] + dx * k, base[3] + dy * k];
+      const cost = blocks.reduce((sum, o) => sum + hit(b, o), 0);
+      if (!best || cost < best.cost - 0.5) best = { dx, dy, cost, b };
+      if (cost === 0) break;
+    }
+    g.setAttribute('transform', `translate(${ox + best.dx},${oy + best.dy})`);
+    blocks.push(best.b);
+  }
+}
+let pillTimers = [];
+function schedulePillClear() {
+  pillTimers.forEach(clearTimeout);
+  clearPills();
+  pillTimers = [120, 700].map((t) => setTimeout(clearPills, t));
+}
+
 function showDiagram(step, instant) {
   step = declutter(step);
   const comparison = lesson.id === 'ot-it-vs-ot-security';
@@ -394,8 +446,76 @@ function el2(tag, attrs, parent) {
 }
 
 const stage = new Stage(document.querySelector('#diagram'));
+// Camera: the shared Stage may zoom up to 1.35×, which makes parts with only 2–4 nodes look
+// blown up next to busier parts. Cap the zoom so every part reads at a similar scale.
+const MAX_ZOOM = 0.7;
+{
+  const baseFit = stage.fit.bind(stage);
+  stage.fit = (visible, instant, extra, compact) => {
+    baseFit(visible, instant, extra, compact);
+    const vp = stage.svg.getBoundingClientRect();
+    if (!vp.width || !vp.height || !stage.target) return;
+    let [x, y, w, h] = stage.target;
+    const cx = x + w / 2, cy = y + h / 2;
+    // With "meet" scaling the zoom is the smaller ratio.
+    const zoom = Math.min(vp.width / w, vp.height / h);
+    if (zoom > MAX_ZOOM) { w *= zoom / MAX_ZOOM; h *= zoom / MAX_ZOOM; }
+    stage.target = [cx - w / 2, cy - h / 2, w, h];
+    if (instant) { stage.view = [...stage.target]; stage.svg.setAttribute('viewBox', stage.view.map((v) => v.toFixed(1)).join(' ')); stage.camFrom = [...stage.view]; }
+  };
+}
 let compactStage = null;
 let stageLayoutKey = null;
+
+// ---- per-part layout for deep lessons (desktop) ----
+// A deep lesson places every device once on a large plant map. When one part shows only a
+// vertical chain from that map (e.g. HMI → SCADA → PLC → tank), the camera has to fit a tall,
+// narrow column and everything looks zoomed in. For such parts the chain is folded into a
+// diagonal staircase: rows keep their order and their nodes keep their left-to-right order,
+// but rows move closer together and each row shifts right, so the part fills the stage width.
+let deepBase = null;
+let partLayoutKey = null;
+function loadPositions(positions, keepView) {
+  const nodes = Object.fromEntries(Object.entries(lesson.nodes).map(([id, node]) => {
+    const point = positions[id];
+    if (!point) return [id, node];
+    const [sx, sy] = point;
+    const sum = sy / 17;
+    const diff = sx / (Math.cos(Math.PI / 6) * 34);
+    return [id, { ...node, x: (sum + diff) / 2, y: (sum - diff) / 2 }];
+  }));
+  stage.load({ ...lesson, nodes }, { keepView });
+}
+const ROW_GAP = 250, MIN_SHIFT = 330;
+function foldPositions(base, show) {
+  const ids = (show || []).filter((id) => base[id]);
+  if (ids.length < 3) return base;
+  const xs = ids.map((id) => base[id][0]), ys = ids.map((id) => base[id][1]);
+  const W = Math.max(...xs) - Math.min(...xs), H = Math.max(...ys) - Math.min(...ys);
+  const rows = [];
+  for (const y of [...new Set(ys)].sort((a, b) => a - b)) if (!rows.length || y - rows[rows.length - 1] > 60) rows.push(y);
+  if (rows.length < 3 || H < W * 2) return base;
+  const R = rows.length, newH = (R - 1) * ROW_GAP;
+  const shift = Math.max(MIN_SHIFT, (1.7 * newH - W) / (R - 1));
+  const cy = (Math.min(...ys) + Math.max(...ys)) / 2, cx = (Math.min(...xs) + Math.max(...xs)) / 2;
+  const out = { ...base };
+  for (const id of ids) {
+    const [x, y] = base[id];
+    const r = rows.reduce((best, ry, i) => (Math.abs(ry - y) < Math.abs(rows[best] - y) ? i : best), 0);
+    const k = r - (R - 1) / 2;
+    out[id] = [Math.round(cx + (x - cx) + k * shift), Math.round(cy + k * ROW_GAP)];
+  }
+  return out;
+}
+function relayoutForPart(step, keepView = true) {
+  if (!deepBase) return false;
+  const positions = foldPositions(deepBase, step.show);
+  const key = JSON.stringify((step.show || []).map((id) => positions[id]));
+  if (key === partLayoutKey) return false;
+  partLayoutKey = key;
+  loadPositions(positions, keepView);
+  return true;
+}
 function loadStageLayout() {
   const compact = window.matchMedia('(max-width: 680px)').matches;
   const layoutKey = `${lesson.id}:${compact}`;
@@ -467,19 +587,13 @@ function loadStageLayout() {
   if (!positions && lesson.generic) {
     positions = compact ? { a: [0, -260], b: [0, 0], c: [0, 260] } : { a: [-270, 0], b: [0, 0], c: [270, 0] };
   }
+  deepBase = lesson.deep?.layout && !compact ? positions : null;
+  partLayoutKey = null;
   if (!positions) stage.load(lesson);
-  else {
-    const nodes = Object.fromEntries(Object.entries(lesson.nodes).map(([id, node]) => {
-      const point = positions[id];
-      if (!point) return [id, node];
-      const [sx, sy] = point;
-      const sum = sy / 17;
-      const diff = sx / (Math.cos(Math.PI / 6) * 34);
-      return [id, { ...node, x: (sum + diff) / 2, y: (sum - diff) / 2 }];
-    }));
-    stage.load({ ...lesson, nodes });
-  }
+  else if (deepBase) relayoutForPart(view(), false);
+  else loadPositions(positions, false);
   showDiagram(view(), true);
+  schedulePillClear();
   updateTankWater(view(), true);
   updateValveState(view());
 }
@@ -502,8 +616,10 @@ function show(index, { instant = false, playback = false, beat: wantBeat = 0 } =
   save(progress);
   syncDashboard();
   history.replaceState(null, '', `#/${lesson.id}/${current + 1}`);
+  const rebuilt = relayoutForPart(step);
   showDiagram(step, instant);
-  updateTankWater(step, instant);
+  schedulePillClear();
+  updateTankWater(step, instant || rebuilt);
   updateValveState(step);
   drawFx(stage, step);
   revealTimers.forEach(clearTimeout);

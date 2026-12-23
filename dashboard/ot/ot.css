@@ -343,7 +343,7 @@
 .ot-fx .fx-num { font: 700 12px/1 var(--font-mono, ui-monospace, monospace); fill: #fff; }
 .ot-fx .fx-badge, .ot-fx .fx-cap, .ot-fx .fx-meter, .ot-fx .fx-meter__fill, .ot-fx .fx-meter__text, .ot-fx .fx-trace { animation: fx-fade .35s ease-out both; animation-delay: var(--d); }
 .ot-fx .fx-pop { transform-box: fill-box; transform-origin: center; animation: fx-pop .5s cubic-bezier(.3, 1.6, .5, 1) both; animation-delay: var(--d); }
-.ot-fx [class*="fx-"] { transform-box: fill-box; transform-origin: center; }
+.ot-fx :is(.fx-pop, .fx-ring, .fx-glow, .fx-swing, .fx-shackle, .fx-shackle-open, .fx-shake, .fx-bob, .fx-layer, .fx-wiggle, .fx-blink, .fx-hand, .fx-spin, .fx-person, .fx-burst, .fx-fall, .fx-flash, .fx-flicker, .fx-meter__fill) { transform-box: fill-box; transform-origin: center; }
 
 .ot-fx .fx-ring { fill: none; stroke: var(--c); stroke-width: 3; opacity: 0; animation: fx-ring 2.1s ease-out infinite; }
 .ot-fx .fx-ring--once { animation: fx-ring 1.4s ease-out infinite; animation-delay: var(--d); stroke-width: 4; }
@@ -410,3 +410,24 @@
   .ot-fx * { animation: none !important; opacity: 1 !important; stroke-dashoffset: 0 !important; }
   .ot-fx .fx-ring, .ot-fx .fx-travel, .ot-fx .fx-burst { display: none; }
 }
+
+/* Effect badges are interactive: hover, focus or tap for an explanation. */
+.ot-fx .fx-badge, .ot-fx .fx-travel { pointer-events: auto; cursor: help; outline: none; }
+.ot-fx .fx-badge:hover .fx-disc, .ot-fx .fx-badge:focus-visible .fx-disc { stroke-width: 3; filter: drop-shadow(0 0 4px var(--c)); }
+.ot-fx .fx-badge:focus-visible .fx-cap__bg { stroke-width: 2.6; }
+.ot-fx .fx-hub { fill: var(--c); }
+.ot-fx-pop {
+  position: absolute; z-index: 30; max-width: 260px; padding: 10px 12px; border-radius: 10px;
+  background: #fffaf0; color: #2b2b2b; border: 2px solid #2b2b2b; box-shadow: 3px 3px 0 #2b2b2b;
+  font: 12px/1.45 var(--font-mono, ui-monospace, monospace); pointer-events: none;
+}
+.ot-fx-pop b { display: block; font-size: 12.5px; margin-bottom: 4px; }
+.ot-fx-pop p { margin: 0; }
+.ot-fx-pop__here { margin-top: 6px !important; padding-top: 6px; border-top: 1px dashed #b9ae9a; font-weight: 600; }
+.i3 .ot-ids-wave { fill: none; stroke: #7fe08a; stroke-width: 0.05; stroke-linejoin: round; }
+
+/* Physical media on network drawings */
+.ot-stage .edge.edge--fibre { stroke: #e08a2a; stroke-width: 3; }
+.ot-stage .edge.edge--serial { stroke: #6b5b45; stroke-width: 2.6; stroke-dasharray: 1.5 3.5; }
+.ot-stage .edge.edge--radio { stroke: #4c6fd1; stroke-width: 2.4; stroke-dasharray: 2 8; stroke-linecap: round; }
+.ot-stage .edge.edge--bus { stroke: #3e7d4f; stroke-width: 4; }

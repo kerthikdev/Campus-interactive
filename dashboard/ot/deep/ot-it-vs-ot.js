@@ -7,18 +7,18 @@ const transfer = (path, label, kind = 'request', labelAt = 0.5) => ({ path, kind
 
 export const nodes = {
   attacker: { kind: 'otAttacker', x: 0, y: 0, label: 'Attacker', sub: 'internet' },
-  scanner: { kind: 'monitor', x: 0, y: 0, label: 'IT scanner', sub: 'active sweep' },
+  scanner: { kind: 'otServer', x: 0, y: 0, label: 'IT scanner', sub: 'active sweep' },
   laptop: { kind: 'client', x: 0, y: 0, label: 'Office PC' },
-  itsrv: { kind: 'server', x: 0, y: 0, label: 'Email · ERP', sub: '' },
-  vendor: { kind: 'user', x: 0, y: 0, label: 'Vendor', sub: 'remote support' },
-  fw: { kind: 'firewall', x: 0, y: 0, label: 'IT/OT firewall', sub: '' },
+  itsrv: { kind: 'otServer', x: 0, y: 0, label: 'Email · ERP', sub: '' },
+  vendor: { kind: 'otPerson', x: 0, y: 0, label: 'Vendor', sub: 'remote support' },
+  fw: { kind: 'otFirewall', x: 0, y: 0, label: 'IT/OT firewall', sub: '' },
   hmi: { kind: 'client', x: 0, y: 0, label: 'Operator HMI' },
-  ews: { kind: 'shell', x: 0, y: 0, label: 'Engineering WS', sub: '' },
+  ews: { kind: 'otEWS', x: 0, y: 0, label: 'Engineering WS', sub: '' },
   plc: { kind: 'otPLC', x: 0, y: 0, label: 'PLC', sub: 'control logic' },
   valve: { kind: 'otValve', x: 0, y: 0, label: 'Inlet valve', sub: 'OPEN 40%' },
   tank: { kind: 'otTank', x: 0, y: 0, label: 'Tank · 60%', sub: '' },
   sis: { kind: 'otPLC', x: 0, y: 0, label: 'Safety system', sub: 'independent trip' },
-  otmon: { kind: 'monitor', x: 0, y: 0, label: 'OT monitor', sub: 'passive sensor' },
+  otmon: { kind: 'otIDS', x: 0, y: 0, label: 'OT monitor', sub: 'passive sensor' },
 };
 
 // IT on the left, the IT/OT firewall in the middle, the plant (OT) on the right.

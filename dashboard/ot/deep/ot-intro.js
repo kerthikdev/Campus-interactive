@@ -13,13 +13,13 @@ export const nodes = {
   plc: { kind: 'otPLC', x: 0, y: 0, label: 'PLC', sub: 'control logic', labelOffset: 76 },
   valve: { kind: 'otValve', x: 0, y: 0, label: 'Inlet valve', sub: 'CLOSED', labelOffset: 64 },
   hmi: { kind: 'client', x: 0, y: 0, label: 'Operator HMI', sub: 'control room', labelOffset: 70 },
-  office: { kind: 'server', x: 0, y: 0, label: 'Business IT', sub: '', labelOffset: 74 },
+  office: { kind: 'otServer', x: 0, y: 0, label: 'Business IT', sub: '', labelOffset: 74 },
   attacker: { kind: 'otAttacker', x: 0, y: 0, label: 'Attacker', sub: 'internet', labelOffset: 70 },
-  scada: { kind: 'server', x: 0, y: 0, label: 'SCADA server', sub: '', labelOffset: 74 },
+  scada: { kind: 'otServer', x: 0, y: 0, label: 'SCADA server', sub: '', labelOffset: 74 },
   rtu: { kind: 'otPLC', x: 0, y: 0, label: 'RTU', sub: 'remote site', labelOffset: 76 },
   iiot: { kind: 'otSensor', x: 0, y: 0, label: 'Smart sensor', sub: 'IIoT', labelOffset: 78 },
-  cloud: { kind: 'cdn', x: 0, y: 0, label: 'Cloud platform', sub: '', labelOffset: 74 },
-  dmz: { kind: 'gateway', x: 0, y: 0, label: 'Industrial DMZ', sub: '', labelOffset: 74 },
+  cloud: { kind: 'otCloud', x: 0, y: 0, label: 'Cloud platform', sub: '', labelOffset: 74 },
+  dmz: { kind: 'otGateway', x: 0, y: 0, label: 'Industrial DMZ', sub: '', labelOffset: 74 },
 };
 
 export const layout = {
@@ -120,8 +120,9 @@ export const beats = {
       short: 'Why security matters',
       fx: [{ t: 'bug', from: 'attacker', to: 'hmi' }, { t: 'alarm', node: 'valve', at: 3500, text: 'FORCED' }],
       title: 'Why OT security matters: data can cause damage',
+      subs: { attacker: 'phishing email' },
       show: ['tank', 'sensor', 'plc', 'valve', 'hmi', 'office', 'attacker'],
-      edges: [edge('sensor', 'plc'), edge('plc', 'valve'), edge('attacker', 'office', 'phishing', 'hot'), edge('office', 'hmi', 'weak boundary', 'hot'), edge('hmi', 'plc', '', 'hot')],
+      edges: [edge('sensor', 'plc'), edge('plc', 'valve'), edge('attacker', 'office', '', 'hot'), edge('office', 'hmi', 'weak boundary', 'hot'), edge('hmi', 'plc', '', 'hot')],
       flows: [transfer(['attacker', 'office', 'hmi', 'plc'], 'OPEN', 'fail', 0.85)],
       reveal: [{ after: 5200, flows: [transfer(['plc', 'valve'], 'OPEN', 'fail', 0.6)], valveState: 'FORCED OPEN', tankLevel: 98, labels: tank(98, ' ⚠ high-high') }],
       body: 'Real attacks rarely start at the PLC. They start in business IT — a phishing email or stolen VPN password — then cross a weak IT/OT boundary to the HMI. Many PLCs accept commands from anything that can reach them, so the attacker can force the valve open and even make the HMI show normal values. A well-designed plant adds an independent high-level trip or safety system that stops the overflow anyway — which is exactly why attackers such as TRITON went after safety systems.',

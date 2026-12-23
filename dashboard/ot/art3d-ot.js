@@ -218,3 +218,334 @@ ART3D.otMotor = scaled(1.3, (B) => {
   B.cyl(0.65, 0, PED + 0.72, 0.12, 0.3, 'steel');
   B.box(0.65, 0.42, PED + 0.3, 0.22, 0.3, 0.22, 'steel');
 });
+
+// Face content below is written in 0–1 face coordinates; nf() maps it onto the face's real size
+// (left face: width w × height h; right face: d × h; top face: w × d).
+function nf(box, side) {
+  const g = box[side]();
+  const W = side === 'right' ? box.d : box.w, H = side === 'top' ? box.d : box.h;
+  return {
+    rect: (x, y, w, h, cls) => rect(g, x * W, y * H, w * W, h * H, cls),
+    dot: (x, y, r, cls) => dot(g, x * W, y * H, r * Math.min(W, H), cls),
+    poly: (pts, cls) => el('polyline', { points: pts.map(([x, y]) => `${r2(x * W)},${r2(y * H)}`).join(' '), class: cls }, g),
+  };
+}
+
+// RTU: an outdoor stainless enclosure with a radio antenna and a small solar panel.
+ART3D.otRTU = scaled(1.35, (B) => {
+  B.pedestal(2.1, 1.8);
+  const cab = B.box(-0.1, 0, PED, 1.05, 0.7, 1.25, 'steel');
+  const face = nf(cab, 'left');
+  face.rect(0.1, 0.1, 0.8, 0.22, 'c-ink nost');
+  face.dot(0.22, 0.21, 0.05, 'c-green');
+  face.dot(0.4, 0.21, 0.05, 'c-amber');
+  for (let k = 0; k < 4; k++) face.rect(0.12, 0.45 + k * 0.12, 0.76, 0.05, 'c-row nost');
+  B.cyl(0.32, 0.18, PED + 1.25, 0.03, 0.9, 'ink');
+  B.cyl(0.32, 0.18, PED + 2.0, 0.07, 0.1, 'red');
+  const sp = B.box(0.72, -0.1, PED + 0.9, 0.08, 0.7, 0.5, 'blue');
+  for (let k = 1; k < 3; k++) nf(sp, 'right').rect(0.05, k * 0.33, 0.9, 0.03, 'c-row nost');
+});
+
+// IED: a protection relay mounted on a panel, with display, LEDs and keypad.
+ART3D.otIED = scaled(1.4, (B) => {
+  B.pedestal(1.9, 1.7);
+  B.box(0, 0.18, PED, 1.0, 0.14, 1.4, 'paper');
+  const relay = B.box(0, -0.02, PED + 0.3, 0.8, 0.3, 0.85, 'ink');
+  const face = nf(relay, 'left');
+  face.rect(0.1, 0.08, 0.8, 0.3, 'c-glass');
+  for (let k = 0; k < 4; k++) face.dot(0.15, 0.48 + k * 0.12, 0.04, k ? 'c-green' : 'c-red');
+  for (let k = 0; k < 6; k++) face.dot(0.45 + (k % 3) * 0.17, 0.55 + Math.floor(k / 3) * 0.17, 0.05, 'c-paper');
+});
+
+// Circuit breaker: a switchgear cubicle with an open/closed indicator and a handle.
+ART3D.otBreaker = scaled(1.35, (B) => {
+  B.pedestal(1.9, 1.8);
+  const cub = B.box(0, 0, PED, 0.95, 0.8, 1.45, 'orange');
+  const face = nf(cub, 'left');
+  face.rect(0.15, 0.1, 0.7, 0.22, 'c-paper');
+  face.rect(0.3, 0.42, 0.4, 0.14, 'c-green');
+  face.rect(0.45, 0.65, 0.1, 0.25, 'c-ink nost');
+  for (let k = 0; k < 3; k++) B.cyl(-0.25 + k * 0.25, 0.1, PED + 1.45, 0.06, 0.32, 'steel');
+});
+
+// Operator console: a desk with two angled screens showing a process mimic.
+ART3D.otConsole = scaled(1.3, (B) => {
+  B.pedestal(2.4, 1.8);
+  B.box(0, 0.15, PED, 1.9, 0.9, 0.55, 'steel');
+  for (const x of [-0.48, 0.48]) {
+    const s = B.box(x, 0.3, PED + 0.55, 0.88, 0.1, 0.62, 'ink');
+    const f = nf(s, 'left');
+    f.rect(0.06, 0.08, 0.88, 0.84, 'c-glass');
+    f.rect(0.14, 0.5, 0.25, 0.3, 'c-paper');
+    f.rect(0.5, 0.25, 0.08, 0.55, 'c-green');
+    f.dot(0.78, 0.25, 0.06, x < 0 ? 'c-red' : 'c-amber');
+  }
+});
+
+// Server rack: SCADA master / historian servers stacked in a cabinet.
+ART3D.otRack = scaled(1.3, (B) => {
+  B.pedestal(1.8, 1.8);
+  const rack = B.box(0, 0, PED, 0.85, 0.85, 1.75, 'ink');
+  const face = nf(rack, 'left');
+  for (let k = 0; k < 6; k++) {
+    face.rect(0.08, 0.06 + k * 0.15, 0.84, 0.11, 'c-row nost');
+    face.dot(0.82, 0.115 + k * 0.15, 0.03, k === 2 ? 'c-amber' : 'c-green');
+  }
+});
+
+// ---- IT / Level-3 equipment, so no device falls back to a flat tile ----
+
+// Engineering workstation: desk, tower PC and a monitor showing code.
+ART3D.otEWS = scaled(1.3, (B) => {
+  B.pedestal(2.3, 1.8);
+  B.box(0, 0.1, PED, 1.9, 0.95, 0.5, 'paper');
+  const mon = B.box(-0.15, 0.3, PED + 0.5, 1.05, 0.1, 0.72, 'ink');
+  const f = nf(mon, 'left');
+  f.rect(0.05, 0.07, 0.9, 0.86, 'c-glass');
+  for (let k = 0; k < 4; k++) f.rect(0.12 + (k % 2) * 0.1, 0.18 + k * 0.17, 0.4 + (k % 3) * 0.12, 0.08, k === 2 ? 'c-red' : 'c-ink nost');
+  B.box(-0.15, 0.3, PED + 0.5, 0.15, 0.15, 0.05, 'ink');
+  B.box(-0.2, -0.28, PED + 0.5, 0.8, 0.28, 0.04, 'steel');
+  const tower = B.box(0.68, 0.05, PED + 0.5, 0.3, 0.7, 0.85, 'steel');
+  nf(tower, 'left').dot(0.5, 0.15, 0.08, 'c-green');
+  for (let k = 0; k < 3; k++) nf(tower, 'left').rect(0.2, 0.35 + k * 0.15, 0.6, 0.05, 'c-row nost');
+});
+
+// Server: a light 2-unit stack of rack servers with drive bays.
+ART3D.otServer = scaled(1.3, (B) => {
+  B.pedestal(1.9, 1.8);
+  for (let k = 0; k < 3; k++) {
+    const u = B.box(0, 0, PED + k * 0.42, 1.0, 0.85, 0.4, 'steel');
+    const f = nf(u, 'left');
+    for (let d = 0; d < 4; d++) f.rect(0.06 + d * 0.16, 0.25, 0.12, 0.5, 'c-row nost');
+    f.dot(0.82, 0.5, 0.06, k === 1 ? 'c-amber' : 'c-green');
+  }
+});
+
+// Historian: a server with a stack of database disks beside it.
+ART3D.otHistorian = scaled(1.3, (B) => {
+  B.pedestal(2.1, 1.8);
+  const s = B.box(-0.38, 0, PED, 0.75, 0.8, 1.25, 'steel');
+  for (let k = 0; k < 5; k++) nf(s, 'left').rect(0.1, 0.08 + k * 0.18, 0.8, 0.1, 'c-row nost');
+  for (let k = 0; k < 3; k++) B.cyl(0.55, 0, PED + k * 0.36, 0.38, 0.3, 'blue');
+  B.cyl(0.55, 0, PED + 1.08, 0.38, 0.06, 'paper');
+});
+
+// Domain controller: a server with a large key emblem (identity).
+ART3D.otDomain = scaled(1.3, (B) => {
+  B.pedestal(1.9, 1.8);
+  const s = B.box(0, 0, PED, 0.95, 0.85, 1.3, 'red');
+  const f = nf(s, 'left');
+  f.rect(0.1, 0.08, 0.8, 0.12, 'c-paper');
+  f.dot(0.38, 0.5, 0.13, 'c-amber');
+  f.dot(0.38, 0.5, 0.05, 'c-ink');
+  f.rect(0.48, 0.47, 0.36, 0.07, 'c-amber');
+  f.rect(0.72, 0.53, 0.05, 0.1, 'c-amber');
+  f.rect(0.8, 0.53, 0.05, 0.08, 'c-amber');
+  for (let k = 0; k < 2; k++) f.rect(0.1, 0.75 + k * 0.1, 0.8, 0.05, 'c-row nost');
+});
+
+// File server / NAS: a box with a row of hot-swap drives.
+ART3D.otNAS = scaled(1.3, (B) => {
+  B.pedestal(1.9, 1.8);
+  const s = B.box(0, 0, PED, 1.05, 0.85, 0.95, 'yellow');
+  const f = nf(s, 'left');
+  for (let d = 0; d < 4; d++) {
+    f.rect(0.07 + d * 0.22, 0.12, 0.18, 0.62, 'c-ink nost');
+    f.dot(0.16 + d * 0.22, 0.85, 0.045, d === 3 ? 'c-amber' : 'c-green');
+  }
+  B.box(0, 0, PED + 0.95, 0.7, 0.55, 0.12, 'paper');
+});
+
+// Gateway / router / jump host: a flat appliance with antennas and ports.
+ART3D.otGateway = scaled(1.35, (B) => {
+  B.pedestal(1.9, 1.7);
+  const s = B.box(0, 0, PED, 1.2, 0.8, 0.42, 'orange');
+  const f = nf(s, 'left');
+  for (let p = 0; p < 5; p++) f.rect(0.08 + p * 0.17, 0.35, 0.12, 0.35, 'c-ink nost');
+  for (const x of [-0.4, 0.4]) {
+    B.cyl(x, 0.25, PED + 0.42, 0.04, 0.6, 'ink');
+    B.cyl(x, 0.25, PED + 1.0, 0.07, 0.08, 'ink');
+  }
+});
+
+// Firewall: an appliance with a brick-wall face.
+ART3D.otFirewall = scaled(1.35, (B) => {
+  B.pedestal(1.9, 1.7);
+  const s = B.box(0, 0, PED, 1.2, 0.7, 0.95, 'red');
+  const f = nf(s, 'left');
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) f.rect(0.05 + c * 0.31 + (r % 2) * 0.15 - (r % 2 && c === 2 ? 0.15 : 0), 0.06 + r * 0.23, r % 2 && c === 2 ? 0.14 : 0.27, 0.19, 'c-paper');
+  const t = nf(s, 'top');
+  for (let p = 0; p < 4; p++) t.rect(0.12 + p * 0.2, 0.4, 0.1, 0.2, 'c-ink nost');
+});
+
+// OT network monitor (IDS): a sensor appliance with a live waveform screen.
+ART3D.otIDS = scaled(1.35, (B) => {
+  B.pedestal(1.9, 1.7);
+  const s = B.box(0, 0, PED, 1.1, 0.75, 0.7, 'green');
+  const f = nf(s, 'left');
+  f.rect(0.08, 0.12, 0.6, 0.6, 'c-ink nost');
+  f.poly([[0.12, 0.42], [0.24, 0.42], [0.3, 0.22], [0.38, 0.62], [0.46, 0.32], [0.52, 0.42], [0.64, 0.42]], 'ot-ids-wave nost');
+  f.dot(0.82, 0.3, 0.06, 'c-green');
+  f.dot(0.82, 0.55, 0.06, 'c-amber');
+  B.line3([0.3, -0.38, PED + 0.2], [0.75, -0.75, PED + 0.02], 'ln-box');
+});
+
+// Log server / SIEM: a server with a dashboard screen of stacked log lines and a bar chart.
+ART3D.otSIEM = scaled(1.3, (B) => {
+  B.pedestal(2.1, 1.8);
+  const s = B.box(0.45, 0, PED, 0.6, 0.75, 1.1, 'steel');
+  for (let k = 0; k < 4; k++) nf(s, 'left').rect(0.12, 0.1 + k * 0.22, 0.76, 0.12, 'c-row nost');
+  const m = B.box(-0.45, 0.2, PED, 0.95, 0.12, 1.0, 'ink');
+  const f = nf(m, 'left');
+  f.rect(0.06, 0.06, 0.88, 0.88, 'c-glass');
+  for (let k = 0; k < 4; k++) f.rect(0.12, 0.14 + k * 0.12, 0.5 - (k % 2) * 0.15, 0.06, k === 1 ? 'c-red' : 'c-ink nost');
+  for (let k = 0; k < 4; k++) f.rect(0.14 + k * 0.18, 0.86 - (0.12 + k * 0.06), 0.12, 0.12 + k * 0.06, 'c-green');
+});
+
+// Project file: a binder with labelled pages.
+ART3D.otFile = scaled(1.35, (B) => {
+  B.pedestal(1.75, 1.6);
+  B.box(0.05, 0.05, PED, 0.9, 0.65, 0.12, 'paper');
+  B.box(0, 0, PED + 0.12, 0.9, 0.65, 0.12, 'paper');
+  const bind = B.box(-0.05, -0.05, PED + 0.24, 0.9, 0.65, 0.16, 'blue');
+  const t = nf(bind, 'top');
+  t.rect(0.15, 0.2, 0.7, 0.2, 'c-paper');
+  t.rect(0.15, 0.55, 0.5, 0.1, 'c-paper');
+});
+
+// USB stick: a small drive with a metal plug.
+ART3D.otUSB = scaled(1.4, (B) => {
+  B.pedestal(1.6, 1.5);
+  const body = B.box(0.1, 0, PED, 0.95, 0.4, 0.22, 'red');
+  nf(body, 'top').rect(0.15, 0.3, 0.4, 0.4, 'c-paper');
+  B.box(-0.55, 0, PED + 0.04, 0.35, 0.28, 0.14, 'steel');
+});
+
+// Firmware: a chip with pins.
+ART3D.otChip = scaled(1.35, (B) => {
+  B.pedestal(1.7, 1.7);
+  const c = B.box(0, 0, PED + 0.05, 0.95, 0.95, 0.18, 'ink');
+  nf(c, 'top').rect(0.3, 0.3, 0.4, 0.4, 'c-amber');
+  for (let k = 0; k < 4; k++) {
+    B.box(-0.55, -0.33 + k * 0.22, PED, 0.15, 0.08, 0.1, 'steel');
+    B.box(0.55, -0.33 + k * 0.22, PED, 0.15, 0.08, 0.1, 'steel');
+    B.box(-0.33 + k * 0.22, -0.55, PED, 0.08, 0.15, 0.1, 'steel');
+  }
+});
+
+// Cloud platform: rounded cloud puffs on a server base.
+ART3D.otCloud = scaled(1.3, (B) => {
+  B.pedestal(2.0, 1.8);
+  B.box(0, 0, PED, 1.2, 0.8, 0.3, 'steel');
+  B.cyl(-0.35, 0, PED + 0.3, 0.38, 0.45, 'paper');
+  B.cyl(0.35, 0, PED + 0.3, 0.38, 0.4, 'paper');
+  B.cyl(0, 0.05, PED + 0.45, 0.45, 0.5, 'paper');
+});
+
+// Network switch: a rack switch with a row of ports and link LEDs.
+ART3D.otNetSwitch = scaled(1.35, (B) => {
+  B.pedestal(1.9, 1.7);
+  const s = B.box(0, 0, PED, 1.3, 0.75, 0.3, 'blue');
+  const f = nf(s, 'left');
+  for (let p = 0; p < 8; p++) {
+    f.rect(0.05 + p * 0.115, 0.3, 0.09, 0.45, 'c-ink nost');
+  }
+  const t = nf(s, 'top');
+  for (let p = 0; p < 8; p++) t.dot(0.1 + p * 0.11, 0.2, 0.025, p % 3 ? 'c-green' : 'c-amber');
+});
+
+// Person (vendor, contractor, engineer): a simple standing figure with a badge.
+ART3D.otPerson = scaled(1.35, (B) => {
+  B.pedestal(1.6, 1.6);
+  B.cyl(0, 0, PED, 0.3, 0.75, 'blue');
+  B.cyl(0, 0, PED + 0.75, 0.2, 0.32, 'paper');
+  B.cyl(0, 0, PED + 1.05, 0.14, 0.04, 'ink');
+});
+
+// ---- Industrial networks & media ----
+
+// Radio mast: a thin lattice tower with a yagi antenna and a radio box at its foot.
+ART3D.otMast = scaled(1.3, (B) => {
+  B.pedestal(1.9, 1.8);
+  const rb = B.box(0.45, 0.3, PED, 0.5, 0.4, 0.45, 'steel');
+  nf(rb, 'left').dot(0.3, 0.35, 0.1, 'c-green');
+  for (const [x, y] of [[-0.25, -0.2], [0.05, -0.2], [-0.1, 0.05]]) B.line3([x, y, PED], [-0.1, -0.12, PED + 1.9], 'ln-strong');
+  for (const z of [0.4, 0.8, 1.2, 1.6]) B.line3([-0.25 + z * 0.08, -0.2, PED + z], [0.05 - z * 0.08, -0.2, PED + z], 'ln');
+  B.box(-0.1, -0.12, PED + 1.55, 0.06, 0.6, 0.05, 'ink');
+  for (const y of [-0.35, -0.2, -0.05, 0.1]) B.line3([-0.25, y, PED + 1.58], [0.05, y, PED + 1.58], 'ln-strong');
+});
+
+// Satellite terminal: a dish on a short post with a modem box.
+ART3D.otDish = scaled(1.3, (B) => {
+  B.pedestal(1.9, 1.8);
+  const m = B.box(0.45, 0.3, PED, 0.5, 0.45, 0.35, 'steel');
+  nf(m, 'left').dot(0.3, 0.4, 0.1, 'c-amber');
+  B.cyl(-0.15, -0.05, PED, 0.06, 0.75, 'ink');
+  B.cyl(-0.15, -0.05, PED + 0.75, 0.55, 0.1, 'paper');
+  B.cyl(-0.15, -0.05, PED + 0.85, 0.3, 0.05, 'steel');
+  B.line3([-0.15, -0.05, PED + 0.9], [-0.15, -0.05, PED + 1.35], 'ln-strong');
+  B.cyl(-0.15, -0.05, PED + 1.35, 0.07, 0.08, 'ink');
+});
+
+// Wireless instrument: a field transmitter with a stub antenna.
+ART3D.otWInst = scaled(1.35, (B) => {
+  B.pedestal(1.7, 1.6);
+  B.cyl(0, 0.1, PED, 0.1, 0.35, 'steel');
+  const h = B.box(0, 0, PED + 0.35, 0.65, 0.5, 0.5, 'yellow');
+  const f = nf(h, 'left');
+  f.rect(0.15, 0.2, 0.7, 0.45, 'c-glass');
+  f.rect(0.25, 0.35, 0.4, 0.12, 'c-ink nost');
+  B.cyl(0.2, -0.1, PED + 0.85, 0.05, 0.5, 'ink');
+  B.cyl(0.2, -0.1, PED + 1.35, 0.08, 0.06, 'ink');
+});
+
+// Wireless gateway / access point: a DIN box with two tall antennas.
+ART3D.otWGate = scaled(1.35, (B) => {
+  B.pedestal(1.8, 1.7);
+  const s = B.box(0, 0, PED, 0.9, 0.6, 0.7, 'paper');
+  const f = nf(s, 'left');
+  f.rect(0.1, 0.15, 0.5, 0.25, 'c-ink nost');
+  for (let k = 0; k < 3; k++) f.dot(0.72, 0.2 + k * 0.22, 0.06, k ? 'c-green' : 'c-amber');
+  for (const x of [-0.3, 0.3]) {
+    B.cyl(x, 0.15, PED + 0.7, 0.04, 0.75, 'ink');
+    B.cyl(x, 0.15, PED + 1.45, 0.07, 0.07, 'ink');
+  }
+});
+
+// Serial device server: a small DIN-rail box with screw terminals and one RJ45.
+ART3D.otSerial = scaled(1.35, (B) => {
+  B.pedestal(1.7, 1.6);
+  B.box(0, 0.3, PED, 1.2, 0.1, 0.08, 'steel');
+  const s = B.box(0, 0, PED + 0.05, 0.7, 0.55, 0.75, 'steel');
+  const f = nf(s, 'left');
+  for (let k = 0; k < 4; k++) f.rect(0.1 + k * 0.2, 0.08, 0.15, 0.15, 'c-paper');
+  f.rect(0.25, 0.45, 0.5, 0.18, 'c-ink nost');
+  f.dot(0.2, 0.82, 0.06, 'c-green');
+  f.dot(0.4, 0.82, 0.06, 'c-amber');
+  nf(s, 'right').rect(0.2, 0.55, 0.5, 0.25, 'c-ink nost');
+});
+
+// Fibre patch panel / media converter: a shallow tray with SC ports and a fibre spool.
+ART3D.otFibre = scaled(1.35, (B) => {
+  B.pedestal(1.9, 1.7);
+  const s = B.box(0, 0.1, PED, 1.3, 0.6, 0.3, 'steel');
+  const f = nf(s, 'left');
+  for (let p = 0; p < 6; p++) f.rect(0.06 + p * 0.155, 0.25, 0.1, 0.5, p % 2 ? 'c-amber' : 'c-green');
+  B.cyl(0.2, -0.25, PED + 0.3, 0.32, 0.12, 'orange');
+  B.cyl(0.2, -0.25, PED + 0.42, 0.14, 0.02, 'paper');
+});
+
+// Network drawing: an unrolled sheet showing a little topology.
+ART3D.otDrawing = scaled(1.35, (B) => {
+  B.pedestal(1.9, 1.7);
+  const p = B.box(0, 0, PED + 0.02, 1.35, 0.95, 0.04, 'paper');
+  const t = nf(p, 'top');
+  t.rect(0.08, 0.1, 0.2, 0.18, 'c-row nost');
+  t.rect(0.4, 0.1, 0.2, 0.18, 'c-row nost');
+  t.rect(0.72, 0.1, 0.2, 0.18, 'c-red');
+  t.poly([[0.18, 0.28], [0.18, 0.5], [0.82, 0.5], [0.82, 0.28]], 'ot-ids-wave nost');
+  t.poly([[0.5, 0.28], [0.5, 0.72]], 'ot-ids-wave nost');
+  t.rect(0.4, 0.72, 0.2, 0.16, 'c-amber');
+  t.rect(0.72, 0.78, 0.22, 0.14, 'c-ink nost');
+  B.cyl(-0.7, -0.15, PED + 0.02, 0.09, 0.95, 'blue');
+});
