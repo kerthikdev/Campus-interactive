@@ -6,9 +6,9 @@ const rootHref = (base, path = '') => `${base}${path}`;
 export function renderTopbar({ active = '', tracks, courseById, base = './', homeHref = base }) {
   const items = tracks.map((track) => {
     const course = track.course ? courseById(track.course) : track;
-    const href = track.course
+    const href = track.href || (track.course
       ? rootHref(base, course.path.replace(/^\.\//, ''))
-      : `${base}#/${track.id}`;
+      : `${base}#/${track.id}`);
     const isActive = active === track.id;
     return `<a href="${href}" class="tab ${isActive ? 'is-active' : ''}"${isActive ? ' aria-current="page"' : ''}>${icon(course.icon, 15)}<span>${course.name}</span></a>`;
   }).join('');

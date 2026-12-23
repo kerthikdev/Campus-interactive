@@ -1,5 +1,5 @@
-// Course dashboard. Home shows the five tracks — DevOps, Cloud, System Design, SRE and AI.
-// DevOps is a program of 20 courses with its own page (#/devops); the others are one course each.
+// Course dashboard. Home shows the six tracks — DevOps, Cloud, System Design, SRE, AI and OT.
+import { OT_CATALOG } from '../ot/catalog.js';
 // Catalogs come straight from each course's own course.js, and progress is read from
 // the same localStorage keys the courses write (they share this origin when served
 // together from /site), so the numbers always match the courses.
@@ -33,9 +33,10 @@ const COURSES = [
     unit: 'protocols', data: NW, extras: ['Core · Application · Security filters'],
   },
   ...GENERATED,
+  ...OT_CATALOG,
 ];
 
-// The five tracks on the home page, in order. A track is either one course (course: id)
+// The six tracks on the home page, in order. A track is either one course (course: id)
 // or a program of several courses with its own page (courses: [ids], in path order).
 const TRACKS = [
   {
@@ -47,6 +48,11 @@ const TRACKS = [
   { course: 'sd' },
   { course: 'sre' },
   { course: 'ai' },
+  {
+    id: 'ot', name: 'OT', icon: 'cpu', accent: '#2f9e8f', tint: 'var(--cdn-1)',
+    courses: OT_CATALOG.map(c => c.id),
+    blurb: 'Explore Operational Technology security, from sensors and control loops to industrial networks, monitoring and incident response.',
+  },
 ];
 const courseById = (id) => COURSES.find((c) => c.id === id);
 const programs = TRACKS.filter((t) => t.courses);
@@ -115,6 +121,7 @@ function render() {
           ${program ? `<a class="crumb" href="#/">${icon('left', 13)} All tracks</a>` : '<span class="eyebrow">Your learning</span>'}
           <h1>${program ? `${program.name}: ${program.courses.length} courses` : overall ? `You’re ${overall}% through everything.` : `${TRACKS.length} learning tracks, one place.`}</h1>
           <p class="subtitle">${program ? `${esc(program.blurb)} Take them in order, or jump to the one you need.` : 'Every idea is an animated diagram you step through. Pick up where you left off, or start something new.'}</p>
+          ${program?.id === 'ot' ? '<a class="btn btn--sm" href="./ot/?view=syllabus">Full OT syllabus</a>' : ''}
           ${program?.id === 'devops' ? `<div class="hero-actions"><a class="btn btn--sm btn--primary" href="${interactiveLinuxHome}">${icon('terminal', 14)} Interactive Linux</a><a class="btn btn--sm" href="./devops-theory/">${icon('book', 14)} DevOps Theory</a></div>` : ''}
         </div>
         <div class="kpis">
@@ -194,10 +201,10 @@ function courseCard(c, s, number) {
       <div><dt>Finished</dt><dd>${s.done} / ${s.lessons}</dd></div>
       <div><dt>Started</dt><dd>${s.started}</dd></div>
       <div><dt>Steps</dt><dd>${s.stepsDone} / ${s.stepsTotal}</dd></div>
-      <div><dt>Labs done</dt><dd>${s.labsDone}</dd></div>
+      ${c.group === 'ot' ? '' : `<div><dt>Labs done</dt><dd>${s.labsDone}</dd></div>
       <div><dt>Projects done</dt><dd>${s.projectsDone}</dd></div>
       <div><dt>Quizzes passed</dt><dd>${s.quizzesPassed}</dd></div>
-      <div><dt>Theory read</dt><dd>${s.theoryRead}</dd></div>
+      <div><dt>Theory read</dt><dd>${s.theoryRead}</dd></div>`}
       ${s.quizAnswered != null ? `<div><dt>Quiz answered</dt><dd>${s.quizAnswered}</dd></div>` : ''}
     </dl>
     <div class="course__tags">
@@ -207,8 +214,8 @@ function courseCard(c, s, number) {
     <div class="course__chapters">${chapters.slice(0, 6).map((ch) => `<span>${esc(ch.title)}</span>`).join('')}${chapters.length > 6 ? `<span class="muted">+${chapters.length - 6} more</span>` : ''}</div>
     <div class="course__actions${c.group === 'devops' ? ' course__actions--theory' : ''}">
       <a class="btn btn--primary" href="${target}"><span>${s.started ? 'Continue' : 'Start course'}</span>${icon('right', 15)}</a>
-      <a class="btn" href="${c.path}">${icon('book', 14)}<span>Open</span></a>
-      <a class="btn" href="${c.path}#/practice">${icon('cog', 14)}<span>Practice</span></a>
+      ${c.group === 'ot' ? '' : `<a class="btn" href="${c.path}">${icon('book', 14)}<span>Open</span></a>
+      <a class="btn" href="${c.path}#/practice">${icon('cog', 14)}<span>Practice</span></a>`}
       ${c.group === 'devops' ? `<a class="btn" href="${theoryLink(c)}">${icon('file', 14)}<span>Theory</span></a>` : ''}
     </div>
   </article>`;
@@ -238,7 +245,7 @@ function trackCard(t) {
     </dl>
     <ol class="track__courses">
       ${members.slice(0, PREVIEW).map(({ c, s }, i) => `
-        <li><a href="${s.last && s.started ? link(c, s.last, nextStep(c, s, s.last)) : c.path}" style="--accent:${c.accent}">
+        <li><a href="${s.last && s.started ? link(c, s.last, nextStep(c, s, s.last)) : c.group === 'ot' ? link(c, c.data.LESSONS[0]) : c.path}" style="--accent:${c.accent}">
           <span class="track__num">${String(i + 1).padStart(2, '0')}</span>
           <span class="track__icon" style="background:${c.tint}">${icon(c.icon, 15)}</span>
           <span class="track__name"><b>${esc(c.name)}</b><small class="muted">${s.lessons} ${c.unit} · ${s.pct}%</small></span>

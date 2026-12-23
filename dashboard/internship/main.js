@@ -11,7 +11,7 @@ const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&':
 const roles = enabledRoles(INTERNSHIP.tracks);
 const TRACKS = [
   { id: 'devops', name: 'DevOps', icon: 'git' },
-  { course: 'cloud' }, { course: 'sd' }, { course: 'sre' }, { course: 'ai' },
+  { course: 'cloud' }, { course: 'sd' }, { course: 'sre' }, { course: 'ai' }, { id: 'ot', name: 'OT', icon: 'cpu' },
 ];
 const TRACK_COURSES = [
   { id: 'cloud', name: 'Cloud', icon: 'globe', path: './cloud/' },
