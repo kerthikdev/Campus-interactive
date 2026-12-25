@@ -210,6 +210,9 @@ export function renderPlayground(box) {
     }
   };
   cleanup = () => { mounted = false; disposeSSH?.(); };
+  if (new URLSearchParams(location.search).get('terminal') === 'ssh') {
+    controls.find(control => control.dataset.playMode === 'ssh').click();
+  }
 }
 
 const escapeHtml = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);

@@ -1,7 +1,7 @@
-// The Git & GitHub course: 30 sections, one topic each. Lessons live in ./lessons/ch*.js, each file
+// Git & GitHub sections and their authored lessons. Each lesson file
 // exporting { lessonId: lesson }.
 import { OUTLINES } from './outlines.js';
-import { SECTIONS } from './sections.js';
+import { SECTIONS, sectionLevel } from './sections.js';
 
 const modules = import.meta.glob('./lessons/ch*.js', { eager: true });
 const AUTHORED = Object.assign({}, ...Object.values(modules).map((m) => m.default));
@@ -9,7 +9,7 @@ const AUTHORED = Object.assign({}, ...Object.values(modules).map((m) => m.defaul
 const PALETTE = ['#d5b07a', '#2f86ce', '#4caf50', '#7c63d0', '#e8834d', '#2a9d8f', '#e3ae3c', '#d9577a', '#64728a', '#8c9a3c', '#a83a58', '#1f63a0'];
 
 export const CHAPTERS = SECTIONS.map(([id, title, items], i) => ({
-  id, title, color: PALETTE[i % PALETTE.length], lessons: [[id, title]], items,
+  id, title, level: sectionLevel(id), color: PALETTE[i % PALETTE.length], lessons: [[id, title]], items,
 }));
 
 // A topic that only has an outline: one step per section, a simple you → shell → topic
@@ -50,7 +50,8 @@ CHAPTERS.forEach((ch, ci) => {
   ch.number = String(ci + 1).padStart(2, '0');
   ch.lessonObjs = ch.lessons.map(([id, title], li) => {
     n++;
-    const lesson = { ...(AUTHORED[id] || stubLesson(id, title)), id, title, chapter: ch, index: li, topic: n };
+    const base = AUTHORED[id] || stubLesson(id, title);
+    const lesson = { ...base, level: ch.level ?? base.level, id, title, chapter: ch, index: li, topic: n };
     LESSONS.push(lesson);
     return lesson;
   });

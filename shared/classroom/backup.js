@@ -12,7 +12,7 @@ export function parseBackup(text, courseId = 'linux') {
   if (new Blob([text]).size > backupLimit) throw new Error('Backup exceeds 32 MB.');
   const data = JSON.parse(text);
   if (data?.type !== courseId + '-classroom' || data.version !== 1 ||
-      !Array.isArray(data.boards) || data.boards.length > 500) throw new Error('Unrecognized Classroom backup.');
+      !Array.isArray(data.boards) || data.boards.length > 500) throw new Error('Unrecognized Whiteboard backup.');
   return data.boards.map(board => {
     const { elements, files, appState } = board?.scene ?? {};
     if (typeof board?.title !== 'string' || !board.title.trim() || board.title.length > 120 ||

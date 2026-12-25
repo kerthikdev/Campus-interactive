@@ -1,3 +1,5 @@
+import '../../shared/clean-url.js'; // clean URLs: must stay the first import
+import { route as __route } from '../../shared/clean-url.js';
 import '../../linux/src/styles.css';
 import { createTheoryReader } from '../../linux/src/theory-reader.js';
 import { icon } from '../../linux/src/icons.js';
@@ -11,11 +13,11 @@ const safe = (value) => String(value).replace(/[&<>"']/g, (char) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[char]);
 const progress = (id) => {
-  try { return theoryProgress(JSON.parse(localStorage.getItem(theoryReadKey(id)))); } catch { return 0; }
+  try { return theoryProgress(JSON.parse((globalThis.campusStorage ?? localStorage).getItem(theoryReadKey(id)))); } catch { return 0; }
 };
 const lastCourse = {
-  get() { try { return localStorage.getItem('devops-theory:last-course'); } catch { return null; } },
-  set(id) { try { localStorage.setItem('devops-theory:last-course', id); } catch {} },
+  get() { try { return (globalThis.campusStorage ?? localStorage).getItem('devops-theory:last-course'); } catch { return null; } },
+  set(id) { try { (globalThis.campusStorage ?? localStorage).setItem('devops-theory:last-course', id); } catch {} },
 };
 const theoryHref = (id) => id === 'linux' ? '../linux/#/practice/theory' : '#/' + id;
 const resumeHref = (id) => {
@@ -49,7 +51,7 @@ toggle.onclick = () => {
   const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   document.documentElement.dataset.theme = theme;
   for (const key of ['hub:theme', 'lx:theme']) {
-    try { localStorage.setItem(key, JSON.stringify(theme)); } catch {}
+    try { (globalThis.campusStorage ?? localStorage).setItem(key, JSON.stringify(theme)); } catch {}
   }
   updateTheme();
 };
@@ -87,7 +89,7 @@ function library() {
 let revision = 0;
 async function render() {
   const current = ++revision;
-  const [id, ...parts] = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+  const [id, ...parts] = __route.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
   const course = courses.find((entry) => entry.id === id);
   scroll.scrollTop = 0;
   if (!course) { library(); return; }

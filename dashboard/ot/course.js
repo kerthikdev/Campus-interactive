@@ -9,10 +9,15 @@ import * as PLCDEEP from './deep/ot-plc.js';
 import * as SUPDEEP from './deep/ot-supervisory.js';
 import * as SISDEEP from './deep/ot-servers-sis.js';
 import * as NETDEEP from './deep/ot-net-basics.js';
+import * as PURDEEP from './deep/ot-purdue.js';
+import * as SEGDEEP from './deep/ot-segmentation.js';
 import * as INDNET from './deep/ot-ind-net.js';
+import * as REMDEEP from './deep/ot-remote.js';
+import * as PROTO1 from './deep/ot-proto-1.js';
+import * as PROTO2 from './deep/ot-proto-2.js';
 
 // Hand-built walkthroughs: a sub-section (step) can hold several animated beats.
-const DEEP = { 'ot-intro': INTRO, 'ot-process': PROCESS, 'ot-it-vs-ot': ITOT, 'ot-sec-basics': SECBASICS, 'ot-field': FIELD, 'ot-plc': PLCDEEP, 'ot-supervisory': SUPDEEP, 'ot-servers-sis': SISDEEP, 'ot-net-basics': NETDEEP, 'ot-ind-net': INDNET };
+const DEEP = { 'ot-intro': INTRO, 'ot-process': PROCESS, 'ot-it-vs-ot': ITOT, 'ot-sec-basics': SECBASICS, 'ot-field': FIELD, 'ot-plc': PLCDEEP, 'ot-supervisory': SUPDEEP, 'ot-servers-sis': SISDEEP, 'ot-net-basics': NETDEEP, 'ot-ind-net': INDNET, 'ot-purdue': PURDEEP, 'ot-segmentation': SEGDEEP, 'ot-remote': REMDEEP, 'ot-proto-1': PROTO1, 'ot-proto-2': PROTO2 };
 
 const edge = (from, to, label, route = 'straight', style, heads = 'end') => ({ from, to, route, ...(style ? { style } : {}), heads, ...(label ? { label } : {}) });
 const flow = (path, kind = 'request', dur = 2400) => ({ path, kind, dur, period: 3000, count: 1 });
@@ -53,7 +58,7 @@ function buildLesson([id, title, tagline, , label, cast, topics]) {
   const deep = DEEP[id];
   const nodes = { ...Object.fromEntries(cast.map(([kind, name], i) => ['abc'[i], { kind: KIND[kind] || 'otServer', x: 0, y: 0, label: name, labelOffset: 74 }])), ...(deep?.nodes || {}) };
   return {
-    id, title, subtitle: tagline, generic: true, deep: deep ? { layout: deep.layout } : null, tank: Boolean(deep?.nodes?.tank), minutes: Math.max(5, Math.round(topics.length * 1.5)),
+    id, title, subtitle: tagline, generic: true, deep: deep ? { layout: deep.layout, bands: deep.bands, fold: deep.fold } : null, tank: Boolean(deep?.nodes?.tank), minutes: Math.max(5, Math.round(topics.length * 1.5)),
     diagramLabel: label === 'All levels' || label === 'Career' ? label : `Purdue ${label}`,
     nodes,
     steps: topics.map(([topicTitle, summary], i) => {

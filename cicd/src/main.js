@@ -44,7 +44,7 @@ $('#app').innerHTML = `
     <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open the course menu">${icon('menu', 18)}</button>
     <a class="brand" href="../#/devops" title="Back to dashboard" aria-label="Back to dashboard">
       <svg class="logo logo--term" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect x="2.5" y="4.5" width="27" height="23" rx="4" class="lt-bg"/><path d="M8 12l5 4-5 4" class="lt-prompt"/><path d="M15.5 21h8" class="lt-cursor"/></svg>
-      <span>Learn <mark>CI/CD</mark></span>
+      <span><mark>CI/CD</mark></span>
     </a>
     <nav class="tabs" aria-label="Sections">
       <button class="tab" data-view="learn">${icon('book', 15)}<span>Learn</span></button>
@@ -573,7 +573,7 @@ function renderOther(view) {
   if (view === 'play') { renderPlaygroundUnavailable(box); return; }
   if (view === 'cheats') {
     box.innerHTML = `
-      <section class="lesson-head"><div class="lesson-head__text"><h1>Cheatsheets</h1><p class="subtitle">The commands worth keeping at your fingertips.</p></div></section>
+      <section class="lesson-head"><div class="lesson-head__text"><h1>Cheat Sheets</h1><p class="subtitle">The commands worth keeping at your fingertips.</p></div></section>
       <div class="cheats">${CHEATS.map(([t, lesson, rows]) => `
         <section class="card cheat"><div class="cheat__head"><span class="eyebrow">${esc(t)}</span><a class="question__lesson" href="#/${lesson}/1">${icon('book', 12)} lesson</a></div>
           <dl>${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>

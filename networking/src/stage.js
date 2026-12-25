@@ -1,3 +1,5 @@
+import { gapMs, hopTime, journeyTime, packetJourney } from './packet-journey.js';
+import { drawArt3D, drawNetworkPacket } from './art3d.js';
 // The diagram stage: an isometric SVG scene that a lesson step describes as data.
 //
 // World coordinates (x, y) sit on the ground plane; z goes up. iso() projects them to
@@ -15,6 +17,9 @@ export const iso = (x, y, z = 0) => [(x - y) * C30 * U, (x + y) * 0.5 * U - z * 
 
 // Default look of each node kind: icon, footprint size and height (world units).
 export const KINDS = {
+  browser: { icon: 'terminal', s: 3, h: 1.7 },
+  router: { icon: 'network', s: 3, h: 1.6 },
+  eve: { icon: 'user', s: 3, h: 1.6 },
   server: { icon: 'server', s: 3.0, h: 1.6 },
   dns: { icon: 'globe', s: 3.0, h: 1.6 },
   db: { icon: 'database', s: 2.8, h: 1.9, shape: 'cylinder' },
@@ -306,6 +311,12 @@ export class Stage {
     this.lastTs = 0;
     this.loop = this.loop.bind(this);
     requestAnimationFrame(this.loop);
+    this.resizeObserver = new ResizeObserver(() => {
+      if (this.svg.closest('.view-section-learn') && this.fitScene && this.svg.clientWidth && this.svg.clientHeight) {
+        this.fit(...this.fitScene);
+      }
+    });
+    this.resizeObserver.observe(this.svg);
   }
 
   // Build the scene for a lesson: every node is created once, steps toggle them.
@@ -346,6 +357,18 @@ export class Stage {
     const s = n.s ?? kind.s, h = n.h ?? kind.h;
     const g = el('g', { class: `node node--${n.tone || kind.tone || n.kind} is-hidden`, 'data-id': id }, this.layers.nodes);
     const body = el('g', { class: 'node__body' }, g);
+    if (n.art) {
+      const [cx, cy] = iso(n.x, n.y);
+      const k = n.scale ?? 1;
+      const model = el('g', { transform: `translate(${cx},${cy}) scale(${k})` }, body);
+      const art = drawArt3D(model, el, n.kind, n);
+      if (art) return {
+        g, hud: el('g', { class: 'node__hud' }, g), model, n, s, h, cx,
+        top: cy + art.top * k, bottomY: cy + art.bottom * k,
+        bounds: { minX: cx - (art.width * k) / 2, maxX: cx + (art.width * k) / 2 },
+        fa: s / 2, fb: s / 2,
+      };
+    }
     if (kind.shape === 'crowd') {
       const deco = el('g', { class: 'node__deco' }, g);
       const ne = { g, body, deco, n, h, crowd: null, users: true, client: true };
@@ -480,6 +503,7 @@ export class Stage {
   show(step, { instant = false } = {}) {
     const visible = new Set(step.show || []);
     const labels = step.labels || {};
+    const entering = new Set();
     for (const [id, ne] of Object.entries(this.nodeEls)) {
       const label = labels[id] ?? ne.n.label;
       if (ne.users) {
@@ -494,10 +518,22 @@ export class Stage {
         }
       }
       const st = (step.states || {})[id];
+      const enters = Boolean(step.staged) && !instant && !step.still && visible.has(id) && ne.g.classList.contains('is-hidden');
+      if (enters) entering.add(id);
+      ne.g.classList.toggle('beat-enter', enters);
+      ne.g.classList.toggle('beat-still', !!step.still);
       ne.g.classList.toggle('is-hidden', !visible.has(id));
       for (const c of ['is-dim', 'is-hot', 'is-down', 'is-ok', 'is-focus']) ne.g.classList.remove(c);
       if (step.selected === id) ne.g.classList.add('is-focus');
       if (st && st !== 'focus') ne.g.classList.add(`is-${st}`);
+      if (ne.model && visible.has(id)) {
+        const appearance = step.artStates?.[id];
+        if (appearance !== ne.appearance) {
+          ne.appearance = appearance;
+          ne.model.replaceChildren();
+          drawArt3D(ne.model, el, ne.n.kind, { ...ne.n, ...appearance });
+        }
+      }
       this.drawHud(ne, (step.stats || {})[id], (step.badges || {})[id], (step.tags || {})[id]);
     }
 
@@ -531,10 +567,18 @@ export class Stage {
       const P = this.routed(a, b, e.route);
       const style = e.style || 'base';
       const line = el('polyline', { points: pts(P), class: `edge edge--${style}` }, E);
+      if (step.staged) {
+        line.classList.add('net-link');
+        if (e.cached) line.classList.add('net-link-cached');
+        if (e.pipe) line.classList.add('net-link-pipe');
+        if (!step.still && step.flows?.length && !e.cached) line.classList.add('net-link-live');
+      }
+      const delayed = entering.has(e.from) || entering.has(e.to);
+      if (delayed) line.classList.add('beat-link-enter');
       const heads = e.heads ?? 'end';
       if (heads !== 'none') line.setAttribute('marker-end', `url(#${this.uid}-${style})`);
       if (heads === 'both') line.setAttribute('marker-start', `url(#${this.uid}-${style})`);
-      if (e.label) {
+      if (e.label && (!step.staged || step.still || step.selectedBeat || !step.flows?.length || e.cached || e.pipe)) {
         // put the label on the longest leg of the link
         let best = 0, bl = -1;
         for (let i = 0; i < P.length - 1; i++) {
@@ -542,7 +586,7 @@ export class Stage {
           if (l > bl) { bl = l; best = i; }
         }
         const p = P[best], q = P[best + 1], k = e.labelAt ?? 0.5;
-        pill(this.layers.labels, e.label, p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k - 20, `pill--flow pill--${e.tone || 'plain'}`);
+        pill(this.layers.labels, e.label, p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k - 20, `pill--flow pill--${e.tone || 'plain'}${delayed ? ' beat-link-enter' : ''}${step.selectedBeat && step.flows?.length && !e.cached && !e.pipe ? ' net-seek-label' : ''}`);
       }
     }
 
@@ -566,15 +610,24 @@ export class Stage {
 
     // flows → packets (+ optional labels)
     this.layers.packets.innerHTML = '';
-    this.flows = (step.flows || []).map((f) => this.buildFlow(f)).filter(Boolean);
+    this.flows = (step.flows || []).map(f => this.buildFlow(entering.size ? { ...f, delay: (f.delay ?? 0) + 540 } : f)).filter(Boolean);
     this.time = 0;
+    this.journeyStill = step.still;
+    this.manualHop = 0;
+    this.highlightedHop?.classList.remove('packet-hop-active');
+    this.highlightedHop = null;
+    this.onJourney?.(null);
 
     // info panels floating in the scene
     const P = this.layers.panels;
     P.innerHTML = '';
     for (const p of step.panels || []) extra.push(drawPanel(P, p));
 
-    this.fit(visible, instant, extra);
+    this.packetObstacles = step.staged
+      ? [...visible].map(id => this.nodeEls[id].g.getBBox())
+      : [];
+    this.fitScene = [visible, step.still || matchMedia('(prefers-reduced-motion: reduce)').matches, extra, step.staged];
+    this.fit(visible, instant, extra, step.staged);
   }
 
   drawHud(ne, stats, badge, tag) {
@@ -653,8 +706,102 @@ export class Stage {
     return flow.kind || 'request';
   }
 
+  inspectedJourney() {
+    const first = this.flows.find(item => item.info);
+    if (!first?.cycle || this.journeyStill) return first;
+    const clock = this.time % first.cycle;
+    return this.flows.findLast(flow => flow.info && flow.delay <= clock) ?? first;
+  }
+
+  stepJourney() {
+    const flow = this.inspectedJourney();
+    if (!flow) return false;
+    const links = flow.path.length - 1;
+    const current = this.journeyStill ? this.manualHop
+      : packetJourney(links, flow.cycle ? Math.max(0, this.time % flow.cycle - flow.delay) : Math.max(0, this.time - flow.delay) % (journeyTime(links) + gapMs)).hop;
+    const next = current >= links ? 0 : current + 1;
+    if (this.journeyStill) this.manualHop = next;
+    else this.time = flow.delay + hopTime(next);
+    this.drawPackets();
+    return true;
+  }
+
+  drawJourney(flow, first) {
+    const links = flow.path.length - 1;
+    const total = journeyTime(links);
+    const interval = total + gapMs;
+    const scale = this.svg.getScreenCTM()?.a || 1;
+    const view = this.view;
+    if (!view || !this.svg.clientWidth || scale <= 0) {
+      if (first) this.onJourney?.({ flow, hop: this.manualHop, stopped: true });
+      return;
+    }
+    for (const [i, group] of flow.els.entries()) {
+      const clock = (flow.cycle ? this.time % flow.cycle : this.time) - flow.delay - i * 400;
+      const elapsed = flow.cycle ? Math.max(0,clock) : Math.max(0, clock) % interval;
+      const state = this.journeyStill
+        ? { hop: this.manualHop, stopped: true, arrived: this.manualHop === links }
+        : packetJourney(links, elapsed);
+      const node = flow.path[state.hop];
+      if (first && !i) {
+        const highlighted = state.stopped ? this.nodeEls[node]?.g : null;
+        if (highlighted !== this.highlightedHop) {
+          this.highlightedHop?.classList.remove('packet-hop-active');
+          highlighted?.classList.add('packet-hop-active');
+          this.highlightedHop = highlighted;
+        }
+        this.onJourney?.({ flow, ...state });
+      }
+      let [x,y] = this.endpoint(node) ? iso(this.lesson.nodes[node].x,this.lesson.nodes[node].y,.05) : flow.points[0];
+      if (!state.stopped) {
+        const pieces = flow.segs.filter(segment => segment.leg === state.leg);
+        const distance = pieces.reduce((sum, segment) => sum + segment.len, 0) * state.progress;
+        let segment = pieces[0];
+        let remaining = distance;
+        for (const piece of pieces) {
+          segment = piece;
+          if (remaining <= piece.len) break;
+          remaining -= piece.len;
+        }
+        const fraction = segment.len ? Math.min(1, remaining / segment.len) : 0;
+        x = segment.a[0] + (segment.b[0] - segment.a[0]) * fraction;
+        y = segment.a[1] + (segment.b[1] - segment.a[1]) * fraction;
+      }
+      if (!group.firstChild) {
+        group.setAttribute('class', 'packet packet--journey');
+        group.setAttribute('tabindex', '0');
+        group.setAttribute('role', 'button');
+        group.setAttribute('aria-label', 'Inspect ' + flow.info.what);
+        group.addEventListener('click', () => this.onInspectJourney?.());
+        group.addEventListener('focus', () => this.onInspectJourney?.());
+        group.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            event.stopPropagation();
+            this.onInspectJourney?.();
+          }
+        });
+        drawNetworkPacket(group, el, flow.kind, '');
+        group.querySelectorAll('.net-packet-pill,.net-model-text').forEach(element => element.remove());
+        if (Array.isArray(flow.cargo)) {
+          el('text', { x: 0, y: 3, 'text-anchor': 'middle', class: 'net-model-text' }, group).textContent = flow.cargo[i];
+        }
+      }
+      const label = Array.isArray(flow.cargo) ? flow.cargo[i] + '/' + flow.cargo.length : flow.cargo;
+      group.style.display = (this.journeyStill ? Boolean(flow.cycle && !first) : ((i > 0 || flow.cycle) && clock < 0 || elapsed >= total)) ? 'none' : '';
+      group.dataset.arrived = String(Boolean(state.arrived));
+      group.setAttribute('transform', `translate(${x},${y - 15 / scale}) scale(${1 / scale})`);
+      if (first && !i) this.onJourneyLabel?.({ x, y, text: (state.arrived ? (flow.kind === 'fail' && flow.info.action ? '✗ ' : '✓ ') : flow.kind === 'response' ? '← ' : '→ ') + label });
+    }
+  }
+
   drawPackets() {
+    const inspectedJourney = this.inspectedJourney();
     for (const f of this.flows) {
+      if (f.info) {
+        this.drawJourney(f, f === inspectedJourney);
+        continue;
+      }
       for (let i = 0; i < f.count; i++) {
         const g = f.els[i];
         const t = this.time - f.delay - (i * f.period) / f.count;
@@ -663,7 +810,8 @@ export class Stage {
           g.style.display = 'none';
           continue;
         }
-        const d = phase * f.total;
+        const progress = f.cargo ? phase * phase * (3 - 2 * phase) : phase;
+        const d = progress * f.total;
         let si = f.segs.findIndex((s) => d <= s.start + s.len);
         if (si < 0) si = f.segs.length - 1;
         const s = f.segs[si];
@@ -674,17 +822,55 @@ export class Stage {
         if (g.dataset.kind !== kind) {
           g.dataset.kind = kind;
           g.setAttribute('class', `packet packet--${kind}`);
-          g.innerHTML = kind === 'heavy'
+          if (f.cargo) {
+            g.replaceChildren();
+            drawNetworkPacket(g, el, kind, Array.isArray(f.cargo) ? f.cargo[i] : f.cargo);
+          } else g.innerHTML = kind === 'heavy'
             ? '<rect x="-8" y="-8" width="16" height="16" rx="3.5"/>'
             : '<circle r="7"/>';
         }
         g.style.display = '';
-        g.setAttribute('transform', `translate(${x.toFixed(1)},${(y - 4).toFixed(1)})`);
+        if (f.cargo) {
+          const label = Array.isArray(f.cargo) ? f.cargo[i] : f.cargo;
+          const half = Math.max(48, label.length * 7 + 18) / 2;
+          const covered = this.packetObstacles.some(box =>
+            x + half > box.x && x - half < box.x + box.width &&
+            y - 4 > box.y && y - 62 < box.y + box.height);
+          g.style.display = covered && !f.keepEnvelopeVisible ? 'none' : '';
+          if (f.keepEnvelopeVisible) g.classList.toggle('packet--covered-label', covered);
+        }
+        g.setAttribute('transform', `translate(${x.toFixed(1)},${(y - (f.cargo ? 22 : 4)).toFixed(1)})`);
       }
     }
   }
 
-  fit(visible, instant, extra = []) {
+  fit(visible, instant, extra = [], staged = false) {
+    // Part scenes (scenes/kit.js) drive the camera themselves.
+    if (this.frame) { this.target = null; return; }
+    if (this.svg.closest('.view-section-learn') && this.svg.clientWidth && this.svg.clientHeight) {
+      const elements = [...visible].map(id => this.nodeEls[id]?.g).filter(Boolean);
+      elements.push(...this.layers.labels.children);
+      const bounds = [...extra, ...elements.map(node => {
+        const { x, y, width, height } = node.getBBox();
+        return { minX: x, minY: y, maxX: x + width, maxY: y + height };
+      })];
+      if (bounds.length) {
+        const left = Math.min(...bounds.map(box => box.minX));
+        const right = Math.max(...bounds.map(box => box.maxX));
+        const top = Math.min(...bounds.map(box => box.minY));
+        const bottom = Math.max(...bounds.map(box => box.maxY));
+        const width = this.svg.clientWidth, height = this.svg.clientHeight;
+        const widest = Math.max(90, ...elements.slice(0, visible.size).map(node => node.getBBox().width));
+        const scale = Math.min(width * .88 / Math.max(1, right - left), height * .84 / Math.max(1, bottom - top),
+          width * (this.lesson.outline ? .32 : .24) / widest, this.lesson.outline ? 2.1 : 1.65);
+        this.target = [(left + right - width / scale) / 2, (top + bottom - height / scale) / 2, width / scale, height / scale];
+        this.camFrom = instant || !this.view ? [...this.target] : [...this.view];
+        this.view = [...this.camFrom];
+        this.svg.setAttribute('viewBox', this.view.join(' '));
+        this.camStart = performance.now();
+        return;
+      }
+    }
     let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
     for (const r of extra) {
       minX = Math.min(minX, r.minX); maxX = Math.max(maxX, r.maxX);
@@ -695,17 +881,27 @@ export class Stage {
       if (!ne) continue;
       minX = Math.min(minX, ne.bounds.minX - 34);
       maxX = Math.max(maxX, ne.bounds.maxX + 34);
-      minY = Math.min(minY, ne.top - 84);
+      minY = Math.min(minY, ne.top - (staged ? 52 : 84));
+      if (staged && ne.hud.childElementCount) {
+        const hud = ne.hud.getBBox();
+        minX = Math.min(minX, hud.x - 12);
+        maxX = Math.max(maxX, hud.x + hud.width + 12);
+        minY = Math.min(minY, hud.y - 15);
+      }
       maxY = Math.max(maxY, ne.bottomY + (ne.client ? 52 : 26));
     }
     if (!isFinite(minX)) [minX, minY, maxX, maxY] = [-200, -150, 200, 150];
     let w = maxX - minX, h = maxY - minY;
     const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
     // never zoom in so far that a single node fills the stage
-    w = Math.max(w, 470);
-    h = Math.max(h, 300);
+    const viewport = this.svg.getBoundingClientRect();
+    w = Math.max(w, staged ? viewport.width / 1.38 : 470);
+    h = Math.max(h, staged ? viewport.height / 1.38 : 300);
     this.target = [cx - w / 2, cy - h / 2, w, h];
-    if (instant || !this.view) this.view = [...this.target];
+    if (instant || !this.view) {
+      this.view = [...this.target];
+      if (staged) this.svg.setAttribute('viewBox', this.view.join(' '));
+    }
     this.camFrom = [...this.view];
     this.camStart = performance.now();
   }
@@ -716,10 +912,12 @@ export class Stage {
 
   setPaused(p) {
     this.paused = p;
+    this.svg.classList.toggle('beat-paused', p);
   }
 
   destroy() {
     this.dead = true;
+    this.resizeObserver.disconnect();
   }
 
   static count = 0;
@@ -728,7 +926,10 @@ export class Stage {
     if (this.dead) return;
     const dt = this.lastTs ? Math.min(64, ts - this.lastTs) : 16;
     this.lastTs = ts;
-    if (!this.paused) this.time += dt;
+    if (!this.paused) {
+      this.time += dt * (this.flows.some(flow => flow.info) ? this.journeySpeed ?? 1 : this.speed ?? 1);
+      this.onTick?.(dt);
+    }
     if (this.target && this.view) {
       const k = Math.min(1, (ts - this.camStart) / 750);
       const e = 1 - Math.pow(1 - k, 3);
@@ -736,6 +937,7 @@ export class Stage {
       this.svg.setAttribute('viewBox', this.view.map((v) => v.toFixed(1)).join(' '));
     }
     if (this.flows.length) this.drawPackets();
+    this.onFrame?.();
     requestAnimationFrame(this.loop);
   }
 }

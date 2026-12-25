@@ -919,6 +919,7 @@ export class Stage {
     const cues = step.nodeCues || {};
     const focus = live && this.shapes ? shapeFocus(step, this.nodeEls, this.extendedShapes) : undefined;
     let entrance = 0;
+    const enterAt = new Map(); // node id -> entrance delay (ms), so its links wait for it
     for (const [id, ne] of Object.entries(this.nodeEls)) {
       const label = labels[id] ?? ne.n.label;
       if (ne.users) {
@@ -946,7 +947,10 @@ export class Stage {
       const entering = live && !this.still && !this.motion.matches && visible.has(id) && !this.shown.has(id) &&
         st !== 'hidden' && cues[id]?.before !== 'hidden';
       ne.g.classList.toggle('is-entering', entering);
-      if (entering) ne.g.style.setProperty('--enter-delay', `${entrance++ * 100}ms`);
+      if (entering) {
+        enterAt.set(id, entrance * 100);
+        ne.g.style.setProperty('--enter-delay', `${entrance++ * 100}ms`);
+      }
       for (const c of ['is-dim', 'is-hot', 'is-down', 'is-ok', 'is-focus']) ne.g.classList.remove(c);
       if (ne.shape) ne.g.classList.toggle('is-working', id === focus);
       if (this.stageNodes) {
@@ -1018,6 +1022,13 @@ export class Stage {
       this.visibleLinks.add(this.routeKey(a, b));
       const style = e.style || 'base';
       const line = el('polyline', { points: pts(P), class: `edge edge--${style}` }, E);
+      // A link to a node that is still appearing waits until that node has landed.
+      const waitFor = Math.max(enterAt.get(e.from) ?? -1, enterAt.get(e.to) ?? -1);
+      const linkDelay = waitFor >= 0 ? `${waitFor + 260}ms` : null;
+      if (linkDelay) {
+        line.classList.add('is-entering');
+        line.style.setProperty('--enter-delay', linkDelay);
+      }
       if (cues[e.from] || cues[e.to]) timedEdges.push({ line, ids: [e.from, e.to] });
       const heads = e.heads ?? 'end';
       if (heads !== 'none') line.setAttribute('marker-end', `url(#${this.uid}-${style})`);
@@ -1038,6 +1049,10 @@ export class Stage {
         const lift = e.labelLift ?? usualLift;
         const lab = pill(this.layers.labels, e.label, p[0] + (q[0] - p[0]) * k, y - lift, `pill--flow pill--${e.tone || 'plain'}`);
         lab.g.seg = { p, q, k, lift };
+        if (linkDelay) {
+          lab.g.classList.add('is-entering');
+          lab.g.style.setProperty('--enter-delay', linkDelay);
+        }
       }
     }
 

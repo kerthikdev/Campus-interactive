@@ -1,1 +1,804 @@
-[]
+[
+  {
+    "id": "your-first-repository",
+    "topic": "version-control",
+    "step": 5,
+    "title": "Your first repository",
+    "level": "Beginner",
+    "minutes": 10,
+    "goal": "Make your first save point and find it in the log.",
+    "environment": "Use the practice terminal below. It keeps changes in this browser session.",
+    "steps": [
+      {
+        "text": "Give Git a name and email for this practice session.",
+        "cmd": "git config --global user.name \"Ada Lovelace\"\ngit config --global user.email \"ada@example.com\"",
+        "expect": "No output. The practice simulator records your name and email."
+      },
+      {
+        "text": "Create a new project folder.",
+        "cmd": "git init my-notes",
+        "expect": "Initialized empty Git repository in …/my-notes/.git/"
+      },
+      {
+        "text": "Create your notes file.",
+        "cmd": "edit notes.txt",
+        "expect": "Edited notes.txt"
+      },
+      {
+        "text": "See what Git can find.",
+        "cmd": "git status",
+        "expect": "Untracked files:\n\tnotes.txt"
+      },
+      {
+        "text": "Put your file in the box.",
+        "cmd": "git add notes.txt",
+        "expect": "No output on success."
+      },
+      {
+        "text": "Save the box contents as a photo.",
+        "cmd": "git commit -m \"Add notes\"",
+        "expect": "A first commit with the message Add notes."
+      },
+      {
+        "text": "Find your first save point.",
+        "cmd": "git log --oneline",
+        "expect": "A short ID followed by Add notes."
+      },
+      {
+        "text": "Check that another copy gets its own save history.",
+        "cmd": "git clone https://github.com/acme/site.git",
+        "expect": "Cloning into 'site'... The copy has 24 demo save points."
+      }
+    ],
+    "checks": [
+      "git log --oneline"
+    ],
+    "hints": [
+      "Step 1. These settings stay in the simulator.",
+      "Step 2. Start in a fresh practice directory.",
+      "Step 3. Run this inside my-notes.",
+      "Step 4. Untracked means Git has not added the file yet.",
+      "Step 5. Adding gets the file ready to save.",
+      "Step 6. Your short commit ID will differ from the lesson’s example.",
+      "Step 7. The newest save point appears first.",
+      "Step 8. The demo copy appears in site, separate from my-notes."
+    ],
+    "solution": "my-notes has your Add notes photo. The separate site copy keeps the demo project history.",
+    "simulated": true
+  },
+  {
+    "id": "clean-commits",
+    "topic": "commits",
+    "title": "Clean commits",
+    "step": 7,
+    "level": "Beginner",
+    "minutes": 12,
+    "goal": "Save two focused photos while keeping local files out.",
+    "environment": "The practice terminal starts with two edits and demo ignore rules.",
+    "steps": [
+      {
+        "text": "Inspect the starting desk.",
+        "cmd": "git status --short",
+        "expect": "Modified CSS and README files."
+      },
+      {
+        "text": "Inspect the unstaged edits.",
+        "cmd": "git diff",
+        "expect": "A comparison with CSS and README edits."
+      },
+      {
+        "text": "Put just the CSS fix in the box.",
+        "cmd": "git add style.css",
+        "expect": "No output on success."
+      },
+      {
+        "text": "Review the first photo before saving.",
+        "cmd": "git diff --staged",
+        "expect": "Only the CSS change."
+      },
+      {
+        "text": "Save the CSS fix.",
+        "cmd": "git commit -m \"Fix text color\"",
+        "expect": "One commit is recorded."
+      },
+      {
+        "text": "Put the README update in the box.",
+        "cmd": "git add README.md",
+        "expect": "No output on success."
+      },
+      {
+        "text": "Save the README separately.",
+        "cmd": "git commit -m \"Document setup steps\"",
+        "expect": "A second commit is recorded."
+      },
+      {
+        "text": "Check the two captions.",
+        "cmd": "git log --oneline",
+        "expect": "The README caption appears above the CSS caption."
+      }
+    ],
+    "hints": [
+      "Read both status columns.",
+      "This compares desk against box.",
+      "Name the file you want to include.",
+      "Look for style.css in the header.",
+      "Use a caption that names the change.",
+      "The earlier CSS fix is already saved.",
+      "Use a new photo for a different idea.",
+      "The latest save is at the top."
+    ],
+    "checks": [
+      "git status --short",
+      "git log --oneline"
+    ],
+    "solution": "Save style.css and README.md in separate commits.",
+    "simulated": true
+  },
+  {
+    "id": "bug-detective",
+    "topic": "history",
+    "step": 5,
+    "title": "Bug detective",
+    "level": "Beginner",
+    "minutes": 12,
+    "goal": "Use Git history to trace a search regression and a README typo.",
+    "environment": "Use the practice terminal below. It comes with a fixed eight-commit history.",
+    "steps": [
+      {
+        "text": "Read the log and find the latest photo.",
+        "cmd": "git log",
+        "expect": "The newest commit has HEAD → main."
+      },
+      {
+        "text": "Find where the side track joins back.",
+        "cmd": "git log --oneline --graph --all",
+        "expect": "The two rails meet at the merge."
+      },
+      {
+        "text": "Find the search photos changed after Friday.",
+        "cmd": "git log --oneline --since=2026-12-05 -- search.js",
+        "expect": "Two commits match."
+      },
+      {
+        "text": "Open the rename photo.",
+        "cmd": "git show 1ae57db",
+        "expect": "The diff replaces q with query."
+      },
+      {
+        "text": "Read the file in that photo.",
+        "cmd": "git show 1ae57db:search.js",
+        "expect": "The earlier lookup still asks for q."
+      },
+      {
+        "text": "Compare the breaking photo with its parent.",
+        "cmd": "git diff 1ae57db^..1ae57db -- search.js",
+        "expect": "The search.js patch shows the rename."
+      },
+      {
+        "text": "Check who last changed the renamed line.",
+        "cmd": "git blame -L 10,14 search.js",
+        "expect": "Sam last changed line 12."
+      },
+      {
+        "text": "Find the author of the README install typo.",
+        "cmd": "git blame README.md",
+        "expect": "Ada last changed the install command."
+      }
+    ],
+    "hints": [
+      "Start with the graph.",
+      "Limit the log to search.js.",
+      "Read the blamed commit before asking the author."
+    ],
+    "checks": [
+      "git diff 1ae57db^..1ae57db -- search.js",
+      "git blame README.md"
+    ],
+    "solution": "Sam renamed the query parameter in 1ae57db. Ada changed the README install line.",
+    "simulated": true
+  },
+  {
+    "id": "bad-monday",
+    "topic": "undo",
+    "step": 7,
+    "title": "Bad Monday",
+    "level": "Beginner",
+    "minutes": 14,
+    "simulated": true,
+    "goal": "Recover from mistakes without losing work you need.",
+    "environment": "Use the sandbox below. Commit IDs are simulated. No command touches a real repository.",
+    "steps": [
+      {
+        "text": "Inspect the two desk edits.",
+        "cmd": "git diff",
+        "expect": "The app.js typo and CSS edit appear separately."
+      },
+      {
+        "text": "Discard the typo and keep the CSS edit.",
+        "cmd": "git restore app.js",
+        "expect": "Successful restore prints nothing."
+      },
+      {
+        "text": "Stage CSS to see its position in the box.",
+        "cmd": "git add style.css\ngit status --short",
+        "expect": "style.css is staged."
+      },
+      {
+        "text": "Take CSS out of the box.",
+        "cmd": "git restore --staged style.css\ngit status --short",
+        "expect": "style.css remains modified on the desk."
+      },
+      {
+        "text": "Stage CSS and amend the private photo.",
+        "cmd": "git add style.css\ngit commit --amend --no-edit",
+        "expect": "A replacement commit has a new ID and includes CSS."
+      },
+      {
+        "text": "Reverse the replacement photo.",
+        "cmd": "git revert HEAD --no-edit",
+        "expect": "A new revert commit appears."
+      },
+      {
+        "text": "Move HEAD back and inspect its footprints.",
+        "cmd": "git reset --hard HEAD^\ngit reflog",
+        "expect": "The preceding reflog entry points to the revert."
+      },
+      {
+        "text": "Recover the saved revert.",
+        "cmd": "git reset --hard HEAD@{1}\ngit log --oneline",
+        "expect": "The revert returns to the top of the log."
+      }
+    ],
+    "hints": [
+      "The app.js typo and CSS edit appear separately.",
+      "Successful restore prints nothing.",
+      "style.css is staged.",
+      "style.css remains modified on the desk.",
+      "A replacement commit has a new ID and includes CSS.",
+      "A new revert commit appears.",
+      "The preceding reflog entry points to the revert.",
+      "The revert returns to the top of the log."
+    ],
+    "checks": [
+      "git log --oneline",
+      "git reflog"
+    ],
+    "solution": "Inspect the edit first. Restore the typo, unstage CSS, amend the photo, then revert, reset and rescue the saved commit."
+  },
+  {
+    "id": "put-notes-app-on-github",
+    "topic": "github-basics",
+    "step": 3,
+    "title": "Put notes-app on GitHub",
+    "level": "Beginner",
+    "minutes": 12,
+    "goal": "Set up an empty repository and give Sam permission to collaborate.",
+    "environment": "Use the offline mini browser. It simulates the GitHub workflow locally.",
+    "steps": [
+      {
+        "text": "Create a private notes-app repository.",
+        "cmd": "Fill in the name and a short description. Leave starter files unchecked.",
+        "expect": "Quick setup shows that the repository is empty."
+      },
+      {
+        "text": "Read the instructions for an existing repository.",
+        "cmd": "Open the second Quick setup entry.",
+        "expect": "The sample commands include adding origin and pushing main."
+      },
+      {
+        "text": "Invite Sam.",
+        "cmd": "Open Settings → Collaborators and choose Add people.",
+        "expect": "Sam’s invite is pending."
+      },
+      {
+        "text": "Accept as Sam.",
+        "cmd": "Select Sam accepts invitation.",
+        "expect": "Sam now has write access."
+      },
+      {
+        "text": "Review the clone addresses.",
+        "cmd": "Return to Code and open Clone URLs.",
+        "expect": "Both the HTTPS and SSH addresses are visible."
+      },
+      {
+        "text": "Check visibility.",
+        "cmd": "Open Settings → General → Danger Zone. Confirm only if you intend to change visibility.",
+        "expect": "The repository stays private."
+      }
+    ],
+    "hints": [
+      "Fill in the name and a short description. Leave starter files unchecked.",
+      "Open the second Quick setup entry.",
+      "Open Settings → Collaborators and choose Add people.",
+      "Select Sam accepts invitation.",
+      "Return to Code and open Clone URLs.",
+      "Open Settings → General → Danger Zone. Confirm only if you intend to change visibility."
+    ],
+    "checks": [
+      "Quick setup is available.",
+      "Sam has accepted the invitation.",
+      "Visibility remains Private."
+    ],
+    "solution": "Create the empty private repository, invite Sam, accept the invite, and inspect the clone addresses."
+  },
+  {
+    "id": "connect-a-new-laptop",
+    "topic": "auth",
+    "step": 2,
+    "title": "Connect a new laptop",
+    "level": "Beginner",
+    "minutes": 15,
+    "goal": "Verify a connection without sharing a real credential.",
+    "environment": "The simulator runs offline. Use only the demo options and the displayed demo code.",
+    "steps": [
+      {
+        "text": "Reject the password route",
+        "cmd": "Choose Use HTTPS token. Run Try account password.",
+        "expect": "Git rejects account password authentication."
+      },
+      {
+        "text": "Create a restricted credential",
+        "cmd": "Generate a demo token limited to notes-app.",
+        "expect": "The demo value is shown once."
+      },
+      {
+        "text": "Test access and repeat it",
+        "cmd": "Run git ls-remote origin, enable the wallet, then run it again.",
+        "expect": "The remote references appear again without prompts."
+      },
+      {
+        "text": "Prepare an SSH key",
+        "cmd": "Choose Use SSH. Generate the pair and start the agent.",
+        "expect": "The public and private files remain distinct."
+      },
+      {
+        "text": "Register only the public file",
+        "cmd": "Read the .pub file and choose Add demo public key.",
+        "expect": "Only the public half is registered."
+      },
+      {
+        "text": "Verify the host and authenticate",
+        "cmd": "Run Test SSH, compare the fingerprint, then trust the example host.",
+        "expect": "The simulated account is ada."
+      },
+      {
+        "text": "Match the remote and verify",
+        "cmd": "Set SSH origin and run git ls-remote origin.",
+        "expect": "The SSH remote returns HEAD and main."
+      },
+      {
+        "text": "Try the CLI route",
+        "cmd": "Choose Use GitHub CLI. Sign in with the demo code and run gh auth status.",
+        "expect": "The CLI prints the account, protocol, and masked demo credential."
+      }
+    ],
+    "hints": [
+      "Choose Use HTTPS token. Run Try account password.",
+      "Generate a demo token limited to notes-app.",
+      "Run git ls-remote origin, enable the wallet, then run it again.",
+      "Choose Use SSH. Generate the pair and start the agent.",
+      "Read the .pub file and choose Add demo public key.",
+      "Run Test SSH, compare the fingerprint, then trust the example host.",
+      "Set SSH origin and run git ls-remote origin.",
+      "Choose Use GitHub CLI. Sign in with the demo code and run gh auth status."
+    ],
+    "checks": [
+      "The SSH host was verified.",
+      "git ls-remote origin returns the references."
+    ],
+    "solution": "Use a scoped demo token for HTTPS, or register the SSH public key and verify the host. Set origin to match your credential and check read access."
+  },
+  {
+    "id": "stay-in-sync-with-sam",
+    "topic": "remotes",
+    "step": 7,
+    "title": "Stay in sync with Sam",
+    "level": "Beginner",
+    "minutes": 14,
+    "goal": "Remotes, Push & Pull with the notes-app practice repository.",
+    "environment": "This sandbox runs locally. Commit IDs and packet counts are examples.",
+    "steps": [
+      {
+        "text": "Inspect the saved remote",
+        "cmd": "git remote -v",
+        "expect": ""
+      },
+      {
+        "text": "Try publishing your local change",
+        "cmd": "git push",
+        "expect": ""
+      },
+      {
+        "text": "Refresh the mirror",
+        "cmd": "git fetch",
+        "expect": ""
+      },
+      {
+        "text": "Inspect divergence",
+        "cmd": "git status",
+        "expect": ""
+      },
+      {
+        "text": "Replay your local work",
+        "cmd": "git pull --rebase",
+        "expect": ""
+      },
+      {
+        "text": "Review the new order",
+        "cmd": "git log --oneline",
+        "expect": ""
+      },
+      {
+        "text": "Publish the result",
+        "cmd": "git push",
+        "expect": ""
+      },
+      {
+        "text": "Verify that tracking agrees",
+        "cmd": "git status",
+        "expect": ""
+      }
+    ],
+    "checks": [
+      "git status"
+    ],
+    "hints": [
+      "Inspect the saved remote",
+      "Try publishing your local change",
+      "Refresh the mirror",
+      "Inspect divergence",
+      "Replay your local work",
+      "Review the new order",
+      "Publish the result",
+      "Verify that tracking agrees"
+    ],
+    "solution": "git remote -v → git push → git fetch → git status → git pull --rebase → git log --oneline → git push → git status",
+    "simulated": true
+  },
+  {
+    "id": "build-search-on-a-branch",
+    "topic": "branches",
+    "step": 7,
+    "title": "Build search on a branch",
+    "level": "Beginner",
+    "minutes": 14,
+    "goal": "Branches with the notes-app practice repository.",
+    "environment": "This sandbox runs locally. Commit IDs and packet counts are examples.",
+    "steps": [
+      {
+        "text": "Inspect the local and tracking branches",
+        "cmd": "git branch -a",
+        "expect": ""
+      },
+      {
+        "text": "Create a feature track",
+        "cmd": "git switch -c feature/search-filter",
+        "expect": ""
+      },
+      {
+        "text": "Save the feature logic",
+        "cmd": "git commit -m \"Add filter logic\"",
+        "expect": ""
+      },
+      {
+        "text": "Save the tests separately",
+        "cmd": "git commit -m \"Test search filters\"",
+        "expect": ""
+      },
+      {
+        "text": "Publish and track the feature",
+        "cmd": "git push -u origin feature/search-filter",
+        "expect": ""
+      },
+      {
+        "text": "Return to main",
+        "cmd": "git switch main",
+        "expect": ""
+      },
+      {
+        "text": "Remove the finished local name",
+        "cmd": "git branch -d old",
+        "expect": ""
+      },
+      {
+        "text": "Remove the remote name and prune",
+        "cmd": "git push origin --delete old\ngit fetch --prune",
+        "expect": ""
+      }
+    ],
+    "checks": [
+      "git push origin --delete old\ngit fetch --prune"
+    ],
+    "hints": [
+      "Inspect the local and tracking branches",
+      "Create a feature track",
+      "Save the feature logic",
+      "Save the tests separately",
+      "Publish and track the feature",
+      "Return to main",
+      "Remove the finished local name",
+      "Remove the remote name and prune"
+    ],
+    "solution": "git branch -a → git switch -c feature/search-filter → git commit -m \"Add filter logic\" → git commit -m \"Test search filters\" → git push -u origin feature/search-filter → git switch main → git branch -d old → git push origin --delete old\ngit fetch --prune",
+    "simulated": true
+  },
+  {
+    "id": "merge-search-into-main",
+    "topic": "merging",
+    "step": 5,
+    "title": "Merge search into main",
+    "level": "Intermediate",
+    "minutes": 14,
+    "goal": "Resolve a content conflict and verify the merge graph.",
+    "environment": "Use the offline practice terminal.",
+    "steps": [
+      {
+        "text": "Switch to the destination branch.",
+        "cmd": "git switch main",
+        "expect": "HEAD points to main."
+      },
+      {
+        "text": "Find the common base of the branches.",
+        "cmd": "git merge-base main feature/search",
+        "expect": "The shared ancestor ID."
+      },
+      {
+        "text": "Try the merge and observe the overlapping title edits.",
+        "cmd": "git merge feature/search",
+        "expect": "One content conflict in app.js."
+      },
+      {
+        "text": "Inspect the unmerged path.",
+        "cmd": "git status",
+        "expect": "The status says both modified: app.js."
+      },
+      {
+        "text": "Take the incoming version of app.js for this lab.",
+        "cmd": "git checkout --theirs app.js",
+        "expect": "The incoming content replaces the marked working file."
+      },
+      {
+        "text": "Stage the resolution and check the staged diff.",
+        "cmd": "git add app.js\ngit diff --cached --check",
+        "expect": "No leftover markers."
+      },
+      {
+        "text": "Save the merge commit.",
+        "cmd": "git commit",
+        "expect": "The commit records both parents."
+      },
+      {
+        "text": "Verify that both tracks meet.",
+        "cmd": "git log --oneline --graph",
+        "expect": "The graph shows a two-parent join."
+      }
+    ],
+    "checks": [
+      "git log --oneline --graph"
+    ],
+    "hints": [
+      "Use status to find which file Git could not merge.",
+      "Taking theirs updates the working copy. Stage that file to mark it resolved.",
+      "Check the staged changes before saving the merge commit."
+    ],
+    "solution": "On main, merge feature/search. Take the incoming app.js with git checkout --theirs app.js. Stage app.js, check the staged diff, then commit. Review git log --oneline --graph.",
+    "simulated": true
+  },
+  {
+    "id": "ship-search-through-pr",
+    "topic": "pull-requests",
+    "step": 6,
+    "title": "Ship #12 through a PR",
+    "level": "Intermediate",
+    "minutes": 17,
+    "goal": "Review title search and close issue #12 by merging into main.",
+    "environment": "Offline simulator. Lines beginning with pr invoke the simplified review controls.",
+    "steps": [
+      {
+        "text": "Push the feature branch.",
+        "cmd": "git push -u origin feature/search",
+        "expect": "The simulated remote contains the branch."
+      },
+      {
+        "text": "Open PR #14 and link #12.",
+        "cmd": "pr open",
+        "expect": "The request is Open."
+      },
+      {
+        "text": "Record a review blocker.",
+        "cmd": "pr review request-changes",
+        "expect": "Changes requested."
+      },
+      {
+        "text": "Push the corrected feature.",
+        "cmd": "pr push-fix",
+        "expect": "Required checks re-run."
+      },
+      {
+        "text": "Run the checks.",
+        "cmd": "pr checks",
+        "expect": "All required checks pass."
+      },
+      {
+        "text": "Approve the new revision.",
+        "cmd": "pr review approve",
+        "expect": "Approve."
+      },
+      {
+        "text": "Merge with a two-parent commit.",
+        "cmd": "pr merge merge-commit",
+        "expect": "Issue #12 closes."
+      },
+      {
+        "text": "Remove the remote feature branch.",
+        "cmd": "pr delete-branch",
+        "expect": "Branch deleted on the simulated remote."
+      },
+      {
+        "text": "Update your local main.",
+        "cmd": "git switch main\ngit pull",
+        "expect": "Fast-forward to the merged change."
+      },
+      {
+        "text": "Remove the local branch safely.",
+        "cmd": "git branch -d feature/search",
+        "expect": "The original commits are reachable from main."
+      }
+    ],
+    "checks": [
+      "git pull",
+      "git branch -d feature/search"
+    ],
+    "hints": [
+      "A review blocker needs a fresh review after the fix.",
+      "Update main before deleting your local branch."
+    ],
+    "solution": "Push, open PR #14, address the requested change, check and approve the revision, then merge and clean up.",
+    "simulated": true
+  },
+  {
+    "id": "first-open-source-fix",
+    "topic": "forks",
+    "step": 5,
+    "title": "Your first open-source fix",
+    "level": "Intermediate",
+    "minutes": 18,
+    "goal": "Ship a fix with a sign-off through a fork PR and sync the result.",
+    "environment": "Every command runs offline. Lines beginning with fork invoke simulated hosting controls.",
+    "steps": [
+      {
+        "text": "Create Ada’s server-side fork.",
+        "cmd": "fork create",
+        "expect": "Forked from inkwell-org/inkwell."
+      },
+      {
+        "text": "Clone the fork.",
+        "cmd": "git clone https://github.com/ada/inkwell.git",
+        "expect": "Origin points to ada/inkwell."
+      },
+      {
+        "text": "Register upstream and verify both remote URLs.",
+        "cmd": "git remote add upstream https://github.com/inkwell-org/inkwell.git\ngit remote -v",
+        "expect": "Origin and upstream each show fetch and push URLs."
+      },
+      {
+        "text": "Fetch and start a feature branch.",
+        "cmd": "git fetch upstream\ngit switch -c fix/emoji-heading-id upstream/main",
+        "expect": "The branch starts at the fetched upstream tip."
+      },
+      {
+        "text": "Add a sign-off with git commit -s.",
+        "cmd": "git commit -s -m \"Fix emoji heading IDs\"",
+        "expect": "The simulator displays the Signed-off-by trailer."
+      },
+      {
+        "text": "Test and publish the feature to the fork.",
+        "cmd": "fork test\ngit push -u origin fix/emoji-heading-id",
+        "expect": "The feature branch is available on Ada’s fork."
+      },
+      {
+        "text": "Open the cross-fork pull request.",
+        "cmd": "fork pr",
+        "expect": "PR #51 links issue #48."
+      },
+      {
+        "text": "Approve checks and read Lin’s review.",
+        "cmd": "fork run-checks\nfork review",
+        "expect": "Lin requests a regression test."
+      },
+      {
+        "text": "Add the test, push it, and merge.",
+        "cmd": "git commit -s -m \"Add regression test\"\nfork test\ngit push -u origin fix/emoji-heading-id\nfork run-checks\nfork merge",
+        "expect": "One squash commit lands upstream and #48 closes."
+      },
+      {
+        "text": "Sync, verify main, and clean up the two branch names.",
+        "cmd": "fork sync\ngit switch main\ngit pull\ngit push origin --delete fix/emoji-heading-id\ngit branch -D fix/emoji-heading-id",
+        "expect": "Local main and fork main match upstream."
+      }
+    ],
+    "checks": [
+      "git remote -v",
+      "git pull"
+    ],
+    "hints": [
+      "Clone your fork so origin is writable.",
+      "Fetch upstream before branching.",
+      "Verify the squash result on main before force-deleting the local name."
+    ],
+    "solution": "Create the fork, clone it, add upstream, and publish a tested fix with a sign-off. Merge through PR #51, sync main, then delete the finished branch in both copies.",
+    "simulated": true
+  },
+  {
+    "id": "tidy-search-history",
+    "topic": "rebase",
+    "step": 4,
+    "title": "Tidy feature/search for review",
+    "level": "Intermediate",
+    "minutes": 18,
+    "goal": "Resolve a replay conflict, preserve a collaborator patch, and publish with a lease.",
+    "environment": "Offline simulator. “Integrate reviewed changes” applies the demonstration patch without invoking Git.",
+    "steps": [
+      {
+        "text": "Rebase onto main and observe the conflict.",
+        "cmd": "git rebase main",
+        "expect": "Git pauses on search.js."
+      },
+      {
+        "text": "Inspect the paused rebase.",
+        "cmd": "git status",
+        "expect": "The file has unmerged paths."
+      },
+      {
+        "text": "Keep Ada’s replayed change for this exercise.",
+        "cmd": "git restore --theirs search.js",
+        "expect": "The working file has Ada’s limit."
+      },
+      {
+        "text": "Stage the decision and finish replay.",
+        "cmd": "git add search.js\ngit rebase --continue",
+        "expect": "The branch has new commit IDs."
+      },
+      {
+        "text": "Try publishing with the old lease.",
+        "cmd": "git push --force-with-lease",
+        "expect": "The remote moved. Git rejects the stale lease."
+      },
+      {
+        "text": "Fetch and inspect the remote update.",
+        "cmd": "git fetch origin",
+        "expect": "The tracking ref now points to Sam’s commit."
+      },
+      {
+        "text": "Apply Sam’s review change.",
+        "cmd": "integrate reviewed changes",
+        "expect": "The simulator preserves Sam’s patch."
+      },
+      {
+        "text": "Check the new tree.",
+        "cmd": "run tests",
+        "expect": "The simulator checks for unresolved markers."
+      },
+      {
+        "text": "Publish against the reviewed tip.",
+        "cmd": "git push --force-with-lease",
+        "expect": "The reviewed update succeeds."
+      },
+      {
+        "text": "Find the old branch tip for recovery.",
+        "cmd": "git reflog",
+        "expect": "The reflog lists rebase start and finish."
+      }
+    ],
+    "checks": [
+      "git log --oneline --graph",
+      "git reflog"
+    ],
+    "hints": [
+      "Theirs is the replayed patch.",
+      "Inspect the remote before retrying a stale lease."
+    ],
+    "solution": "Keep Ada’s change and continue the rebase. Fetch and apply Sam’s review patch, run the checks, and use a lease after reviewing the new tip.",
+    "simulated": true
+  }
+]

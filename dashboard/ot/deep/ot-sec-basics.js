@@ -84,7 +84,7 @@ export const beats = {
   1: plant([
     {
       short: 'Risk = L × C', title: 'Risk combines likelihood and consequence',
-      fx: [{ t: 'gauge', node: 'hmi', value: 0.55, text: 'L × C' }],
+      fx: [{ t: 'gauge', node: 'hmi', value: 0.8, text: '4 × 5 = 20 / 25', info: 'Likelihood 4 × consequence 5 on a 5 × 5 matrix: high risk' }],
       show: ['laptop', 'fw', 'hmi', 'plc'], edges: [edge('laptop', 'fw'), edge('fw', 'hmi'), edge('hmi', 'plc')],
       flows: [{ ...transfer(['laptop', 'fw', 'hmi'], 'how likely? how bad?', 'request', 0.45), labelSeg: 1 }],
       body: 'Risk is judged from two questions: how likely is it to happen, and how bad would it be? A simple 5 × 5 matrix scores both and multiplies them. Likelihood depends on exposure and how easy the weakness is to exploit. Consequence depends on what the asset controls.',
@@ -105,7 +105,7 @@ export const beats = {
     },
     {
       short: 'Prioritise', title: 'Same weakness, different priority',
-      fx: [{ t: 'gauge', node: 'laptop', value: 0.3, text: 'risk 8' }, { t: 'gauge', node: 'ews', value: 0.75, text: 'risk 15' }],
+      fx: [{ t: 'gauge', node: 'laptop', value: 0.3, text: 'risk 8' }, { t: 'gauge', node: 'ews', value: 0.6, text: 'risk 15' }],
       show: ['laptop', 'fw', 'ews', 'plc'], edges: [edge('laptop', 'fw'), edge('fw', 'ews'), edge('ews', 'plc')],
       flows: [transfer(['ews', 'plc'], 'can rewrite logic', 'fail')],
       body: 'Imagine the same unpatched Windows flaw on an office PC and on the engineering workstation. On the office PC the worst case is lost data. On the engineering workstation the worst case is changed PLC logic. The engineering workstation gets protected first — risk ranking puts effort where harm would be greatest.',
@@ -376,7 +376,7 @@ export const beats = {
     {
       short: 'Policies', title: 'Policies: the rules everyone follows',
       fx: [{ t: 'doc', node: 'fw', text: 'policy' }],
-      show: ['ad', 'fw', 'vendor', 'hmi', 'ews', 'plc'], edges: [edge('vendor', 'fw', 'remote access policy'), edge('fw', 'hmi'), edge('fw', 'ews'), edge('hmi', 'plc'), edge('ews', 'plc')],
+      show: ['fw', 'vendor', 'hmi', 'ews', 'plc'], edges: [edge('vendor', 'fw', 'remote access policy'), edge('fw', 'hmi'), edge('fw', 'ews'), edge('hmi', 'plc'), edge('ews', 'plc')],
       flows: [transfer(['vendor', 'fw', 'ews'], 'follows the policy')],
       body: 'A policy is a short, management-approved rule: who may access OT remotely, how passwords are managed, what removable media is allowed, how changes are approved, how incidents are reported. Policies make security consistent — and they are what auditors and standards such as IEC 62443 look for first.',
       callout: 'Policy says what must happen; it is approved by management.',

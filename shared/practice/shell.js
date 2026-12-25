@@ -1,3 +1,4 @@
+import { route as __route } from '../clean-url.js';
 import { esc, labAddress, practiceProgress, projectStatus, sections } from './model.js';
 import { mountQuiz } from './quiz.js';
 import './shell.css';
@@ -280,7 +281,7 @@ export function createPractice({ title, store, topics, data = {}, legacy = {}, p
     current.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     if (focusedTab) current.focus({ preventScroll: true });
     const selectTab = (tab) => {
-      if (tab !== current || parts.length || query.size) location.hash = '#/practice/' + tab.dataset.section;
+      if (tab !== current || parts.length || query.size) __route.hash = '#/practice/' + tab.dataset.section;
     };
     for (const [index, tab] of tabs.entries()) {
       tab.onclick = () => selectTab(tab);

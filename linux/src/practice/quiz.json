@@ -32,15 +32,15 @@
       {
         "id": "basics-3",
         "type": "command-output",
-        "q": "On a Linux host, what does this print?",
+        "q": "What does this command print on a GNU/Linux system?",
         "options": [
-          "Linux",
-          "The distribution version",
-          "The current login name"
+          "The installed Linux distribution version",
+          "The current login name and user ID",
+          "The running kernel release"
         ],
-        "answer": 0,
-        "why": "The -s flag prints the kernel name.",
-        "code": "uname -s"
+        "answer": 2,
+        "why": "Use -r or --kernel-release. GNU uname rejects --release.",
+        "code": "uname -r"
       },
       {
         "id": "basics-4",

@@ -1,6 +1,7 @@
+import { route as __route } from '../../shared/clean-url.js';
 import './styles.css';
 import { renderBible } from './bible/view.js';
-import { dashboardUrl } from '../../shared/course/navigation.js';
+import { dashboardUrl, MORE_ICON } from '../../shared/course/navigation.js';
 import { icon } from './icons.js';
 import { store, progress } from './store.js';
 import { LESSONS, lessonById, resolveStep } from './course.js';
@@ -88,22 +89,17 @@ $('#app').innerHTML = `
     <button class="icon-btn menu-btn" id="menu-btn" aria-label="Sections" aria-controls="sidebar" aria-expanded="false">${icon('menu', 18)}<span>Sections</span></button>
     <a class="brand" href="${esc(dashboardHref)}" title="Back to dashboard" aria-label="Back to dashboard">
       <svg class="logo logo--term" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect x="2.5" y="4.5" width="27" height="23" rx="4" class="lt-bg"/><path d="M8 12l5 4-5 4" class="lt-prompt"/><path d="M15.5 21h8" class="lt-cursor"/></svg>
-      <span>Learn <mark>Linux</mark></span>
+      <span><mark>Linux</mark></span>
     </a>
-    <button type="button" class="icon-btn" id="site-menu-toggle" aria-label="Course navigation" aria-controls="site-navigation" aria-expanded="false">${icon('menu', 17)}</button>
+    <button type="button" class="icon-btn" id="site-menu-toggle" aria-label="Course navigation" aria-controls="site-navigation" aria-expanded="false">${MORE_ICON}</button>
     <nav class="tabs" id="site-navigation" aria-label="Course navigation">
-      <button class="tab" data-view="learn">${icon('play', 15)}<span>Learn</span></button>
+      <button class="tab" data-view="learn">${icon('play', 15)}<span>Lessons</span></button>
       <button class="tab" data-view="practice">${icon('target', 15)}<span>Practice</span></button>
-      <button class="tab" data-view="bible" aria-label="DevOps Bible">${icon('book', 15)}<span>Bible</span></button>
-      <button class="tab" data-view="classroom">${icon('layout', 15)}<span>Classroom</span></button>
+      <button class="tab" data-view="bible">${icon('book', 15)}<span>Syllabus</span></button>
+      <button class="tab" data-view="classroom">${icon('layout', 15)}<span>Whiteboard</span></button>
       <button class="tab" data-view="play">${icon('terminal', 15)}<span>Playground</span></button>
-      <div class="site-more">
-        <button type="button" class="tab" id="site-more-toggle" aria-controls="site-more-links" aria-expanded="false">More ${icon('chevron', 13)}</button>
-        <div class="site-more__links" id="site-more-links">
-          <button class="tab" data-view="cheats">${icon('list', 15)}<span>Cheatsheets</span></button>
-          <a class="tab" href="${esc(dashboardHref)}">${icon('grid', 15)}<span>Dashboard</span></a>
-        </div>
-      </div>
+      <button class="tab" data-view="cheats">${icon('list', 15)}<span>Cheat Sheets</span></button>
+      <a class="tab tab--dashboard" href="${esc(dashboardHref)}">${icon('grid', 15)}<span>All Courses</span></a>
     </nav>
     <div class="topbar__right">
       <button class="icon-btn" id="search-open" aria-label="Search the course" title="Search the course (Ctrl+K)">${icon('search', 17)}</button>
@@ -181,7 +177,7 @@ $('#app').innerHTML = `
             <div class="guide__body" tabindex="0" aria-labelledby="g-title">
               <div id="g-body"></div>
               <figure class="guide__overview-art" id="overview-illustration" hidden>
-                <img src="./illustrations/linux-terminal-overview.png" alt="Isometric laptop showing a Linux terminal" />
+                <img src="${import.meta.env.BASE_URL}illustrations/linux-terminal-overview.png" alt="Isometric laptop showing a Linux terminal" />
                 <figcaption>Start here: this is the computer where your commands begin.</figcaption>
               </figure>
             </div>
@@ -280,7 +276,7 @@ $('#theme-btn').onclick = () => setTheme(document.documentElement.dataset.theme 
 // ---------------------------------------------------------------- sidebar
 
 function overviewSection() {
-  const requested = /^#\/practice\/section\/([\w-]+)$/.exec(location.hash)?.[1];
+  const requested = /^#\/practice\/section\/([\w-]+)$/.exec(__route.hash)?.[1];
   return (lessonById(requested) ?? lessonById(store.get('overview-section', null)) ?? LESSONS[0]).id;
 }
 
@@ -347,6 +343,12 @@ $('#sidebar').addEventListener('keydown', event => {
 function openLesson(lesson, step) {
   const changed = state.lesson !== lesson;
   const nextStep = Math.max(0, Math.min(step, lesson.steps.length - 1));
+  // A bookmarked/typed step past the end (e.g. #/basics/99) shows the last step; keep the
+  // address truthful so reload, share and the "current step" highlight all agree.
+  const canonical = '#/' + lesson.id + '/' + (nextStep + 1);
+  if (__route.hash.startsWith('#/' + lesson.id + '/') && __route.hash !== canonical) {
+    history.replaceState(history.state, '', canonical);
+  }
   if (changed || nextStep !== state.step) $('#layout').scrollTop = 0;
   state.lesson = lesson;
   state.step = nextStep;
@@ -469,15 +471,21 @@ function renderStep() {
   const tag = $('#g-tag');
   const openingTag = s.openingPreview ? 'setup' : s.tag;
   tag.className = `tag tag--${openingTag}`;
-  tag.textContent = s.openingPreview ? 'Concept' : TAGS[s.tag] || s.tag;
+  tag.textContent = s.openingPreview || s.overviewMap ? 'Concept' : TAGS[s.tag] || s.tag;
   $('#g-title').textContent = hasBeatControls ? 'Lesson notes' : s.title;
   const relatesToMistake = text => /fails|denied|missing|reject|typo/i.test(text);
-  const paragraphs = s.openingPreview ? [s.openingPreview.caption, ...s.body.filter(text => !relatesToMistake(text))] : s.body;
-  let body = paragraphs.map(text => `<p>${text}</p>`).join('');
+  const paragraphs = s.openingPreview ? [s.conceptSummary ?? s.openingPreview.caption, ...s.body.filter(text => !relatesToMistake(text))] : s.body;
+  let body = (s.overviewSubtitle ? `<p class="subtitle">${esc(s.overviewSubtitle)}</p>` : '') + paragraphs.map(text => `<p>${text}</p>`).join('');
   if (s.openingPreview) body += `<details class="command-guide"><summary>Common mistake</summary><p>${s.caption}</p>${s.body.filter(relatesToMistake).map(text => `<p>${text}</p>`).join('')}</details>`;
   if (s.callout) {
     const c = CALLOUTS[s.callout.type] || CALLOUTS.key;
     body += `<div class="callout callout--${s.callout.type}"><span class="callout__icon">${icon(c.icon, 15)}</span><div><span class="eyebrow">${c.label}</span><div class="callout__text">${s.callout.text}</div></div></div>`;
+  }
+  if (s.overviewMap) {
+    body += `<h3>Where Linux runs</h3><p>${esc(s.overviewWhere)}</p>
+      <nav aria-label="This lesson’s map"><h3>This lesson’s map</h3><ol>${l.steps.map((step, index) =>
+        `<li><a href="#/${esc(l.id)}/${index + 1}"${index === i ? ' aria-current="step"' : ''}>${esc(step.title)}</a> · ${esc(s.overviewMap[index])}</li>`).join('')}</ol></nav>
+      <details class="command-guide"><summary>Common mistake</summary><p>${s.overviewMistake}</p></details>`;
   }
   if (s.changes?.length) {
     body += `<span class="eyebrow changes__title">What changed</span><ul class="changes">${s.changes.map((c) => `<li><b class="op op--${{ '+': 'add', '-': 'rem', '~': 'mod', '!': 'rem', '=': 'add' }[c.op] || 'mod'}">${esc(c.op)}</b>${esc(c.text)}</li>`).join('')}</ul>`;
@@ -511,7 +519,7 @@ function renderStep() {
   for (const id of ['#next-btn', '#m-next']) {
     const button = $(id);
     button.innerHTML = `<span>${esc(nextLabel)}</span>${icon('right', 15)}`;
-    button.onclick = nextActivity ? () => { location.hash = nextActivity.href; } : () => go(1);
+    button.onclick = nextActivity ? () => { __route.hash = nextActivity.href; } : () => go(1);
   }
   for (const id of ['#back-btn', '#m-back']) $(id).disabled = i === 0 && l === LESSONS[0];
 
@@ -539,21 +547,21 @@ function go(delta) {
   const target = state.step + delta;
   if (target >= l.steps.length) {
     const next = LESSONS[LESSONS.indexOf(l) + 1];
-    if (next) location.hash = `#/${next.id}/1`;
+    if (next) __route.hash = `#/${next.id}/1`;
     return;
   }
   if (target < 0) {
     const previous = LESSONS[LESSONS.indexOf(l) - 1];
-    if (previous) location.hash = `#/${previous.id}/${previous.steps.length}`;
+    if (previous) __route.hash = `#/${previous.id}/${previous.steps.length}`;
     return;
   }
-  location.hash = `#/${l.id}/${target + 1}`;
+  __route.hash = `#/${l.id}/${target + 1}`;
 }
 
 $('#back-btn').onclick = $('#m-back').onclick = () => go(-1);
 $('#stepper').addEventListener('click', (e) => {
   const b = e.target.closest('[data-step]');
-  if (b) location.hash = `#/${state.lesson.id}/${+b.dataset.step + 1}`;
+  if (b) __route.hash = `#/${state.lesson.id}/${+b.dataset.step + 1}`;
 });
 
 function setPaused(p) {
@@ -592,14 +600,15 @@ function renderOther(view) {
   disposeClassroom = undefined;
   const box = $('#other-view');
   if (view === 'bible') {
-    const [, , courseOrDomain, domain] = location.hash.split('/');
+    const [, , courseOrDomain, domain] = __route.hash.split('/');
     const namedCourse = /^[a-z]/.test(courseOrDomain ?? '');
     renderBible(box, namedCourse ? domain : courseOrDomain, namedCourse ? courseOrDomain : 'linux');
+    window.scrollTo(0, 0);
     return;
   }
   if (view === 'classroom') {
-    const id = location.hash.split('/')[3];
-    box.textContent = 'Opening Classroom…';
+    const id = __route.hash.split('/')[3];
+    box.textContent = 'Opening Whiteboard…';
     import('../../shared/classroom/classroom.js').then(({ mountClassroom }) => {
       if (current !== classroomRender || state.view !== 'classroom') return;
       disposeClassroom = mountClassroom(box, {
@@ -607,7 +616,7 @@ function renderOther(view) {
         loadEditor: async () => (await import('./practice/classroom-editor.js')).mountEditor,
       });
     }).catch(() => {
-      if (current === classroomRender) box.textContent = 'Classroom did not load. Try refreshing this page.';
+      if (current === classroomRender) box.textContent = 'Whiteboard did not load. Try refreshing this page.';
     });
     return;
   }
@@ -616,10 +625,10 @@ function renderOther(view) {
     return;
   }
   if (view === 'practice') {
-    const hub = /^#\/practice\/section\/([\w-]+)$/.exec(location.hash);
-    const home = hub || /^#\/practice(?:\/home)?\/?$/.test(location.hash);
+    const hub = /^#\/practice\/section\/([\w-]+)$/.exec(__route.hash);
+    const home = hub || /^#\/practice(?:\/home)?\/?$/.test(__route.hash);
     renderCoursePractice(box, home ? { section: 'home', parts: hub ? [hub[1]] : [], query: new URLSearchParams() }
-      : practiceRoute(location.hash, { legacyTopics }));
+      : practiceRoute(__route.hash, { legacyTopics }));
   }
   else if (view === 'play') renderPlayground(box);
 }
@@ -644,8 +653,8 @@ function setView(view) {
   document.body.classList.toggle('view-classroom', view === 'classroom');
   document.body.classList.toggle('view-other', !learn);
   document.body.classList.toggle('view-practice', view === 'practice');
-  const journeyHome = view === 'practice' && /^#\/practice(?:\/(?:home|section\/[\w-]+))?\/?$/.test(location.hash);
-  const practice = view === 'practice' && !journeyHome ? practiceRoute(location.hash, { legacyTopics }) : null;
+  const journeyHome = view === 'practice' && /^#\/practice(?:\/(?:home|section\/[\w-]+))?\/?$/.test(__route.hash);
+  const practice = view === 'practice' && !journeyHome ? practiceRoute(__route.hash, { legacyTopics }) : null;
   const theory = practice?.section === 'theory';
   const [itemId] = practice?.parts ?? [];
   const workspace = Boolean(itemId && (practice.section === 'lab'
@@ -668,9 +677,9 @@ function setView(view) {
   $('#menu-btn').hidden = focusView || (drawerOnly && Boolean(state.sectionId));
   if (focusView || overview) closeDrawer();
   syncSectionToggle();
-  if (view === 'classroom') document.title = 'Classroom — Learn Linux';
-  if (view === 'bible') document.title = 'DevOps Bible — Learn Linux';
-  if (reference) document.title = 'Cheatsheets — Learn Linux';
+  if (view === 'classroom') document.title = 'Whiteboard — Learn Linux';
+  if (view === 'bible') document.title = 'Syllabus — Learn Linux';
+  if (reference) document.title = 'Cheat Sheets — Learn Linux';
   if (view === 'practice') document.title = 'Practice — Learn Linux';
   $('#learn-view').hidden = !learn;
   $('#other-view').hidden = learn;
@@ -679,12 +688,9 @@ function setView(view) {
 
 const siteNavigation = $('#site-navigation');
 const navigationToggle = $('#site-menu-toggle');
-const moreToggle = $('#site-more-toggle');
 function closeSiteNavigation() {
   navigationToggle.setAttribute('aria-expanded', 'false');
-  moreToggle.setAttribute('aria-expanded', 'false');
 }
-moreToggle.onclick = () => moreToggle.setAttribute('aria-expanded', String(moreToggle.getAttribute('aria-expanded') !== 'true'));
 navigationToggle.onclick = () => {
   if (navigationToggle.getAttribute('aria-expanded') === 'true') closeSiteNavigation();
   else navigationToggle.setAttribute('aria-expanded', 'true');
@@ -694,10 +700,7 @@ document.addEventListener('click', event => {
 });
 document.addEventListener('keydown', event => {
   if (event.key !== 'Escape') return;
-  if (moreToggle.getAttribute('aria-expanded') === 'true') {
-    moreToggle.setAttribute('aria-expanded', 'false');
-    moreToggle.focus();
-  } else if (navigationToggle.getAttribute('aria-expanded') === 'true') {
+  if (navigationToggle.getAttribute('aria-expanded') === 'true') {
     closeSiteNavigation();
     navigationToggle.focus();
   }
@@ -708,9 +711,9 @@ document.querySelector('.tabs').addEventListener('click', (e) => {
   if (!t) return;
   if (navigationToggle.getAttribute('aria-expanded') === 'true') navigationToggle.focus();
   closeSiteNavigation();
-  if (t.dataset.view === 'learn') location.hash = sectionJourney(lessonById(state.sectionId || store.get('last', 'basics')) ?? LESSONS[0], journeyContext).activities[0].href;
-  else if (t.dataset.view === 'classroom') location.hash = '#/practice/classroom';
-  else location.hash = t.dataset.view === 'practice' ? '#/practice/home' : `#/${t.dataset.view}`;
+  if (t.dataset.view === 'learn') __route.hash = sectionJourney(lessonById(state.sectionId || store.get('last', 'basics')) ?? LESSONS[0], journeyContext).activities[0].href;
+  else if (t.dataset.view === 'classroom') __route.hash = '#/practice/classroom';
+  else __route.hash = t.dataset.view === 'practice' ? '#/practice/home' : `#/${t.dataset.view}`;
 });
 
 // ---------------------------------------------------------------- search
@@ -766,7 +769,7 @@ function drawResults() {
 function pick(r) {
   if (!r) return;
   closeSearch();
-  location.hash = r.href;
+  __route.hash = r.href;
 }
 $('#search-open').onclick = openSearch;
 $('#search-input').addEventListener('input', runSearch);
@@ -796,32 +799,32 @@ document.addEventListener('keydown', (e) => {
 // ---------------------------------------------------------------- routing: #/lesson-id/step
 
 function route() {
-  if (/^#\/bible(?:\/[a-z][a-z0-9-]*(?:\/\d+)?|\/\d+)?\/?$/.test(location.hash)) {
+  if (/^#\/bible(?:\/[a-z][a-z0-9-]*(?:\/\d+)?|\/\d+)?\/?$/.test(__route.hash)) {
     updateSection(null);
     setView('bible');
     return;
   }
   // Bookmarks from the retired player return to the original overview.
-  if (/^#\/basics\/\d+\/\d+\/\d+$/.test(location.hash)) {
+  if (/^#\/basics\/\d+\/\d+\/\d+$/.test(__route.hash)) {
     history.replaceState(history.state, '', '#/basics/1');
   }
-  if (!location.hash || location.hash === '#/') {
+  if (!__route.hash || __route.hash === '#/') {
     history.replaceState(history.state, '', '#/practice/home');
   }
-  if (/^#\/practice\/classroom(?:\/[\w-]+)?\/?$/.test(location.hash)) {
+  if (/^#\/practice\/classroom(?:\/[\w-]+)?\/?$/.test(__route.hash)) {
     updateSection(null);
     setView('classroom');
     renderTree();
     return;
   }
-  if (/^#\/practice(?:\/(?:home|section\/[\w-]+))?\/?$/.test(location.hash)) {
+  if (/^#\/practice(?:\/(?:home|section\/[\w-]+))?\/?$/.test(__route.hash)) {
     store.set('overview-section', overviewSection());
     updateSection(null);
     setView('practice');
     renderTree();
     return;
   }
-  const practice = practiceRoute(location.hash, { legacyTopics });
+  const practice = practiceRoute(__route.hash, { legacyTopics });
   if (practice) {
     const [part] = practice.parts;
     const project = [...data.projects, ...legacy.projects].find(project => project.id === part);
@@ -838,7 +841,7 @@ function route() {
     renderTree();
     return;
   }
-  const m = /^#\/([\w-]+)(?:\/(\d+))?$/.exec(location.hash);
+  const m = /^#\/([\w-]+)(?:\/(\d+))?$/.exec(__route.hash);
   if (m && VIEWS.includes(m[1])) {
     updateSection(null);
     setView(m[1]);
@@ -879,8 +882,8 @@ function updateSection(id, mode, position) {
   loadJourneyProgress([id]).then(paintSectionProgress).catch(() => {});
   if ((mode === 'Lab' || mode === 'Project') && position === mode) return;
   const href = mode === 'Theory'
-    ? (location.hash.split('?')[0].split('/').length > 4 ? location.hash : section.activities[1].href)
-    : location.hash;
+    ? (__route.hash.split('?')[0].split('/').length > 4 ? __route.hash : section.activities[1].href)
+    : __route.hash;
   const item = { section: id, mode, title: section.title, position, href };
   store.set('overview-recent:' + id, item);
   const recent = store.get('journey-recent', []);

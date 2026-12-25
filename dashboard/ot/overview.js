@@ -1,3 +1,4 @@
+import { route as __route } from '../../shared/clean-url.js';
 import { icon } from '../../linux/src/icons.js';
 import { renderTopbar } from '../src/topbar.js';
 import { LEVELS, DOMAINS, TOPICS } from './syllabus.js';
@@ -21,7 +22,7 @@ const sectionCard = (d) => `
 
 document.querySelector('#app').innerHTML = `
   <div class="ot-app">
-    ${renderTopbar({ active: 'ot', base: '../', tracks, courseById: () => null, homeHref: '../#/tracks' })}
+    ${renderTopbar({ active: 'ot', tracks, courseById: () => null, homeHref: '../#/tracks' })}
     <main class="otv">
       <section class="otv-hero">
         <div class="ot-crumb"><a href="../#/tracks">All tracks</a><span>/</span><a href="../#/ot">OT courses</a><span>/</span><span>Syllabus</span></div>
@@ -51,7 +52,7 @@ document.querySelector('.hub-nav .is-active')?.scrollIntoView({ block: 'nearest'
 
 // Deep links from the dashboard (#/<sectionId>/<step>) jump to that section and sub-section.
 function focusFromHash() {
-  const [, sid, n] = location.hash.match(/^#\/([\w-]+)(?:\/(\d+))?/) || [];
+  const [, sid, n] = __route.hash.match(/^#\/([\w-]+)(?:\/(\d+))?/) || [];
   const card = sid && document.getElementById(sid);
   if (!card) return;
   document.querySelectorAll('.otv-topics li.is-target').forEach((li) => li.classList.remove('is-target'));

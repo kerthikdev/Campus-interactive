@@ -1,0 +1,21 @@
+/* Header for the dashboard, OT and internship pages (markup in topbar.js). */
+.topbar:has(.hub-nav) { position: sticky; top: 0; z-index: 10; padding: 0 22px; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(8px); }
+.hub-logo * { stroke: var(--edge); stroke-width: 2; }
+.hub-logo .h1 { fill: var(--dns-1); } .hub-logo .h2 { fill: var(--server-1); } .hub-logo .h3 { fill: var(--cache-1); } .hub-logo .h4 { fill: var(--db-1); }
+.topbar .hub-nav { display: flex; gap: 4px; margin-left: 32px; min-width: 0; }
+.topbar .hub-nav .tab { flex: none; padding: 0 16px; white-space: nowrap; text-decoration: none; }
+.topbar .hub-nav .tab span { display: inline; }
+.topbar .nav-pill { margin-left: 1px; padding: 1px 6px; border: 1px solid var(--green-ink); border-radius: 999px; background: var(--green); color: var(--ink); font-size: 10px; line-height: 1.35; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; }
+
+@media (max-width: 1199px) {
+  .topbar:has(.hub-nav) { height: auto; min-height: 52px; flex-wrap: wrap; gap: 8px 12px; padding: 8px 16px; }
+  /* room below for the active tab's shadow, which a scrolling row would otherwise cut off */
+  .topbar .hub-nav { order: 3; flex: 1 0 100%; width: 100%; margin: 0; padding: 0 3px 4px 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .topbar .hub-nav .tab { padding: 0 12px; }
+}
+@media (max-width: 480px) {
+  .topbar:has(.hub-nav) { gap: 6px 8px; padding: 8px 12px; }
+  .topbar:has(.hub-nav) .topbar__right { gap: 6px; }
+  .topbar .hub-nav { gap: 2px; }
+  .topbar .hub-nav .tab { padding: 0 10px; font-size: 12px; }
+}

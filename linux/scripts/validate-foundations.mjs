@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 export function validateFoundationLesson(id, lesson, { withNotes = false } = {}) {
   assert.ok(lesson.metrics.length >= 3 && lesson.metrics.length <= 5);
-  assert.equal(lesson.steps[0].tag, 'problem');
+  assert.equal(lesson.steps[0].tag, id === 'basics' ? 'setup' : 'problem');
   assert.equal(lesson.steps.at(-1).tag, 'recap');
   assert.ok(lesson.steps.slice(1, -1).some(step => step.tag === 'tradeoff'));
   for (const step of lesson.steps) {
@@ -12,7 +12,7 @@ export function validateFoundationLesson(id, lesson, { withNotes = false } = {})
     assert.ok(step.title.trim().split(/\s+/).length <= 8, name);
     assert.ok(step.body.length >= 2 && step.body.length <= (withNotes ? 3 : 2), name);
     assert.ok(step.callout?.text && step.changes?.length, name);
-    assert.ok(step.metrics.cmd && step.metrics.cmd !== '—', name);
+    assert.ok(step.metrics.cmd && (step.overviewMap || step.metrics.cmd !== '—'), name);
     const definitions = step.metricDefinitions ?? lesson.metrics;
     assert.ok(definitions.every(({ id }) => step.metrics[id]), name);
     assert.ok(Object.values(step.metrics).some(value => value?.tone), name);

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { bibleHref } from '../../shared/course/navigation.js';
 
 const syllabus = JSON.parse(readFileSync(new URL('../src/bible/syllabus.json', import.meta.url)));
 test('Linux syllabus preserves the approved 24-domain, 400-topic sequence', () => {
@@ -170,4 +171,26 @@ test('Chaos Engineering preserves 32 domains, 670 checklist items and source ref
   assert.equal(course.domains.length, 32);
   assert.equal(course.domains.flatMap(domain => domain.topics).length, 670);
   assert.equal(createHash('sha256').update(JSON.stringify(course.domains)).digest('hex'), '3334e3e7d157612b39df47f71bb722a3b1fbd84583f66d3ad0733592741631c7');
+});
+
+
+test('OT syllabus matches the OT learning path in order', async () => {
+  const { SECTIONS } = await import('../../dashboard/ot/sections.js');
+  const course = syllabus.find(item => item.id === 'ot');
+  assert.equal(course.number, 21);
+  assert.equal(course.domains.length, 30);
+  assert.equal(course.domains.flatMap(domain => domain.topics).length, 331);
+  assert.deepEqual(course.domains.map(domain => [domain.title, domain.topics.map(topic => topic.title)]),
+    SECTIONS.map(([, title, , , , , topics]) => [title, topics.map(([name]) => name)]));
+  assert.equal(bibleHref('ot'), '../linux/#/bible/ot');
+});
+
+test('the shared Bible links open the authored syllabus or the Bible overview', () => {
+  for (const { id } of syllabus) {
+    const route = id === 'linux' ? '#/bible' : '#/bible/' + id;
+    assert.equal(bibleHref(id), '../linux/' + route, id);
+  }
+  for (const id of ['ai', 'cloud', 'sre', 'sre-concepts', 'system-design']) {
+    assert.equal(bibleHref(id), '../linux/#/bible', id);
+  }
 });

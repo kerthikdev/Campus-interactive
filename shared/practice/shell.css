@@ -60,17 +60,6 @@
 .practice-feedback--incorrect { border-color: var(--red-ink); }
 .practice-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .practice-score { font-size: 23px; font-weight: 800; }
-@media (max-width: 959px) {
-  .window .topbar:has([data-view="practice"]) {
-    height: auto; min-height: 52px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-rows: 50px auto; row-gap: 0; padding-bottom: 7px;
-  }
-  .window .topbar .tabs { display: flex; grid-column: 1 / -1; grid-row: 2; margin: 0; gap: 4px; overflow-x: auto; }
-  .window .topbar .tabs .tab { flex: 0 0 auto; padding-inline: 8px; }
-  .window .topbar .tabs .tab span { display: inline; }
-  .window .topbar .tabs .tab svg { display: none; }
-  .window .topbar .topbar__right { grid-column: 3; grid-row: 1; }
-}
 @media (max-width: 540px) {
   .practice-toolbar { align-items: flex-start; flex-direction: column; gap: 5px; }
   .practice-tabs button { padding-inline: 5px; gap: 4px; font-size: 12px; }
@@ -81,12 +70,6 @@
 @media (max-width: 1199px) {
   .topbar .course-theory-link { display: none; }
 }
-@media (max-width: 959px) {
-  .window .topbar .brand { min-width: 0; overflow: hidden; }
-  .window .topbar .brand > svg { flex-shrink: 0; }
-  .window .topbar .brand > span { overflow: hidden; text-overflow: ellipsis; }
-}
-
 .practice-project--guided .practice-project__meter {
   display: flex;
   flex-wrap: wrap;

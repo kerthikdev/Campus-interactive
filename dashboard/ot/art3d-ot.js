@@ -1,7 +1,7 @@
 // 3D isometric models for OT field equipment, registered on the shared Stage's ART3D table
 // at runtime. Nothing in the Git course's art3d.js changes; OT lessons simply gain four
 // extra models. Units: 1 world unit = 34 px; objects stand on a pedestal top (z = PED).
-import { ART3D } from './renderer/art3d.js';
+import { ART3D } from '../../git/src/art3d.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const PED = 0.3;
@@ -368,6 +368,22 @@ ART3D.otGateway = scaled(1.35, (B) => {
   }
 });
 
+// Radio mast: a lattice mast with a dish and whip antenna over a small cabinet (radio, satellite, cellular).
+ART3D.otMast = scaled(1.3, (B) => {
+  B.pedestal(1.9, 1.7);
+  const c = B.box(0.35, 0.2, PED, 0.6, 0.55, 0.5, 'steel');
+  const f = nf(c, 'left');
+  f.rect(0.15, 0.2, 0.7, 0.25, 'c-ink nost');
+  f.dot(0.3, 0.72, 0.08, 'c-green');
+  f.dot(0.6, 0.72, 0.08, 'c-amber');
+  B.cyl(-0.35, -0.2, PED, 0.06, 1.55, 'ink');
+  B.line3([-0.55, -0.4, PED], [-0.38, -0.23, PED + 1.4], 'ln-box');
+  B.line3([-0.15, 0.0, PED], [-0.32, -0.17, PED + 1.4], 'ln-box');
+  B.cyl(-0.35, -0.2, PED + 1.0, 0.24, 0.07, 'paper');
+  B.cyl(-0.35, -0.2, PED + 1.55, 0.025, 0.4, 'ink');
+  B.cyl(-0.35, -0.2, PED + 1.95, 0.05, 0.05, 'red');
+});
+
 // Firewall: an appliance with a brick-wall face.
 ART3D.otFirewall = scaled(1.35, (B) => {
   B.pedestal(1.9, 1.7);
@@ -460,92 +476,4 @@ ART3D.otPerson = scaled(1.35, (B) => {
   B.cyl(0, 0, PED, 0.3, 0.75, 'blue');
   B.cyl(0, 0, PED + 0.75, 0.2, 0.32, 'paper');
   B.cyl(0, 0, PED + 1.05, 0.14, 0.04, 'ink');
-});
-
-// ---- Industrial networks & media ----
-
-// Radio mast: a thin lattice tower with a yagi antenna and a radio box at its foot.
-ART3D.otMast = scaled(1.3, (B) => {
-  B.pedestal(1.9, 1.8);
-  const rb = B.box(0.45, 0.3, PED, 0.5, 0.4, 0.45, 'steel');
-  nf(rb, 'left').dot(0.3, 0.35, 0.1, 'c-green');
-  for (const [x, y] of [[-0.25, -0.2], [0.05, -0.2], [-0.1, 0.05]]) B.line3([x, y, PED], [-0.1, -0.12, PED + 1.9], 'ln-strong');
-  for (const z of [0.4, 0.8, 1.2, 1.6]) B.line3([-0.25 + z * 0.08, -0.2, PED + z], [0.05 - z * 0.08, -0.2, PED + z], 'ln');
-  B.box(-0.1, -0.12, PED + 1.55, 0.06, 0.6, 0.05, 'ink');
-  for (const y of [-0.35, -0.2, -0.05, 0.1]) B.line3([-0.25, y, PED + 1.58], [0.05, y, PED + 1.58], 'ln-strong');
-});
-
-// Satellite terminal: a dish on a short post with a modem box.
-ART3D.otDish = scaled(1.3, (B) => {
-  B.pedestal(1.9, 1.8);
-  const m = B.box(0.45, 0.3, PED, 0.5, 0.45, 0.35, 'steel');
-  nf(m, 'left').dot(0.3, 0.4, 0.1, 'c-amber');
-  B.cyl(-0.15, -0.05, PED, 0.06, 0.75, 'ink');
-  B.cyl(-0.15, -0.05, PED + 0.75, 0.55, 0.1, 'paper');
-  B.cyl(-0.15, -0.05, PED + 0.85, 0.3, 0.05, 'steel');
-  B.line3([-0.15, -0.05, PED + 0.9], [-0.15, -0.05, PED + 1.35], 'ln-strong');
-  B.cyl(-0.15, -0.05, PED + 1.35, 0.07, 0.08, 'ink');
-});
-
-// Wireless instrument: a field transmitter with a stub antenna.
-ART3D.otWInst = scaled(1.35, (B) => {
-  B.pedestal(1.7, 1.6);
-  B.cyl(0, 0.1, PED, 0.1, 0.35, 'steel');
-  const h = B.box(0, 0, PED + 0.35, 0.65, 0.5, 0.5, 'yellow');
-  const f = nf(h, 'left');
-  f.rect(0.15, 0.2, 0.7, 0.45, 'c-glass');
-  f.rect(0.25, 0.35, 0.4, 0.12, 'c-ink nost');
-  B.cyl(0.2, -0.1, PED + 0.85, 0.05, 0.5, 'ink');
-  B.cyl(0.2, -0.1, PED + 1.35, 0.08, 0.06, 'ink');
-});
-
-// Wireless gateway / access point: a DIN box with two tall antennas.
-ART3D.otWGate = scaled(1.35, (B) => {
-  B.pedestal(1.8, 1.7);
-  const s = B.box(0, 0, PED, 0.9, 0.6, 0.7, 'paper');
-  const f = nf(s, 'left');
-  f.rect(0.1, 0.15, 0.5, 0.25, 'c-ink nost');
-  for (let k = 0; k < 3; k++) f.dot(0.72, 0.2 + k * 0.22, 0.06, k ? 'c-green' : 'c-amber');
-  for (const x of [-0.3, 0.3]) {
-    B.cyl(x, 0.15, PED + 0.7, 0.04, 0.75, 'ink');
-    B.cyl(x, 0.15, PED + 1.45, 0.07, 0.07, 'ink');
-  }
-});
-
-// Serial device server: a small DIN-rail box with screw terminals and one RJ45.
-ART3D.otSerial = scaled(1.35, (B) => {
-  B.pedestal(1.7, 1.6);
-  B.box(0, 0.3, PED, 1.2, 0.1, 0.08, 'steel');
-  const s = B.box(0, 0, PED + 0.05, 0.7, 0.55, 0.75, 'steel');
-  const f = nf(s, 'left');
-  for (let k = 0; k < 4; k++) f.rect(0.1 + k * 0.2, 0.08, 0.15, 0.15, 'c-paper');
-  f.rect(0.25, 0.45, 0.5, 0.18, 'c-ink nost');
-  f.dot(0.2, 0.82, 0.06, 'c-green');
-  f.dot(0.4, 0.82, 0.06, 'c-amber');
-  nf(s, 'right').rect(0.2, 0.55, 0.5, 0.25, 'c-ink nost');
-});
-
-// Fibre patch panel / media converter: a shallow tray with SC ports and a fibre spool.
-ART3D.otFibre = scaled(1.35, (B) => {
-  B.pedestal(1.9, 1.7);
-  const s = B.box(0, 0.1, PED, 1.3, 0.6, 0.3, 'steel');
-  const f = nf(s, 'left');
-  for (let p = 0; p < 6; p++) f.rect(0.06 + p * 0.155, 0.25, 0.1, 0.5, p % 2 ? 'c-amber' : 'c-green');
-  B.cyl(0.2, -0.25, PED + 0.3, 0.32, 0.12, 'orange');
-  B.cyl(0.2, -0.25, PED + 0.42, 0.14, 0.02, 'paper');
-});
-
-// Network drawing: an unrolled sheet showing a little topology.
-ART3D.otDrawing = scaled(1.35, (B) => {
-  B.pedestal(1.9, 1.7);
-  const p = B.box(0, 0, PED + 0.02, 1.35, 0.95, 0.04, 'paper');
-  const t = nf(p, 'top');
-  t.rect(0.08, 0.1, 0.2, 0.18, 'c-row nost');
-  t.rect(0.4, 0.1, 0.2, 0.18, 'c-row nost');
-  t.rect(0.72, 0.1, 0.2, 0.18, 'c-red');
-  t.poly([[0.18, 0.28], [0.18, 0.5], [0.82, 0.5], [0.82, 0.28]], 'ot-ids-wave nost');
-  t.poly([[0.5, 0.28], [0.5, 0.72]], 'ot-ids-wave nost');
-  t.rect(0.4, 0.72, 0.2, 0.16, 'c-amber');
-  t.rect(0.72, 0.78, 0.22, 0.14, 'c-ink nost');
-  B.cyl(-0.7, -0.15, PED + 0.02, 0.09, 0.95, 'blue');
 });

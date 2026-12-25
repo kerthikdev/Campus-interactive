@@ -36,7 +36,7 @@ export const beats = {
   0: [
     {
       short: 'What a PV is', title: 'A process variable is what you measure',
-      fx: [{ t: 'gauge', node: 'tank', value: 0.6, tone: 'blue', text: 'PV 60%' }],
+      fx: [{ t: 'gauge', node: 'tank', value: 0.32, tone: 'blue', text: 'PV 32%', info: 'The process variable: the level LT-101 measures right now' }],
       show: ['tank', 'sensor'], edges: [edge('tank', 'sensor')], flows: [transfer(['tank', 'sensor'], 'PV = 32%', 'response')],
       body: 'A process variable (PV) is any measurable property of the process that matters for running it: tank level, line pressure, flow rate, temperature, speed or pH. In this tank the PV is the water level, and LT-101 measures it continuously.',
       callout: 'The PV is “where the process is right now.”',
@@ -66,7 +66,7 @@ export const beats = {
   1: [
     {
       short: 'The target', title: 'The setpoint is the target value',
-      fx: [{ t: 'gauge', node: 'plc', value: 0.5, tone: 'blue', text: 'SP 50%' }],
+      fx: [{ t: 'gauge', node: 'plc', value: 0.6, tone: 'blue', text: 'SP 60%', info: 'The setpoint stored in the controller: the level it should hold' }],
       show: ['tank', 'sensor', 'plc', 'hmi'], edges: [edge('tank', 'sensor'), edge('sensor', 'plc'), edge('hmi', 'plc', 'SP')],
       flows: [transfer(['hmi', 'plc'], 'SP = 60%')],
       body: 'The setpoint (SP) is the value the process should hold. An operator types it on the HMI, or a recipe sets it, and it is stored in the controller’s memory. Here the operator asks for the tank to be held at 60%.',
@@ -76,7 +76,7 @@ export const beats = {
     },
     {
       short: 'Error', title: 'The error drives the controller',
-      fx: [{ t: 'counter', node: 'plc', value: 10, tone: 'amber', text: 'error %' }],
+      fx: [{ t: 'counter', node: 'plc', value: 28, tone: 'amber', text: 'error % (SP − PV)', info: 'SP 60% − PV 32% = +28%' }],
       show: ['tank', 'sensor', 'plc', 'hmi'], edges: [edge('tank', 'sensor'), edge('sensor', 'plc'), edge('hmi', 'plc', 'SP')],
       flows: [transfer(['sensor', 'plc'], 'PV = 32%', 'response')],
       body: 'The controller subtracts the PV from the SP. The difference is the error, and everything the controller does is aimed at shrinking it. Note the security angle: a setpoint is just a number in PLC memory — anyone who can write that value can change what the plant is trying to do.',
@@ -134,7 +134,7 @@ export const beats = {
     },
     {
       short: 'Disturbances', title: 'Loops exist to reject disturbances',
-      fx: [{ t: 'burst', node: 'outlet', tone: 'amber' }],
+      fx: [{ t: 'drop', node: 'outlet', text: 'outflow 40 → 90 m³/h', info: 'The disturbance: demand pulls more water out of the tank' }],
       show: [...LOOP, 'outlet'], edges: [...loopEdges(), { ...edge('tank', 'outlet', 'demand ↑'), labelAt: 0.66 }],
       flows: [transfer(['tank', 'outlet'], 'morning demand', 'response')],
       reveal: [{ after: 3600, flows: [{ ...transfer(['sensor', 'plc', 'valve'], 'level falling → open more'), labelAt: 0.32 }], valveState: 'OPEN 80%' }],
@@ -158,7 +158,7 @@ export const beats = {
     },
     {
       short: 'Hysteresis', title: 'Hysteresis: separate start and stop points',
-      fx: [{ t: 'gauge', node: 'tank', value: 0.7, tone: 'blue', text: 'band 40–80%' }],
+      fx: [{ t: 'gauge', node: 'tank', value: 0.7, tone: 'blue', text: 'band 35–70%', info: 'Start filling below 35%, stop at 70%' }],
       show: LOOP, edges: loopEdges(), flows: [transfer(['sensor', 'plc'], '35% → start', 'response')],
       reveal: [{ after: 3400, tankLevel: 70, flows: [transfer(['plc', 'valve'], 'CLOSE at 70%')], valveState: 'CLOSED', labels: { tank: L(70) } }],
       body: 'Hysteresis (a deadband) uses two thresholds: start filling below 35%, stop at 70%. Between them the valve keeps its last state, so it switches only twice per cycle. Most tank fills, sump pumps and compressors use on/off control with hysteresis.',
@@ -171,7 +171,7 @@ export const beats = {
   5: [
     {
       short: 'Throttling', title: 'A control valve can open part-way',
-      fx: [{ t: 'gauge', node: 'valve', value: 0.45, tone: 'blue', text: 'valve 45%' }],
+      fx: [{ t: 'gauge', node: 'valve', value: 0.42, tone: 'blue', text: 'valve 42%', info: 'Controller output 42% → about 10.7 mA → valve 42% open' }],
       show: LOOP, edges: loopEdges(), flows: [transfer(['plc', 'valve'], 'output 42%')],
       body: 'Instead of slamming fully open or closed, a control valve with a positioner can sit at any opening from 0 to 100%. The controller calculates exactly how far to open it every scan. This lets the level sit smoothly on the setpoint instead of bouncing between two thresholds.',
       callout: 'Modulating control holds the PV on the setpoint smoothly.',
@@ -180,8 +180,8 @@ export const beats = {
     },
     {
       short: 'P, I and D', title: 'PID: present, past and future error',
-      fx: [{ t: 'gear', node: 'plc', text: 'PID' }],
-      show: LOOP, edges: loopEdges(), flows: [transfer(['sensor', 'plc'], 'error 2%', 'response')],
+      fx: [{ t: 'gear', node: 'plc', text: 'P + I', info: 'The controller computes the error (SP 60% − PV 58% = 2%) and applies P and I action' }],
+      show: LOOP, edges: loopEdges(), flows: [transfer(['sensor', 'plc'], 'PV 58%', 'response')],
       body: 'PID control combines three actions. Proportional responds to the error now — bigger error, bigger correction. Integral adds up past error, removing the small steady offset P leaves behind. Derivative reacts to how fast the error is changing, damping overshoot. Level loops often use only P and I.',
       callout: 'P reacts to now, I to the past, D to the trend.',
       example: 'Output = Kp·e + Ki·∫e dt + Kd·de/dt',
@@ -222,7 +222,7 @@ export const beats = {
     },
     {
       short: 'Discrete', title: 'Discrete manufacturing makes countable items',
-      fx: [{ t: 'counter', node: 'plc', value: 120, tone: 'blue', text: 'parts/hr' }],
+      fx: [{ t: 'counter', node: 'plc', value: 400, tone: 'blue', text: 'bottles / min' }],
       show: ['plc', 'hmi'], edges: [edge('plc', 'hmi')],
       flows: [transfer(['plc', 'hmi'], '1,204 units', 'response')],
       body: 'Discrete manufacturing produces individual items on lines: cars, phones, bottles, packages. PLCs coordinate motors, robots and conveyors in fast sequences. A line can usually stop and restart quickly, but every minute stopped is lost output — which is why ransomware hits manufacturers hard.',
@@ -236,7 +236,7 @@ export const beats = {
     {
       short: 'Permissive', title: 'A permissive must be true before an action',
       fx: [{ t: 'check', node: 'plc', text: 'permissive' }],
-      show: ['tank', 'plc', 'valve', 'hmi'], edges: [edge('hmi', 'plc', 'request OPEN'), edge('plc', 'valve')],
+      show: ['tank', 'plc', 'valve', 'hmi'], edges: [edge('hmi', 'plc', 'request OPEN'), edge('plc', 'valve'), edge('valve', 'tank')],
       flows: [transfer(['hmi', 'plc'], 'OPEN?')],
       reveal: [{ after: 3200, flows: [transfer(['plc', 'valve'], 'permitted → OPEN')], valveState: 'OPEN' }],
       body: 'A permissive is a condition that must be satisfied before an action is allowed. Here the inlet valve may open only if the tank is not isolated for maintenance and the supply pressure is healthy. If either check fails, the operator’s request is refused.',
@@ -271,7 +271,7 @@ export const beats = {
     {
       short: 'Trip', title: 'A trip acts automatically and independently',
       fx: [{ t: 'alarm', node: 'sis', text: 'TRIP' }],
-      show: ['tank', 'plc', 'valve', 'hmi', 'lshh', 'sis'], edges: [edge('tank', 'lshh'), edge('lshh', 'sis', 'hard-wired'), edge('sis', 'valve', 'TRIP'), edge('plc', 'valve')],
+      show: ['tank', 'plc', 'valve', 'hmi', 'lshh', 'sis'], edges: [edge('tank', 'lshh'), edge('lshh', 'sis', 'hard-wired'), edge('sis', 'valve', 'TRIP'), edge('plc', 'valve'), edge('plc', 'hmi')],
       flows: [transfer(['lshh', 'sis', 'valve'], 'HIGH-HIGH → TRIP', 'fail', 0.45)],
       reveal: [{ after: 4400, valveState: 'TRIPPED CLOSED' }],
       body: 'If the level still rises to 95%, an independent high-high switch, LSHH-101, signals a separate safety PLC that closes the valve no matter what the control PLC is doing. Separate sensor, separate logic, separate action: if control fails or is compromised, protection still works.',

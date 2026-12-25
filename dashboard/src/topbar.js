@@ -1,9 +1,11 @@
+import './topbar.css';
 import { icon } from '../../linux/src/icons.js';
 
 const rootHref = (base, path = '') => `${base}${path}`;
 
 /** Shared dashboard navigation for the dashboard and static informational pages. */
 export function renderTopbar({ active = '', tracks, courseById, base = './', homeHref = base }) {
+  const shared = typeof location !== 'undefined' && location.port === '4183';
   const items = tracks.map((track) => {
     const course = track.course ? courseById(track.course) : track;
     const href = track.href || (track.course
@@ -20,7 +22,7 @@ export function renderTopbar({ active = '', tracks, courseById, base = './', hom
     </a>
     <nav class="hub-nav" aria-label="Learning tracks">${items}<a href="${active === 'internship' ? './' : rootHref(base, 'internship/')}" class="tab tab--internship ${active === 'internship' ? 'is-active' : ''}"${active === 'internship' ? ' aria-current="page"' : ''}>${icon('users', 15)}<span>Internship</span> <small class="nav-pill">Apply</small></a></nav>
     <div class="topbar__right">
-      <a class="topbar__login" href="${rootHref(base, 'login.html')}">Sign in</a>
+      <a class="topbar__login" href="${shared ? '/portals' : rootHref(base, 'login.html')}">${shared ? 'My portals' : 'Sign in'}</a>
       <button class="icon-btn" id="theme-btn" type="button" aria-label="Toggle dark mode">${icon(document.documentElement.dataset.theme === 'dark' ? 'sun' : 'moon', 17)}</button>
     </div>
   </header>`;

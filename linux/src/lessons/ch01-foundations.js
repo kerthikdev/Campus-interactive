@@ -5,7 +5,7 @@ function withGuides(id, steps) {
   return steps.map(step => {
     const guide = FOUNDATION_GUIDES[id][step.short];
     const metrics = { ...step.metrics };
-    if (!metrics.cmd || metrics.cmd === '—') metrics.cmd = Object.keys(guide.commandGuide)[0];
+    if (!step.overviewMap && (!metrics.cmd || metrics.cmd === '—')) metrics.cmd = Object.keys(guide.commandGuide)[0];
     if (metrics.exit === '—') metrics.exit = warn('—');
     return { ...step, ...guide, metrics };
   });
@@ -21,7 +21,6 @@ const SYSTEM = 4;
 const DEVICES = 6;
 const userNode = { ...YOU, ...lay(SCREEN), s: 1.95 };
 const shellNode = { ...SHELL, ...lay(SHELL_COL), s: 1.75, h: 1.05 };
-const unameDemo = term(['$ uname -o', 'GNU/Linux', '$ uname -r', '6.8.0-45-generic']);
 const band = (id, label, tone, columns, span = [-5, 4.8]) =>
   ({ id, label, tone, band: columns, span, axis: 'horizontal' });
 const BASICS_COLUMN_SPACING = 1.52;
@@ -35,6 +34,76 @@ const BANDS = {
   deb: basicsBand('b-deb', 'DEBIAN · apt', 'deb', [1.03, 2.97], [4.25, 5.6]),
   rh: basicsBand('b-rh', 'RPM FAMILY · dnf', 'rh', [5.04, 6.95], [4.25, 5.6]),
 };
+
+// This step owns the entire concept-to-command sequence, including the final mistake.
+function linuxOverview() {
+  const hardware = ['ovHw'];
+  const kernel = ['ovKernel', ...hardware];
+  const users = ['you', 'shell', ...kernel];
+  const distro = [...users, 'ovTools'];
+  const running = [...distro, 'ovUname'];
+  const platform = { from: 'ovKernel', to: 'ovHw', heads: 'both' };
+  const launch = [{ from: 'you', to: 'shell', label: 'uname -r' }, { from: 'shell', to: 'ovUname', label: 'starts' }];
+  const bands = [
+    basicsBand('overview-user', 'USER SPACE', 'user', [-.8, 4.8], [-2, 2.3]),
+    basicsBand('overview-kernel', 'KERNEL SPACE', 'kernel', [5.12, 6.85], [-2, .95]),
+    basicsBand('overview-hardware', 'HARDWARE', 'hw', [5.12, 6.85], [1.35, 3.9]),
+  ];
+  const distribution = basicsBand('overview-distro', 'Ubuntu 24.04 · Linux kernel + GNU tools + apps', 'overview-distro', [1.1, 6.85], [-3.95, .95]);
+  const release = '6.8.0-45-generic';
+  const errors = ["! uname: unrecognized option '--release'", "Try 'uname --help' for more information."];
+  const frame = (caption, show, layer, scene = {}) => ({
+    caption, show, edges: [], flows: [], zones: [], badges: {},
+    panels: [term(['# No command yet'])], metrics: { cmd: '—', layer, result: warn('—') }, ...scene,
+  });
+  const command = (cmd, layer, result, output = []) => ({
+    metrics: { cmd, layer, result }, panels: [term(['$ ' + cmd, ...output])],
+  });
+  return {
+    short: 'Overview', title: 'Linux at a glance', tag: 'setup',
+    overviewSubtitle: 'What Linux is, the layers of a Linux system, and how one command travels through them.',
+    body: [
+      '<b>Linux</b> is a <b>kernel</b>, the core program that controls the hardware. It shares the CPU, memory and devices between running programs.',
+      'An <b>operating system</b> includes the kernel and tools. A <b>shell</b>, such as Bash, reads your commands and starts programs. A <b>distribution</b> packages the kernel, tools and apps for installation. Examples include Ubuntu, Debian, Fedora and RHEL. People use “Linux” for both the kernel and the system they install.',
+    ],
+    callout: { type: 'key', text: 'You type a command. The <b>shell</b> starts a <b>program</b>. A <b>system call</b> is how the program asks the <b>kernel</b> for help. The kernel manages <b>hardware</b>, the computer’s physical parts. For this command, it returns its own release. The program prints it in your terminal.' },
+    overviewWhere: 'Linux runs on web servers, cloud virtual machines, routers, embedded devices and supercomputers. Linux containers share a Linux kernel. Android uses the Linux kernel with a different set of system tools. In DevOps, you’ll often work on Linux servers.',
+    overviewMap: [
+      'See the whole system and follow a command.',
+      'See how the kernel shares CPU, memory and devices.',
+      'Follow what Bash does when you type a command.',
+      'Learn how programs ask the kernel for help.',
+      'See how distributions package a system for installation.',
+      'Explore how Linux exposes devices through files.',
+      'See what different users are allowed to do.',
+      'Put the layers together and trace a command.',
+    ],
+    overviewMistake: "GNU <code>uname --release</code> exits with status 1. It prints “uname: unrecognized option '--release'” and suggests <code>uname --help</code>. Use <code>uname -r</code> or <code>uname --kernel-release</code>. The program checks its options before asking the kernel.",
+    route: 'straight',
+    beatLabels: ['Hardware', 'Kernel', 'Programs & shell', 'Distribution', 'Run a command', 'System call', 'Answer', 'Common mistake'],
+    ...frame('Every computer has hardware: CPU, memory, disks and network.', hardware, 'Hardware'),
+    reveal: [
+      { after: 2600, ...frame('Linux is the kernel. It controls the hardware and shares it between programs.', kernel, 'Kernel', { edges: [platform] }) },
+      { after: 5200, ...frame('Programs and the shell run in user space. They ask the kernel to access devices.', users, 'User space', { zones: bands, edges: [platform] }) },
+      { after: 7800, ...frame('A distribution bundles the kernel and tools so you can install them together.', distro, 'Distribution', { zones: [distribution, ...bands], edges: [platform] }) },
+      { after: 10400, ...frame('You type uname -r. Bash starts the uname program.', running, 'Shell', {
+        zones: bands, edges: launch, flows: [go(['you', 'shell', 'ovUname'])], ...command('uname -r', 'Shell', warn('—')),
+      }) },
+      { after: 13600, ...frame('The program uses the uname() system call to ask the kernel for its release.', running, 'Kernel', {
+        zones: bands, edges: [{ from: 'ovUname', to: 'ovKernel', label: 'uname()' }], flows: [go(['ovUname', 'ovKernel'])], ...command('uname -r', 'Kernel', warn('—')),
+      }) },
+      { after: 16800, ...frame('The program prints the answer. Bash shows the prompt again.', running, 'Terminal', {
+        zones: bands, edges: [{ from: 'ovKernel', to: 'ovUname' }, { from: 'ovUname', to: 'you' }],
+        flows: [go(['ovKernel', 'ovUname', 'you'], 'response')], ...command('uname -r', 'Terminal', good(release), [release, '# Example output']),
+      }) },
+      { after: 20000, ...frame('Wrong option: uname stops before it asks the kernel.', ['you', 'shell', 'ovUname'], 'Program', {
+        edges: [{ from: 'you', to: 'shell', label: 'uname --release' }, launch[1]],
+        badges: { ovUname: { text: 'Invalid option', tone: 'bad' } },
+        ...command('uname --release', 'Program', bad('Exit 1'), errors),
+      }) },
+    ],
+  };
+}
 
 const fan = (from, ids, o = {}) => ids.map((to) => ({ from, to, heads: 'both', ...o }));
 const commandLink = (from, to, label, options) => ({ from, to, label, ...options });
@@ -1055,6 +1124,12 @@ export default {
       debian: { kind: 'pkg', ...basicsAt(SHELL_COL, 2.85), label: 'Debian', s: 1.7, h: 1.04, tone: 'dns' },
       fedora: { kind: 'pkg', ...basicsAt(DEVICES, -2.65), label: 'Fedora', s: 1.7, h: 1.04, tone: 'queue' },
       rhel: { kind: 'pkg', ...basicsAt(DEVICES, 2.85), label: 'RHEL', s: 1.7, h: 1.04, tone: 'queue' },
+      // "Linux at a glance" only: the uname program the shell starts, the kernel it asks, and the
+      // hardware the kernel runs (placed under the kernel so the stage never clips its label).
+      ovTools: { kind: 'pkg', ...basicsAt(3.1, -3.05), label: 'GNU tools & apps', s: 1.65, h: 1.04 },
+      ovUname: { kind: 'proc', ...basicsAt(3.95, .95), label: 'uname', sub: 'program', s: 1.7, h: 1.04 },
+      ovKernel: { ...KERNEL, ...basicsAt(5.85, -.8), s: 1.85, h: 1.18 },
+      ovHw: { kind: 'hw', ...basicsAt(5.85, 2.75), label: 'Hardware', sub: 'CPU · RAM', s: 1.8, h: 1.03 },
     },
     learn: [
       { text: 'Linux is a kernel; an OS is kernel + tools', at: 0 },
@@ -1065,26 +1140,7 @@ export default {
       { text: 'How all the layers fit together', at: 5 },
     ],
     steps: withGuides('basics', [
-      {
-        short: 'Overview', tag: 'problem', title: 'Linux at a glance',
-        beatLabels: ['Invalid option', 'Shell', 'Kernel', 'Release'],
-        body: [
-          '<code>uname --release</code> fails with exit 1. The program rejects the option before asking the kernel. <code>uname -r</code> is the correct command for the running kernel release.',
-          '<b>Linux</b> is the kernel that controls the machine’s hardware. Add a shell, GNU tools and applications, and you have the operating system you use every day.',
-        ],
-        callout: { type: 'key', text: 'The shell launches a program. The program asks the kernel, and the result returns to the terminal.' },
-        caption: '<code>uname --release</code> fails. Use <code>uname -r</code> for the release.',
-        route: 'straight',
-        show: ['you'],
-        badges: { you: { text: 'Invalid option', tone: 'bad' } },
-        reveal: [
-          { after: 1900, caption: 'Your command — <code>uname</code> — goes to the <b>shell</b>.', show: ['you', 'shell'], edges: [{ from: 'you', to: 'shell', label: 'uname' }], flows: [go(['you', 'shell'])], badges: {}, panels: [term(['$ uname -r'])], metrics: { cmd: 'uname -r', layer: 'Shell', result: warn('Looking up release') } },
-          { after: 4400, caption: '<code>uname</code> asks the <b>kernel</b> for its release.', show: ['you', 'shell', 'kernel'], edges: [{ from: 'you', to: 'shell', label: 'uname', style: 'off' }, { from: 'shell', to: 'kernel' }], flows: [go(['shell', 'kernel'])], badges: {}, panels: [term(['$ uname -r'])], metrics: { cmd: 'uname -r', layer: 'Kernel', result: warn('Reading release') } },
-          { after: 7000, caption: 'The <b>kernel</b> manages hardware. It returns its release to <code>uname</code>.', show: ['you', 'shell', 'kernel', 'hw'], edges: [{ from: 'you', to: 'shell', label: 'uname', heads: 'both' }, { from: 'shell', to: 'kernel', heads: 'both' }, { from: 'kernel', to: 'hw', style: 'off', heads: 'none' }], flows: [go(['kernel', 'shell', 'you'], 'response')], badges: {}, panels: [unameDemo], metrics: { cmd: 'uname -r', layer: 'Kernel', result: good('6.8.0-45-generic') } },
-        ],
-        panels: [term(['$ uname --release', "! uname: unrecognized option '--release'", "Try 'uname --help' for more information."])],
-        metrics: { cmd: 'uname --release', layer: 'Terminal', result: bad('Exit 1') },
-      },
+      linuxOverview(),
       basicsKernel(),
       basicsShell(),
       basicsSyscalls(),

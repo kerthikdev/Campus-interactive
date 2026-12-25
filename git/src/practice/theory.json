@@ -1,1 +1,1518 @@
-[]
+[
+  {
+    "id": "version-control",
+    "title": "Version Control & Git Basics",
+    "topics": [
+      {
+        "id": "overview",
+        "title": "Why version control?",
+        "minutes": 2,
+        "step": 1,
+        "body": [
+          "Imagine saving three copies of the same report. The names alone cannot tell you which edits each copy holds.",
+          "Version control keeps saved versions of one project. You can see who saved each version and revisit it."
+        ],
+        "keyNotes": [
+          "Keep your changes and Sam’s in one history."
+        ],
+        "takeaways": [
+          "Keep your changes and Sam’s in one history."
+        ],
+        "example": [
+          "$ ls -1",
+          "report.docx",
+          "report_FINAL.docx",
+          "report_v2.docx",
+          "# Which one is the real one?"
+        ]
+      },
+      {
+        "id": "snapshots",
+        "title": "Commits are photos",
+        "minutes": 2,
+        "step": 2,
+        "body": [
+          "A commit is like a save point in a game. It records a snapshot of your project.",
+          "An unchanged file can be reused in a later snapshot. The log shows your save points."
+        ],
+        "keyNotes": [
+          "The newest save point appears at the top."
+        ],
+        "takeaways": [
+          "The newest save point appears at the top."
+        ],
+        "example": [
+          "$ git log --oneline",
+          "986c117 Fix typo in intro",
+          "f319045 Add summary section",
+          "ac7ea9d Start the report"
+        ]
+      },
+      {
+        "id": "three-areas",
+        "title": "Edit, add, commit",
+        "minutes": 2,
+        "step": 3,
+        "body": [
+          "Picture a desk, a packing tray, and a photo album. You edit files on your desk.",
+          "Git add puts a file in the tray. Git commit files the tray’s contents in the album."
+        ],
+        "keyNotes": [
+          "Run git status to see where each change is."
+        ],
+        "takeaways": [
+          "Run git status to see where each change is."
+        ],
+        "example": [
+          "$ git add notes.txt",
+          "$ git commit -m \"Add notes\"",
+          "[main f832d81] Add notes",
+          "# notes.txt is now saved"
+        ]
+      },
+      {
+        "id": "install",
+        "title": "Install Git and tell it your name",
+        "minutes": 2,
+        "step": 4,
+        "body": [
+          "Think of writing your name on a photo. Git records your name and email on each save point.",
+          "On Mac, use brew install git. On Ubuntu, use sudo apt install git. On Windows, download Git for Windows."
+        ],
+        "keyNotes": [
+          "Use your GitHub noreply email to keep your personal address private."
+        ],
+        "takeaways": [
+          "Use your GitHub noreply email to keep your personal address private."
+        ],
+        "example": [
+          "$ git config --global user.name \"Ada Lovelace\"",
+          "$ git config --global user.email \"ada@example.com\""
+        ]
+      },
+      {
+        "id": "init-clone",
+        "title": "Start a new project or copy one",
+        "minutes": 2,
+        "step": 5,
+        "body": [
+          "Think of a photo album. Git init starts an empty album. Git clone downloads an existing project and its history.",
+          "The hidden .git folder keeps the Git history. The new project and the copied one have separate .git folders."
+        ],
+        "keyNotes": [
+          "Each project has its own album."
+        ],
+        "takeaways": [
+          "Each project has its own album."
+        ],
+        "example": [
+          "$ git init notes-app",
+          "Initialized empty Git repository in /home/ada/notes-app/.git/",
+          "# Example remote",
+          "$ git clone https://github.com/acme/site.git",
+          "Cloning into 'site'..."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "commits",
+    "title": "Making Commits",
+    "topics": [
+      {
+        "id": "commits-1",
+        "title": "One idea per photo",
+        "step": 1,
+        "minutes": 2,
+        "body": [
+          "A focused commit holds one change. Sam can review or undo it separately."
+        ],
+        "keyNotes": [
+          "A focused commit holds one change. Sam can review or undo it separately."
+        ],
+        "takeaways": [
+          "A focused commit holds one change. Sam can review or undo it separately."
+        ],
+        "example": [
+          "$ git log --oneline"
+        ]
+      },
+      {
+        "id": "commits-2",
+        "title": "Read status",
+        "step": 2,
+        "minutes": 2,
+        "body": [
+          "The first status column describes the box. The second describes the desk. MM means both."
+        ],
+        "keyNotes": [
+          "The first status column describes the box. The second describes the desk. MM means both."
+        ],
+        "takeaways": [
+          "The first status column describes the box. The second describes the desk. MM means both."
+        ],
+        "example": [
+          "$ git status --short"
+        ]
+      },
+      {
+        "id": "commits-3",
+        "title": "Pack part of a file",
+        "step": 3,
+        "minutes": 2,
+        "body": [
+          "A hunk is a chunk of changes. Use y to stage it or n to skip it."
+        ],
+        "keyNotes": [
+          "A hunk is a chunk of changes. Use y to stage it or n to skip it."
+        ],
+        "takeaways": [
+          "A hunk is a chunk of changes. Use y to stage it or n to skip it."
+        ],
+        "example": [
+          "$ git add -p app.js"
+        ]
+      },
+      {
+        "id": "commits-4",
+        "title": "Write a caption",
+        "step": 4,
+        "minutes": 2,
+        "body": [
+          "Start with an action. Name the change. Add a reason below a blank line if needed."
+        ],
+        "keyNotes": [
+          "Start with an action. Name the change. Add a reason below a blank line if needed."
+        ],
+        "takeaways": [
+          "Start with an action. Name the change. Add a reason below a blank line if needed."
+        ],
+        "example": [
+          "$ git commit -m \"Fix login crash\""
+        ]
+      },
+      {
+        "id": "commits-5",
+        "title": "Compare changes",
+        "step": 5,
+        "minutes": 2,
+        "body": [
+          "Plain diff compares the desk with the box. Staged diff compares the box with the last photo."
+        ],
+        "keyNotes": [
+          "Plain diff compares the desk with the box. Staged diff compares the box with the last photo."
+        ],
+        "takeaways": [
+          "Plain diff compares the desk with the box. Staged diff compares the box with the last photo."
+        ],
+        "example": [
+          "$ git diff --staged"
+        ]
+      },
+      {
+        "id": "commits-6",
+        "title": "Ignore local files",
+        "step": 6,
+        "minutes": 2,
+        "body": [
+          "Ignore rules hide untracked files. Removing a tracked secret from the next photo leaves older photos intact."
+        ],
+        "keyNotes": [
+          "Ignore rules hide untracked files. Removing a tracked secret from the next photo leaves older photos intact."
+        ],
+        "takeaways": [
+          "Ignore rules hide untracked files. Removing a tracked secret from the next photo leaves older photos intact."
+        ],
+        "example": [
+          "$ git check-ignore -v .env"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history",
+    "title": "Reading History",
+    "topics": [
+      {
+        "id": "history-1",
+        "title": "Read the log",
+        "minutes": 2,
+        "step": 1,
+        "body": [
+          "The log lists commits with their caption, author and date.",
+          "Use --oneline when you need a shorter list."
+        ],
+        "keyNotes": [
+          "Use --oneline when you need a shorter list."
+        ],
+        "takeaways": [
+          "The log lists commits with their caption, author and date."
+        ],
+        "example": [
+          "$ git log --oneline"
+        ]
+      },
+      {
+        "id": "history-2",
+        "title": "Filter and follow the graph",
+        "minutes": 2,
+        "step": 2,
+        "body": [
+          "The graph shows work that ran in parallel. Its lines join at a merge.",
+          "Combine author, date and file filters to narrow the result."
+        ],
+        "keyNotes": [
+          "Combine author, date and file filters to narrow the result."
+        ],
+        "takeaways": [
+          "The graph shows work that ran in parallel. Its lines join at a merge."
+        ],
+        "example": [
+          "$ git log --oneline --graph --all"
+        ]
+      },
+      {
+        "id": "history-3",
+        "title": "Open a saved photo",
+        "minutes": 2,
+        "step": 3,
+        "body": [
+          "A revision is a name for a commit. Use its hash or start from HEAD.",
+          "HEAD^ follows the first parent. HEAD~2 follows the first parent twice."
+        ],
+        "keyNotes": [
+          "HEAD^ follows the first parent. HEAD~2 follows the first parent twice."
+        ],
+        "takeaways": [
+          "A revision is a name for a commit. Use its hash or start from HEAD."
+        ],
+        "example": [
+          "$ git show 1ae57db"
+        ]
+      },
+      {
+        "id": "history-4",
+        "title": "Compare two versions",
+        "minutes": 2,
+        "step": 4,
+        "body": [
+          "Use two revisions to compare their contents. An empty diff means the compared files match.",
+          "Add -- and a filename to compare that file alone."
+        ],
+        "keyNotes": [
+          "Add -- and a filename to compare that file alone."
+        ],
+        "takeaways": [
+          "Use two revisions to compare their contents. An empty diff means the compared files match."
+        ],
+        "example": [
+          "$ git diff 1ae57db^..1ae57db -- search.js"
+        ]
+      },
+      {
+        "id": "history-5",
+        "title": "Trace a changed line",
+        "minutes": 2,
+        "step": 5,
+        "body": [
+          "A blame line shows the last commit that changed it.",
+          "Open that commit for context before asking the author."
+        ],
+        "keyNotes": [
+          "Open that commit for context before asking the author."
+        ],
+        "takeaways": [
+          "A blame line shows the last commit that changed it."
+        ],
+        "example": [
+          "$ git blame -L 10,14 search.js"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "undo",
+    "title": "Undoing Mistakes",
+    "topics": [
+      {
+        "id": "undo-1",
+        "title": "Undo map",
+        "minutes": 2,
+        "step": 1,
+        "body": [
+          "Locate the change before choosing a tool.",
+          "Use restore for desk changes and restore --staged for the box. Check whether anyone else has a saved commit."
+        ],
+        "keyNotes": [
+          "Locate the change before choosing a tool."
+        ],
+        "takeaways": [
+          "Use restore for desk changes and restore --staged for the box. Check whether anyone else has a saved commit."
+        ],
+        "example": [
+          "$ git status --short"
+        ]
+      },
+      {
+        "id": "undo-2",
+        "title": "Restore a working file",
+        "minutes": 2,
+        "step": 2,
+        "body": [
+          "Restore normally copies the staged version into the working tree.",
+          "Check git diff first. Unsaved lines do not appear in reflog."
+        ],
+        "keyNotes": [
+          "Restore normally copies the staged version into the working tree."
+        ],
+        "takeaways": [
+          "Check git diff first. Unsaved lines do not appear in reflog."
+        ],
+        "example": [
+          "$ git restore app.js"
+        ]
+      },
+      {
+        "id": "undo-3",
+        "title": "Unstage a file",
+        "minutes": 2,
+        "step": 3,
+        "body": [
+          "Restore --staged makes the staged version match HEAD.",
+          "The change remains in your working tree so you can stage it later."
+        ],
+        "keyNotes": [
+          "Restore --staged makes the staged version match HEAD."
+        ],
+        "takeaways": [
+          "The change remains in your working tree so you can stage it later."
+        ],
+        "example": [
+          "$ git restore --staged style.css"
+        ]
+      },
+      {
+        "id": "undo-4",
+        "title": "Amend the latest commit",
+        "minutes": 2,
+        "step": 4,
+        "body": [
+          "Amend replaces the latest commit and produces a new ID.",
+          "Stage forgotten files first. If the caption is already correct, use --no-edit."
+        ],
+        "keyNotes": [
+          "Amend replaces the latest commit and produces a new ID."
+        ],
+        "takeaways": [
+          "Stage forgotten files first. If the caption is already correct, use --no-edit."
+        ],
+        "example": [
+          "$ git commit --amend --no-edit"
+        ]
+      },
+      {
+        "id": "undo-5",
+        "title": "Reset modes",
+        "minutes": 2,
+        "step": 5,
+        "body": [
+          "Soft moves HEAD while preserving staging and the working tree.",
+          "Mixed also updates staging. Hard additionally overwrites tracked working files."
+        ],
+        "keyNotes": [
+          "Soft moves HEAD while preserving staging and the working tree."
+        ],
+        "takeaways": [
+          "Mixed also updates staging. Hard additionally overwrites tracked working files."
+        ],
+        "example": [
+          "$ git reset --soft HEAD^"
+        ]
+      },
+      {
+        "id": "undo-6",
+        "title": "Revert a shared commit",
+        "minutes": 2,
+        "step": 6,
+        "body": [
+          "Revert records a new commit that reverses a selected change.",
+          "For a merge, specify the parent to treat as the mainline."
+        ],
+        "keyNotes": [
+          "Revert records a new commit that reverses a selected change."
+        ],
+        "takeaways": [
+          "For a merge, specify the parent to treat as the mainline."
+        ],
+        "example": [
+          "$ git revert HEAD --no-edit"
+        ]
+      },
+      {
+        "id": "undo-7",
+        "title": "Recover from reflog",
+        "minutes": 2,
+        "step": 7,
+        "body": [
+          "Reflog records changes to local references, including HEAD.",
+          "Entries can expire. Defaults are 90 days for reachable entries and 30 for unreachable entries."
+        ],
+        "keyNotes": [
+          "Reflog records changes to local references, including HEAD."
+        ],
+        "takeaways": [
+          "Entries can expire. Defaults are 90 days for reachable entries and 30 for unreachable entries."
+        ],
+        "example": [
+          "$ git reflog"
+        ]
+      },
+      {
+        "id": "undo-8",
+        "title": "Plan an undo",
+        "minutes": 2,
+        "step": 8,
+        "body": [
+          "Check status, diff and sharing before choosing a command.",
+          "Recover only changes saved in commits. Keep a separate copy of work you still need."
+        ],
+        "keyNotes": [
+          "Check status, diff and sharing before choosing a command."
+        ],
+        "takeaways": [
+          "Recover only changes saved in commits. Keep a separate copy of work you still need."
+        ],
+        "example": [
+          "$ git diff"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "github-basics",
+    "title": "Getting Started with GitHub",
+    "topics": [
+      {
+        "id": "github-basics-1",
+        "title": "Git and GitHub",
+        "step": 2,
+        "minutes": 2,
+        "body": [
+          "Git saves commits locally, with or without an internet connection.",
+          "GitHub hosts repositories and supports collaboration."
+        ],
+        "keyNotes": [
+          "Git saves commits locally, with or without an internet connection."
+        ],
+        "takeaways": [
+          "GitHub hosts repositories and supports collaboration."
+        ]
+      },
+      {
+        "id": "github-basics-2",
+        "title": "Create a repository",
+        "step": 3,
+        "minutes": 2,
+        "body": [
+          "Starter files create a first commit.",
+          "Use an empty repository when you already have local history to push."
+        ],
+        "keyNotes": [
+          "Starter files create a first commit."
+        ],
+        "takeaways": [
+          "Use an empty repository when you already have local history to push."
+        ]
+      },
+      {
+        "id": "github-basics-3",
+        "title": "Choose a license",
+        "step": 3,
+        "minutes": 2,
+        "body": [
+          "A license states what others may do with the code.",
+          "Public visibility by itself does not grant a general reuse license."
+        ],
+        "keyNotes": [
+          "A license states what others may do with the code."
+        ],
+        "takeaways": [
+          "Public visibility by itself does not grant a general reuse license."
+        ]
+      },
+      {
+        "id": "github-basics-4",
+        "title": "Visibility and invitations",
+        "step": 4,
+        "minutes": 2,
+        "body": [
+          "Public repositories can be read by anyone. Push access still requires permission.",
+          "Use Settings and Collaborators to grant access. A pending invite must be accepted."
+        ],
+        "keyNotes": [
+          "Public repositories can be read by anyone. Push access still requires permission."
+        ],
+        "takeaways": [
+          "Use Settings and Collaborators to grant access. A pending invite must be accepted."
+        ]
+      },
+      {
+        "id": "github-basics-5",
+        "title": "Tour the repository",
+        "step": 5,
+        "minutes": 2,
+        "body": [
+          "Code shows files, commits, the default branch, and the clone menu.",
+          "HTTPS and SSH identify the same repository through different connection methods."
+        ],
+        "keyNotes": [
+          "Code shows files, commits, the default branch, and the clone menu."
+        ],
+        "takeaways": [
+          "HTTPS and SSH identify the same repository through different connection methods."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "auth",
+    "title": "Connecting to GitHub",
+    "topics": [
+      {
+        "id": "auth-1",
+        "title": "HTTPS and scoped tokens",
+        "step": 2,
+        "minutes": 2,
+        "body": [
+          "An account password cannot authenticate Git over HTTPS.",
+          "A fine-grained token can be restricted to a repository, permissions, and expiration."
+        ],
+        "keyNotes": [
+          "An account password cannot authenticate Git over HTTPS."
+        ],
+        "takeaways": [
+          "A fine-grained token can be restricted to a repository, permissions, and expiration."
+        ]
+      },
+      {
+        "id": "auth-2",
+        "title": "Credential helpers",
+        "step": 2,
+        "minutes": 2,
+        "body": [
+          "A credential helper retrieves a credential for later Git commands.",
+          "Use a helper appropriate for your platform. Revoke leaked credentials immediately."
+        ],
+        "keyNotes": [
+          "A credential helper retrieves a credential for later Git commands."
+        ],
+        "takeaways": [
+          "Use a helper appropriate for your platform. Revoke leaked credentials immediately."
+        ]
+      },
+      {
+        "id": "auth-3",
+        "title": "SSH and host verification",
+        "step": 3,
+        "minutes": 2,
+        "body": [
+          "Register only your public key. Protect the private key with a passphrase.",
+          "Verify the server fingerprint against a trusted reference before accepting it."
+        ],
+        "keyNotes": [
+          "Register only your public key. Protect the private key with a passphrase."
+        ],
+        "takeaways": [
+          "Verify the server fingerprint against a trusted reference before accepting it."
+        ]
+      },
+      {
+        "id": "auth-4",
+        "title": "GitHub CLI browser login",
+        "step": 4,
+        "minutes": 2,
+        "body": [
+          "Use gh auth login to approve a CLI session from your browser.",
+          "Use gh auth status to check the active identity and chosen protocol."
+        ],
+        "keyNotes": [
+          "Use gh auth login to approve a CLI session from your browser."
+        ],
+        "takeaways": [
+          "Use gh auth status to check the active identity and chosen protocol."
+        ]
+      },
+      {
+        "id": "auth-5",
+        "title": "Compare connection methods",
+        "step": 5,
+        "minutes": 2,
+        "body": [
+          "HTTPS uses a token or helper. SSH uses a private key. GitHub CLI can set up access through a browser.",
+          "Match the remote URL to your credential. Use git ls-remote to test read access."
+        ],
+        "keyNotes": [
+          "HTTPS uses a token or helper. SSH uses a private key. GitHub CLI can set up access through a browser."
+        ],
+        "takeaways": [
+          "Match the remote URL to your credential. Use git ls-remote to test read access."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "remotes",
+    "title": "Remotes, Push & Pull",
+    "topics": [
+      {
+        "id": "remotes-1",
+        "title": "Origin",
+        "step": 1,
+        "minutes": 2,
+        "body": [
+          "A remote name points to a URL. Inspect fetch and push URLs with git remote -v."
+        ],
+        "keyNotes": [
+          "A remote name points to a URL. Inspect fetch and push URLs with git remote -v."
+        ],
+        "takeaways": [
+          "A remote name points to a URL. Inspect fetch and push URLs with git remote -v."
+        ]
+      },
+      {
+        "id": "remotes-2",
+        "title": "Push and upstream",
+        "step": 2,
+        "minutes": 2,
+        "body": [
+          "Push publishes commits. The -u option remembers the tracking relationship for later commands."
+        ],
+        "keyNotes": [
+          "Push publishes commits. The -u option remembers the tracking relationship for later commands."
+        ],
+        "takeaways": [
+          "Push publishes commits. The -u option remembers the tracking relationship for later commands."
+        ]
+      },
+      {
+        "id": "remotes-3",
+        "title": "Fetch and the mirror",
+        "step": 3,
+        "minutes": 2,
+        "body": [
+          "Fetching updates remote-tracking refs. It leaves the current branch and working files alone."
+        ],
+        "keyNotes": [
+          "Fetching updates remote-tracking refs. It leaves the current branch and working files alone."
+        ],
+        "takeaways": [
+          "Fetching updates remote-tracking refs. It leaves the current branch and working files alone."
+        ]
+      },
+      {
+        "id": "remotes-4",
+        "title": "Pull and integration",
+        "step": 4,
+        "minutes": 2,
+        "body": [
+          "Pull fetches and integrates. A fast-forward advances your branch to a descendant without creating a merge commit."
+        ],
+        "keyNotes": [
+          "Pull fetches and integrates. A fast-forward advances your branch to a descendant without creating a merge commit."
+        ],
+        "takeaways": [
+          "Pull fetches and integrates. A fast-forward advances your branch to a descendant without creating a merge commit."
+        ]
+      },
+      {
+        "id": "remotes-5",
+        "title": "Replay after divergence",
+        "step": 5,
+        "minutes": 2,
+        "body": [
+          "Rebase replays local commits after fetched commits. Changing the parent changes a commit ID."
+        ],
+        "keyNotes": [
+          "Rebase replays local commits after fetched commits. Changing the parent changes a commit ID."
+        ],
+        "takeaways": [
+          "Rebase replays local commits after fetched commits. Changing the parent changes a commit ID."
+        ]
+      },
+      {
+        "id": "remotes-6",
+        "title": "Rejected push",
+        "step": 6,
+        "minutes": 2,
+        "body": [
+          "Integrate remote changes before retrying. Force pushing can make a teammate’s commits unreachable from the branch."
+        ],
+        "keyNotes": [
+          "Integrate remote changes before retrying. Force pushing can make a teammate’s commits unreachable from the branch."
+        ],
+        "takeaways": [
+          "Integrate remote changes before retrying. Force pushing can make a teammate’s commits unreachable from the branch."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "branches",
+    "title": "Branches",
+    "topics": [
+      {
+        "id": "branches-1",
+        "title": "A movable pointer",
+        "step": 1,
+        "minutes": 2,
+        "body": [
+          "A branch name points to a commit. Adding a name does not duplicate the files."
+        ],
+        "keyNotes": [
+          "A branch name points to a commit. Adding a name does not duplicate the files."
+        ],
+        "takeaways": [
+          "A branch name points to a commit. Adding a name does not duplicate the files."
+        ]
+      },
+      {
+        "id": "branches-2",
+        "title": "Follow HEAD",
+        "step": 2,
+        "minutes": 2,
+        "body": [
+          "HEAD usually points to a branch. In detached mode, it points directly to a commit."
+        ],
+        "keyNotes": [
+          "HEAD usually points to a branch. In detached mode, it points directly to a commit."
+        ],
+        "takeaways": [
+          "HEAD usually points to a branch. In detached mode, it points directly to a commit."
+        ]
+      },
+      {
+        "id": "branches-3",
+        "title": "Create and switch",
+        "step": 3,
+        "minutes": 2,
+        "body": [
+          "Use git switch -c to create a branch and activate it in one command."
+        ],
+        "keyNotes": [
+          "Use git switch -c to create a branch and activate it in one command."
+        ],
+        "takeaways": [
+          "Use git switch -c to create a branch and activate it in one command."
+        ]
+      },
+      {
+        "id": "branches-4",
+        "title": "Protect edits when switching",
+        "step": 4,
+        "minutes": 2,
+        "body": [
+          "Git blocks switches that would overwrite uncommitted edits. Compatible edits can carry over."
+        ],
+        "keyNotes": [
+          "Git blocks switches that would overwrite uncommitted edits. Compatible edits can carry over."
+        ],
+        "takeaways": [
+          "Git blocks switches that would overwrite uncommitted edits. Compatible edits can carry over."
+        ]
+      },
+      {
+        "id": "branches-5",
+        "title": "Delete and prune",
+        "step": 5,
+        "minutes": 2,
+        "body": [
+          "Delete local names after integration. Prune removes stale remote-tracking refs."
+        ],
+        "keyNotes": [
+          "Delete local names after integration. Prune removes stale remote-tracking refs."
+        ],
+        "takeaways": [
+          "Delete local names after integration. Prune removes stale remote-tracking refs."
+        ]
+      },
+      {
+        "id": "branches-6",
+        "title": "Name the work",
+        "step": 6,
+        "minutes": 2,
+        "body": [
+          "Prefer short descriptive names such as fix/login-crash. Git forbids spaces and certain ref characters."
+        ],
+        "keyNotes": [
+          "Prefer short descriptive names such as fix/login-crash. Git forbids spaces and certain ref characters."
+        ],
+        "takeaways": [
+          "Prefer short descriptive names such as fix/login-crash. Git forbids spaces and certain ref characters."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "merging",
+    "title": "Merging & Conflicts",
+    "topics": [
+      {
+        "id": "overview",
+        "title": "Two tracks, one main",
+        "minutes": 4,
+        "step": 1,
+        "body": [
+          "A merge brings another branch’s work into yours.",
+          "Git can move a label, create a commit, or ask you to resolve overlapping edits."
+        ],
+        "keyNotes": [
+          "Check which branch HEAD points to before merging."
+        ],
+        "takeaways": [
+          "Ada brings feature/search into main."
+        ],
+        "example": [
+          "$ git merge feature/search",
+          "Auto-merging app.js",
+          "CONFLICT (content): Merge conflict in app.js",
+          "Automatic merge failed; fix conflicts and then commit the result.",
+          "# Offline example. Git wording may vary by version."
+        ]
+      },
+      {
+        "id": "fast-forward",
+        "title": "Slide the label forward",
+        "minutes": 4,
+        "step": 2,
+        "body": [
+          "A fast-forward moves main to a commit that already contains its history.",
+          "No new commit is needed."
+        ],
+        "keyNotes": [
+          "Default merge fast-forwards when possible.",
+          "--no-ff creates a merge commit when the incoming branch is ahead.",
+          "--ff-only refuses a divergent history."
+        ],
+        "takeaways": [
+          "Use --no-ff to preserve the feature’s boundary in history."
+        ],
+        "example": [
+          "$ git merge --ff-only feature/search",
+          "fatal: Not possible to fast-forward, aborting.",
+          "# Offline example. Git wording may vary by version."
+        ]
+      },
+      {
+        "id": "three-way-merge",
+        "title": "Base, ours, and theirs",
+        "minutes": 4,
+        "step": 3,
+        "body": [
+          "The base is a shared ancestor. Ours and theirs are the two branch tips.",
+          "Git compares both tips to the base and combines separate edits."
+        ],
+        "keyNotes": [
+          "git merge-base prints the shared ancestor.",
+          "HEAD^1 is the old main tip. HEAD^2 is the incoming tip.",
+          "Use --no-edit to accept the default merge message."
+        ],
+        "takeaways": [
+          "A merge commit records the current tip first and the incoming tip second."
+        ],
+        "example": [
+          "$ git show --stat HEAD",
+          "commit a8f2a3f",
+          "Merge: 7a1f3c0 46c8b50",
+          "Author: Ada Lovelace <ada@example.com>",
+          "",
+          "    Merge branch 'feature/search'",
+          "",
+          " search.js | 2 +-",
+          " 1 file changed, 1 insertion(+), 1 deletion(-)",
+          "# Offline example. Git wording may vary by version."
+        ]
+      },
+      {
+        "id": "conflict-markers",
+        "title": "Git needs you to decide",
+        "minutes": 4,
+        "step": 4,
+        "body": [
+          "Git adds markers when both sides edit the same lines differently.",
+          "HEAD identifies the current side. Diff3 also shows the original lines."
+        ],
+        "keyNotes": [
+          "<<<<<<< starts ours. ======= divides the sides. >>>>>>> ends theirs.",
+          "Diff3 adds the base after |||||||."
+        ],
+        "takeaways": [
+          "Conflicts can also occur when both sides add a file, or one deletes it."
+        ],
+        "example": [
+          "<<<<<<< HEAD",
+          "const title = 'Notes App';",
+          "||||||| base",
+          "const title = 'Notes';",
+          "=======",
+          "const title = 'My Notes';",
+          ">>>>>>> feature/search",
+          "// Search settings"
+        ]
+      },
+      {
+        "id": "resolve-or-abort",
+        "title": "Fix the sheet or undo the join",
+        "minutes": 4,
+        "step": 5,
+        "body": [
+          "Edit the file, stage it, then commit. You can also abort the merge.",
+          "Git can commit leftover markers. Run git diff --cached --check after staging."
+        ],
+        "keyNotes": [
+          "Edit and stage every resolution. Check staged changes before committing.",
+          "Abort restores the clean pre-merge tree. Git may have trouble reconstructing pre-existing edits.",
+          "In a rebase, ours is the branch you’re replaying onto. Theirs is the commit being replayed."
+        ],
+        "takeaways": [
+          "During rebase, the labels ours and theirs refer to the opposite roles."
+        ],
+        "example": [
+          "$ git merge --abort",
+          "# Offline example. Git wording may vary by version."
+        ]
+      },
+      {
+        "id": "recap",
+        "title": "The safe merge routine",
+        "minutes": 4,
+        "step": 6,
+        "body": [
+          "Fetch, update main, then merge the feature.",
+          "Resolve conflicts or abort. Review the tree and run tests before pushing."
+        ],
+        "keyNotes": [
+          "After fetch, merge origin/main to integrate the fetched tip.",
+          "Pull fetches and integrates. Configuration or flags determine merge, rebase, or fast-forward-only behavior.",
+          "Run tests and read the graph before pushing."
+        ],
+        "takeaways": [
+          "Next, propose a merge with a pull request."
+        ],
+        "example": [
+          "$ git push",
+          "# Offline push to origin",
+          "main -> main",
+          "# Offline example. Git wording may vary by version."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pull-requests",
+    "title": "Pull Requests & Code Review",
+    "topics": [
+      {
+        "id": "overview",
+        "title": "Ask before you join main",
+        "minutes": 4,
+        "step": 1,
+        "body": [
+          "A pull request asks teammates to review and merge a branch.",
+          "Checks test the change before it lands."
+        ],
+        "keyNotes": [
+          "A pull request proposes a merge with space for discussion and automated checks."
+        ],
+        "takeaways": [
+          "A pull request is a hosting feature built on Git branches."
+        ],
+        "example": [
+          "Merged · Pull request #14",
+          "Closed · Issue #12",
+          "# Simplified GitHub view · wording may vary."
+        ]
+      },
+      {
+        "id": "open-pr",
+        "title": "Explain the change",
+        "minutes": 4,
+        "step": 2,
+        "body": [
+          "Base is the destination. Compare is the branch with your changes.",
+          "Explain what changed, why it matters, and how to test."
+        ],
+        "keyNotes": [
+          "Use a description with What, Why, How to test, and Screenshots when useful.",
+          "Closes #12 can close issue #12 when the change lands on the default branch. A related reference only provides context. A closing keyword in a commit message can also close issues when that commit lands on the default branch."
+        ],
+        "takeaways": [
+          "Closes #12 links the issue when the base is the default branch."
+        ],
+        "example": [
+          "Add title search",
+          "What: Add title search.",
+          "Why: Find notes faster.",
+          "How to test: search for a known title.",
+          "Closes #12",
+          "Open · Commits (3) · Files changed (2)",
+          "# Simplified GitHub view · wording may vary."
+        ]
+      },
+      {
+        "id": "draft-pr",
+        "title": "Share early, merge later",
+        "minutes": 4,
+        "step": 3,
+        "body": [
+          "A draft shares work while it is still in progress.",
+          "Mark it ready when reviewers can start."
+        ],
+        "keyNotes": [
+          "Mark a draft Ready for review when teammates can start. More pushes update the same pull request."
+        ],
+        "takeaways": [
+          "Pushing updates the same pull request."
+        ],
+        "example": [
+          "Ready for review",
+          "Open · PR #14",
+          "# Simplified GitHub view · wording may vary."
+        ]
+      },
+      {
+        "id": "review",
+        "title": "Comment, suggest, and decide",
+        "minutes": 4,
+        "step": 4,
+        "body": [
+          "A line comment anchors feedback to a change.",
+          "Request changes when a bug must be fixed before merge."
+        ],
+        "keyNotes": [
+          "Comment leaves feedback. Request changes raises a blocker when branch protection applies. Approve records a positive review.",
+          "Applying a suggestion makes a co-authored commit. Repository settings can dismiss approvals when new commits arrive."
+        ],
+        "takeaways": [
+          "A committed suggestion records the reviewer as co-author."
+        ],
+        "example": [
+          "✓ Approve",
+          "# Simplified GitHub view · wording may vary."
+        ]
+      },
+      {
+        "id": "status-checks",
+        "title": "Robots test every push",
+        "minutes": 4,
+        "step": 5,
+        "body": [
+          "Required checks must pass before this branch can merge.",
+          "A new push runs the checks against the new commit."
+        ],
+        "keyNotes": [
+          "Required checks must meet the branch rules. Optional failures can remain visible. Status checks can come from GitHub Actions or other integrations.",
+          "A conflict with the base must be resolved before merging. You can integrate the base locally, test, and push again."
+        ],
+        "takeaways": [
+          "Optional failures can stay visible without blocking the merge."
+        ],
+        "example": [
+          "✓ Build",
+          "✓ Lint",
+          "✓ Test",
+          "✗ Preview · optional",
+          "# Simplified GitHub view · wording may vary."
+        ]
+      },
+      {
+        "id": "merge-options",
+        "title": "How commits land on main",
+        "minutes": 4,
+        "step": 6,
+        "body": [
+          "A merge commit joins tracks. Squash makes one commit. Rebase replays each commit.",
+          "Choose the history your team expects."
+        ],
+        "keyNotes": [
+          "Create a merge commit retains the original commits and adds a join. Squash and merge adds one combined commit. Rebase and merge adds a linear sequence with new IDs.",
+          "Some repositories disable certain methods. After squash or rebase, check the result on main before deleting the local feature branch."
+        ],
+        "takeaways": [
+          "After squash, verify the merge before forcing branch deletion."
+        ],
+        "example": [
+          "Delete branch",
+          "$ git switch main",
+          "$ git pull",
+          "Fast-forward",
+          "$ git branch -d feature/search",
+          "error: the branch 'feature/search' is not fully merged",
+          "# Simplified GitHub view · wording may vary."
+        ]
+      },
+      {
+        "id": "recap",
+        "title": "The pull request routine",
+        "minutes": 4,
+        "step": 7,
+        "body": [
+          "Push your branch, explain the change, and ask for review.",
+          "Fix findings, rerun checks, then merge and update main."
+        ],
+        "keyNotes": [
+          "Review the diff and tests, merge, delete the remote branch, then update main. Optional tools include gh pr checks and gh pr review --approve."
+        ],
+        "takeaways": [
+          "Next, learn to contribute through a fork."
+        ],
+        "example": [
+          "Merged · Issue #12 closed",
+          "Delete branch",
+          "$ git switch main",
+          "$ git pull",
+          "# Simplified GitHub view · wording may vary."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "forks",
+    "title": "Forks & Open Source",
+    "topics": [
+      {
+        "id": "overview",
+        "title": "Fix a bug in a project you don’t own",
+        "minutes": 4,
+        "step": 1,
+        "body": [
+          "Emoji headings break in notes-app’s Markdown library.",
+          "Ada needs a fork, her copy of the library on GitHub."
+        ],
+        "keyNotes": [
+          "Upstream is Lin’s original repository. Ada can propose a change without direct write access."
+        ],
+        "takeaways": [
+          "Ask Lin to merge the fix upstream."
+        ],
+        "example": [
+          "# fork merge",
+          "Squash and merge · #48 closed",
+          "# Simplified offline example. Wording may vary."
+        ]
+      },
+      {
+        "id": "fork-vs-clone",
+        "title": "Copy on GitHub or on your laptop",
+        "minutes": 4,
+        "step": 2,
+        "body": [
+          "A fork is a hosted copy with a link to its parent.",
+          "A clone is your local copy and keeps commit history."
+        ],
+        "keyNotes": [
+          "Fork | GitHub | Ada owns the hosted copy.",
+          "Clone | Laptop | Local Git config points origin at the cloned URL."
+        ],
+        "takeaways": [
+          "Clone your fork so origin points to a repository you can push to."
+        ],
+        "example": [
+          "$ git remote -v",
+          "origin\thttps://github.com/ada/inkwell.git (fetch)",
+          "origin\thttps://github.com/ada/inkwell.git (push)",
+          "# Simplified offline example. Wording may vary."
+        ]
+      },
+      {
+        "id": "upstream",
+        "title": "Keep a line to the original",
+        "minutes": 4,
+        "step": 3,
+        "body": [
+          "Origin names Ada’s fork. Upstream is the conventional name for Lin’s repository.",
+          "A remote is a saved address."
+        ],
+        "keyNotes": [
+          "Remote | Destination | Actions",
+          "origin | Ada’s fork | Fetch and push",
+          "upstream | Lin’s original | Fetch. Ada lacks push permission."
+        ],
+        "takeaways": [
+          "You can fetch upstream without having permission to push."
+        ],
+        "example": [
+          "$ git remote -v",
+          "origin\thttps://github.com/ada/inkwell.git (fetch)",
+          "origin\thttps://github.com/ada/inkwell.git (push)",
+          "upstream\thttps://github.com/inkwell-org/inkwell.git (fetch)",
+          "upstream\thttps://github.com/inkwell-org/inkwell.git (push)",
+          "# Simplified offline example. Wording may vary."
+        ]
+      },
+      {
+        "id": "sync-a-fork",
+        "title": "Catch up with the original",
+        "minutes": 4,
+        "step": 4,
+        "body": [
+          "Fetch copies references to your laptop. Merge advances local main.",
+          "Push main to update your fork."
+        ],
+        "keyNotes": [
+          "Fetch updates upstream/main locally. Merge it into main, then push main to origin.",
+          "Sync fork can fast-forward on GitHub. Preserve personal commits before changing a diverged main."
+        ],
+        "takeaways": [
+          "Keep personal commits on a feature branch. A diverged fork may require manual integration."
+        ],
+        "example": [
+          "# fork sync",
+          "Update branch is blocked. Discard 1 commit would lose work. Preserve it on a branch first.",
+          "# Simplified offline example. Wording may vary."
+        ]
+      },
+      {
+        "id": "pr-from-a-fork",
+        "title": "Propose your change upstream",
+        "minutes": 4,
+        "step": 5,
+        "body": [
+          "Base is the project receiving the fix. Head is your fork’s feature branch.",
+          "Push review updates to the same branch."
+        ],
+        "keyNotes": [
+          "Compare across forks uses Lin’s original main as base and Ada’s feature branch as head.",
+          "Allow edits by maintainers lets eligible upstream maintainers edit the head branch. First-time checks may require approval."
+        ],
+        "takeaways": [
+          "Allow edits by maintainers lets eligible maintainers update your head branch."
+        ],
+        "example": [
+          "# fork merge",
+          "Squash and merge · #48 closed",
+          "# Simplified offline example. Wording may vary."
+        ]
+      },
+      {
+        "id": "contributing",
+        "title": "Be a good open-source guest",
+        "minutes": 4,
+        "step": 6,
+        "body": [
+          "Read the project guide before claiming an issue.",
+          "Check whether someone is already assigned."
+        ],
+        "keyNotes": [
+          "Read the README, CONTRIBUTING.md, Code of conduct, LICENSE, and SECURITY.md.",
+          "Pick an available issue, describe a plan, run npm test, and sign off. A project may also require a CLA."
+        ],
+        "takeaways": [
+          "Send vulnerabilities through the private channel in SECURITY.md."
+        ],
+        "example": [
+          "$ git commit -s -m \"Fix issue #48\"",
+          "[fix/emoji-heading-id 6033d07] Fix issue #48",
+          "# Commit trailer",
+          "Signed-off-by: Ada Lovelace <ada@example.com>",
+          "# Simplified offline example. Wording may vary."
+        ]
+      },
+      {
+        "id": "recap",
+        "title": "The fork contribution routine",
+        "minutes": 4,
+        "step": 7,
+        "body": [
+          "Read, fork, clone and fetch. Build the fix on a fresh branch.",
+          "Ship the tested change through review, then clean up."
+        ],
+        "keyNotes": [
+          "Sync before branching. Test before opening or updating the PR. Sync again after merge.",
+          "Verify the squash result on main before force-deleting a local branch."
+        ],
+        "takeaways": [
+          "Next, tidy your branch history with rebase."
+        ],
+        "example": [
+          "# After merge, sync the fork and remove the finished feature branch."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rebase",
+    "title": "Rebase & Clean History",
+    "topics": [
+      {
+        "id": "overview",
+        "title": "Same changes, cleaner story",
+        "minutes": 4,
+        "step": 1,
+        "body": [
+          "Rebase replays your commits on a different starting point.",
+          "The replay makes new commit IDs."
+        ],
+        "keyNotes": [
+          "Old commits can remain reachable through local reflog entries until garbage collection. See Undoing Mistakes."
+        ],
+        "takeaways": [
+          "Rewrite only commits nobody else uses."
+        ],
+        "example": [
+          "$ git reflog",
+          "e59058f HEAD@{0}: rebase (finish): returning to refs/heads/feature/search",
+          "2b3625b HEAD@{1}: rebase (pick): fix typo",
+          "8cc574d HEAD@{2}: rebase (pick): Add search box",
+          "77c22c7 HEAD@{3}: rebase (pick): wip",
+          "324947b HEAD@{4}: rebase (start): checkout 324947b",
+          "c2c7649 HEAD@{5}: before rebase",
+          "# Offline example. Git wording may vary by version."
+        ]
+      },
+      {
+        "id": "rebase-main",
+        "title": "Replay on the newest main",
+        "minutes": 4,
+        "step": 2,
+        "body": [
+          "Git applies one commit at a time.",
+          "If both sides changed the same lines, Git pauses."
+        ],
+        "keyNotes": [
+          "Pull with --rebase fetches, then replays your commits. See Remotes, Push & Pull.",
+          "Ours during rebase is the onto-side plus completed picks. Theirs is the commit being replayed. See Merging & Conflicts.",
+          "Continue after staging. Skip omits the current patch. Abort restores the starting branch. Rerere can remember a previous resolution."
+        ],
+        "takeaways": [
+          "During rebase, ours is the onto-side. Theirs is the replayed commit."
+        ],
+        "example": [
+          "$ git add search.js",
+          "$ git rebase --continue",
+          "Successfully rebased and updated refs/heads/feature/search.",
+          "A′ 77c22c7 wip",
+          "B′ 8cc574d Add search box",
+          "C′ 2b3625b fix typo",
+          "D′ e59058f Add search results list",
+          "# Offline example. Git wording may vary by version."
+        ]
+      },
+      {
+        "id": "rebase-vs-merge",
+        "title": "Two ways to catch up",
+        "minutes": 4,
+        "step": 3,
+        "body": [
+          "Merge joins both histories with a new commit.",
+          "Rebase copies your changes onto main with new IDs."
+        ],
+        "keyNotes": [
+          "Operation | Branch shape | Existing IDs",
+          "Merge | Two-parent join | Kept",
+          "Rebase | New linear copies | Rewritten on this branch",
+          "GitHub’s Rebase and merge replays commits on the server. Squash and merge makes one commit. See Pull Requests & Code Review."
+        ],
+        "takeaways": [
+          "Merge keeps shared commits reachable by their original IDs."
+        ],
+        "example": [
+          "$ git range-diff ORIG_HEAD~4..ORIG_HEAD main..HEAD",
+          "# Simplified: compare each old patch with its replay.",
+          "# Offline example. Git wording may vary by version."
+        ]
+      },
+      {
+        "id": "interactive-rebase",
+        "title": "Edit your private story",
+        "minutes": 4,
+        "step": 4,
+        "body": [
+          "The todo lists commits from oldest to newest.",
+          "Pick keeps a patch. Reword changes its message."
+        ],
+        "keyNotes": [
+          "pick: apply. reword: change a message. edit: stop for amendments.",
+          "squash: combine patches and messages. fixup: combine patches and retain the earlier message. drop: omit the patch.",
+          "The todo runs oldest first. --autosquash places fixup commits near their targets."
+        ],
+        "takeaways": [
+          "Squash combines messages. Fixup keeps the previous message."
+        ],
+        "example": [
+          "$ git commit --fixup=<commit>",
+          "$ git rebase -i --autosquash main",
+          "# Offline example. Git wording may vary by version."
+        ]
+      },
+      {
+        "id": "shared-history",
+        "title": "The golden rule",
+        "minutes": 4,
+        "step": 5,
+        "body": [
+          "Sam’s branch depends on Ada’s published commits.",
+          "Replacing those IDs can make Sam’s history diverge."
+        ],
+        "keyNotes": [
+          "Preserve commits other people build on. Merge is an option when you need to keep their IDs.",
+          "A fork’s private feature can be replayed on updated main. See Forks & Open Source."
+        ],
+        "takeaways": [
+          "Agree with collaborators before rewriting shared work."
+        ],
+        "example": [
+          "$ git rebase -i HEAD~2",
+          "# Offline example. Git wording may vary by version."
+        ]
+      },
+      {
+        "id": "force-with-lease",
+        "title": "Protect Sam’s new commits",
+        "minutes": 4,
+        "step": 6,
+        "body": [
+          "A lease compares the expected remote tip with the actual tip.",
+          "A stale lease blocks the update."
+        ],
+        "keyNotes": [
+          "Force option | Meaning",
+          "--force | Overwrite even if the remote tip moved.",
+          "--force-with-lease | Refuse when the remote differs from the expected tip.",
+          "--force-if-includes | With the implicit lease, also check that remote-tracking updates were integrated locally.",
+          "An automatic fetch can change the implicit expectation. Use the explicit ref and expected hash when appropriate."
+        ],
+        "takeaways": [
+          "Fetch, inspect new commits, and keep them before retrying."
+        ],
+        "example": [
+          "$ git reflog",
+          "$ git reset --hard ORIG_HEAD",
+          "# This discards uncommitted changes.",
+          "# Offline example. Git wording may vary by version."
+        ]
+      },
+      {
+        "id": "recap",
+        "title": "The clean-history routine",
+        "minutes": 4,
+        "step": 7,
+        "body": [
+          "Fetch, replay, then tidy only private commits.",
+          "Resolve conflicts, run tests, and inspect the history before publishing."
+        ],
+        "keyNotes": [
+          "Fetch and inspect origin. Replay, review and test before publishing. Keep a recovery reference.",
+          "ORIG_HEAD can be overwritten by other commands. Use reflog if the previous tip is unclear."
+        ],
+        "takeaways": [
+          "Next, park work with stash and label releases with tags."
+        ],
+        "example": [
+          "$ git push --force-with-lease",
+          " + edbc789...e80dfd2 feature/search -> feature/search (forced update)",
+          "# Offline example. Git wording may vary by version."
+        ]
+      }
+    ]
+  }
+]

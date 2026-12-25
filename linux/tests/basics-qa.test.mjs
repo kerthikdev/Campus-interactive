@@ -5,9 +5,9 @@ import { expandLesson } from '../src/lessons/_expanded.js';
 
 const { steps } = expandLesson('basics', lessons.basics);
 
-test('Basics overview and recap expose all four beats for direct selection', () => {
+test('Basics overview and recap expose every beat for direct selection', () => {
   const overview = steps[0];
-  assert.deepEqual(overview.beatLabels, ['Invalid option', 'Shell', 'Kernel', 'Release']);
+  assert.deepEqual(overview.beatLabels, ['Hardware', 'Kernel', 'Programs & shell', 'Distribution', 'Run a command', 'System call', 'Answer', 'Common mistake']);
   assert.equal(overview.beatLabels.length, overview.reveal.length + 1);
   const recap = steps.find(step => step.short === 'Recap');
   assert.deepEqual(recap.beatLabels, ['Hardware', 'Kernel', 'User space', 'Distribution']);
@@ -48,9 +48,11 @@ test('the learner sees a successful kernel example before the existing mistake',
   const { withConceptOpening } = await import('../src/practice/learn-opening.js');
   const overview = steps[0];
   const view = withConceptOpening(overview, 'basics', 0);
-  assert.equal(view.openingPreview.metrics.result.tone, 'good');
-  assert.equal(view.reveal[0].metrics.result.tone, 'bad');
-  assert.match(view.reveal[0].caption, /Common mistake/);
+  assert.equal(view, overview);
+  assert.deepEqual(view.show, ['ovHw']);
+  assert.equal(view.reveal.at(-2).metrics.result.tone, 'good');
+  assert.equal(view.reveal.at(-1).metrics.result.tone, 'bad');
+  for (let i = 1; i < view.reveal.length; i++) assert.ok(view.reveal[i].after > view.reveal[i - 1].after);
   assert.equal(view.beatLabels.length, view.reveal.length + 1);
   assert.equal(withConceptOpening(steps[1], 'basics', 1), steps[1]);
 });

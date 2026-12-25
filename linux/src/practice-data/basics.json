@@ -4,11 +4,11 @@
     "section": "basics",
     "title": "Linux at a glance",
     "level": "Beginner",
-    "scenario": "uname --release fails with exit 1. The program rejects the option before asking the kernel. uname -r is the correct command for the running kernel release.",
+    "scenario": "Linux is the kernel. A distribution packages it with tools. Trace a system call from the program to the kernel. In this sandbox, compare uname -r with the unsupported --release option.",
     "goals": [
-      "Check the rejected option.",
-      "Run uname -o",
-      "Run uname -r"
+      "Observe how GNU uname rejects an unsupported option.",
+      "Identify the operating system with uname -o.",
+      "Find the running kernel release with uname -r."
     ],
     "steps": [
       {

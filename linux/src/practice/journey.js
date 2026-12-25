@@ -69,6 +69,48 @@ function card({ key, title, note, items, activity, action, all, allHref, nextHre
   </section>`;
 }
 
+export function practiceRows(lesson, context, section = sectionJourney(lesson, context)) {
+  const { store, data, legacy, guides } = context;
+  const { id } = lesson;
+  const [, theory, labs, quiz, project] = section.activities;
+  const module = data.theory.find(module => module.id === id);
+  const seen = new Set(store.get('theory-read', []));
+  const parts = [...(guides?.partsFor(id) ?? []), {
+    title: 'Interactive lesson notes',
+    topics: module?.topics.map(topic => ({ ...topic, route: id + '/' + topic.id })) ?? [],
+  }].filter(part => part.topics.length);
+  const partRows = parts.map(part => ({
+    title: part.title, done: part.topics.every(topic => seen.has(topic.route)),
+    href: '#/practice/theory/' + (part.topics.find(topic => !seen.has(topic.route)) ?? part.topics[0]).route,
+  }));
+  const labRecords = store.get('lab-progress', {});
+  const labEntries = [...data.labs, ...legacy.labs].filter(lab => lab.topic === id && !lab.brief);
+  const groups = groupTopicLabs(labEntries, context.labDetails.get(id) ?? [], lesson);
+  const labRows = groups.flatMap(group => labVariants(group.labs).map(variants => {
+    const completed = variants.find(lab => labRecords[lab.id]?.completed);
+    const started = variants.find(lab => labRecords[lab.id]?.started);
+    const lab = completed ?? started ?? variants[0];
+    return { step: group.step, section: group.title, started: Boolean(started), title: lab.title, href: labAddress(lab.id, { topic: id }), done: Boolean(completed), recommended: variants.some(item => item.id === module?.guidedLab) };
+  })).sort((a, b) => Number(b.recommended) - Number(a.recommended));
+  const projectData = data.projects.find(project => !project.extra && project.sections?.includes(id));
+  const checks = store.get('project-checks', {})?.[projectData?.id] ?? [];
+  const projectRows = (projectData?.requirements ?? []).map((title, i) => ({
+    title, done: project.done || checks.includes(i), href: project.href + '&milestone=' + (i + 1),
+  }));
+  const pages = new Map();
+  for (const part of parts) {
+    for (const topic of part.topics) {
+      pages.set(topic.route, {title:topic.title || topic.name || part.title, href:'#/practice/theory/'+topic.route, done:seen.has(topic.route)});
+    }
+  }
+  return {partRows, labRows, projectRows, projectData, groups: [
+    {key:'theory', title:'Theory', rows:[...pages.values()], activity:theory},
+    {key:'labs', title:'Labs', rows:labRows, activity:labs},
+    {key:'project', title:'Project', note:projectData?.title, rows:projectRows, activity:project},
+    ...(quiz.href ? [{key:'quiz', title:'Quiz', rows:[{title:lesson.title+' quiz',href:quiz.href,done:quiz.done}], activity:quiz}] : []),
+  ]};
+}
+
 export function renderJourney(box, topic, lessons, context) {
   const { store, data, legacy, guides } = context;
   const lesson = lessons.find(lesson => lesson.id === topic) ?? lessons[0];
@@ -76,28 +118,7 @@ export function renderJourney(box, topic, lessons, context) {
   const index = lessons.indexOf(lesson);
   const section = sectionJourney(lesson, context);
   const [learn, theory, labs, quiz, project] = section.activities;
-  const module = data.theory.find(module => module.id === id);
-  const seen = new Set(store.get('theory-read', []));
-  const partRows = [...(guides?.partsFor(id) ?? []), {
-    title: 'Interactive lesson notes',
-    topics: module?.topics.map(topic => ({ ...topic, route: id + '/' + topic.id })) ?? [],
-  }].filter(part => part.topics.length).map(part => ({
-    title: part.title, done: part.topics.every(topic => seen.has(topic.route)),
-    href: '#/practice/theory/' + (part.topics.find(topic => !seen.has(topic.route)) ?? part.topics[0]).route,
-  }));
-  const labRecords = store.get('lab-progress', {});
-  const labEntries = [...data.labs, ...legacy.labs].filter(lab => lab.topic === id && !lab.brief);
-  const groups = groupTopicLabs(labEntries, context.labDetails.get(id) ?? [], lesson);
-  const labRows = groups.flatMap(group => labVariants(group.labs)).map(variants => {
-    const completed = variants.find(lab => labRecords[lab.id]?.completed);
-    const lab = completed ?? variants[0];
-    return { title: lab.title, href: labAddress(lab.id, { topic: id }), done: Boolean(completed), recommended: variants.some(item => item.id === module?.guidedLab) };
-  }).sort((a, b) => Number(b.recommended) - Number(a.recommended));
-  const projectData = data.projects.find(project => !project.extra && project.sections?.includes(id));
-  const checks = store.get('project-checks', {})?.[projectData?.id] ?? [];
-  const projectRows = (projectData?.requirements ?? []).map((title, i) => ({
-    title, done: project.done || checks.includes(i), href: project.href + '&milestone=' + (i + 1),
-  }));
+  const {partRows, labRows, projectRows, projectData} = practiceRows(lesson, context, section);
   const next = rows => rows.find(item => !item.done) ?? rows[0];
   const recent = [store.get('overview-recent:' + id, null), ...store.get('journey-recent', [])];
   const saved = recent.find(item => item?.section === id && ['Theory', 'Lab', 'Project'].includes(item.mode)

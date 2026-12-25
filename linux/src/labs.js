@@ -26,6 +26,7 @@ const status = (lab, progress) => progress[lab.id]?.completed ? 'Done' : progres
 const sectionDone = (section, progress) => Object.values(progress).filter((record) => record.section === section && record.completed).length;
 const slug = (kind) => ({ 'Not started': 'new', 'In progress': 'active', Done: 'done' })[kind];
 const tracks = [
+  ['Challenge lab', (lab) => lab.kind === 'challenge'],
   ['Guided', (lab) => lab.kind === 'guided'],
   ['Independent', (lab) => lab.kind === 'independent'],
   ['Daily tickets', (lab) => lab.kind === 'task' && lab.track !== 'troubleshooting'],
@@ -157,7 +158,8 @@ function mountLab(content, lab, labs, section, requestedGoal) {
         <a href="${capstone ? '#/practice/projects' : url(section.id)}">${icon('left', 13)} ${esc(capstone ? 'Projects' : section.title)}</a>
         ${lab.transcripts || lab.kind ? `<span class="tag tag--technique">${lab.transcripts ? 'Guided simulation' : labelFor(lab)}</span>` : ''}
       </div>
-      <h2 id="lab-title">${esc(lab.title)}</h2><p class="lab-state">${esc(lab.level)} · ${Math.max(10, lab.goals.length * 5)} min estimated</p><p>${esc(lab.brief ?? lab.scenario)}</p>
+      <h2 id="lab-title">${esc(lab.title)}</h2><p class="lab-state">${esc(lab.level)} · ${lab.minutes ?? Math.max(10, lab.goals.length * 5)} min estimated</p><p>${esc(lab.brief ?? lab.scenario)}</p>
+      ${lab.ticket?.length ? `<dl class="lab-ticket" aria-label="Service request details">${lab.ticket.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>` : ''}
       ${project ? `<p class="lab-architecture">${esc(project.architecture)}</p>` : ''}
       ${lab.variantFixtures ? '<p class="lab-timer">Elapsed <time id="lab-timer" datetime="PT0S">0:00</time></p>' : ''}
       ${lab.budget ? '<p id="lab-budget" aria-live="polite"></p>' : ''}
@@ -208,7 +210,7 @@ function mountLab(content, lab, labs, section, requestedGoal) {
       <div class="lab-guide__body" id="lab-panel-verify" role="tabpanel" aria-labelledby="lab-tab-verify" tabindex="0" hidden>
         ${lab.whyItWorks ? `<aside class="lab-review" id="lab-review" hidden><h3>${capstone ? 'What a real team would do next' : 'Why it works'}</h3><p>${esc(lab.whyItWorks)}</p></aside>` : ''}
           ${lab.verify.length ? `<h3>Verification commands</h3>${lab.verify.map(copyable).join('')}` : ''}
-          <h3>Expected result</h3><pre>${esc(lab.expectedOutput)}</pre>
+          <h3>${esc(lab.expectedOutputLabel ?? 'Expected result')}</h3><pre>${esc(lab.expectedOutput)}</pre>
           ${lab.commonMistake ? `<h3>Common mistake</h3><pre>$ ${esc(lab.commonMistake.command)}${lab.commonMistake.message ? '\n' + esc(lab.commonMistake.message) : ''}\nExit ${lab.commonMistake.code}</pre>
             ${lab.commonMistake.unmetGoals?.length ? `<p>Goals still open</p><ul>${lab.commonMistake.unmetGoals.map(goal => `<li>${esc(goal)}</li>`).join('')}</ul>` : ''}` : ''}
           ${lab.requirements ? `<h3>Course requirements</h3><ol>${lab.requirements.map(({ text, checked }) => `<li>${esc(text)}

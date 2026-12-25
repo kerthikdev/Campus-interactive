@@ -1,10 +1,11 @@
+import { route as __route } from '../../shared/clean-url.js';
 import { icon } from '../../linux/src/icons.js';
 import { renderTopbar } from '../src/topbar.js';
-import { Stage, GIT_ART, KINDS } from './renderer/stage.js';
+import { Stage, GIT_ART, KINDS } from '../../git/src/stage.js';
 import { DOMAINS, LESSONS, TOPICS } from './course.js';
 import './ot.css';
 import { drawTankWater } from './art3d-ot.js';
-import { drawFx } from './fx.js';
+import { drawFx, setFxSpeed } from './fx.js';
 
 import { tracks } from './tracks.js';
 
@@ -53,9 +54,8 @@ KINDS.otBreaker = { shape: 'otBreaker', tone: 'server', s: 4.2, h: 2.4 };
 KINDS.otConsole = { shape: 'otConsole', tone: 'server', s: 4.6, h: 1.9 };
 KINDS.otRack = { shape: 'otRack', tone: 'server', s: 4.0, h: 2.6 };
 for (const [k, s, h] of [['otEWS', 4.6, 2.0], ['otServer', 4.2, 2.2], ['otHistorian', 4.4, 2.2], ['otDomain', 4.2, 2.3], ['otNAS', 4.2, 2.0],
-  ['otGateway', 4.2, 1.9], ['otFirewall', 4.2, 1.9], ['otIDS', 4.2, 1.8], ['otSIEM', 4.4, 2.0], ['otFile', 4.0, 1.4], ['otUSB', 3.8, 1.3],
-  ['otChip', 4.0, 1.3], ['otCloud', 4.4, 2.0], ['otNetSwitch', 4.2, 1.5], ['otPerson', 3.8, 2.0],
-  ['otMast', 4.2, 2.6], ['otDish', 4.2, 2.1], ['otWInst', 4.0, 2.0], ['otWGate', 4.2, 2.1], ['otSerial', 4.0, 1.8], ['otFibre', 4.2, 1.6], ['otDrawing', 4.2, 1.3]]) KINDS[k] = { shape: k, tone: 'server', s, h };
+  ['otGateway', 4.2, 1.9], ['otMast', 4.2, 2.6], ['otFirewall', 4.2, 1.9], ['otIDS', 4.2, 1.8], ['otSIEM', 4.4, 2.0], ['otFile', 4.0, 1.4], ['otUSB', 3.8, 1.3],
+  ['otChip', 4.0, 1.3], ['otCloud', 4.4, 2.0], ['otNetSwitch', 4.2, 1.5], ['otPerson', 3.8, 2.0]]) KINDS[k] = { shape: k, tone: 'server', s, h };
 
 const key = 'ot:learn-progress';
 const read = () => {
@@ -70,7 +70,7 @@ const save = (value) => { try { localStorage.setItem(key, JSON.stringify(value))
 let progress = read();
 // Deep links from the dashboard: #/<sectionId>/<step>
 const fromHash = () => {
-  const [, id, n] = location.hash.match(/^#\/([\w-]+)(?:\/(\d+))?/) || [];
+  const [, id, n] = __route.hash.match(/^#\/([\w-]+)(?:\/(\d+))?/) || [];
   const index = LESSONS.findIndex((l) => l.id === id);
   return index < 0 ? null : { index, step: n ? Number(n) - 1 : null };
 };
@@ -102,16 +102,8 @@ function syncDashboard() {
 addEventListener('hashchange', () => {
   const target = fromHash();
   if (!target) return;
-  const changed = target.index !== lessonIndex;
-  if (changed) {
-    lessonIndex = target.index;
-    lesson = LESSONS[lessonIndex];
-    current = 0;
-    beat = 0;
-    runFurthest = 0;
-    loadStageLayout();
-  }
-  if (changed || target.step !== current) show(target.step ?? 0, { instant: changed });
+  if (target.index !== lessonIndex) { lessonIndex = target.index; lesson = LESSONS[lessonIndex]; current = 0; runFurthest = 0; loadStageLayout(); }
+  if (target.step != null && target.step !== current) show(target.step);
 });
 const lessonByTopic = new Map(LESSONS.map((l, i) => [l.id, i]));
 function lessonLocation(index) {
@@ -192,7 +184,7 @@ function declutter(step) {
 // Short links between stacked devices can leave a label pill sitting on a node's name or
 // subtitle. After each draw, slide any colliding pill to the nearest clear spot beside its
 // line (small vertical / sideways steps), keeping its original spot when it is already clear.
-const PILL_STEPS = [[0, 0], [0, -16], [0, 16], [0, -30], [0, 30], [-46, 0], [46, 0], [0, -44], [0, 44], [-46, -24], [46, -24], [-46, 24], [46, 24], [-80, 0], [80, 0]];
+const PILL_STEPS = [[0, 0], [0, -16], [0, 16], [0, -30], [0, 30], [-46, 0], [46, 0], [0, -44], [0, 44], [-46, -24], [46, -24], [-46, 24], [46, 24], [-80, 0], [80, 0], [0, -60], [0, 60], [-80, -40], [80, -40], [-80, 40], [80, 40], [-120, 0], [120, 0]];
 function clearPills() {
   const svg = stage.svg;
   const ctm = svg.getScreenCTM();
@@ -201,8 +193,15 @@ function clearPills() {
   const shown = (e) => { for (let n = e; n && n !== svg; n = n.parentNode) { const cs = getComputedStyle(n); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < 0.05) return false; } return true; };
   const box = (e, pad = 3) => { const r = e.getBoundingClientRect(); return [r.left - pad, r.top - pad, r.right + pad, r.bottom + pad]; };
   const hit = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
-  const blocks = [...svg.querySelectorAll('.node:not(.is-hidden) .node__label, .node:not(.is-hidden) .node__sub, .node:not(.is-hidden) .pill--label, .ot-fx .fx-badge')]
+  const blocks = [...svg.querySelectorAll('.node:not(.is-hidden) .node__label, .node:not(.is-hidden) .node__sub, .node:not(.is-hidden) .pill--label')]
     .filter((e) => (e.textContent || '').trim() && shown(e)).map((e) => box(e));
+  // Animation badges count even while they are still waiting to fade in (their place is fixed).
+  for (const e of svg.querySelectorAll('.ot-fx--over .fx-badge')) { const r = e.getBoundingClientRect(); if (r.width) blocks.push(box(e, 4)); }
+  // Device art is an obstacle too (slightly shrunk: an isometric model leaves its box corners empty).
+  const arts = [...svg.querySelectorAll('.node:not(.is-hidden) .node__body')].filter(shown).map((e) => {
+    const [l, t, r, bt] = box(e, 0), sx = (r - l) * 0.12, sy = (bt - t) * 0.08;
+    return [l + sx, t + sy, r - sx, bt - sy];
+  });
   const pills = [...svg.querySelectorAll('.labels .pill')].filter(shown);
   for (const g of pills) {
     if (!g.dataset.ox) {
@@ -216,7 +215,7 @@ function clearPills() {
     let best = null;
     for (const [dx, dy] of PILL_STEPS) {
       const b = [base[0] + dx * k, base[1] + dy * k, base[2] + dx * k, base[3] + dy * k];
-      const cost = blocks.reduce((sum, o) => sum + hit(b, o), 0);
+      const cost = blocks.reduce((sum, o) => sum + hit(b, o), 0) + arts.reduce((sum, o) => sum + hit(b, o) * 0.7, 0) + (Math.abs(dx) + Math.abs(dy)) * 0.05;
       if (!best || cost < best.cost - 0.5) best = { dx, dy, cost, b };
       if (cost === 0) break;
     }
@@ -312,6 +311,7 @@ function stopLessonPlayback() {
 }
 function scheduleLessonPlayback(delay = PLAYBACK_STEP_MS) {
   clearTimeout(playbackTimer);
+  delay /= speed;
   playbackRemaining = delay;
   playbackDeadline = Date.now() + delay;
   playbackTimer = setTimeout(() => {
@@ -330,7 +330,7 @@ function scheduleLessonPlayback(delay = PLAYBACK_STEP_MS) {
 
 document.querySelector('#app').innerHTML = `
   <div class="ot-app">
-    ${renderTopbar({ active: 'ot', base: '../', tracks, courseById: () => null, homeHref: '../#/tracks' })}
+    ${renderTopbar({ active: 'ot', tracks, courseById: () => null, homeHref: '../#/tracks' })}
     <main class="ot-layout">
       <aside class="ot-sidebar" aria-label="OT syllabus">
         <details class="ot-outline" open>
@@ -362,11 +362,18 @@ document.querySelector('#app').innerHTML = `
           <span class="ot-time" id="lesson-time"></span>
         </header>
 
-        <nav class="ot-stepper" id="stepper" aria-label="Steps in this lesson"></nav>
+        <div class="ot-planbar" id="planbar">
+          <div class="ot-planbar__head"><span class="eyebrow">Lesson plan</span><span class="ot-planbar__count" id="map-count"></span></div>
+          <div class="ot-planbar__track">
+            <button type="button" class="ot-planbar__arrow" id="plan-prev" aria-label="Show earlier steps">‹</button>
+            <nav class="ot-stepper" id="stepper" aria-label="Steps in this lesson"></nav>
+            <button type="button" class="ot-planbar__arrow" id="plan-next" aria-label="Show later steps">›</button>
+          </div>
+        </div>
         <div class="ot-workspace">
           <section class="ot-stage card" aria-label="Animated industrial control diagram">
             <div class="ot-stage__top"><span class="ot-stage__label">${icon('network', 14)} <span id="diagram-kind">Control loop</span></span>
-              <div class="ot-stage__controls"><button class="btn btn--sm" id="replay" aria-label="Replay the lesson from the first step">${icon('replay', 13)} Replay</button><button class="btn btn--sm" id="pause" data-paused="false">${icon('pause', 13)} Pause</button></div>
+              <div class="ot-stage__controls"><button class="btn btn--sm" id="replay" aria-label="Replay the lesson from the first step">${icon('replay', 13)} Replay</button><button class="btn btn--sm" id="pause" data-paused="false">${icon('pause', 13)} Pause</button><span class="ot-speed" role="group" aria-label="Animation speed" title="Animation speed"><button type="button" class="ot-speed__btn" id="speed-down" aria-label="Slower">−</button><output id="speed-value" class="ot-speed__value" aria-live="polite">1×</output><button type="button" class="ot-speed__btn" id="speed-up" aria-label="Faster">+</button></span><span class="ot-zoom" role="group" aria-label="Camera"><button class="btn btn--sm" id="zoom-out" aria-label="Zoom out" title="Zoom out (Ctrl + scroll)">−</button><button class="btn btn--sm" id="zoom-fit" aria-label="Fit the scene" title="Fit the scene">Fit</button><button class="btn btn--sm" id="zoom-in" aria-label="Zoom in" title="Zoom in (Ctrl + scroll)">+</button></span></div>
             </div>
             <svg id="diagram" class="ot-stage__svg" role="img" aria-label="Animated OT system diagram"></svg>
             <div class="ot-legend"><span><i class="ot-dot ot-dot--input"></i> measurement / command</span><span><i class="ot-dot ot-dot--result"></i> status / response</span></div>
@@ -382,11 +389,6 @@ document.querySelector('#app').innerHTML = `
           </aside>
         </div>
 
-        <section class="ot-plan card" aria-label="Lesson plan">
-          <header class="ot-plan__head"><span class="eyebrow">LESSON PLAN</span><span class="muted small" id="map-count"></span></header>
-          <ol id="step-list" class="ot-plan__steps"></ol>
-          <div class="ot-plan__parts" id="beat-row" hidden></div>
-        </section>
       </section>
     </main>
   </div>`;
@@ -395,6 +397,36 @@ document.querySelector('.hub-nav .is-active')?.scrollIntoView({ block: 'nearest'
 if (matchMedia('(max-width: 680px)').matches) {
   document.querySelector('.ot-outline')?.removeAttribute('open');
   document.querySelector('.ot-map')?.removeAttribute('open');
+}
+
+// Lesson plan strip: one row of steps, scrolled so the active step sits in the middle.
+let planbarReady = false;
+function centreActiveStep(smooth) {
+  const bar = document.querySelector('#stepper'), item = bar?.querySelector('.ot-stepper__item.is-active');
+  if (!item) return;
+  const b = bar.getBoundingClientRect(), r = item.getBoundingClientRect();
+  const target = bar.scrollLeft + (r.left - b.left) - (b.width - r.width) / 2;
+  bar.scrollTo({ left: Math.max(0, target), behavior: smooth ? 'smooth' : 'instant' });
+  updatePlanbar();
+}
+function updatePlanbar() {
+  const bar = document.querySelector('#stepper'), wrap = document.querySelector('#planbar');
+  if (!bar || !wrap) return;
+  const max = bar.scrollWidth - bar.clientWidth;
+  const atStart = bar.scrollLeft <= 2, atEnd = bar.scrollLeft >= max - 2;
+  wrap.classList.toggle('is-scrollable', max > 2);
+  wrap.classList.toggle('at-start', atStart);
+  wrap.classList.toggle('at-end', atEnd);
+  document.querySelector('#plan-prev').disabled = atStart;
+  document.querySelector('#plan-next').disabled = atEnd;
+}
+document.querySelector('#stepper').addEventListener('scroll', updatePlanbar, { passive: true });
+addEventListener('resize', updatePlanbar);
+for (const [id, dir] of [['#plan-prev', -1], ['#plan-next', 1]]) {
+  document.querySelector(id).addEventListener('click', () => {
+    const bar = document.querySelector('#stepper');
+    bar.scrollBy({ left: dir * bar.clientWidth * 0.8, behavior: 'smooth' });
+  });
 }
 
 let tankFillFrame = 0;
@@ -450,23 +482,32 @@ function el2(tag, attrs, parent) {
 const stage = new Stage(document.querySelector('#diagram'));
 // Camera: the shared Stage may zoom up to 1.35×, which makes parts with only 2–4 nodes look
 // blown up next to busier parts. Cap the zoom so every part reads at a similar scale.
-const MAX_ZOOM = 0.7;
+const MAX_ZOOM = 0.9;
 {
   const baseFit = stage.fit.bind(stage);
   stage.fit = (visible, instant, extra, compact) => {
+    const bf = bandStep && bandFrame(bandStep);
+    if (bf?.hasFull) extra = [...(extra || []), { minX: bf.minX, maxX: bf.minX + 220, minY: bf.labelY - 20, maxY: bf.labelY + 10 }];
     baseFit(visible, instant, extra, compact);
     const vp = stage.svg.getBoundingClientRect();
     if (!vp.width || !vp.height || !stage.target) return;
     let [x, y, w, h] = stage.target;
+    // Margin so the (1.4×) animation badges at the scene edges are never clipped.
+    x -= 50; w += 100; y -= 50; h += 70;
     const cx = x + w / 2, cy = y + h / 2;
     // With "meet" scaling the zoom is the smaller ratio.
     const zoom = Math.min(vp.width / w, vp.height / h);
     if (zoom > MAX_ZOOM) { w *= zoom / MAX_ZOOM; h *= zoom / MAX_ZOOM; }
     stage.target = [cx - w / 2, cy - h / 2, w, h];
+    fitTarget = [...stage.target];
+    if (holdShot && holdShot[0]) { stage.target = [...holdShot[0]]; return; }
     if (instant) { stage.view = [...stage.target]; stage.svg.setAttribute('viewBox', stage.view.map((v) => v.toFixed(1)).join(' ')); stage.camFrom = [...stage.view]; }
   };
 }
 let compactStage = null;
+let fitTarget = null;
+// Set while a timed reveal re-applies the scene: [shot to keep] keeps the director's camera.
+let holdShot = null;
 let stageLayoutKey = null;
 
 // ---- per-part layout for deep lessons (desktop) ----
@@ -488,9 +529,19 @@ function loadPositions(positions, keepView) {
   }));
   stage.load({ ...lesson, nodes }, { keepView });
 }
-const ROW_GAP = 250, MIN_SHIFT = 330;
+const ROW_GAP = 235, MIN_SHIFT = 310;
 function foldPositions(base, show) {
   const ids = (show || []).filter((id) => base[id]);
+  // Two devices far apart on the plant map: draw them closer so the camera can zoom in.
+  if (ids.length === 2) {
+    const [[ax, ay], [bx, by]] = ids.map((id) => base[id]);
+    const d = Math.hypot(bx - ax, by - ay), want = 480;
+    if (d <= want) return base;
+    const k = (1 - want / d) / 2, out = { ...base };
+    out[ids[0]] = [ax + (bx - ax) * k, ay + (by - ay) * k];
+    out[ids[1]] = [bx - (bx - ax) * k, by - (by - ay) * k];
+    return out;
+  }
   if (ids.length < 3) return base;
   const xs = ids.map((id) => base[id][0]), ys = ids.map((id) => base[id][1]);
   const W = Math.max(...xs) - Math.min(...xs), H = Math.max(...ys) - Math.min(...ys);
@@ -498,7 +549,7 @@ function foldPositions(base, show) {
   for (const y of [...new Set(ys)].sort((a, b) => a - b)) if (!rows.length || y - rows[rows.length - 1] > 60) rows.push(y);
   if (rows.length < 3 || H < W * 2) return base;
   const R = rows.length, newH = (R - 1) * ROW_GAP;
-  const shift = Math.max(MIN_SHIFT, (1.7 * newH - W) / (R - 1));
+  const shift = Math.max(MIN_SHIFT, (1.4 * newH - W) / (R - 1));
   const cy = (Math.min(...ys) + Math.max(...ys)) / 2, cx = (Math.min(...xs) + Math.max(...xs)) / 2;
   const out = { ...base };
   for (const id of ids) {
@@ -509,9 +560,80 @@ function foldPositions(base, show) {
   }
   return out;
 }
+// ---- level bands (Purdue-style horizontal levels) for deep lessons that export `bands` ----
+// Bands are screen-space rectangles behind the scene, each with a caption at its top-left.
+// A band with x0/x1 is a side zone (e.g. the safety zone) and is drawn only when a visible
+// device sits inside it. `step.band` (id or list) highlights the level being taught.
+let bandStep = null;
+// ---- per-part camera layout ----
+// Every device sits once on a large plant map. A part that shows only a few of them would
+// otherwise be framed with large empty gaps (unused rows and columns), leaving the devices tiny.
+// For each part, the visible devices' columns and rows are pulled together: gaps wider than
+// GAP_X / GAP_Y are shortened to that size, so the camera can frame them closely.
+const GAP_X = 340, GAP_Y = 285;
+function axisMap(vals, cap) {
+  const sorted = [...new Set(vals)].sort((a, b) => a - b);
+  const groups = [];
+  for (const v of sorted) {
+    const last = groups[groups.length - 1];
+    if (last && v - last.hi <= 40) last.hi = v; else groups.push({ lo: v, hi: v, shift: 0 });
+  }
+  for (let i = 1; i < groups.length; i++) {
+    const gap = groups[i].lo - groups[i - 1].hi;
+    groups[i].shift = groups[i - 1].shift + Math.max(0, gap - cap);
+  }
+  return (v) => { let sh = 0; for (const g of groups) if (v >= g.lo - 40) sh = g.shift; return v - sh; };
+}
+let partPos = null;
+function compactPositions(base, show) {
+  const ids = (show || []).filter((id) => base[id]);
+  if (ids.length < 2) return base;
+  const mx = axisMap(ids.map((id) => base[id][0]), GAP_X);
+  const my = axisMap(ids.map((id) => base[id][1]), GAP_Y);
+  const out = { ...base };
+  for (const id of ids) out[id] = [mx(base[id][0]), my(base[id][1])];
+  return out;
+}
+function bandFrame(step) {
+  const bands = lesson.deep?.bands;
+  if (!bands || compactStage || !deepBase || !partPos) return null;
+  const ids = (step.show || []).filter((id) => deepBase[id]);
+  if (!ids.length) return null;
+  const xs = ids.map((id) => partPos[id][0]), ys = ids.map((id) => partPos[id][1]);
+  const inside = (b, id) => { const [x, y] = deepBase[id]; return (b.x0 == null || (x >= b.x0 && x <= b.x1)) && y >= b.y0 && y <= b.y1; };
+  const list = [];
+  for (const b of bands) {
+    const members = ids.filter((id) => inside(b, id));
+    if (!members.length) continue;
+    // Keep the band's margins around its visible members, measured on the original map.
+    // Fixed padding around the visible members, so a zone never keeps empty space for hidden devices.
+    const mxs = members.map((id) => partPos[id][0]), mys = members.map((id) => partPos[id][1]);
+    const Y0 = Math.min(...mys) - 165, Y1 = Math.max(...mys) + 118;
+    const X0 = b.x0 == null ? null : Math.min(...mxs) - 165;
+    const X1 = b.x1 == null ? null : Math.max(...mxs) + 165;
+    list.push({ ...b, X0, X1, Y0, Y1 });
+  }
+  const full = list.filter((b) => b.X0 == null);
+  return { hasFull: full.length > 0, minX: Math.min(...xs) - 330, maxX: Math.max(...xs) + 210, list, labelY: full.length ? Math.min(...full.map((b) => b.Y0)) + 34 : Math.min(...ys) };
+}
+function drawBands(step) {
+  const Z = stage.layers.zones;
+  Z.querySelectorAll('.ot-band').forEach((n) => n.remove());
+  const f = bandFrame(step);
+  if (!f) return;
+  const focus = new Set([].concat(step.band || []));
+  for (const b of f.list) {
+    const x0 = b.X0 ?? f.minX, x1 = b.X1 ?? f.maxX;
+    const g = el2('g', { class: `ot-band ot-band--${b.tone || 'plain'}${focus.has(b.id) ? ' is-focus' : ''}` }, Z);
+    el2('rect', { x: x0, y: b.Y0 + 5, width: x1 - x0, height: b.Y1 - b.Y0 - 10, rx: 18 }, g);
+    const t = el2('text', { x: x0 + 20, y: b.Y0 + 34, class: 'ot-band__label' }, g);
+    t.textContent = b.label;
+  }
+}
 function relayoutForPart(step, keepView = true) {
   if (!deepBase) return false;
-  const positions = foldPositions(deepBase, step.show);
+  partPos = compactPositions(deepBase, step.show);
+  const positions = lesson.deep?.fold === false ? partPos : foldPositions(partPos, step.show);
   const key = JSON.stringify((step.show || []).map((id) => positions[id]));
   if (key === partLayoutKey) return false;
   partLayoutKey = key;
@@ -618,18 +740,21 @@ function show(index, { instant = false, playback = false, beat: wantBeat = 0 } =
   save(progress);
   syncDashboard();
   history.replaceState(null, '', `#/${lesson.id}/${current + 1}`);
+  bandStep = step;
   const rebuilt = relayoutForPart(step);
   showDiagram(step, instant);
+  drawBands(step);
   schedulePillClear();
   updateTankWater(step, instant || rebuilt);
   updateValveState(step);
   drawFx(stage, step);
+  startDirector(step);
   revealTimers.forEach(clearTimeout);
   revealTimers = (step.reveal || []).map((frame) => setTimeout(() => {
     const merged = { ...step, ...frame };
     updateTankWater(merged, false);
     updateValveState(merged);
-  }, Math.max(0, Number(frame.after) || 0) + 40));
+  }, Math.max(0, Number(frame.after) || 0) / speed + 40));
   const { domainIndex, topicIndex } = lessonLocation(lessonIndex);
   document.querySelector('#lesson-eyebrow').textContent = `COURSE ${String(domainIndex + 1).padStart(2, '0')} · SECTION ${String(topicIndex + 1).padStart(2, '0')} · ${DOMAINS[domainIndex].title.toUpperCase()}`;
   document.querySelector('#domain-crumb').textContent = DOMAINS[domainIndex].title;
@@ -651,38 +776,20 @@ function show(index, { instant = false, playback = false, beat: wantBeat = 0 } =
   const furthest = runFurthest;
   const partCount = lesson.steps.reduce((n, item) => n + (item.beats?.length || 1), 0);
   document.querySelector('#map-count').textContent = `${lesson.steps.length} steps · ${partCount} parts`;
-  document.querySelector('#step-list').innerHTML = lesson.steps.map((item, i) => {
-    const parts = item.beats?.length || 1;
-    const seenUpTo = i < current ? parts : i === current ? beat + 1 : 0;
-    const dots = Array.from({ length: parts }, (_, k) => `<i class="${k < seenUpTo ? 'is-on' : ''}"></i>`).join('');
-    const state = i === current ? 'is-active' : i < furthest ? 'is-seen' : '';
-    return `<li><button type="button" class="ot-plan__step ${state}" data-step="${i}" ${i === current ? 'aria-current="step"' : ''}>
-      <span class="ot-plan__num">${i < furthest && i !== current ? '✓' : i + 1}</span>
-      <span class="ot-plan__title">${item.short}</span>
-      <span class="ot-plan__meta">${parts > 1 ? `${parts} parts` : '1 screen'}</span>
-      <span class="ot-plan__dots" aria-hidden="true">${dots}</span>
-    </button></li>`;
-  }).join('');
   document.querySelector('#stepper').innerHTML = `<ol>${lesson.steps.map((item, i) => {
     const parts = item.beats?.length || 1;
     const seen = i < current ? parts : i === current ? beat + 1 : 0;
     const state = i === current ? 'is-active' : i < furthest ? 'is-seen' : '';
-    return `<li><button type="button" class="ot-stepper__item ${state}" data-step="${i}" title="${item.short}" ${i === current ? 'aria-current="step"' : ''}><b>${i < furthest && i !== current ? '✓' : i + 1}</b><span>${item.short}</span><small>${parts > 1 ? `part ${seen} of ${parts}` : (seen ? "done" : "1 screen")}</small></button></li>`;
+    return `<li><button type="button" class="ot-stepper__item ${state}" data-step="${i}" title="${item.short}" ${i === current ? 'aria-current="step"' : ''}><b>${i < furthest && i !== current ? '✓' : i + 1}</b><span>${item.short}</span><small>${parts > 1 ? (seen ? `part ${seen} of ${parts}` : `${parts} parts`) : (seen ? 'done' : '1 screen')}</small></button></li>`;
   }).join('')}</ol>`;
   const cardParts = document.querySelector('#card-parts');
   cardParts.hidden = !beats;
   cardParts.innerHTML = beats ? `<span class="ot-card-parts__label">Parts in this step</span><ol>${beats.map((b, k) => `<li><button type="button" class="ot-card-part ${k === beat ? 'is-active' : ''} ${k < beat ? 'is-seen' : ''}" data-beat="${k}" ${k === beat ? 'aria-current="true"' : ''}><b>${k < beat ? '✓' : k + 1}</b>${b.short}</button></li>`).join('')}</ol>` : '';
   {
     const bar = document.querySelector('#stepper'), item = bar.querySelector('.ot-stepper__item.is-active');
-    if (item) {
-      const left = item.offsetLeft - bar.offsetLeft, right = left + item.offsetWidth;
-      if (left < bar.scrollLeft) bar.scrollLeft = left - 8;
-      else if (right > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = right - bar.clientWidth + 8;
-    }
+    updatePlanbar();
+    if (item) requestAnimationFrame(() => { centreActiveStep(planbarReady); planbarReady = true; });
   }
-  const beatRow = document.querySelector('#beat-row');
-  beatRow.hidden = !beats;
-  beatRow.innerHTML = beats ? `<span class="ot-plan__parts-label">Step ${current + 1} · ${lesson.steps[current].short}</span><ol>${beats.map((b, k) => `<li><button type="button" class="ot-beat ${k === beat ? 'is-active' : ''} ${k < beat ? 'is-seen' : ''}" data-beat="${k}" ${k === beat ? 'aria-current="true"' : ''}><b>${k + 1}</b>${b.short}</button></li>`).join('')}</ol>` : '';
   document.querySelectorAll('[data-step]').forEach((button) => button.addEventListener('click', () => show(Number(button.dataset.step))));
   document.querySelectorAll('[data-beat]').forEach((button) => button.addEventListener('click', () => show(current, { beat: Number(button.dataset.beat) })));
   document.querySelectorAll('[data-lesson]').forEach((button) => {
@@ -706,6 +813,221 @@ function show(index, { instant = false, playback = false, beat: wantBeat = 0 } =
   document.querySelector('#next').disabled = finished && lastLesson;
   document.querySelector('#next').textContent = finished ? (lastLesson ? 'Course complete ✓' : 'Next section →') : 'Next step →';
 }
+
+// ---- playback speed (0.25× – 1.5×) ----
+// Scales the stage clock (packets, camera), timed reveals, badge timers and the CSS animations.
+const SPEEDS = [0.25, 0.5, 0.75, 1, 1.5];
+let speed = SPEEDS.includes(Number(localStorage.getItem('ot:speed'))) ? Number(localStorage.getItem('ot:speed')) : 1;
+function applySpeed() {
+  stage.speed = speed;
+  setFxSpeed(speed);
+  for (const a of stage.svg.getAnimations?.({ subtree: true }) || []) if (a.playbackRate !== speed) a.playbackRate = speed;
+}
+function setSpeed(v) {
+  speed = v;
+  localStorage.setItem('ot:speed', String(v));
+  const i = SPEEDS.indexOf(v);
+  document.querySelector('#speed-value').textContent = `${v}×`;
+  document.querySelector('#speed-down').disabled = i <= 0;
+  document.querySelector('#speed-up').disabled = i >= SPEEDS.length - 1;
+  applySpeed();
+}
+const stepSpeed = (d) => setSpeed(SPEEDS[Math.min(SPEEDS.length - 1, Math.max(0, SPEEDS.indexOf(speed) + d))]);
+document.querySelector('#speed-down').addEventListener('click', () => stepSpeed(-1));
+document.querySelector('#speed-up').addEventListener('click', () => stepSpeed(1));
+setSpeed(speed);
+let speedCheck = 0;
+
+// Guard the camera: never hand the SVG a zero or negative view size (can happen
+// for one frame while the stage is being resized or re-framed).
+{
+  const el = stage.svg, set = el.setAttribute.bind(el);
+  el.setAttribute = (name, value) => {
+    if (name === 'viewBox') {
+      const v = String(value).trim().split(/\s+/).map(Number);
+      if (v.length !== 4 || v.some((n) => !Number.isFinite(n)) || v[2] <= 0 || v[3] <= 0) return;
+    }
+    set(name, value);
+  };
+}
+const baseApply = stage.apply.bind(stage);
+stage.apply = (st, opts = {}) => {
+  if (!opts.reveal) return baseApply(st, opts);
+  const keep = director || directorDone ? [stage.target || stage.view] : null;
+  holdShot = keep;
+  try { baseApply(st, opts); } finally { holdShot = null; }
+  // the reveal redrew the labels at their raw spots: clear them again
+  schedulePillClear();
+  // the reveal restarted the packets: re-plan the shots from the new timeline, no overview
+  if (keep && directorStep) startDirector(directorStep, { resume: true });
+};
+// ---- automatic camera director ----
+// When a part's whole scene is too small to read, the camera directs itself along the part's
+// own timeline, always at a readable zoom (never below READABLE):
+//   overview (whole scene, ~1 s) → each packet hop framed with both of its devices (or, for a
+//   hop too long to show large, a smooth follow of the packet) → each device as its animation
+//   badge fires → a final shot of where the story lands. Manual zoom or pan stops it.
+const READABLE = 0.66, MAX_ZOOM_SHOT = 0.9, OVERVIEW_MS = 1100, DWELL_MS = 1300, FX_HOLD_MS = 1700;
+let director = null, directorStep = null, directorDone = false;
+const vpSize = () => { const r = stage.svg.getBoundingClientRect(); return [r.width || 1, r.height || 1]; };
+const zoomOf = (v) => { const [W, H] = vpSize(); return Math.min(W / v[2], H / v[3]); };
+function viewAt(cx, cy, z) { const [W, H] = vpSize(); const w = W / z, h = H / z; return [cx - w / 2, cy - h / 2, w, h]; }
+// Frame a box as large as possible (≤ MAX_ZOOM_SHOT). null when it cannot be read at READABLE.
+function frameBox(b) {
+  const [W, H] = vpSize();
+  const z = Math.min(MAX_ZOOM_SHOT, W / (b[2] - b[0]), H / (b[3] - b[1]));
+  return z >= READABLE ? viewAt((b[0] + b[2]) / 2, (b[1] + b[3]) / 2, z) : null;
+}
+function nodesBox(ids) {
+  let b = [Infinity, Infinity, -Infinity, -Infinity];
+  for (const id of ids) {
+    const ne = stage.nodeEls[id];
+    if (!ne?.bounds || ne.g?.classList.contains('is-hidden')) continue;
+    // real extent of the device: art, name, subtitle and name tag (+ room above for the badge)
+    let g = null; try { g = ne.g.getBBox(); } catch { /* not rendered */ }
+    const minX = Math.min(ne.bounds.minX, g ? g.x : Infinity) - 60, maxX = Math.max(ne.bounds.maxX, g ? g.x + g.width : -Infinity) + 60;
+    const maxY = Math.max(ne.bottomY + 40, g ? g.y + g.height : -Infinity) + 36;
+    b = [Math.min(b[0], minX), Math.min(b[1], ne.top - 130), Math.max(b[2], maxX), Math.max(b[3], maxY)];
+  }
+  return isFinite(b[0]) ? b : null;
+}
+const union = (a, b) => (!a ? b : !b ? a : [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])]);
+function packetAt(f, t) {
+  const tt = t - (f.delay || 0);
+  if (tt < 0 || tt > f.dur || !f.segs?.length) return null;
+  const d = (tt / f.dur) * f.total;
+  const seg = f.segs.find((x) => d <= x.start + x.len) || f.segs[f.segs.length - 1];
+  const k = seg.len ? (d - seg.start) / seg.len : 0;
+  return { x: seg.a[0] + (seg.b[0] - seg.a[0]) * k, y: seg.a[1] + (seg.b[1] - seg.a[1]) * k, leg: seg.leg ?? 0, k, seg };
+}
+// Expand a shot to take in devices it cuts in half, as long as it stays readable.
+function pillBoxes() {
+  const inv = stage.svg.getScreenCTM()?.inverse();
+  if (!inv) return [];
+  return [...stage.svg.querySelectorAll('.labels .pill')].map((e) => {
+    const r = e.getBoundingClientRect();
+    if (!r.width) return null;
+    const p = new DOMPoint(r.left, r.top).matrixTransform(inv), q = new DOMPoint(r.right, r.bottom).matrixTransform(inv);
+    return [p.x - 6, p.y - 6, q.x + 6, q.y + 6];
+  }).filter(Boolean);
+}
+function completeShot(v, ids, keep = null) {
+  for (const box of [...ids.map((id) => nodesBox([id])), ...pillBoxes()]) {
+    if (!box) continue;
+    const [x, y, w, h] = v;
+    const ix = Math.max(0, Math.min(box[2], x + w) - Math.max(box[0], x)), iy = Math.max(0, Math.min(box[3], y + h) - Math.max(box[1], y));
+    if (!(ix * iy > 0 && (ix < box[2] - box[0] - 1 || iy < box[3] - box[1] - 1))) continue;
+    const grown = frameBox(union([x, y, x + w, y + h], box));
+    if (grown) { v = grown; continue; }
+    // can't take it in readably: slide the shot so it is fully out instead of cut in half,
+    // as long as the devices this shot is about stay fully inside
+    const cand = [
+      [box[2] + 4 - x, 0], [box[0] - 4 - (x + w), 0], [0, box[3] + 4 - y], [0, box[1] - 4 - (y + h)],
+    ].filter(([dx, dy]) => Math.abs(dx) < w * 0.35 && Math.abs(dy) < h * 0.35)
+      .sort((a, b) => Math.hypot(...a) - Math.hypot(...b));
+    for (const [dx, dy] of cand) {
+      const nv = [x + dx, y + dy, w, h];
+      if (!keep) { v = nv; break; }
+      // the subject must stay fully inside AND near the centre: a slide that parks it at the
+      // edge (and cuts its badges off) is worse than a neighbour cut at the border
+      const inside = keep[0] >= nv[0] && keep[1] >= nv[1] && keep[2] <= nv[0] + w && keep[3] <= nv[1] + h;
+      const offX = Math.abs((keep[0] + keep[2]) / 2 - (nv[0] + w / 2)), offY = Math.abs((keep[1] + keep[3]) / 2 - (nv[1] + h / 2));
+      if (inside && offX <= w * 0.15 && offY <= h * 0.15) { v = nv; break; }
+    }
+  }
+  return v;
+}
+function startDirector(step, { resume = false } = {}) {
+  director = null;
+  if (!resume) { directorStep = step; directorDone = false; }
+  if (compactStage || !fitTarget || zoomOf(fitTarget) >= READABLE) return;
+  // Summary parts are about the whole picture: keep the full scene, no zooming in.
+  if (/recap|summary|big picture|overview|putting it together/i.test(`${step.short || ''} ${step.tag || ''} ${step.title || ''}`)) return;
+  const shown = step.show || Object.keys(stage.nodeEls);
+  const flows = (stage.flows || []).filter((f) => f.segs?.length && f.path?.length > 1);
+  const fx = (step.fx || [])
+    .map((f) => ({ at: Math.max(OVERVIEW_MS, f.at || 0), ids: [f.node, f.from, f.to].filter((id) => id && stage.nodeEls[id]) }))
+    .filter((e) => e.ids.length)
+    .sort((a, b) => a.at - b.at);
+  const flowEnd = flows.reduce((m, f) => Math.max(m, (f.delay || 0) + f.dur), 0);
+  const fxEnd = fx.reduce((m, e) => Math.max(m, e.at + FX_HOLD_MS), 0);
+  // Final shot: where the animations land (fx devices + end of each packet path).
+  const landIds = [...new Set([...fx.flatMap((e) => e.ids), ...flows.map((f) => f.path[f.path.length - 1])])];
+  let settle = frameBox(nodesBox(landIds) || [0, 0, 1, 1]);
+  if (!settle) {
+    // too spread to show together: land on the last thing that happens
+    const lastFx = fx[fx.length - 1];
+    const lastFlow = [...flows].sort((a, b) => (a.delay || 0) + a.dur - ((b.delay || 0) + b.dur)).pop();
+    const ids = lastFx && (!lastFlow || lastFx.at >= (lastFlow.delay || 0) + lastFlow.dur) ? lastFx.ids : lastFlow ? lastFlow.path.slice(-2) : [];
+    const box = nodesBox(ids);
+    settle = box && (frameBox(box) || viewAt((box[0] + box[2]) / 2, (box[1] + box[3]) / 2, READABLE));
+  }
+  if (settle && settle !== fitTarget) settle = completeShot(settle, shown, nodesBox(landIds));
+  director = { flows, fx: resume ? [] : fx, settle, shown, end: Math.max(flowEnd, resume ? 0 : fxEnd, resume ? 0 : OVERVIEW_MS), subject: resume ? 'resume' : 'overview', since: resume ? -1e9 : 0, resume };
+}
+// What should the camera look at, at stage time t?
+function subjectAt(d, t) {
+  for (const f of d.flows) {
+    const p = packetAt(f, t);
+    if (!p) continue;
+    const a = f.path[p.leg], b = f.path[p.leg + 1];
+    const hop = frameBox(nodesBox([a, b]) || [0, 0, 1, 1]);
+    if (hop) return { key: `hop:${f.path.join('>')}:${p.leg}`, view: completeShot(hop, d.shown, nodesBox([a, b])) };
+    // long hop: follow the packet, looking a little ahead toward the next device
+    const nb = stage.nodeEls[b];
+    const bx = nb ? (nb.bounds.minX + nb.bounds.maxX) / 2 : p.x, by = nb ? (nb.top + nb.bottomY) / 2 : p.y;
+    const lx = p.x + (bx - p.x) * 0.25, ly = p.y + (by - p.y) * 0.25;
+    return { key: `follow:${f.path.join('>')}:${p.leg}`, view: viewAt(lx, ly - 40, Math.max(READABLE, 0.74)), follow: true };
+  }
+  const live = d.fx.filter((e) => t >= e.at && t < e.at + FX_HOLD_MS).pop();
+  if (live) {
+    const box = nodesBox(live.ids);
+    const v = box && (frameBox(box) || viewAt((box[0] + box[2]) / 2, (box[1] + box[3]) / 2, READABLE));
+    if (v) return { key: `fx:${live.ids.join(',')}`, view: completeShot(v, d.shown, box) };
+  }
+  return null;
+}
+
+function stickBandLabels() {
+  const v = stage.view;
+  if (!v) return;
+  for (const g of stage.layers.zones.querySelectorAll('.ot-band')) {
+    const r = g.firstChild, t = g.lastChild;
+    const x0 = +r.getAttribute('x'), x1 = x0 + +r.getAttribute('width');
+    const y0 = +r.getAttribute('y'), y1 = y0 + +r.getAttribute('height');
+    const x = Math.min(Math.max(x0 + 20, v[0] + 24), x1 - 180);
+    const y = Math.min(Math.max(y0 + 29, v[1] + 30), y1 - 10);
+    t.setAttribute('x', x.toFixed(1)); t.setAttribute('y', y.toFixed(1));
+  }
+}
+function directorTick() {
+  requestAnimationFrame(directorTick);
+  stickBandLabels();
+  if (speed !== 1 && performance.now() - speedCheck > 250) { speedCheck = performance.now(); applySpeed(); }
+  const d = director;
+  if (!d || !stage.view) return;
+  const t = stage.time;
+  if (t < OVERVIEW_MS && !d.resume) return; // establishing shot
+  if (t >= d.end) { if (d.settle) setCamera(d.settle); director = null; directorDone = true; return; }
+  const sub = subjectAt(d, t);
+  if (!sub) return; // nothing new is happening: hold the current shot
+  if (sub.key !== d.subject) {
+    // hold each shot long enough to read, unless the packet is already leaving it
+    if (t - d.since < DWELL_MS && !sub.follow && d.subject !== 'overview') return;
+    d.subject = sub.key; d.since = t;
+    setCamera(sub.view);
+    d.easeUntil = performance.now() + 750;
+    return;
+  }
+  if (sub.follow && performance.now() >= d.easeUntil) {
+    const nv = stage.view.map((c, i) => c + (sub.view[i] - c) * 0.08);
+    stage.view = nv; stage.target = [...nv]; stage.camFrom = [...nv];
+    stage.svg.setAttribute('viewBox', nv.map((n) => n.toFixed(1)).join(' '));
+  } else if (sub.follow) {
+    stage.target = sub.view;
+  }
+}
+requestAnimationFrame(directorTick);
 
 show(current, { instant: true });
 // Keep each beat on screen while the learner reads it. Replay is the explicit
@@ -733,7 +1055,6 @@ function restartLesson() {
   stage.setPaused(false);
   setPauseButton(false);
   current = 0;
-  beat = 0;
   runFurthest = 0;
   loadStageLayout();
   lessonPlayback = true;
@@ -741,6 +1062,55 @@ function restartLesson() {
   scheduleLessonPlayback();
 }
 document.querySelector('#replay').addEventListener('click', restartLesson);
+// ---- learner camera: zoom buttons, Ctrl/pinch + scroll, drag to pan, Fit to reset ----
+function setCamera(view) {
+  stage.target = view;
+  stage.camFrom = [...(stage.view || view)];
+  stage.camStart = performance.now();
+}
+function zoomBy(f, px, py) {
+  const [x, y, w, h] = stage.target || stage.view;
+  const nw = Math.min(6000, Math.max(320, w * f)), k = nw / w;
+  const cx = px ?? x + w / 2, cy = py ?? y + h / 2;
+  setCamera([cx - (cx - x) * k, cy - (cy - y) * k, w * k, h * k]);
+}
+document.querySelector('#zoom-in').addEventListener('click', () => { director = null; directorDone = true; directorStep = null; zoomBy(0.8); });
+document.querySelector('#zoom-out').addEventListener('click', () => { director = null; directorDone = true; directorStep = null; zoomBy(1.25); });
+document.querySelector('#zoom-fit').addEventListener('click', () => { director = null; directorDone = true; directorStep = null; if (fitTarget) setCamera([...fitTarget]); });
+{
+  const svg = stage.svg;
+  const toWorld = (e) => {
+    const r = svg.getBoundingClientRect(), [x, y, w, h] = stage.view;
+    const s = Math.max(w / r.width, h / r.height); // viewBox uses "meet" scaling
+    return [x + w / 2 + (e.clientX - r.left - r.width / 2) * s, y + h / 2 + (e.clientY - r.top - r.height / 2) * s, s];
+  };
+  svg.addEventListener('wheel', (e) => {
+    if (!e.ctrlKey && !e.metaKey) return; // plain scrolling keeps scrolling the page
+    e.preventDefault();
+    director = null; directorDone = true; directorStep = null;
+    const [wx, wy] = toWorld(e);
+    zoomBy(Math.exp(e.deltaY * 0.004), wx, wy);
+  }, { passive: false });
+  let drag = null;
+  svg.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || e.target.closest('.fx-badge, .fx-travel, a, button')) return;
+    director = null; directorDone = true; directorStep = null;
+    drag = { x: e.clientX, y: e.clientY, view: [...stage.view], s: toWorld(e)[2] };
+    svg.setPointerCapture(e.pointerId);
+    svg.classList.add('is-panning');
+  });
+  svg.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const [x, y, w, h] = drag.view;
+    const v = [x - (e.clientX - drag.x) * drag.s, y - (e.clientY - drag.y) * drag.s, w, h];
+    stage.view = v; stage.target = [...v]; stage.camFrom = [...v];
+    svg.setAttribute('viewBox', v.map((n) => n.toFixed(1)).join(' '));
+  });
+  const end = () => { drag = null; svg.classList.remove('is-panning'); };
+  svg.addEventListener('pointerup', end);
+  svg.addEventListener('pointercancel', end);
+}
+
 document.querySelector('#pause').addEventListener('click', (event) => {
   const paused = event.currentTarget.dataset.paused !== 'true';
   if (paused && lessonPlayback) {

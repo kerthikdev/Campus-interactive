@@ -10,7 +10,15 @@ function read(key) {
 }
 export function mountSSH(panel) {
   if (!['127.0.0.1', 'localhost'].includes(location.hostname)) {
-    panel.textContent = 'Remote SSH requires a local Linux Playground and its loopback bridge. Open this app on your computer to connect.';
+    panel.innerHTML = `
+      <section class="ssh-hosted-setup" aria-label="Remote SSH setup">
+        <h2>Connect from your computer</h2>
+        <p>Start the Linux Playground and its SSH helper from your local Linux folder.</p>
+        <p><code>npm run dev</code></p>
+        <a class="btn btn--sm btn--primary" href="http://127.0.0.1:4191/linux/?terminal=ssh#/play"
+          target="_blank" rel="noopener noreferrer">Open local SSH terminal (new tab)</a>
+        <p>If the page does not open, check that the local app is running on port 4191.</p>
+      </section>`;
     return () => {};
   }
   panel.innerHTML = `

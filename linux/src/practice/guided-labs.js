@@ -42,21 +42,26 @@ function evidenceLab(section, [title, scenario, evidence, first, second, whyItWo
 function shellLab(task) {
   const solution = task.goals.map(([, , command]) => command);
   return {
+    minutes: task.minutes,
     title: task.title,
     scenario: task.scenario + ' Commands run in the browser sandbox.',
+    ticket: task.ticket,
     goals: task.goals.map(([goal]) => goal),
     hints: task.goals.map(([, technique, command]) => [technique, command.split(' ')[0] + ' …', command]),
     fixtures: task.fixtures ?? {},
     solution,
-    verify: [],
-    checks: orderedChecks(task.goals.map(([, , command, contains]) => ({ command, code: 0, contains }))),
+    verify: task.verify ?? [],
+    checks: task.checks ?? orderedChecks(task.goals.map(([, , command, contains]) => ({ command, code: 0, contains }))),
+    expectedOutputLabel: task.expectedOutputLabel,
     expectedOutput: task.output,
     whyItWorks: task.why,
+    requirements: task.requirements,
   };
 }
 
 export const guidedLabs = SECTIONS.map(([section]) => ({
-  id: 'theory-guided-' + section, section, kind: 'guided', level: 'Beginner',
+  id: shellTasks[section]?.id ?? 'theory-guided-' + section, section,
+  kind: shellTasks[section]?.kind ?? 'guided', level: shellTasks[section]?.level ?? 'Beginner',
   learnLink: '#/' + section + '/1',
   theoryLink: '#/practice/theory/' + section,
   ...(shellTasks[section] ? shellLab(shellTasks[section]) : evidenceLab(section, evidenceCases[section])),

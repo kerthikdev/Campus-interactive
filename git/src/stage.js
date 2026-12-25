@@ -5,6 +5,7 @@
 // which packets ("flows") travel along which paths, plus per-node stats and badges.
 // The camera tweens its viewBox to fit whatever is visible.
 import { PATHS } from './icons.js';
+import { ART3D, drawArt3D, drawArtCargo } from './art3d.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const U = 34; // pixels per world unit
@@ -14,7 +15,144 @@ const CHAR_W = 8.2; // JetBrains Mono at 13.5px — monospace makes pill widths 
 export const iso = (x, y, z = 0) => [(x - y) * C30 * U, (x + y) * 0.5 * U - z * U];
 
 // Default look of each node kind: icon, footprint size and height (world units).
+// Parts are local to an isometric ground point. Each silhouette is drawn in SVG.
+export const GIT_ART = {
+  authGate:['GitHub entrance','server',[['side','M-72-58 58-88v81L-72 23Z'],['paper','M-54-46 39-67v59L-54 13Z'],['line','M-7-57V2m-18-22 11-3m14-4 11-3']]],
+  authRing:['Connection keyring','cache',[['paper','M-60-64a30 23 0 1 1 60 0 30 23 0 1 1-60 0Z'],['top','M-39-45-16-53 19-13 8 1-2-7-11 2Z'],['line','M-49-64a18 12 0 1 1 36 0 18 12 0 1 1-36 0Z']]],
+  authWallet:['Credential wallet','lb',[['side','M-66-67 54-87v61L-66 0Z'],['paper','M-58-60 63-81v53L-58-3Z'],['top','M10-48 68-62v24L10-24Z'],['line','M29-39l12-3']]],
+  authPass:['Scoped identity pass','lb',[['side','M-65-59 61-89v61L-65 5Z'],['paper','M-59-53 53-80v45L-59-11Z'],['line','M-43-41l53-12m-53 25 70-16m10-22v14']]],
+  authDesk:['HTTPS reception','dns',[['side','M-75-36 61-64v46L-75 12Z'],['top','M-75-36-21-66 84-79 61-64Z'],['line','M-54-23 40-43v19L-54-5Z']]],
+  authPair:['Public and private files','server',[['paper','M-66-46v-46l56-13v46Z M12-36v-46l55-13v46Z'],['top','M-49-63v-15l21-5v15Z'],['line','M24-66l24-5m-10 2v13m-71 2 11-3']]],
+  authBadge:['Host identity badge','dns',[['side','M-48-64 47-86v70L-48 6Z'],['paper','M-36-54 35-71v43L-36-11Z'],['line','M-23-44l43-10m-43 21 33-8m-28-32 39-9']]],
+  authGuide:['CLI concierge','cache',[['paper','M-52-27a52 45 0 0 1 104 0Z M-28-79a28 23 0 1 1 56 0 28 23 0 1 1-56 0Z'],['top','M-60-22 54-46v28L-60 6Z'],['line','M-28-23-11-27l-9 10m17-2 24-5']]],
+  authAddress:['Remote address sign','lb',[['side','M-75-67 69-94v51L-75-14Z'],['top','M-67-59 61-85v35L-67-23Z'],['line','M-43-42l75-15m-13-3 13 3-11 9M-30-23V8m66-43v27']]],
+
+  githubRooms: ['Cloud repository rooms','server',[['paper','M-79-18a26 22 0 0 1 15-40 33 26 0 0 1 58-14 34 27 0 0 1 55 7 27 25 0 1 1 19 47Z'],['side','M-48-48 25-68l30 17v55L-18 24-48 7Z'],['top','M-48-48 25-68l30 17-73 20Z'],['line','M-9-22l25-7v19l-25 7Zm33-9 25-7v19l-25 7Z']]],
+  githubWindow: ['Simplified GitHub view','dns',[['side','M-75-55 68-84V1L-75 26Z'],['paper','M-75-62 68-91V-6L-75 19Z'],['top','M-75-62 68-91v17L-75-45Z'],['line','M-62-32 53-56m-115 40 82-17m-82 34 94-20']]],
+  githubStarter: ['Starter file kit','lb',[['side','M-65-31 0-3l62-27v27L0 23-65-4Z'],['paper','M-57-42v-41l34 11v44ZM-19-48v-46l35 13v42ZM21-61v-47l35 8v44Z'],['line','M-50-68l20 6m17-9 22 7m19-22 21 5']]],
+  githubLock: ['Private repository lock','cache',[['paper','M-33-49v-25a33 28 0 0 1 66 0v25h-13v-25a20 16 0 0 0-40 0v25Z'],['top','M-50-55 48-75v74L-50 19Z'],['line','M0-43v27m-8-24a8 7 0 1 1 16 0 8 7 0 1 1-16 0Z']]],
+  githubHotspot: ['Tour spotlight','lb',[['side','M-50-13 2-35 54-12 2 12Z'],['paper','M-45-66a45 29 0 1 1 90 0 45 29 0 1 1-90 0Z'],['line','M0-87v42m-25-21h50M0-37v23']]],
+
+  undoMap: ['Undo map','server',[['paper','M-75-67 72-95v81L-75 14Z'],['line','M-54-36l39-8 30-28m-30 28 35 13m-35-13 36 3'],['top','M-58-44l17-3v16l-17 3ZM25-81l22-4v15l-22 4Zm4 44 23-4v15l-23 4Z']]],
+  undoEraser: ['Eraser','lb',[['side','M-65-49 25-81 65-51v24L-24 8-65-24Z'],['top','M-65-49 25-81 65-51-24-17Z'],['paper','M-28-62 3-73 43-42 12-31Z'],['line','M-24-17v25']]],
+  undoGauge: ['Risk gauge','lb',[['side','M-57 3v-35a57 46 0 0 1 114 0v35Z'],['paper','M-44-18a44 38 0 1 1 88 0Z'],['line','M0-25l25-30m-53 13 6-6m22-12v-8m29 26-6-6']]],
+  undoHand: ['Lift an edit','dns',[['paper','M-56-29-74-49l14-17 22 14 1-42 13-7 8 40 10-49 13 3v42l11-29 12 4-2 34 13-21 12 6-11 40-40 24Z'],['side','M-56-29 2-7 42-31v17L2 10-56-11Z'],['line','M-36-54l16 18 17 4']]],
+  undoDial: ['Rewind dial','server',[['side','M-58-44a58 30 0 1 1 116 0v25a58 30 0 1 1-116 0Z'],['top','M-58-49a58 31 0 1 1 116 0 58 31 0 1 1-116 0Z'],['line','M-41-52l10 3m30-23v9m40 12-9 4M0-43l0-19']]],
+  undoMirror: ['Mirror photo','dns',[['paper','M-65-72-4-88v75L-65 1ZM7-88 68-72V1L7-13Z'],['top','M-59-64-10-77v48L-59-16ZM13-77 62-64v48L13-29Z'],['line','M-45-44l21-5m-11-6v16m62-10 21 5']]],
+  undoTrail: ['Reflog footprints','cache',[['side','M-74-28 36-70 76-43-34 2Z'],['paper','M-51-44a13 8 0 1 0 26 0 13 8 0 1 0-26 0ZM-18-29a13 8 0 1 0 26 0 13 8 0 1 0-26 0ZM15-53a13 8 0 1 0 26 0 13 8 0 1 0-26 0Z'],['line','M-51-36l6 6m27 9 6 6m27-30 6 6']]],
+  undoShared: ['Sam with a copy','cache',[['paper','M-63-48a22 20 0 0 1 44 0l5 41h-56Z M-64-75a21 20 0 1 1 42 0 21 20 0 1 1-42 0Z'],['top','M-12-65 58-84v61L-12-4Z'],['line','M1-51l43-11v28L1-22Z']]],
+
+  historyRail: ['History rail','server', [['side','M-68-20 48-43 70-28-47-3Z'],['line','M-55-20 56-42M-22-24Q4-72 57-48'],['paper','M-47-23v-37l30-6v37ZM4-35v-37l30-6v37Z']]],
+  historyFunnel: ['Filter funnel','lb', [['side','M-56-72 54-72 14-36v19L-9-10v-25Z'],['top','M-56-72 0-96 54-72 0-48Z'],['line','M-37-72 0-86 36-72 0-58Z']]],
+  openPhoto: ['Opened photo','server', [['side','M-75-69 0-55 73-91v73L0 13-75-4Z'],['paper','M-75-75 0-59v66L-75-9ZM0-59 73-97v74L0 7Z'],['line','M-62-57l47 10m-47 8 43 9M15-55l43-21m-43 38 36-17m-36 34 40-19']]],
+  lightTable: ['Light table','dns', [['side','M-92-41 9-86 92-46v16L-10 16-92-25Z'],['top','M-92-41 9-86 92-46-10 0Z'],['paper','M-70-42-18-65 9-51-43-27ZM-17-23 35-48 65-33 11-9Z'],['line','M-21-53-6-46m21 14 19 9']]],
+  nameStickers: ['Line attribution','lb', [['paper','M-56-73 58-99v82L-56 9Z'],['line','M-34-54 46-72M-34-33 46-51M-34-12 46-30'],['top','M-52-62l33-7v12l-33 7Zm0 22 33-7v12l-33 7Zm0 22 33-7v12l-33 7Z']]],
+  caseBoard: ['Case board','cache', [['side','M-69-77 66-107v78L-69 3Z'],['paper','M-61-70 58-97v60L-61-9Z'],['top','M-49-56l25-6v30l-25 6Zm37-9 25-6v30l-25 6Zm37-9 25-6v30l-25 6Z']]],
+
+  lamp: ['Status lamp', 'dns', [['side','M-37-8 0-25 38-7 0 10Z'], ['line','M0-17V-65l22-24'], ['top','M4-66 17-97 47-78 62-54Z'], ['paper','M-15 2 20-48 65-48 48 2Z']]],
+  scissors: ['Staging scissors', 'lb', [['side','M-17-38 53-85 15-38 53-22-7-25Z'], ['paper','M-17-38a15 11 0 1 0 0 22 15 11 0 1 0 0-22Z'], ['paper','M-28-62a15 11 0 1 0 0 22 15 11 0 1 0 0-22Z']]],
+  sheet: ['Patch sheet', 'server', [['paper','M-48-78 46-99v81L-48 3Z'], ['top','M-40-57 36-74v12L-40-45Z'], ['line','m-38-58 56-13m-56 30 43-10m-43 28 58-14']]],
+  glasses: ['Comparison glasses', 'server', [['line','M-57-50-74-73M-8-61 12-65M57-76 70-94'], ['top','M-61-64-11-76l-4 31-44 10Z'], ['top','M10-78 60-89l-4 31-44 10Z'], ['line','m-46-52 17-4m-9-5v12m64-12 16-4']]],
+  caption: ['Commit caption card', 'lb', [['side','M-58-60 56-85v53L-58-6Z'], ['paper','M-58-65 56-90v53L-58-11Z'], ['line','m-44-52 61-13m-61 31 81-17'], ['top','M37-70 44-79l27 33-8 8Z']]],
+  ignore: ['Do-not-pack clipboard', 'dns', [['side','M-47-76 46-96v81L-47 5Z'], ['paper','M-43-70 41-88v67L-43-3Z'], ['top','M-22-86 18-95v15L-22-71Z'], ['line','m-33-50 60-13m-60 28 45-10m-45 25 55-12']]],
+  junk: ['Generated files', 'lb', [['side','M-47-55 5-30 53-54v45L5 15-47-10Z'], ['top','M-47-55 1-80 53-54 5-30Z'], ['paper','M-51-71 4-96 54-74-1-49Z'], ['line','M-46-35 5-10 53-34m-99 12L5 3l48-24']]],
+  desk: ['Workbench', 'dns', [
+    ['side','M-60-32v47l7 4v-43 M56-31v46l7-4v-50 M-17-4v34l7 4V-3'],
+    ['side','M-64-34L-13-7 65-46v9L-13 2-64-25Z'],
+    ['top','M-64-34 14-73 65-46-13-7Z'],
+    ['paper','M-31-37 8-57 30-46-10-26Z'], ['line','m-15-39 25-13m-17 17 25-13'],
+  ]],
+  tray: ['Open staging tray', 'server', [
+    ['side','M-58-53-17-26 60-64v36L-17 11-58-16Z'],
+    ['top','M-58-53 18-91 60-64-17-26Z'],
+    ['deep','M-43-53 18-83 46-65-17-34Z'],
+    ['paper','M-27-49 12-68 32-55-8-36Z'],
+    ['side','M-58-53-17-26 60-64v15L-17-10-58-36Z'],
+  ]],
+  vault: ['History filing cabinet', 'cache', [
+    ['top','M-44-85 10-112 52-91-2-64Z'],
+    ['deep','M-44-85-2-64v78L-44-7Z'],
+    ['side','M-2-64 52-91v78L-2 14Z'],
+    ['line','m2-37 46-23M2-13l46-23m-31-8 15-8m-15 32 15-8m-15 32 15-8'],
+  ]],
+  album: ['Photo album', 'cache', [
+    ['deep','M-61-43-9-11 64-42v13L-9 4-61-29Z'],
+    ['top','M-61-43-9-11 64-42 14-74Z'],
+    ['paper','M-56-46-9-17 59-46 14-74Z'],
+    ['side','M-9-17V-55L14-74 59-46Z'],
+    ['paper','M-43-46-22-55-4-44-25-35Z M10-55 30-64 49-53 28-44Z'],
+    ['line','m-9-17 0 9'],
+  ]],
+  camera: ['Camera', 'lb', [
+    ['top','M-52-70-10-92 55-70 12-48Z'],
+    ['side','M-52-70 12-48v54L-52-16Z'],
+    ['deep','M12-48 55-70v54L12 6Z'],
+    ['paper','M-34-66-24-70-12-66-23-61Z'],
+    ['lens','M-26-49C-48-54-42-23-25-17S-7-43-26-49Z'],
+    ['top','M-26-42C-37-45-37-28-25-24S-15-38-26-42Z'],
+  ]],
+  photo: ['Save point photo', 'cache', [
+    ['side','M-38-72 37-89v76L-38 4Z'],
+    ['paper','M-38-77 37-94v76L-38-1Z'],
+    ['top','M-30-71 29-84v43L-30-28Z'],
+    ['paper','M-22-64-4-68v24l-18 4Zm25-5 18-4v24l-18 4Z'],
+    ['line','m-25-15 44-10'],
+  ]],
+  timeline: ['History rail', 'cache', [
+    ['side','M-103-24-87-13 105-13v9H-87l-16-11Z'], ['top','M-103-24H89l16 11H-87Z'],
+    ['line','M-73-24v11m48-11v11m48-11v11m48-11v11'],
+  ]],
+  doc: ['Paper file', 'server', [
+    ['side','M-38-65 15-77 40-60v48L-38 4Z'],
+    ['paper','M-38-70 15-82 40-65v48L-38-1Z'],
+    ['top','M15-82v24l25-7Z'], ['line','m-25-53 29-6m-29 16 47-10m-47 20 40-9'],
+  ]],
+  person: ['Teammate', 'lb', [
+    ['side','M-22-56Q0-73 22-56l9 34L0-9-31-22Z'],
+    ['paper','M-19-83Q-18-103 2-102 24-100 21-78 14-60-2-63-19-65-19-83Z'],
+    ['deep','M-19-84q-9-19 15-21 25-4 27 17L4-93Q-6-81-19-84Z'],
+    ['line','M-7-79h1m14-2h1m-11 9q5 3 9-2m-15 33 17-6'],
+  ]],
+  cloud: ['Hosted Git repository', 'server', [
+    ['side','M-52-14Q-72-23-62-44L-45-61Q-47-91-15-94L1-102Q29-107 39-77 66-78 66-54L50-27Z'],
+    ['top','M-56-17Q-77-25-65-46-58-61-42-56-46-86-18-92 6-97 20-71 52-83 57-55 71-37 47-26L-38-10Z'],
+    ['line','M-27-31v-24l23 6v22m0-12 24-7m2-14v32m-41-18 10 2'],
+  ]],
+  folder: ['Project folder', 'dns', [
+    ['deep','M-49-67l30-15 19 8 47-24v61L-49 12Z'],
+    ['paper','M-38-68 34-101v59L-38-6Z'],
+    ['top','M-50-43 48-92 39-29-51 15Z'],
+    ['side','M-51 15v7l90-45v-6Z'],
+  ]],
+  idcard: ['Identity card', 'lb', [
+    ['side','M-67-68 62-94v61L-67-6Z'],
+    ['paper','M-67-73 62-99v61L-67-11Z'],
+    ['top','M-57-63-25-70v37l-32 7Z'],
+    ['line','m-14-67 57-12m-57 24 46-10m-46 23 36-8m-67-4q8-13 22-6'],
+  ]],
+  installer: ['Installer package', 'dns', [
+    ['top','M-48-67 3-93 50-69-1-43Z'],
+    ['side','M-48-67-1-43v46L-48-21Z'],
+    ['deep','M-1-43 50-69v46L-1 3Z'],
+    ['paper','M-20-81 27-57v10L-20-71Z'],
+    ['line','m20-51 0 23m-9-6 9 6 9-16'],
+  ]],
+};
+
+function drawGitArt(parent, kind, n) {
+  const [name, , parts] = GIT_ART[kind];
+  const [x, y] = iso(n.x, n.y);
+  const g = el('g', { class: 'git-art', transform: `translate(${x} ${y})`, role: 'img' }, parent);
+  el('title', {}, g).textContent = n.description ?? (n.label ? name + ': ' + n.label : name);
+  el('ellipse', { cx: 6, cy: 4, rx: kind === 'timeline' ? 102 : 48, ry: 12, class: 'node__shadow' }, g);
+  for (const [style, d] of parts) el('path', { d, class: 'git-art__' + style }, g);
+}
+
 export const KINDS = {
+  ...Object.fromEntries(Object.entries(GIT_ART).map(([shape, [, tone]]) => [
+    shape, { shape, tone, s: shape === 'timeline' ? 7.5 : 4.8, h: 2.0 },
+  ])),
+  ...Object.fromEntries(Object.keys(ART3D).filter(shape=>!Object.hasOwn(GIT_ART,shape)).map(shape=>[shape,{shape,tone:'server',s:4.8,h:2}])),
   server: { icon: 'server', s: 3.0, h: 1.6 },
   dns: { icon: 'globe', s: 3.0, h: 1.6 },
   db: { icon: 'database', s: 2.8, h: 1.9, shape: 'cylinder' },
@@ -351,6 +489,8 @@ export class Stage {
     // arrowheads: one marker per edge style, ids unique per stage (several stages can exist)
     this.uid = this.uid || `s${++Stage.count}`;
     const defs = el('defs', {}, this.svg);
+    this.edgeMask = el('mask', { id: `${this.uid}-edge-clearance`, maskUnits: 'userSpaceOnUse',
+      x: -8192, y: -8192, width: 16384, height: 16384 }, defs);
     for (const style of ['base', 'off', 'hot', 'dead', 'long']) {
       const m = el('marker', { id: `${this.uid}-${style}`, viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse', markerUnits: 'userSpaceOnUse' }, defs);
       m.setAttribute('markerWidth', 11);
@@ -386,6 +526,24 @@ export class Stage {
       this.drawUsers(ne, n.crowd ?? 3, n.label);
       ne.hud = el('g', { class: 'node__hud' }, g);
       return ne;
+    }
+    if (ART3D[kind.shape] || GIT_ART[kind.shape]) {
+      const [cx, y] = iso(n.x, n.y);
+      // Real 3D isometric models where one exists; the older flat drawing otherwise.
+      const ext = ART3D[kind.shape]
+        ? drawArt3D(body, kind.shape, n, cx, y, n.description ?? (GIT_ART[kind.shape]?.[0] ? GIT_ART[kind.shape][0]+(n.label?': '+n.label:'') : n.label ?? kind.shape))
+        : (drawGitArt(body, kind.shape, n), null);
+      const labelY = ext ? y + ext.maxY + 19 : y + (n.labelOffset ?? (kind.shape === 'desk' ? 48 : 31));
+      const labelEl = el('text', { x: cx, y: labelY, 'text-anchor': 'middle', class: 'node__label' }, g);
+      setLabel(labelEl, n.label ?? id);
+      const bottomY = labelY + 5 + (labelEl.childNodes.length > 1 ? 16 : 0);
+      if (n.sub) el('text', { x: cx, y: bottomY + 14, 'text-anchor': 'middle', class: 'node__sub' }, g).textContent = n.sub;
+      const top = ext ? y + ext.minY : y - 90;
+      const half = Math.max(70, ...(ext ? [-ext.minX, ext.maxX] : [105]));
+      return { g, body, n, cx, s, h, labelEl, labelText: n.label, top, bottomY,
+        hud: el('g', { class: 'node__hud' }, g), fa: 1.5, fb: 1.5,
+        artBounds: ext && {left:cx+ext.minX,top:y+ext.minY,right:cx+ext.maxX,bottom:y+ext.maxY},
+        bounds: { minX: cx - half, maxX: cx + half, minY: ext ? top - 8 : y - 120, maxY: bottomY + 20 } };
     }
     let cyl = null, clientTop = Infinity;
     if (kind.shape === 'client') clientTop = drawClient(body, n.x, n.y, s, h);
@@ -423,7 +581,7 @@ export class Stage {
     const hud = el('g', { class: 'node__hud' }, g); // stats + badges, rebuilt per step
     const bounds = { minX: iso(n.x - s / 2, n.y + s / 2)[0], maxX: iso(n.x + s / 2, n.y - s / 2)[0], minY: topY, maxY: bottomY };
     return {
-      g, hud, n, s, h, top: topY, cx, bottomY, bounds,
+      g, body, hud, n, s, h, top: topY, cx, bottomY, bounds,
       client: kind.shape === 'client', labelEl, clientLabel, labelText: n.label, fa: s / 2, fb: s / 2,
     };
   }
@@ -448,7 +606,7 @@ export class Stage {
   // World position + footprint half-size of a node or zone (edges and flows can target either).
   endpoint(id) {
     const ne = this.nodeEls[id];
-    if (ne) return { x: ne.n.x, y: ne.n.y, fa: ne.fa, fb: ne.fb, h: ne.users ? 0.6 : ne.client ? 1.2 : ne.h };
+    if (ne) return { x: ne.n.x, y: ne.n.y, artBounds: ne.artBounds, fa: ne.fa, fb: ne.fb, h: ne.users ? 0.6 : ne.client ? 1.2 : ne.h };
     const z = this.zoneMap?.[id];
     if (z) return { x: (z.x0 + z.x1) / 2, y: (z.y0 + z.y1) / 2, fa: (z.x1 - z.x0) / 2, fb: (z.y1 - z.y0) / 2 };
     return null;
@@ -512,6 +670,7 @@ export class Stage {
   clearReveals() {
     this.revealTimers.forEach((timer) => clearTimeout(timer));
     this.revealTimers = [];
+    this.readoutPlayback = null;
   }
 
   // Apply a resolved step (see resolveStep in course.js). A step may opt into a
@@ -521,11 +680,78 @@ export class Stage {
     this.clearReveals();
     this.currentStep = step;
     const { reveal = [], ...initial } = step;
+    if (initial.beatLabel) {
+      const still = initial.illustrated && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const opening = still ? { ...initial, ...reveal.at(-1), still } : initial;
+      this.readoutPlayback = still ? null : { initial, frames: reveal, elapsed: 0, next: 0 };
+      this.apply({ ...opening, panels: opening.panels?.filter(panel => !panel.term) }, { instant: instant || still });
+      // The player mounts its terminal and metric rows after calling show().
+      queueMicrotask(() => {
+        if (this.currentStep === step && !this.dead) this.updateReadout(opening);
+      });
+      return;
+    }
     this.apply(initial, { instant });
     for (const frame of reveal) {
       const after = Math.max(0, Number(frame.after) || 0);
-      this.revealTimers.push(setTimeout(() => this.apply({ ...initial, ...frame }, { instant: false }), after));
+      this.revealTimers.push(setTimeout(() => this.apply({ ...initial, ...frame }, { instant: false, reveal: true }), after / (this.speed ?? 1)));
     }
+  }
+
+  updateReadout(frame) {
+    const stage = this.svg.closest('.stage');
+    const terminal = stage?.querySelector('.term-card__body');
+    const caption = stage?.querySelector('.term-card__bar span');
+    const transcript = frame.panels?.find(panel => panel.term);
+    const dock=stage?.querySelector('.dock');
+    if(dock) {
+      dock.querySelector('.auth-watch-browser')?.remove();
+      if(frame.authPreview) {
+        const preview=document.createElement('div');
+        preview.className='auth-watch-browser';
+        const title=document.createElement('strong');
+        title.textContent='Simplified GitHub view · '+frame.authPreview.title;
+        const rows=document.createElement('ul');
+        for(const value of frame.authPreview.fields) {
+          const row=document.createElement('li');
+          row.textContent=value;
+          rows.append(row);
+        }
+        preview.append(title,rows);
+        dock.prepend(preview);
+      }
+    }
+
+    if (caption) {
+      caption.setAttribute('aria-live', 'polite');
+      caption.style.color = '#e8e1d4';
+      caption.textContent = `${frame.beatLabel} · ${frame.caption}`;
+    }
+    if (terminal && transcript) {
+      terminal.replaceChildren(...transcript.lines.map(line => {
+        const row = document.createElement('span');
+        row.style.display = 'block';
+        row.className = line.startsWith('$ ') ? 'tp' : line.startsWith('! ') ? 'te' : '';
+        row.textContent = line.startsWith('! ') ? line.slice(2) : line || '\u00a0';
+        return row;
+      }));
+      terminal.style.whiteSpace = 'pre-wrap';
+      terminal.style.overflowWrap = 'anywhere';
+      terminal.scrollTop = 0;
+    }
+    this.metricTweens = [];
+    stage?.querySelectorAll('.metric').forEach((row, index) => {
+      const raw = frame.metrics?.[this.lesson.metrics[index]?.id];
+      const value = row.querySelector('.metric__value');
+      if (!value) return;
+      const target = typeof raw === 'object' ? raw.v : raw ?? '—';
+      const from = Number(value.textContent);
+      const to = Number(target);
+      if (frame.counter?.includes(this.lesson.metrics[index]?.id) && !frame.still && Number.isFinite(from) && Number.isFinite(to) && from !== to) {
+        this.metricTweens.push({ value, from, to });
+      } else value.textContent = target;
+      for (const tone of ['bad', 'warn', 'good']) row.classList.toggle('metric--' + tone, raw?.tone === tone);
+    });
   }
 
   apply(step, { instant = false } = {}) {
@@ -546,6 +772,8 @@ export class Stage {
       }
       const st = (step.states || {})[id];
       ne.g.classList.toggle('is-hidden', !visible.has(id));
+      ne.g.classList.toggle('is-ghost', !!step.ghost?.includes(id));
+      ne.body.style.transform = '';
       for (const c of ['is-dim', 'is-hot', 'is-down', 'is-ok', 'is-focus']) ne.g.classList.remove(c);
       if (step.selected === id) ne.g.classList.add('is-focus');
       if (st && st !== 'focus') ne.g.classList.add(`is-${st}`);
@@ -573,13 +801,26 @@ export class Stage {
     // edges: solid arrows trimmed to the node footprints, optional labels
     const E = this.layers.edges;
     E.innerHTML = '';
+    if (step.illustrated) {
+      // Leave legible gaps where a connector passes underneath an object's caption.
+      const mask = this.edgeMask;
+      mask.replaceChildren();
+      el('rect', { x: -8192, y: -8192, width: 16384, height: 16384, fill: 'white' }, mask);
+      for (const id of visible) {
+        for (const label of this.nodeEls[id]?.g.querySelectorAll('.node__label, .node__sub') ?? []) {
+          const { x, y, width, height } = label.getBBox();
+          if (width && height) el('rect', { x: x - 4, y: y - 2, width: width + 8, height: height + 4, fill: 'black' }, mask);
+        }
+      }
+      E.setAttribute('mask', `url(#${this.uid}-edge-clearance)`);
+    } else E.removeAttribute('mask');
     this.routeChoice = new Map();
     this.layers.labels.innerHTML = '';
     for (const raw of step.edges || []) {
       const e = Array.isArray(raw) ? { from: raw[0], to: raw[1], style: raw[2], label: raw[3], tone: raw[4] } : raw;
       const a = this.endpoint(e.from), b = this.endpoint(e.to);
       if (!a || !b) continue;
-      const P = this.routed(a, b, e.route);
+      const P = step.illustrated ? this.gitConnector(a, b, e.route) : this.routed(a, b, e.route);
       const style = e.style || 'base';
       const line = el('polyline', { points: pts(P), class: `edge edge--${style}` }, E);
       const heads = e.heads ?? 'end';
@@ -617,7 +858,7 @@ export class Stage {
 
     // flows → packets (+ optional labels)
     this.layers.packets.innerHTML = '';
-    this.flows = (step.flows || []).map((f) => this.buildFlow(f)).filter(Boolean);
+    this.flows = (step.still ? [] : step.flows || []).map((f) => this.buildFlow(f)).filter(Boolean);
     this.time = 0;
 
     // info panels floating in the scene
@@ -625,7 +866,86 @@ export class Stage {
     P.innerHTML = '';
     for (const p of step.panels || []) extra.push(drawPanel(P, p));
 
-    this.fit(visible, instant, extra);
+    this.drawGitMotion(P, step, extra);
+    this.fit(visible, instant, extra, step.syncLayout);
+  }
+
+  gitConnector(a, b, mode) {
+    if(a.artBounds && b.artBounds) {
+      const center = box => [(box.left+box.right)/2,(box.top+box.bottom)/2];
+      const start = center(a.artBounds), end = center(b.artBounds);
+      const dx=end[0]-start[0], dy=end[1]-start[1];
+      const ratio = box => Math.min(
+        dx ? (box.right-box.left)/2/Math.abs(dx) : Infinity,
+        dy ? (box.bottom-box.top)/2/Math.abs(dy) : Infinity,
+      );
+      const from=ratio(a.artBounds), to=ratio(b.artBounds);
+      if(from+to<0.94) return [
+        [start[0]+dx*from,start[1]+dy*from],
+        [end[0]-dx*to,end[1]-dy*to],
+      ];
+    }
+    // Flat/custom Git artwork has no tight artBounds. Use the same footprint
+    // routing as its animated packets; a fixed pixel trim can leave visible
+    // gaps or make connectors stop short of the object at different scales.
+    return this.routed(a, b, mode);
+  }
+
+  drawGitMotion(layer, step, extra) {
+    this.gitItems = [];
+    this.gitStamps = [];
+    if (!step.illustrated) return;
+    for (const bubble of step.say ?? []) {
+      const node = this.nodeEls[bubble.node];
+      const y = node.top - 32;
+      pill(layer, bubble.text, node.cx, y, `pill--flow pill--${TONES[bubble.tone] ?? 'plain'}`);
+      el('path', { d: `M${node.cx - 5} ${y + 12}l5 7 5-7`, class: 'git-motion__tail' }, layer);
+      const half = bubble.text.length * 4.5 + 20;
+      extra.push({ minX: node.cx - half, maxX: node.cx + half, minY: y - 18, maxY: y + 20 });
+    }
+    if (step.still) return;
+    for (const item of step.items ?? []) {
+      const from = this.nodeEls[item.from].n, to = this.nodeEls[item.to].n;
+      const g = el('g', { class: 'git-motion', opacity: 0, 'data-item': item.id }, layer);
+      el('title', {}, g).textContent = item.label;
+      drawArtCargo(g, item.look);
+      this.gitItems.push({ ...item, g, start: iso(from.x, from.y), end: iso(to.x, to.y) });
+    }
+    for (const stamp of step.stamp ?? []) {
+      const node = this.nodeEls[stamp.node];
+      const [x, y] = iso(node.n.x, node.n.y);
+      let mark;
+      if (stamp.effect === 'flash' || stamp.effect === 'seal') {
+        mark = el('g', { transform: `translate(${x} ${node.top - 12})`, opacity: 0 }, layer);
+        drawArtCargo(mark, stamp.effect);
+      }
+      this.gitStamps.push({ ...stamp, node, mark });
+    }
+  }
+
+  animateGitMotion() {
+    for (const item of this.gitItems ?? []) {
+      const elapsed = this.time % (item.period ?? 3200) - (item.at ?? 0);
+      const t = Math.min(1, Math.max(0, elapsed / item.dur));
+      const x = item.start[0] + (item.end[0] - item.start[0]) * t;
+      const y = item.start[1] + (item.end[1] - item.start[1]) * t - 85 * Math.sin(Math.PI * t) - 45;
+      item.g.setAttribute('opacity', elapsed >= 0 && t < 1 ? 1 : 0);
+      item.g.setAttribute('transform', `translate(${x} ${y}) rotate(${(t - .5) * 14})`);
+    }
+    for (const { node, effect, mark, at = 0 } of this.gitStamps ?? []) {
+      const t = Math.min(1, Math.max(0, (this.time - at) / 560));
+      if (mark) mark.setAttribute('opacity', Math.sin(Math.PI * t));
+      else if (effect === 'shake') node.body.style.transform = `translateX(${Math.sin(t * 28) * (1 - t) * 8}px)`;
+      else {
+        node.body.style.transformBox = 'fill-box';
+        node.body.style.transformOrigin = 'center';
+        node.body.style.transform = effect === 'flip' ? `scaleX(${.12 + .88 * t})`
+          : effect === 'pop' ? `scale(${.8 + .2 * t + .1 * Math.sin(Math.PI * t)})` : `scale(${1 - .35 * t}) rotate(${t * 13}deg)`;
+      }
+    }
+    for (const { value, from, to } of this.metricTweens ?? []) {
+      value.textContent = Math.round(from + (to - from) * Math.min(1, this.time / 600));
+    }
   }
 
   drawHud(ne, stats, badge, tag) {
@@ -692,7 +1012,8 @@ export class Stage {
       // label sits on the longest piece of the requested leg
       const leg = Math.min(f.labelSeg ?? 0, nodes.length - 2);
       const s = segs.filter((x) => x.leg === leg).sort((p, q) => q.len - p.len)[0] || segs[0];
-      pill(this.layers.labels, f.label, (s.a[0] + s.b[0]) / 2, (s.a[1] + s.b[1]) / 2 - 22, `pill--flow pill--${f.labelTone || 'plain'}`);
+      const k = f.labelAt ?? 0.5;
+      pill(this.layers.labels, f.label, s.a[0] + (s.b[0] - s.a[0]) * k, s.a[1] + (s.b[1] - s.a[1]) * k - 22, `pill--flow pill--${f.labelTone || 'plain'}`);
     }
     return flow;
   }
@@ -735,7 +1056,7 @@ export class Stage {
     }
   }
 
-  fit(visible, instant, extra = []) {
+  fit(visible, instant, extra = [], compact = false) {
     let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
     for (const r of extra) {
       minX = Math.min(minX, r.minX); maxX = Math.max(maxX, r.maxX);
@@ -746,17 +1067,29 @@ export class Stage {
       if (!ne) continue;
       minX = Math.min(minX, ne.bounds.minX - 34);
       maxX = Math.max(maxX, ne.bounds.maxX + 34);
-      minY = Math.min(minY, ne.top - 84);
+      minY = Math.min(minY, ne.top - (compact ? 51 : 84));
       maxY = Math.max(maxY, ne.bottomY + (ne.client ? 52 : 26));
+      // Badges and tags can extend past the model, especially when stacked.
+      const hud = ne.hud.getBBox();
+      if (hud.width && hud.height) {
+        minX = Math.min(minX, hud.x - 12);
+        maxX = Math.max(maxX, hud.x + hud.width + 12);
+        minY = Math.min(minY, hud.y - 22);
+        maxY = Math.max(maxY, hud.y + hud.height + 12);
+      }
     }
     if (!isFinite(minX)) [minX, minY, maxX, maxY] = [-200, -150, 200, 150];
     let w = maxX - minX, h = maxY - minY;
     const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
     // never zoom in so far that a single node fills the stage
-    w = Math.max(w, 470);
-    h = Math.max(h, 300);
+    const viewport = this.svg.getBoundingClientRect();
+    w = Math.max(w, 470, viewport.width / 1.35);
+    h = Math.max(h, 300, compact ? 0 : viewport.height / 1.35);
     this.target = [cx - w / 2, cy - h / 2, w, h];
-    if (instant || !this.view) this.view = [...this.target];
+    if (instant || !this.view) {
+      this.view = [...this.target];
+      this.svg.setAttribute('viewBox', this.view.map(value => value.toFixed(1)).join(' '));
+    }
     this.camFrom = [...this.view];
     this.camStart = performance.now();
   }
@@ -768,6 +1101,7 @@ export class Stage {
 
   setPaused(p) {
     this.paused = p;
+    this.svg.classList.toggle('stage-motion-paused', p);
   }
 
   destroy() {
@@ -781,7 +1115,20 @@ export class Stage {
     if (this.dead) return;
     const dt = this.lastTs ? Math.min(64, ts - this.lastTs) : 16;
     this.lastTs = ts;
-    if (!this.paused) this.time += dt;
+    if (!this.paused) {
+      this.time += dt * (this.speed ?? 1);
+      const playback = this.readoutPlayback;
+      if (playback) {
+        playback.elapsed += dt;
+        const frame = playback.frames[playback.next];
+        if (frame && playback.elapsed >= frame.after) {
+          playback.next++;
+          const resolved = { ...playback.initial, ...frame };
+          this.apply({ ...resolved, panels: resolved.panels?.filter(panel => !panel.term) });
+          this.updateReadout(resolved);
+        }
+      }
+    }
     if (this.target && this.view) {
       const k = Math.min(1, (ts - this.camStart) / 750);
       const e = 1 - Math.pow(1 - k, 3);
@@ -789,6 +1136,7 @@ export class Stage {
       this.svg.setAttribute('viewBox', this.view.map((v) => v.toFixed(1)).join(' '));
     }
     if (this.flows.length) this.drawPackets();
+    if (this.currentStep?.illustrated && !this.paused) this.animateGitMotion();
     requestAnimationFrame(this.loop);
   }
 }

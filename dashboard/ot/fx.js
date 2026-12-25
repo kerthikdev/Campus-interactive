@@ -6,7 +6,7 @@
 //   at     start delay in ms                tone   red | green | amber | blue | gold | ink
 //   text   short caption beside the badge   from/to  for travelling effects (key, bug)
 //   value  0..1 for gauge, a number for counter
-import { iso } from './renderer/stage.js';
+import { iso } from '../../git/src/stage.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const el = (tag, attrs = {}, parent) => {
@@ -74,6 +74,11 @@ function anchor(ne) {
 // Every badge-like effect is built around (0,0) inside a wrapper that remembers its node and
 // its local box; place() later moves it to the clearest spot around that node.
 let wrappers = [];
+// Playback speed chosen by the learner (0.25×–1.5×); timers below are scaled by it.
+let fxSpeed = 1;
+export function setFxSpeed(v) { fxSpeed = v || 1; }
+// Badges and captions are drawn at 1.4× so they stay readable next to the 3D models.
+const FX_SCALE = 1.4;
 function holder(g, ne, box) {
   const w = el('g', { class: 'fx-badge' }, g);
   tagFx(w);
@@ -237,14 +242,14 @@ const FX = {
   counter(g, a, f) {
     const pop = badge(g, a, f.text || '');
     const t = el('text', { y: 4, 'text-anchor': 'middle', class: 'fx-num' }, pop);
-    const end = Number(f.value) || 30, start = performance.now() + (f.at || 0);
+    const end = Number(f.value) || 30, start = performance.now() + (f.at || 0) / fxSpeed;
     t.textContent = '0';
     const tick = () => {
-      const k = Math.min(1, Math.max(0, (performance.now() - start) / 1600));
+      const k = Math.min(1, Math.max(0, (performance.now() - start) / (1600 / fxSpeed)));
       t.textContent = String(Math.round(end * k));
       if (k < 1) timers.push(setTimeout(tick, 60));
     };
-    timers.push(setTimeout(tick, f.at || 0));
+    timers.push(setTimeout(tick, (f.at || 0) / fxSpeed));
   },
   // water drop falling into a node: level, flow, process
   drop(g, a, f) { glyph(el('g', { class: 'fx-fall' }, badge(g, a, f.text)), 'M0-8q7 8 0 14q-7-6 0-14z', 'fx-glyph fx-glyph--fill'); },
@@ -261,7 +266,8 @@ function travel(g, f, stage, draw) {
   const a = anchor(A), b = anchor(B);
   const mover = el('g', { class: 'fx-travel', style: `--x0:${a.cx}px;--y0:${a.top - 30}px;--x1:${b.cx}px;--y1:${b.top - 30}px` }, g);
   tagFx(mover);
-  const p = el('g', { class: 'fx-pop' }, mover);
+  const scaler = el('g', { transform: `scale(${FX_SCALE})` }, mover);
+  const p = el('g', { class: 'fx-pop' }, scaler);
   el('circle', { r: 14, class: 'fx-disc' }, p);
   draw(p);
 }
@@ -277,7 +283,7 @@ function place(stage, shown) {
     return [p.x, p.y, q.x, q.y];
   };
   const boxes = [];
-  for (const node of svg.querySelectorAll('.pill, .node__label, .node__sub, .zone__label')) {
+  for (const node of svg.querySelectorAll('.pill, .node__label, .node__sub, .zone__label, .ot-band__label')) {
     if (node.closest('.ot-fx')) continue;
     const owner = node.closest('[data-id]');
     if (owner && !shown.has(owner.dataset.id)) continue;
@@ -298,7 +304,7 @@ function place(stage, shown) {
   for (const { w, ne, box } of wrappers) {
     const b = ne.bounds || { minX: ne.cx - 50, maxX: ne.cx + 50, minY: ne.top, maxY: ne.bottomY };
     const midY = (b.minY + b.maxY) / 2;
-    const [x0, y0, x1, y1] = box;
+    const [x0, y0, x1, y1] = box.map((v) => v * FX_SCALE);
     const spots = [
       [ne.cx - (x0 + x1) / 2 + (x0 + 17 > 0 ? 0 : 0), b.minY - y1 - 8],       // above
       [b.maxX - 18 - x0, b.minY + 18 - y1],                                     // top-right corner
@@ -317,7 +323,7 @@ function place(stage, shown) {
       if (view && (r[0] < view[0] || r[1] < view[1] || r[2] > view[0] + view[2] || r[3] > view[1] + view[3])) score += 4000;
       if (!best || score < best.score) best = { x, y, r, score };
     });
-    w.setAttribute('transform', `translate(${best.x.toFixed(1)} ${best.y.toFixed(1)})`);
+    w.setAttribute('transform', `translate(${best.x.toFixed(1)} ${best.y.toFixed(1)}) scale(${FX_SCALE})`);
     boxes.push(best.r);
   }
 }

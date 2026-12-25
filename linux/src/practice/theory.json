@@ -9,22 +9,21 @@
         "minutes": 1,
         "step": 1,
         "body": [
-          "uname --release fails with exit 1. The program rejects the option before asking the kernel. uname -r is the correct command for the running kernel release.",
-          "Linux is the kernel that controls the machine’s hardware. Add a shell, GNU tools and applications, and you have the operating system you use every day.",
-          "A terminal displays text and sends keystrokes. Bash is the shell that interprets those keystrokes as commands. For unfamiliar flags, use the command’s manual."
+          "Linux is the kernel, which manages hardware and shares resources between programs. An operating system includes the kernel and tools. A distribution packages the kernel, tools and apps for installation.",
+          "Think of hardware, kernel, user-space programs and shell, then you at the terminal. A system call is how a program requests a service from the kernel.",
+          "Linux runs on servers, cloud virtual machines, routers, embedded devices and supercomputers. Linux containers share a Linux kernel. Android uses the Linux kernel with different system tools."
         ],
         "keyNotes": [
-          "The shell launches a program. The program asks the kernel, and the result returns to the terminal.",
-          "Invalid option rejected before a kernel lookup",
-          "Shell, kernel, and hardware revealed in order"
+          "Bash starts uname. The program gets kernel information through the uname() system call.",
+          "GNU uname rejects --release with exit status 1. Use -r or --kernel-release."
         ],
         "takeaways": [
-          "The shell launches a program. The program asks the kernel, and the result returns to the terminal."
+          "A kernel manages resources. A distribution packages a complete system you can install."
         ],
         "example": [
-          "$ uname --release",
-          "! uname: unrecognized option '--release'",
-          "Try 'uname --help' for more information."
+          "$ uname -r",
+          "6.8.0-45-generic",
+          "# Example output"
         ]
       },
       {

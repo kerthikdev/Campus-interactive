@@ -2,5 +2,5 @@
 export const CHEATS = [
   ["Everyday","commits",[["git status","what changed"],["git add -p","stage hunks"],["git commit -m \"msg\"","record"],["git log --oneline --graph","history graph"],["git diff --staged","what will be committed"]]],
   ["Branches & remotes","branches",[["git switch -c feat","new branch"],["git merge feat","merge into current"],["git rebase main","replay onto main"],["git push -u origin feat","publish branch"],["git fetch --prune","update, drop deleted"]]],
-  ["Undo","history",[["git restore file","discard edits"],["git restore --staged file","unstage"],["git reset --soft HEAD~1","undo commit, keep changes"],["git revert <sha>","undo a pushed commit"],["git reflog","find lost commits"]]],
+  ["Undo","undo",[["git restore file","discard edits"],["git restore --staged file","unstage"],["git reset --soft HEAD~1","undo commit, keep changes"],["git revert <sha>","undo a pushed commit"],["git reflog","find lost commits"]]],
 ];

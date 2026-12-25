@@ -44,6 +44,9 @@ const pathBase = (name) => name.slice(name.lastIndexOf('/') + 1);
 export function installPracticeCommands(context) {
   const { S, fixtures, commands, path, node, lookup, dir, file, ok, fail, applyMode, canWrite, inode, linkCount } = context;
   S.user = fixtures.user ?? 'alex';
+  S.timezone = fixtures.timezone ?? 'UTC';
+  S.ntpEnabled = Boolean(fixtures.ntpEnabled);
+  S.ntpSynchronized = Boolean(fixtures.ntpSynchronized);
   S.events = [];
   S.guided = Object.create(null);
   S.devices = Object.create(null);
@@ -168,6 +171,7 @@ export function installPracticeCommands(context) {
     whoami: () => ok(S.user),
     hostname: () => ok(node('/etc/hostname')?.content.trim() || 'web01'),
     hostnamectl: ([action, name]) => {
+      if (!action || action === 'status') return ok(`Static hostname: ${node('/etc/hostname')?.content.trim() || 'web01'}\nOperating System: Ubuntu 24.04 LTS\nKernel: Linux 6.8.0-45-generic`);
       if (action === 'hostname' && !name) return commands.hostname();
       if (!['hostname', 'set-hostname'].includes(action) || !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(name ?? '')) {
         return fail('hostnamectl: expected set-hostname NAME', 2);
@@ -175,6 +179,34 @@ export function installPracticeCommands(context) {
       if (S.user !== 'root') return fail('Could not set hostname: Access denied');
       seed('/etc/hostname', file(name + '\n', 'rw-r--r--', 'root'));
       return ok();
+    },
+    timedatectl: (args) => {
+      const [action, property] = args;
+      if (action === 'show') {
+        const key = args[args.indexOf('-p') + 1];
+        const values = { Timezone: S.timezone, NTP: S.ntpEnabled ? 'yes' : 'no', NTPSynchronized: S.ntpSynchronized ? 'yes' : 'no' };
+        if (!key || !Object.hasOwn(values, key)) return fail('timedatectl: use show -p Timezone|NTP|NTPSynchronized --value', 2);
+        return ok(args.includes('--value') ? values[key] : `${key}=${values[key]}`);
+      }
+      if (action === 'set-timezone') {
+        const zone = args[1];
+        if (S.user !== 'root') return fail('Failed to set time zone: Access denied');
+        if (!zone || !node('/usr/share/zoneinfo/' + zone)) return fail(`Failed to set time zone: Invalid time zone '${zone ?? ''}'`, 1);
+        S.timezone = zone;
+        seed('/etc/timezone', file(zone + '\n', 'rw-r--r--', 'root'));
+        seed('/etc/localtime', { ...file('/usr/share/zoneinfo/' + zone, 'rwxrwxrwx', 'root'), type: 'link', targetPath: '/usr/share/zoneinfo/' + zone });
+        return ok();
+      }
+      if (action === 'set-ntp') {
+        if (S.user !== 'root') return fail('Failed to set ntp: Access denied');
+        const enabled = args[1] === 'true';
+        if (!['true', 'false'].includes(args[1])) return fail('timedatectl: set-ntp expects true or false', 2);
+        S.ntpEnabled = enabled;
+        S.ntpSynchronized = enabled;
+        return ok();
+      }
+      if (!action || action === 'status') return ok(`Local time: Wed 2026-11-25 14:30:00 ${S.timezone}\nTime zone: ${S.timezone}\nSystem clock synchronized: ${S.ntpSynchronized ? 'yes' : 'no'}\nNTP service: ${S.ntpEnabled ? 'active' : 'inactive'}`);
+      return fail('timedatectl: supported actions are status, show, set-timezone and set-ntp', 2);
     },
     printenv: ([key]) => key ? Object.hasOwn(S.env, key) ? ok(S.env[key]) : fail('') : commands.env(),
     true: () => ok(),

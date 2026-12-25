@@ -1,1 +1,1422 @@
-[]
+[
+  {
+    "topic": "version-control",
+    "questions": [
+      {
+        "id": "version-control-simple-1",
+        "type": "single-choice",
+        "q": "Why use version control?",
+        "options": [
+          "To rename every file",
+          "To find and revisit saved versions",
+          "To stop everyone editing",
+          "To install GitHub"
+        ],
+        "answer": 1,
+        "why": "Version control keeps saved versions you can revisit."
+      },
+      {
+        "id": "version-control-simple-2",
+        "type": "single-choice",
+        "q": "What is a commit?",
+        "options": [
+          "A folder name",
+          "An email address",
+          "A project link",
+          "A saved snapshot"
+        ],
+        "answer": 3,
+        "why": "A commit is a save point for your project."
+      },
+      {
+        "id": "version-control-simple-3",
+        "type": "single-choice",
+        "q": "What does git add notes.txt do?",
+        "options": [
+          "Puts the current file contents in the box",
+          "Saves a new commit",
+          "Deletes the file",
+          "Renames the file"
+        ],
+        "answer": 0,
+        "why": "Git add prepares the selected file for your next commit."
+      },
+      {
+        "id": "version-control-simple-4",
+        "type": "single-choice",
+        "q": "What does git commit save?",
+        "options": [
+          "Every file on your computer",
+          "Only files in the trash",
+          "The changes you put in the box",
+          "Nothing until you use GitHub"
+        ],
+        "answer": 2,
+        "why": "Git commit records what you prepared with git add."
+      },
+      {
+        "id": "version-control-simple-5",
+        "type": "single-choice",
+        "q": "Why tell Git your name?",
+        "options": [
+          "To name your folder",
+          "To show who made each save point",
+          "To choose an editor",
+          "To rename your files"
+        ],
+        "answer": 1,
+        "why": "The name is recorded on new commits."
+      },
+      {
+        "id": "version-control-simple-6",
+        "type": "single-choice",
+        "q": "Which command copies an existing project and its history?",
+        "options": [
+          "git init",
+          "git status",
+          "git log",
+          "git clone"
+        ],
+        "answer": 3,
+        "why": "Git clone downloads the project and its history into a new folder."
+      },
+      {
+        "id": "version-control-simple-7",
+        "type": "single-choice",
+        "q": "You edited two files and added only notes.txt. What gets saved?",
+        "options": [
+          "Both files",
+          "The other file",
+          "Only notes.txt",
+          "Neither file"
+        ],
+        "answer": 2,
+        "why": "The commit records the files you prepared with git add."
+      },
+      {
+        "id": "version-control-simple-8",
+        "type": "single-choice",
+        "q": "Which log entry appears first?",
+        "options": [
+          "The newest save point",
+          "The oldest save point",
+          "The longest message",
+          "The biggest file"
+        ],
+        "answer": 0,
+        "why": "Git log normally lists the most recent save first."
+      }
+    ]
+  },
+  {
+    "topic": "commits",
+    "questions": [
+      {
+        "id": "commits-1",
+        "type": "single-choice",
+        "q": "Which status column describes the box?",
+        "options": [
+          "Second",
+          "First",
+          "Both together",
+          "Neither"
+        ],
+        "answer": 1,
+        "why": "The first column describes the staged change."
+      },
+      {
+        "id": "commits-2",
+        "type": "single-choice",
+        "q": "What does MM mean?",
+        "options": [
+          "Untracked",
+          "Ignored",
+          "Deleted",
+          "Staged and edited again"
+        ],
+        "answer": 3,
+        "why": "There are changes in the box and on the desk."
+      },
+      {
+        "id": "commits-3",
+        "type": "single-choice",
+        "q": "What does git add -p offer?",
+        "options": [
+          "Choose chunks",
+          "Choose a remote",
+          "Write a caption",
+          "Ignore a file"
+        ],
+        "answer": 0,
+        "why": "It asks which chunks to put in the box."
+      },
+      {
+        "id": "commits-4",
+        "type": "single-choice",
+        "q": "Which caption best describes a fix?",
+        "options": [
+          "stuff",
+          "update",
+          "Fix login crash",
+          "work"
+        ],
+        "answer": 2,
+        "why": "It starts with an action and names the fix."
+      },
+      {
+        "id": "commits-5",
+        "type": "single-choice",
+        "q": "Which command compares the box with the last photo?",
+        "options": [
+          "git status",
+          "git diff --staged",
+          "git diff",
+          "git log"
+        ],
+        "answer": 1,
+        "why": "The staged diff previews the changes you are about to commit."
+      },
+      {
+        "id": "commits-6",
+        "type": "single-choice",
+        "q": "What happens to a tracked file when you ignore its name?",
+        "options": [
+          "It disappears",
+          "It is deleted",
+          "History is rewritten",
+          "Git still tracks it"
+        ],
+        "answer": 3,
+        "why": "Ignore rules only hide untracked files."
+      },
+      {
+        "id": "commits-7",
+        "type": "single-choice",
+        "q": "What does git rm --cached .env leave behind?",
+        "options": [
+          "The working copy",
+          "A new commit",
+          "No local file",
+          "An empty album"
+        ],
+        "answer": 0,
+        "why": "The command stages removal and leaves the file on the desk."
+      },
+      {
+        "id": "commits-8",
+        "type": "single-choice",
+        "q": "What if the box is empty at commit time?",
+        "options": [
+          "Git stages everything",
+          "The album is erased",
+          "No commit is created",
+          "Git ignores all files"
+        ],
+        "answer": 2,
+        "why": "Stage something before you commit."
+      }
+    ]
+  },
+  {
+    "topic": "history",
+    "questions": [
+      {
+        "id": "history-q1",
+        "type": "single-choice",
+        "q": "Which command prints one short entry per commit?",
+        "options": [
+          "git show",
+          "git blame",
+          "git log --oneline"
+        ],
+        "answer": 2,
+        "why": "--oneline shows a short ID and subject."
+      },
+      {
+        "id": "history-q2",
+        "type": "single-choice",
+        "q": "A side track joins the main track at the top. What does it represent?",
+        "options": [
+          "Parallel work joined at a merge",
+          "Untracked files",
+          "An author filter"
+        ],
+        "answer": 0,
+        "why": "The graph represents commit ancestry."
+      },
+      {
+        "id": "history-q3",
+        "type": "single-choice",
+        "q": "How do HEAD~1 and HEAD^ compare?",
+        "options": [
+          "HEAD^ opens a file",
+          "Both follow the first parent once",
+          "HEAD~1 selects the second parent"
+        ],
+        "answer": 1,
+        "why": "Both refer to the first parent in these forms."
+      },
+      {
+        "id": "history-q4",
+        "type": "single-choice",
+        "q": "Which command compares two saved versions?",
+        "options": [
+          "git log A..B",
+          "git blame A..B",
+          "git diff A..B"
+        ],
+        "answer": 2,
+        "why": "A two-ended diff compares file contents."
+      },
+      {
+        "id": "history-q5",
+        "type": "single-choice",
+        "q": "What does an empty diff tell you?",
+        "options": [
+          "The compared contents match",
+          "The repository is empty",
+          "Both commits have the same author"
+        ],
+        "answer": 0,
+        "why": "The selected files have no content differences."
+      },
+      {
+        "id": "history-q6",
+        "type": "single-choice",
+        "q": "What does a blame sticker identify?",
+        "options": [
+          "The original project owner",
+          "The last commit that changed the line",
+          "The current user"
+        ],
+        "answer": 1,
+        "why": "Each line is traced to its last change."
+      },
+      {
+        "id": "history-q7",
+        "type": "single-choice",
+        "q": "What does -- search.js do in git log?",
+        "options": [
+          "Searches every commit message",
+          "Renames the current file",
+          "Limits history to the specified path"
+        ],
+        "answer": 2,
+        "why": "The double dash separates revisions and flags from paths."
+      },
+      {
+        "id": "history-q8",
+        "type": "single-choice",
+        "q": "Sam last touched a buggy line. What is your next move?",
+        "options": [
+          "Open the commit and read the context",
+          "Assume Sam wrote the whole file",
+          "Delete the commit"
+        ],
+        "answer": 0,
+        "why": "Attribution helps locate evidence."
+      }
+    ]
+  },
+  {
+    "topic": "undo",
+    "questions": [
+      {
+        "id": "undo-q1",
+        "type": "single-choice",
+        "q": "Which command discards a desk edit?",
+        "options": [
+          "git restore app.js",
+          "git restore --staged app.js",
+          "git reflog"
+        ],
+        "answer": 0,
+        "why": "Plain restore updates the working file."
+      },
+      {
+        "id": "undo-q2",
+        "type": "single-choice",
+        "q": "Which version does plain restore use by default?",
+        "options": [
+          "The oldest photo",
+          "The box version",
+          "The remote copy"
+        ],
+        "answer": 1,
+        "why": "Restore reads from the index unless you specify another source."
+      },
+      {
+        "id": "undo-q3",
+        "type": "single-choice",
+        "q": "What does amend do to the latest photo?",
+        "options": [
+          "Copies it to GitHub",
+          "Changes a file without a commit",
+          "Replaces it with a new commit"
+        ],
+        "answer": 2,
+        "why": "The replacement has a new object ID when its contents or metadata change."
+      },
+      {
+        "id": "undo-q4",
+        "type": "single-choice",
+        "q": "Which reset leaves the index and working tree alone?",
+        "options": [
+          "Soft",
+          "Mixed",
+          "Hard"
+        ],
+        "answer": 0,
+        "why": "Soft changes the reference only."
+      },
+      {
+        "id": "undo-q5",
+        "type": "single-choice",
+        "q": "Which reset updates the index but keeps the working tree?",
+        "options": [
+          "Hard",
+          "Mixed",
+          "Soft"
+        ],
+        "answer": 1,
+        "why": "Mixed is the default reset mode."
+      },
+      {
+        "id": "undo-q6",
+        "type": "single-choice",
+        "q": "What can hard reset discard?",
+        "options": [
+          "Only the caption",
+          "Only another user’s photos",
+          "Uncommitted tracked edits"
+        ],
+        "answer": 2,
+        "why": "It resets tracked working files to the chosen commit."
+      },
+      {
+        "id": "undo-q7",
+        "type": "single-choice",
+        "q": "Which command reverses a change while keeping shared history?",
+        "options": [
+          "Revert",
+          "Reset",
+          "Amend"
+        ],
+        "answer": 0,
+        "why": "Revert adds a new commit."
+      },
+      {
+        "id": "undo-q8",
+        "type": "single-choice",
+        "q": "What do you need to revert a merge?",
+        "options": [
+          "The remote name",
+          "A mainline parent selected with -m",
+          "A new repository"
+        ],
+        "answer": 1,
+        "why": "Git needs the parent against which the merge should be reversed."
+      },
+      {
+        "id": "undo-q9",
+        "type": "single-choice",
+        "q": "What can a reflog help rescue?",
+        "options": [
+          "Any unsaved typo",
+          "A commit already pruned",
+          "A commit still referenced in its entries"
+        ],
+        "answer": 2,
+        "why": "A local entry can point to a commit no longer on the branch."
+      },
+      {
+        "id": "undo-q10",
+        "type": "single-choice",
+        "q": "Where does your HEAD reflog live?",
+        "options": [
+          "In this local repository",
+          "In every clone automatically",
+          "In the commit caption"
+        ],
+        "answer": 0,
+        "why": "Reflogs record local reference changes."
+      }
+    ]
+  },
+  {
+    "topic": "github-basics",
+    "questions": [
+      {
+        "id": "github-intro-q1",
+        "type": "single-choice",
+        "q": "Where does Git create a commit?",
+        "options": [
+          "Only on GitHub",
+          "In the local repository",
+          "Only in a web browser"
+        ],
+        "answer": 1,
+        "why": "In the local repository"
+      },
+      {
+        "id": "github-intro-q2",
+        "type": "single-choice",
+        "q": "Can you commit without internet?",
+        "options": [
+          "Yes, Git runs locally",
+          "Only with a private repo",
+          "No"
+        ],
+        "answer": 0,
+        "why": "Yes, Git runs locally"
+      },
+      {
+        "id": "github-intro-q3",
+        "type": "single-choice",
+        "q": "Ada already has local history. What should she create first?",
+        "options": [
+          "An initialized repo with a README",
+          "An initialized repo with a license",
+          "An empty repo"
+        ],
+        "answer": 2,
+        "why": "An empty repo"
+      },
+      {
+        "id": "github-intro-q4",
+        "type": "single-choice",
+        "q": "What does a license explain?",
+        "options": [
+          "How to set a password",
+          "How others may use the code",
+          "Which branch has the newest commit"
+        ],
+        "answer": 1,
+        "why": "How others may use the code"
+      },
+      {
+        "id": "github-intro-q5",
+        "type": "single-choice",
+        "q": "Can a stranger push to a public repo by default?",
+        "options": [
+          "No, the stranger needs write access",
+          "Yes, every reader can push",
+          "Only with HTTPS"
+        ],
+        "answer": 0,
+        "why": "No, the stranger needs write access"
+      },
+      {
+        "id": "github-intro-q6",
+        "type": "single-choice",
+        "q": "When does an invited collaborator gain access in this exercise?",
+        "options": [
+          "When Ada types the name",
+          "When Ada adds a README",
+          "When Sam accepts the invitation"
+        ],
+        "answer": 2,
+        "why": "When Sam accepts the invitation"
+      },
+      {
+        "id": "github-intro-q7",
+        "type": "single-choice",
+        "q": "Where does Ada change repository visibility?",
+        "options": [
+          "Code → Clone URLs",
+          "Settings → General → Danger Zone",
+          "Actions → History"
+        ],
+        "answer": 1,
+        "why": "Settings → General → Danger Zone"
+      },
+      {
+        "id": "github-intro-q8",
+        "type": "single-choice",
+        "q": "Which clone transport starts with git@github.com?",
+        "options": [
+          "SSH",
+          "HTTPS",
+          "A local file path"
+        ],
+        "answer": 0,
+        "why": "SSH"
+      }
+    ]
+  },
+  {
+    "topic": "auth",
+    "questions": [
+      {
+        "id": "auth-q1",
+        "type": "single-choice",
+        "q": "Which credential replaced account passwords for Git over HTTPS?",
+        "options": [
+          "An appropriate token or helper",
+          "The README",
+          "Your repository name"
+        ],
+        "answer": 0,
+        "why": "An appropriate token or helper"
+      },
+      {
+        "id": "auth-q2",
+        "type": "single-choice",
+        "q": "Which option can limit a token to one repository?",
+        "options": [
+          "An SSH fingerprint",
+          "A fine-grained token",
+          "An expiry alone"
+        ],
+        "answer": 1,
+        "why": "A fine-grained token"
+      },
+      {
+        "id": "auth-q3",
+        "type": "single-choice",
+        "q": "What should a server that only reads one repository get?",
+        "options": [
+          "Write access to all repositories",
+          "A public key shared as a password",
+          "Read-only access to that repository"
+        ],
+        "answer": 2,
+        "why": "Read-only access to that repository"
+      },
+      {
+        "id": "auth-q4",
+        "type": "single-choice",
+        "q": "A real token leaked. What do you do?",
+        "options": [
+          "Revoke and replace it",
+          "Change the remote name",
+          "Run git status"
+        ],
+        "answer": 0,
+        "why": "Revoke and replace it"
+      },
+      {
+        "id": "auth-q5",
+        "type": "single-choice",
+        "q": "Which SSH file can be uploaded to GitHub?",
+        "options": [
+          "id_ed25519",
+          "id_ed25519.pub",
+          "known_hosts"
+        ],
+        "answer": 1,
+        "why": "id_ed25519.pub"
+      },
+      {
+        "id": "auth-q6",
+        "type": "single-choice",
+        "q": "What do you do at the first SSH host prompt?",
+        "options": [
+          "Accept any fingerprint",
+          "Paste the private key",
+          "Compare the fingerprint with a trusted source"
+        ],
+        "answer": 2,
+        "why": "Compare the fingerprint with a trusted source"
+      },
+      {
+        "id": "auth-q7",
+        "type": "single-choice",
+        "q": "What does Permission denied (publickey) indicate?",
+        "options": [
+          "The server did not accept an offered key",
+          "The token expired",
+          "Your branch is ahead"
+        ],
+        "answer": 0,
+        "why": "The server did not accept an offered key"
+      },
+      {
+        "id": "auth-q8",
+        "type": "single-choice",
+        "q": "What is a CLI device code for?",
+        "options": [
+          "Naming a repository",
+          "Linking your browser approval to the CLI login",
+          "Encrypting a commit"
+        ],
+        "answer": 1,
+        "why": "Linking your browser approval to the CLI login"
+      },
+      {
+        "id": "auth-q9",
+        "type": "single-choice",
+        "q": "Which protocol does git@github.com:ada/notes-app.git use?",
+        "options": [
+          "HTTPS",
+          "A local filesystem",
+          "SSH"
+        ],
+        "answer": 2,
+        "why": "SSH"
+      },
+      {
+        "id": "auth-q10",
+        "type": "single-choice",
+        "q": "Which command changes the address of an existing origin?",
+        "options": [
+          "git remote set-url origin …",
+          "gh auth status",
+          "git ls-remote origin"
+        ],
+        "answer": 0,
+        "why": "git remote set-url origin …"
+      }
+    ]
+  },
+  {
+    "topic": "remotes",
+    "questions": [
+      {
+        "id": "remotes-q1",
+        "type": "single-choice",
+        "q": "What is origin?",
+        "options": [
+          "A remote nickname",
+          "A local branch",
+          "A commit"
+        ],
+        "answer": 0,
+        "why": "A remote nickname"
+      },
+      {
+        "id": "remotes-q2",
+        "type": "single-choice",
+        "q": "What does git remote -v show?",
+        "options": [
+          "The upstream commit patch",
+          "Fetch and push URLs",
+          "The last file edit"
+        ],
+        "answer": 1,
+        "why": "Fetch and push URLs"
+      },
+      {
+        "id": "remotes-q3",
+        "type": "single-choice",
+        "q": "What does push -u set?",
+        "options": [
+          "A new password",
+          "A new working folder",
+          "An upstream branch"
+        ],
+        "answer": 2,
+        "why": "An upstream branch"
+      },
+      {
+        "id": "remotes-q4",
+        "type": "single-choice",
+        "q": "Which command leaves working files unchanged?",
+        "options": [
+          "git fetch",
+          "git pull",
+          "git reset --hard"
+        ],
+        "answer": 0,
+        "why": "git fetch"
+      },
+      {
+        "id": "remotes-q5",
+        "type": "single-choice",
+        "q": "What is origin/main?",
+        "options": [
+          "A folder in your repo",
+          "A local record of the remote branch",
+          "A live server view"
+        ],
+        "answer": 1,
+        "why": "A local record of the remote branch"
+      },
+      {
+        "id": "remotes-q6",
+        "type": "single-choice",
+        "q": "What does ahead by one mean?",
+        "options": [
+          "One file is modified",
+          "Sam has one extra commit",
+          "One local commit is missing from the tracking ref"
+        ],
+        "answer": 2,
+        "why": "One local commit is missing from the tracking ref"
+      },
+      {
+        "id": "remotes-q7",
+        "type": "single-choice",
+        "q": "What does the divergent hint ask you to select?",
+        "options": [
+          "An integration strategy",
+          "An editor theme",
+          "A default remote password"
+        ],
+        "answer": 0,
+        "why": "An integration strategy"
+      },
+      {
+        "id": "remotes-q8",
+        "type": "single-choice",
+        "q": "Why does rebase change the commit ID?",
+        "options": [
+          "The branch is renamed",
+          "The parent changes",
+          "The author must change"
+        ],
+        "answer": 1,
+        "why": "The parent changes"
+      },
+      {
+        "id": "remotes-q9",
+        "type": "single-choice",
+        "q": "How do you handle fetch first?",
+        "options": [
+          "Force push immediately",
+          "Delete the local branch",
+          "Fetch and integrate before retrying"
+        ],
+        "answer": 2,
+        "why": "Fetch and integrate before retrying"
+      },
+      {
+        "id": "remotes-q10",
+        "type": "single-choice",
+        "q": "Why is force push risky?",
+        "options": [
+          "It can remove shared commits from the branch",
+          "It always deletes the repository",
+          "It creates a duplicate remote"
+        ],
+        "answer": 0,
+        "why": "It can remove shared commits from the branch"
+      }
+    ]
+  },
+  {
+    "topic": "branches",
+    "questions": [
+      {
+        "id": "branches-q1",
+        "type": "single-choice",
+        "q": "What is a branch?",
+        "options": [
+          "A movable name for a commit",
+          "An independent repository copy",
+          "A remote URL"
+        ],
+        "answer": 0,
+        "why": "A movable name for a commit"
+      },
+      {
+        "id": "branches-q2",
+        "type": "single-choice",
+        "q": "Which pointer advances when you commit?",
+        "options": [
+          "Only origin/main",
+          "The active branch",
+          "Every local branch"
+        ],
+        "answer": 1,
+        "why": "The active branch"
+      },
+      {
+        "id": "branches-q3",
+        "type": "single-choice",
+        "q": "What does HEAD describe?",
+        "options": [
+          "Your remote host",
+          "Your last fetch",
+          "Your current checkout"
+        ],
+        "answer": 2,
+        "why": "Your current checkout"
+      },
+      {
+        "id": "branches-q4",
+        "type": "single-choice",
+        "q": "What does detached HEAD point to?",
+        "options": [
+          "A commit directly",
+          "A remote URL",
+          "All branch labels"
+        ],
+        "answer": 0,
+        "why": "A commit directly"
+      },
+      {
+        "id": "branches-q5",
+        "type": "single-choice",
+        "q": "What does git switch -c do?",
+        "options": [
+          "Deletes an old branch",
+          "Creates and switches to a branch",
+          "Only creates a branch"
+        ],
+        "answer": 1,
+        "why": "Creates and switches to a branch"
+      },
+      {
+        "id": "branches-q6",
+        "type": "single-choice",
+        "q": "Why can a switch be blocked?",
+        "options": [
+          "The branch has a long history",
+          "The repository is private",
+          "It would overwrite local edits"
+        ],
+        "answer": 2,
+        "why": "It would overwrite local edits"
+      },
+      {
+        "id": "branches-q7",
+        "type": "single-choice",
+        "q": "Which option refuses to delete an unmerged branch in the exercise?",
+        "options": [
+          "-d",
+          "-D",
+          "-c"
+        ],
+        "answer": 0,
+        "why": "-d"
+      },
+      {
+        "id": "branches-q8",
+        "type": "single-choice",
+        "q": "How do you delete old from origin?",
+        "options": [
+          "git switch --delete old",
+          "git push origin --delete old",
+          "git branch -d origin/old"
+        ],
+        "answer": 1,
+        "why": "git push origin --delete old"
+      },
+      {
+        "id": "branches-q9",
+        "type": "single-choice",
+        "q": "What does fetch --prune remove?",
+        "options": [
+          "Uncommitted edits",
+          "Every branch on the remote",
+          "Stale remote-tracking names"
+        ],
+        "answer": 2,
+        "why": "Stale remote-tracking names"
+      },
+      {
+        "id": "branches-q10",
+        "type": "single-choice",
+        "q": "Which branch name is valid?",
+        "options": [
+          "fix/42-empty-email",
+          "fix..email",
+          "my branch"
+        ],
+        "answer": 0,
+        "why": "fix/42-empty-email"
+      }
+    ]
+  },
+  {
+    "topic": "merging",
+    "questions": [
+      {
+        "id": "merging-1",
+        "type": "single-choice",
+        "q": "When can main fast-forward?",
+        "options": [
+          "Main is an ancestor of the incoming tip.",
+          "Main and search each contain a unique commit.",
+          "The two branches must have identical names."
+        ],
+        "answer": 0,
+        "why": "Main is an ancestor of the incoming tip."
+      },
+      {
+        "id": "merging-2",
+        "type": "single-choice",
+        "q": "Why use --no-ff on an incoming branch that is ahead?",
+        "options": [
+          "To delete the feature branch.",
+          "To record a merge commit and retain the feature boundary.",
+          "To avoid checking conflicts."
+        ],
+        "answer": 1,
+        "why": "To record a merge commit and retain the feature boundary."
+      },
+      {
+        "id": "merging-3",
+        "type": "single-choice",
+        "q": "What is a merge base?",
+        "options": [
+          "The newest file.",
+          "The remote URL.",
+          "A best common ancestor of the two tips."
+        ],
+        "answer": 2,
+        "why": "A best common ancestor of the two tips."
+      },
+      {
+        "id": "merging-4",
+        "type": "single-choice",
+        "q": "How many parents does a merge of two diverged branches record?",
+        "options": [
+          "Two.",
+          "One.",
+          "Zero."
+        ],
+        "answer": 0,
+        "why": "Two."
+      },
+      {
+        "id": "merging-5",
+        "type": "single-choice",
+        "q": "What does ======= indicate in a default conflict block?",
+        "options": [
+          "A successful commit.",
+          "The divider between the current and incoming lines.",
+          "The original base version."
+        ],
+        "answer": 1,
+        "why": "The divider between the current and incoming lines."
+      },
+      {
+        "id": "merging-6",
+        "type": "single-choice",
+        "q": "Which lines follow <<<<<<< HEAD in a merge?",
+        "options": [
+          "The incoming side.",
+          "The base version.",
+          "The current branch’s lines."
+        ],
+        "answer": 2,
+        "why": "The current branch’s lines."
+      },
+      {
+        "id": "merging-7",
+        "type": "single-choice",
+        "q": "What order finishes a conflicted merge?",
+        "options": [
+          "Edit, stage, then commit.",
+          "Commit, then edit.",
+          "Abort, then stage."
+        ],
+        "answer": 0,
+        "why": "Edit, stage, then commit."
+      },
+      {
+        "id": "merging-8",
+        "type": "single-choice",
+        "q": "Which command cancels a merge in progress?",
+        "options": [
+          "git merge --continue",
+          "git merge --abort",
+          "git merge --no-ff"
+        ],
+        "answer": 1,
+        "why": "git merge --abort"
+      },
+      {
+        "id": "merging-9",
+        "type": "single-choice",
+        "q": "Can Git commit leftover conflict markers after git add?",
+        "options": [
+          "Only with --force.",
+          "No.",
+          "Yes. Check staged changes before committing."
+        ],
+        "answer": 2,
+        "why": "Yes. Check staged changes before committing."
+      },
+      {
+        "id": "merging-10",
+        "type": "single-choice",
+        "q": "During rebase, what does ours refer to?",
+        "options": [
+          "The branch you are replaying onto.",
+          "Always your original feature branch.",
+          "Always the newest remote branch."
+        ],
+        "answer": 0,
+        "why": "The branch you are replaying onto."
+      }
+    ]
+  },
+  {
+    "topic": "pull-requests",
+    "questions": [
+      {
+        "id": "pr-1",
+        "type": "single-choice",
+        "q": "Is a pull request a Git command?",
+        "options": [
+          "Yes, it is git pull.",
+          "It is a Git hosting feature.",
+          "Yes, it is an alias."
+        ],
+        "answer": 1,
+        "why": "It is a Git hosting feature."
+      },
+      {
+        "id": "pr-2",
+        "type": "single-choice",
+        "q": "Which branch is the base?",
+        "options": [
+          "The reviewer’s branch.",
+          "The branch with your proposed edits.",
+          "The branch that should receive the changes."
+        ],
+        "answer": 2,
+        "why": "The branch that should receive the changes."
+      },
+      {
+        "id": "pr-3",
+        "type": "single-choice",
+        "q": "When can Closes #12 close the issue?",
+        "options": [
+          "When the pull request merges into the default branch.",
+          "When a reviewer comments.",
+          "When any branch is pushed."
+        ],
+        "answer": 0,
+        "why": "When the pull request merges into the default branch."
+      },
+      {
+        "id": "pr-4",
+        "type": "single-choice",
+        "q": "Can a draft be merged directly?",
+        "options": [
+          "Yes, if the description is long.",
+          "No, mark it ready for review first.",
+          "Yes, if the title starts with Draft."
+        ],
+        "answer": 1,
+        "why": "No, mark it ready for review first."
+      },
+      {
+        "id": "pr-5",
+        "type": "single-choice",
+        "q": "What happens when you push to a PR’s head branch?",
+        "options": [
+          "A second PR opens.",
+          "The PR closes.",
+          "The same PR updates and checks can run again."
+        ],
+        "answer": 2,
+        "why": "The same PR updates and checks can run again."
+      },
+      {
+        "id": "pr-6",
+        "type": "single-choice",
+        "q": "Which review raises an unresolved blocker under branch protection?",
+        "options": [
+          "Request changes.",
+          "Approve.",
+          "Comment."
+        ],
+        "answer": 0,
+        "why": "Request changes."
+      },
+      {
+        "id": "pr-7",
+        "type": "single-choice",
+        "q": "What can applying a suggestion create?",
+        "options": [
+          "Only a comment.",
+          "A co-authored commit.",
+          "A new repository."
+        ],
+        "answer": 1,
+        "why": "A co-authored commit."
+      },
+      {
+        "id": "pr-8",
+        "type": "single-choice",
+        "q": "What if a required check is still pending?",
+        "options": [
+          "The optional check replaces it.",
+          "A pending check equals success.",
+          "Merge stays blocked under these rules."
+        ],
+        "answer": 2,
+        "why": "Merge stays blocked under these rules."
+      },
+      {
+        "id": "pr-9",
+        "type": "single-choice",
+        "q": "Which method makes one combined commit?",
+        "options": [
+          "Squash and merge.",
+          "Rebase and merge.",
+          "Create a merge commit."
+        ],
+        "answer": 0,
+        "why": "Squash and merge."
+      },
+      {
+        "id": "pr-10",
+        "type": "single-choice",
+        "q": "Why can git branch -d refuse after squash?",
+        "options": [
+          "The local branch name is too long.",
+          "The original commits are outside main’s ancestry.",
+          "Main was deleted."
+        ],
+        "answer": 1,
+        "why": "The original commits are outside main’s ancestry."
+      }
+    ]
+  },
+  {
+    "topic": "forks",
+    "questions": [
+      {
+        "id": "forks-1",
+        "type": "single-choice",
+        "q": "Where is a fork created?",
+        "options": [
+          "On a hosting service.",
+          "In the working folder.",
+          "In the staging area."
+        ],
+        "answer": 0,
+        "why": "On a hosting service."
+      },
+      {
+        "id": "forks-2",
+        "type": "single-choice",
+        "q": "Why does Ada fork Inkwell?",
+        "options": [
+          "Her local Git lacks commits.",
+          "She lacks write access to upstream.",
+          "Lin asked her to delete main."
+        ],
+        "answer": 1,
+        "why": "She lacks write access to upstream."
+      },
+      {
+        "id": "forks-3",
+        "type": "single-choice",
+        "q": "Where should origin point here?",
+        "options": [
+          "issue #48",
+          "Lin’s test log",
+          "ada/inkwell"
+        ],
+        "answer": 2,
+        "why": "ada/inkwell"
+      },
+      {
+        "id": "forks-4",
+        "type": "single-choice",
+        "q": "Does Ada’s fork update itself?",
+        "options": [
+          "No. Ada must sync it.",
+          "Yes, on every upstream commit.",
+          "Yes, after closing an issue."
+        ],
+        "answer": 0,
+        "why": "No. Ada must sync it."
+      },
+      {
+        "id": "forks-5",
+        "type": "single-choice",
+        "q": "What updates local main after git fetch upstream?",
+        "options": [
+          "git push upstream",
+          "Merge upstream/main while on main.",
+          "Open a draft PR."
+        ],
+        "answer": 1,
+        "why": "Merge upstream/main while on main."
+      },
+      {
+        "id": "forks-6",
+        "type": "single-choice",
+        "q": "What should Ada do with a diverged fork?",
+        "options": [
+          "Discard every commit without checking.",
+          "Delete the original repository.",
+          "Preserve her work before integrating upstream."
+        ],
+        "answer": 2,
+        "why": "Preserve her work before integrating upstream."
+      },
+      {
+        "id": "forks-7",
+        "type": "single-choice",
+        "q": "Where should Ada commit her fixes?",
+        "options": [
+          "A feature branch.",
+          "Upstream main.",
+          "Fork main."
+        ],
+        "answer": 0,
+        "why": "A feature branch."
+      },
+      {
+        "id": "forks-8",
+        "type": "single-choice",
+        "q": "Which repository is the head of a fork PR?",
+        "options": [
+          "Lin’s original.",
+          "Ada’s fork.",
+          "The local clone."
+        ],
+        "answer": 1,
+        "why": "Ada’s fork."
+      },
+      {
+        "id": "forks-9",
+        "type": "single-choice",
+        "q": "What does Allow edits by maintainers permit?",
+        "options": [
+          "Access to Ada’s whole account.",
+          "Deleting upstream.",
+          "Eligible maintainers can update the head branch."
+        ],
+        "answer": 2,
+        "why": "Eligible maintainers can update the head branch."
+      },
+      {
+        "id": "forks-10",
+        "type": "single-choice",
+        "q": "Where should vulnerabilities be reported?",
+        "options": [
+          "Use the project’s private security channel.",
+          "Post to a public issue.",
+          "Add exploit details to the README."
+        ],
+        "answer": 0,
+        "why": "Use the project’s private security channel."
+      }
+    ]
+  },
+  {
+    "topic": "rebase",
+    "questions": [
+      {
+        "id": "rebase-1",
+        "type": "single-choice",
+        "q": "Why do replayed commits get new IDs?",
+        "options": [
+          "Their parent changed.",
+          "The file names changed.",
+          "Git renamed the branch."
+        ],
+        "answer": 0,
+        "why": "Their parent changed."
+      },
+      {
+        "id": "rebase-2",
+        "type": "single-choice",
+        "q": "Which side is theirs during rebase?",
+        "options": [
+          "The new base.",
+          "The patch being replayed.",
+          "The remote URL."
+        ],
+        "answer": 1,
+        "why": "The patch being replayed."
+      },
+      {
+        "id": "rebase-3",
+        "type": "single-choice",
+        "q": "Which command restores the state before an in-progress rebase?",
+        "options": [
+          "git rebase --continue",
+          "git rebase --skip",
+          "git rebase --abort"
+        ],
+        "answer": 2,
+        "why": "git rebase --abort"
+      },
+      {
+        "id": "rebase-4",
+        "type": "single-choice",
+        "q": "Which combines commit messages by default?",
+        "options": [
+          "squash",
+          "fixup",
+          "drop"
+        ],
+        "answer": 0,
+        "why": "squash"
+      },
+      {
+        "id": "rebase-5",
+        "type": "single-choice",
+        "q": "Which order does the todo use?",
+        "options": [
+          "Random order.",
+          "Oldest first.",
+          "Newest first."
+        ],
+        "answer": 1,
+        "why": "Oldest first."
+      },
+      {
+        "id": "rebase-6",
+        "type": "single-choice",
+        "q": "Which commits should you avoid rewriting without agreement?",
+        "options": [
+          "Only unsigned commits.",
+          "Only merges.",
+          "Commits other people rely on."
+        ],
+        "answer": 2,
+        "why": "Commits other people rely on."
+      },
+      {
+        "id": "rebase-7",
+        "type": "single-choice",
+        "q": "Why can plain push reject a rebased branch?",
+        "options": [
+          "Its update is non-fast-forward.",
+          "It lacks a branch name.",
+          "The log has too few commits."
+        ],
+        "answer": 0,
+        "why": "Its update is non-fast-forward."
+      },
+      {
+        "id": "rebase-8",
+        "type": "single-choice",
+        "q": "What does a lease compare?",
+        "options": [
+          "Author names.",
+          "Expected and actual remote tips.",
+          "Commit message lengths."
+        ],
+        "answer": 1,
+        "why": "Expected and actual remote tips."
+      },
+      {
+        "id": "rebase-9",
+        "type": "single-choice",
+        "q": "What does stale info mean?",
+        "options": [
+          "The working tree is dirty.",
+          "Git cannot find the local branch.",
+          "The expected remote tip did not match."
+        ],
+        "answer": 2,
+        "why": "The expected remote tip did not match."
+      },
+      {
+        "id": "rebase-10",
+        "type": "single-choice",
+        "q": "Where can you look up the old branch tip?",
+        "options": [
+          "Local reflog or ORIG_HEAD.",
+          "The staging area.",
+          "The remote URL."
+        ],
+        "answer": 0,
+        "why": "Local reflog or ORIG_HEAD."
+      }
+    ]
+  }
+]

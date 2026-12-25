@@ -1,9 +1,26 @@
+import '../../shared/clean-url.js'; // clean URLs: must stay the first import
+import { route as __route } from '../../shared/clean-url.js';
+import { classroomRoute, createClassroomView } from '../../shared/classroom/course-view.js';
+import '../../shared/course/course-header.css';
+import { courseNavigation, connectCourseNavigation } from '../../shared/course/navigation.js';
+import { rebaseStart } from './sim/rebase-sim.js';
+import { forkStart } from './sim/fork-sim.js';
+import { prStart } from './sim/pr-sim.js';
+import { mergeStart } from './sim/merge-sim.js';
+import { syncStart } from './sim/remote-sim.js';
+import { mountAuthLab } from './interactive/auth-tasks.js';
+import { mountGithubLab } from './interactive/github-tasks.js';
+import { undoDemo } from './sim/undo.js';
+import { historyDemo } from './sim/history.js';
 import './styles.css';
 import { createPractice, renderPlaygroundUnavailable } from '../../shared/practice/shell.js';
 import { coursePracticeData, labAddress, practiceHome, practiceRoute } from '../../shared/practice/model.js';
 import { icon } from './icons.js';
 import { store, progress } from './store.js';
 import { CHAPTERS, LESSONS, lessonById, resolveStep } from './course.js';
+import { commitTasks } from './interactive/commits-tasks.js';
+import { gitState } from './sim/git-sim.js';
+import { mountTryScene, mountLabSimulator } from './interactive/scene-controller.js';
 import { Stage } from './stage.js';
 import { CHEATS } from './cheats.js';
 
@@ -41,14 +58,9 @@ $('#app').innerHTML = `
     <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open the course menu">${icon('menu', 18)}</button>
     <a class="brand" href="../#/devops" title="Back to dashboard" aria-label="Back to dashboard">
       <svg class="logo logo--term" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect x="2.5" y="4.5" width="27" height="23" rx="4" class="lt-bg"/><path d="M8 12l5 4-5 4" class="lt-prompt"/><path d="M15.5 21h8" class="lt-cursor"/></svg>
-      <span>Learn <mark>Git & GitHub</mark></span>
+      <span><mark>Git & GitHub</mark></span>
     </a>
-    <nav class="tabs" aria-label="Sections">
-      <button class="tab" data-view="learn">${icon('book', 15)}<span>Learn</span></button>
-      <button class="tab" data-view="practice">${icon('cog', 15)}<span>Practice</span></button>
-      <button class="tab" data-view="play">${icon('terminal', 15)}<span>Playground</span></button>
-      <button class="tab" data-view="cheats">${icon('grid', 15)}<span>Cheatsheets</span></button>
-    </nav>
+    ${courseNavigation(icon, 'git')}
     <div class="topbar__right">
       <a class="btn btn--sm course-theory-link" href="../devops-theory/#/git">${icon('book', 14)} Theory</a>
       <button class="search-trigger" id="search-open" aria-label="Search the course">
@@ -142,6 +154,12 @@ $('#app').innerHTML = `
 </div>`;
 
 const stage = new Stage($('#stage-svg'));
+let disposeTry;
+const tryDone = (lesson, step) => {
+  const done = store.get(lesson.id + '-try', []);
+  return lesson.id==='auth' ? done?.[step]===true : Array.isArray(done) && done.includes(step);
+};
+const stepDone = (lesson, step) => lesson.steps[step]?.try ? tryDone(lesson, step) : progress.reached(lesson.id) >= step;
 
 // ---------------------------------------------------------------- theme
 
@@ -158,16 +176,18 @@ $('#theme-btn').onclick = () => setTheme(document.documentElement.dataset.theme 
 
 function renderTree() {
   const done = progress.all();
-  const isDone = (l) => (done[l.id] ?? -1) >= l.steps.length - 1;
+  const isDone = (l) => l.steps.some(step => step.try) ? l.steps.every((_, i) => stepDone(l, i)) : (done[l.id] ?? -1) >= l.steps.length - 1;
   // one folder per section; inside: Overview + the section's "what you learn" items,
   // each linking to the step that covers it
-  $('#tree').innerHTML = CHAPTERS.map((ch) => {
+  $('#tree').innerHTML = CHAPTERS.map((ch, index) => {
     const l = ch.lessonObjs[0];
-    const reached = done[l.id] ?? -1;
-    const itemsDone = ch.items.filter(([, st]) => reached >= st).length;
+    const itemsDone = ch.items.filter(([, st]) => stepDone(l, st)).length;
     const open = state.open[ch.id];
     const here = state.lesson?.id === l.id;
+    const startOfLevel = CHAPTERS[index - 1]?.level !== ch.level;
+    const group = ch.level === 'Beginner' ? 'Basics' : 'Core';
     return `
+      ${startOfLevel ? `<h2 class="git-section-group">${group} <small>${ch.level}</small></h2>` : ''}
       <div class="chapter ${open ? 'is-open' : ''} ${here ? 'is-here' : ''}">
         <button class="chapter__btn" data-chapter="${ch.id}" aria-expanded="${!!open}">
           ${icon('chevron', 14, 'chev')}
@@ -178,8 +198,9 @@ function renderTree() {
         <ul class="chapter__lessons">
           <li><a href="#/${l.id}/1" class="lesson-link ${here && state.step === 0 ? 'is-active' : ''} ${l.outline ? 'is-stub' : ''}">${icon('book', 14)}<span>Overview</span></a></li>
           ${ch.items.map(([label, st]) => `
-            <li><a href="#/${l.id}/${st + 1}" class="lesson-link ${here && state.step === st ? 'is-active' : ''} ${reached >= st ? 'is-done' : ''} ${l.outline ? 'is-stub' : ''}">
-              ${icon(reached >= st ? 'check' : 'file', 14)}<span>${esc(label)}</span></a></li>`).join('')}
+            <li><a href="#/${l.id}/${st + 1}" class="lesson-link ${here && state.step === st ? 'is-active' : ''} ${stepDone(l, st) ? 'is-done' : ''} ${l.outline ? 'is-stub' : ''}">
+              ${icon(stepDone(l, st) ? 'check' : 'file', 14)}<span>${esc(label)}</span></a></li>`).join('')}
+          <li><a href="#/${l.id}/${l.steps.length}" class="lesson-link ${here && state.step === l.steps.length - 1 ? 'is-active' : ''}">${icon('check', 14)}<span>Recap</span></a></li>
         </ul>
       </div>`;
   }).join('');
@@ -203,6 +224,7 @@ $('#tree').addEventListener('click', (e) => {
 $('#progress-box').onclick = () => {
   if (confirm('Reset your course progress?')) {
     progress.reset();
+    for (const lesson of LESSONS) if (lesson.steps.some(step => step.try)) store.set(lesson.id + '-try', []);
     renderTree();
     renderStep();
   }
@@ -246,7 +268,9 @@ function renderStep(instant = false) {
   const i = state.step;
   const s = resolveStep(l, i);
   $('#learn-practice').href = labAddress(null, { topic: l.id, step: i + 1 });
-  progress.mark(l.id, i);
+  disposeTry?.();
+  disposeTry = undefined;
+  if (!s.try) progress.mark(l.id, i);
   $('#overview-illustration').hidden = true;
 
   stage.show({ ...s, panels: (s.panels || []).filter((p) => !p.term) }, { instant });
@@ -302,17 +326,36 @@ function renderStep(instant = false) {
   for (const id of ['#back-btn', '#m-back']) $(id).disabled = i === 0;
 
   // stepper
-  const reached = progress.reached(l.id);
   $('#step-count').textContent = `Step ${i + 1} of ${n}`;
   $('#stepper').innerHTML = l.steps.map((st, k) => `
-    <li class="${k < i ? 'is-past' : ''} ${k === i ? 'is-current' : ''} ${k <= reached ? 'is-seen' : ''}">
+    <li class="${k < i ? 'is-past' : ''} ${k === i ? 'is-current' : ''} ${stepDone(l, k) ? 'is-seen' : ''}">
       <button data-step="${k}"><span class="num">${k + 1}</span><span class="lbl">${esc(st.short)}</span></button>
     </li>`).join('');
   const list = $('#stepper'), cur = list.querySelector('.is-current');
   if (cur) list.scrollLeft = cur.offsetLeft - list.clientWidth / 2 + cur.offsetWidth / 2;
 
   // checklist
-  $('#learn-list').innerHTML = l.learn.map((it) => `<li class="${i >= it.at || reached >= n - 1 ? 'is-checked' : ''}"><span class="box">${icon('check', 11)}</span>${esc(it.text)}</li>`).join('');
+  $('#learn-list').innerHTML = l.learn.map((it) => `<li class="${(s.try ? stepDone(l, it.at) : i >= it.at || progress.reached(l.id) >= n - 1) ? 'is-checked' : ''}"><span class="box">${icon('check', 11)}</span>${esc(it.text)}</li>`).join('');
+  if (s.try) disposeTry = mountTryScene({
+    card: $('#stage-card'), stage, task: s.try, index: s.try.kind ? -1 : i, completed: tryDone(l, i),
+    completedSteps: () => l.steps.map((_,index) => tryDone(l,index)),
+    watch: () => {
+      stage.show({ ...s, panels: (s.panels || []).filter(panel => !panel.term) }, { instant: true });
+      $('#term-card').innerHTML = '<div class="term-card__bar"><span>Example terminal</span></div><pre class="term-card__body"></pre>';
+      stage.updateReadout(stage.readoutPlayback?.initial ?? { ...s, ...s.reveal.at(-1), still: true });
+    },
+    onComplete: () => {
+      const previous = store.get(l.id + '-try', []);
+      const completion=l.id==='auth'?{...previous,[i]:true}:[...new Set([...(Array.isArray(previous) ? previous : []), i])];
+      store.set(l.id + '-try',completion);
+      if (l.steps.every((_, step) => tryDone(l, step))) progress.mark(l.id, l.steps.length - 1);
+      $('#stepper .is-current').classList.add('is-seen');
+      for (const [index, item] of l.learn.entries()) {
+        if (tryDone(l, item.at)) $('#learn-list').children[index]?.classList.add('is-checked');
+      }
+      renderTree();
+    },
+  });
 }
 
 function go(delta) {
@@ -321,18 +364,18 @@ function go(delta) {
   const target = state.step + delta;
   if (target >= l.steps.length) {
     const next = LESSONS[LESSONS.indexOf(l) + 1];
-    if (next) location.hash = `#/${next.id}/1`;
+    if (next) __route.hash = `#/${next.id}/1`;
     return;
   }
   if (target < 0) return;
-  location.hash = `#/${l.id}/${target + 1}`;
+  __route.hash = `#/${l.id}/${target + 1}`;
 }
 
 $('#next-btn').onclick = $('#m-next').onclick = () => go(1);
 $('#back-btn').onclick = $('#m-back').onclick = () => go(-1);
 $('#stepper').addEventListener('click', (e) => {
   const b = e.target.closest('[data-step]');
-  if (b) location.hash = `#/${state.lesson.id}/${+b.dataset.step + 1}`;
+  if (b) __route.hash = `#/${state.lesson.id}/${+b.dataset.step + 1}`;
 });
 
 function setPaused(p) {
@@ -342,7 +385,7 @@ function setPaused(p) {
 }
 setPaused(false);
 $('#pause-btn').onclick = () => setPaused(!state.paused);
-$('#replay-btn').onclick = () => { stage.replay(); setPaused(false); };
+$('#replay-btn').onclick = () => { if (!$('#stage-card').classList.contains('git-try-active')) stage.replay(); setPaused(false); };
 $('#full-btn').onclick = () => {
   const card = $('#stage-card');
   if (document.fullscreenElement) document.exitFullscreen();
@@ -353,13 +396,36 @@ $('#full-btn').onclick = () => {
 
 const VIEWS = ['play', 'cheats'];
 
+const classroom = createClassroomView('git', () => $('#menu-btn').click());
+
 function renderOther(view) {
   const box = $('#other-view');
-  if (view === 'practice') { renderCoursePractice(box, practiceRoute(location.hash)); return; }
+  if (view === 'classroom') { void classroom.render(box); return; }
+  if (view === 'practice') {
+    const route = practiceRoute(__route.hash);
+    renderCoursePractice(box, route);
+    if(route?.section==='lab'&&route.parts[0]==='connect-a-new-laptop') {
+      const hash=__route.hash;
+      queueMicrotask(()=>{if(__route.hash===hash) mountAuthLab(box);});
+    }
+    if(route?.section==='lab'&&route.parts[0]==='put-notes-app-on-github') {
+      const hash=__route.hash;
+      queueMicrotask(()=>{if(__route.hash===hash) mountGithubLab(box);});
+    }
+    if (route?.section === 'lab' && ['your-first-repository', 'clean-commits', 'bug-detective', 'bad-monday', 'stay-in-sync-with-sam', 'build-search-on-a-branch', 'merge-search-into-main', 'ship-search-through-pr', 'first-open-source-fix', 'tidy-search-history'].includes(route.parts[0])) {
+      const hash = __route.hash;
+      queueMicrotask(() => {
+        if (__route.hash !== hash) return;
+        const lab = practiceData.labs.find(item => item.id === route.parts[0]);
+        if (lab) mountLabSimulator(box, lab, lab.id === 'clean-commits' ? commitTasks[6].start() : lab.id === 'bug-detective' ? historyDemo() : lab.id === 'bad-monday' ? undoDemo('restore') : lab.topic==='remotes' ? syncStart('reject') : lab.topic==='branches' ? syncStart('branch-recap') : lab.topic==='merging' ? mergeStart('conflict') : lab.topic==='pull-requests' ? {...prStart(1),prLabEnabled:true} : lab.topic==='rebase' ? {...rebaseStart(5),rebaseLabEnabled:true} : lab.topic==='forks' ? {...forkStart(),forkLabEnabled:true} : gitState());
+      });
+    }
+    return;
+  }
   if (view === 'play') { renderPlaygroundUnavailable(box); return; }
   if (view === 'cheats') {
     box.innerHTML = `
-      <section class="lesson-head"><div class="lesson-head__text"><h1>Cheatsheets</h1><p class="subtitle">The commands worth keeping at your fingertips.</p></div></section>
+      <section class="lesson-head"><div class="lesson-head__text"><h1>Cheat Sheets</h1><p class="subtitle">The commands worth keeping at your fingertips.</p></div></section>
       <div class="cheats">${CHEATS.map(([t, lesson, rows]) => `
         <section class="card cheat"><div class="cheat__head"><span class="eyebrow">${esc(t)}</span><a class="question__lesson" href="#/${lesson}/1">${icon('book', 12)} lesson</a></div>
           <dl>${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
@@ -369,6 +435,8 @@ function renderOther(view) {
 }
 
 function setView(view) {
+  classroom.leave();
+  document.body.classList.toggle('view-classroom', view === 'classroom');
   state.view = view;
   stage.setPaused(view !== 'learn' || state.paused);
   document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('is-active', t.dataset.view === view));
@@ -378,14 +446,17 @@ function setView(view) {
   $('#learn-view').hidden = !learn;
   $('#guide').hidden = !learn;
   $('#other-view').hidden = learn;
-  if (!learn) renderOther(view);
+  if (!learn) { disposeTry?.(); disposeTry = undefined; renderOther(view); }
 }
 
+connectCourseNavigation();
+
 document.querySelector('.tabs').addEventListener('click', (e) => {
-  const t = e.target.closest('.tab');
+  const t = e.target.closest('.tab[data-view]');
   if (!t) return;
-  if (t.dataset.view === 'learn') location.hash = state.lesson ? `#/${state.lesson.id}/${state.step + 1}` : '#/';
-  else location.hash = t.dataset.view === 'practice' ? practiceHome(store) : `#/${t.dataset.view}`;
+  if (t.dataset.view === 'learn') __route.hash = state.lesson ? `#/${state.lesson.id}/${state.step + 1}` : '#/';
+  else if (t.dataset.view === 'classroom') __route.hash = '#/practice/classroom';
+  else __route.hash = t.dataset.view === 'practice' ? practiceHome(store) : `#/${t.dataset.view}`;
 });
 
 // ---------------------------------------------------------------- search
@@ -420,7 +491,7 @@ function drawResults() {
 function pick(r) {
   if (!r) return;
   closeSearch();
-  location.hash = `#/${r.lesson.id}/${r.step + 1}`;
+  __route.hash = `#/${r.lesson.id}/${r.step + 1}`;
 }
 $('#search-open').onclick = $('#search-open-2').onclick = openSearch;
 $('#search-input').addEventListener('input', runSearch);
@@ -440,7 +511,7 @@ $('#search-input').addEventListener('keydown', (e) => {
 document.addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); return; }
   if (e.key === 'Escape') { closeSearch(); closeDrawer(); return; }
-  if (!$('#search-modal').hidden || e.target.matches('input, textarea') || state.view !== 'learn') return;
+  if (!$('#search-modal').hidden || e.target.closest('input, textarea, select, .git-try, .git-command, .node[role=button]') || state.view !== 'learn') return;
   if (e.key === 'ArrowRight') go(1);
   else if (e.key === 'ArrowLeft') go(-1);
   else if (e.key.toLowerCase() === 'r' && !e.ctrlKey && !e.metaKey) { stage.replay(); setPaused(false); }
@@ -450,12 +521,17 @@ document.addEventListener('keydown', (e) => {
 // ---------------------------------------------------------------- routing: #/lesson-id/step
 
 function route() {
-  if (practiceRoute(location.hash)) {
+  if (classroomRoute.test(__route.hash)) {
+    setView('classroom');
+    renderTree();
+    return;
+  }
+  if (practiceRoute(__route.hash)) {
     setView('practice');
     renderTree();
     return;
   }
-  const m = /^#\/([\w-]+)(?:\/(\d+))?$/.exec(location.hash);
+  const m = /^#\/([\w-]+)(?:\/(\d+))?$/.exec(__route.hash);
   if (m && VIEWS.includes(m[1])) {
     setView(m[1]);
     renderTree();

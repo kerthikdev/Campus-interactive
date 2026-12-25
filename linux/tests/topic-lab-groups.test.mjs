@@ -26,7 +26,7 @@ test('every Linux topic groups its catalog labs exactly once in ascending lesson
     const file = new URL('../src/' + name + '.json', import.meta.url);
     return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : [];
   };
-  const { guidedLabCatalog } = await import('../src/practice/guided-labs.js');
+  const { guidedLabCatalog, guidedLabByTopic } = await import('../src/practice/guided-labs.js');
   const rows = [...guidedLabCatalog, ...read('practice/labs'), ...read('practice/legacy-labs')];
   for (const [id, title, items] of SECTIONS) {
     const labs = rows.filter(lab => lab.topic === id);
@@ -36,7 +36,7 @@ test('every Linux topic groups its catalog labs exactly once in ascending lesson
     assert.deepEqual(groups.flatMap(group => group.labs.map(lab => lab.id)).sort(),
       labs.map(lab => lab.id).sort(), id);
     assert.equal(new Set(labs.map(lab => lab.id)).size, labs.length, id);
-    assert.ok(groups.find(group => group.step === 1)?.labs.some(lab => lab.id === 'theory-guided-' + id), id);
+    assert.ok(groups.find(group => group.step === 1)?.labs.some(lab => lab.id === guidedLabByTopic.get(id).id), id);
     const numbered = groups.map(group => group.step).filter(Boolean);
     assert.deepEqual(numbered, [...numbered].sort((a, b) => a - b), id);
     assert.ok(groups.findIndex(group => group.step === 0) === -1 || groups.at(-1).step === 0, id);

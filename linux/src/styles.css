@@ -425,6 +425,11 @@ h1 { margin: 2px 0 4px; font-size: 27px; line-height: 1.2; font-weight: 800; let
   animation: node-enter 360ms cubic-bezier(.2,.8,.3,1) var(--enter-delay, 0ms) both;
 }
 .stage__svg.is-suspended .node { animation-play-state: paused; }
+/* Links and their labels fade in after the nodes they connect have landed. */
+.edge.is-entering, .pill.is-entering { animation: link-enter 260ms ease-out var(--enter-delay, 0ms) both; }
+.stage__svg.is-suspended .edge.is-entering, .stage__svg.is-suspended .pill.is-entering { animation-play-state: paused; }
+@keyframes link-enter { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .edge.is-entering, .pill.is-entering { animation: none; } }
 @keyframes node-enter {
   from { opacity: 0; transform: translate(var(--enter-x, 0px), var(--enter-y, 7px)) scale(.94); }
   to { opacity: var(--node-opacity, 1); transform: none; }
@@ -1386,31 +1391,51 @@ body:is(.view-theory, .view-cheats, .view-practice-workspace, .view-playground) 
 .ssh-file-picker:focus-within .ssh-file-button { outline: 2px solid var(--ink); outline-offset: 2px; }
 #ssh-file-name { min-width: 0; overflow-wrap: anywhere; color: var(--muted); font-size: 12px; pointer-events: none; }
 
-@media (min-width: 1061px) {
-  .topbar .tabs:has([data-view="bible"]) { margin-inline-start: clamp(8px, 2vw, 24px); }
-  .topbar .tabs:has([data-view="bible"]) .tab { padding-inline: clamp(8px, 1vw, 14px); white-space: nowrap; }
+@media (min-width: 1121px) {
+  .topbar .tabs:has([data-view="bible"]) { margin-inline-start: clamp(6px, 1.4vw, 20px); }
+  .topbar .tabs:has([data-view="bible"]) .tab { padding-inline: clamp(8px, 0.85vw, 13px); white-space: nowrap; }
 }
 
 /* Course navigation */
 .topbar { position:relative; z-index:12; gap:14px; }
 #site-menu-toggle { display:none; }
-.topbar #site-navigation { display:flex; gap:3px; margin:0; align-items:center; }
-.topbar #site-navigation .tab { padding-inline:10px; white-space:nowrap; gap:6px; }
+.topbar #site-navigation { display:flex; gap:3px; margin:0; align-items:center; min-width:0; }
+.topbar #site-navigation .tab { padding-inline:10px; white-space:nowrap; gap:6px; flex-shrink:0; }
 .topbar #site-navigation .tab span { display:inline; }
 .topbar #site-navigation .tab.is-active { box-shadow:none; }
-.topbar__right { flex-shrink:0; }
-.site-more { position:relative; }
-#site-more-toggle[aria-expanded="false"] + .site-more__links { display:none; }
-.site-more__links { position:absolute; top:100%; right:0; padding:5px; min-width:150px; background:var(--sheet); border:1px solid var(--line-strong); border-radius:8px; }
-.site-more__links .tab { width:100%; text-align:left; }
-#app .topbar :focus-visible, #app .section-mode :focus-visible { outline:2px solid var(--green-ink); outline-offset:2px; }
-@media (width < 900px) {
-  #site-menu-toggle { display:inline-grid; margin-inline-start:auto; }
-  .topbar__right { margin-inline-start:0; gap:6px; }
-  .topbar #site-navigation { display:none; position:absolute; top:calc(100% - 2px); inset-inline-end:12px; flex-direction:column; align-items:stretch; width:min(260px, calc(100vw - 24px)); padding:6px; background:var(--sheet); border:1px solid var(--line-strong); border-radius:8px; max-height:calc(100dvh - 60px); overflow:auto; }
-  #site-menu-toggle[aria-expanded="true"] + #site-navigation { display:flex; }
-  .topbar #site-navigation .tab { min-height:40px; width:100%; }
-  .topbar #site-navigation #site-more-toggle { display:none; }
-  #site-more-toggle[aria-expanded="false"] + .site-more__links { display:block; }
-  .site-more__links { position:static; padding:0; border:0; }
+.topbar #site-navigation .tab--dashboard { margin-inline-start:8px; position:relative; }
+.topbar #site-navigation .tab--dashboard::before {
+  content:""; position:absolute; left:-5px; top:6px; bottom:6px; width:1px; background:var(--line-strong);
 }
+.topbar__right { flex-shrink:0; }
+#app .topbar :focus-visible, #app .section-mode :focus-visible { outline:2px solid var(--green-ink); outline-offset:2px; }
+@media (max-width: 1199px) {
+  .topbar { padding:0 14px; gap:10px; }
+}
+@media (min-width: 900px) and (max-width: 1120px) {
+  .topbar #menu-btn span { display:none; }
+  .topbar #site-navigation { gap:2px; }
+  .topbar #site-navigation .tab { padding-inline:8px; gap:0; font-size:12px; }
+  .topbar #site-navigation .tab svg { display:none; }
+  .topbar #site-navigation .tab--dashboard { margin-inline-start:6px; }
+}
+@media (width < 900px) {
+  .window .topbar:has(#site-navigation) { display:flex; height:52px; padding-bottom:0; }
+  /* same order as the other courses: sections, name, search, theme, more */
+  .topbar .menu-btn { order:-1; } .topbar .menu-btn span { display:none; }
+  .topbar .brand { min-width:0; }
+  #site-menu-toggle { display:inline-grid; order:1; }
+  .topbar__right { margin-inline-start:auto; gap:8px; }
+  .topbar #site-navigation { display:none; position:absolute; top:calc(100% - 2px); inset-inline-end:12px; flex-direction:column; align-items:stretch; width:min(260px, calc(100vw - 24px)); padding:6px; background:var(--sheet); border:1px solid var(--line-strong); border-radius:8px; max-height:calc(100dvh - 60px); overflow:auto; box-shadow:0 8px 24px #0002; }
+  #site-menu-toggle[aria-expanded="true"] + #site-navigation { display:flex; }
+  .topbar #site-navigation .tab { min-height:40px; width:100%; justify-content:flex-start; padding-inline:10px; gap:8px; }
+  .topbar #site-navigation .tab svg { display:inline-block; flex-shrink:0; }
+  .topbar #site-navigation .tab--dashboard { margin-inline-start:0; margin-top:4px; }
+  .topbar #site-navigation .tab--dashboard::before {
+    left:4px; right:4px; top:-3px; bottom:auto; width:auto; height:1px;
+  }
+}
+
+.zone--overview-distro { fill: transparent; stroke: var(--muted); stroke-dasharray: 6 5; }
+.guide__body nav[aria-label="This lesson’s map"] ol { padding-inline-start: 1.35rem; }
+.guide__body nav[aria-label="This lesson’s map"] li + li { margin-block-start: .4rem; }

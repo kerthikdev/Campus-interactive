@@ -9,7 +9,7 @@ const total = CHEATS.reduce((sum, [, , rows]) => sum + rows.length, 0);
 export function renderCheatsheets(box) {
   box.innerHTML = `<section class="command-reference" aria-labelledby="reference-title">
     <header class="command-reference__header">
-      <div><h1 id="reference-title">Cheatsheets</h1><p>Find Linux commands by name or by what you want to do.</p></div>
+      <div><h1 id="reference-title">Cheat Sheets</h1><p>Find Linux commands by name or by what you want to do.</p></div>
       <a class="btn btn--sm" href="#/play">${icon('terminal', 14)} Open Playground</a>
     </header>
     <div class="command-reference__layout">

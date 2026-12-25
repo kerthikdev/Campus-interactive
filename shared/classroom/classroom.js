@@ -1,3 +1,4 @@
+import { route as __route } from '../clean-url.js';
 import './classroom.css';
 import { createBoardStorage, newBoard } from './storage.js';
 import { backupLimit, cleanScene, downloadBackup, parseBackup } from './backup.js';
@@ -39,12 +40,12 @@ export function mountClassroom(box, { id, loadEditor, openSections, courseId = '
   if (!id) {
     panel.classList.add('classroom--library');
     const intro = node('div', '', header);
-    node('h1', 'Classroom', intro);
+    node('h1', 'Whiteboard', intro);
     node('p', 'Boards are saved in this browser.', intro);
     const createBoard = safely(async () => {
       const board = newBoard();
       await addBoards([board]);
-      location.hash = root + '/' + board.id;
+      __route.hash = root + '/' + board.id;
     });
     button(header, '+ New board', createBoard).classList.add('btn--primary');
     body.append(status);
@@ -190,7 +191,7 @@ export function mountClassroom(box, { id, loadEditor, openSections, courseId = '
     status.textContent = 'Opening board…';
     safely(async () => {
       let board = await getBoard(id);
-      if (!board) throw new Error('Board unavailable. Open Classroom to choose a board.');
+      if (!board) throw new Error('Board unavailable. Open Whiteboard to choose a board.');
       const mountEditor = await loadEditor();
       if (!panel.isConnected) return;
       title.value = board.title;

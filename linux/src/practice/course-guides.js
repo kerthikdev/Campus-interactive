@@ -68,7 +68,10 @@ const partsFor = id => [...dedicatedParts(id), ...referenceParts(id)];
 
 export const guides = {
   partsFor,
-  mountPage: (box, route) => {
+  mountPage: (box, route, signal) => {
+    import('./theory-diagram.js').then(({ mountTheoryDiagram }) => {
+      if (box.isConnected && !signal?.aborted) mountTheoryDiagram(box, route, signal);
+    });
     if (route === 'namespaces/masterclass/chapter-3') mountNamespaceExplorer(box);
     if (route === 'troubleshooting/masterclass/chapter-19') mountIncidentPractice(box);
     if (route === 'backup/masterclass/chapter-3') mountRecoveryCalculator(box);

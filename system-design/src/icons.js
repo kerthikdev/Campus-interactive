@@ -12,6 +12,7 @@ export const PATHS = {
   x: '<path d="M18 6 6 18M6 6l12 12"/>',
   replay: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
   pause: '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>',
+  terminal: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m6 9 3 3-3 3M12 15h5"/>',
   play: '<path d="m6 3 14 9-14 9z"/>',
   left: '<path d="M19 12H5M12 19l-7-7 7-7"/>',
   right: '<path d="M5 12h14M12 5l7 7-7 7"/>',

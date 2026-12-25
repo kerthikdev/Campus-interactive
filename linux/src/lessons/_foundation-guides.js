@@ -175,11 +175,14 @@ export const FOUNDATION_GUIDES = {
   basics: {
     Overview: {
       commandGuide: {
-        'uname --release': 'Bash launches uname, but uname rejects this option before asking the kernel. Exit 1 signals invalid usage.',
-        'uname -o': 'The -o flag prints the operating-system name. Bash runs uname, and uname sends the result to the terminal.',
-        'uname -r': 'The -r flag prints the running kernel release. Bash launches uname, which calls the kernel and prints the release.',
+        'uname --release': 'Bash starts uname, but GNU uname has no --release option. It rejects the option before asking the kernel and exits 1 (invalid usage).',
+        'uname -r': 'The -r flag prints the running kernel release. Bash starts uname; uname asks the kernel with the uname() system call and writes the release to the terminal.',
       },
-      changes: [{ op: '-', text: 'Invalid option rejected before a kernel lookup' }, { op: '+', text: 'Shell, kernel, and hardware revealed in order' }],
+      changes: [
+        { op: '+', text: 'You can name the four layers: hardware, kernel, programs and shell, you.' },
+        { op: '+', text: 'You know Linux can mean the kernel or the whole distribution.' },
+        { op: '~', text: 'You traced one command, uname -r, through the system.' },
+      ],
     },
     Kernel: {
       commandGuide: {

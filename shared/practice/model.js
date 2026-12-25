@@ -37,12 +37,12 @@ export function storageFor(prefix) {
   return {
     get(key, fallback) {
       try {
-        const raw = localStorage.getItem(prefix + key);
+        const raw = (globalThis.campusStorage ?? localStorage).getItem(prefix + key);
         return raw == null ? fallback : JSON.parse(raw);
       } catch { return fallback; }
     },
     set(key, value) {
-      try { localStorage.setItem(prefix + key, JSON.stringify(value)); } catch {}
+      try { (globalThis.campusStorage ?? localStorage).setItem(prefix + key, JSON.stringify(value)); } catch {}
     },
   };
 }

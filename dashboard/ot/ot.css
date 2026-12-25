@@ -1,13 +1,8 @@
-@import './renderer/styles.css';
+@import '../../git/src/styles.css';
 
 .ot-app { min-height: 100vh; background: var(--paper); color: var(--ink); }
-.ot-app .topbar { position: sticky; top: 0; z-index: 10; height: auto; min-height: 54px; padding: 8px 16px; gap: 8px 14px; background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-.ot-app .hub-nav { flex: 1 1 auto; min-width: 0; margin-left: 8px; display: flex; flex-wrap: nowrap; justify-content: center; gap: 2px; overflow: hidden; }
-.ot-app .hub-nav .tab { flex: 0 1 auto; min-width: 0; height: 34px; padding: 0 10px; gap: 6px; white-space: nowrap; font-size: 11px; }
-.ot-app .hub-nav .tab span { display: inline; overflow: hidden; text-overflow: ellipsis; }
-.ot-app .topbar__right { margin-left: auto; flex: none; }
-.ot-layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: calc(100vh - 54px); }
-.ot-sidebar { position: sticky; top: 53px; height: calc(100vh - 53px); padding: 18px 12px 14px 18px; display: flex; flex-direction: column; border-right: 1px solid var(--line); background: var(--sheet); }
+.ot-layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: calc(100vh - 52px); }
+.ot-sidebar { position: sticky; top: 52px; height: calc(100vh - 52px); padding: 18px 12px 14px 18px; display: flex; flex-direction: column; border-right: 1px solid var(--line); background: var(--sheet); }
 .ot-sidebar__head { display: flex; justify-content: space-between; gap: 8px; align-items: center; padding: 0 5px 12px; }
 .ot-tree { overflow: auto; min-height: 0; scrollbar-width: thin; }
 .ot-domain { padding: 0 4px 8px; }
@@ -89,7 +84,7 @@
 .ot-stage [data-id="tank"] .git-art__deep { fill: #c4dce6; }
 .ot-stage [data-id="tank"] .git-art__paper { fill: #39a9d8; stroke: #16769f; stroke-width: 1.5; opacity: .98; transition: d .45s ease; }
 @media (max-width: 1050px) { .ot-layout { grid-template-columns: 250px minmax(0, 1fr); }.ot-workspace { grid-template-columns: 1fr; }.ot-step-card { order: -1; }.ot-step-list { grid-template-columns: repeat(5, minmax(0, 1fr)); }.ot-step { grid-template-columns: 22px 1fr; } }
-@media (max-width: 1050px) { .ot-app .topbar { flex-wrap: wrap; }.ot-app .hub-nav { order: 4; flex: 1 0 100%; width: 100%; margin: 0; justify-content: flex-start; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; overscroll-behavior-x: contain; }.ot-app .hub-nav .tab { flex: 0 0 auto; }.ot-sidebar { top: 96px; height: calc(100vh - 96px); } }
+@media (max-width: 1199px) { .ot-sidebar { top: 94px; height: calc(100vh - 94px); } }
 @media (max-width: 680px) { .ot-layout { display: block; }.ot-sidebar { position: static; width: 100%; height: auto; padding: 12px; border-right: 0; border-bottom: 1px solid var(--line); }.ot-tree { max-height: 240px; }.ot-content { padding: 16px 12px 32px; }.ot-lesson-head { flex-direction: column; gap: 8px; margin: 12px 0; }.ot-time { margin: 0; }.ot-step-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }.ot-stage__svg { height: 700px; }.ot-stage--network-map .ot-stage__svg { height: 1080px; }.ot-stage--control-loop .ot-stage__svg { height: 980px; }.ot-stage .node__label { font-size: 19px; }.ot-stage .node__sub { font-size: 14px; }.ot-stage .pill--flow .pill__text { font-size: 15px; }.ot-stage__top { align-items: start; }.ot-stage__controls .btn { padding-inline: 8px; }.ot-legend { flex-wrap: wrap; } }
 @media (prefers-reduced-motion: reduce) { .ot-stage .node, .ot-progress i { transition: none; } }
 
@@ -148,6 +143,9 @@
 .ot-outline > summary::-webkit-details-marker { display: none; }
 .ot-outline[open] { overflow: hidden; }
 .ot-outline[open] > .ot-tree { flex: 1 1 auto; }
+/* Chrome 131+ wraps <details> content in ::details-content; pass the height limit through it so the tree scrolls */
+.ot-outline::details-content { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+.ot-outline[open] > .ot-tree { min-height: 0; overscroll-behavior: contain; }
 .ot-topic--soon { padding-block: 4px; opacity: .72; }
 .ot-soon { grid-column: 2; justify-self: start; font-style: normal; font-size: 8.5px; text-transform: uppercase; letter-spacing: .06em; padding: 0 5px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); }
 
@@ -431,3 +429,56 @@
 .ot-stage .edge.edge--serial { stroke: #6b5b45; stroke-width: 2.6; stroke-dasharray: 1.5 3.5; }
 .ot-stage .edge.edge--radio { stroke: #4c6fd1; stroke-width: 2.4; stroke-dasharray: 2 8; stroke-linecap: round; }
 .ot-stage .edge.edge--bus { stroke: #3e7d4f; stroke-width: 4; }
+
+/* Purdue-style level bands behind deep-lesson scenes */
+.ot-band rect { fill: rgba(96, 112, 140, 0.045); stroke: rgba(70, 80, 100, 0.22); stroke-width: 1.5; stroke-dasharray: 7 7; }
+.ot-band__label { font: 700 15px var(--mono, ui-monospace, monospace); letter-spacing: 0.08em; fill: #6b7385; }
+.ot-band--it rect { fill: rgba(70, 120, 210, 0.05); }
+.ot-band--dmz rect { fill: rgba(230, 160, 40, 0.08); stroke: rgba(200, 130, 20, 0.4); }
+.ot-band--safety rect { fill: rgba(210, 60, 50, 0.06); stroke: rgba(200, 60, 50, 0.45); }
+.ot-band--safety .ot-band__label { fill: #b0453a; }
+.ot-band.is-focus rect { fill: rgba(60, 130, 230, 0.12); stroke: rgba(50, 110, 220, 0.6); stroke-dasharray: none; stroke-width: 2.5; }
+.ot-band.is-focus .ot-band__label { fill: #2f62c4; }
+.ot-band--safety.is-focus rect { fill: rgba(220, 60, 50, 0.12); stroke: rgba(200, 50, 40, 0.7); }
+.ot-band--safety.is-focus .ot-band__label { fill: #b0352a; }
+
+/* Learner camera controls */
+.ot-zoom { display: inline-flex; gap: 4px; margin-left: 6px; padding-left: 8px; border-left: 1px solid var(--line, #ddd3c2); }
+.ot-zoom .btn { min-width: 34px; justify-content: center; font-weight: 700; }
+.ot-stage__svg { cursor: grab; touch-action: pan-y; }
+.ot-stage__svg.is-panning { cursor: grabbing; }
+
+/* Playback speed stepper: − 1× + */
+.ot-speed { display: inline-flex; align-items: center; height: 32px; margin-right: 6px; border: 1.5px solid #2b2b2b; border-radius: 9px; background: var(--paper, #fffaf0); box-shadow: 0 2px 0 #2b2b2b; overflow: hidden; }
+.ot-speed__btn { width: 30px; height: 100%; border: 0; background: transparent; color: #2b2b2b; font: 700 16px/1 var(--font-mono, ui-monospace, monospace); cursor: pointer; }
+.ot-speed__btn:hover:not(:disabled) { background: rgba(0, 0, 0, .07); }
+.ot-speed__btn:disabled { color: #b9b2a5; cursor: default; }
+.ot-speed__btn:focus-visible { outline: 2px solid #3b7fc9; outline-offset: -3px; }
+.ot-speed__value { min-width: 48px; text-align: center; font: 700 13px var(--font-mono, ui-monospace, monospace); color: #2b2b2b; border-inline: 1.5px solid #2b2b2b; height: 100%; display: inline-grid; place-items: center; }
+.ot-stage__controls { flex-wrap: wrap; justify-content: flex-end; align-items: center; }
+
+/* ── Lesson plan strip (single plan, above the stage) ───────────────────────── */
+.ot-planbar { margin: 0 0 12px; }
+.ot-planbar__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 2px 6px; }
+.ot-planbar__head .eyebrow { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+.ot-planbar__count { font-size: 11px; color: var(--muted); }
+.ot-planbar__track { position: relative; display: flex; align-items: stretch; gap: 6px; }
+.ot-planbar .ot-stepper { flex: 1 1 auto; min-width: 0; margin: 0; overflow-x: auto; scroll-behavior: smooth; scrollbar-width: none; }
+.ot-planbar .ot-stepper::-webkit-scrollbar { display: none; }
+.ot-planbar.is-scrollable .ot-stepper { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%); }
+.ot-planbar.is-scrollable.at-start .ot-stepper { -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 28px), transparent 100%); mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 28px), transparent 100%); }
+.ot-planbar.is-scrollable.at-end .ot-stepper { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 28px, #000 100%); mask-image: linear-gradient(90deg, transparent 0, #000 28px, #000 100%); }
+.ot-planbar__arrow { display: none; flex: none; width: 30px; align-self: stretch; margin: 2px 0 4px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); font: inherit; font-size: 18px; line-height: 1; cursor: pointer; }
+.ot-planbar__arrow:hover:not(:disabled) { border-color: var(--line-strong); }
+.ot-planbar__arrow:disabled { opacity: .35; cursor: default; }
+.ot-planbar.is-scrollable .ot-planbar__arrow { display: block; }
+.ot-planbar .ot-stepper ol { padding: 2px 2px 4px; gap: 8px; }
+.ot-planbar .ot-stepper li { flex: 0 0 188px; max-width: none; }
+.ot-planbar .ot-stepper__item { height: auto; min-height: 60px; grid-template-rows: auto auto; row-gap: 3px; align-content: center; padding: 7px 10px 7px 8px; }
+.ot-planbar .ot-stepper__item span { font-size: 12px; line-height: 1.25; }
+.ot-planbar .ot-stepper__item small { font-size: 10.5px; }
+/* stage and step card share one height that fits a single screen */
+.ot-stage, .ot-step-card { height: clamp(460px, calc(100vh - 318px), 860px); }
+@media (max-width: 1050px) { .ot-stage, .ot-step-card { height: auto; } }
+@media (max-width: 680px) { .ot-planbar .ot-stepper li { flex-basis: 150px; } .ot-planbar__arrow { display: none !important; } }
+@media (max-width: 680px) { .ot-lesson-head { align-items: flex-start; text-align: left; } .ot-lesson-head .ot-time { align-self: flex-start; } }

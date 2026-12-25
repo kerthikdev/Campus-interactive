@@ -13,5 +13,119 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/tracks",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tracks/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/linux/:path+",
+      "destination": "/linux/index.html"
+    },
+    {
+      "source": "/networking/:path+",
+      "destination": "/networking/index.html"
+    },
+    {
+      "source": "/system-design/:path+",
+      "destination": "/system-design/index.html"
+    },
+    {
+      "source": "/ai/:path+",
+      "destination": "/ai/index.html"
+    },
+    {
+      "source": "/cloud/:path+",
+      "destination": "/cloud/index.html"
+    },
+    {
+      "source": "/sre/:path+",
+      "destination": "/sre/index.html"
+    },
+    {
+      "source": "/git/:path+",
+      "destination": "/git/index.html"
+    },
+    {
+      "source": "/shell-scripting/:path+",
+      "destination": "/shell-scripting/index.html"
+    },
+    {
+      "source": "/python/:path+",
+      "destination": "/python/index.html"
+    },
+    {
+      "source": "/cicd/:path+",
+      "destination": "/cicd/index.html"
+    },
+    {
+      "source": "/docker/:path+",
+      "destination": "/docker/index.html"
+    },
+    {
+      "source": "/docker-compose/:path+",
+      "destination": "/docker-compose/index.html"
+    },
+    {
+      "source": "/kubernetes/:path+",
+      "destination": "/kubernetes/index.html"
+    },
+    {
+      "source": "/helm/:path+",
+      "destination": "/helm/index.html"
+    },
+    {
+      "source": "/aws/:path+",
+      "destination": "/aws/index.html"
+    },
+    {
+      "source": "/terraform/:path+",
+      "destination": "/terraform/index.html"
+    },
+    {
+      "source": "/ansible/:path+",
+      "destination": "/ansible/index.html"
+    },
+    {
+      "source": "/monitoring/:path+",
+      "destination": "/monitoring/index.html"
+    },
+    {
+      "source": "/logging-tracing/:path+",
+      "destination": "/logging-tracing/index.html"
+    },
+    {
+      "source": "/security-secrets/:path+",
+      "destination": "/security-secrets/index.html"
+    },
+    {
+      "source": "/performance-testing/:path+",
+      "destination": "/performance-testing/index.html"
+    },
+    {
+      "source": "/gitops/:path+",
+      "destination": "/gitops/index.html"
+    },
+    {
+      "source": "/service-mesh/:path+",
+      "destination": "/service-mesh/index.html"
+    },
+    {
+      "source": "/sre-concepts/:path+",
+      "destination": "/sre-concepts/index.html"
+    },
+    {
+      "source": "/ot/:path+",
+      "destination": "/ot/index.html"
+    },
+    {
+      "source": "/devops-theory/:path+",
+      "destination": "/devops-theory/index.html"
+    }
   ]
 }

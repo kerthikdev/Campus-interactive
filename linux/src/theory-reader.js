@@ -1,3 +1,4 @@
+import { route as __route } from '../../shared/clean-url.js';
 import { icon } from './icons.js';
 import './theory.css';
 import { readStudy, startStudy, studyEntry, studyKey, studyStatus } from './theory-study.js';
@@ -582,12 +583,7 @@ export function createTheoryReader({ modules, root, store, title, description, l
       }
       if (signal.aborted || !box.isConnected || box.closest('[hidden]')) return;
       content.innerHTML = reader(topic, body, seen, notes);
-      mountPage?.(content, topic.route);
-      if (sectionNavigation) {
-        import('./practice/theory-diagram.js').then(({ mountTheoryDiagram }) => {
-          if (content.isConnected) mountTheoryDiagram(content, topic.route, signal);
-        });
-      }
+      mountPage?.(content, topic.route, signal);
       document.title = topic.title + ' — ' + title;
       store.set('theory-last', topic.route);
       store.set('theory-module:' + topic.module.id, topic.route);
@@ -633,7 +629,7 @@ export function createTheoryReader({ modules, root, store, title, description, l
         store, topic, marker: box.querySelector('.theory-end'), signal,
         refresh: () => { if (!signal.aborted) refreshStudy(box); },
       });
-      if (sectionNavigation && new URLSearchParams(location.hash.split('?')[1]).has('contents')) {
+      if (sectionNavigation && new URLSearchParams(__route.hash.split('?')[1]).has('contents')) {
         drawer.showModal();
       }
       else trackReading(box, topic, signal);
@@ -699,7 +695,7 @@ export function createTheoryReader({ modules, root, store, title, description, l
         const target = adjacentTopic(topic, ['ArrowLeft', 'k'].includes(event.key) ? -1 : 1);
         if (!target) return;
         event.preventDefault();
-        location.hash = address(target);
+        __route.hash = address(target);
       }
     }, { signal });
   }

@@ -9,12 +9,12 @@ export function theoryStore(id) {
   return {
     get(key, fallback) {
       try {
-        const value = localStorage.getItem(prefix + key);
+        const value = (globalThis.campusStorage ?? localStorage).getItem(prefix + key);
         return value == null ? fallback : JSON.parse(value);
       } catch { return fallback; }
     },
     set(key, value) {
-      try { localStorage.setItem(prefix + key, JSON.stringify(value)); } catch {}
+      try { (globalThis.campusStorage ?? localStorage).setItem(prefix + key, JSON.stringify(value)); } catch {}
     },
   };
 }

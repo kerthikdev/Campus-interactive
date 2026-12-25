@@ -2,6 +2,7 @@
 import { icon } from './icons.js';
 import { store } from './store.js';
 import { CHAPTERS, lessonById } from './course.js';
+import { optionOrder } from './practice/option-order.js';
 
 // [chapterId, lessonId, question, options, correctIndex, explanation]
 const Q = [
@@ -122,9 +123,9 @@ export function renderPractice(box) {
           <div class="question__top"><span class="eyebrow">Question ${k + 1}</span><a class="question__lesson" href="#/${x.lesson}/1">${icon('book', 12)} ${lesson.title}</a></div>
           <h3>${x.q}</h3>
           <div class="options">
-            ${x.options.map((o, i) => `
+            ${optionOrder(x.id, x.options.length).map((i, position) => [x.options[i], i, position]).map(([o, i, position]) => `
               <button class="option ${done && i === x.answer ? 'is-correct' : ''} ${done && i === a && a !== x.answer ? 'is-picked-wrong' : ''}" data-i="${i}" ${done ? 'disabled' : ''}>
-                <span class="option__key">${'ABCD'[i]}</span><span>${o}</span>
+                <span class="option__key">${'ABCD'[position]}</span><span>${o}</span>
                 ${done && i === x.answer ? icon('check', 15) : ''}${done && i === a && a !== x.answer ? icon('x', 15) : ''}
               </button>`).join('')}
           </div>

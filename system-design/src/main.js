@@ -1,3 +1,8 @@
+import '../../shared/clean-url.js'; // clean URLs: must stay the first import
+import { route as __route } from '../../shared/clean-url.js';
+import { classroomRoute, createClassroomView } from '../../shared/classroom/course-view.js';
+import '../../shared/course/course-header.css';
+import { courseNavigation, connectCourseNavigation } from '../../shared/course/navigation.js';
 import './styles.css';
 import { createPractice } from '../../shared/practice/shell.js';
 import { coursePracticeData, labAddress, practiceHome, practiceRoute } from '../../shared/practice/model.js';
@@ -44,12 +49,7 @@ $('#app').innerHTML = `
       <svg class="logo" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 11v4M8 19v-4h16v4" fill="none"/><rect x="9" y="3" width="14" height="8" rx="2.5" class="l1"/><rect x="2.5" y="19.5" width="11" height="9" rx="2.5" class="l2"/><rect x="18.5" y="19.5" width="11" height="9" rx="2.5" class="l3"/></svg>
       <span>System <mark>Design</mark></span>
     </a>
-    <nav class="tabs" aria-label="Sections">
-      <button class="tab" data-view="learn">${icon('book', 15)}<span>Learn</span></button>
-      <button class="tab" data-view="practice">${icon('cog', 15)}<span>Practice</span></button>
-      <button class="tab" data-view="lab">${icon('layout', 15)}<span>Playground</span></button>
-      <button class="tab" data-view="cheats">${icon('grid', 15)}<span>Cheatsheets</span></button>
-    </nav>
+    ${courseNavigation(icon, 'system-design', 'lab')}
     <div class="topbar__right">
       <button class="search-trigger" id="search-open" aria-label="Search the course">
         ${icon('search', 15)}<span>Search lessons &amp; concepts…</span><kbd>Ctrl K</kbd>
@@ -294,18 +294,18 @@ function go(delta) {
   const target = state.step + delta;
   if (target >= l.steps.length) {
     const next = LESSONS[LESSONS.indexOf(l) + 1];
-    if (next) location.hash = `#/${next.id}/1`;
+    if (next) __route.hash = `#/${next.id}/1`;
     return;
   }
   if (target < 0) return;
-  location.hash = `#/${l.id}/${target + 1}`;
+  __route.hash = `#/${l.id}/${target + 1}`;
 }
 
 $('#next-btn').onclick = $('#m-next').onclick = () => go(1);
 $('#back-btn').onclick = $('#m-back').onclick = () => go(-1);
 $('#stepper').addEventListener('click', (e) => {
   const b = e.target.closest('[data-step]');
-  if (b) location.hash = `#/${state.lesson.id}/${+b.dataset.step + 1}`;
+  if (b) __route.hash = `#/${state.lesson.id}/${+b.dataset.step + 1}`;
 });
 
 function setPaused(p) {
@@ -368,22 +368,27 @@ const CHEATS = [
   ]],
 ];
 
+const classroom = createClassroomView('system-design', () => $('#menu-btn').click());
+
 function renderOther(view) {
   const box = $('#other-view');
+  if (view === 'classroom') { void classroom.render(box); return; }
   if (view === 'cheats') {
     box.innerHTML = `
-      <section class="lesson-head"><div class="lesson-head__text"><h1>Cheatsheets</h1><p class="subtitle">The numbers and rules of thumb worth keeping on hand.</p></div></section>
+      <section class="lesson-head"><div class="lesson-head__text"><h1>Cheat Sheets</h1><p class="subtitle">The numbers and rules of thumb worth keeping on hand.</p></div></section>
       <div class="cheats">${CHEATS.map(([t, lesson, rows]) => `
         <section class="card cheat"><div class="cheat__head"><span class="eyebrow">${esc(t)}</span><a class="question__lesson" href="#/${lesson}/1">${icon('book', 12)} lesson</a></div>
           <dl>${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
         </section>`).join('')}</div>`;
     return;
   }
-  if (view === 'practice') renderCoursePractice(box, practiceRoute(location.hash));
+  if (view === 'practice') renderCoursePractice(box, practiceRoute(__route.hash));
   else if (view === 'lab') renderLab(box);
 }
 
 function setView(view) {
+  classroom.leave();
+  document.body.classList.toggle('view-classroom', view === 'classroom');
   if (state.view === 'lab' && view !== 'lab') stopLab();
   state.view = view;
   stage.setPaused(view !== 'learn' || state.paused);
@@ -397,11 +402,14 @@ function setView(view) {
   if (!learn) renderOther(view);
 }
 
+connectCourseNavigation();
+
 document.querySelector('.tabs').addEventListener('click', (e) => {
-  const t = e.target.closest('.tab');
+  const t = e.target.closest('.tab[data-view]');
   if (!t) return;
-  if (t.dataset.view === 'learn') location.hash = state.lesson ? `#/${state.lesson.id}/${state.step + 1}` : '#/';
-  else location.hash = t.dataset.view === 'practice' ? practiceHome(store) : `#/${t.dataset.view}`;
+  if (t.dataset.view === 'learn') __route.hash = state.lesson ? `#/${state.lesson.id}/${state.step + 1}` : '#/';
+  else if (t.dataset.view === 'classroom') __route.hash = '#/practice/classroom';
+  else __route.hash = t.dataset.view === 'practice' ? practiceHome(store) : `#/${t.dataset.view}`;
 });
 
 // ---------------------------------------------------------------- search
@@ -436,7 +444,7 @@ function drawResults() {
 function pick(r) {
   if (!r) return;
   closeSearch();
-  location.hash = `#/${r.lesson.id}/${r.step + 1}`;
+  __route.hash = `#/${r.lesson.id}/${r.step + 1}`;
 }
 $('#search-open').onclick = $('#search-open-2').onclick = openSearch;
 $('#search-input').addEventListener('input', runSearch);
@@ -466,12 +474,17 @@ document.addEventListener('keydown', (e) => {
 // ---------------------------------------------------------------- routing: #/lesson-id/step
 
 function route() {
-  if (practiceRoute(location.hash)) {
+  if (classroomRoute.test(__route.hash)) {
+    setView('classroom');
+    renderTree();
+    return;
+  }
+  if (practiceRoute(__route.hash)) {
     setView('practice');
     renderTree();
     return;
   }
-  const m = /^#\/([\w-]+)(?:\/(\d+))?$/.exec(location.hash);
+  const m = /^#\/([\w-]+)(?:\/(\d+))?$/.exec(__route.hash);
   if (m && VIEWS.includes(m[1])) {
     setView(m[1]);
     renderTree();

@@ -148,11 +148,11 @@ export const beats = {
       body: 'Office laptops and servers are typically refreshed every three to five years, and their operating systems are kept current. When a product reaches end of support, IT plans a migration and moves on.',
       callout: 'IT lifecycles are short and predictable.',
       example: 'Laptop bought 2024 → replaced 2028 · OS upgraded during its life',
-      tag: 'IT lifecycle', subs: { laptop: 'bought 2024', itsrv: 'replaced 2027' },
+      tag: 'IT lifecycle', subs: { laptop: 'bought 2024 → replace 2028', itsrv: 'refresh 2028' },
     },
     {
       short: 'OT: 15–30 years', title: 'OT systems run for decades',
-      fx: [{ t: 'counter', node: 'plc', value: 25, tone: 'amber', text: 'years running' }],
+      fx: [{ t: 'counter', node: 'plc', value: 20, tone: 'amber', text: 'years running', info: 'Installed 2006 and still controlling the process' }],
       show: OT, edges: otEdges(), flows: [transfer(['plc', 'valve'], 'still running')],
       body: 'A PLC, DCS or safety system is often expected to run for 15 to 30 years. Replacing it can mean re-engineering, re-testing and stopping production. It is normal to find controllers from the early 2000s next to an HMI that still runs an old Windows version.',
       callout: 'In OT, “old” is normal — security must work with it.',
@@ -317,7 +317,7 @@ export const beats = {
   9: zoned([
     {
       short: 'Active scans', title: 'An aggressive scan can crash a controller',
-      fx: [{ t: 'radar', node: 'scanner', tone: 'red', text: 'scanning' }, { t: 'burst', node: 'plc', at: 3500 }],
+      fx: [{ t: 'radar', node: 'scanner', tone: 'red', text: 'scanning' }, { t: 'deny', node: 'plc', at: 3500, text: 'controller faulted', info: 'The PLC network stack is overwhelmed and the CPU stops; outputs go to their fail-safe state' }],
       show: ['scanner', 'fw', 'hmi', 'plc', 'valve'], edges: [edge('scanner', 'fw', 'full port sweep', 'hot'), edge('fw', 'plc', '', 'hot'), edge('hmi', 'plc'), edge('plc', 'valve')],
       flows: [transfer(['scanner', 'fw', 'plc'], 'thousands of probes', 'fail', 0.5)],
       reveal: [{ after: 4600, states: { plc: 'down' }, subs: { plc: 'FAULT · stopped' }, valveState: 'FAIL-SAFE CLOSED' }],
@@ -352,9 +352,9 @@ export const beats = {
   10: zoned([
     {
       short: 'Malware on an office PC', title: 'Malware on an office PC: isolate fast',
-      fx: [{ t: 'bug', from: 'laptop', to: 'itsrv' }],
-      show: ['laptop', 'itsrv', 'fw'], edges: [edge('laptop', 'itsrv', '', 'hot'), edge('laptop', 'fw', 'blocked')],
-      flows: [transfer(['laptop', 'itsrv'], 'isolate · reimage', 'fail')],
+      fx: [{ t: 'bug', from: 'laptop', to: 'itsrv' }, { t: 'block', node: 'laptop', at: 3400, text: 'isolated · reimage', info: 'IT cuts the PC off the network at once, then rebuilds it' }],
+      show: ['laptop', 'itsrv', 'fw'], edges: [edge('laptop', 'itsrv', 'cut off', 'hot'), edge('laptop', 'fw', 'blocked')],
+      flows: [transfer(['laptop', 'itsrv'], 'malware spreading', 'fail')],
       body: 'An infected office PC: the IT team isolates it from the network, collects evidence, reimages it and restores the user’s files. The user loses a few hours of work. Speed is the priority.',
       callout: 'IT: contain immediately, rebuild, restore.',
       example: 'Detect → isolate → collect evidence → reimage → restore → lessons learned',

@@ -1,7 +1,6 @@
 // Additional teaching notes keyed by the published, one-based lesson routes.
 export const auditNotes = {
   basics: {
-    1: 'A terminal displays text and sends keystrokes. Bash is the shell that interprets those keystrokes as commands. For unfamiliar flags, use <a href="#/commands/5">the command’s manual</a>.',
     3: 'For an external program, a child can inherit the shell’s working directory and environment, then <code>exec</code> replaces that child’s program image. Builtins such as <code>cd</code> can change the shell itself.',
     5: 'Linux filenames on the lab filesystem are case-sensitive: <code>notes.txt</code> and <code>Notes.txt</code> are two names. The kernel is distributed under GPL version 2 only, with a syscall exception. Bundled software can have other licenses. The examples use a pinned Ubuntu 24.04 snapshot, with Fedora and RHEL-family commands shown separately. On these hosts <code>systemd</code> is PID 1 and manages services after boot.',
   },

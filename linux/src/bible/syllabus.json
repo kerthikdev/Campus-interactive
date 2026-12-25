@@ -1071,58 +1071,112 @@
         "level": "Advanced",
         "topics": [
           {
-            "title": "CPU bottlenecks"
+            "title": "CPU bottlenecks",
+            "links": {
+              "Theory": "#/practice/theory/troubleshooting/masterclass/chapter-4"
+            }
           },
           {
-            "title": "Memory bottlenecks"
+            "title": "Memory bottlenecks",
+            "links": {
+              "Theory": "#/practice/theory/troubleshooting/masterclass/chapter-5"
+            }
           },
           {
-            "title": "Disk I/O bottlenecks"
+            "title": "Disk I/O bottlenecks",
+            "links": {
+              "Theory": "#/practice/theory/monitoring/masterclass/chapter-5"
+            }
           },
           {
-            "title": "Network bottlenecks"
+            "title": "Network bottlenecks",
+            "links": {
+              "Theory": "#/practice/theory/troubleshooting/masterclass/chapter-9"
+            }
           },
           {
-            "title": "High load average"
+            "title": "High load average",
+            "links": {
+              "Theory": "#/practice/theory/troubleshooting/masterclass/chapter-4"
+            }
           },
           {
-            "title": "High CPU usage"
+            "title": "High CPU usage",
+            "links": {
+              "Theory": "#/practice/theory/troubleshooting/masterclass/chapter-4"
+            }
           },
           {
-            "title": "High memory usage"
+            "title": "High memory usage",
+            "links": {
+              "Theory": "#/practice/theory/troubleshooting/masterclass/chapter-5"
+            }
           },
           {
-            "title": "Disk full issues"
+            "title": "Disk full issues",
+            "links": {
+              "Theory": "#/practice/theory/troubleshooting/masterclass/chapter-6"
+            }
           },
           {
-            "title": "Slow application response"
+            "title": "Slow application response",
+            "links": {
+              "Theory": "#/practice/theory/troubleshooting/masterclass/chapter-4"
+            }
           },
           {
-            "title": "Process hanging"
+            "title": "Process hanging",
+            "links": {
+              "Theory": "#/practice/theory/troubleshooting/masterclass/chapter-7"
+            }
           },
           {
-            "title": "Kernel issues"
+            "title": "Kernel issues",
+            "links": {
+              "Theory": "#/practice/theory/troubleshooting/masterclass/chapter-12"
+            }
           },
           {
-            "title": "Performance profiling"
+            "title": "Performance profiling",
+            "links": {
+              "Theory": "#/practice/theory/monitoring/masterclass/chapter-2"
+            }
           },
           {
-            "title": "top"
+            "title": "top",
+            "links": {
+              "Theory": "#/practice/theory/troubleshooting/masterclass/chapter-4"
+            }
           },
           {
-            "title": "vmstat"
+            "title": "vmstat",
+            "links": {
+              "Theory": "#/practice/theory/troubleshooting/masterclass/chapter-5"
+            }
           },
           {
-            "title": "iostat"
+            "title": "iostat",
+            "links": {
+              "Theory": "#/practice/theory/monitoring/masterclass/chapter-5"
+            }
           },
           {
-            "title": "sar"
+            "title": "sar",
+            "links": {
+              "Theory": "#/practice/theory/monitoring/masterclass/chapter-9"
+            }
           },
           {
-            "title": "strace"
+            "title": "strace",
+            "links": {
+              "Theory": "#/practice/theory/troubleshooting/masterclass/chapter-7"
+            }
           },
           {
-            "title": "lsof"
+            "title": "lsof",
+            "links": {
+              "Theory": "#/practice/theory/troubleshooting/masterclass/chapter-7"
+            }
           }
         ]
       },
@@ -43387,6 +43441,1547 @@
           },
           {
             "title": "Chaos Engineering maturity models"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ot",
+    "title": "Operational Technology (OT) Security",
+    "number": 21,
+    "domains": [
+      {
+        "number": 1,
+        "title": "Introduction to OT",
+        "level": "Basics",
+        "topics": [
+          {
+            "title": "What Is Operational Technology",
+            "description": "Hardware and software that monitor and change physical processes"
+          },
+          {
+            "title": "OT, ICS, SCADA and IIoT",
+            "description": "How the common terms relate to each other"
+          },
+          {
+            "title": "Where OT Runs",
+            "description": "Power, water, oil and gas, manufacturing, transport and buildings"
+          },
+          {
+            "title": "Critical Infrastructure",
+            "description": "Services a country cannot run without"
+          },
+          {
+            "title": "Physical Consequences",
+            "description": "Why an OT incident can harm people, equipment and the environment"
+          },
+          {
+            "title": "From Relays to Networked Controllers",
+            "description": "How plant control moved from wiring to software"
+          },
+          {
+            "title": "IT/OT Convergence",
+            "description": "Why plants became connected to business networks"
+          },
+          {
+            "title": "Why OT Is Now a Target",
+            "description": "Connectivity, legacy systems and high-impact outcomes"
+          },
+          {
+            "title": "OT Security as a Career",
+            "description": "What OT security teams protect and why demand is growing"
+          },
+          {
+            "title": "Recap: One Plant, End to End",
+            "description": "Follow one product from raw material to dispatch"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "title": "Physical Processes & Control Loops",
+        "level": "Basics",
+        "topics": [
+          {
+            "title": "Process Variables",
+            "description": "Level, pressure, flow and temperature"
+          },
+          {
+            "title": "Setpoints",
+            "description": "The value the process is meant to hold"
+          },
+          {
+            "title": "Open-Loop vs Closed-Loop",
+            "description": "Acting blindly versus acting on feedback"
+          },
+          {
+            "title": "The Control Loop",
+            "description": "Measure, compare, decide and act — again and again"
+          },
+          {
+            "title": "On/Off Control and Hysteresis",
+            "description": "Simple switching without rapid chatter"
+          },
+          {
+            "title": "PID Control in Plain Terms",
+            "description": "Proportional, integral and derivative action"
+          },
+          {
+            "title": "Continuous, Batch and Discrete Processes",
+            "description": "Refineries, recipes and production lines"
+          },
+          {
+            "title": "Interlocks and Permissives",
+            "description": "Conditions that block or allow an action"
+          },
+          {
+            "title": "Alarms and Trips",
+            "description": "Warning the operator versus stopping the process"
+          },
+          {
+            "title": "Manual and Automatic Modes",
+            "description": "When the operator takes over from the controller"
+          },
+          {
+            "title": "Recap: Filling a Tank Safely",
+            "description": "One complete fill cycle from start to stop"
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "title": "IT vs OT Security",
+        "level": "Basics",
+        "topics": [
+          {
+            "title": "Different Missions",
+            "description": "Protecting data versus protecting a physical process"
+          },
+          {
+            "title": "CIA vs AIC",
+            "description": "Why availability and integrity come before confidentiality"
+          },
+          {
+            "title": "Safety First",
+            "description": "People and the environment outrank everything"
+          },
+          {
+            "title": "Asset Lifetimes",
+            "description": "Fifteen to thirty years in OT versus three to five in IT"
+          },
+          {
+            "title": "Patching and Change Windows",
+            "description": "Why fixes wait for planned outages"
+          },
+          {
+            "title": "Real-Time and Determinism",
+            "description": "Control traffic that must arrive on time, every time"
+          },
+          {
+            "title": "Legacy and Unsupported Systems",
+            "description": "Old operating systems that cannot simply be replaced"
+          },
+          {
+            "title": "Vendor Ownership and Warranties",
+            "description": "Changes that need the supplier’s approval"
+          },
+          {
+            "title": "People and Culture",
+            "description": "Operators, engineers and IT working as one team"
+          },
+          {
+            "title": "Why IT Tools Can Break OT",
+            "description": "Scans, agents and reboots that disrupt control"
+          },
+          {
+            "title": "Recap: Same Incident, Different Response",
+            "description": "Malware on an office PC versus on an HMI"
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "title": "Field Devices: Sensors & Actuators",
+        "level": "Basics",
+        "topics": [
+          {
+            "title": "Sensors vs Transmitters",
+            "description": "Sensing a value versus sending it as a signal"
+          },
+          {
+            "title": "Level, Pressure, Flow and Temperature",
+            "description": "How the four most common variables are measured"
+          },
+          {
+            "title": "Analog Signals: 4–20 mA",
+            "description": "The current loop and why it starts at 4 mA"
+          },
+          {
+            "title": "Discrete Inputs and Outputs",
+            "description": "On/off signals from switches to relays"
+          },
+          {
+            "title": "HART and Smart Instruments",
+            "description": "Digital data riding on an analog loop"
+          },
+          {
+            "title": "Control Valves and Positioners",
+            "description": "Turning a controller output into valve travel"
+          },
+          {
+            "title": "Motors, Starters and VFDs",
+            "description": "Running pumps and fans at the right speed"
+          },
+          {
+            "title": "Instrument Tags",
+            "description": "Reading names like LT-101 and FV-201"
+          },
+          {
+            "title": "Calibration and Maintenance",
+            "description": "Keeping measurements trustworthy"
+          },
+          {
+            "title": "Field Device Security",
+            "description": "Handheld configurators, remote config and tampering"
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "title": "PLCs: Programmable Logic Controllers",
+        "level": "Basics",
+        "topics": [
+          {
+            "title": "What a PLC Is",
+            "description": "An industrial computer built for one control job"
+          },
+          {
+            "title": "PLC Hardware",
+            "description": "CPU, power supply, I/O modules and racks"
+          },
+          {
+            "title": "The Scan Cycle",
+            "description": "Read inputs, run logic, write outputs, repeat"
+          },
+          {
+            "title": "Operating Modes and the Key Switch",
+            "description": "Run, program and remote modes"
+          },
+          {
+            "title": "Tags, Registers and Data Blocks",
+            "description": "Where a PLC keeps its values"
+          },
+          {
+            "title": "IEC 61131-3 Languages",
+            "description": "The five standard PLC programming languages"
+          },
+          {
+            "title": "Ladder Logic Basics",
+            "description": "Contacts, coils and rungs"
+          },
+          {
+            "title": "Function Blocks and Structured Text",
+            "description": "Reusable blocks and text-based logic"
+          },
+          {
+            "title": "Upload, Download and Online Edits",
+            "description": "How engineers change a running controller"
+          },
+          {
+            "title": "Firmware and Project Files",
+            "description": "The two things that define what a PLC does"
+          },
+          {
+            "title": "Redundant and Safety PLCs",
+            "description": "Controllers built for failover and protection"
+          },
+          {
+            "title": "PLC Security Weaknesses",
+            "description": "No authentication and remote program changes"
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "title": "SCADA, DCS, RTUs & HMIs",
+        "level": "Basics",
+        "topics": [
+          {
+            "title": "HMI Screens and Graphics",
+            "description": "The operator’s window onto the plant"
+          },
+          {
+            "title": "Alarms, Events and Trends",
+            "description": "What the operator is told and when"
+          },
+          {
+            "title": "Operator Actions and Permissions",
+            "description": "Who may start, stop or change what"
+          },
+          {
+            "title": "SCADA Architecture",
+            "description": "Master servers, communications and remote sites"
+          },
+          {
+            "title": "Polling vs Report-by-Exception",
+            "description": "Asking for data versus being told of changes"
+          },
+          {
+            "title": "RTUs and Remote Sites",
+            "description": "Controllers built for pipelines, wells and substations"
+          },
+          {
+            "title": "IEDs in Substations",
+            "description": "Protection relays and intelligent electronic devices"
+          },
+          {
+            "title": "DCS Architecture",
+            "description": "Controllers, servers and operator stations in one system"
+          },
+          {
+            "title": "SCADA vs DCS vs PLC Systems",
+            "description": "Which fits which kind of plant"
+          },
+          {
+            "title": "Redundancy and Failover",
+            "description": "Keeping supervision running through failures"
+          },
+          {
+            "title": "HMI and SCADA Weaknesses",
+            "description": "Old Windows, shared logins and exposed services"
+          }
+        ]
+      },
+      {
+        "number": 7,
+        "title": "OT Servers & Safety Systems",
+        "level": "Basics",
+        "topics": [
+          {
+            "title": "Process Historians",
+            "description": "Long-term storage of process data"
+          },
+          {
+            "title": "Engineering Workstations",
+            "description": "The PCs that can reprogram the plant"
+          },
+          {
+            "title": "OPC and Application Servers",
+            "description": "Middleware that moves plant data"
+          },
+          {
+            "title": "Active Directory and Shared Services in OT",
+            "description": "Identity, DNS and file shares at Level 3"
+          },
+          {
+            "title": "Why These Are Crown Jewels",
+            "description": "Compromise one and you can change the process"
+          },
+          {
+            "title": "Safety Instrumented Systems",
+            "description": "Independent systems that force a safe state"
+          },
+          {
+            "title": "BPCS vs SIS",
+            "description": "Why control and safety must stay separate"
+          },
+          {
+            "title": "SIL and IEC 61511",
+            "description": "Safety integrity levels in plain terms"
+          },
+          {
+            "title": "Layers of Protection",
+            "description": "Design, control, alarms, safety and relief"
+          },
+          {
+            "title": "Bypasses and Overrides",
+            "description": "The hidden risk of a disabled safety function"
+          }
+        ]
+      },
+      {
+        "number": 8,
+        "title": "Networking Basics for OT",
+        "level": "Basics",
+        "topics": [
+          {
+            "title": "OSI and TCP/IP Refresher",
+            "description": "Layers mapped to plant equipment"
+          },
+          {
+            "title": "MAC and IP Addressing in Plants",
+            "description": "How controllers and HMIs are addressed"
+          },
+          {
+            "title": "Subnets and Gateways",
+            "description": "Dividing networks and leaving them"
+          },
+          {
+            "title": "Switches, Routers and Firewalls",
+            "description": "What each device decides"
+          },
+          {
+            "title": "VLANs",
+            "description": "Several logical networks on one switch"
+          },
+          {
+            "title": "TCP vs UDP for Control Traffic",
+            "description": "Reliable sessions versus fast datagrams"
+          },
+          {
+            "title": "Broadcast and Multicast in OT",
+            "description": "Traffic sent to many devices at once"
+          },
+          {
+            "title": "Common OT Ports",
+            "description": "Ports to recognise: 502, 20000, 44818, 102, 4840 and more"
+          },
+          {
+            "title": "Time Synchronisation: NTP and PTP",
+            "description": "Why accurate time matters for control and logs"
+          },
+          {
+            "title": "Recap: An HMI Reads a PLC Value",
+            "description": "One request and response through the network"
+          }
+        ]
+      },
+      {
+        "number": 9,
+        "title": "Industrial Networks & Media",
+        "level": "Basics",
+        "topics": [
+          {
+            "title": "Serial Links: RS-232, RS-422 and RS-485",
+            "description": "Point-to-point and multi-drop wiring"
+          },
+          {
+            "title": "Fieldbus Basics",
+            "description": "One cable shared by many field devices"
+          },
+          {
+            "title": "Industrial Ethernet",
+            "description": "Standard Ethernet hardened for the plant"
+          },
+          {
+            "title": "Ring Topologies and Fast Recovery",
+            "description": "Rings that heal in milliseconds"
+          },
+          {
+            "title": "Managed Industrial Switches",
+            "description": "DIN-rail switches with VLANs and diagnostics"
+          },
+          {
+            "title": "Fibre and Copper in the Plant",
+            "description": "Choosing media for distance and noise"
+          },
+          {
+            "title": "Industrial Wireless and WirelessHART",
+            "description": "Radio links for instruments and mobile workers"
+          },
+          {
+            "title": "Radio, Satellite and Cellular Links",
+            "description": "Reaching remote sites"
+          },
+          {
+            "title": "Serial-to-Ethernet Gateways",
+            "description": "Bridging old devices onto IP networks"
+          },
+          {
+            "title": "Reading Network Drawings",
+            "description": "Following cables, zones and devices on paper"
+          }
+        ]
+      },
+      {
+        "number": 10,
+        "title": "Security Fundamentals for OT",
+        "level": "Basics",
+        "topics": [
+          {
+            "title": "Assets, Threats and Vulnerabilities",
+            "description": "What we protect, from whom, and the weak spots"
+          },
+          {
+            "title": "Likelihood, Consequence and Risk",
+            "description": "How risk is judged in OT"
+          },
+          {
+            "title": "Attack Surface",
+            "description": "Every way into a system"
+          },
+          {
+            "title": "Authentication and Authorisation",
+            "description": "Proving who you are and what you may do"
+          },
+          {
+            "title": "Default and Shared Credentials",
+            "description": "The most common weakness in OT"
+          },
+          {
+            "title": "Least Privilege",
+            "description": "Only the access a job needs"
+          },
+          {
+            "title": "Defence in Depth",
+            "description": "Layers so one failure is not fatal"
+          },
+          {
+            "title": "Encryption and Integrity Basics",
+            "description": "What cryptography protects, and what OT lacks"
+          },
+          {
+            "title": "Logging and Monitoring Basics",
+            "description": "Recording what happened so it can be found"
+          },
+          {
+            "title": "Windows and Linux on OT Hosts",
+            "description": "Users, services, logs and updates on HMIs and servers"
+          },
+          {
+            "title": "Policies and Procedures",
+            "description": "Written rules that make security repeatable"
+          }
+        ]
+      },
+      {
+        "number": 11,
+        "title": "Purdue Model & Reference Architecture",
+        "level": "Intermediate",
+        "topics": [
+          {
+            "title": "Why a Reference Model",
+            "description": "A shared map for discussing plant networks"
+          },
+          {
+            "title": "Level 0: Physical Process",
+            "description": "Sensors, actuators and the process itself"
+          },
+          {
+            "title": "Level 1: Basic Control",
+            "description": "PLCs, RTUs and controllers"
+          },
+          {
+            "title": "Level 2: Area Supervisory Control",
+            "description": "HMIs and local supervision"
+          },
+          {
+            "title": "Level 3: Site Operations",
+            "description": "Historians, engineering and site servers"
+          },
+          {
+            "title": "Level 3.5: Industrial DMZ",
+            "description": "The buffer between IT and OT"
+          },
+          {
+            "title": "Levels 4–5: Enterprise",
+            "description": "Business systems and the internet"
+          },
+          {
+            "title": "The Safety Zone",
+            "description": "Where safety systems sit"
+          },
+          {
+            "title": "Allowed Flows Between Levels",
+            "description": "Which conversations are normal"
+          },
+          {
+            "title": "Limits of Purdue",
+            "description": "IIoT, cloud and direct connections"
+          },
+          {
+            "title": "Mapping a Real Plant",
+            "description": "Placing every device on the model"
+          }
+        ]
+      },
+      {
+        "number": 12,
+        "title": "Segmentation, DMZ & Firewalls",
+        "level": "Intermediate",
+        "topics": [
+          {
+            "title": "Why Flat Networks Fail",
+            "description": "One infection reaching every controller"
+          },
+          {
+            "title": "Zones and Conduits",
+            "description": "Grouping assets and controlling paths between them"
+          },
+          {
+            "title": "Designing an Industrial DMZ",
+            "description": "No direct path from IT to OT"
+          },
+          {
+            "title": "Historian Mirroring and Data Brokers",
+            "description": "Sharing plant data without opening the plant"
+          },
+          {
+            "title": "Patch, AV and File-Transfer Servers",
+            "description": "Bringing updates in safely"
+          },
+          {
+            "title": "Industrial Firewalls",
+            "description": "Rugged firewalls at zone boundaries"
+          },
+          {
+            "title": "Default-Deny Rule Design",
+            "description": "Allow only what the process needs"
+          },
+          {
+            "title": "Deep Packet Inspection for OT",
+            "description": "Allowing reads but blocking writes"
+          },
+          {
+            "title": "Data Diodes",
+            "description": "Hardware-enforced one-way flow"
+          },
+          {
+            "title": "Micro-segmentation",
+            "description": "Small zones around critical cells"
+          },
+          {
+            "title": "Firewall Rule Reviews",
+            "description": "Removing stale and risky rules"
+          },
+          {
+            "title": "Segmenting a Live Plant",
+            "description": "Changing the network without stopping production"
+          }
+        ]
+      },
+      {
+        "number": 13,
+        "title": "Secure Remote Access & IIoT",
+        "level": "Intermediate",
+        "topics": [
+          {
+            "title": "Why Remote Access Is a Top Entry Point",
+            "description": "How many OT incidents begin"
+          },
+          {
+            "title": "Risky Methods",
+            "description": "Direct RDP, VNC and unmanaged remote tools"
+          },
+          {
+            "title": "Jump Hosts in the DMZ",
+            "description": "One controlled doorway into OT"
+          },
+          {
+            "title": "MFA and Strong Authentication",
+            "description": "Stopping stolen passwords"
+          },
+          {
+            "title": "Approval and Time-Limited Access",
+            "description": "Access only when approved and only for a window"
+          },
+          {
+            "title": "Session Recording and Monitoring",
+            "description": "Seeing what remote users do"
+          },
+          {
+            "title": "Vendor Access Policies",
+            "description": "Rules and contracts for third parties"
+          },
+          {
+            "title": "IIoT Devices and Edge Gateways",
+            "description": "Smart sensors and gateways at the edge"
+          },
+          {
+            "title": "MQTT and Publish/Subscribe",
+            "description": "Lightweight messaging for IIoT"
+          },
+          {
+            "title": "Cloud Historians and Analytics",
+            "description": "Plant data in the cloud"
+          },
+          {
+            "title": "Outbound-Only Connectivity",
+            "description": "Letting data out without letting attackers in"
+          }
+        ]
+      },
+      {
+        "number": 14,
+        "title": "Industrial Protocols I: Modbus & DNP3",
+        "level": "Intermediate",
+        "topics": [
+          {
+            "title": "Why Industrial Protocols Are Insecure",
+            "description": "Built for reliability, not security"
+          },
+          {
+            "title": "Modbus Overview",
+            "description": "Client and server, request and response"
+          },
+          {
+            "title": "Modbus RTU vs Modbus TCP",
+            "description": "Serial frames and TCP port 502"
+          },
+          {
+            "title": "Coils, Inputs and Registers",
+            "description": "The four Modbus data tables"
+          },
+          {
+            "title": "Modbus Function Codes",
+            "description": "Telling reads from writes"
+          },
+          {
+            "title": "Attacks on Modbus",
+            "description": "Unauthorised writes, replay and scanning"
+          },
+          {
+            "title": "DNP3 Overview",
+            "description": "Masters and outstations in utilities"
+          },
+          {
+            "title": "DNP3 Points, Classes and Events",
+            "description": "How DNP3 organises data"
+          },
+          {
+            "title": "Unsolicited Responses",
+            "description": "Outstations reporting changes on their own"
+          },
+          {
+            "title": "DNP3 Secure Authentication",
+            "description": "Adding authentication to DNP3"
+          },
+          {
+            "title": "Detecting Modbus and DNP3 Abuse",
+            "description": "What suspicious traffic looks like"
+          }
+        ]
+      },
+      {
+        "number": 15,
+        "title": "Industrial Protocols II: Grid, OPC & Factory",
+        "level": "Intermediate",
+        "topics": [
+          {
+            "title": "IEC 60870-5-104",
+            "description": "Telecontrol for power grids"
+          },
+          {
+            "title": "IEC 61850 and Substations",
+            "description": "The digital substation model"
+          },
+          {
+            "title": "GOOSE and Sampled Values",
+            "description": "Fast multicast messages between relays"
+          },
+          {
+            "title": "IEC 62351 Security",
+            "description": "Security extensions for grid protocols"
+          },
+          {
+            "title": "OPC Classic and DCOM",
+            "description": "The older Windows-based standard"
+          },
+          {
+            "title": "OPC UA Architecture",
+            "description": "The modern platform-independent standard"
+          },
+          {
+            "title": "OPC UA Security",
+            "description": "Security modes, policies and certificates"
+          },
+          {
+            "title": "EtherNet/IP and CIP",
+            "description": "The Common Industrial Protocol on Ethernet"
+          },
+          {
+            "title": "PROFINET and PROFIBUS",
+            "description": "Real-time factory automation networks"
+          },
+          {
+            "title": "S7comm and Engineering Protocols",
+            "description": "Protocols that upload and download programs"
+          },
+          {
+            "title": "BACnet for Buildings",
+            "description": "HVAC, access and lighting control"
+          },
+          {
+            "title": "MQTT in IIoT",
+            "description": "Brokers, topics and securing them"
+          }
+        ]
+      },
+      {
+        "number": 16,
+        "title": "OT Traffic Analysis with Wireshark",
+        "level": "Intermediate",
+        "topics": [
+          {
+            "title": "Capturing Safely in OT",
+            "description": "Passive capture that never touches the process"
+          },
+          {
+            "title": "Wireshark Essentials",
+            "description": "Captures, columns, colouring and statistics"
+          },
+          {
+            "title": "Display Filters for OT Protocols",
+            "description": "Finding the packets that matter"
+          },
+          {
+            "title": "Dissecting Modbus",
+            "description": "Units, function codes and register values"
+          },
+          {
+            "title": "Dissecting DNP3",
+            "description": "Objects, variations and control commands"
+          },
+          {
+            "title": "Dissecting EtherNet/IP and S7comm",
+            "description": "CIP services and S7 jobs"
+          },
+          {
+            "title": "Reads vs Writes",
+            "description": "Separating monitoring from control"
+          },
+          {
+            "title": "Following a Program Download",
+            "description": "What a logic change looks like on the wire"
+          },
+          {
+            "title": "Conversation Maps",
+            "description": "Who talks to whom, using which protocol"
+          },
+          {
+            "title": "Spotting Anomalies",
+            "description": "New talkers, odd function codes and timing changes"
+          },
+          {
+            "title": "Writing Findings from a Capture",
+            "description": "Turning packets into a clear report"
+          }
+        ]
+      },
+      {
+        "number": 17,
+        "title": "Asset Inventory & Visibility",
+        "level": "Intermediate",
+        "topics": [
+          {
+            "title": "Why Inventory Comes First",
+            "description": "Every program starts with an asset list"
+          },
+          {
+            "title": "Asset Attributes",
+            "description": "Vendor, model, firmware, serial, role and location"
+          },
+          {
+            "title": "Criticality and Consequence",
+            "description": "Rating assets by what their loss would cause"
+          },
+          {
+            "title": "Passive Discovery",
+            "description": "Learning assets from traffic alone"
+          },
+          {
+            "title": "Safe Active Queries",
+            "description": "Asking devices politely, in their own protocol"
+          },
+          {
+            "title": "Why Aggressive Scans Can Stop a Plant",
+            "description": "Real cases of scans crashing controllers"
+          },
+          {
+            "title": "SPAN Ports and TAPs",
+            "description": "Getting a copy of the traffic"
+          },
+          {
+            "title": "Sensor Placement",
+            "description": "Where to watch for the best coverage"
+          },
+          {
+            "title": "Traffic Baselines",
+            "description": "Recording what normal looks like"
+          },
+          {
+            "title": "OT Monitoring Platforms",
+            "description": "What commercial and open-source tools provide"
+          },
+          {
+            "title": "Configuration and Change Management",
+            "description": "Logic backups, golden images and detecting change"
+          },
+          {
+            "title": "Keeping the Inventory Current",
+            "description": "Processes that stop the list going stale"
+          }
+        ]
+      },
+      {
+        "number": 18,
+        "title": "ISA/IEC 62443",
+        "level": "Intermediate",
+        "topics": [
+          {
+            "title": "Why 62443",
+            "description": "One standard for owners, integrators and suppliers"
+          },
+          {
+            "title": "Structure of the Series",
+            "description": "General, policies, system and component parts"
+          },
+          {
+            "title": "Roles in 62443",
+            "description": "Asset owner, integrator, service provider and supplier"
+          },
+          {
+            "title": "Security Program: 62443-2-1",
+            "description": "Requirements for an asset owner’s program"
+          },
+          {
+            "title": "Patch Management: 62443-2-3",
+            "description": "Guidance for patching in OT"
+          },
+          {
+            "title": "Service Providers: 62443-2-4",
+            "description": "What integrators and maintainers must do"
+          },
+          {
+            "title": "Risk Assessment: 62443-3-2",
+            "description": "Assessing risk and partitioning the system"
+          },
+          {
+            "title": "Zones and Conduits",
+            "description": "The core design idea of 62443"
+          },
+          {
+            "title": "Security Levels SL 1–4",
+            "description": "Target, achieved and capability levels"
+          },
+          {
+            "title": "Foundational Requirements FR1–FR7",
+            "description": "The seven groups of system requirements in 62443-3-3"
+          },
+          {
+            "title": "Secure Products: 62443-4-1 and 4-2",
+            "description": "Secure development and component requirements"
+          },
+          {
+            "title": "Certification",
+            "description": "How products, systems and people are certified"
+          }
+        ]
+      },
+      {
+        "number": 19,
+        "title": "NIST, Regulations & Compliance",
+        "level": "Intermediate",
+        "topics": [
+          {
+            "title": "NIST SP 800-82",
+            "description": "NIST’s guide to OT security"
+          },
+          {
+            "title": "NIST CSF 2.0 for OT",
+            "description": "Govern, Identify, Protect, Detect, Respond and Recover"
+          },
+          {
+            "title": "The SP 800-53 OT Overlay",
+            "description": "Security controls tailored for OT"
+          },
+          {
+            "title": "NERC CIP",
+            "description": "Mandatory standards for the bulk electric system"
+          },
+          {
+            "title": "The NIS2 Directive",
+            "description": "EU obligations for essential and important entities"
+          },
+          {
+            "title": "Sector Rules",
+            "description": "Pipelines, water, chemicals and others"
+          },
+          {
+            "title": "National CERTs and Advisories",
+            "description": "Where official guidance and alerts come from"
+          },
+          {
+            "title": "Mapping Frameworks Together",
+            "description": "One control set satisfying several frameworks"
+          },
+          {
+            "title": "Audits and Evidence",
+            "description": "Proving controls are in place"
+          },
+          {
+            "title": "Compliance vs Security",
+            "description": "Passing an audit is not the same as being secure"
+          }
+        ]
+      },
+      {
+        "number": 20,
+        "title": "Hardening, Access & Vulnerability Management",
+        "level": "Intermediate",
+        "topics": [
+          {
+            "title": "Hardening Windows HMIs and Servers",
+            "description": "Services, accounts and settings to lock down"
+          },
+          {
+            "title": "Hardening Network Devices",
+            "description": "Switches, routers and firewalls"
+          },
+          {
+            "title": "Protecting PLCs",
+            "description": "Key switches, write protection and passwords"
+          },
+          {
+            "title": "Identity and Active Directory in OT",
+            "description": "A separate, controlled OT domain"
+          },
+          {
+            "title": "Privileged Access Management",
+            "description": "Controlling and recording admin access"
+          },
+          {
+            "title": "Application Allowlisting",
+            "description": "Only approved programs may run"
+          },
+          {
+            "title": "Antivirus in OT",
+            "description": "When and how to use it on control systems"
+          },
+          {
+            "title": "Removable Media and Transient Devices",
+            "description": "USB drives and contractor laptops"
+          },
+          {
+            "title": "ICS Advisories and CVEs",
+            "description": "Reading vendor and government advisories"
+          },
+          {
+            "title": "Prioritising Vulnerabilities in OT",
+            "description": "Why CVSS alone is not enough"
+          },
+          {
+            "title": "Patch Testing and Outage Windows",
+            "description": "Testing first, then patching at the right time"
+          },
+          {
+            "title": "Compensating Controls",
+            "description": "Protecting what cannot be patched"
+          },
+          {
+            "title": "Backup and Recovery",
+            "description": "Offline, tested backups of logic, configs and systems"
+          },
+          {
+            "title": "Supply Chain and SBOM",
+            "description": "Trusting vendors, software and firmware"
+          }
+        ]
+      },
+      {
+        "number": 21,
+        "title": "OT Threat Landscape",
+        "level": "Advanced",
+        "topics": [
+          {
+            "title": "Who Attacks OT",
+            "description": "An overview of OT threat actors"
+          },
+          {
+            "title": "Nation-State Groups",
+            "description": "Long campaigns aimed at critical infrastructure"
+          },
+          {
+            "title": "Ransomware Groups",
+            "description": "Criminals who halt production for payment"
+          },
+          {
+            "title": "Hacktivists and Opportunists",
+            "description": "Exposed devices attacked for attention"
+          },
+          {
+            "title": "Insider Threats",
+            "description": "Trusted people misusing access"
+          },
+          {
+            "title": "Supply-Chain Attacks",
+            "description": "Compromise through vendors and software"
+          },
+          {
+            "title": "The ICS Cyber Kill Chain",
+            "description": "Two stages: get into IT, then reach the process"
+          },
+          {
+            "title": "MITRE ATT&CK for ICS: Tactics",
+            "description": "The goals behind adversary actions"
+          },
+          {
+            "title": "Key ATT&CK for ICS Techniques",
+            "description": "The techniques defenders see most"
+          },
+          {
+            "title": "OT Threat Intelligence Sources",
+            "description": "Reports, advisories and sharing groups"
+          },
+          {
+            "title": "Turning Intelligence into Defence",
+            "description": "From a report to a detection or control"
+          }
+        ]
+      },
+      {
+        "number": 22,
+        "title": "Landmark ICS Incidents",
+        "level": "Advanced",
+        "topics": [
+          {
+            "title": "Why Case Studies Matter",
+            "description": "Learning from what has actually happened"
+          },
+          {
+            "title": "Stuxnet (2010)",
+            "description": "Changing a process while showing operators normal values"
+          },
+          {
+            "title": "Ukraine Power Grid (2015)",
+            "description": "Remote breaker operation by attackers"
+          },
+          {
+            "title": "Ukraine Power Grid (2016): Industroyer",
+            "description": "Malware that spoke grid protocols"
+          },
+          {
+            "title": "TRITON / TRISIS (2017)",
+            "description": "An attack on a safety instrumented system"
+          },
+          {
+            "title": "NotPetya’s Industrial Impact (2017)",
+            "description": "IT malware that stopped global operations"
+          },
+          {
+            "title": "Norsk Hydro Ransomware (2019)",
+            "description": "Running a plant manually during recovery"
+          },
+          {
+            "title": "Colonial Pipeline (2021)",
+            "description": "An IT compromise that shut down a pipeline"
+          },
+          {
+            "title": "Water Utility Intrusions",
+            "description": "Remote access and exposed HMIs at small utilities"
+          },
+          {
+            "title": "Common Lessons",
+            "description": "The patterns that repeat across incidents"
+          }
+        ]
+      },
+      {
+        "number": 23,
+        "title": "OT Attack Techniques",
+        "level": "Advanced",
+        "topics": [
+          {
+            "title": "Initial Access",
+            "description": "Phishing, exposed services and remote access"
+          },
+          {
+            "title": "Lateral Movement from IT to OT",
+            "description": "Crossing weak boundaries"
+          },
+          {
+            "title": "Abusing Engineering Workstations",
+            "description": "Using the engineer’s own tools"
+          },
+          {
+            "title": "Unauthorised Logic Downloads",
+            "description": "Changing what the PLC does"
+          },
+          {
+            "title": "Mode Changes and Stop Commands",
+            "description": "Halting controllers remotely"
+          },
+          {
+            "title": "Malicious Firmware",
+            "description": "Changing the controller itself"
+          },
+          {
+            "title": "Setpoint and I/O Manipulation",
+            "description": "Pushing the process out of limits"
+          },
+          {
+            "title": "Man-in-the-Middle and ARP Spoofing",
+            "description": "Getting between HMI and PLC"
+          },
+          {
+            "title": "Replay and Command Injection",
+            "description": "Re-sending or crafting control messages"
+          },
+          {
+            "title": "Spoofing the Operator’s View",
+            "description": "Showing normal values while the process changes"
+          },
+          {
+            "title": "Living off the Land in OT",
+            "description": "Attacks using only built-in tools"
+          },
+          {
+            "title": "Attacks on Safety Systems",
+            "description": "Disabling the last line of defence"
+          }
+        ]
+      },
+      {
+        "number": 24,
+        "title": "OT Network Security Monitoring",
+        "level": "Advanced",
+        "topics": [
+          {
+            "title": "Monitoring Goals in OT",
+            "description": "What to detect, and why"
+          },
+          {
+            "title": "Signature vs Anomaly Detection",
+            "description": "Known-bad patterns versus departures from normal"
+          },
+          {
+            "title": "Zeek and ICS Protocol Parsers",
+            "description": "Turning OT traffic into readable logs"
+          },
+          {
+            "title": "Suricata and Snort ICS Rules",
+            "description": "Signature detection for industrial protocols"
+          },
+          {
+            "title": "Commercial OT IDS",
+            "description": "What dedicated OT monitoring platforms add"
+          },
+          {
+            "title": "Baselines and Allowlists",
+            "description": "Alerting on anything not seen before"
+          },
+          {
+            "title": "Tuning Out Operational Noise",
+            "description": "Handling maintenance and normal change"
+          },
+          {
+            "title": "Monitoring Remote Access",
+            "description": "Watching the doorway into OT"
+          },
+          {
+            "title": "Detection Coverage",
+            "description": "Measuring coverage with ATT&CK for ICS"
+          },
+          {
+            "title": "Sending Alerts to the SOC",
+            "description": "From sensor to analyst"
+          }
+        ]
+      },
+      {
+        "number": 25,
+        "title": "OT SOC & SIEM",
+        "level": "Advanced",
+        "topics": [
+          {
+            "title": "OT SOC Models",
+            "description": "Central, hybrid and plant-level operations"
+          },
+          {
+            "title": "Log Sources in OT",
+            "description": "Hosts, controllers, network devices and applications"
+          },
+          {
+            "title": "Collecting Logs Through the DMZ",
+            "description": "Getting data out without opening the plant"
+          },
+          {
+            "title": "Time Sync and Log Quality",
+            "description": "Accurate, complete and trustworthy logs"
+          },
+          {
+            "title": "SIEM Integration",
+            "description": "Splunk, Microsoft Sentinel and Elastic with OT data"
+          },
+          {
+            "title": "Normalising OT Events",
+            "description": "One format for many sources"
+          },
+          {
+            "title": "Asset Context and Criticality",
+            "description": "Enriching alerts with what the asset does"
+          },
+          {
+            "title": "IT/OT Correlation",
+            "description": "Linking office events to plant events"
+          },
+          {
+            "title": "OT Dashboards",
+            "description": "What analysts and plant managers need to see"
+          },
+          {
+            "title": "SOC Runbooks for OT",
+            "description": "Step-by-step handling of OT alerts"
+          }
+        ]
+      },
+      {
+        "number": 26,
+        "title": "Detection Engineering & Threat Hunting",
+        "level": "Advanced",
+        "topics": [
+          {
+            "title": "From Idea to Detection",
+            "description": "Hypothesis, data source, logic and test"
+          },
+          {
+            "title": "Use Case: Program Download",
+            "description": "Detecting PLC logic changes"
+          },
+          {
+            "title": "Use Case: Controller Mode Change",
+            "description": "Run to program, or stop commands"
+          },
+          {
+            "title": "Use Case: New Talker or Protocol",
+            "description": "Something speaking that never did before"
+          },
+          {
+            "title": "Use Case: Remote Access Outside a Window",
+            "description": "Access at the wrong time or from the wrong place"
+          },
+          {
+            "title": "Use Case: Engineering Software on the Wrong Host",
+            "description": "Engineering tools where they should not be"
+          },
+          {
+            "title": "Testing Detections in a Lab",
+            "description": "Proving each rule fires"
+          },
+          {
+            "title": "Hypothesis-Driven Hunting",
+            "description": "Looking for what alerts missed"
+          },
+          {
+            "title": "Hunting Across Network and Host Data",
+            "description": "Joining packets, logs and endpoints"
+          },
+          {
+            "title": "Measuring and Improving Coverage",
+            "description": "Tracking gaps and closing them"
+          }
+        ]
+      },
+      {
+        "number": 27,
+        "title": "Incident Response & Forensics",
+        "level": "Advanced",
+        "topics": [
+          {
+            "title": "The OT IR Plan and Roles",
+            "description": "Security, operations, safety and management together"
+          },
+          {
+            "title": "Playbooks for OT Scenarios",
+            "description": "Prepared steps for likely incidents"
+          },
+          {
+            "title": "Triage with Operations",
+            "description": "Confirming what is really happening in the plant"
+          },
+          {
+            "title": "Decision Rights",
+            "description": "Who decides to isolate or shut down"
+          },
+          {
+            "title": "Containment Without Stopping the Process",
+            "description": "Isolating zones while production continues"
+          },
+          {
+            "title": "Manual Operation and Fallback",
+            "description": "Running the plant without the network"
+          },
+          {
+            "title": "Volatile and Persistent Evidence",
+            "description": "What to collect first"
+          },
+          {
+            "title": "PLC Logic and Firmware Comparison",
+            "description": "Finding what changed in a controller"
+          },
+          {
+            "title": "HMI and Engineering Workstation Forensics",
+            "description": "Disk, memory and application evidence"
+          },
+          {
+            "title": "Network Evidence",
+            "description": "Captures and flow records as proof"
+          },
+          {
+            "title": "Recovery and Re-commissioning",
+            "description": "Restoring and safely restarting"
+          },
+          {
+            "title": "Reporting and Lessons Learned",
+            "description": "Regulators, leadership and improvements"
+          }
+        ]
+      },
+      {
+        "number": 28,
+        "title": "Risk Assessment & Security Testing",
+        "level": "Advanced",
+        "topics": [
+          {
+            "title": "Risk Assessment Methods for OT",
+            "description": "Choosing an approach that fits the plant"
+          },
+          {
+            "title": "Consequence-Driven Assessment",
+            "description": "Starting from the worst outcomes"
+          },
+          {
+            "title": "Crown-Jewel Analysis",
+            "description": "The few systems whose loss matters most"
+          },
+          {
+            "title": "Cyber PHA, HAZOP and LOPA",
+            "description": "Linking cyber risk to process safety studies"
+          },
+          {
+            "title": "Risk Registers and Scoring",
+            "description": "Recording and ranking risks"
+          },
+          {
+            "title": "Vulnerability Assessment Done Safely",
+            "description": "Passive first, then careful testing"
+          },
+          {
+            "title": "Rules of Engagement",
+            "description": "Agreeing what may and may not be touched"
+          },
+          {
+            "title": "Test Labs and Digital Twins",
+            "description": "Testing copies instead of the live plant"
+          },
+          {
+            "title": "Penetration Testing in OT",
+            "description": "Realistic attack paths within safety limits"
+          },
+          {
+            "title": "Architecture Reviews",
+            "description": "Assessing designs against standards"
+          },
+          {
+            "title": "Writing the Assessment Report",
+            "description": "Findings, evidence and clear recommendations"
+          },
+          {
+            "title": "Presenting to Operations and Management",
+            "description": "Getting fixes approved and done"
+          }
+        ]
+      },
+      {
+        "number": 29,
+        "title": "Hands-on Labs & Capstone",
+        "level": "Advanced",
+        "topics": [
+          {
+            "title": "Build Your OT Home Lab",
+            "description": "VMs, a soft PLC, an HMI and simulators on one laptop"
+          },
+          {
+            "title": "Lab: Soft PLC Tank Control",
+            "description": "Write ladder logic that fills and stops a tank"
+          },
+          {
+            "title": "Lab: HMI over Modbus",
+            "description": "Supervise the PLC from an HMI"
+          },
+          {
+            "title": "Lab: Capture and Analyse Traffic",
+            "description": "Map the lab’s conversations"
+          },
+          {
+            "title": "Lab: Find the Malicious Write",
+            "description": "Spot the unauthorised command in a capture"
+          },
+          {
+            "title": "Lab: Segment with Firewall Rules",
+            "description": "Design zones and enforce them"
+          },
+          {
+            "title": "Lab: Monitor with Zeek",
+            "description": "Baseline the lab and catch anomalies"
+          },
+          {
+            "title": "Lab: SIEM Detection for PLC Writes",
+            "description": "Build, test and tune a detection"
+          },
+          {
+            "title": "Lab: Simulated Attack and Investigation",
+            "description": "Run an attack, then work the incident"
+          },
+          {
+            "title": "Lab: Tabletop Exercise",
+            "description": "Run an OT incident exercise"
+          },
+          {
+            "title": "Capstone: Secure a Plant End to End",
+            "description": "Assessment, architecture, detections and IR plan in one report"
+          }
+        ]
+      },
+      {
+        "number": 30,
+        "title": "Career: Land an OT Security Job",
+        "level": "Advanced",
+        "topics": [
+          {
+            "title": "OT Security Roles",
+            "description": "Analyst, engineer, architect and consultant"
+          },
+          {
+            "title": "Paths from IT and from Engineering",
+            "description": "Using the background you already have"
+          },
+          {
+            "title": "Skills Matrix by Role",
+            "description": "What each role expects you to know"
+          },
+          {
+            "title": "Certification Roadmap",
+            "description": "GICSP, ISA/IEC 62443 certificates and GRID"
+          },
+          {
+            "title": "Building a Portfolio",
+            "description": "Lab write-ups, captures, detections and reports"
+          },
+          {
+            "title": "Resume and LinkedIn for OT",
+            "description": "Keywords and projects that get noticed"
+          },
+          {
+            "title": "Technical Interview Questions",
+            "description": "Purdue, protocols, 62443 and architecture"
+          },
+          {
+            "title": "Scenario: Unexpected PLC Write",
+            "description": "Walking through an alert investigation"
+          },
+          {
+            "title": "Scenario: Vendor Remote Access Request",
+            "description": "Designing a safe answer"
+          },
+          {
+            "title": "Scenario: Ransomware on the Plant Network",
+            "description": "Leading the first hours of response"
+          },
+          {
+            "title": "Your First 90 Days in an OT Role",
+            "description": "Learning the plant and earning trust"
           }
         ]
       }

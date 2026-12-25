@@ -1,0 +1,104 @@
+/* The header shared by every course page. Linux keeps the same layout in its own stylesheet.
+   Selectors start with .window .topbar:has(.course-navigation) so they win over each course's
+   base .topbar/.tab rules, whatever order the stylesheets load in.
+     1400px and up   icon + label tabs
+     1024 to 1399px  label tabs
+     below 1024px    tabs move into the "more" menu */
+.window .topbar:has(.course-navigation) {
+  position: relative;
+  z-index: 12;
+  gap: 14px;
+}
+
+/* The course name never gives way to the tabs or the search box. */
+.window .topbar:has(.course-navigation) .brand { flex: 0 0 auto; min-width: 0; }
+.topbar:has(.course-navigation) .brand > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.topbar:has(.course-navigation) .brand > svg { flex-shrink: 0; }
+.window .topbar:has(.course-navigation) .topbar__right { flex-shrink: 0; margin-inline-start: auto; }
+
+/* "Dashboard" is already in the tabs and the menu, so the second link to it is not shown. */
+.window .topbar:has(.course-navigation) .topbar__right > a.icon-btn { display: none; }
+/* The sections button is icon-only; its name comes from aria-label. */
+.topbar:has(.course-navigation) .menu-btn > span { display: none; }
+
+.topbar .course-nav-toggle { display: none; }
+
+.window .topbar .course-navigation {
+  margin-inline-start: 6px;
+  gap: 4px;
+}
+
+.window .topbar .course-navigation .tab {
+  padding-inline: 12px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: none;
+}
+.window .topbar .course-navigation .tab span { display: inline; }
+
+.window .topbar .course-navigation .tab--dashboard {
+  position: relative;
+  margin-inline-start: 10px;
+}
+
+.topbar .course-navigation .tab--dashboard::before {
+  content: '';
+  position: absolute;
+  inset: 6px auto 6px -7px;
+  width: 1px;
+  background: var(--line-strong, currentColor);
+  opacity: .6;
+}
+
+.topbar .course-navigation :focus-visible,
+.topbar .course-nav-toggle:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* The full search box only fits beside the tabs on wide screens. */
+@media (max-width: 1679px) {
+  .window .topbar:has(.course-navigation) .search-trigger { display: none; }
+  .window .topbar:has(.course-navigation) .search-icon { display: inline-grid; }
+}
+
+@media (min-width: 1024px) and (max-width: 1399px) {
+  .window .topbar:has(.course-navigation) { padding-inline: 14px; gap: 10px; }
+  .window .topbar .course-navigation { gap: 2px; }
+  .window .topbar .course-navigation .tab { padding-inline: 8px; font-size: 12px; }
+  .window .topbar .course-navigation .tab svg { display: none; }
+}
+
+@media (max-width: 1023px) {
+  .topbar .course-nav-toggle { display: inline-grid; flex-shrink: 0; order: 1; }
+  .window .topbar:has(.course-navigation) .brand { flex: 0 1 auto; }
+
+  .window .topbar .course-navigation {
+    display: none;
+    position: absolute;
+    inset: calc(100% - 2px) 12px auto auto;
+    margin: 0;
+    flex-direction: column;
+    align-items: stretch;
+    width: min(260px, calc(100vw - 24px));
+    padding: 6px;
+    background: var(--sheet);
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px #0002;
+    max-height: calc(100dvh - 64px);
+    overflow: auto;
+  }
+
+  .window .topbar .course-nav-toggle[aria-expanded="true"] + .course-navigation { display: flex; }
+
+  .window .topbar .course-navigation .tab { min-height: 40px; justify-content: flex-start; }
+  .window .topbar .course-navigation .tab--dashboard { margin-inline-start: 0; }
+  .topbar .course-navigation .tab--dashboard::before { display: none; }
+}
+
+@media (max-width: 540px) {
+  .window .topbar:has(.course-navigation) { padding-inline: 12px; gap: 8px; }
+  .window .topbar:has(.course-navigation) .topbar__right { gap: 8px; }
+  .window .topbar:has(.course-navigation) .brand { gap: 6px; font-size: 14px; }
+}

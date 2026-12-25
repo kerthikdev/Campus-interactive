@@ -82,3 +82,14 @@ export const SECTIONS = LEGACY_SECTIONS.map(([section, title, items]) => {
   return [section, title, order.slice(1).map((id, index) =>
     [index === order.length - 2 ? 'Recap' : original.get(id) ?? additions.get(id), index + 1])];
 });
+
+// The shared lesson builders default every topic to 'Beginner', which mislabels topics such
+// as namespaces, cgroups and kernel tuning. Levels are set here, per section, in one place.
+export const SECTION_LEVELS = {
+  Beginner: ['basics', 'commands', 'files', 'users', 'groups', 'permissions', 'processes', 'services',
+    'packages', 'text', 'env'],
+  Intermediate: ['disks', 'filesystems', 'networking', 'ssh', 'scripting', 'scheduling', 'logs', 'monitoring',
+    'security', 'firewall', 'swap', 'backup', 'webserver', 'automation'],
+  Advanced: ['lvm', 'boot', 'kernel', 'troubleshooting', 'namespaces', 'cgroups', 'containers'],
+};
+export const sectionLevel = (id) => Object.keys(SECTION_LEVELS).find((level) => SECTION_LEVELS[level].includes(id));

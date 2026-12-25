@@ -1,7 +1,7 @@
 // The Linux course: 32 sections, one topic each. Lessons live in ./lessons/ch*.js, each file
 // exporting { lessonId: lesson }.
 import { OUTLINES } from './outlines.js';
-import { SECTIONS } from './sections.js';
+import { SECTIONS, sectionLevel } from './sections.js';
 import { expandLesson } from './lessons/_expanded.js';
 
 const modules = import.meta.glob('./lessons/ch*.js', { eager: true });
@@ -45,13 +45,15 @@ function stubLesson(id, title) {
   return outlineLesson(id, title, OUTLINES[id] || [['Overview', title, `An introduction to ${title}.`], ['Recap', 'Recap', 'Summary.']]);
 }
 
+
 export const LESSONS = [];
 let n = 0;
 CHAPTERS.forEach((ch, ci) => {
   ch.number = String(ci + 1).padStart(2, '0');
   ch.lessonObjs = ch.lessons.map(([id, title], li) => {
     n++;
-    const lesson = { ...expandLesson(id, AUTHORED[id] || stubLesson(id, title)), id, title, chapter: ch, index: li, topic: n };
+    const base = expandLesson(id, AUTHORED[id] || stubLesson(id, title));
+    const lesson = { ...base, level: sectionLevel(id) ?? base.level, id, title, chapter: ch, index: li, topic: n };
     LESSONS.push(lesson);
     return lesson;
   });
