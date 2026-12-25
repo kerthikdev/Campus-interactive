@@ -2,7 +2,6 @@
   "version": 2,
   "buildCommand": "node build.mjs",
   "outputDirectory": "site",
-  "cleanUrls": true,
   "headers": [
     {
       "source": "/assets/(.*)",
@@ -15,6 +14,10 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/login",
+      "destination": "/login.html"
+    },
     {
       "source": "/tracks",
       "destination": "/index.html"
