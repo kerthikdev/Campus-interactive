@@ -30,6 +30,10 @@ import { hasStepPractice, isLateCourseSection } from './lesson-practice-links.js
 import { theoryRouteFor } from './theory-map.js';
 import { renderCheatsheets } from './cheatsheets.js';
 import { renderPlayground, stopPlayground } from './playground.js';
+import { createPartPlayer } from './parts/player.js';
+import { PART_SCENES } from './parts/index.js';
+import { mountPartPractice } from './parts/practice.js';
+import './parts/parts.css';
 
 const renderCoursePractice = createPractice({ title: 'Linux', topics: LESSONS, store, data, legacy, playground: '#/play', async journeyLayout(box, context) {
   box.textContent = 'Loading section progress…';
@@ -68,6 +72,7 @@ const state = {
   view: 'learn',
   lesson: null,
   step: 0,
+  part: 0, // only for lessons split into parts
   paused: false,
 };
 
@@ -137,7 +142,9 @@ $('#app').innerHTML = `
         <section class="card stage" id="stage-card">
           <div class="stage__top">
             <div class="metrics" id="metrics"></div>
+            <p class="part-title" id="part-title" hidden></p>
             <div class="stage__controls">
+              <div class="speed" id="part-speed" role="group" aria-label="Animation speed" hidden><button type="button" id="speed-down" aria-label="Slower">−</button><output id="speed-value" aria-live="polite">1×</output><button type="button" id="speed-up" aria-label="Faster">+</button></div>
               <button class="btn btn--sm" id="replay-btn">${icon('replay', 14)}<span>Replay</span></button>
               <button class="btn btn--sm" id="pause-btn"></button>
               <button class="btn btn--sm btn--icon" id="full-btn" aria-label="Show the diagram and terminal full screen">${icon('maximize', 14)}</button>
@@ -148,6 +155,8 @@ $('#app').innerHTML = `
             <div class="beat" id="beat" hidden aria-live="polite"><span class="beat__dots" id="beat-dots"></span><span class="beat__text" id="beat-text"></span></div>
           </div>
           <svg class="stage__svg" id="stage-svg" role="img" aria-label="Animated system diagram"></svg>
+          <svg id="part-svg" role="img" aria-label="Animation"></svg>
+          <div id="part-bar" role="group" aria-label="Parts of this topic"></div>
           <output id="stage-node-detail" class="stage-node-detail" aria-live="polite" hidden></output>
           <div class="legend" id="legend"></div>
         </section>
@@ -176,6 +185,7 @@ $('#app').innerHTML = `
             <h2 id="g-title"></h2>
             <div class="guide__body" tabindex="0" aria-labelledby="g-title">
               <div id="g-body"></div>
+              <section class="part-questions" id="part-questions" hidden></section>
               <figure class="guide__overview-art" id="overview-illustration" hidden>
                 <img src="${import.meta.env.BASE_URL}illustrations/linux-terminal-overview.png" alt="Isometric laptop showing a Linux terminal" />
                 <figcaption>Start here: this is the computer where your commands begin.</figcaption>
@@ -342,6 +352,8 @@ $('#sidebar').addEventListener('keydown', event => {
 
 function openLesson(lesson, step) {
   const changed = state.lesson !== lesson;
+  const enterAtLastPart = state.enterBack;
+  state.enterBack = false;
   const nextStep = Math.max(0, Math.min(step, lesson.steps.length - 1));
   // A bookmarked/typed step past the end (e.g. #/basics/99) shows the last step; keep the
   // address truthful so reload, share and the "current step" highlight all agree.
@@ -349,7 +361,10 @@ function openLesson(lesson, step) {
   if (__route.hash.startsWith('#/' + lesson.id + '/') && __route.hash !== canonical) {
     history.replaceState(history.state, '', canonical);
   }
-  if (changed || nextStep !== state.step) $('#layout').scrollTop = 0;
+  if (changed || nextStep !== state.step) {
+    $('#layout').scrollTop = 0;
+    state.part = enterAtLastPart ? Infinity : 0; // Back enters a topic at its last part
+  }
   state.lesson = lesson;
   state.step = nextStep;
   store.set("learn-position:" + lesson.id, nextStep);
@@ -437,6 +452,56 @@ function renderTranscript(panels, listingMotion, listingSizes) {
   transcriptLines = lines;
 }
 
+// ---------------------------------------------------------------- parts: one animation each
+
+const player = createPartPlayer($('#part-svg'));
+const SPEEDS = [0.25, 0.5, 0.75, 1, 1.5];
+let speed = SPEEDS.includes(store.get('speed', 1)) ? store.get('speed', 1) : 1;
+function setSpeed(value) {
+  speed = value;
+  player.setSpeed(value);
+  store.set('speed', value);
+  $('#speed-value').textContent = `${value}×`;
+  $('#speed-down').disabled = value === SPEEDS[0];
+  $('#speed-up').disabled = value === SPEEDS.at(-1);
+}
+setSpeed(speed);
+$('#speed-down').onclick = () => setSpeed(SPEEDS[Math.max(0, SPEEDS.indexOf(speed) - 1)]);
+$('#speed-up').onclick = () => setSpeed(SPEEDS[Math.min(SPEEDS.length - 1, SPEEDS.indexOf(speed) + 1)]);
+window.__scene = (fraction) => player.seek(fraction); // used by scripts/check-parts.mjs
+
+/** Shows the current part of a step, or leaves the part view. Returns the part. */
+function showPart(lesson, step) {
+  const { parts } = step;
+  document.body.classList.toggle('view-parts', Boolean(parts));
+  $('#part-speed').hidden = $('#part-title').hidden = !parts;
+  mountPartPractice($('#part-questions'), step.questions);
+  if (!parts) { player.close(); return null; }
+  const index = state.part = Math.min(state.part, parts.length - 1);
+  const part = parts[index];
+  $('#part-title').innerHTML = `<b>Part ${index + 1} of ${parts.length}</b> ${esc(part.title)}`;
+  $('#part-svg').setAttribute('aria-label', `Animation: ${part.title}`);
+  $('#part-bar').innerHTML = parts.map((p, k) => `<button type="button" class="part-chip ${k < index ? 'is-seen' : ''}" data-part="${k}"${k === index ? ' aria-current="step"' : ''}><b>${k + 1}</b>${esc(p.label)}</button>`).join('');
+  player.open(lesson, part, PART_SCENES[lesson.id]);
+  setPaused(false);
+  return part;
+}
+$('#part-bar').addEventListener('click', (event) => {
+  const chip = event.target.closest('[data-part]');
+  if (!chip) return;
+  state.part = Number(chip.dataset.part);
+  renderStep();
+  $(`#part-bar [data-part="${state.part}"]`)?.focus({ preventScroll: true });
+});
+
+const termLine = (line) => line.startsWith('$ ') || line.startsWith('# ') ? `${line[0]} <b>${esc(line.slice(2))}</b>`
+  : line.startsWith('! ') ? `<i>${esc(line.slice(2))}</i>` : esc(line);
+const partBody = (step, part) => `<p class="part-of">${esc(step.title)} · part ${state.part + 1} of ${step.parts.length}</p>`
+  + part.body.map((text) => `<p>${text}</p>`).join('')
+  + `<div class="callout callout--key"><span class="callout__icon">${icon('sparkles', 15)}</span><div><span class="eyebrow">Key idea</span><div class="callout__text">${part.key}</div></div></div>`
+  + (part.term ? `<figure class="part-term"><figcaption>Try it in the terminal</figcaption><pre>${part.term.map(termLine).join('\n')}</pre></figure>` : '')
+  + `<div class="part-example"><span class="eyebrow">On the job</span><p>${part.example}</p></div>`;
+
 function renderStep() {
   const l = state.lesson;
   if (!l) return;
@@ -463,8 +528,10 @@ function renderStep() {
   beatControls.innerHTML = labels.map((label, index) => `<button type="button" data-beat="${index}">${esc(label)}</button>`).join('');
   $('#beat-dots').hidden = hasBeatControls;
   progress.mark(l.id, i);
-  $('#overview-illustration').hidden = !(l.id==='basics'&&i===0);
-  stage.show(s);
+  const part = showPart(l, s);
+  $('#overview-illustration').hidden = Boolean(part) || !(l.id==='basics'&&i===0);
+  if (part) stage.setPaused(true);
+  else { stage.setPaused(state.paused); stage.show(s); }
 
   // guide
   const n = l.steps.length;
@@ -472,7 +539,7 @@ function renderStep() {
   const openingTag = s.openingPreview ? 'setup' : s.tag;
   tag.className = `tag tag--${openingTag}`;
   tag.textContent = s.openingPreview || s.overviewMap ? 'Concept' : TAGS[s.tag] || s.tag;
-  $('#g-title').textContent = hasBeatControls ? 'Lesson notes' : s.title;
+  $('#g-title').textContent = part ? part.title : hasBeatControls ? 'Lesson notes' : s.title;
   const relatesToMistake = text => /fails|denied|missing|reject|typo/i.test(text);
   const paragraphs = s.openingPreview ? [s.conceptSummary ?? s.openingPreview.caption, ...s.body.filter(text => !relatesToMistake(text))] : s.body;
   let body = (s.overviewSubtitle ? `<p class="subtitle">${esc(s.overviewSubtitle)}</p>` : '') + paragraphs.map(text => `<p>${text}</p>`).join('');
@@ -494,6 +561,7 @@ function renderStep() {
     body += `<details class="command-guide" open><summary>Command walkthrough</summary><dl>${Object.entries(s.commandGuide).map(([command, detail]) =>
       `<dt><code>${esc(command)}</code></dt><dd>${esc(detail)}</dd>`).join('')}</dl></details>`;
   }
+  if (part) body = partBody(s, part);
   const bodyEl = $('#g-body');
   bodyEl.innerHTML = body;
   bodyEl.parentElement.scrollTop = 0;
@@ -501,7 +569,8 @@ function renderStep() {
   void bodyEl.offsetWidth;
   bodyEl.classList.add('fade-in');
 
-  const atEnd = i === n - 1;
+  const nextPart = s.parts?.[state.part + 1];
+  const atEnd = i === n - 1 && !nextPart;
   const nextActivity = atEnd && (sectionJourney(l, journeyContext).activities.slice(1).find(activity => !activity.done && activity.href)
     ?? sectionJourney(l, journeyContext).activities[1]);
   const sectionNext = $('#section-next');
@@ -515,13 +584,13 @@ function renderStep() {
   }
   const nextLabel = atEnd
     ? 'Next: ' + nextActivity.title
-    : `Next: ${l.steps[i + 1].short}`;
+    : `Next: ${nextPart ? nextPart.label : l.steps[i + 1].short}`;
   for (const id of ['#next-btn', '#m-next']) {
     const button = $(id);
     button.innerHTML = `<span>${esc(nextLabel)}</span>${icon('right', 15)}`;
     button.onclick = nextActivity ? () => { __route.hash = nextActivity.href; } : () => go(1);
   }
-  for (const id of ['#back-btn', '#m-back']) $(id).disabled = i === 0 && l === LESSONS[0];
+  for (const id of ['#back-btn', '#m-back']) $(id).disabled = i === 0 && l === LESSONS[0] && !state.part;
 
   // stepper
   const reached = progress.reached(l.id);
@@ -544,6 +613,12 @@ function renderStep() {
 function go(delta) {
   const l = state.lesson;
   if (!l) return;
+  if (l.steps[state.step].parts?.[state.part + delta]) {
+    state.part += delta;
+    renderStep();
+    return;
+  }
+  state.enterBack = delta < 0;
   const target = state.step + delta;
   if (target >= l.steps.length) {
     const next = LESSONS[LESSONS.indexOf(l) + 1];
@@ -566,12 +641,18 @@ $('#stepper').addEventListener('click', (e) => {
 
 function setPaused(p) {
   state.paused = p;
-  stage.setPaused(p);
+  player.setPaused(p);
+  stage.setPaused(p || document.body.classList.contains('view-parts'));
   $('#pause-btn').innerHTML = p ? `${icon('play', 14)}<span>Play</span>` : `${icon('pause', 14)}<span>Pause</span>`;
 }
 setPaused(false);
+function replayStage() {
+  if (document.body.classList.contains('view-parts')) player.replay();
+  else stage.replay();
+  setPaused(false);
+}
 $('#pause-btn').onclick = () => setPaused(!state.paused);
-$('#replay-btn').onclick = () => { stage.replay(); setPaused(false); };
+$('#replay-btn').onclick = replayStage;
 beatControls.addEventListener('click', event => {
   const button = event.target.closest('[data-beat]');
   if (!button) return;
@@ -636,7 +717,9 @@ function renderOther(view) {
 function setView(view) {
   if (state.view === 'play' && view !== 'play') stopPlayground();
   state.view = view;
-  stage.setPaused(view !== 'learn' || state.paused);
+  stage.setPaused(view !== 'learn' || state.paused || document.body.classList.contains('view-parts'));
+  player.setPaused(view !== 'learn' || state.paused);
+  if (view !== 'learn') document.body.classList.remove('view-parts'); // the lesson view adds it again
   document.querySelectorAll('.tab[data-view]').forEach(tab => {
     const active = tab.dataset.view === view;
     tab.classList.toggle('is-active', active);
@@ -792,7 +875,7 @@ document.addEventListener('keydown', (e) => {
   if (!$('#search-modal').hidden || e.target.matches('input, textarea, #term-transcript, .guide__body') || state.view !== 'learn') return;
   if (e.key === 'ArrowRight') go(1);
   else if (e.key === 'ArrowLeft') go(-1);
-  else if (e.key.toLowerCase() === 'r' && !e.ctrlKey && !e.metaKey) { stage.replay(); setPaused(false); }
+  else if (e.key.toLowerCase() === 'r' && !e.ctrlKey && !e.metaKey) replayStage();
   else if (e.key === ' ' && !e.target.closest('button, a[href], summary, [role=button], [contenteditable]')) { e.preventDefault(); setPaused(!state.paused); }
 });
 

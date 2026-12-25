@@ -1,0 +1,33 @@
+/* Lessons split into parts: a big animation, part buttons, notes and practice. */
+@import '../../../shared/scenes/scenes.css';
+
+.part-floor { fill: none; stroke: var(--line-soft); stroke-width: 1; }
+#part-svg, #part-bar { display: none; }
+.view-parts #part-svg { display: block; flex: 1 1 0; width: 100%; min-height: 0; }
+.view-parts #part-bar { display: flex; flex-wrap: wrap; gap: 7px; padding: 9px 10px; border-block-start: 1px solid var(--line); flex-shrink: 0; }
+.view-parts :is(#stage-svg, .stage__caption, #stage-node-detail, .term-card, .reader-switch) { display: none; }
+.view-parts .lesson-scene, .view-parts .lesson-scene:fullscreen { grid-template-rows: minmax(0, 1fr); }
+.view-parts .lesson-scene .stage__top { min-height: 0; flex-basis: auto; }
+#part-bar .part-chip[aria-current] { background: var(--green); border-color: var(--ink); box-shadow: 1.5px 2px 0 var(--drop); }
+.view-parts .main--canvas:has(.stage--story) .callout { order: 0; }
+.view-parts .main--canvas:has(.stage--story) #g-body { display: block; }
+
+.part-term { margin: 12px 0 0; border-radius: 9px; border: 1.5px solid var(--edge); background: #221f1b; color: #f3ece0; overflow: hidden; }
+.part-term figcaption { padding: 6px 11px; border-bottom: 1px solid #4a443c; font-size: 11px; font-weight: 700; color: #cfc6b8; }
+.part-term pre { margin: 0; padding: 9px 11px; font: 500 12px/1.6 var(--font); white-space: pre-wrap; overflow-wrap: anywhere; }
+.part-term pre b { color: #ffd98a; text-decoration: none; } .part-term i { font-style: normal; color: #f5a79d; }
+
+.part-questions { margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--line-strong); }
+.part-questions h3 { margin: 0 0 8px; font-size: 14px; }
+.part-question { margin-bottom: 12px; } .part-question label { display: block; font-size: 12.5px; line-height: 1.5; font-weight: 600; }
+.part-question select { display: block; width: 100%; margin-top: 5px; padding: 7px 8px; border: 1.5px solid var(--line-strong); border-radius: 8px; background: var(--card); color: var(--ink); font: 500 12px var(--font); }
+.part-question select:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.part-question p { margin: 6px 0 0; font-size: 12px; line-height: 1.5; }
+.part-question[data-result='right'] p { color: var(--green-ink); } .part-question[data-result='wrong'] p { color: var(--red-ink); }
+
+@media (max-width: 899px) {
+  .view-parts .lesson-scene .stage { min-height: 0; }
+  .view-parts #part-svg { flex: none; height: min(52svh, 420px); }
+  .view-parts .lesson-scene:fullscreen #part-svg { flex: 1 1 0; height: auto; }
+}
+@media (prefers-reduced-motion: no-preference) { .view-parts #part-svg .scene { animation: sc-in .35s ease-out; } }

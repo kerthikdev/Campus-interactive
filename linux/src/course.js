@@ -3,6 +3,7 @@
 import { OUTLINES } from './outlines.js';
 import { SECTIONS, sectionLevel } from './sections.js';
 import { expandLesson } from './lessons/_expanded.js';
+import { withParts } from './parts/index.js';
 
 const modules = import.meta.glob('./lessons/ch*.js', { eager: true });
 const AUTHORED = Object.assign({}, ...Object.values(modules).map((m) => m.default));
@@ -52,7 +53,7 @@ CHAPTERS.forEach((ch, ci) => {
   ch.number = String(ci + 1).padStart(2, '0');
   ch.lessonObjs = ch.lessons.map(([id, title], li) => {
     n++;
-    const base = expandLesson(id, AUTHORED[id] || stubLesson(id, title));
+    const base = withParts(id, expandLesson(id, AUTHORED[id] || stubLesson(id, title)));
     const lesson = { ...base, level: sectionLevel(id) ?? base.level, id, title, chapter: ch, index: li, topic: n };
     LESSONS.push(lesson);
     return lesson;
