@@ -112,8 +112,18 @@ if (typeof window !== 'undefined' && !window.__route) {
 
   // 3 · Back / Forward between clean paths: tell the app, as a hash change would have.
   let last = location.href;
-  window.addEventListener('popstate', () => { const old = last; last = location.href; fireRouteChange(old); });
-  window.addEventListener('hashchange', () => { last = location.href; });
+  window.addEventListener('popstate', () => {
+    // A fragment navigation already emits a native hashchange.
+    if (new URL(last).hash !== location.hash) return;
+    const old = last;
+    last = location.href;
+    fireRouteChange(old);
+  });
+  window.addEventListener('hashchange', () => {
+    // Old controls can still set location.hash after the app has loaded.
+    if (isHashRoute(location.hash)) history.replaceState(history.state, '', toClean(BASE, location.hash));
+    last = location.href;
+  });
 
   // 4 · Links: show clean addresses, and follow in-app ones without a reload.
   const fix = (a) => {
