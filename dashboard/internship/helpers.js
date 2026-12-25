@@ -29,6 +29,8 @@ export function validateApplication(values) {
   if (values.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) errors.email = 'Enter a valid email address.';
   if (values.url && !validWebUrl(values.url)) errors.url = 'Enter a complete URL starting with https://.';
   if (values.hours && (!Number.isFinite(Number(values.hours)) || Number(values.hours) < 1)) errors.hours = 'Enter at least one hour per week.';
+  else if (Number(values.hours) > 168) errors.hours = 'A week has 168 hours. Enter a smaller number.';
+  if (values.name && String(values.name).trim().length < 2) errors.name = 'Enter your full name.';
   const whyLength = String(values.why ?? '').trim().length;
   if (whyLength && whyLength < 50) errors.why = 'Please write at least 50 characters.';
   if (whyLength > 600) errors.why = 'Keep this answer to 600 characters or fewer.';
@@ -36,15 +38,56 @@ export function validateApplication(values) {
   return errors;
 }
 
-function validWebUrl(value) {
-  try { const url = new URL(value); return ['http:', 'https:'].includes(url.protocol) && Boolean(url.hostname.includes('.')); }
+export function validWebUrl(value) {
+  try { const url = new URL(value); return ['http:', 'https:'].includes(url.protocol) && url.hostname.includes('.') && !url.username; }
   catch { return false; }
 }
 
-export function applicationNextSteps(timeline = []) {
-  const steps = timeline.filter((step) => step?.title && step.title.toLowerCase() !== 'apply');
-  return steps.slice(0, 3).map(({ title, date }) => ({
-    title,
-    ...(isConfigured(date) ? { date } : {}),
-  }));
+export const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+
+export function formatDate(value) {
+  if (!value) return '—';
+  const date = new Date(/^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T00:00:00` : value);
+  return Number.isNaN(date.getTime()) ? '—' : new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(date);
 }
+
+// Cohort details an admin can edit from the portal. Everything else stays in data.js.
+export const PROGRAM_TEXT = { cohort: 120, duration: 120, mode: 120, location: 160, stipend: 120, hoursPerWeek: 60, contactEmail: 254 };
+const PROGRAM_DATES = ['deadline', 'startDate'];
+const OUTCOMES = ['certificate', 'mentorFeedback', 'portfolioProject', 'recommendation'];
+
+/** Validates editable cohort details. Placeholders and unknown keys are dropped. */
+export function cleanProgram(input = {}) {
+  const errors = {}, program = { open: input.open === true };
+  for (const [key, max] of Object.entries(PROGRAM_TEXT)) {
+    const raw = key === 'contactEmail' ? input.contactEmail ?? input.contact?.email : input[key];
+    const value = isConfigured(raw) ? raw.replace(/[\u0000-\u001f\u007f]/g, ' ').trim() : '';
+    if (value.length > max) errors[key] = `Keep this under ${max} characters.`;
+    program[key] = value.slice(0, max);
+  }
+  if (program.contactEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(program.contactEmail)) errors.contactEmail = 'Enter a valid contact email address.';
+  for (const key of PROGRAM_DATES) {
+    const value = isConfigured(input[key]) ? input[key].trim() : '';
+    const real = /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value)) && new Date(`${value}T00:00:00Z`).toISOString().startsWith(value);
+    if (value && !real) errors[key] = 'Enter a real date.';
+    program[key] = real ? value : '';
+  }
+  program.eligibility = (Array.isArray(input.eligibility) ? input.eligibility : []).filter(isConfigured).map((item) => item.trim().slice(0, 240)).slice(0, 12);
+  program.outcomes = Object.fromEntries(OUTCOMES.map((key) => [key, input.outcomes?.[key] === true]));
+  return { program, errors };
+}
+
+/** Saved settings win over the defaults in data.js. */
+export function mergeProgram(base, saved) {
+  if (!saved) return base;
+  const { contactEmail, ...rest } = saved;
+  return { ...base, ...rest, contact: { ...base.contact, email: contactEmail || '' } };
+}
+
+// The candidate journey, shared by the applicant workspace, the admin portal and the public page.
+export const STAGES = [
+  ['assessment_pending', 'Screening test'], ['assessment_passed', 'Under review'], ['assessment_failed', 'Not passed'],
+  ['interview', 'Interview'], ['offer', 'Offer'], ['learning', 'Learning'], ['projects', 'Projects'],
+  ['certification', 'Final review'], ['completed', 'Completed'], ['rejected', 'Not selected'],
+];
+export const stageLabel = (value) => STAGES.find(([id]) => id === value)?.[1] || value || 'New';

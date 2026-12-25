@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { applicationNextSteps, deadlineStatus, enabledRoles, isConfigured, validateApplication } from '../internship/helpers.js';
-import { applicationStatusRequestHref, createApplicationReference, FORM_SUBMIT_ENDPOINT, formSubmitPayload, renderApplication } from '../internship/application.js';
+import { deadlineStatus, enabledRoles, isConfigured, validateApplication } from '../internship/helpers.js';
+import { renderApplication } from '../internship/application.js';
 
 test('configuration values hide empty and owner TODO placeholders', () => {
   assert.equal(isConfigured(''), false);
@@ -18,63 +18,25 @@ test('deadline status handles absent, future, today and past dates', () => {
   assert.equal(deadlineStatus('2026-12-11', now).state, 'closed');
 });
 
-test('post-application next steps come from the configured timeline and omit Apply', () => {
-  assert.deepEqual(applicationNextSteps([
-    { title: 'Apply', date: '' },
-    { title: 'Screening task', date: 'Within 5 days' },
-    { title: 'Interview', date: '' },
-    { title: 'Offer decision', date: 'Week 2' },
-    { title: 'Onboarding', date: 'Week 3' },
-  ]), [
-    { title: 'Screening task', date: 'Within 5 days' },
-    { title: 'Interview' },
-    { title: 'Offer decision', date: 'Week 2' },
-  ]);
-});
-
 test('closed applications show a contact path when configured and never collect applicant data', () => {
   const html = renderApplication({ internship: { open: false, contact: { email: 'team@example.com' } }, roles: [] });
   assert.match(html, /Applications closed/);
-  assert.match(html, /Get notified about the next cohort/);
+  assert.match(html, /Ask about the next cohort/);
   assert.match(html, /mailto:team@example.com/);
   assert.doesNotMatch(html, /<form|<input/);
   const withoutContact = renderApplication({ internship: { open: false, contact: {} }, roles: [] });
-  assert.match(withoutContact, /contact for next-cohort updates will be published/);
+  assert.doesNotMatch(withoutContact, /mailto:/);
 });
 
-test('application form submits through FormSubmit and makes the external email handling clear', () => {
-  const html = renderApplication({ internship: { open: true, contact: {}, apply: {} }, roles: [] });
+test('application form names the email recipient, explains the draft, and provides spam trap', () => {
+  const html = renderApplication({ internship: { open: true, contact: {}, apply: {} }, roles: [], destinationReady: false });
   assert.match(html, /id="internship-form"/);
   assert.doesNotMatch(html, /<fieldset disabled/);
-  assert.match(html, /action="https:\/\/formsubmit\.co\/orivianlabs\.tech@gmail\.com"/);
+  assert.match(html, /orivianlabs\.tech@gmail\.com/);
   assert.match(html, /name="_honey"/);
-  assert.match(html, /share my application with FormSubmit/);
-  assert.match(html, /retains submissions for 30 days/);
-  assert.match(html, /Your draft is stored in this browser/);
-  assert.equal(FORM_SUBMIT_ENDPOINT, 'https://formsubmit.co/ajax/orivianlabs.tech@gmail.com');
-});
-
-test('FormSubmit payload contains the application fields and reply-to without secrets', () => {
-  const referenceId = createApplicationReference(new Date('2026-12-13T10:00:00Z'), 'abcd-1234-ef56-7890');
-  assert.equal(referenceId, 'OC-20261213-ABCD1234EF567890');
-  const payload = formSubmitPayload({
-    name: 'Sam Example', email: 'sam@example.com', phone: '', college: 'Example College',
-    degreeYear: 'BSc, year 3', city: 'Pune', hours: '8', url: '', why: 'A practical motivation statement.',
-    completedCourses: ['lx'],
-  }, { title: 'DevOps Engineering' }, referenceId);
-  assert.equal(payload.reference_id, referenceId);
-  assert.match(payload._subject, new RegExp(referenceId));
-  assert.equal(payload.name, 'Sam Example');
-  assert.equal(payload.email, 'sam@example.com');
-  assert.equal(payload._replyto, 'sam@example.com');
-  assert.equal(payload.internship_role, 'DevOps Engineering');
-  assert.equal(payload.phone, 'Not provided');
-  assert.equal(payload.completed_courses, 'Linux');
-  assert.equal(payload._honey, '');
-  assert.equal(payload._template, 'table');
-  assert.doesNotMatch(JSON.stringify(payload), /api[_-]?key|resend/i);
-  assert.match(decodeURIComponent(applicationStatusRequestHref(referenceId)), /Internship application status/);
-  assert.match(decodeURIComponent(applicationStatusRequestHref(referenceId)), /Reference ID: OC-20261213-ABCD1234/);
+  assert.match(html, /saved as a draft in this browser/);
+  assert.match(renderApplication({ internship: { open: true, contact: {} }, roles: [], serviceReady: false }), /can’t accept applications/);
+  assert.doesNotMatch(html, /LearnHub database/i);
 });
 
 test('application validation covers required values, contact formats, hours and consent', () => {

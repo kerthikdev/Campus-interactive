@@ -16,6 +16,10 @@
   ],
   "rewrites": [
     {
+      "source": "/api/internship/:path+",
+      "destination": "/api/internship?path=:path+"
+    },
+    {
       "source": "/tracks",
       "destination": "/index.html"
     },

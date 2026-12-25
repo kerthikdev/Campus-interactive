@@ -1,5 +1,6 @@
-// Edit this file before opening internship applications. Empty/TODO values are
-// intentionally omitted from the page; no cohort facts are assumed here.
+// Defaults for the internship portal. Cohort details (dates, mode, stipend, eligibility…) are
+// edited in the admin portal under "Programme"; saved values replace the ones here.
+// Empty/TODO values are left off the page; no cohort facts are assumed.
 export const INTERNSHIP = {
   programName: 'Orivian Campus Internship',
   schemaDescription: '', // Add a confirmed public description before enabling structured data.
@@ -57,25 +58,27 @@ export const INTERNSHIP = {
       prerequisites: ['sd'],
     },
   ],
+  // How a candidate moves through the portal. These match the stages in the admin portal.
   timeline: [
-    { title: 'Apply', date: '' },
-    { title: 'Short screening task', date: 'TODO_OWNER: timing' },
-    { title: 'Interview', date: 'TODO_OWNER: timing' },
-    { title: 'Offer decision', date: 'TODO_OWNER: timing' },
-    { title: 'Onboarding', date: 'TODO_OWNER: timing' },
-    { title: 'Weekly mentor reviews', date: '' },
-    { title: 'Final project demo', date: 'TODO_OWNER: timing' },
-    { title: 'Certificate', date: '', requiresOutcome: 'certificate' },
+    { title: 'Apply', body: 'Choose a role and fill in one form. You get a reference ID straight away.' },
+    { title: 'Screening test', body: 'Ten questions: five shared, five for your role. 70% to pass, one attempt.' },
+    { title: 'Review', body: 'The internship team reads your application and test result.' },
+    { title: 'Interview', body: 'If you are shortlisted, details appear in My application.' },
+    { title: 'Offer', body: 'The team’s decision is posted to the same page.' },
+    { title: 'Learn', body: 'You are assigned campus courses that fit your role.' },
+    { title: 'Projects', body: 'Submit a link to your work and read the feedback on it.' },
+    { title: 'Final review', body: 'Your completed work is checked and your result is recorded.' },
   ],
   faqs: [
     { id: 'eligibility', q: 'Who can apply?' },
     { id: 'mode', q: 'Is the internship remote?' },
-    { id: 'experience', q: 'Do I need prior experience?' },
     { id: 'time', q: 'How much time does it take?' },
-    { id: 'outcomes', q: 'What will I get at the end?' },
+    { id: 'experience', q: 'How should I prepare?' },
+    { id: 'test', q: 'How does the screening test work?' },
     { id: 'response', q: 'How will I hear back?' },
+    { id: 'outcomes', q: 'What will I get at the end?' },
+    { id: 'lost', q: 'I lost my reference ID. What now?' },
   ],
-  apply: { method: '', email: '', formUrl: '' }, // method: 'email' or 'form'
   contact: { email: '' },
 };
 

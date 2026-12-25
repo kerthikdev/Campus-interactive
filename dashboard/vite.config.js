@@ -27,7 +27,7 @@ export default defineConfig({
   build: {
     outDir: '../site',
     emptyOutDir: false,
-    rollupOptions: { input: { dashboard: 'index.html', ot: 'ot/index.html', login: 'login.html', devopsTheory: 'devops-theory/index.html', internship: 'internship/index.html' } },
+    rollupOptions: { input: { dashboard: 'index.html', ot: 'ot/index.html', login: 'login.html', devopsTheory: 'devops-theory/index.html', internship: 'internship/index.html', internshipAdmin: 'internship/admin.html' } },
   },
   preview: { port: 4170, strictPort: true },
   server: {
