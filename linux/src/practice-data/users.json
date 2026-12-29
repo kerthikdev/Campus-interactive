@@ -6126,7 +6126,7 @@
       [
         "Choose the directory or file to inspect. Options control which details are shown.",
         "ls -a …\nid …",
-        "ls -a /home/build\nid build"
+        "sudo ls -a /home/build\nid build"
       ],
       [
         "Identify the lab object this goal refers to, then choose the su operation and inspect its exit status.",
@@ -6136,7 +6136,7 @@
     ],
     "expectedOutput": "This account is currently not available.",
     "verify": [
-      "ls -a /home/build",
+      "sudo ls -a /home/build",
       "id build"
     ],
     "commonMistake": null,
@@ -6237,7 +6237,7 @@
             "kind": "event",
             "commands": [
               {
-                "command": "ls -a /home/build",
+                "command": "sudo ls -a /home/build",
                 "code": 0,
                 "contains": ".profile"
               },
@@ -6270,7 +6270,7 @@
       "grep UID_MIN /etc/login.defs",
       "sudo groupadd builders",
       "sudo useradd -m -d /home/build -s /usr/sbin/nologin -G builders build",
-      "ls -a /home/build",
+      "sudo ls -a /home/build",
       "id build",
       "sudo su - build 2>&1"
     ],
@@ -7984,7 +7984,7 @@
     "commonMistake": {
       "command": "sudo chage -l mei",
       "code": 0,
-      "message": "Last password change\t\t: Nov 22, 2026\nAccount expires\t\t\t: never\nMinimum number of days between password change\t: 0\nMaximum number of days between password change\t: 99999",
+      "message": "Maximum number of days between password change\t: 99999",
       "unmetGoals": [
         "Set Mei’s password maximum age to 90 days."
       ]

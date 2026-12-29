@@ -5776,7 +5776,7 @@
     "level": "Beginner",
     "scenario": "Use the touch example from File metadata and timestamps to inspect or change the lab sandbox.",
     "goals": [
-      "Run the example with touch."
+      "Set the modification time of file.txt to 13 November 2026, 20:00 UTC."
     ],
     "steps": [
       {
@@ -5813,30 +5813,19 @@
           {
             "kind": "file",
             "path": "/home/alex/-t",
-            "fields": {
-              "type": "file",
-              "content": "",
-              "mode": "rw-r--r--",
-              "owner": "alex",
-              "group": "alex"
-            }
+            "absent": true
           },
           {
             "kind": "file",
             "path": "/home/alex/202611132000",
-            "fields": {
-              "type": "file",
-              "content": "",
-              "mode": "rw-r--r--",
-              "owner": "alex",
-              "group": "alex"
-            }
+            "absent": true
           },
           {
             "kind": "file",
             "path": "/home/alex/file.txt",
             "fields": {
               "type": "file",
+              "mtime": 1794600000000,
               "content": "",
               "mode": "rw-r--r--",
               "owner": "alex",

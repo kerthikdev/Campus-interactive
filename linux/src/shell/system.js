@@ -32,19 +32,71 @@ export function installSystemCommands({ S, fixtures, commands, node, path, seed,
   const findEndpoint = (address) => {
     try { return endpoints[new URL(address.includes('://') ? address : 'http://' + address).hostname]; } catch { return null; }
   };
+  const archiveMembers = (entries) => Object.entries(entries).flatMap(([name, entry]) => {
+    // Directory snapshots contain their descendants. List the individual
+    // member paths rather than exposing only the archive's top-level keys.
+    const clean = name.replace(/^\/+/, '').replace(/\/+$/, '') || '.';
+    return entry.type === 'dir' ?
+      [clean + '/', ...archiveMembers(Object.fromEntries(
+        Object.entries(entry.children).map(([child, value]) => [clean + '/' + child, value])
+      ))] : [clean];
+  });
   const removeNode = (name) => {
     const absolute = path(name);
     const split = absolute.lastIndexOf('/');
     const parent = node(absolute.slice(0, split) || '/');
     if (parent?.type === 'dir') delete parent.children[absolute.slice(split + 1)];
   };
-  const copy = (source, destination) => {
+  // The scoped -a/-i lesson models local file trees and rsync's size/time
+  // quick check. Preview and application walk the same plan. Existing
+  // destination members outside the source are preserved.
+  const copy = (source, destination, {dry=false, itemized=false} = {}) => {
     const entry = node(source);
-    if (!entry) return fail(`rsync: link_stat "${source}" failed: No such file or directory (2)`, 23);
-    const target = node(destination);
-    if (target?.type === 'dir' && source.endsWith('/') && entry.type === 'dir') Object.assign(target.children, structuredClone(entry.children));
-    else seed(target?.type === 'dir' ? path(destination) + '/' + path(source).split('/').at(-1) : path(destination), structuredClone(entry));
-    return ok();
+    if (!entry) return fail('rsync: source does not exist', 23);
+    const destinationNode = node(destination);
+    const changes = [];
+    const seconds = value => Math.floor(Number(value ?? 0) / 1000);
+    function sync(from, to, name) {
+      if (!to || from.type !== to.type) {
+        const kind = from.type === 'dir' ? 'cd' : from.type === 'link' ? 'cL' : '>f';
+        changes.push(kind + '+++++++++ ' + name + (from.type === 'dir' ? '/' : ''));
+        if (from.type === 'dir') {
+          for (const [child, value] of Object.entries(from.children).sort(([a],[b])=>a.localeCompare(b))) {
+            sync(value, null, name + '/' + child);
+          }
+        }
+        return dry ? to : structuredClone(from);
+      }
+      if (from.type === 'dir') {
+        // Update only matching source paths; keep extra destination members.
+        for (const [child, value] of Object.entries(from.children).sort(([a],[b])=>a.localeCompare(b))) {
+          const merged = sync(value, to.children[child], name ? name + '/' + child : child);
+          if (!dry) to.children[child] = merged;
+        }
+        return to;
+      }
+      const sizeChanged = (from.content ?? '').length !== (to.content ?? '').length;
+      const timeChanged = seconds(from.mtime) !== seconds(to.mtime);
+      const linkChanged = from.type === 'link' && from.targetPath !== to.targetPath;
+      const modeChanged = from.mode !== to.mode;
+      const transfer = from.type === 'file' && (sizeChanged || timeChanged);
+      if (transfer || linkChanged || modeChanged) {
+        const kind = from.type === 'link' ? 'cL' : transfer ? '>f' : '.f';
+        changes.push(kind + (linkChanged?'c':'.') + (sizeChanged?'s':'.') +
+          (timeChanged?'t':'.') + (modeChanged?'p':'.') + '..... ' + name);
+        return dry ? to : structuredClone(from);
+      }
+      return to;
+    }
+    if (destinationNode?.type === 'dir' && source.endsWith('/') && entry.type === 'dir') {
+      sync(entry, destinationNode, '');
+    } else {
+      const base = path(source).split('/').at(-1);
+      const target = destinationNode?.type === 'dir' ? path(destination) + '/' + base : path(destination);
+      const merged = sync(entry, node(target), base);
+      if (!dry) seed(target, merged);
+    }
+    return ok(itemized ? changes.join('\n') : dry ? 'sending incremental file list' : '');
   };
 
   Object.assign(commands, {
@@ -75,15 +127,26 @@ export function installSystemCommands({ S, fixtures, commands, node, path, seed,
       if (!endpoint) return fail(`curl: (6) Could not resolve host: ${address.replace(/^https?:\/\//, '').split('/')[0]}`, 6);
       if (endpoint.unit && !S.units[endpoint.unit]?.active) return fail(`curl: (7) Failed to connect to ${address} port 80`, 7);
       const headers = args.some((arg) => /^-[A-Za-z]*I/.test(arg) || arg === '--head');
-      if (endpoint.document) {
-        const document = node(endpoint.document);
+      // Existing fixtures retain their host-wide response. An opted-in
+      // fixture can model exact resources, their document/body and MIME.
+      const pathname = new URL(address.includes('://') ? address : 'http://' + address).pathname;
+      const selected = endpoint.paths ?
+        Object.hasOwn(endpoint.paths, pathname) ? endpoint.paths[pathname] : null : endpoint;
+      if (!selected) {
+        if (args.some(arg => /^-[A-Za-z]*f/.test(arg) || arg === '--fail')) return fail('curl: (22) The requested URL returned error: 404', 22);
+        return headers ? ok('HTTP/1.1 404 Not Found') : ok('404 Not Found');
+      }
+      const contentType = selected.contentType ?? endpoint.contentType ??
+        (selected.document ? 'text/html' : 'text/plain');
+      if (selected.document) {
+        const document = node(selected.document);
         if (document?.type !== 'file') return headers ? ok('HTTP/1.1 404 Not Found') :
           args.some((arg) => /^-[A-Za-z]*f/.test(arg) || arg === '--fail') ? fail('curl: (22) The requested URL returned error: 404', 22) : ok('404 Not Found');
         if (!document.mode.slice(6).includes('r') && document.owner !== 'www-data') return headers ? ok('HTTP/1.1 403 Forbidden') :
           args.some((arg) => /^-[A-Za-z]*f/.test(arg) || arg === '--fail') ? fail('curl: (22) The requested URL returned error: 403', 22) : ok('403 Forbidden');
-        return ok(headers ? 'HTTP/1.1 200 OK\nContent-Type: text/html' : document.content.trimEnd());
+        return ok(headers ? 'HTTP/1.1 200 OK\nContent-Type: ' + contentType : document.content.trimEnd());
       }
-      return ok(headers ? 'HTTP/1.1 200 OK\nContent-Type: text/plain' : endpoint.body);
+      return ok(headers ? 'HTTP/1.1 200 OK\nContent-Type: ' + contentType : selected.body);
     },
     crontab: ([arg], stdin) => {
       if (arg === '-l') return S.cron[S.user] == null ? fail(`no crontab for ${S.user}`) : ok(S.cron[S.user]);
@@ -139,11 +202,11 @@ export function installSystemCommands({ S, fixtures, commands, node, path, seed,
         if (!targets.length) return fail('tar: Cowardly refusing to create an empty archive', 2);
         S.archives[absolute] = Object.fromEntries(targets.map((target) => [target, structuredClone(locate(target))]));
         seed(absolute, { ...file('', 'rw-r--r--', S.user), ...(key.includes('z') && { compressed: true }) });
-        return ok(key.includes('v') ? targets.join('\n') : '');
+        return ok(key.includes('v') ? archiveMembers(S.archives[absolute]).join('\n') : '');
       }
       const archive = S.archives[absolute];
       if (!archive || !node(name)) return fail(`tar: ${name}: Cannot open: No such file or directory`, 2);
-      if (key.includes('t')) return ok(Object.keys(archive).join('\n'));
+      if (key.includes('t')) return ok(archiveMembers(archive).join('\n'));
       if (key.includes('x')) {
         const target = targets[0] === '-C' ? path(targets[1]) : S.cwd;
         if (node(target)?.type !== 'dir') return fail(`tar: ${target}: Cannot open: No such file or directory`, 2);
@@ -151,7 +214,7 @@ export function installSystemCommands({ S, fixtures, commands, node, path, seed,
           const safe = (target === '/' ? '' : target) + '/' + entryName.split('/').filter((part) => part && part !== '..' && part !== '.').join('/');
           seed(safe, structuredClone(entry));
         }
-        return ok(key.includes('v') ? Object.keys(archive).join('\n') : '');
+        return ok(key.includes('v') ? archiveMembers(archive).join('\n') : '');
       }
       return fail('tar: you must specify one of -c, -t, -x', 2);
     },
@@ -173,8 +236,9 @@ export function installSystemCommands({ S, fixtures, commands, node, path, seed,
     rsync: (args) => {
       const operands = args.filter((arg) => !arg.startsWith('-'));
       if (operands.length !== 2 || operands.some((item) => item.includes(':'))) return fail('rsync: expected two local paths in this simulation', 1);
-      if (args.includes('--dry-run') || args.some((arg) => /^-[A-Za-z]*n/.test(arg))) return node(operands[0]) ? ok('sending incremental file list') : fail('rsync: source does not exist', 23);
-      return copy(...operands);
+      const dry = args.includes('--dry-run') || args.some(arg => /^-[A-Za-z]*n/.test(arg));
+      const itemized = args.includes('--itemize-changes') || args.some(arg => /^-[A-Za-z]*i/.test(arg));
+      return copy(...operands, {dry,itemized});
     },
   });
 }

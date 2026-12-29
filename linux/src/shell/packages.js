@@ -124,7 +124,7 @@ export function installPackageCommands({ S, fixtures, commands, node, path, seed
     for (const name of installedNames()) unpack(name);
     if (!rpmHost) {
       const sources = '/etc/apt/sources.list.d/ubuntu.sources';
-      seed(sources, file('Types: deb\nURIs: http://archive.ubuntu.com/ubuntu/\nSuites: noble noble-updates\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n', 'rw-r--r--', 'root'));
+      seed(sources, file('Types: deb\nURIs: http://archive.ubuntu.com/ubuntu/\nSuites: noble noble-updates\nComponents: main\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n', 'rw-r--r--', 'root'));
       if (!node(aptCache)) seed(aptCache, dir({}, 'rwxr-xr-x', 'root'));
       for (const [name, version] of Object.entries(profile.cached ?? {})) seed(cacheFile(name, version), file('', 'rw-r--r--', 'root'));
     } else {
@@ -174,7 +174,7 @@ export function installPackageCommands({ S, fixtures, commands, node, path, seed
       if (!packageName.test(name) || !available() || !repo.has(name)) return unknown(name);
       if (version !== undefined && version !== candidate(name)) return fail(`E: Version '${version}' for '${name}' was not found`, 100);
     }
-    const targets = names.map((name) => name.split('=')[0]);
+    const targets = names.map((name) => name.split('=')[0]).filter(name=>!args.includes('--only-upgrade')||isConfigured(name));
     const plan = installPlan(targets);
     const newNames = plan.map(([name]) => name).filter((name) => !S.packages[name]);
     const extra = newNames.filter((name) => !targets.includes(name));
@@ -190,7 +190,7 @@ export function installPackageCommands({ S, fixtures, commands, node, path, seed
     return ok([...display, ...plan.map(([name, version]) => `Setting up ${name} (${version}) ...`)].join('\n'));
   }
 
-  function aptUpgrade(operation) {
+  function aptUpgrade(operation, simulate=false) {
     const removable = new Set();
     const pending = updates();
     const chosen = pending.filter((name) => {
@@ -203,12 +203,11 @@ export function installPackageCommands({ S, fixtures, commands, node, path, seed
     const plan = installPlan(chosen);
     const added = plan.filter(([name]) => !S.packages[name]).length;
     const held = pending.filter((name) => !chosen.includes(name));
-    removable.forEach((name) => uninstall(name));
-    applyPlan(plan, []);
+    if (!simulate) { removable.forEach((name) => uninstall(name)); applyPlan(plan, []); }
     return ok([
       ...(held.length ? ['The following packages have been kept back:', '  ' + held.join(' ')] : []),
       ...(removable.size ? ['The following packages will be REMOVED:', '  ' + [...removable].join(' ')] : []),
-      ...plan.map(([name, version]) => `Setting up ${name} (${version}) ...`),
+      ...plan.map(([name, version]) => simulate?'Inst '+name+' ('+version+')':`Setting up ${name} (${version}) ...`),
       aptSummary(chosen.length, added, removable.size, held.length),
     ].join('\n'));
   }
@@ -225,7 +224,8 @@ export function installPackageCommands({ S, fixtures, commands, node, path, seed
       const target = operation === 'update' ? '/var/lib/apt/lists/lock' : '/var/lib/dpkg/lock-frontend';
       return fail(`E: Could not get lock ${target}. It is held by process ${profile.lockPid} (apt)`, 100);
     }
-    if ((args.includes('-s') || args.includes('--simulate')) && operation !== 'install') return fail('E: Only install simulation is supported in this lab', 100);
+    const simulate=args.includes('-s')||args.includes('--simulate');
+    if(simulate && !['install','upgrade','full-upgrade','dist-upgrade','remove','purge','autoremove'].includes(operation)) return fail('E: This simulation requires a supported transaction',100);
     const [name] = names;
     switch (operation) {
       case 'update': {
@@ -267,13 +267,15 @@ export function installPackageCommands({ S, fixtures, commands, node, path, seed
         }
         return aptInstall(names, args);
       }
-      case 'upgrade': case 'full-upgrade': case 'dist-upgrade': return aptUpgrade(operation);
+      case 'upgrade': case 'full-upgrade': case 'dist-upgrade': return aptUpgrade(operation,simulate);
       case 'remove': case 'purge': case 'autoremove': {
         const targets = operation === 'autoremove' ? orphaned() : names;
         const invalid = targets.find((entry) => !repo.has(entry) && !S.packages[entry] && !S.packageStatus[entry]);
         if (invalid) return unknown(invalid);
         const purge = operation === 'purge' || args.includes('--purge');
         const present = includeDependents(targets).reverse().filter((entry) => S.packages[entry] || S.packageStatus[entry]);
+        if(present.some(name=>['bash','coreutils'].includes(name))) return fail('E: Removing essential system packages is outside this training lab.',100);
+        if(simulate) return ok([...(present.length?['The following packages will be REMOVED:','  '+present.join(' ')]:[]),...present.map(name=>'Remv '+name),aptSummary(0,0,present.length)].join('\n'));
         const removed = present.flatMap((entry) => {
           const version = S.packages[entry] ?? S.packageStatus[entry].version;
           return [
@@ -359,12 +361,15 @@ export function installPackageCommands({ S, fixtures, commands, node, path, seed
         if (S.user !== 'root') return fail('Error: This command has to be run with superuser privileges.');
         if (action === 'install' && !repo.has(name) || action === 'remove' && !S.packages[name]) return noMatch();
         if (action === 'remove') {
+          if(includeDependents([name]).some(entry=>['bash','coreutils'].includes(entry))) return fail('Removing protected system packages is outside this training lab.');
+          if(args.includes('--assumeno')) return {code:1,out:'Transaction Summary\nRemove: '+name+'\nOperation aborted.'};
           includeDependents([name]).reverse().forEach((entry) => uninstall(entry));
           orphaned().forEach((entry) => uninstall(entry));
           history.push(args.join(' '));
           return ok('Removed:\n  ' + name + '\nComplete!');
         }
         const plan = installPlan(action === 'upgrade' ? updates().filter((entry) => !name || entry === name) : [name]);
+        if(args.includes('--assumeno')) return {code:1,out:['Transaction Summary',...plan.map(([entry,version])=>'  '+rpmId(entry,version)),'Operation aborted.'].join('\n')};
         applyPlan(plan, action === 'upgrade' ? [] : [name]);
         if (!plan.length) return ok('Nothing to do.\nComplete!');
         history.push(args.join(' '));
@@ -374,13 +379,13 @@ export function installPackageCommands({ S, fixtures, commands, node, path, seed
     }
   }
 
-  function rpm([flag, name]) {
+  function rpm([flag, name,...extra]) {
     if (!rpmHost) return fail('rpm: command not found', 127);
     if (flag === '--version') return ok('RPM version 4.16.1.3');
     if (flag === '-qa') return ok(installedNames().map((entry) => rpmId(entry)).join('\n'));
     if (flag === '-qf') {
       const [owner] = owners(name);
-      return owner ? ok(rpmId(owner)) : fail(`file ${name} is not owned by any package`);
+      return owner ? ok(extra[0]==='--qf'&&extra[1]?.startsWith('%{NAME}')?owner:rpmId(owner)) : fail(`file ${name} is not owned by any package`);
     }
     if (flag === '-ivh') {
       if (S.user !== 'root') return fail('error: cannot open Packages database: Permission denied');
@@ -412,15 +417,27 @@ export function installPackageCommands({ S, fixtures, commands, node, path, seed
       return ok(selected.length ? 'Packages that will be upgraded: ' + selected.join(' ') : 'No packages found that can be upgraded unattended.');
     },
     apt, 'apt-get': apt, dpkg, dnf, rpm,
+    'dpkg-query': (args) => {
+      if(rpmHost) return fail('dpkg-query: command not found',127);
+      if(!args.includes('-W')) return fail('Usage: dpkg-query -W PACKAGE',2);
+      const name=args.find(arg=>!arg.startsWith('-'));
+      if(!name||!statusOf(name)) return fail('dpkg-query: no packages found matching '+(name??''),1);
+      const format=args.find(arg=>arg.startsWith('-f='))?.slice(3)??'${Package}\t${Version}\\n';
+      if(/\$\{(?!Version\}|Status\}|Package\})/.test(format)) return fail('Unsupported dpkg-query format',2);
+      const values={Version:S.packages[name]??S.packageStatus[name]?.version,Status:isConfigured(name)?'install ok installed':'deinstall ok config-files',Package:name};
+      return ok(format.replace(/\$\{(Version|Status|Package)\}/g,(_,key)=>values[key]??'').replace(/\\n/g,'\n').replace(/\\t/g,'\t').trimEnd());
+    },
     'apt-cache': ([action, name]) => {
       if (rpmHost) return fail('apt-cache: command not found', 127);
-      if (action !== 'policy' || !name) return fail('Usage: apt-cache policy PACKAGE', 100);
-      const version = available() && repo.has(name) ? candidate(name) : S.packages[name];
-      return ok(`${name}:\n  Installed: ${S.packages[name] ?? '(none)'}\n  Candidate: ${version ?? '(none)'}`);
+      if (action==='depends' && name && repo.has(name) && available()) return ok([name,...needs(name).map(dep=>'  Depends: '+dep)].join('\n'));
+      if (action !== 'policy' || !name) return fail('Usage: apt-cache policy PACKAGE; or apt-cache depends PACKAGE', 100);
+      const installed=S.packages[name], version=available() && repo.has(name)?candidate(name):installed;
+      return ok([name+':','  Installed: '+(installed??'(none)'),'  Candidate: '+(version??'(none)'),...(available()&&repo.has(name)?['  Version table:','     '+repoVersion(name)+' 500','       500 http://archive.ubuntu.com/ubuntu noble/main '+arch(name)+' Packages']:[]),...(installed?[' *** '+installed+' 100','       100 /var/lib/dpkg/status']:[])].join('\n'));
     },
     'apt-mark': ([action, name]) => {
       if (rpmHost) return fail('apt-mark: command not found', 127);
       if (action === 'showhold') return ok(Object.keys(S.packageHolds).join('\n'));
+      if (action === 'showauto') return ok([...automatic].filter(isConfigured).sort().join('\n'));
       if (!['hold', 'unhold'].includes(action) || !isConfigured(name)) return fail('E: Expected hold or unhold and an installed package', 100);
       if (S.user !== 'root') return lock('/var/lib/dpkg/lock-frontend');
       if (action === 'hold') S.packageHolds[name] = true;

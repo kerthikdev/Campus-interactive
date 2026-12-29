@@ -185,3 +185,61 @@ test('job controls foreground, suspend and resume a nohup job without losing its
   assert.equal(shell.run('kill %1').code, 0);
   assert.equal(shell.run('jobs').out, '');
 });
+
+test('virtual tar lists recursive snapshot members and restores the captured content',()=>{
+ const shell=createShell({fixtures:{files:{
+  '/home/alex/source/report.txt':'report\n',
+  '/home/alex/source/nested/notes.txt':'notes\n',
+  '/home/alex/restored':[null,'alex','rwxr-xr-x'],
+ }}});
+ assert.equal(shell.run('tar -cf source.tar source/').code,0);
+ const names=shell.run('tar -tf source.tar').out.split('\n');
+ assert.ok(names.includes('source/'));
+ assert.ok(names.includes('source/report.txt'));
+ assert.ok(names.includes('source/nested/'));
+ assert.ok(names.includes('source/nested/notes.txt'));
+ shell.run('echo changed > source/report.txt');
+ assert.equal(shell.run('tar -xf source.tar -C restored').code,0);
+ assert.equal(shell.inspect('restored/source/report.txt').content,'report\n');
+ assert.equal(shell.inspect('restored/source/nested/notes.txt').content,'notes\n');
+});
+test('rsync itemized dry-run preserves destination, matches apply, and repeat is unchanged',()=>{
+ const shell=createShell({fixtures:{files:{
+  '/home/alex/source/a.txt':'alpha\n',
+  '/home/alex/source/nested/b.txt':'beta\n',
+  '/home/alex/mirror/nested/keep.txt':'keep\n',
+ }}});
+ const preview=shell.run('rsync -ani source/ mirror/');
+ assert.equal(preview.code,0);
+ assert.match(preview.out,/>f\+{9} a\.txt/);
+ assert.match(preview.out,/>f\+{9} nested\/b\.txt/);
+ assert.equal(shell.inspect('mirror/a.txt'),null);
+ assert.equal(shell.inspect('mirror/nested/b.txt'),null);
+ assert.equal(shell.run('rsync -ai source/ mirror/').out,preview.out);
+ assert.equal(shell.inspect('mirror/a.txt').content,'alpha\n');
+ assert.equal(shell.inspect('mirror/nested/b.txt').content,'beta\n');
+ assert.equal(shell.inspect('mirror/nested/keep.txt').content,'keep\n');
+ assert.equal(shell.run('rsync -ani source/ mirror/').out,'');
+});
+test('opt-in virtual endpoint paths return resource content and MIME, while legacy hosts stay host-wide',()=>{
+ const shell=createShell({fixtures:{
+  endpoints:{
+   'campus.test':{address:'192.0.2.20',paths:{
+    '/bulletin.pdf':{body:'PDF fixture',contentType:'application/pdf'},
+    '/':{body:'Home'},
+   }},
+   'legacy.test':{address:'192.0.2.21',body:'legacy'},
+   'default-mime.test':{address:'192.0.2.22',contentType:'application/json',paths:{'/health':{body:'{}'}}},
+  },
+ }});
+ assert.equal(shell.run('curl -I http://campus.test/bulletin.pdf').out,
+  'HTTP/1.1 200 OK\nContent-Type: application/pdf');
+ assert.equal(shell.run('curl http://campus.test/bulletin.pdf').out,'PDF fixture');
+ assert.equal(shell.run('curl -I http://campus.test/').out,'HTTP/1.1 200 OK\nContent-Type: text/plain');
+ assert.equal(shell.run('curl -I http://campus.test/missing').out,'HTTP/1.1 404 Not Found');
+ assert.equal(shell.run('curl -f http://campus.test/missing').code,22);
+ assert.equal(shell.run('curl -I http://legacy.test/anything').out,'HTTP/1.1 200 OK\nContent-Type: text/plain');
+ assert.equal(shell.run('curl http://legacy.test/anything').out,'legacy');
+ assert.equal(shell.run('curl -I http://default-mime.test/health').out,
+  'HTTP/1.1 200 OK\nContent-Type: application/json');
+});

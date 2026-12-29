@@ -36,6 +36,7 @@ export function installDiskCommands({ S, fixtures, commands, node, path, seed, d
   S.blockDisks = Object.assign(Object.create(null), structuredClone(fixtures.blockDisks));
   if (!fixtures.blockDisks) return;
   const disks = S.blockDisks;
+  let mountedUsage;
   S.partitionRefresh = Object.create(null);
   S.udevPending = [];
   const list = () => Object.entries(disks);
@@ -109,6 +110,7 @@ export function installDiskCommands({ S, fixtures, commands, node, path, seed, d
         selected.some((device) => device.disk === disk && !device.part);
       const branch = nested ? number === rows(disk).at(-1)[0] ? '└─' : '├─' : '';
       const fs = part?.fs;
+      const usage = mountedUsage && part?.mount ? mountedUsage(part.mount) : null;
       const values = {
         NAME: branch + (flags.has('p') ? diskPath(name) : name),
         'MAJ:MIN': `${disk.major ?? 8}:${minor}`, RM: disk.removable ? 1 : 0,
@@ -116,7 +118,7 @@ export function installDiskCommands({ S, fixtures, commands, node, path, seed, d
           diskSize(part ? part.end - part.start + 1 : disk.sectors), RO: disk.readOnly ? 1 : 0,
         TYPE: part ? 'part' : 'disk', MOUNTPOINTS: part?.mount, MOUNTPOINT: part?.mount,
         FSTYPE: fs?.type, FSVER: fs?.version, LABEL: fs?.label, UUID: fs?.uuid,
-        FSAVAIL: fs?.available, 'FSUSE%': fs?.use, PARTUUID: part && partId(disk, number, part),
+        FSAVAIL: usage?.available ?? fs?.available, 'FSUSE%': usage?.use ?? fs?.use, PARTUUID: part && partId(disk, number, part),
         PARTLABEL: part?.label, PTTYPE: disk.table,
       };
       return columns.map((column) => values[column]);
@@ -395,5 +397,5 @@ export function installDiskCommands({ S, fixtures, commands, node, path, seed, d
         (entry.part?.fs ? '\nID_FS_TYPE=' + entry.part.fs.type + '\nID_FS_UUID=' + entry.part.fs.uuid : ''));
     },
   });
-  return { syncDeviceFiles, current };
+  return { syncDeviceFiles, current, setUsageProvider(provider) { mountedUsage = provider; } };
 }

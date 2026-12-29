@@ -108,3 +108,13 @@ test('a preview preserves the package database and autoclean drops only obsolete
   assert.equal(shell.run('ls /var/cache/apt/archives').out, '');
   assert.equal(shell.run('which nginx').out, '/usr/sbin/nginx');
 });
+
+test('APT upgrade and removal previews preserve installed state',()=>{
+ const shell=ubuntu({packageManager:{index:true},packages:{curl:'8.5.0-2ubuntu10',nginx:'1.24.0-2ubuntu7','nginx-common':'1.24.0-2ubuntu7'}});
+ assert.match(shell.run('apt-get -s upgrade').out,/Inst curl/);
+ assert.equal(shell.state.packages.curl,'8.5.0-2ubuntu10');
+ assert.match(shell.run('apt-get -s remove nginx').out,/Remv nginx/);
+ assert.equal(shell.state.packages.nginx,'1.24.0-2ubuntu7');
+ assert.notEqual(shell.run('sudo apt remove -y bash').code,0);
+ assert.ok(shell.state.packages.bash);
+});

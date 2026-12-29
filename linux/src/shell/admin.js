@@ -42,7 +42,7 @@ const toTable = (entries) => Object.assign(Object.create(null), entries);
 const pathBase = (name) => name.slice(name.lastIndexOf('/') + 1);
 
 export function installPracticeCommands(context) {
-  const { S, fixtures, commands, path, node, lookup, dir, file, ok, fail, applyMode, canWrite, inode, linkCount } = context;
+  const { S, fixtures, commands, path, node, lookup, dir, file, ok, fail, applyMode, canWrite, canTraverse, inode, linkCount, uidOf, gidOf, displayOwner, displayGroup, owns } = context;
   S.user = fixtures.user ?? 'alex';
   S.timezone = fixtures.timezone ?? 'UTC';
   S.ntpEnabled = Boolean(fixtures.ntpEnabled);
@@ -51,6 +51,7 @@ export function installPracticeCommands(context) {
   S.guided = Object.create(null);
   S.devices = Object.create(null);
   S.umask = 0o022;
+  S.passwordDays=Object.create(null);
   S.accounts = toTable({
     root: { uid: 0, group: 'root', groups: [], home: '/root', shell: '/bin/bash' },
     alex: { uid: 1000, group: 'alex', groups: ['sudo'], home: '/home/alex', shell: '/bin/bash', comment: 'Alex', password: true },
@@ -102,7 +103,7 @@ export function installPracticeCommands(context) {
   const passwordStatus = (a) => a.locked || !a.password ? 'L' : 'P';
   const shadowLine = (name, a) => {
     const password = a.password ? '$simulated$' : '';
-    return [name, a.locked || !password ? '!' + password : password, a.expired ? 0 : 20780, a.min ?? 0, a.max ?? 99999, a.warn ?? 7, a.inactive ?? '', a.expires ?? '', ''].join(':');
+    return [name, a.locked || !password ? '!' + password : password, a.expired ? 0 : (S.passwordDays[name]??a.lastPasswordDay??passwordDay), a.min ?? 0, a.max ?? 99999, a.warn ?? 7, a.inactive ?? '', dateDays(a.expires) ?? '', ''].join(':');
   };
   function sync() {
     const sources = {
@@ -129,12 +130,31 @@ export function installPracticeCommands(context) {
     if (result.code === 0) sync();
     return result;
   };
+  const invokingUsers=[];
   const temporaryUser = (name, callback) => {
     const previous = S.user;
     const groups = S.sessionGroups;
+    invokingUsers.push(previous);
     updateIdentity(name);
-    try { return callback(); } finally { updateIdentity(previous); S.sessionGroups = groups; }
+    try { return callback(); } finally { invokingUsers.pop(); updateIdentity(previous); S.sessionGroups = groups; }
   };
+  const walkFiles=(callback,entry=S.fs,absolute='/')=>{
+    callback(entry,absolute);
+    for(const [key,child] of Object.entries(entry.children??{})) walkFiles(callback,child,absolute.replace(/\/$/,'')+'/'+key);
+  };
+  const orphanGroup=(name)=>{
+    const gid=S.groups[name];
+    walkFiles(entry=>{if((entry.group??entry.owner)===name) entry.group=String(gid);});
+  };
+  const activeUser=name=>invokingUsers.includes(name)||S.previousUser===name||S.user===name;
+  const dateDays=value=>{
+    if(value===undefined||value===null||value===''||value==='-1') return null;
+    if(/^\d+$/.test(String(value))) return Number(value);
+    const date=Date.parse(value+'T00:00:00Z'); return Number.isNaN(date)?null:Math.floor(date/86400000);
+  };
+  const formatDay=value=> value===null?'never':new Date(value*86400000).toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'2-digit',year:'numeric'});
+  const labToday=Math.floor(Date.parse('2026-11-25T00:00:00Z')/86400000);
+  const passwordDay=Math.floor(Date.parse('2026-11-22T00:00:00Z')/86400000);
   const runAs = (name, argv, stdin) => {
     if (!S.accounts[name]) return missing('sudo', name);
     const [command, ...args] = argv;
@@ -158,7 +178,7 @@ export function installPracticeCommands(context) {
       const entry = node(target);
       if (!entry) return fail(`${cmd}: cannot access '${target}': No such file or directory`);
       const own = S.accounts[S.user];
-      if (S.user !== 'root' && (entry.owner !== S.user || name || ![own.group, ...own.groups].includes(group))) {
+      if (!canTraverse(path(target)) || S.user !== 'root' && (!owns(entry) || name || !S.sessionGroups.includes(group))) {
         return fail(`${cmd}: changing ownership of '${target}': Operation not permitted`);
       }
       change(entry);
@@ -218,21 +238,23 @@ export function installPracticeCommands(context) {
       if (!a) return fail(`id: ‘${name}’: no such user`);
       const gs = args.some((arg) => !arg.startsWith('-')) ? [a.group, ...a.groups] : S.sessionGroups;
       const group = gs[0];
-      if (args.includes('-un')) return ok(name);
-      if (args.includes('-gn')) return ok(group);
-      if (args.includes('-u')) return ok(String(a.uid));
-      if (args.includes('-g')) return ok(String(S.groups[group]));
-      if (args.includes('-Gn')) return ok(gs.join(' '));
-      return ok(`uid=${a.uid}(${name}) gid=${S.groups[group]}(${group}) groups=${gs.map((g) => `${S.groups[g]}(${g})`).join(',')}`);
+      const flags=new Set(args.filter(arg=>arg.startsWith('-')).flatMap(arg=>[...arg.slice(1)]));
+      if([...flags].some(flag=>!'ugGn'.includes(flag))) return fail('id: unsupported option',2);
+      if(flags.has('u')) return ok(flags.has('n')?name:String(a.uid));
+      if(flags.has('g')) return ok(flags.has('n')?displayGroup(group):String(gidOf(group)));
+      if(flags.has('G')) return ok(gs.map(g=>flags.has('n')?displayGroup(g):String(gidOf(g))).join(' '));
+      if(flags.has('n')) return fail('id: cannot print only names in default format',2);
+      return ok(`uid=${a.uid}(${name}) gid=${gidOf(group)}(${displayGroup(group)}) groups=${gs.map(g=>`${gidOf(g)}(${displayGroup(g)})`).join(',')}`);
     },
     groups: ([name]) => {
       const a = S.accounts[name ?? S.user];
       return a ? ok((name ? name + ' : ' + [a.group, ...a.groups].join(' ') : S.sessionGroups.join(' '))) : fail(`groups: ‘${name}’: no such user`);
     },
     getent: ([db, key]) => {
-      const table = db === 'passwd' ? S.accounts : db === 'group' ? S.groups : null;
+      if(db==='shadow'&&S.user!=='root')return fail('',2);
+      const table = db === 'passwd'||db==='shadow' ? S.accounts : db === 'group' ? S.groups : null;
       if (!table) return fail(`Unknown database: ${db}`);
-      const format = db === 'passwd' ? passwdLine : groupLine;
+      const format = db === 'passwd' ? passwdLine : db==='shadow'?shadowLine:groupLine;
       if (key == null) return ok(Object.entries(table).map(([name, item]) => format(name, item)).join('\n'));
       const found = Object.hasOwn(table, key) ? key : Object.keys(table).find((name) => String(table[name]?.uid ?? table[name]) === key);
       return found ? ok(format(found, table[found])) : fail('', 2);
@@ -291,6 +313,7 @@ export function installPracticeCommands(context) {
       const groups = o.G == null ? null : o.G ? o.G.split(',') : [];
       for (const g of groups ?? []) if (S.groups[g] == null) return missing('usermod', g, 'group');
       if (o.l && (!accountName.test(o.l) || S.accounts[o.l])) return fail(`usermod: user '${o.l}' already exists or is invalid`, 9);
+      if ((o.l||o.u||o.d&&o.m)&&activeUser(name)) return fail(`usermod: user ${name} is currently used by an active session`,8);
       if (o.u && Object.values(S.accounts).some((account) => account !== a && account.uid === Number(o.u))) return fail(`usermod: UID '${o.u}' already exists`, 4);
       if (o.d) {
         const previous = lookup(S.fs, a.home);
@@ -306,10 +329,20 @@ export function installPracticeCommands(context) {
       if (o.s) a.shell = o.s;
       if (o.c != null) a.comment = o.c;
       if (o.e != null) a.expires = o.e;
-      if (o.u) a.uid = Number(o.u);
+      if (o.u && Number(o.u)!==a.uid) {
+        const old=a.uid; walkFiles((entry,absolute)=>{
+          if(entry.owner===name && absolute!==a.home && !absolute.startsWith(a.home+'/')) {
+            entry.group??=name; entry.owner=String(old);
+          }
+        }); a.uid=Number(o.u);
+      }
       if (o.L) a.locked = true;
       if (o.U) a.locked = false;
-      if (o.l) { S.accounts[o.l] = a; delete S.accounts[name]; }
+      if (o.l) {
+        walkFiles(entry=>{if(entry.owner===name){entry.group??=name;entry.owner=o.l;}});
+        S.accounts[o.l] = a; delete S.accounts[name];
+        if(S.passwordDays[name]!==undefined){S.passwordDays[o.l]=S.passwordDays[name];delete S.passwordDays[name];}
+      }
       return ok();
     }),
     userdel: rootOnly('userdel', (args) => {
@@ -317,12 +350,16 @@ export function installPracticeCommands(context) {
       if (!o) return fail('userdel: invalid option', 2);
       const a = S.accounts[name];
       if (!a) return missing('userdel', name);
-      if (a.uid === 0 || name === 'alex') return fail(`userdel: user ${name} is currently used by the simulation`, 8);
+      if (a.uid === 0 || name === 'alex'||activeUser(name)) return fail(`userdel: user ${name} is currently used by the simulation`, 8);
       const active = Object.entries(S.processes).find(([, process]) => process.user === name);
       if (active) return fail(`userdel: user ${name} is currently used by process ${active[0]}`, 8);
       if (o.r) delete lookup(S.fs, a.home.replace(/\/[^/]+$/, ''))?.children[pathBase(a.home)];
-      delete S.accounts[name];
-      if (a.group === name && !Object.values(S.accounts).some((entry) => entry.group === name)) delete S.groups[name];
+      walkFiles(entry=>{if(entry.owner===name){entry.group??=name;entry.owner=String(a.uid);}});
+      delete S.accounts[name];delete S.passwordDays[name];
+      if (a.group === name && !Object.values(S.accounts).some((entry) => entry.group === name)) {
+        orphanGroup(name); delete S.groups[name];
+        for(const a of Object.values(S.accounts)) a.groups=a.groups.filter(g=>g!==name);
+      }
       return ok();
     }),
     groupadd: rootOnly('groupadd', (args) => {
@@ -342,8 +379,16 @@ export function installPracticeCommands(context) {
       if (S.groups[name] == null) return missing('groupmod', name, 'group');
       if (o.n && S.groups[o.n] != null) return fail(`groupmod: group '${o.n}' already exists`, 9);
       if (o.g && !o.o && Object.values(S.groups).includes(Number(o.g))) return fail(`groupmod: GID '${o.g}' already exists`, 4);
-      if (o.g) S.groups[name] = Number(o.g);
+      if (o.g && Number(o.g)!==S.groups[name]) {orphanGroup(name); S.groups[name]=Number(o.g);}
       if (o.n) {
+        // Virtual files store a name. A rename preserves their numeric group owner.
+        function renameGroup(entry) {
+          if (entry.group === name) entry.group = o.n;
+          if (entry.type === 'dir') Object.values(entry.children).forEach(renameGroup);
+        }
+        renameGroup(S.fs);
+        S.sessionGroups = S.sessionGroups.map(g => g === name ? o.n : g);
+        if (S.previousSession) S.previousSession.groups = S.previousSession.groups.map(g => g === name ? o.n : g);
         S.groups[o.n] = S.groups[name];
         delete S.groups[name];
         for (const a of Object.values(S.accounts)) {
@@ -357,7 +402,7 @@ export function installPracticeCommands(context) {
       if (S.groups[name] == null) return missing('groupdel', name, 'group');
       const primary = Object.keys(S.accounts).find((n) => S.accounts[n].group === name);
       if (primary) return fail(`groupdel: cannot remove the primary group of user '${primary}'`, 8);
-      delete S.groups[name];
+      orphanGroup(name); delete S.groups[name];
       for (const a of Object.values(S.accounts)) a.groups = a.groups.filter((g) => g !== name);
       return ok();
     }),
@@ -376,13 +421,13 @@ export function installPracticeCommands(context) {
       const a = S.accounts[name];
       if (!a) return missing('passwd', name);
       if (name !== S.user && S.user !== 'root' || (o.l || o.u || o.e) && S.user !== 'root') return fail('passwd: Permission denied.');
-      if (o.S) return ok(`${name} ${passwordStatus(a)} ${a.expired ? '01/01/1970' : '11/22/2026'} ${a.min ?? 0} ${a.max ?? 99999} ${a.warn ?? 7} ${a.inactive ?? -1}`);
+      if (o.S) return ok(`${name} ${passwordStatus(a)} ${a.expired ? '01/01/1970' : new Date((S.passwordDays[name]??a.lastPasswordDay??passwordDay)*86400000).toISOString().slice(0,10)} ${a.min ?? 0} ${a.max ?? 99999} ${a.warn ?? 7} ${a.inactive ?? -1}`);
       if (o.l) a.locked = true;
       else if (o.u) {
         if (!a.password) return fail('passwd: unlocking the password would result in a passwordless account.');
         a.locked = false;
       } else if (o.e) a.expired = true;
-      else { a.password = true; a.locked = false; a.expired = false; }
+      else { a.password = true; a.locked = false; a.expired = false; S.passwordDays[name]=labToday; }
       sync();
       const action = o.l || o.u ? 'passwd: password changed.' : o.e ? 'passwd: password expiry information changed.' : 'passwd: password updated successfully\n[Simulated password set. No password was collected.]';
       return ok(action);
@@ -392,19 +437,32 @@ export function installPracticeCommands(context) {
       if (!o) return fail('chage: invalid option', 2);
       const a = S.accounts[name];
       if (!a) return missing('chage', name);
-      if (o.l) return ok(`Last password change\t\t: ${a.expired ? 'password must be changed' : 'Nov 22, 2026'}\nAccount expires\t\t\t: ${a.expires || 'never'}\nMinimum number of days between password change\t: ${a.min ?? 0}\nMaximum number of days between password change\t: ${a.max ?? 99999}`);
+      if (o.l) {
+        const last=S.passwordDays[name]??a.lastPasswordDay??passwordDay,max=Number(a.max??99999);
+        const expiry=max===-1||max>=99999?null:last+max;
+        return ok(`Last password change\t\t: ${a.expired?'password must be changed':formatDay(last)}\nPassword expires\t\t: ${a.expired?'password must be changed':formatDay(expiry)}\nPassword inactive\t\t: ${expiry!==null&&a.inactive!=null&&Number(a.inactive)!==-1?formatDay(expiry+Number(a.inactive)):'never'}\nAccount expires\t\t\t: ${(dateDays(a.expires)===null?'never':formatDay(dateDays(a.expires))+' ('+new Date(dateDays(a.expires)*86400000).toISOString().slice(0,10)+')')}\nMinimum number of days between password change\t: ${a.min??0}\nMaximum number of days between password change\t: ${a.max??99999}\nNumber of days of warning before password expires\t: ${a.warn??7}`);
+      }
       for (const [flag, key] of Object.entries({ m: 'min', M: 'max', W: 'warn', I: 'inactive', E: 'expires' })) if (o[flag] != null) a[key] = o[flag];
-      if (o.d != null) a.expired = o.d === '0';
+      if (o.d != null) {a.expired=o.d==='0';S.passwordDays[name]=dateDays(o.d)??passwordDay;}
       return ok();
     }),
     sudo: (args, stdin) => {
       const isAdmin = S.user === 'root' || S.sessionGroups.includes('sudo');
-      if (!isAdmin) {
-        if (!fixtures.restrictSudo) return fail(`${S.user} is not in the sudoers file.`);
-        const allowed = Object.values(node('/etc/sudoers.d')?.children ?? {}).filter((entry) => entry.type === 'file' &&
+      const allowedFor = name=>Object.values(node('/etc/sudoers.d')?.children ?? {}).filter((entry) => entry.type === 'file' &&
           entry.owner === 'root' && entry.mode === 'r--r-----').flatMap((entry) => entry.content.split('\n'))
           .map((line) => /^(\w[\w.-]*)\s+ALL=\(root\)\s+\/usr\/bin\/(systemctl (?:restart|reload) [\w.-]+)$/.exec(line.trim()))
-          .filter((match) => match?.[1] === S.user).map((match) => match[2]);
+          .filter((match) => match?.[1] === name).map((match) => match[2]);
+      if(args[0]==='-l' && args[1]==='-U') {
+        if(!isAdmin) return fail('sudo: listing another user requires administrator permission');
+        const name=args[2],account=S.accounts[name];
+        if(!account||args.length!==3) return fail('sudo: unknown user');
+        const privileges=name==='root'||[account.group,...account.groups].includes('sudo')?
+          ['(ALL : ALL) ALL']:allowedFor(name).map(command=>'(root) /usr/bin/'+command);
+        return privileges.length?ok(`User ${name} may run the following commands on web01:\n    ${privileges.join('\n    ')}`):fail(`User ${name} is not allowed to run sudo on web01.`);
+      }
+      if (!isAdmin) {
+        if (!fixtures.restrictSudo) return fail(`${S.user} is not in the sudoers file.`);
+        const allowed=allowedFor(S.user);
         if (args.length === 1 && args[0] === '-l' && allowed.length) return ok(allowed.map((command) => '(root) /usr/bin/' + command).join('\n'));
         const requested = args.join(' ').replace(/^\/usr\/bin\//, '');
         if (!allowed.includes(requested)) return fail(`Sorry, user ${S.user} is not allowed to execute that command as root.`);
@@ -419,7 +477,8 @@ export function installPracticeCommands(context) {
       const user = args.find((arg) => !arg.startsWith('-')) ?? 'root';
       const target = S.accounts[user];
       if (!target) return missing('su', user);
-      if (S.user !== 'root' && (!target.password || target.locked) && !S.accounts[S.user].groups.includes('sudo')) return fail('su: Authentication failure');
+      if (S.user !== 'root' && (!target.password || target.locked)) return fail('su: Authentication failure');
+      if (dateDays(target.expires)!==null&&dateDays(target.expires)<=labToday) return fail('su: Account expired');
       if (target.shell.endsWith('nologin')) return fail('This account is currently not available.');
       const commandAt = args.indexOf('-c');
       if (commandAt >= 0) return runAs(user, (args[commandAt + 1] ?? '').split(/\s+/));
@@ -463,14 +522,18 @@ export function installPracticeCommands(context) {
       for (const name of files) {
         const entry = node(name);
         if (!entry) return fail(`stat: cannot statx '${name}': No such file or directory`);
+        if(!canTraverse(path(name))) return fail(`stat: cannot statx '${name}': Permission denied`);
         const group = entry.group ?? entry.owner;
         const perms = [0, 3, 6].map((i) => (entry.mode[i] === 'r' ? 4 : 0) + (entry.mode[i + 1] === 'w' ? 2 : 0) + (/[xst]/.test(entry.mode[i + 2]) ? 1 : 0)).join('');
         const special = (/[sS]/.test(entry.mode[2]) ? 4 : 0) + (/[sS]/.test(entry.mode[5]) ? 2 : 0) + (/[tT]/.test(entry.mode[8]) ? 1 : 0);
         const symbolic = ({ dir: 'd', link: 'l', block: 'b', char: 'c' }[entry.type] ?? '-') + entry.mode;
         const type = { dir: 'directory', link: 'symbolic link', block: 'block special file', char: 'character special file' }[entry.type] ?? 'regular file';
         if (options.length) {
-          const spec = { a: (special || '') + perms, A: symbolic, U: entry.owner, G: group, n: name, i: inode(entry), h: linkCount(entry), s: entry.type === 'dir' ? 4096 : entry.content?.length ?? 0, F: type };
-          lines.push(options[1].replace(/%([aAUGnihsF])/g, (_, key) => spec[key]));
+          const spec = { a:(special||'')+perms,A:symbolic,U:displayOwner(entry.owner),G:displayGroup(group),
+            u:uidOf(entry.owner)??'?',g:gidOf(group)??'?',n:name,i:inode(entry),h:linkCount(entry),s:entry.type==='dir'?4096:entry.allocatedBytes??new TextEncoder().encode(entry.content??'').length,F:type,
+            y:new Date(entry.mtime).toISOString().replace('T',' ').replace('Z','000000 +0000')};
+          if(/%(?![%aAUGugnihsFy])/.test(options[1]))return fail('stat: unsupported format in this simulation',2);
+          lines.push(options[1].replace(/%([%aAUGugnihsFy])/g,(_,key)=>key==='%'?'%':spec[key]));
         } else lines.push(`  File: ${name}\n  Size: ${entry.type === 'dir' ? 4096 : entry.content?.length ?? 0}    Inode: ${inode(entry)}\nAccess: (${special}${perms}/${symbolic})  Uid: (${S.accounts[entry.owner]?.uid ?? '?'}/${entry.owner})  Gid: (${S.groups[group] ?? '?'}/${group})`);
       }
       return ok(lines.join('\n'));

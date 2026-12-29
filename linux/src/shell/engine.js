@@ -91,6 +91,13 @@ export function createShell({ snapshot, fixtures, guided = [], onChange = () => 
     return count(S.fs);
   };
 
+  // Preserve numeric identity when names are deleted, renamed or reassigned.
+  const numeric = value=>/^\d+$/.test(String(value))?Number(value):undefined;
+  const uidOf = owner=>numeric(owner)??S.accounts?.[owner]?.uid;
+  const gidOf = group=>numeric(group)??S.groups?.[group];
+  const displayOwner = owner=>Object.keys(S.accounts??{}).find(name=>S.accounts[name].uid===uidOf(owner))??String(owner);
+  const displayGroup = group=>Object.keys(S.groups??{}).find(name=>S.groups[name]===gidOf(group))??String(group);
+  const owns = (entry,name=S.user)=>uidOf(entry.owner)!==undefined&&uidOf(entry.owner)===uidOf(name);
   function listing(node, name, long, practice, flags) {
     const prefix = practice && flags?.has('i') ? inode(node) + ' ' : '';
     if (!long) {
@@ -104,14 +111,14 @@ export function createShell({ snapshot, fixtures, guided = [], onChange = () => 
     const type = { dir: 'd', link: 'l', block: 'b', char: 'c' }[node.type] ?? '-';
     const d = new Date(node.mtime);
     const date = practice ? 'Nov 25 09:00' : d.toLocaleString('en-US', { month: 'short' }) + ' ' + String(d.getDate()).padStart(2) + ' ' + d.toTimeString().slice(0, 5);
-    return `${prefix}${type}${node.mode} ${practice ? linkCount(node) : 1} ${node.owner.padEnd(5)} ${(node.group ?? node.owner).padEnd(5)} ${String(size).padStart(5)} ${date} ${name}${node.type === 'link' ? ' -> ' + node.content : ''}`;
+    return `${prefix}${type}${node.mode} ${practice ? linkCount(node) : 1} ${displayOwner(node.owner).padEnd(5)} ${displayGroup(node.group ?? node.owner).padEnd(5)} ${String(size).padStart(5)} ${date} ${name}${node.type === 'link' ? ' -> ' + node.content : ''}`;
   }
 
   function flags(args) {
     const f = new Set(), rest = [];
     for (const a of args) {
       if (practice && a === '--') { rest.push(...args.slice(args.indexOf(a) + 1)); break; }
-      if (/^-[a-zA-Z]+$/.test(a)) [...a.slice(1)].forEach((c) => f.add(c));
+      if (/^-[a-zA-Z1]+$/.test(a)) [...a.slice(1)].forEach((c) => f.add(c));
       else rest.push(a);
     }
     return [f, rest];
@@ -144,7 +151,10 @@ export function createShell({ snapshot, fixtures, guided = [], onChange = () => 
     ps: () => ok('    PID TTY          TIME CMD\n   2817 pts/0    00:00:00 bash\n   3104 pts/0    00:00:00 ps'),
     clear: () => ({ out: '', code: 0, clear: true }),
     reset: () => { S = { ...S, fs: freshFS(), cwd: HOME, history: [], done: {} }; return { out: 'Playground reset.', code: 0, clear: true }; },
-    history: () => ok(S.history.map((h, i) => `${String(i + 1).padStart(5)}  ${h}`).join('\n')),
+    history: ([count]) => {
+      const start=count && /^\d+$/.test(count)? Math.max(0,S.history.length-Number(count)):0;
+      return ok(S.history.slice(start).map((h,i)=>`${String(start+i+1).padStart(5)}  ${h}`).join('\n'));
+    },
     env: () => ok(Object.entries(S.env).map(([k, v]) => `${k}=${v}`).join('\n')),
     export: (args) => { for (const a of args) { const [k, ...v] = a.split('='); if (k) S.env[k] = v.join('='); } return ok(); },
     echo: (args) => ok(args.join(' ')),
@@ -158,8 +168,12 @@ export function createShell({ snapshot, fixtures, guided = [], onChange = () => 
       const visit = (p, nested = false) => {
         const abs = path(p), node = lookup(S.fs, abs);
         if (!node) return fail(`ls: cannot access '${p}': No such file or directory`, 2);
+        if (practice && !canTraverse(abs)) return fail(`ls: cannot access '${p}': Permission denied`, 2);
         if (node.type !== 'dir' || practice && f.has('d')) { out.push(listing(node, p, f.has('l'), practice, f)); return; }
-        const names = Object.keys(node.children).filter((n) => f.has('a') || !n.startsWith('.')).sort();
+        if (practice && (!canRead(node) || (f.has('l') || f.has('R')) && !credentials(node,'x'))) return fail(`ls: cannot open directory '${p}': Permission denied`,2);
+        const names = Object.keys(node.children).filter((n) => f.has('a') || f.has('A') || !n.startsWith('.')).sort((a,b) =>
+          (f.has('t') ? node.children[b].mtime-node.children[a].mtime : 0) || a.localeCompare(b));
+        if (f.has('r')) names.reverse();
         const recursive = practice && f.has('R');
         if (recursive) {
           if (nested || out.length) out.push('');
@@ -167,7 +181,7 @@ export function createShell({ snapshot, fixtures, guided = [], onChange = () => 
         }
         if (practice && f.has('a') && !f.has('l')) names.unshift('.', '..');
         if (f.has('l')) out.push(`total ${names.length * 4}`, ...names.map((n) => listing(node.children[n], n, true, practice, f)));
-        else out.push(practice && (f.has('i') || f.has('F')) ? names.map((n) => listing(node.children[n] ?? node, n, false, practice, f)).join('  ') : names.join('  '));
+        else out.push(practice && (f.has('i') || f.has('F')) ? names.map((n) => listing(node.children[n] ?? node, n, false, practice, f)).join(f.has('1') ? '\n' : '  ') : names.join(f.has('1') ? '\n' : '  '));
         if (recursive) for (const name of names.filter((n) => node.children[n]?.type === 'dir')) {
           const error = visit(`${p === '/' ? '' : p}/${name}`, true);
           if (error) return error;
@@ -200,6 +214,7 @@ export function createShell({ snapshot, fixtures, guided = [], onChange = () => 
           let node = S.fs;
           for (const part of abs.split('/').filter(Boolean)) {
             if (node.type !== 'dir') return fail(`mkdir: cannot create directory '${p}': Not a directory`);
+            if (practice && !credentials(node,'x')) return fail(`mkdir: cannot create directory '${p}': Permission denied`);
             if (!Object.hasOwn(node.children, part)) {
               if (practice && !canWrite(node)) return fail(`mkdir: cannot create directory '${p}': Permission denied`);
               node.children[part] = makeDir(node);
@@ -212,35 +227,51 @@ export function createShell({ snapshot, fixtures, guided = [], onChange = () => 
         const parent = lookup(S.fs, parentOf(abs));
         if (parent?.type !== 'dir') return fail(`mkdir: cannot create directory '${p}': No such file or directory`);
         if (parent.children[baseOf(abs)]) return fail(`mkdir: cannot create directory '${p}': File exists`);
-        if (practice ? !canWrite(parent) : parent.owner === 'root') return fail(`mkdir: cannot create directory '${p}': Permission denied`);
+        if (practice ? !canTraverse(abs) || !canWrite(parent) : parent.owner === 'root') return fail(`mkdir: cannot create directory '${p}': Permission denied`);
         parent.children[baseOf(abs)] = makeDir(parent);
         if (mode) parent.children[baseOf(abs)].mode = mode;
       }
       return ok();
     },
     touch: (args) => {
-      if (!args.length) return fail('touch: missing file operand');
-      for (const p of args) {
+      let stamp=Date.now();
+      const at=practice?args.indexOf('-t'):-1;
+      if(at>=0){
+        const match=/^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)(?:\.(\d\d))?$/.exec(args[at+1]??'');
+        if(!match)return fail('touch: expected timestamp CCYYMMDDhhmm[.ss]',2);
+        const [,year,month,day,hour,minute,second='00']=match;
+        stamp=Date.UTC(+year,+month-1,+day,+hour,+minute,+second);
+        const actual=new Date(stamp);
+        if(actual.getUTCFullYear()!==+year||actual.getUTCMonth()!==+month-1||actual.getUTCDate()!==+day||actual.getUTCHours()!==+hour||actual.getUTCMinutes()!==+minute)return fail('touch: invalid timestamp',2);
+      }
+      const [opts, paths] = practice ? flags(args.filter((_,i)=>at<0||i!==at&&i!==at+1)) : [new Set(),args];
+      if (practice && [...opts].some(flag=>flag!=='c')) return fail('touch: unsupported option',2);
+      if (!paths.length) return fail('touch: missing file operand');
+      for (const p of paths) {
         const abs = path(p), parent = lookup(S.fs, parentOf(abs));
         if (!parent || parent.type !== 'dir') return fail(`touch: cannot touch '${p}': No such file or directory`);
-        if (!canWrite(parent) || practice && !canTraverse(abs)) return fail(`touch: cannot touch '${p}': Permission denied`);
+        if (practice && !canTraverse(abs)) return fail(`touch: cannot touch '${p}': Permission denied`);
         const n = parent.children[baseOf(abs)];
-        if (practice && n && !canWrite(n)) return fail(`touch: cannot touch '${p}': Permission denied`);
-        if (n) n.mtime = Date.now(); else parent.children[baseOf(abs)] = makeFile('', parent);
+        if (practice && !n && opts.has('c')) continue;
+        if (!n && !canWrite(parent) || n && practice && (n.immutable || n.readOnlyMount || !canWrite(n) && n.owner!==S.user)) return fail(`touch: cannot touch '${p}': Permission denied`);
+        if(n)n.mtime=stamp;else {parent.children[baseOf(abs)]=makeFile('',parent);parent.children[baseOf(abs)].mtime=stamp;}
       }
       return ok();
     },
     cat: (args, stdin) => {
-      if (!args.length) return ok(stdin ?? '');
+      const [opts,paths] = practice ? flags(args) : [new Set(),args];
+      if (practice && [...opts].some(flag=>flag!=='n')) return fail('cat: unsupported option',2);
+      const number = text=>opts.has('n')&&text?text.split('\n').map((line,i)=>String(i+1).padStart(6)+'\t'+line).join('\n'):text;
+      if (!paths.length) return ok(number(stdin ?? ''));
       const out = [];
-      for (const p of args) {
+      for (const p of paths) {
         const node = lookup(S.fs, path(p));
         if (!node) return fail(`cat: ${p}: No such file or directory`);
         if (node.type === 'dir') return fail(`cat: ${p}: Is a directory`);
         if (practice ? !canTraverse(path(p)) || !canRead(node) : node.owner === 'root' && node.mode.slice(6, 7) !== 'r') return fail(`cat: ${p}: Permission denied`);
         out.push(node.content.replace(/\n$/, ''));
       }
-      return ok(out.join('\n'));
+      return ok(number(out.join('\n')));
     },
     rm: (args, input) => {
       const [f, paths] = flags(args);
@@ -251,12 +282,12 @@ export function createShell({ snapshot, fixtures, guided = [], onChange = () => 
       for (const p of paths) {
         const abs = path(p), parent = lookup(S.fs, parentOf(abs)), node = parent?.children?.[baseOf(abs)];
         if (!node) { if (practice ? choice === 'f' : f.has('f')) continue; return fail(`rm: cannot remove '${p}': No such file or directory`); }
-        if (node.type === 'dir' && !f.has('r')) return fail(`rm: cannot remove '${p}': Is a directory`);
-        if (practice && (node.immutable || node.appendOnly)) return fail(`rm: cannot remove '${p}': Operation not permitted`);
-        if (!canWrite(parent)) return fail(`rm: cannot remove '${p}': Permission denied`);
-        if (practice && parent.mode.endsWith('t') && !['root', parent.owner, node.owner].includes(S.user)) {
-          return fail(`rm: cannot remove '${p}': Operation not permitted`);
-        }
+        if (node.type === 'dir' && !f.has('r') && !f.has('R')) return fail(`rm: cannot remove '${p}': Is a directory`);
+        if (practice) {
+          if (!canTraverse(abs)) return fail(`rm: cannot remove '${p}': Permission denied`);
+          const reason=removalError(parent,node,true);
+          if(reason) return fail(`rm: cannot remove '${p}': ${reason}`);
+        } else if (!canWrite(parent)) return fail(`rm: cannot remove '${p}': Permission denied`);
         if (choice === 'i') {
           const kind = node.type === 'dir' ? 'directory' : node.content ? 'regular file' : 'regular empty file';
           prompts.push(`rm: remove ${kind} '${p}'?`);
@@ -272,6 +303,11 @@ export function createShell({ snapshot, fixtures, guided = [], onChange = () => 
         if (!node) return fail(`rmdir: failed to remove '${p}': No such file or directory`);
         if (node.type !== 'dir') return fail(`rmdir: failed to remove '${p}': Not a directory`);
         if (Object.keys(node.children).length) return fail(`rmdir: failed to remove '${p}': Directory not empty`);
+        if (practice) {
+          if (!canTraverse(abs)) return fail(`rmdir: failed to remove '${p}': Permission denied`);
+          const reason=removalError(parent,node);
+          if(reason) return fail(`rmdir: failed to remove '${p}': ${reason}`);
+        }
         delete parent.children[baseOf(abs)];
       }
       return ok();
@@ -283,13 +319,14 @@ export function createShell({ snapshot, fixtures, guided = [], onChange = () => 
       const [mode, ...paths] = recursive ? args.filter((arg) => arg !== '-R') : args;
       if (!mode || !paths.length) return fail('chmod: missing operand');
       const change = (node) => {
-        if (node.owner !== (S.user ?? USER) && S.user !== 'root' || practice && node.immutable) return false;
+        if ((practice?!owns(node):node.owner!==USER) && S.user !== 'root' || practice && node.immutable) return false;
         node.mode = applyMode(node.mode, mode);
         return !recursive || node.type !== 'dir' || Object.values(node.children).every(change);
       };
       for (const p of paths) {
         const node = lookup(S.fs, path(p));
         if (!node) return fail(`chmod: cannot access '${p}': No such file or directory`);
+        if (practice && !canTraverse(path(p))) return fail(`chmod: cannot access '${p}': Permission denied`);
         if (!applyMode(node.mode, mode)) return fail(`chmod: invalid mode: '${mode}'`);
         if (!change(node)) return fail(`chmod: changing permissions of '${p}': Operation not permitted`);
       }
@@ -320,10 +357,12 @@ export function createShell({ snapshot, fixtures, guided = [], onChange = () => 
       if (practice && (size && !sizeMatch || age && !/^[+-]?\d+$/.test(age))) return fail('find: invalid size or age');
       const matches = (entry) => {
         if (args.includes('-empty') && (entry.type === 'dir' ? Object.keys(entry.children).length > 0 : entry.type !== 'file' || !!entry.content)) return false;
-        if (operand('-uid') && operand('-uid') !== String(S.accounts[entry.owner]?.uid)) return false;
-        if (operand('-gid') && operand('-gid') !== String(S.groups[entry.group ?? entry.owner])) return false;
-        if (operand('-user') && operand('-user') !== entry.owner) return false;
-        if (operand('-group') && operand('-group') !== (entry.group ?? entry.owner)) return false;
+        if (operand('-uid') && operand('-uid') !== String(uidOf(entry.owner))) return false;
+        if (operand('-gid') && operand('-gid') !== String(gidOf(entry.group ?? entry.owner))) return false;
+        if (args.includes('-nouser') && Object.values(S.accounts).some(a=>a.uid===uidOf(entry.owner))) return false;
+        if (args.includes('-nogroup') && Object.values(S.groups).includes(gidOf(entry.group??entry.owner))) return false;
+        if (operand('-user') && uidOf(operand('-user')) !== uidOf(entry.owner)) return false;
+        if (operand('-group') && gidOf(operand('-group')) !== gidOf(entry.group??entry.owner)) return false;
         if (sizeMatch) {
           const bytes = entry.type === 'dir' ? 4096 : entry.allocatedBytes ?? new TextEncoder().encode(entry.content ?? '').length;
           if (!comparable(Math.ceil(bytes / unit[sizeMatch[2]]), sizeMatch[1])) return false;
@@ -349,7 +388,22 @@ export function createShell({ snapshot, fixtures, guided = [], onChange = () => 
           else for (const [key, child] of Object.entries(entry.children).sort()) walk(child, `${target === '/' ? '' : target}/${key}`, depth + 1);
         }
       };
+      if(practice&&!canTraverse(path(start)))return fail(`find: '${start}': Permission denied`);
       walk(root, start, 0);
+      if(practice&&args.includes('-delete')) {
+        if(exec)return fail('find: combined -exec and -delete is outside this simulation',2);
+        const deleteAt=args.indexOf('-delete');
+        if(args.slice(deleteAt+1).some(arg=>!['-print'].includes(arg)))return fail('find: put -delete after all filters in this simulation',2);
+        for(const target of [...out].reverse()){
+          const absolute=path(target),parent=lookup(S.fs,parentOf(absolute)),entry=parent?.children?.[baseOf(absolute)];
+          if(!entry||absolute==='/'||!canTraverse(absolute)){errors.push(`find: cannot delete '${target}': Permission denied`);continue;}
+          if(entry.type==='dir'&&Object.keys(entry.children).length){errors.push(`find: cannot delete '${target}': Directory not empty`);continue;}
+          const reason=removalError(parent,entry);
+          if(reason){errors.push(`find: cannot delete '${target}': ${reason}`);continue;}
+          delete parent.children[baseOf(absolute)];
+        }
+        return {code:errors.length?1:0,out:args.includes('-print')?out.join('\n'):'',err:errors.join('\n')||undefined};
+      }
       if (exec) {
         const [tool, ...operands] = exec.slice(0, -1);
         const batch = exec.at(-1) === '+';
@@ -389,21 +443,30 @@ export function createShell({ snapshot, fixtures, guided = [], onChange = () => 
       const src = paths.length ? COMMANDS.cat(paths) : ok(stdin ?? '');
       if (src.code) return src;
       const lines = src.out.split('\n').map((l, i) => [l, i + 1]).filter(([l]) => re.test(l) !== f.has('v'));
-      if (f.has('c')) return ok(String(lines.length));
+      if (f.has('c')) return {out:String(lines.length),code:lines.length?0:1};
       return { out: lines.map(([l, n]) => (f.has('n') ? `${n}:${l}` : l)).join('\n'), code: lines.length ? 0 : 1 };
     },
     wc: (args, stdin) => {
       const [f, paths] = flags(args);
       const src = paths.length ? COMMANDS.cat(paths) : ok(stdin ?? '');
       if (src.code) return src;
-      const text = src.out, lines = text ? text.split('\n').length : 0;
+      const raw=practice&&paths.length?paths.map(name=>resolveNode(S.fs,path(name),true)?.content??'').join(''):null;
+      const text=raw??src.out;
+      const lines=raw===null?(text?text.split('\n').length:0):(text.match(/\n/g)??[]).length;
+      const bytes=new TextEncoder().encode(text).length;
       if (f.has('l')) return ok(String(lines));
+      if (f.has('c')) return ok(String(bytes));
       if (f.has('w')) return ok(String(text.split(/\s+/).filter(Boolean).length));
-      return ok(`${lines} ${text.split(/\s+/).filter(Boolean).length} ${text.length}`);
+      return ok(`${lines} ${text.split(/\s+/).filter(Boolean).length} ${bytes}`);
     },
     head: (args, stdin) => slice(args, stdin, (l, n) => l.slice(0, n)),
     tail: (args, stdin) => slice(args, stdin, (l, n) => l.slice(-n)),
-    sort: (args, stdin) => { const [f, paths] = flags(args); const src = paths.length ? COMMANDS.cat(paths) : ok(stdin ?? ''); if (src.code) return src; const l = src.out.split('\n').sort(); return ok((f.has('r') ? l.reverse() : l).join('\n')); },
+    sort: (args, stdin) => {
+      const [f,paths]=flags(args), src=paths.length?COMMANDS.cat(paths):ok(stdin??''); if(src.code)return src;
+      const prefix=line=>Number(/^\s*(-?\d+(?:\.\d*)?)/.exec(line)?.[1]??0);
+      const l=src.out.split('\n').sort((a,b)=>(f.has('n')?prefix(a)-prefix(b):0)|| (a<b?-1:a>b?1:0));
+      return ok((f.has('r')?l.reverse():l).join('\n'));
+    },
     uniq: (args, stdin) => {
       const [f] = flags(args); const lines = (stdin ?? '').split('\n'); const out = [];
       for (const l of lines) { const last = out[out.length - 1]; if (last && last[0] === l) last[1]++; else out.push([l, 1]); }
@@ -412,12 +475,20 @@ export function createShell({ snapshot, fixtures, guided = [], onChange = () => 
     cut: (args, stdin) => {
       const di = args.findIndex((a) => a.startsWith('-d')), fi = args.findIndex((a) => a.startsWith('-f'));
       const d = di >= 0 ? (args[di].length > 2 ? args[di].slice(2) : args[di + 1]).replace(/^["']|["']$/g, '') : '\t';
-      const field = fi >= 0 ? +(args[fi].length > 2 ? args[fi].slice(2) : args[fi + 1]) : 1;
+      const field = fi >= 0 ? (args[fi].length > 2 ? args[fi].slice(2) : args[fi + 1]) : '1';
       const paths = args.filter((a, i) => !a.startsWith('-') &&
         (practice ? !(di >= 0 && args[di] === '-d' && i === di + 1) && !(fi >= 0 && args[fi] === '-f' && i === fi + 1) : i !== di + 1 && i !== fi + 1));
       const src = paths.length ? COMMANDS.cat(paths) : ok(stdin ?? '');
       if (src.code) return src;
-      return ok(src.out.split('\n').map((l) => l.split(d)[field - 1] ?? '').join('\n'));
+      const selectors=String(field).split(',').map(value=>/^(\d+)?(?:-(\d+)?)?$/.exec(value));
+      if(!selectors.every((m,i)=>m&&(m[1]||m[2])&&Number(m[1]??1)>0&&Number(m[2]??1)>0))return fail('cut: invalid field selection',2);
+      return ok(src.out.split('\n').map(line=>{
+        if(!line.includes(d)) return line;
+        return line.split(d).filter((_,i)=>selectors.some((m,j)=>{
+          const range=String(field).split(',')[j].includes('-'),first=Number(m[1]??1),last=range?Number(m[2]??Infinity):first;
+          return i+1>=first&&i+1<=last;
+        })).join(d);
+      }).join('\n'));
     },
   };
 
@@ -427,6 +498,7 @@ export function createShell({ snapshot, fixtures, guided = [], onChange = () => 
       if (args[i] === '-n') n = +args[++i];
       else if (practice && /^-n\d+$/.test(args[i])) n = +args[i].slice(2);
       else if (/^-\d+$/.test(args[i])) n = +args[i].slice(1);
+      else if(practice && args[i].startsWith('-')) return fail('This finite simulator does not follow live output. Use a fixed line count.');
       else paths.push(args[i]);
     }
     const src = paths.length ? COMMANDS.cat(paths) : ok(stdin ?? '');
@@ -449,18 +521,31 @@ export function createShell({ snapshot, fixtures, guided = [], onChange = () => 
     for (const p of paths) {
       const abs = path(p), sp = lookup(S.fs, parentOf(abs)), node = sp?.children?.[baseOf(abs)];
       if (!node) return fail(`${name}: cannot stat '${p}': No such file or directory`);
+      if (practice && !canTraverse(abs)) return fail(`${name}: cannot stat '${p}': Permission denied`);
+      if (practice && move) {
+        const reason=removalError(sp,node);
+        if(reason) return fail(`mv: cannot move '${p}': ${reason}`);
+      }
+      if (practice && !move && !readableTree(node)) return fail(`cp: cannot read '${p}': Permission denied`);
       if (node.type === 'dir' && !move && !f.has('r') && !(practice && (f.has('R') || f.has('a')))) return fail(`cp: -r not specified; omitting directory '${p}'`);
       let dabs = path(dest);
       const dnode = lookup(S.fs, dabs);
+      if (practice && dest.endsWith('/') && dnode?.type!=='dir' && (move||node.type!=='dir'||dnode)) return fail(`${name}: target '${dest}': No such directory`);
       if (dnode && dnode.type === 'dir') dabs = `${dabs}/${baseOf(abs)}`;
       if (practice && (abs === dabs || node.type === 'dir' && dabs.startsWith(abs + '/'))) {
         return fail(`${name}: '${p}' and '${dest}' refer to the same directory tree`);
       }
       const dp = lookup(S.fs, parentOf(dabs));
       if (!dp || dp.type !== 'dir') return fail(`${name}: cannot create '${dest}': No such file or directory`);
-      if (!canWrite(dp)) return fail(`${name}: cannot create '${dest}': Permission denied`);
       const current = dp.children[baseOf(dabs)];
+      if (practice && !canTraverse(dabs)) return fail(`${name}: cannot create '${dest}': Permission denied`);
       if (practice && current && overwrite === 'n') continue;
+      if (practice && current && (current.immutable || current.appendOnly || current.readOnlyMount)) return fail(`${name}: cannot overwrite '${dest}': Operation not permitted`);
+      if (practice && move && current) {
+        const reason=removalError(dp,current);
+        if(reason) return fail(`mv: cannot overwrite '${dest}': ${reason}`);
+      }
+      if (!(practice && !move && current ? canWrite(current) : canWrite(dp))) return fail(`${name}: cannot create '${dest}': Permission denied`);
       if (practice && current && overwrite === 'i') {
         prompts.push(`${name}: overwrite '${dest}'?`);
         if (!confirms(answers.shift())) continue;
@@ -483,8 +568,8 @@ export function createShell({ snapshot, fixtures, guided = [], onChange = () => 
   }
 
   function applyMode(mode, spec) {
-    if (/^[0-7]{3,4}$/.test(spec)) {
-      const special = Number(spec.length === 4 ? spec[0] : 0);
+    if (/^(?:0*[0-7]{3,4})$/.test(spec)) {
+      const special = Number(spec.length >= 4 ? spec.at(-4) : 0);
       const mode = [...spec.slice(-3)].flatMap((digit) => ['r', 'w', 'x'].map((ch, i) => (+digit & (4 >> i) ? ch : '-')));
       for (const [bit, index, marker] of [[4, 2, 's'], [2, 5, 's'], [1, 8, 't']]) {
         if (special & bit) mode[index] = mode[index] === 'x' ? marker : marker.toUpperCase();
@@ -562,7 +647,7 @@ export function createShell({ snapshot, fixtures, guided = [], onChange = () => 
   function substitution(source) {
     if (/\$\(/.test(source)) throw new SyntaxError('nested command substitution is outside this simulation');
     const [cmd, ...args] = shellWords(source.trim(), expand);
-    if (!['pwd', 'date', 'whoami', 'hostname', 'id', 'uname', 'printf', 'echo'].includes(cmd) ||
+    if (!['pwd', 'date', 'whoami', 'hostname', 'id', 'uname', 'printf', 'echo', 'stat'].includes(cmd) ||
       shellOperators(source, '&&', '||', ';', '|', '>', '<').length !== 1) {
       throw new SyntaxError('command substitution supports read-only examples such as $(pwd)');
     }
@@ -572,10 +657,10 @@ export function createShell({ snapshot, fixtures, guided = [], onChange = () => 
   function run(line) {
     let trimmed = line.trim();
     const submitted = trimmed;
-    if (practice && /^!(?:!|\d+)$/.test(trimmed)) {
-      const previous = trimmed === '!!' ? S.history.at(-1) : S.history[Number(trimmed.slice(1)) - 1];
+    if (practice && (/^!(?:!|\d+)$/.test(trimmed)||trimmed==='sudo !!')) {
+      const previous = trimmed.endsWith('!!') ? S.history.at(-1) : S.history[Number(trimmed.slice(1)) - 1];
       if (!previous) { S.lastCode = 1; return fail(`bash: ${trimmed}: event not found`); }
-      trimmed = previous;
+      trimmed = (trimmed==='sudo !!'?'sudo ':'')+previous;
     }
     if (practice && /(?:^|[\s/])(?:__proto__|prototype|constructor)(?:$|[\s/])/.test(trimmed)) return fail('bash: reserved simulation path', 2);
     if (practice && trimmed.length > 4000) return fail('bash: command exceeds the simulation limit', 2);
@@ -679,6 +764,25 @@ export function createShell({ snapshot, fixtures, guided = [], onChange = () => 
     };
   }
 
+  // Only unquoted simple comma alternatives are supported here. Other brace
+  // expressions are left literal rather than evaluated with a host shell.
+  function expandSimpleBraces(source) {
+    let quote='', escaped=false, token='', result='';
+    const flush=()=>{
+      const m=/^([^{}'"\\$]*)\{([^{}'"\\$]+)\}([^{}'"\\$]*)$/.exec(token);
+      const items=m?m[2].split(','):[];
+      result+=items.length>1&&items.length<=32&&items.every(Boolean)?items.map(item=>m[1]+item+m[3]).join(' '):token;
+      token='';
+    };
+    for(const ch of source) {
+      if(escaped){token+=ch;escaped=false;continue;}
+      if(ch==='\\'&&quote!=="'"){token+=ch;escaped=true;continue;}
+      if(quote){token+=ch;if(ch===quote)quote='';continue;}
+      if(ch==='"'||ch==="'"){token+=ch;quote=ch;continue;}
+      if(/\s/.test(ch)){flush();result+=ch;}else token+=ch;
+    }
+    flush();return result;
+  }
   function runPracticePipeline(line, input, operations) {
     const errors = [];
     let res = ok();
@@ -689,7 +793,7 @@ export function createShell({ snapshot, fixtures, guided = [], onChange = () => 
       let out = emitOutput, err = emitError;
       try {
         const [prefix, ...redirections] = shellOperators(segment, '2>&1', '2>>', '2>', '>>', '>', '<');
-        const words = shellWords(prefix.trim(), expand, expandGlob, substitution);
+        const words = shellWords(expandSimpleBraces(prefix.trim()), expand, expandGlob, substitution);
         for (let index = 0; index < redirections.length; index += 2) {
           const [op, operand] = redirections.slice(index, index + 2);
           const targets = shellWords(operand.trim(), expand, expandGlob, substitution);
@@ -757,8 +861,9 @@ export function createShell({ snapshot, fixtures, guided = [], onChange = () => 
     if (S.user === 'root') return mode !== 'x' || entry.type === 'dir' || /[xst]/.test(entry.mode);
     const groups = S.sessionGroups ?? [];
     const allows = (bits) => bits['rwx'.indexOf(mode)] === mode || mode === 'x' && /[st]/.test(bits[2]);
-    const owningGroup = groups.includes(entry.group ?? entry.owner);
-    if (entry.owner === S.user) return allows(entry.mode.slice(0, 3));
+    const groupId=gidOf(entry.group??entry.owner);
+    const owningGroup=groupId!==undefined&&groups.some(group=>gidOf(group)===groupId);
+    if (owns(entry)) return allows(entry.mode.slice(0, 3));
     if (entry.acl) {
       const named = entry.acl.users[S.user];
       if (named) return allows(named) && allows(entry.acl.mask);
@@ -770,6 +875,21 @@ export function createShell({ snapshot, fixtures, guided = [], onChange = () => 
   };
   const canWrite = (entry, append = false) => practice ? !entry.readOnlyMount && !entry.immutable && (!entry.appendOnly || append) && credentials(entry, 'w') && (entry.type !== 'dir' || credentials(entry, 'x')) : entry.owner !== 'root' || entry.mode.endsWith('t');
   const canRead = (entry) => credentials(entry, 'r');
+  const removalError = (parent, entry, recursive=false) => {
+    if (entry.immutable || entry.appendOnly || entry.readOnlyMount) return 'Operation not permitted';
+    if (!canWrite(parent)) return 'Permission denied';
+    if (/[tT]$/.test(parent.mode) && S.user!=='root' && !owns(parent)&&!owns(entry)) return 'Operation not permitted';
+    if(recursive && entry.type==='dir' && Object.keys(entry.children).length) {
+      if(!canRead(entry)||!credentials(entry,'x')) return 'Permission denied';
+      for(const child of Object.values(entry.children)) {
+        const problem=removalError(entry,child,true);
+        if(problem) return problem;
+      }
+    }
+    return '';
+  };
+  const readableTree = entry=>entry.type==='link' || canRead(entry) &&
+    (entry.type!=='dir' || credentials(entry,'x') && Object.values(entry.children).every(readableTree));
   const canTraverse = (absolute) => {
     const canEnter = (entry) => credentials(entry, 'x');
     const parent = resolveNode(S.fs, parentOf(absolute), true, canEnter);
@@ -790,12 +910,12 @@ export function createShell({ snapshot, fixtures, guided = [], onChange = () => 
     const entry = actual ? node(actual) : null;
     if (!entry) return fail(`${cmd}: command not found`, 127);
     if (entry.type !== 'file' || !credentials(entry, interpreter ? 'r' : 'x')) return fail(`bash: ${cmd}: Permission denied`, 126);
-    if (!entry.content.startsWith('#!') || !entry.content.split('\n').slice(1).every((line) => /^\s*(?:$|#|echo\s|curl\s)/.test(line))) {
+    if (!entry.content.startsWith('#!') || !entry.content.split('\n').slice(1).every((line) => /^\s*(?:$|#|echo\s|curl\s|cat\s)/.test(line))) {
       return fail(`bash: ${cmd}: this script is outside the shell simulation`, 126);
     }
     const output = [], errors = [];
     let code = 0;
-    for (const line of entry.content.split('\n').slice(1).filter((value) => /^\s*(?:echo|curl)\s/.test(value))) {
+    for (const line of entry.content.split('\n').slice(1).filter((value) => /^\s*(?:echo|curl|cat)\s/.test(value))) {
       const [program, ...operands] = shellWords(line, expand);
       const response = COMMANDS[program](operands);
       if (response.out) output.push(response.out);
@@ -805,8 +925,13 @@ export function createShell({ snapshot, fixtures, guided = [], onChange = () => 
     return { out: output.join('\n'), err: errors.join('\n') || undefined, code };
   };
   if (practice) {
-    installPracticeCommands({ S, fixtures, commands: COMMANDS, path, node, lookup, dir, file, ok, fail, applyMode, canWrite, canRead, canTraverse, makeFile, makeDir, inode, linkCount });
+    installPracticeCommands({ S, fixtures, commands: COMMANDS, path, node, lookup, dir, file, ok, fail, applyMode, canWrite, canRead, canTraverse, makeFile, makeDir, inode, linkCount, uidOf, gidOf, displayOwner, displayGroup, owns });
     installFundamentalCommands({ S, commands: COMMANDS, node, path, executable, canRead, canTraverse, ok, fail });
+    const catWithLinks=COMMANDS.cat;
+    COMMANDS.cat=(args,input)=>{
+      const hiddenLink=args.find(arg=>node(arg)?.type==='link'&&!canTraverse(path(arg)));
+      return hiddenLink?fail(`cat: ${hiddenLink}: Permission denied`):catWithLinks(args,input);
+    };
     COMMANDS.bash = ([option, source]) => option === '-c' && source !== undefined ? run(source) : executeFile(option ?? '', [], true);
     delete COMMANDS.reset;
   }

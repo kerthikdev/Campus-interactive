@@ -1,0 +1,53 @@
+/* Lesson page with a large stage on the left and progress plus notes on the right.
+   Same layout as the Linux course. Import it after the styles of the course. */
+.main--canvas {
+  display: grid; grid-column: 1 / -1; gap: 12px; padding: 12px; overflow: hidden;
+  grid-template-columns: minmax(0, 1fr) clamp(250px, 24vw, 340px);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: 'head head' 'scene side';
+}
+.main--canvas[hidden] { display: none; }
+.main--canvas .lesson-head { grid-area: head; align-items: center; padding: 0 4px; }
+.main--canvas .badges { padding-top: 0; }
+.main--canvas .lesson-scene { grid-area: scene; display: grid; grid-template-rows: minmax(0, 1fr); min-width: 0; min-height: 0; overflow-y: auto; }
+.lesson-scene .stage { display: flex; flex-direction: column; min-width: 0; min-height: 0; height: auto; }
+.lesson-scene .stage__top { position: static; display: flex; flex-shrink: 0; align-items: center; justify-content: space-between; gap: 10px; }
+.lesson-scene .stage__svg { flex: 1 1 0; min-height: 210px; margin-top: 0; }
+.lesson-scene:fullscreen, .stage:fullscreen { background: var(--paper); }
+.view-parts :is(#stage-svg, #legend, #metrics, #term-card) { display: none; }
+
+.lesson-side { grid-area: side; display: flex; flex-direction: column; gap: 10px; min-width: 0; min-height: 0; }
+.main--canvas .stepper { flex-shrink: 0; min-width: 0; padding: 9px 12px; }
+.main--canvas .stepper__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(25px, 1fr)); row-gap: 4px; overflow: clip; }
+.main--canvas .stepper__list li::before { top: 14px; }
+.main--canvas .stepper__list button { display: grid; place-items: center; height: 30px; }
+.main--canvas .stepper__list button:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; border-radius: 5px; }
+.stepper__current { margin: 4px 0 0; font-size: 11.5px; font-weight: 700; }
+.main--canvas .guide { flex: 0 0 auto; gap: 10px; min-width: 0; }
+.main--canvas .guide__card { flex: 0 0 auto; }
+.main--canvas .guide__body { flex: 0 0 auto; overflow: visible; }
+.main--canvas .guide__body :is(p, code) { overflow-wrap: anywhere; }
+.guide__body code { padding: 1px 5px; border: 1px solid var(--line); border-radius: 5px; background: var(--card-2); font: 600 .95em var(--font); }
+.main--canvas .learn-card { padding: 10px 12px; }
+.callout__text { margin: 2px 0 0; font-size: 11px; line-height: 1.6; }
+.chapter__name { white-space: normal; line-height: 1.35; text-align: start; }
+.chapter__btn { height: auto; min-height: 34px; }
+
+@media (min-width: 1200px) {
+  .layout:has(.main--canvas:not([hidden])) { grid-template-columns: 236px minmax(0, 1fr); }
+  .main--canvas { grid-column: 2; }
+}
+@media (min-width: 960px) {
+  .main--canvas .lesson-side { overflow-y: auto; scrollbar-gutter: stable; scrollbar-width: thin; }
+  .main--canvas .guide__nav { order: -1; margin: 0 0 9px; }
+}
+@media (max-width: 1199px) { .main--canvas { grid-template-columns: minmax(0, 1fr) clamp(230px, 28vw, 300px); gap: 8px; } }
+@media (max-width: 959px) {
+  .main--canvas { flex: 0 0 auto; grid-template: 'head' 'scene' 'side' / minmax(0, 1fr); gap: 8px; padding: 8px; overflow: visible; }
+  .main--canvas .lesson-head__text { display: block; }
+  .main--canvas :is(.crumbs, .subtitle, .badges) { display: none; }
+  .main--canvas .lesson-head h1 { margin: 0; font-size: 20px; }
+  .lesson-scene .stage { height: auto; min-height: 340px; }
+  .view-parts #part-svg { flex: none; height: min(52svh, 420px); }
+  .main--canvas .guide__nav { display: none; }
+}

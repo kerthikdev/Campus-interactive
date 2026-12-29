@@ -23,6 +23,7 @@ export function installProcessCommands({ S, fixtures, commands, path, node, seed
     let mode = 'short', pids, users, sorting, forest = false, columns;
     for (let i = 0; i < args.length; i++) {
       const arg = args[i];
+      if (arg === '-ww') continue; // simulator output is already untruncated
       if (arg === 'aux') mode = 'bsd';
       else if (arg === '-e' || arg === '-A') mode = 'all';
       else if (arg === '-ef' || arg === '-f') mode = 'full';
@@ -38,7 +39,7 @@ export function installProcessCommands({ S, fixtures, commands, path, node, seed
     }
     if (pids?.some((pid) => !/^\d+$/.test(pid))) return fail('error: process ID list syntax error', 1);
     if (users?.some((user) => !accountExists(user))) return fail('error: user name does not exist', 1);
-    const header = { pid: 'PID', ppid: 'PPID', user: 'USER', uid: 'UID', stat: 'STAT', s: 'S', comm: 'COMMAND',
+    const header = { state: 'S', pcpu: '%CPU', lstart: 'STARTED', pid: 'PID', ppid: 'PPID', user: 'USER', uid: 'UID', stat: 'STAT', s: 'S', comm: 'COMMAND',
       cmd: 'CMD', args: 'COMMAND', '%cpu': '%CPU', '%mem': '%MEM', ni: 'NI', pri: 'PRI', tty: 'TTY', etime: 'ELAPSED',
       rss: 'RSS', vsz: 'VSZ', start: 'START', c: 'C', time: 'TIME', stime: 'STIME', command: 'COMMAND' };
     const sets = {
@@ -54,6 +55,7 @@ export function installProcessCommands({ S, fixtures, commands, path, node, seed
       return mode !== 'short' || p.user === S.user && tty(p) === 'pts/0';
     });
     const get = (pid, p, treePrefix = '') => ({
+      state: state(p), pcpu: digits(p.cpu), lstart: p.longStart ?? p.start ?? '10:00',
       pid, ppid: p.ppid ?? (pid === '1' ? 0 : 1), user: p.user, uid: p.user, stat: state(p), s: state(p), comm: comm(p),
       cmd: treePrefix + p.name, args: treePrefix + p.name, command: treePrefix + p.name,
       '%cpu': digits(p.cpu), '%mem': digits(p.memory), ni: p.nice, pri: 19 - p.nice, tty: tty(p),
@@ -63,7 +65,7 @@ export function installProcessCommands({ S, fixtures, commands, path, node, seed
     if (sorting) {
       const desc = sorting.startsWith('-');
       const key = sorting.replace(/^[-+]/, '');
-      if (!['%cpu', '%mem', 'pid', 'ni'].includes(key)) return fail('error: unsupported ps sort key', 1);
+      if (!['%cpu', 'pcpu', '%mem', 'pid', 'ni'].includes(key)) return fail('error: unsupported ps sort key', 1);
       const score = (row) => Number(get(...row)[key]);
       rows.sort((a, b) => (score(a) - score(b)) * (desc ? -1 : 1));
     }

@@ -96,6 +96,12 @@ export function installFilesystemCommands(context) {
     return { size, used, free, inodes, inodeUsed };
   }
 
+  blockDevices.setUsageProvider(target => {
+    if (!Object.hasOwn(mounts, target)) return null;
+    const { used, free } = usage(target);
+    return { available: human(free), use: ratio(used, used + free) };
+  });
+
   function df(args) {
     const flags = new Set(), exclude = [], names = [];
     for (let i = 0; i < args.length; i++) {
@@ -414,7 +420,7 @@ export function installFilesystemCommands(context) {
       const target = args.at(-1);
       const open = args.includes('+L1') ? activeFiles().filter(({ deleted }) => deleted) : busy(path(target));
       return open.length ? ok(table(['COMMAND', 'PID', 'USER', 'FD', 'NAME'],
-        open.map(({ name, pid, path, fd }) => [name, pid, S.user, fd ?? '3r', path]))) : fail('');
+        open.map(({ name, pid, path, fd }) => [name, pid, S.processes[pid]?.user ?? '?', fd ?? '3r', path]))) : fail('');
     },
     fuser: (args) => {
       const target = args.at(-1), open = busy(path(target));

@@ -97,11 +97,6 @@ body.view-section-overview #app #other-view {
   .view-journey-home .topbar { height:56px; }
 }
 @media (max-width:760px) {
-  body.view-section-overview #menu-btn {
-    grid-column:2; grid-row:1; width:auto; justify-self:end; padding-inline:7px; font-size:11px;
-  }
-  body.view-section-overview #menu-btn > span { display:inline; }
-  body.view-section-overview #menu-btn > svg { display:none; }
   body.view-section-overview .topbar .brand { grid-column:1; grid-row:1; }
   body.view-section-overview .topbar__right { gap:4px; }
 }

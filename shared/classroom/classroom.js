@@ -1,5 +1,6 @@
 import { route as __route } from '../clean-url.js';
 import './classroom.css';
+import { folderSync } from './folder.js';
 import { createBoardStorage, newBoard } from './storage.js';
 import { backupLimit, cleanScene, downloadBackup, parseBackup } from './backup.js';
 
@@ -23,7 +24,23 @@ function link(parent, title, href) {
   return el;
 }
 export function mountClassroom(box, { id, loadEditor, openSections, courseId = 'linux' }) {
-  const { addBoards, changeBoard, getBoard, listBoards } = createBoardStorage(courseId);
+  const warning = document.createElement('small');
+  warning.setAttribute('role', 'alert');
+  const store = createBoardStorage(courseId, message => { warning.textContent = message; });
+  const { getBoard, listBoards } = store;
+  const folderStatus = document.createElement('small');
+  folderStatus.setAttribute('role', 'status');
+  const folder = window.showDirectoryPicker && navigator.locks
+    ? folderSync(courseId, store, folderStatus) : null;
+  async function addBoards(boards) {
+    await store.addBoards(boards);
+    await folder?.sync();
+  }
+  async function changeBoard(id, revision, patch) {
+    const result = await store.changeBoard(id, revision, patch);
+    await folder?.sync({ removed: patch === null ? id : undefined });
+    return result;
+  }
   const panel = document.createElement('section');
   panel.className = 'classroom';
   box.replaceChildren(panel);
@@ -41,14 +58,14 @@ export function mountClassroom(box, { id, loadEditor, openSections, courseId = '
     panel.classList.add('classroom--library');
     const intro = node('div', '', header);
     node('h1', 'Whiteboard', intro);
-    node('p', 'Boards are saved in this browser.', intro);
+    node('p', 'Boards save automatically in this browser and stay here across Campus updates.', intro);
     const createBoard = safely(async () => {
       const board = newBoard();
       await addBoards([board]);
       __route.hash = root + '/' + board.id;
     });
     button(header, '+ New board', createBoard).classList.add('btn--primary');
-    body.append(status);
+    body.append(status, warning, folderStatus);
     const toolbar = node('div', '', body);
     toolbar.className = 'classroom-toolbar';
     const search = node('input', '', toolbar);
@@ -65,7 +82,19 @@ export function mountClassroom(box, { id, loadEditor, openSections, courseId = '
     storage.className = 'classroom-menu';
     node('summary', 'Backup & restore', storage);
     const storageActions = node('div', '', storage);
-    button(storageActions, 'Back up all boards', safely(async () => downloadBackup(await listBoards(), courseId)));
+    button(storageActions, 'Back up all boards', safely(async () => {
+      const current = await listBoards();
+      if (!current.length) throw new Error('No boards to back up. Check the course, site address and browser profile.');
+      downloadBackup(current, courseId);
+    }));
+    if (folder) {
+      button(storageActions, 'Connect folder', safely(async () => {
+        await folder.connect();
+        storage.open = false;
+        await refresh();
+      }));
+      button(storageActions, 'Disconnect folder', safely(folder.disconnect));
+    }
     const file = node('input', '', toolbar);
     file.type = 'file';
     file.accept = '.json,application/json';
@@ -142,7 +171,7 @@ export function mountClassroom(box, { id, loadEditor, openSections, courseId = '
           await refresh();
         }));
         button(actions, 'Delete', safely(async () => {
-          if (!confirm('Delete “' + board.title + '” from this browser?')) return;
+          if (!confirm('Delete “' + board.title + '” from this browser and its connected folder?')) return;
           await changeBoard(board.id, board.revision, null);
           await refresh();
         }));
@@ -169,7 +198,10 @@ export function mountClassroom(box, { id, loadEditor, openSections, courseId = '
       status.textContent = 'Restored ' + imported.length + ' boards as copies.';
       await refresh();
     });
-    safely(refresh)();
+    safely(async () => {
+      await refresh();
+      if (await folder?.sync()) await refresh();
+    })();
   } else {
     panel.classList.add('classroom--editor');
     button(header, '☰ Sections', openSections);
@@ -178,7 +210,7 @@ export function mountClassroom(box, { id, loadEditor, openSections, courseId = '
     title.maxLength = 120;
     title.disabled = true;
     title.setAttribute('aria-label', 'Board title');
-    header.append(status);
+    header.append(status, warning, folderStatus);
     const fullscreen = button(header, 'Full screen', safely(async () => {
       if (document.fullscreenElement === panel) await document.exitFullscreen();
       else await panel.requestFullscreen();
@@ -191,12 +223,24 @@ export function mountClassroom(box, { id, loadEditor, openSections, courseId = '
     status.textContent = 'Opening board…';
     safely(async () => {
       let board = await getBoard(id);
+      if (!board && await folder?.sync()) board = await getBoard(id);
       if (!board) throw new Error('Board unavailable. Open Whiteboard to choose a board.');
       const mountEditor = await loadEditor();
       if (!panel.isConnected) return;
       title.value = board.title;
       title.disabled = false;
-      let draft = board.scene;
+      // A blank editor callback during startup must never clear a saved drawing.
+      const hasDrawing = scene => scene.elements.some(element => !element.isDeleted);
+      let draft = structuredClone(board.scene);
+      let blank;
+      const acceptBlank = button(header, 'Save empty board', () => {
+        if (!blank || !confirm('Replace the saved drawing with an empty board?')) return;
+        draft = blank;
+        blank = null;
+        acceptBlank.hidden = true;
+        queue();
+      });
+      acceptBlank.hidden = true;
       let previous = JSON.stringify(draft);
       let dirty = false;
       let timer;
@@ -214,7 +258,7 @@ export function mountClassroom(box, { id, loadEditor, openSections, courseId = '
           title: title.value.trim() || board.title, scene: draft,
         }).then(next => {
           board = next;
-          if (!dirty) status.textContent = 'Saved in this browser';
+          if (!dirty && !blank) status.textContent = 'Saved in this browser';
         }).catch(error => {
           dirty = true;
           stopped = true;
@@ -236,16 +280,23 @@ export function mountClassroom(box, { id, loadEditor, openSections, courseId = '
       function queue() {
         dirty = true;
         if (stopped) return;
-        status.textContent = 'Saving…';
+        if (!blank) status.textContent = 'Saving…';
         clearTimeout(timer);
         timer = setTimeout(save, 250);
       }
       function warnOnExit(event) {
         if (dirty || pending) event.preventDefault();
       }
+      function saveWhenHidden() {
+        if (document.hidden) save();
+      }
+      document.addEventListener('visibilitychange', saveWhenHidden);
+      window.addEventListener('pagehide', save);
       window.addEventListener('beforeunload', warnOnExit);
       flush = () => {
         save();
+        document.removeEventListener('visibilitychange', saveWhenHidden);
+        window.removeEventListener('pagehide', save);
         window.removeEventListener('beforeunload', warnOnExit);
       };
       title.oninput = queue;
@@ -255,7 +306,15 @@ export function mountClassroom(box, { id, loadEditor, openSections, courseId = '
         const serialized = JSON.stringify(scene);
         if (serialized === previous) return;
         previous = serialized;
-        draft = scene;
+        if (!hasDrawing(scene) && hasDrawing(draft)) {
+          blank = scene;
+          acceptBlank.hidden = false;
+          if (!stopped) status.textContent = 'Empty canvas. Previous drawing kept.';
+          return;
+        }
+        blank = null;
+        acceptBlank.hidden = true;
+        draft = JSON.parse(serialized);
         queue();
       });
     })();

@@ -21,6 +21,7 @@ function timestamp(value) {
     const seconds = relative[2].startsWith('min') ? 60 : relative[2].startsWith('hour') ? 3600 : 86400;
     return Date.parse(CLOCK) - Number(relative[1]) * seconds * 1000;
   }
+  if (/^\d{2}:\d{2}(?::\d{2})?$/.test(value ?? '')) return Date.parse(CLOCK.slice(0,10)+'T'+value+(value.length===5?':00':'')+'Z');
   const absolute = /^(\d{4}-\d{2}-\d{2})(?:[ T](\d{2}:\d{2}(?::\d{2})?))?$/.exec(value);
   return absolute ? Date.parse(absolute[1] + 'T' + (absolute[2] ?? '00:00') + 'Z') : NaN;
 }
@@ -30,7 +31,8 @@ function journalOptions(args) {
   for (let i = 0; i < args.length; i++) {
     const [flag, inline] = args[i].split(/=(.*)/s);
     switch (flag) {
-      case '-u': case '--unit': case '-xeu':
+      case '-u': case '--unit': case '-xeu': case '-fu':
+        if (flag==='-fu') options.count=10;
         options.units.push(unitName(inline ?? args[++i]));
         break;
       case '-n': case '--lines':
@@ -191,6 +193,7 @@ export function installServiceCommands({ S, fixtures, commands, node, seed, file
     if (!config?.checkNginxConfig) return '';
     const text = node('/etc/nginx/nginx.conf')?.content;
     if (!text) return 'cannot read /etc/nginx/nginx.conf';
+    if (/\blistenx\b/.test(text.replace(/#.*$/gm, ''))) return 'unknown directive "listenx" in /etc/nginx/nginx.conf';
     let depth = 0;
     for (const ch of text.replace(/#.*$/gm, '')) {
       if (ch === '{') depth++;
@@ -202,6 +205,12 @@ export function installServiceCommands({ S, fixtures, commands, node, seed, file
   function start(name, unit, info, restart = false) {
     if (info.masked) return fail(`Failed to start ${name}: Unit ${name} is masked.`);
     if (!restart && unit.active) return ok();
+    const runUser=info.directives['Service.User'];
+    if (runUser && !Object.hasOwn(S.accounts,runUser)) {
+      unit.active=false; unit.failed=true; info.pid=0;
+      log(name,'Failed to determine user credentials: '+runUser,3);
+      return fail('Service user '+runUser+' does not exist.');
+    }
     if (name === 'nginx.service' && (nginxBlocked() || nginxConfigError())) {
       unit.active = false;
       unit.failed = true;
@@ -229,8 +238,10 @@ export function installServiceCommands({ S, fixtures, commands, node, seed, file
     const files = operation === 'list-unit-files';
     const wantedType = args.find((arg) => arg.startsWith('--type='))?.slice(7);
     const wantedState = args.find((arg) => arg.startsWith('--state='))?.slice(8);
+    const names=args.filter(arg=>!arg.startsWith('-'));
     const rows = Object.entries(S.units).sort(([a], [b]) => a.localeCompare(b)).flatMap(([name, unit]) => {
       const info = runtime[name], state = stateOf(unit), sub = substate(unit);
+      if (names.length && !names.some(arg=>arg===name || unitName(arg)===name)) return [];
       if (wantedType && !name.endsWith('.' + wantedType)) return [];
       if (operation === '--failed' && !unit.failed) return [];
       if (!files && !args.includes('--all') && !wantedState && state === 'inactive') return [];
@@ -261,17 +272,23 @@ export function installServiceCommands({ S, fixtures, commands, node, seed, file
     }
     if (operation === 'status') return status(name, unit, info);
     if (operation === 'is-active') return { out: stateOf(unit), code: unit.active ? 0 : 3 };
+    if (operation === 'is-failed') return { out: stateOf(unit), code: unit.failed ? 0 : 1 };
     if (operation === 'is-enabled') return { out: enabledState(unit, info), code: !info.masked && (unit.enabled || !info.target) ? 0 : 1 };
     if (operation === 'show' && args.includes('-p')) {
-      const key = args[args.indexOf('-p') + 1];
-      const props = { MainPID: info.pid, Restart: info.directives['Service.Restart'] ?? 'no',
+      const keys=args.flatMap((arg,index)=>arg==='-p'?(args[index+1]??'').split(','):[]);
+      const props = { MainPID: info.pid, LoadState:info.masked?'masked':'loaded', ActiveState:stateOf(unit),
+        FragmentPath:info.path, DropInPaths:dropIns(name).map(([path])=>path).join(' '),
+        Result:unit.result??(unit.failed?'exit-code':'success'), NRestarts:unit.nRestarts??0, User:info.directives['Service.User']??'',
+        RestartUSec:info.directives['Service.RestartSec']??'100ms', Restart: info.directives['Service.Restart'] ?? 'no',
         After: info.directives['Unit.After'] ?? '', Wants: info.directives['Unit.Wants'] ?? '',
         Requires: info.directives['Unit.Requires'] ?? '', ProtectSystem: info.directives['Service.ProtectSystem'] ?? 'no',
         NoNewPrivileges: info.directives['Service.NoNewPrivileges'] ?? 'no' };
-      return Object.hasOwn(props, key) ? ok((args.includes('--value') ? '' : key + '=') + props[key]) : fail('Unknown property ' + key);
+      const unknown=keys.find(key=>!Object.hasOwn(props,key));
+      return unknown!==undefined?fail('Unknown property '+unknown):ok(keys.map(key=>(args.includes('--value')?'':key+'=')+props[key]).join('\n'));
     }
     if (operation === 'list-dependencies') {
       const linked = ['Requires', 'Wants'].flatMap(key => (info.directives['Unit.' + key] ?? '').split(/\s+/).filter(Boolean));
+      if(name.endsWith('.target')) for(const [child,value] of Object.entries(S.units)) if(value.enabled && runtime[child]?.target===name) linked.push(child);
       return ok([name, ...new Set(linked)].join('\n'));
     }
     if (operation === 'edit') {
@@ -320,8 +337,12 @@ export function installServiceCommands({ S, fixtures, commands, node, seed, file
       return ok();
     }
     if (operation === 'try-restart' && !unit.active) return ok();
+    const starting=!unit.active||operation!=='start';
     const result = start(name, unit, info, operation !== 'start');
-    if (!result.code) log(name, `Started ${name}.`);
+    if (!result.code) {
+      log(name, `Started ${name}.`);
+      if(starting) for(const message of config?.readyLogs?.[name]??[]) log(name,message,6,name.split('.')[0]+'['+info.pid+']');
+    }
     return result;
   }
   function journalctl(args) {

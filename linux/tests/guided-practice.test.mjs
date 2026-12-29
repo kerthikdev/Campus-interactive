@@ -34,12 +34,7 @@ for (const lab of allGuidedLabs) {
     const shell = openLab(lab);
     assert.ok(gradeLab(lab, shell).every(passed => !passed));
     shell.run(lab.solution.at(-1));
-    if (lab.id === 'lin-001-server-provisioning') {
-      // The report is graded independently of the provisioning tasks.
-      assert.deepEqual(gradeLab(lab, shell), lab.goals.map((_, i) => i === lab.goals.length - 1));
-    } else {
-      assert.equal(gradeLab(lab, shell).at(-1), false);
-    }
+    assert.equal(gradeLab(lab, shell).at(-1), false);
     for (const run of [openLab(lab), openLab(lab)]) {
       lab.solution.forEach((command, index) => {
         assert.equal(lab.hints[index].at(-1), command);

@@ -34,6 +34,10 @@ import { createPartPlayer } from './parts/player.js';
 import { PART_SCENES } from './parts/index.js';
 import { mountPartPractice } from './parts/practice.js';
 import './parts/parts.css';
+import { interactiveStage } from './parts/interactive.js';
+import { createLessonTerminal } from './parts/terminal.js';
+import { mountDecision } from './parts/decision.js';
+import { beginnerPart } from './parts/beginner-data.js';
 
 const renderCoursePractice = createPractice({ title: 'Linux', topics: LESSONS, store, data, legacy, playground: '#/play', async journeyLayout(box, context) {
   box.textContent = 'Loading section progress…';
@@ -161,8 +165,21 @@ $('#app').innerHTML = `
           <div class="legend" id="legend"></div>
         </section>
         <section class="term-card" id="term-card" aria-label="Lesson terminal">
-          <div class="term-card__bar"><span>Lesson terminal</span><span id="term-shell"></span></div>
+          <div class="term-card__bar"><span>Lesson terminal</span><span id="term-shell"></span>
+            <div class="part-tools" hidden>
+              <span title="Sample terminal output; not a live Linux shell">Guided transcript</span>
+              <button type="button" data-reset hidden>Reset</button>
+              <button type="button" data-mode>Try commands</button>
+            </div>
+          </div>
           <pre class="term-card__body" id="term-transcript" tabindex="0" aria-label="Command transcript"></pre>
+          <form class="part-input" autocomplete="off" hidden>
+            <span class="tp" aria-hidden="true">$ </span>
+            <input aria-label="Type the example command" autocapitalize="off" spellcheck="false" placeholder="Type the command above">
+            <button type="button">Fill</button>
+            <button type="submit">Run</button>
+          </form>
+          <div class="part-feedback" role="status"></div>
         </section>
       </div>
 
@@ -251,7 +268,7 @@ stage.onBeat = (index, total, caption) => {
   const step = stage.currentStep;
   const frame = stage.activeFrame;
   renderMetrics(step.metricDefinitions ?? state.lesson.metrics, { ...step.metrics, ...frame?.metrics });
-  renderTranscript(frame?.panels ?? step.panels, frame?.listingMotion, frame?.listingSizes);
+  if (!document.body.classList.contains('view-parts')) renderTranscript(frame?.panels ?? step.panels, frame?.listingMotion, frame?.listingSizes);
   const box = $('#beat');
   box.hidden = !caption;
   if (!caption) return;
@@ -381,7 +398,6 @@ function renderLessonHead() {
   $('#stage-card').classList.toggle('stage--landscape', l.diagram === 'landscape');
   $('#stage-card').dataset.lesson = l.id;
   $('#crumbs').innerHTML = `<span>${l.chapter.number}. ${esc(l.chapter.title)}</span><span class="sep">/</span><span>Section ${l.topic} of ${LESSONS.length}</span>`;
-  $('#lesson-sub').textContent = l.subtitle;
   $('#badges').innerHTML = `
     <span class="badge badge--orange">${icon('clock', 13)} ${l.minutes} min</span>
     <span class="badge badge--green">${icon('bars', 13)} ${l.level}</span>
@@ -454,7 +470,9 @@ function renderTranscript(panels, listingMotion, listingSizes) {
 
 // ---------------------------------------------------------------- parts: one animation each
 
+const lessonTerminal = createLessonTerminal($('#term-card'));
 const player = createPartPlayer($('#part-svg'));
+const openInteractive = interactiveStage($('#stage-card'), lessonTerminal, player, setPaused);
 const SPEEDS = [0.25, 0.5, 0.75, 1, 1.5];
 let speed = SPEEDS.includes(store.get('speed', 1)) ? store.get('speed', 1) : 1;
 function setSpeed(value) {
@@ -475,10 +493,20 @@ function showPart(lesson, step) {
   const { parts } = step;
   document.body.classList.toggle('view-parts', Boolean(parts));
   $('#part-speed').hidden = $('#part-title').hidden = !parts;
-  mountPartPractice($('#part-questions'), step.questions);
-  if (!parts) { player.close(); return null; }
+  if (!parts) {
+    openInteractive();
+    lessonTerminal.open(null);
+    mountPartPractice($('#part-questions'), step.questions);
+    player.close();
+    return null;
+  }
   const index = state.part = Math.min(state.part, parts.length - 1);
   const part = parts[index];
+  transcriptLines = [];
+  lessonTerminal.open(part);
+  openInteractive(lesson.id, state.step + 1, part);
+  const review = !part.practice || index === parts.length - 1;
+  mountPartPractice($('#part-questions'), review ? step.questions : []);
   $('#part-title').innerHTML = `<b>Part ${index + 1} of ${parts.length}</b> ${esc(part.title)}`;
   $('#part-svg').setAttribute('aria-label', `Animation: ${part.title}`);
   $('#part-bar').innerHTML = parts.map((p, k) => `<button type="button" class="part-chip ${k < index ? 'is-seen' : ''}" data-part="${k}"${k === index ? ' aria-current="step"' : ''}><b>${k + 1}</b>${esc(p.label)}</button>`).join('');
@@ -494,13 +522,25 @@ $('#part-bar').addEventListener('click', (event) => {
   $(`#part-bar [data-part="${state.part}"]`)?.focus({ preventScroll: true });
 });
 
-const termLine = (line) => line.startsWith('$ ') || line.startsWith('# ') ? `${line[0]} <b>${esc(line.slice(2))}</b>`
-  : line.startsWith('! ') ? `<i>${esc(line.slice(2))}</i>` : esc(line);
-const partBody = (step, part) => `<p class="part-of">${esc(step.title)} · part ${state.part + 1} of ${step.parts.length}</p>`
-  + part.body.map((text) => `<p>${text}</p>`).join('')
-  + `<div class="callout callout--key"><span class="callout__icon">${icon('sparkles', 15)}</span><div><span class="eyebrow">Key idea</span><div class="callout__text">${part.key}</div></div></div>`
-  + (part.term ? `<figure class="part-term"><figcaption>Try it in the terminal</figcaption><pre>${part.term.map(termLine).join('\n')}</pre></figure>` : '')
-  + `<div class="part-example"><span class="eyebrow">On the job</span><p>${part.example}</p></div>`;
+function partBody(topic, lessonIndex, step, part) {
+  const easy = beginnerPart(topic, lessonIndex, state.part);
+  const context = `<p class="part-of">${esc(step.title)} · part ${state.part + 1} of ${step.parts.length}</p>`;
+  const practice = part.practice ? '<section class="part-task" aria-label="Practice this part"></section>' : '';
+  const original = part.body.map(text => `<p>${text}</p>`).join('')
+    + `<div class="callout callout--key"><span class="callout__icon">${icon('sparkles', 15)}</span><div><span class="eyebrow">Key idea</span><div class="callout__text">${part.key}</div></div></div>`
+    + `<div class="part-example"><span class="eyebrow">On the job</span><p>${part.example}</p></div>`;
+  if (!easy) return context + original + practice;
+  // Teach first, then offer a quick check. Keep the original precision one tap away.
+  const intro = state.part === 0 ? `<div class="beginner-situation"><span class="beginner-kicker">When you use this</span><p>${esc(easy.intro)}</p></div>` : '';
+  return context + intro
+    + `<section class="beginner-explanation" aria-label="Simple explanation">
+        <span class="beginner-kicker">In simple words</span>
+        <p>${esc(easy.plain)}</p>
+        <div class="beginner-watch"><span class="beginner-kicker">What to notice</span><p>${esc(easy.notice)}</p></div>
+      </section>`
+    + practice
+    + `<details class="beginner-technical"><summary>Technical details &amp; job notes</summary><div>${original}</div></details>`;
+}
 
 function renderStep() {
   const l = state.lesson;
@@ -522,6 +562,7 @@ function renderStep() {
   const labels = s.beatLabels ?? [];
   const hasBeatControls = labels.length > 0;
   $('#stage-card').classList.toggle('stage--story', hasBeatControls);
+  $('#lesson-sub').textContent = s.goal ?? l.subtitle;
   $('#lesson-title').textContent = hasBeatControls ? s.title : l.title;
   document.title = hasBeatControls ? `${s.title} — ${l.title}` : `${l.title} — Learn Linux`;
   beatControls.hidden = !hasBeatControls;
@@ -561,9 +602,10 @@ function renderStep() {
     body += `<details class="command-guide" open><summary>Command walkthrough</summary><dl>${Object.entries(s.commandGuide).map(([command, detail]) =>
       `<dt><code>${esc(command)}</code></dt><dd>${esc(detail)}</dd>`).join('')}</dl></details>`;
   }
-  if (part) body = partBody(s, part);
+  if (part) body = partBody(l.id, i, s, part);
   const bodyEl = $('#g-body');
   bodyEl.innerHTML = body;
+  if (part?.practice) mountDecision(bodyEl.querySelector('.part-task'), part.practice);
   bodyEl.parentElement.scrollTop = 0;
   bodyEl.classList.remove('fade-in');
   void bodyEl.offsetWidth;
@@ -647,7 +689,11 @@ function setPaused(p) {
 }
 setPaused(false);
 function replayStage() {
-  if (document.body.classList.contains('view-parts')) player.replay();
+  if (document.body.classList.contains('view-parts')) {
+    const part = state.lesson.steps[state.step].parts[state.part];
+    if (part) openInteractive(state.lesson.id, state.step+1, part);
+    player.replay();
+  }
   else stage.replay();
   setPaused(false);
 }

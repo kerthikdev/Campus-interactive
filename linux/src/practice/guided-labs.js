@@ -41,6 +41,12 @@ function evidenceLab(section, [title, scenario, evidence, first, second, whyItWo
 
 function shellLab(task) {
   const solution = task.goals.map(([, , command]) => command);
+  // A readiness report is a handoff only after its host requirements are verified.
+  // Preserve independent state checks for other challenges, while LIN-001 must
+  // not validate a READY report written before the machine is actually ready.
+  const checks = task.id === 'lin-001-server-provisioning'
+    ? [...task.checks.slice(0,-1), {kind:'all', checks:task.checks}]
+    : task.checks;
   return {
     minutes: task.minutes,
     title: task.title,
@@ -51,7 +57,7 @@ function shellLab(task) {
     fixtures: task.fixtures ?? {},
     solution,
     verify: task.verify ?? [],
-    checks: task.checks ?? orderedChecks(task.goals.map(([, , command, contains]) => ({ command, code: 0, contains }))),
+    checks: checks ?? orderedChecks(task.goals.map(([, , command, contains]) => ({ command, code: 0, contains }))),
     expectedOutputLabel: task.expectedOutputLabel,
     expectedOutput: task.output,
     whyItWorks: task.why,
